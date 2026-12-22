@@ -1469,7 +1469,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/Page;->mError:Landroid/widget/TextView;
 
-    const p2, 0x7f0400ce
+    const p2, 0x7f0400cf
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(I)V
 

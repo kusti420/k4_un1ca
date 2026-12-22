@@ -100,6 +100,10 @@ public class Replay {
     static final int UNKNOWN=-1, PROVIDED_BY_APP=6;
     static int stockCategory(String s){return 1;}
   }
+  static class ShoalNightGlyph extends Drawable {
+    ShoalNightGlyph(boolean lit){super("night "+lit);}
+    static boolean is(String spec){return "BlueLightFilter".equals(spec);}
+  }
   static class ShoalIcons {
     static void finalFrame(Drawable d){}
     static String oneLine(CharSequence c){return c.toString();}
@@ -112,7 +116,7 @@ public class Replay {
   static class QSTile {
     interface Callback {void call(State state);}
     static class State {
-      CharSequence label; Icon icon; java.util.function.Supplier<Icon> iconSupplier;
+      int state; CharSequence label; Icon icon; java.util.function.Supplier<Icon> iconSupplier;
       State copy(){return this;}
     }
     static class Icon {Drawable d; Drawable getDrawable(Context c){return d;}}

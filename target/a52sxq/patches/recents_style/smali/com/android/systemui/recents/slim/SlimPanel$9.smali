@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 744
+    .line 745
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$9;->val$root:Landroid/view/View;
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$9;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 4
 
-    .line 748
+    .line 749
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$9;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -72,21 +72,21 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 751
+    .line 752
     goto :goto_14
 
-    .line 749
+    .line 750
     :catchall_c
     move-exception v0
 
-    .line 750
+    .line 751
     const-string v1, "SlimRecents"
 
     const-string v2, "removeView"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 752
+    .line 753
     :goto_14
     return-void
 .end method

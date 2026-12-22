@@ -54,6 +54,12 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/spoof/HideDeveloperStatusFragment;->mContext:Landroid/content/Context;
 
+    invoke-static {p1}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :done
+
     const-string v0, "sec_ext_hide_dev_list"
     const/4 v1, 0x0
     const/4 v2, 0x0
@@ -315,6 +321,21 @@
     .locals 2
 
     invoke-super {p0}, Lcom/android/settings/SettingsPreferenceFragment;->onResume()V
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    invoke-virtual {p0}, Lcom/android/settings/SettingsPreferenceFragment;->finishFragment()V
+
+    return-void
+
+    :sec_ext_owner
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/spoof/HideDeveloperStatusFragment;->reloadSelections()V
     return-void
 .end method

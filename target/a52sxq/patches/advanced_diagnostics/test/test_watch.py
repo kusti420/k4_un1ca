@@ -38,7 +38,7 @@ STUBS = {
         public static class System {
             public static final String FONT_SCALE="font",ACCELEROMETER_ROTATION="rotation";
             public static String getString(android.content.ContentResolver r,String key){
-                r.reads++; return r.raw;
+                r.reads++; return "auto_adjust_touch".equals(key)?r.touch:r.raw;
             }
             public static String getUriFor(String k){return k;}
         }''',
@@ -125,8 +125,9 @@ STUBS = {
     'android.content.ContentResolver': '''
         public int reads;
         public android.database.ContentObserver listener;
-        public String raw="PRIVATE";
-        public void registerContentObserver(String uri,boolean children,android.database.ContentObserver l){listener=l;}
+        public String raw="PRIVATE",touch;
+        public java.util.Set<String> watched=new java.util.HashSet<>();
+        public void registerContentObserver(String uri,boolean children,android.database.ContentObserver l){listener=l;watched.add(uri);}
         public void unregisterContentObserver(android.database.ContentObserver l){assert listener==l;listener=null;}''',
     'android.content.Context': '''
         public static int RECEIVER_NOT_EXPORTED=4;
@@ -186,7 +187,8 @@ public class Verify {
             events.add(key+"="+value);
         });
         w.start(); w.start();
-        expect("font_scale=same","rotation=same","package_version=good","default_home=same",
+        assert c.r.watched.contains("auto_adjust_touch") : c.r.watched;
+        expect("touch_sensitivity=off","font_scale=same","rotation=same","package_version=good","default_home=same",
             "default_dialer=same","doze=same","tuning=same","property=same","permission=same",
             "dex=idle","abyss=idle","camera=unknown","hotspot=unknown",
             "camera_other=unknown","owner_foreground=on");
@@ -207,6 +209,12 @@ public class Verify {
         c.r.listener.onChange(false);
         expect("font_scale=changed","rotation=changed","tuning=changed","property=changed",
             "dex=active","abyss=active");
+        // Touch sensitivity is the glove-mode switch: its state, not just "changed".
+        for(String[] touch:new String[][]{{"1","on"},{"0","off"},{"PRIVATE","unknown"},{null,"off"}}){
+            c.r.touch=touch[0];
+            c.r.listener.onChange(false);
+            expect("touch_sensitivity="+touch[1]);
+        }
         c.r.raw=null;
         c.r.listener.onChange(false);
         expect("font_scale=unknown");

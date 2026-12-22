@@ -49,36 +49,36 @@
         }
     .end annotation
 
-    .line 313
+    .line 293
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 314
+    .line 294
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 315
+    .line 295
     if-eqz p3, :cond_b
 
     const/4 p1, 0x1
 
     goto :goto_c
 
-    .line 316
+    .line 296
     :cond_b
     const/4 p1, 0x0
 
     :goto_c
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->mode:I
 
-    .line 317
+    .line 297
     return-void
 .end method
 
 .method private allowed()Z
     .registers 5
 
-    .line 336
+    .line 316
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
     const/4 v1, 0x0
@@ -87,7 +87,7 @@
 
     return v1
 
-    .line 338
+    .line 318
     :cond_6
     :try_start_6
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -102,7 +102,7 @@
 
     check-cast v0, Landroid/os/UserManager;
 
-    .line 339
+    .line 319
     if-eqz v0, :cond_39
 
     const-string v2, "no_config_brightness"
@@ -115,7 +115,7 @@
 
     goto :goto_39
 
-    .line 340
+    .line 320
     :cond_1d
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
@@ -131,7 +131,7 @@
 
     move-result v0
 
-    .line 342
+    .line 322
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->mode:I
 
     if-ne v2, v0, :cond_38
@@ -151,37 +151,37 @@
     :cond_38
     return v1
 
-    .line 339
+    .line 319
     :cond_39
     :goto_39
     return v1
 
-    .line 343
+    .line 323
     :catchall_3a
     move-exception v0
 
-    .line 344
+    .line 324
     const-string v2, "ShoalQs"
 
     const-string v3, "brightness: gesture policy"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 345
+    .line 325
     return v1
 .end method
 
 .method private clear()V
     .registers 5
 
-    .line 376
+    .line 356
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->showing:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 378
+    .line 358
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
@@ -218,28 +218,28 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 379
+    .line 359
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->showing:Z
     :try_end_2b
     .catchall {:try_start_5 .. :try_end_2b} :catchall_2c
 
-    .line 382
+    .line 362
     goto :goto_34
 
-    .line 380
+    .line 360
     :catchall_2c
     move-exception v0
 
-    .line 381
+    .line 361
     const-string v1, "ShoalQs"
 
     const-string v2, "brightness: preview clear failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 383
+    .line 363
     :goto_34
     return-void
 .end method
@@ -249,7 +249,7 @@
 .method apply(FZ)V
     .registers 7
 
-    .line 351
+    .line 331
     if-nez p2, :cond_c
 
     invoke-static {p1}, Ljava/lang/Float;->isNaN(F)Z
@@ -258,13 +258,13 @@
 
     if-eqz v0, :cond_c
 
-    .line 352
+    .line 332
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->clear()V
 
-    .line 353
+    .line 333
     return-void
 
-    .line 355
+    .line 335
     :cond_c
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->stale:Z
 
@@ -281,7 +281,7 @@
 
     move-result p1
 
-    .line 356
+    .line 336
     :goto_19
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->stale:Z
 
@@ -297,7 +297,7 @@
 
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->stale:Z
 
-    .line 357
+    .line 337
     :cond_26
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->stale:Z
 
@@ -309,10 +309,10 @@
 
     if-nez v0, :cond_83
 
-    .line 359
+    .line 339
     if-eqz p2, :cond_57
 
-    .line 360
+    .line 340
     :try_start_32
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
@@ -346,14 +346,14 @@
 
     invoke-virtual {v0, v1, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 361
+    .line 341
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->showing:Z
 
     goto :goto_7a
 
-    .line 363
+    .line 343
     :cond_57
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
@@ -387,38 +387,38 @@
 
     invoke-virtual {v0, v2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 364
+    .line 344
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->showing:Z
     :try_end_7a
     .catchall {:try_start_32 .. :try_end_7a} :catchall_7b
 
-    .line 366
+    .line 346
     :goto_7a
     return-void
 
-    .line 367
+    .line 347
     :catchall_7b
     move-exception p1
 
-    .line 368
+    .line 348
     const-string v0, "ShoalQs"
 
     const-string v1, "brightness: display write failed"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 371
+    .line 351
     :cond_83
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->clear()V
 
-    .line 372
+    .line 352
     if-eqz p2, :cond_8d
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->refresh()V
 
-    .line 373
+    .line 353
     :cond_8d
     return-void
 .end method
@@ -428,11 +428,11 @@
 
     monitor-enter p0
 
-    .line 320
+    .line 300
     :try_start_1
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->latest:F
 
-    .line 321
+    .line 301
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->posted:Z
     :try_end_5
     .catchall {:try_start_1 .. :try_end_5} :catchall_17
@@ -443,7 +443,7 @@
 
     return-void
 
-    .line 322
+    .line 302
     :cond_9
     :try_start_9
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
@@ -460,12 +460,12 @@
     :try_end_15
     .catchall {:try_start_9 .. :try_end_15} :catchall_17
 
-    .line 323
+    .line 303
     monitor-exit p0
 
     return-void
 
-    .line 319
+    .line 299
     :catchall_17
     move-exception p1
 
@@ -480,30 +480,30 @@
 .method public run()V
     .registers 3
 
-    .line 328
+    .line 308
     monitor-enter p0
 
-    .line 329
+    .line 309
     :try_start_1
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->latest:F
 
-    .line 330
+    .line 310
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->posted:Z
 
-    .line 331
+    .line 311
     monitor-exit p0
     :try_end_7
     .catchall {:try_start_1 .. :try_end_7} :catchall_b
 
-    .line 332
+    .line 312
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->apply(FZ)V
 
-    .line 333
+    .line 313
     return-void
 
-    .line 331
+    .line 311
     :catchall_b
     move-exception v0
 

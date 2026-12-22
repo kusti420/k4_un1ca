@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda5;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->lambda$onDetachedFromWindow$1$com-android-systemui-samsung-quicksetting-shoal-ShoalHeader()V
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->$r8$lambda$KWMLdtkI7pshcuLX29FkYQWlMkg(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     return-void
 .end method

@@ -149,7 +149,7 @@ LITERAL = "com.android.theme.surface.pureblack"        # the package name writte
 STRINGS = (
     ("sec_ext_pure_black_title", "Pure black dark mode"),
     ("sec_ext_pure_black_summary",
-     "Use true black instead of dark grey in apps that follow Android\\'s dark theme. "
+     "Use true black instead of dark gray in apps that follow Android\\'s dark theme. "
      "One UI\\'s own cards and panels are not changed."),
 )
 

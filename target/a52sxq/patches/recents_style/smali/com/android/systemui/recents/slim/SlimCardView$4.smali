@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 190
+    .line 194
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$4;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onLongClick(Landroid/view/View;)Z
     .registers 3
 
-    .line 194
+    .line 198
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$4;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -54,14 +54,14 @@
     :try_end_5
     .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    .line 197
+    .line 201
     goto :goto_10
 
-    .line 195
+    .line 199
     :catchall_6
     move-exception p1
 
-    .line 196
+    .line 200
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$4;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -70,7 +70,7 @@
 
     invoke-interface {v0, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 198
+    .line 202
     :goto_10
     const/4 p1, 0x1
 

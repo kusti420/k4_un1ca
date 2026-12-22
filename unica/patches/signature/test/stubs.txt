@@ -1,0 +1,137 @@
+Android classes the methods under test refer to, reduced to what they use. run.sh splits this file at the //// lines.
+//// android/content/pm/Signature.java
+package android.content.pm;
+public class Signature {
+    private final String hex;
+    public Signature(String hex) { this.hex = hex; }
+    @Override public boolean equals(Object o) { return o instanceof Signature && ((Signature) o).hex.equals(hex); }
+    @Override public int hashCode() { return hex.hashCode(); }
+}
+//// android/content/pm/SigningDetails.java
+package android.content.pm;
+public class SigningDetails {
+    private final Signature[] signatures;
+    public SigningDetails(Signature[] signatures) { this.signatures = signatures; }
+    public Signature[] getSignatures() { return signatures; }
+}
+//// android/content/pm/PackagePartitions.java
+package android.content.pm;
+import java.io.File;
+import java.io.IOException;
+/** SystemPartition as in framework.jar: folder and queried file are both canonicalized. */
+public class PackagePartitions {
+    public static class SystemPartition {
+        private final File folder;
+        public SystemPartition(File folder) { this.folder = canonicalize(folder); }
+        public File getFolder() { return folder; }
+        public boolean containsFile(File file) {
+            return android.os.FileUtils.contains(folder.getAbsolutePath(), canonicalize(file).getAbsolutePath());
+        }
+        public boolean containsPath(String path) { return containsFile(new File(path)); }
+    }
+    static File canonicalize(File file) {
+        try { return file.getCanonicalFile(); } catch (IOException e) { return file; }
+    }
+}
+//// android/os/FileUtils.java
+package android.os;
+public class FileUtils {
+    public static boolean contains(String dir, String file) {
+        if (dir.equals(file)) return true;
+        if (!dir.endsWith("/")) dir += "/";
+        return file.startsWith(dir);
+    }
+}
+//// android/util/ArraySet.java
+package android.util;
+public class ArraySet<E> extends java.util.HashSet<E> { }
+//// android/content/pm/parsing/result/ParseInput.java
+package android.content.pm.parsing.result;
+public interface ParseInput { }
+//// android/content/pm/parsing/result/ParseResult.java
+package android.content.pm.parsing.result;
+public interface ParseResult<T> { boolean isError(); T getResult(); }
+//// android/content/pm/parsing/result/ParseTypeImpl.java
+package android.content.pm.parsing.result;
+public class ParseTypeImpl implements ParseInput {
+    public static ParseTypeImpl forDefaultParsing() { return new ParseTypeImpl(); }
+}
+//// com/android/internal/pm/pkg/parsing/ParsingPackageUtils.java
+package com.android.internal.pm.pkg.parsing;
+import android.content.pm.SigningDetails;
+import android.content.pm.parsing.result.*;
+import com.android.internal.pm.parsing.pkg.ParsedPackage;
+public class ParsingPackageUtils {
+    /** Certificate inside the APK file; null: the file cannot be read. */
+    public static SigningDetails inApk;
+    public static int reads;
+    public static ParseResult<SigningDetails> getSigningDetails(ParseInput input, ParsedPackage pkg, boolean skipVerify) {
+        reads++;
+        return new ParseResult<SigningDetails>() {
+            public boolean isError() { return inApk == null; }
+            public SigningDetails getResult() { return inApk; }
+        };
+    }
+}
+//// com/android/server/pm/pkg/AndroidPackage.java
+package com.android.server.pm.pkg;
+import android.content.pm.SigningDetails;
+public interface AndroidPackage {
+    String getPackageName();
+    String getPath();
+    SigningDetails getSigningDetails();
+    boolean isDirectBootAware();
+}
+//// com/android/internal/pm/parsing/pkg/ParsedPackage.java
+package com.android.internal.pm.parsing.pkg;
+import android.content.pm.SigningDetails;
+public interface ParsedPackage extends com.android.server.pm.pkg.AndroidPackage {
+    ParsedPackage setSystem(boolean v);
+    ParsedPackage setAllComponentsDirectBootAware(boolean v);
+    ParsedPackage setStub(boolean v);
+    ParsedPackage clearProtectedBroadcasts();
+    ParsedPackage setCoreApp(boolean v);
+    ParsedPackage setPersistent(boolean v);
+    ParsedPackage setDefaultToDeviceProtectedStorage(boolean v);
+    ParsedPackage setDirectBootAware(boolean v);
+    ParsedPackage capPermissionPriorities();
+    ParsedPackage markNotActivitiesAsNotExportedIfSingleUser();
+    ParsedPackage setApex(boolean v);
+    ParsedPackage setPrivileged(boolean v);
+    ParsedPackage setOem(boolean v);
+    ParsedPackage setVendor(boolean v);
+    ParsedPackage setProduct(boolean v);
+    ParsedPackage setSystemExt(boolean v);
+    ParsedPackage setOdm(boolean v);
+    ParsedPackage setSigningDetails(SigningDetails v);
+    ParsedPackage setSignedWithPlatformKey(boolean v);
+    ParsedPackage clearOriginalPackages();
+    ParsedPackage clearAdoptPermissions();
+}
+//// com/android/server/pm/parsing/library/PackageBackwardCompatibility.java
+package com.android.server.pm.parsing.library;
+public class PackageBackwardCompatibility {
+    public static void modifySharedLibraries(com.android.internal.pm.parsing.pkg.ParsedPackage p, boolean system, boolean updated) { }
+}
+//// com/android/server/pm/PackageManagerException.java
+package com.android.server.pm;
+public class PackageManagerException extends RuntimeException {
+    public final int error;
+    public PackageManagerException(int error, String message) { super(message); this.error = error; }
+}
+//// com/android/server/pm/PackageManagerService.java
+package com.android.server.pm;
+public class PackageManagerService {
+    public static final java.util.List<android.content.pm.PackagePartitions.SystemPartition> SYSTEM_PARTITIONS =
+            new java.util.ArrayList<>();
+}
+//// com/android/server/pm/PackageSignatures.java
+package com.android.server.pm;
+public class PackageSignatures { public android.content.pm.SigningDetails mSigningDetails; }
+//// com/android/server/pm/PackageSetting.java
+package com.android.server.pm;
+public class PackageSetting {
+    public PackageSignatures signatures = new PackageSignatures();
+    public int changes;
+    public void onChanged$2() { changes++; }
+}

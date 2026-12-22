@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">Quelle récupération est installée ?</string>
+    <string name="k4_reset_unknown">Je ne sais pas</string>
+    <string name="k4_reset_stop">Réinitialisation arrêtée. Vérifiez votre récupération et lisez les instructions ci-dessus.</string>
+    <string name="k4_reset_help">Les Paramètres ne peuvent réinitialiser ce téléphone qu\'avec la récupération Samsung ou K4. En cas de doute, annulez. Sauvegardez vos fichiers hors du téléphone et vérifiez le mot de passe de votre compte Google. Pour effacer définitivement les applications, les paramètres et les fichiers internes, ouvrez manuellement votre récupération.</string>
+    <string name="k4_reset_twrp">TWRP : Wipe → Format Data → tapez yes et confirmez. Swipe to Factory Reset conserve les fichiers internes.</string>
+    <string name="k4_reset_fox">OrangeFox : Menu → Manage Partitions → Data → Format Data → tapez yes et confirmez. Redémarrez dans OrangeFox.</string>
+</resources>

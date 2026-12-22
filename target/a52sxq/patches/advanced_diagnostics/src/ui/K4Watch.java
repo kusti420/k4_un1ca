@@ -40,6 +40,8 @@ public final class K4Watch {
     private static final String FONT = Settings.System.FONT_SCALE;
     private static final String ROTATE = Settings.System.ACCELEROMETER_ROTATION;
     private static final String PEAK = "peak_refresh_rate";
+    // Samsung's Touch sensitivity switch, which puts the touch controller in glove mode.
+    private static final String TOUCH = "auto_adjust_touch";
 
     private final Context context;
     private final K4Network.Sink sink;
@@ -228,6 +230,12 @@ public final class K4Watch {
             read("font_scale", () -> Settings.System.getString(context.getContentResolver(), FONT));
             read("rotation", () -> Settings.System.getString(context.getContentResolver(), ROTATE));
             read("tuning", () -> Settings.System.getString(context.getContentResolver(), PEAK));
+            // The state itself, so a report shows it even when nobody changed it.
+            try {
+                String touch = Settings.System.getString(context.getContentResolver(), TOUCH);
+                emit("touch_sensitivity", "1".equals(touch) ? "on"
+                        : touch == null || "0".equals(touch) ? "off" : UNKNOWN);
+            } catch (RuntimeException | LinkageError e) { emit("touch_sensitivity", UNKNOWN); }
         }
 
         void modes() {
@@ -330,7 +338,7 @@ public final class K4Watch {
                     if (ready()) { settings(); modes(); }
                 }
             };
-            for (String setting : new String[] {FONT, ROTATE, PEAK}) {
+            for (String setting : new String[] {FONT, ROTATE, PEAK, TOUCH}) {
                 attempt(() -> context.getContentResolver().registerContentObserver(
                         Settings.System.getUriFor(setting), false, observer));
             }

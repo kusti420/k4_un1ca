@@ -197,11 +197,11 @@ final class ShoalNotesHost extends FrameLayout {
     }
 
     /**
-     * IchthysNotesIndicator: 24 dp high, the pin (14 dp, tap = the notes page) then one dot per tile page (6 dp, the
+     * IchthysNotesIndicator, in the footer row: the pin (14 dp, tap = the notes page) then one dot per tile page (6 dp, the
      * current one an 18 dp pill; tap = the tiles), 6 dp apart, centred; the active mark in the accent.
      */
     static final class Indicator extends View {
-        private static final float HEIGHT = 24f, PIN = 14f, DOT = 6f, PILL = 18f, SPACE = 6f;
+        private static final float PIN = 14f, DOT = 6f, PILL = 18f, SPACE = 6f;
         private final ShoalPanelView panel;
         private final float density;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -219,11 +219,8 @@ final class ShoalNotesHost extends FrameLayout {
             setLayoutDirection(LAYOUT_DIRECTION_LTR);       // pin first, then the dots, as drawn
         }
 
-        static int heightPx(float density) {
-            return Math.round(HEIGHT * density);
-        }
-
         void set(int pages, int page, boolean notesOn) {
+            if (this.pages != Math.max(1, pages)) requestLayout();     // the footer row places it by its width
             this.pages = Math.max(1, pages);
             this.page = page;
             this.notesOn = notesOn;
@@ -232,6 +229,10 @@ final class ShoalNotesHost extends FrameLayout {
 
         private float px(float dp) {
             return dp * density;
+        }
+
+        int naturalWidth() {
+            return Math.round(totalWidth());
         }
 
         private float totalWidth() {

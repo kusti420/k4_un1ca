@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 344
+    .line 348
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$7;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onAnimationEnd(Landroid/view/animation/Animation;)V
     .registers 3
 
-    .line 353
+    .line 357
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$7;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmOptions(Lcom/android/systemui/recents/slim/SlimCardView;)Landroid/widget/LinearLayout;
@@ -57,20 +57,20 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 354
+    .line 358
     return-void
 .end method
 
 .method public onAnimationRepeat(Landroid/view/animation/Animation;)V
     .registers 2
 
-    .line 349
+    .line 353
     return-void
 .end method
 
 .method public onAnimationStart(Landroid/view/animation/Animation;)V
     .registers 2
 
-    .line 346
+    .line 350
     return-void
 .end method

@@ -56,6 +56,25 @@ class ContentResolver {
     void registerContentObserver(String k,boolean b,ContentObserver o){registered.put(k,o);}
     void unregisterContentObserver(ContentObserver o){registered.values().removeIf(x->x==o);}
 }
+class ShoalUser {
+    static final String[] NONE={};
+    static class Watch {    // the controller's one foreground user; user-settings.py covers the switch
+        ContentResolver cr; final Context base; final String[] keys; ContentObserver observer;
+        Watch(Context base,Handler h,Runnable changed,String[] secure,String[] system){
+            this.base=base;keys=system;observer=null;this.changed=changed;this.handler=h;
+        }
+        final Runnable changed; final Handler handler;
+        boolean bind(){
+            if(observer!=null)return false;
+            cr=base.getContentResolver();
+            observer=new ContentObserver(handler){public void onChange(boolean self){if(this==observer)changed.run();}};
+            for(String k:keys)cr.registerContentObserver(k,false,observer);
+            return true;
+        }
+        void close(){if(observer!=null)cr.unregisterContentObserver(observer);observer=null;}
+        boolean current(){return true;}
+    }
+}
 class Settings {
     static class Secure extends System {}
 

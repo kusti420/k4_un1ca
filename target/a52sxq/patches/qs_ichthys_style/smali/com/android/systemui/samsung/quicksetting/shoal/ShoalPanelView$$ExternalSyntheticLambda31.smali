@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda31;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$G-eC9E4kE95l7siPMKAz5B03XSM(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$watchNotesPref$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
 
     return-void
 .end method

@@ -16,7 +16,9 @@ import android.os.PowerManager;
 import android.os.SemSystemProperties;
 import android.provider.Settings;
 import android.telephony.SubscriptionManager;
+import android.telephony.PreciseDataConnectionState;
 import android.telephony.TelephonyCallback;
+import android.telephony.data.ApnSetting;
 import android.telephony.TelephonyManager;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -88,14 +90,46 @@ public final class K4Network {
         @Override public void onUserMobileDataStateChanged(boolean enabled) {
             if (owner != null) owner.policyChanged(this,enabled);
         }
+        DataCause cause;
         boolean remove() {
             owner = null;
+            if (cause != null) {
+                try { manager.unregisterTelephonyCallback(cause); }
+                catch (RuntimeException unavailable) { android.util.Log.w("K4Network","Data cause cleanup failed"); }
+                cause = null;
+            }
             try {
                 manager.unregisterTelephonyCallback(this);
                 return true;
             } catch (RuntimeException unavailable) {
                 android.util.Log.w("K4Network","Data policy cleanup failed");
                 return false;
+            }
+        }
+    }
+
+    /**
+     * Android's fail cause for the internet connection of the default data subscription. Only the state, the cause
+     * number and the APN type bits are read: never the APN, its credentials or an address. The kernel log
+     * (rmnet_dfc lines) is closed to SystemUI; a bug report taken by the tester carries it.
+     */
+    private static final class DataCause extends TelephonyCallback
+            implements TelephonyCallback.PreciseDataConnectionStateListener {
+        final DataPolicy bound;
+
+        DataCause(DataPolicy bound) {
+            this.bound = bound;
+        }
+        @Override public void onPreciseDataConnectionStateChanged(PreciseDataConnectionState state) {
+            Session owner = bound.owner;
+            // A queued callback may survive unregister.
+            if (owner == null || owner.policy != bound) return;
+            ApnSetting apn = state.getApnSetting();
+            if (apn == null || (apn.getApnTypeBitmask() & ApnSetting.TYPE_DEFAULT) != ApnSetting.TYPE_DEFAULT) return;
+            int code = state.getLastCauseCode();
+            if (state.getState() == TelephonyManager.DATA_CONNECTED) owner.cause("ok");
+            else if (state.getState() == TelephonyManager.DATA_DISCONNECTED && code > 0 && code <= 999999) {
+                owner.cause("cause_" + code);
             }
         }
     }
@@ -195,6 +229,8 @@ public final class K4Network {
                 if (airplaneChanged || (simDirty && singleSub < 0) || callGap) send("call_window",UNKNOWN);
                 else if (darkWifi != null) send("call_window",darkWifi);
             }
+            if (darkCause != null) send("data_cause",darkCause);
+            darkCause = null;
             darkWifi = null;
             callGap = false;
             boolean standbyLoss = wifiPending;
@@ -406,9 +442,12 @@ public final class K4Network {
                 simState("sim","present".equals(a) || "present".equals(b) ? "present" :
                         "absent".equals(a) && (slots == 1 || "absent".equals(b)) ? "absent" : UNKNOWN,waking);
                 bindPolicy(tm,currentDefault);
+                sims.bind(tm,slots);
                 send("data",null);
             } catch (RuntimeException unavailable) { missingSim(); }
         }
+
+        final K4Sims sims = new K4Sims(context, this::change);
 
         void missingSim() {
             if (singleSub >= 0) send("subscriptions",UNKNOWN);
@@ -427,6 +466,16 @@ public final class K4Network {
         DataPolicy policy;
         boolean policyCleanupFailed;
 
+        String lastCause, darkCause;
+
+        // "ok" only ends an earlier failure. While dark, the latest failure waits for the next wake.
+        void cause(String value) {
+            if (!live() || value.equals(lastCause) || (lastCause == null && "ok".equals(value))) return;
+            lastCause = value;
+            if (interactive) send("data_cause",value);
+            else if (!"ok".equals(value)) darkCause = value;
+        }
+
         void retirePolicy() {
             DataPolicy old = policy;
             policy = null;
@@ -443,6 +492,8 @@ public final class K4Network {
             if (sub < 0 || sub == Integer.MAX_VALUE || policyCleanupFailed
                     || (policy != null && policy.sub == sub)) return;
             retirePolicy();
+            // Another subscription's failure: keep "ok" able to end it, but do not treat the same cause as a repeat.
+            if (lastCause != null && !"ok".equals(lastCause)) lastCause = "";
             if (policyCleanupFailed) return;
             try {
                 TelephonyManager bound = tm.createForSubscriptionId(sub);
@@ -450,6 +501,14 @@ public final class K4Network {
                 DataPolicy next = new DataPolicy(bound,sub,this);
                 policy = next;
                 bound.registerTelephonyCallback(context.getMainExecutor(),next);
+                // Separate callback: a build that refuses precise state keeps the data policy.
+                try {
+                    DataCause cause = new DataCause(next);
+                    bound.registerTelephonyCallback(context.getMainExecutor(),cause);
+                    next.cause = cause;
+                } catch (RuntimeException unavailable) {
+                    android.util.Log.w("K4Network","Data cause unavailable");
+                }
             } catch (RuntimeException unavailable) {
                 retirePolicy();
                 android.util.Log.w("K4Network","Data policy unavailable");
@@ -461,6 +520,8 @@ public final class K4Network {
             if (!live() || policy != source) return;
             policySub = source.sub;
             dataPolicy = enabled ? 1 : -1;
+            // The user's switch. Without it a loss on a dual SIM phone can be a manual toggle.
+            change("data_on",flag(enabled));
             if (!enabled) dataPending = false;
             if (interactive && !enabled && "disconnected".equals(latest.get("data"))) sim();
             else if (interactive) send("data",null);
@@ -548,6 +609,7 @@ public final class K4Network {
 
         void close() {
             retirePolicy();
+            sims.close();
             for (Runnable action : cleanup) {
                 try { action.run(); }
                 catch (RuntimeException | LinkageError unavailable) {

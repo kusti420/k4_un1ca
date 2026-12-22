@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">Sistem ayarları</string>
+    <string name="sec_ext_kernel_err_battery">Batareyanı ən azı %d%% doldurun və ya şarj cihazını qoşun, sonra yenidən cəhd edin. Heç nə dəyişdirilmədi.</string>
 </resources>

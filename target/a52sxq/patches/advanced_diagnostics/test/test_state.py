@@ -86,22 +86,35 @@ STUBS = {
                 new RunningServiceInfo("PRIVATE@example.com",10004,1));
         }
         public java.util.List<ApplicationExitInfo> getHistoricalProcessExitReasons(String pkg,int pid,int n) {
-            if(n!=32||pid!=0) throw new AssertionError();
+            if(pid!=0) throw new AssertionError();
             if(pkg.equals("com.sec.android.app.camera")) throw new SecurityException("PRIVATE");
             if(pkg.equals("com.sec.android.app.launcher")) return java.util.List.of();
             if(pkg.equals("com.android.settings"))
-                return java.util.Collections.nCopies(64,new ApplicationExitInfo(3));
+{
+                java.util.List<ApplicationExitInfo> all=new java.util.ArrayList<>(java.util.Collections.nCopies(40,
+                    new ApplicationExitInfo(4,pkg+":remote")));
+                all.addAll(java.util.Collections.nCopies(64,new ApplicationExitInfo(3,pkg)));
+                return n>0&&n<all.size() ? all.subList(0,n) : all;
+            }
             if(!pkg.equals("com.android.systemui")) throw new AssertionError(pkg);
-            return java.util.Arrays.asList(new ApplicationExitInfo(0),new ApplicationExitInfo(1),
-                new ApplicationExitInfo(2),new ApplicationExitInfo(4),new ApplicationExitInfo(123456789));
+            return java.util.Arrays.asList(new ApplicationExitInfo(4,pkg+":edgelighting"),
+                new ApplicationExitInfo(1,pkg+":PRIVATE@example.com"),
+                new ApplicationExitInfo(0,pkg),new ApplicationExitInfo(1,pkg),
+                new ApplicationExitInfo(2,pkg),new ApplicationExitInfo(4,pkg),new ApplicationExitInfo(123456789,pkg));
         }''',
     'android.app.ApplicationExitInfo': '''
         public static final int REASON_CRASH=1, REASON_CRASH_NATIVE=2, REASON_ANR=3, REASON_LOW_MEMORY=4;
         private final int reason;
-        ApplicationExitInfo(int reason){this.reason=reason;}
+        private final String process;
+        ApplicationExitInfo(int reason,String process){this.reason=reason;this.process=process;}
+        public String getProcessName(){return process;}
         public int getReason(){return reason;}
         public long getTimestamp(){return reason==4 ? 123456789L : 1704067259999L;}
         public String getDescription(){throw new AssertionError("PRIVATE");}''',
+    'android.content.res.Resources': '''
+        public static Resources getSystem(){return new Resources();}
+        public int getIdentifier(String name,String type,String pkg){return 1;}
+        public int getInteger(int id){return 16;}''',
 }
 PACKAGE = 'com.samsung.android.settings.extended.ui'
 HARNESS = r'''
@@ -151,6 +164,9 @@ public class Snapshot {
             "goodlock_lockstar=installed_activity_unknown","goodlock_goodlock=installed_activity_unknown",
             "goodlock_navstar=not_visible","systemui_exits=crash@"+t+",native@"+t+",low_memory@unavailable",
             "camera_exits=unavailable","launcher_exits=none_returned",
+            "launcher_helper_exits=none_returned","camera_helper_exits=unavailable",
+            "systemui_helper_exits=edgelighting:low_memory@unavailable,other:crash@"+t,
+            "settings_helper_exits="+String.join(",",java.util.Collections.nCopies(32,"remote:low_memory@unavailable")),
             "settings_exits_window=at_limit","systemui_exits_window=below_limit",
             "settings_exits="+String.join(",",java.util.Collections.nCopies(32,"anr@"+t)));
         assert android.system.Os.calls==0 : "valid proc should win";
@@ -196,7 +212,7 @@ def test_state():
             (root / f'{name}.java').write_text(f'package {package}; public class {name} {{ {body} }}')
         (root / 'Snapshot.java').write_text(f'package {PACKAGE};\n{HARNESS}')
         run(['javac', '-J-XX:ActiveProcessorCount=1', '--release', '11', '-d', temp,
-             source, *root.glob('*.java')], cwd=root, check=True)
+             source, *source.parent.glob('K4Exits.java'), *root.glob('*.java')], cwd=root, check=True)
         run(['java', '-XX:ActiveProcessorCount=1', '-ea', '-cp', temp, PACKAGE+'.Snapshot'],
             cwd=root, check=True)
 

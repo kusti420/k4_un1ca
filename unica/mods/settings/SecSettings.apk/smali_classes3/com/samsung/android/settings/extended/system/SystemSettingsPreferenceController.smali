@@ -15,11 +15,36 @@
 
 # virtual methods
 .method public getAvailabilityStatus()I
-    .locals 0
+    .locals 3
 
-    const/4 p0, 0x0
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    return p0
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-nez v1, :sec_ext_shown
+
+    new-instance v1, Lcom/samsung/android/settings/extended/ui/ForceMaxRefreshRatePreferenceController;
+
+    const-string v2, "sec_ext_max_refresh_rate"
+
+    invoke-direct {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/ForceMaxRefreshRatePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Lcom/samsung/android/settings/extended/ui/ForceMaxRefreshRatePreferenceController;->getAvailabilityStatus()I
+
+    move-result v1
+
+    if-eqz v1, :sec_ext_shown
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :sec_ext_shown
+    const/4 v0, 0x0
+
+    return v0
 .end method
 
 .method public bridge synthetic getBackgroundWorkerClass()Ljava/lang/Class;

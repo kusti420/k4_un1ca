@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 377
+    .line 381
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->val$action:Ljava/lang/Runnable;
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
@@ -58,27 +58,27 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 381
+    .line 385
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->val$action:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_10
 
-    .line 382
+    .line 386
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->hideOptions(Z)V
 
-    .line 383
+    .line 387
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     goto :goto_16
 
-    .line 385
+    .line 389
     :cond_10
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -88,15 +88,15 @@
     :try_end_16
     .catchall {:try_start_0 .. :try_end_16} :catchall_17
 
-    .line 389
+    .line 393
     :goto_16
     goto :goto_21
 
-    .line 387
+    .line 391
     :catchall_17
     move-exception p1
 
-    .line 388
+    .line 392
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$8;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -105,7 +105,7 @@
 
     invoke-interface {v0, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 390
+    .line 394
     :goto_21
     return-void
 .end method

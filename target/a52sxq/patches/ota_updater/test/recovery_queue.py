@@ -11,6 +11,9 @@ import tempfile
 
 here = Path(__file__).resolve().parent
 ota = (here.parent / "src/com/android/systemupdater/Ota.java").read_text()
+# the shared battery rule, as a nested class of the fixture
+power = (here.parent / "src/com/android/systemupdater/InstallPower.java").read_text()
+power = power[power.index("public final class"):].replace("public final class", "static final class")
 methods = ota[ota.index("    private static String script()"):ota.rindex("}")]
 kernel = here.parents[4] / "unica/mods/settings/src/com/samsung/android/settings/extended/kernel/KernelModel.java"
 
@@ -28,6 +31,7 @@ class QueueTest {
     static final Path STORE = Path.of("preferences");
     static String mode;
     static class Meta { String version="9.3.195", sha256="old"; }
+    /*POWER*/
     static class Settings {
         static class Global {
             static String BOOT_COUNT = "boot_count";
@@ -38,7 +42,7 @@ class QueueTest {
         }
     }
     static class UserHandle { static String getUserHandleForUid(int uid){return "owner";} }
-    static class AndroidProcess { static String myUserHandle(){return mode.equals("secondary") ? "profile" : "owner";} }
+    static class AndroidProcess { static String myUserHandle(){return mode.startsWith("secondary") ? "profile" : "owner";} }
     static class Context {
         Object getContentResolver() { return this; }
         <T> T getSystemService(Class<T> cls) {
@@ -62,7 +66,7 @@ class QueueTest {
     }
     static void publish(Path path, Path staged) throws IOException {
         Files.createLink(path, staged);
-        if (mode.startsWith("power-")) Files.createFile(Path.of("published"));
+        if (mode.startsWith("power-") && !Files.exists(Path.of("published"))) Files.createFile(Path.of("published"));
     }
     static class PowerManager {
         void reboot(String target) {
@@ -115,6 +119,8 @@ class QueueTest {
     static String currentVersion(){return System.getProperty("running","9.3.193");}
     static int compare(String a,String b){return a.compareTo(b);}
     static boolean readyFor(Context c,Meta m){return ZIP.isFile();}
+    enum Reason { QUEUED, OTHER }
+    static class Failure extends IOException { Failure(String detail, Reason reason) { super(detail); } }
     public static void main(String[] args) throws Exception {
         mode=args[0];
         if(mode.equals("cleanup") || mode.equals("secondary") || mode.equals("missing")) cleanup(new Context());
@@ -141,7 +147,7 @@ with tempfile.TemporaryDirectory() as d:
     methods = methods.replace("android.system.Os.", "Ownership.").replace("android.system.ErrnoException", "Ownership.ErrnoException")
     assert methods.count("Files.createLink(") == 1
     methods = methods.replace("Files.createLink(", "publish(")
-    source.write_text(fixture + methods.replace("android.os.Process.", "AndroidProcess.") + "}\n"
+    source.write_text(fixture.replace("/*POWER*/", power) + methods.replace("android.os.Process.", "AndroidProcess.") + "}\n"
                       + (here / "Ownership.java").read_text())
     log = root / "Log.java"
     log.write_text("package android.util; public class Log { public static void w(String a,String b,Throwable c){} }")
@@ -268,6 +274,12 @@ with tempfile.TemporaryDirectory() as d:
     run(case, "cleanup", boot=2, running="9.3.195")
     assert not (case/"data/update.zip").exists() and not part.exists() and not queue.exists()
 
+    case, queue = test("secondary-install")
+    run(case, "secondary-install", 1)
+    assert not queue.exists() and not (case/"cache/k4-update-script").exists(), "a second user queued an install"
+    assert not (case/"preferences").exists()
+    print("PASS a second user cannot queue an install")
+
     # Owner cached metadata can be obsolete while a different user has downloaded a newer build.
     for suffix in ("secondary", "unknown"):
         for retained in ({"zip"}, {"part"}, {"zip", "part"}):
@@ -366,6 +378,45 @@ with tempfile.TemporaryDirectory() as d:
     assert "Could not clear" in run(case,"refuse-persistent",1)
     assert not queue.exists() and not (case/"cache/k4-update-script").exists()
     print("PASS persistent cleanup failure is surfaced without leaving queued work")
+
+    # K4 recovery reads only /cache/recovery/command, TWRP only the script: the same job in both forms.
+    case, queue = test("both-queued")
+    command = case/"cache/command"
+    run(case,"install",72)
+    assert command.read_text() == f"--update_package={case.resolve()}/data/update.zip\n", "no job for K4 recovery"
+    assert command.samefile(case/"cache/k4-update-command")
+    command.unlink()  # K4 recovery consumed its file; the script is left
+    run(case,"cleanup",boot=2,running="9.3.195")
+    assert not queue.exists() and not command.exists(), "a script for TWRP stayed after K4 recovery installed"
+    # Android's sweep after a boot: everything in /cache/recovery except "command" goes, the receipts too.
+    case, queue = test("both-swept")
+    run(case,"install",72)
+    for swept in (queue, case/"cache/k4-update-script", case/"cache/k4-update-command"):
+        swept.unlink()
+    run(case,"cleanup",boot=2,running="9.3.193")
+    assert not (case/"cache/command").exists(), "a stale command would install at some later recovery boot"
+    case, queue = test("both-twrp")
+    command = case/"cache/command"
+    run(case,"install",72)
+    queue.unlink()  # TWRP consumed the script
+    run(case,"cleanup",boot=2,running="9.3.195")
+    assert not command.exists() and not (case/"cache/k4-update-command").exists(), "a command for K4 recovery stayed"
+    case, queue = test("both-foreign")
+    command = case/"cache/command"
+    command.write_text("--wipe_cache\n")
+    assert "Another recovery" in run(case,"install",1)
+    assert command.read_text() == "--wipe_cache\n" and not queue.exists() and "installing=" not in (
+        (case/"preferences").read_text() if (case/"preferences").exists() else "")
+    case, queue = test("both-half")
+    command = case/"cache/command"
+    run(case,"install",72)
+    command.unlink()  # died between the two names
+    run(case,"install",72)
+    assert command.samefile(case/"cache/k4-update-command") and queue.samefile(case/"cache/k4-update-script")
+    case, queue = test("both-refused")
+    run(case,"refuse-transient",1)
+    assert not queue.exists() and not (case/"cache/command").exists(), "a refused restart left a job"
+    print("PASS both recoveries: one job each, consumed once, foreign kept, half publication, refused restart")
 
     failures = []
     for mode in ("power-low", "power-29", "power-missing", "power-commit", "power-publish",

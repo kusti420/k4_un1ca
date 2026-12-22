@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">システム設定</string>
+    <string name="sec_ext_kernel_err_battery">バッテリーを%d%%以上充電するか、充電器を接続してから、もう一度お試しください。何も変更されていません。</string>
 </resources>

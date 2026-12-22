@@ -51,6 +51,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -185,7 +186,11 @@ final class WifiHandoff {
         List<Integer> ids = new ArrayList<>();
         List<Integer> types = new ArrayList<>();
         List<Boolean> enabled = new ArrayList<>();
+        HashSet<Integer> manualOnly = new HashSet<>();
         for (WifiConfiguration w : configs) {
+            if (!w.allowAutojoin) {
+                manualOnly.add(w.networkId);
+            }
             ids.add(w.networkId);
             types.add(securityType(w));
             enabled.add(w.getNetworkSelectionStatus().getNetworkSelectionDisableReason()
@@ -196,9 +201,12 @@ final class WifiHandoff {
                 WifiSecurity.merge(configs, ids, types, enabled);
         List<WifiSecurity.Merge<WifiConfiguration>> ordered = new ArrayList<>();
         for (WifiSecurity.Merge<WifiConfiguration> g : merged) {
+            // Abyss reconnects on each Wi-Fi request, so a network with Auto reconnect off
+            // (on any security copy) stays out, except the current one: the user picked it,
+            // and dropping it would move them to mobile data.
             if (g.first.networkId == currentId) {
                 ordered.add(0, g);
-            } else {
+            } else if (!manualOnly.contains(g.first.networkId)) {
                 ordered.add(g);
             }
         }

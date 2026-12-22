@@ -25,7 +25,7 @@
 .method static constructor <clinit>()V
     .registers 19
 
-    .line 37
+    .line 38
     const-string v4, "1"
 
     const-string v5, "0"
@@ -246,24 +246,24 @@
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 3
 
-    .line 56
+    .line 57
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/TogglePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 57
+    .line 58
     invoke-static {p2}, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->rowOf(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
-    .line 58
+    .line 59
     return-void
 .end method
 
 .method static checked([Ljava/lang/String;Ljava/lang/String;)Z
     .registers 5
 
-    .line 87
+    .line 90
     if-eqz p1, :cond_3
 
     goto :goto_6
@@ -273,7 +273,7 @@
 
     aget-object p1, p0, p1
 
-    .line 89
+    .line 92
     :goto_6
     const/4 v0, 0x1
 
@@ -297,7 +297,7 @@
 
     return p0
 
-    .line 90
+    .line 93
     :cond_18
     const-string p0, "0"
 
@@ -317,7 +317,7 @@
 .method private read()Ljava/lang/String;
     .registers 6
 
-    .line 73
+    .line 76
     const/4 v0, 0x0
 
     :try_start_1
@@ -331,12 +331,12 @@
 
     move-result v1
 
-    .line 74
+    .line 77
     const/4 v3, 0x2
 
     if-ne v1, v3, :cond_20
 
-    .line 75
+    .line 78
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v1, v1, v3
@@ -345,7 +345,7 @@
 
     move-result-object v1
 
-    .line 76
+    .line 79
     if-eqz v1, :cond_1f
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
@@ -363,7 +363,7 @@
     :goto_1f
     return-object v0
 
-    .line 78
+    .line 81
     :cond_20
     iget-object v4, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->mContext:Landroid/content/Context;
 
@@ -371,7 +371,7 @@
 
     move-result-object v4
 
-    .line 79
+    .line 82
     if-ne v1, v2, :cond_31
 
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
@@ -384,7 +384,7 @@
 
     goto :goto_39
 
-    .line 80
+    .line 83
     :cond_31
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
@@ -396,22 +396,22 @@
     :try_end_39
     .catchall {:try_start_1 .. :try_end_39} :catchall_3a
 
-    .line 79
+    .line 82
     :goto_39
     return-object v0
 
-    .line 81
+    .line 84
     :catchall_3a
     move-exception v1
 
-    .line 82
+    .line 85
     return-object v0
 .end method
 
 .method static rowOf(Ljava/lang/String;)[Ljava/lang/String;
     .registers 7
 
-    .line 61
+    .line 62
     sget-object v0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->ROWS:[[Ljava/lang/String;
 
     array-length v1, v0
@@ -440,7 +440,7 @@
 
     goto :goto_5
 
-    .line 62
+    .line 63
     :cond_15
     const/4 p0, 0x0
 
@@ -450,28 +450,56 @@
 
 # virtual methods
 .method public getAvailabilityStatus()I
-    .registers 2
+    .registers 3
 
-    .line 67
+    .line 68
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
-    if-eqz v0, :cond_6
+    if-nez v0, :cond_6
 
-    const/4 v0, 0x0
-
-    goto :goto_7
-
-    :cond_6
     const/4 v0, 0x3
 
-    :goto_7
+    return v0
+
+    .line 70
+    :cond_6
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
+
+    const/4 v1, 0x1
+
+    aget-object v0, v0, v1
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_1c
+
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1c
+
+    const/4 v0, 0x4
+
+    goto :goto_1d
+
+    :cond_1c
+    const/4 v0, 0x0
+
+    :goto_1d
     return v0
 .end method
 
 .method public isChecked()Z
     .registers 3
 
-    .line 95
+    .line 98
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     if-eqz v0, :cond_12
@@ -502,7 +530,7 @@
 .method public setChecked(Z)Z
     .registers 8
 
-    .line 100
+    .line 103
     const-string v0, "ShoalQsOption"
 
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
@@ -513,7 +541,7 @@
 
     return v2
 
-    .line 101
+    .line 104
     :cond_8
     if-eqz p1, :cond_10
 
@@ -532,7 +560,7 @@
 
     aget-object p1, p1, v1
 
-    .line 103
+    .line 106
     :goto_15
     const/4 v1, 0x2
 
@@ -547,28 +575,40 @@
 
     move-result v3
 
-    .line 104
-    if-eq v3, v4, :cond_61
+    .line 107
+    if-eq v3, v4, :cond_6a
 
     if-nez v3, :cond_24
 
-    goto :goto_61
+    goto :goto_6a
 
-    .line 112
+    .line 115
     :cond_24
     if-eq v3, v1, :cond_27
 
     return v2
 
-    .line 113
+    .line 116
     :cond_27
+    iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->mContext:Landroid/content/Context;
+
+    invoke-static {v3}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_30
+
+    return v2
+
+    .line 117
+    :cond_30
     iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v3, v3, v1
 
     invoke-static {v3, p1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 115
+    .line 119
     iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v3, v3, v1
@@ -580,19 +620,19 @@
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
-    :try_end_3a
-    .catchall {:try_start_16 .. :try_end_3a} :catchall_88
+    :try_end_43
+    .catchall {:try_start_16 .. :try_end_43} :catchall_91
 
-    if-nez p1, :cond_3d
+    if-nez p1, :cond_46
 
     return v2
 
-    .line 119
-    :cond_3d
+    .line 123
+    :cond_46
     nop
 
-    .line 123
-    :try_start_3e
+    .line 127
+    :try_start_47
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->mContext:Landroid/content/Context;
 
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -601,7 +641,7 @@
 
     const-string v1, "k4_qs_style_restart"
 
-    .line 124
+    .line 128
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -610,51 +650,51 @@
 
     move-result-object v2
 
-    .line 123
+    .line 127
     invoke-static {p1, v1, v2}, Landroid/provider/Settings$Global;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result p1
 
-    if-nez p1, :cond_59
+    if-nez p1, :cond_62
 
-    .line 125
+    .line 129
     const-string p1, "SystemUI restart signal rejected"
 
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_59
-    .catchall {:try_start_3e .. :try_end_59} :catchall_5a
+    :try_end_62
+    .catchall {:try_start_47 .. :try_end_62} :catchall_63
 
-    .line 129
-    :cond_59
-    goto :goto_60
+    .line 133
+    :cond_62
+    goto :goto_69
 
-    .line 127
-    :catchall_5a
+    .line 131
+    :catchall_63
     move-exception p1
 
-    .line 128
+    .line 132
     const-string v1, "could not signal SystemUI"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 130
-    :goto_60
+    .line 134
+    :goto_69
     return v4
 
-    .line 105
-    :cond_61
-    :goto_61
-    :try_start_61
+    .line 108
+    :cond_6a
+    :goto_6a
+    :try_start_6a
     iget-object v5, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->mContext:Landroid/content/Context;
 
     invoke-virtual {v5}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v5
 
-    .line 106
-    if-ne v3, v4, :cond_72
+    .line 109
+    if-ne v3, v4, :cond_7b
 
-    .line 107
+    .line 110
     iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v3, v3, v1
@@ -663,10 +703,10 @@
 
     move-result v3
 
-    goto :goto_7a
+    goto :goto_83
 
-    .line 108
-    :cond_72
+    .line 111
+    :cond_7b
     iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v3, v3, v1
@@ -675,9 +715,9 @@
 
     move-result v3
 
-    .line 110
-    :goto_7a
-    if-eqz v3, :cond_87
+    .line 113
+    :goto_83
+    if-eqz v3, :cond_90
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->read()Ljava/lang/String;
 
@@ -686,21 +726,21 @@
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
-    :try_end_84
-    .catchall {:try_start_61 .. :try_end_84} :catchall_88
+    :try_end_8d
+    .catchall {:try_start_6a .. :try_end_8d} :catchall_91
 
-    if-eqz p1, :cond_87
+    if-eqz p1, :cond_90
 
     move v2, v4
 
-    :cond_87
+    :cond_90
     return v2
 
-    .line 116
-    :catchall_88
+    .line 120
+    :catchall_91
     move-exception p1
 
-    .line 117
+    .line 121
     iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/ShoalQsOptionController;->row:[Ljava/lang/String;
 
     aget-object v1, v3, v1
@@ -725,6 +765,6 @@
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 118
+    .line 122
     return v2
 .end method

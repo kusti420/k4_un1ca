@@ -78,15 +78,26 @@ public class Settings {public static class Global {
 public class DropBoxManager {
  public int reads;
  public boolean denied;
+ // What system_server writes on one boot: SYSTEM_BOOT, then the previous console under a suffixed tag.
+ public final long now=System.currentTimeMillis();
+ public final java.util.List<Object[]> rows=new java.util.ArrayList<>(java.util.Arrays.asList(
+   new Object[]{"SYSTEM_BOOT",now-50000,"Build: x\\n"},
+   new Object[]{"SYSTEM_LAST_KMSG_20261221_100048_NA",now-49988,"Kernel panic - not syncing: private@example.org"}));
  public Entry getNextEntry(String tag,long t){
-  if(!tag.equals("SYSTEM_LAST_KMSG"))throw new AssertionError();
-  reads++;
-  if(denied)throw new SecurityException();
-  return new Entry();
+  if(denied){reads++;throw new SecurityException();}
+  for(Object[] r:rows) if((tag==null||tag.equals(r[0])) && (Long)r[1]>t){
+   if(((String)r[0]).startsWith("SYSTEM_LAST_KMSG"))reads++;
+   return new Entry((String)r[0],(Long)r[1],(String)r[2]);
+  }
+  return null;
  }
  public static class Entry implements AutoCloseable {
+  private final String tag,text; private final long time;
+  Entry(String tag,long time,String text){this.tag=tag;this.time=time;this.text=text;}
+  public String getTag(){return tag;}
+  public long getTimeMillis(){return time;}
   public java.io.InputStream getInputStream(){
-   return new java.io.ByteArrayInputStream("Kernel panic - not syncing: private@example.org".getBytes());
+   return new java.io.ByteArrayInputStream(text.getBytes());
   }
   public void close(){}
  }
@@ -238,30 +249,31 @@ public class ReceiverTest {
    {"ja-JP","予期しない再起動","予期しない再起動","診断レポートを保存しますか？"},
    {"ru-RU","Неожиданные перезагрузки","Неожиданная перезагрузка","Сохранить диагностический отчёт?"},
    {"tr-TR","Beklenmeyen yeniden başlatmalar","Beklenmeyen yeniden başlatma","Tanılama raporu kaydedilsin mi?"},
-   {"fr-FR","Unexpected restarts","Unexpected restart","Save a diagnostic report?"},
+   {"fr-FR","Redémarrages inattendus","Redémarrage inattendu","Enregistrer un rapport de diagnostic ?"},
+   {"it-IT","Unexpected restarts","Unexpected restart","Save a diagnostic report?"},
   }){
    Context local=new Context();
    local.locale=java.util.Locale.forLanguageTag(row[0]);
    K4Boot.enable(local,true);
    r.onReceive(local,i);
    r.onReceive(local,i);
-   assert local.notices.posts==1 && local.drop.reads==0;
+   assert local.notices.posts==1 && local.drop.reads==1;
    assert row[1].equals(local.notices.current.name) : row[0];
    assert row[2].equals(local.notices.last.title) : row[0];
    assert row[3].equals(local.notices.last.text) : row[0];
   }
   r.onReceive(c,i);
   r.onReceive(c,i);
-  assert c.notices.posts==1 && c.drop.reads==0;
+  assert c.notices.posts==1 && c.drop.reads==2;
   String s=K4Boot.summary(c);
   assert s.contains("boot_notice=posted") && s.contains("boot_reason=rescueparty");
   assert s.contains("last_log=kernel_panic") && !s.contains("example.org");
   assert s.contains("last_log_source=system_last_kmsg");
-  assert s.contains(":9.3.225") && c.drop.reads==1;
+  assert s.contains(":9.3.225") && c.drop.reads==3;
   Global.boot++;
   SemSystemProperties.reason="reboot,userrequested";
   r.onReceive(c,i);
-  assert c.notices.posts==1 && c.drop.reads==1;
+  assert c.notices.posts==1 && c.drop.reads==4;
   assert K4Boot.summary(c).matches("(?s).*:user,[0-9]+:rescueparty.*");
   Global.boot++;
   c.notices.allowed=false;

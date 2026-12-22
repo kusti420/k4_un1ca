@@ -836,9 +836,9 @@ index fbf68f5..d24ba57 100644
 +
 +    iget-object v0, v0, Lcom/android/server/wm/ActivityTaskManagerService;->mContext:Landroid/content/Context;
 +
-+    iget-object v6, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
++    iget-object v7, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 +
-+    invoke-static {v0, v6}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v0, v7}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v0
 +

@@ -1,7 +1,7 @@
 # The default labels are added by several patches, including post_mods.sh.
 # Keep the translations in separate resource files and never overwrite another patch.
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk" || ABORT "Settings locale decode failed"
-for lang in tr ja ar de ru es; do
+for lang in tr ja ar de ru es fr; do
     labels="values-$lang/a52sxq_labels.xml"
     dest="$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/$labels"
     if [ ! -e "$dest" ]; then

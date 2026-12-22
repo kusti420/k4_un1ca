@@ -3,6 +3,7 @@ package com.samsung.android.settings.extended.ui;
 import android.content.Context;
 import android.os.SemSystemProperties;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.TogglePreferenceController;
 
 /**
@@ -21,6 +22,7 @@ public class RecentsStyleController extends TogglePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4; // DISABLED_FOR_USER
         return 0;   // AVAILABLE
     }
 
@@ -31,6 +33,7 @@ public class RecentsStyleController extends TogglePreferenceController {
 
     @Override
     public boolean setChecked(boolean checked) {
+        if (!OwnerOnly.isOwner(mContext)) return false;
         // off is an explicit value, never "": SystemUI treats anything but "slim" as off (SlimLogic.enabled)
         SemSystemProperties.set(PROP, checked ? ON : OFF);
         return true;

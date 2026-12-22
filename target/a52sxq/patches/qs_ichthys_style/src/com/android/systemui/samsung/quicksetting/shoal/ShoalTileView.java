@@ -219,6 +219,7 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
         setBackground(bg);
         ripple = new RippleDrawable(ColorStateList.valueOf(0), null, rippleMask);
         setForeground(ripple);
+        // (a lower tile is only used where the text fits it as it is: textFits)
         textFit = Math.min(1f, dp(ShoalPanelView.WIDE_HEIGHT - 2 * WIDE_TEXT_INSET)
                 / (sp(ShoalPanelView.WIDE_LABEL_LINE_HEIGHT) + sp(ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT)));
         labelPaint.setTextSize(textFit * sp(ShoalPanelView.WIDE_LABEL_SIZE));
@@ -234,6 +235,15 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
         setClickable(true);
         setLongClickable(true);
         setFocusable(true);
+    }
+
+    /** Whether the two lines of a big tile fit {@code height} px at the current text size, with the usual inset. */
+    static boolean textFits(Context c, int height) {
+        android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        float lines = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
+                ShoalPanelView.WIDE_LABEL_LINE_HEIGHT, dm) + android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_SP, ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT, dm);
+        return lines <= height - 2 * WIDE_TEXT_INSET * dm.density;
     }
 
     private static Typeface sTextFamily;
@@ -384,7 +394,13 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
             Log.w(ShoalQs.TAG, "icon supplier failed", t);
         }
         if (ic == null) ic = s.icon;
-        if (ic == null) {
+        if (ShoalNightGlyph.is(tile.getTileSpec())) {
+            Boolean lit = s.state == STATE_ACTIVE;      // keyed by it: Samsung's Icon need not change with the state
+            if (icon == null || !lit.equals(iconKey)) {
+                setIcon(new ShoalNightGlyph(lit));
+                iconKey = lit;
+            }
+        } else if (ic == null) {
             setIcon(null);
             iconKey = null;
             String spec = nullIconLogged ? null : diagnosticSpec();

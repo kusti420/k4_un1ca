@@ -67,6 +67,12 @@ public final class SettingsTest {
         eq(radius[0] + ".." + radius[radius.length - 1], "0..15", "radius range");
         eq(Arrays.toString(SlimRecentsSettings.choiceValues("recent_panel_gravity")), "[8388611, 8388613]", "Left, Right");
         eq(SlimRecentsSettings.choiceLabel(Locale.ENGLISH, "recent_panel_gravity", 8388611), "Left", "Left");
+        for (String tag : new String[] {"ar", "de", "es", "fr", "ja", "ru", "tr"}) {
+            Locale l = Locale.forLanguageTag(tag);
+            check(!SlimRecentsSettings.chooseColor(l).equals(SlimRecentsSettings.chooseColor(Locale.ENGLISH))
+                    && !SlimRecentsSettings.tryAgain(l).equals(SlimRecentsSettings.tryAgain(Locale.ENGLISH))
+                    && !SlimRecentsSettings.listSummary(l, Arrays.asList("A", "B", "C", "D")).contains("more"), tag + " has its own texts");
+        }
         eq(SlimRecentsSettings.choiceLabel(Locale.ENGLISH, "recent_panel_gravity", 8388613), "Right", "Right");
         eq(SlimRecentsSettings.choiceLabel(Locale.ENGLISH, "recent_panel_expanded_mode", 3), "Disabled (no previews)", "fast mode");
         eq(SlimRecentsSettings.choiceLabel(Locale.ENGLISH, "recent_panel_scale_factor", 117), "117 %", "a value off the list");
@@ -113,7 +119,7 @@ public final class SettingsTest {
                 }
             }
         }
-        eq(SlimRecentsSettings.choiceLabel(Locale.FRENCH, SlimRecentsSettings.GRAVITY, 3), "Left", "fallback");
+        eq(SlimRecentsSettings.choiceLabel(Locale.ITALIAN, SlimRecentsSettings.GRAVITY, 3), "Left", "fallback");
         Locale tr = Locale.forLanguageTag("tr-TR");
         eq(SlimRecentsSettings.choiceLabel(tr, SlimRecentsSettings.SCALE, 117), "%117", "Turkish percent");
         eq(SlimRecentsSettings.listSummary(Locale.JAPAN, Arrays.asList("A", "B", "C", "D")), "A、B、C、他1件", "count");

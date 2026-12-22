@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
-    .registers 1
+.method public final onClick(Landroid/view/View;)V
+    .registers 2
 
     .line 0
     iget-object p0, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda4;->f$0:Lorg/ichthys/abyss/EntryActivity;
 
-    invoke-static {p0}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$TdjilCi1m7-AzVyI_hkRPM_qoTc(Lorg/ichthys/abyss/EntryActivity;)V
+    invoke-static {p0, p1}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$GJKpEj23M_ietuBkYype1vCX7wQ(Lorg/ichthys/abyss/EntryActivity;Landroid/view/View;)V
 
     return-void
 .end method

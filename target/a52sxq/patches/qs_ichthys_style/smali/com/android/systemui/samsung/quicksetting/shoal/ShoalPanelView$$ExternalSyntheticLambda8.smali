@@ -3,36 +3,40 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
+.field public final synthetic f$1:Landroid/animation/ValueAnimator;
+
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
-    .registers 2
+.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/animation/ValueAnimator;)V
+    .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;->f$1:Landroid/animation/ValueAnimator;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .registers 11
+.method public final run()V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    move-object p0, v0
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;->f$1:Landroid/animation/ValueAnimator;
 
-    invoke-virtual/range {p0 .. p9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$showPlayer$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
+    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$setBrightnessMirror$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;)V
 
     return-void
 .end method

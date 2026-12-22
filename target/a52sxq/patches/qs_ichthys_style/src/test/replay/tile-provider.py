@@ -120,8 +120,8 @@ class Trial {
     }
     ShoalQsRow small=new ShoalQsRow();
     class TileBoundary implements Runnable {
-""" + region(panel,'        @Override public void run() {\n            if (!started) return;\n            onTilesChanged();',
-             '    private int hostUser()').replace('ShoalCollapsedRow row = ShoalCollapsed.rowForMotion();',
+""" + region(panel,'        @Override public void run() {\n            if (!started) return;\n            guarded(ShoalPanelView.this::bindUser);\n            onTilesChanged();',
+             '    private int hostUser()').replace('guarded(ShoalPanelView.this::bindUser);', '/* settings rebind: user-settings.py */').replace('ShoalCollapsedRow row = ShoalCollapsed.rowForMotion();',
              'ShoalQsRow row = small;').replace("ShoalQs.livePanel == ShoalPanelView.this", "small.owner == Trial.this") + region(
              panel,'    private void cancelTileRetry()', '    private void retireTiles()') + """
     void dequeue(){

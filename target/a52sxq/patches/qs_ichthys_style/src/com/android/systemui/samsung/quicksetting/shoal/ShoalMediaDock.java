@@ -13,7 +13,6 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
-import android.database.ContentObserver;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -74,7 +73,7 @@ import java.util.concurrent.Executor;
  */
 final class ShoalMediaDock extends LinearLayout {
     // metrics (dp / sp), the reference ShoalMediaDock.kt's
-    static final float HEIGHT = 60f;
+    static final float HEIGHT = ShoalFit.DOCK;
     static final float RADIUS = 22f;
     private static final float CONTENT_PADDING = 8f;
     private static final float CONTENT_SPACING = 10f;
@@ -91,7 +90,7 @@ final class ShoalMediaDock extends LinearLayout {
     static final float DISABLED_ALPHA = 0.4f;
     private static final float PROGRESS_HEIGHT = 2f, PROGRESS_INSET = 22f;
     /** expandVertically / shrinkVertically with the default spring settle in about this long. */
-    private static final long APPEAR_MS = 300L;
+    static final long APPEAR_MS = 300L;
     static final String SETTING_RESERVE = "ichthys_qs_media_dock_reserve";
     static final String SETTING_CUSTOM = "ichthys_qs_media_dock_custom_action";
     /** MediaConstants.SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_PREV / _NEXT. */
@@ -118,7 +117,7 @@ final class ShoalMediaDock extends LinearLayout {
     /** Sessions swiped away; they come back once they play (the pipeline's dismissal lasts until the next play). */
     private final HashSet<MediaSession.Token> dismissed = new HashSet<>();
     private boolean reserve, customButton;
-    private ContentObserver settingsObserver;
+    private ShoalUser.Watch settings;
 
     // progress line
     private float progressFrom, progressTo = Float.NaN, progressShown = Float.NaN;
@@ -168,7 +167,7 @@ final class ShoalMediaDock extends LinearLayout {
         setOrientation(HORIZONTAL);
         setGravity(Gravity.CENTER_VERTICAL);
         int pad = px(CONTENT_PADDING);
-        setPadding(pad, 0, pad, 0);
+        setPadding(pad, 0, pad - px(CONTENT_SPACING / 2), 0);
         ground.setShape(GradientDrawable.RECTANGLE);
         ground.setCornerRadius(px(RADIUS));
         setBackground(ground);
@@ -190,21 +189,19 @@ final class ShoalMediaDock extends LinearLayout {
         texts.addView(title);
         texts.addView(artist);
         LayoutParams tlp = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
-        tlp.leftMargin = tlp.rightMargin = px(CONTENT_SPACING);
+        tlp.leftMargin = px(CONTENT_SPACING);
+        tlp.rightMargin = px(CONTENT_SPACING) - px(CONTENT_SPACING / 2);
         addView(texts, tlp);
 
+        // each circle in a view as tall as the dock that reaches halfway to the next circle: a full touch target
         prev = new GlyphButton(context, panel, density, G_PREV, false);
         playPause = new GlyphButton(context, panel, density, G_PLAY, true);
         next = new GlyphButton(context, panel, density, G_NEXT, false);
         extra = new GlyphButton(context, panel, density, G_NOTE, false);
-        addView(prev, new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON)));
-        LayoutParams plp = new LayoutParams(px(PLAY_BUTTON), px(PLAY_BUTTON));
-        plp.leftMargin = plp.rightMargin = px(CONTENT_SPACING);
-        addView(playPause, plp);
-        addView(next, new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON)));
-        LayoutParams elp = new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON));
-        elp.leftMargin = px(CONTENT_SPACING);
-        addView(extra, elp);
+        for (GlyphButton b : new GlyphButton[] {prev, playPause, next, extra}) {
+            b.setCircle(px(b == playPause ? PLAY_BUTTON : SIDE_BUTTON));
+            addView(b, new LayoutParams(b.circle + 2 * px(CONTENT_SPACING / 2), LayoutParams.MATCH_PARENT));
+        }
         extra.setVisibility(GONE);
         // transport controls keep their order in right-to-left locales, as on the media card
         setLayoutDirection(LAYOUT_DIRECTION_LTR);
@@ -329,11 +326,12 @@ final class ShoalMediaDock extends LinearLayout {
 
     private void readSettings() {
         try {
-            reserve = Settings.Secure.getInt(getContext().getContentResolver(), SETTING_RESERVE, 0) != 0;
-            customButton = Settings.Secure.getInt(getContext().getContentResolver(), SETTING_CUSTOM, 0) != 0;
+            reserve = ShoalUser.secureInt(getContext(), SETTING_RESERVE, 0) != 0;
+            customButton = ShoalUser.secureInt(getContext(), SETTING_CUSTOM, 0) != 0;
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "media dock: settings", t);
         }
+        panel.onMain(panel::syncFit);
     }
 
     // --- sessions --------------------------------------------------------------------------------------------------
@@ -346,23 +344,13 @@ final class ShoalMediaDock extends LinearLayout {
             // the panel builds the dock before its first loadColors(); by the first listen the palette is there
             guarded(this::restyle);
             try {
-                if (settingsObserver == null) {
-                    settingsObserver = new ContentObserver(main) {
-                        @Override
-                        public void onChange(boolean self) {
-                            // A queued notification can outlive a close and the next open.
-                            if (!listening || this != settingsObserver) return;
-                            guarded(() -> {
-                                readSettings();
-                                pick();
-                            });
-                        }
-                    };
-                    getContext().getContentResolver().registerContentObserver(
-                            Settings.Secure.getUriFor(SETTING_RESERVE), false, settingsObserver);
-                    getContext().getContentResolver().registerContentObserver(
-                            Settings.Secure.getUriFor(SETTING_CUSTOM), false, settingsObserver);
+                if (settings == null) {
+                    settings = new ShoalUser.Watch(getContext(), main, () -> guarded(() -> {
+                        readSettings();
+                        pick();
+                    }), new String[]{SETTING_RESERVE, SETTING_CUSTOM}, ShoalUser.NONE);
                 }
+                settings.bind();
             } catch (Throwable t) {
                 Log.w(ShoalQs.TAG, "media dock: settings observer", t);
             }
@@ -377,6 +365,9 @@ final class ShoalMediaDock extends LinearLayout {
                 BroadcastReceiver receiver = new BroadcastReceiver() {
                     @Override public void onReceive(Context context, Intent intent) {
                         if (!listening || this != userSwitch) return;
+                        guarded(() -> {
+                            if (settings != null && settings.bind()) readSettings();
+                        });
                         guarded(ShoalMediaDock.this::refresh);
                     }
                 };
@@ -398,11 +389,7 @@ final class ShoalMediaDock extends LinearLayout {
             userSwitch = null;
             cancelRetry();
             stopSessions();
-            try {
-                if (settingsObserver != null) getContext().getContentResolver().unregisterContentObserver(settingsObserver);
-            } catch (Throwable ignored) {
-            }
-            settingsObserver = null;
+            if (settings != null) settings.close();
             clearMedia();
         }
     }
@@ -453,6 +440,8 @@ final class ShoalMediaDock extends LinearLayout {
         swiping = false;
         setTranslationX(0f);
         present = false;
+        panel.onMain(panel::syncFit);
+        setGrown(1f);
         setVisibility(reserve ? INVISIBLE : GONE);
         art.setBitmap(null);
         title.setText(null);
@@ -798,33 +787,27 @@ final class ShoalMediaDock extends LinearLayout {
         }
         present = on;
         if (appear != null) appear.cancel();
-        ViewGroup.LayoutParams lp = getLayoutParams();
-        int full = px(HEIGHT);
-        if (reserve || lp == null || !isAttachedToWindow() || !isLaidOutOnce()) {
-            // reserve: the place stays; no space animation (nothing below moves)
-            if (lp != null && lp.height != full) {
-                lp.height = full;
-                setLayoutParams(lp);
-            }
+        panel.onMain(panel::syncFit);
+        if (reserve || !isAttachedToWindow() || !isLaidOutOnce() || !panel.onScreen()) {
+            // reserve: the place stays; no space animation (nothing below moves). Closed panel: in place before it shows
+            setGrown(1f);
             setDockAlpha(1f);
             setVisibility(on ? VISIBLE : reserve ? INVISIBLE : GONE);
+            if (!on) art.setBitmap(null);       // as at the end of the fade: a hidden dock holds no cover
             return;
         }
         if (on) {
-            lp.height = 0;
-            setLayoutParams(lp);
+            setGrown(0f);
             setVisibility(VISIBLE);
         }
-        float fromH = on ? 0f : Math.max(getHeight(), 1), toH = on ? full : 0f;
+        float fromG = on ? 0f : grown, toG = on ? 1f : 0f;
         float fromA = on ? 0f : presenceAlpha, toA = on ? 1f : 0f;
         appear = ValueAnimator.ofFloat(0f, 1f);
         appear.setDuration(APPEAR_MS);
         appear.setInterpolator(new DecelerateInterpolator(1.5f));
         appear.addUpdateListener(an -> guarded(() -> {
             float f = (Float) an.getAnimatedValue();
-            ViewGroup.LayoutParams p = getLayoutParams();
-            p.height = Math.round(fromH + (toH - fromH) * f);
-            setLayoutParams(p);
+            setGrown(fromG + (toG - fromG) * f);
             setDockAlpha(fromA + (toA - fromA) * f);
         }));
         appear.addListener(new android.animation.AnimatorListenerAdapter() {
@@ -833,9 +816,7 @@ final class ShoalMediaDock extends LinearLayout {
                 guarded(() -> {
                     if (appear != a) return;
                     appear = null;
-                    ViewGroup.LayoutParams p = getLayoutParams();
-                    p.height = full;
-                    setLayoutParams(p);
+                    setGrown(1f);
                     setDockAlpha(1f);
                     if (!present) {
                         setVisibility(GONE);
@@ -845,6 +826,30 @@ final class ShoalMediaDock extends LinearLayout {
             }
         });
         appear.start();
+    }
+
+    /** The height it has when all there (ShoalFit through the panel), and how much of it is out (0..1). */
+    private int full;
+    private float grown = 1f;
+
+    void setFull(int px) {
+        full = px;
+        setGrown(grown);
+    }
+
+    /** The only writer of the dock's height. */
+    private void setGrown(float g) {
+        grown = g;
+        ViewGroup.LayoutParams lp = getLayoutParams();
+        int h = Math.round((full > 0 ? full : px(HEIGHT)) * g);
+        if (lp == null || lp.height == h) return;
+        lp.height = h;
+        setLayoutParams(lp);
+    }
+
+    /** It has, or is about to have, its place in the panel. */
+    boolean takesRoom() {
+        return present || reserve;
     }
 
     private boolean isLaidOutOnce() {
@@ -1281,8 +1286,11 @@ final class ShoalMediaDock extends LinearLayout {
         private final Path path = new Path();
         private final GradientDrawable bg = new GradientDrawable();
         private final RectF arc = new RectF();
+        private final GradientDrawable mask = new GradientDrawable();
         private int glyph;
         private boolean buffering;
+        /** The circle's diameter when it is smaller than the view (px, centred), 0 = the whole view. */
+        private int circle;
         String custom;
         Drawable icon;
 
@@ -1293,13 +1301,26 @@ final class ShoalMediaDock extends LinearLayout {
             this.glyph = glyph;
             this.disc = disc;
             bg.setShape(GradientDrawable.OVAL);
-            setBackground(bg);
-            GradientDrawable mask = new GradientDrawable();
             mask.setShape(GradientDrawable.OVAL);
             mask.setColor(Color.WHITE);
+            setBackground(bg);
             setForeground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, mask));
             setClickable(true);
             setFocusable(true);
+        }
+
+        /** A circle {@code px} across in the middle of a larger view (which is the touch target). */
+        void setCircle(int px) {
+            circle = px;
+            setBackground(centred(bg, px));
+            setForeground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, centred(mask, px)));
+        }
+
+        private static Drawable centred(Drawable d, int px) {
+            android.graphics.drawable.LayerDrawable l = new android.graphics.drawable.LayerDrawable(new Drawable[] {d});
+            l.setLayerSize(0, px, px);
+            l.setLayerGravity(0, Gravity.CENTER);
+            return l;
         }
 
         @Override
@@ -1340,7 +1361,7 @@ final class ShoalMediaDock extends LinearLayout {
         protected void onDraw(Canvas canvas) {
             int color = disc ? panel.theme.dockOnAccent : panel.theme.dockText;
             if (buffering) {
-                float s = getWidth() * 0.45f;
+                float s = (circle > 0 ? circle : getWidth()) * 0.45f;
                 arc.set((getWidth() - s) / 2f, (getHeight() - s) / 2f, (getWidth() + s) / 2f, (getHeight() + s) / 2f);
                 paint.setColor(color);
                 paint.setStyle(Paint.Style.STROKE);

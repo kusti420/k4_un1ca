@@ -51,4 +51,10 @@
     <string name="ota_mobile_data_body">Размер обновления — %s. Вы используете лимитное подключение.</string>
     <string name="ota_last_update_failed">Последнее обновление (%s) не установлено.</string>
     <string name="ota_last_update_ok">Телефон обновлён до версии %s.</string>
+    <string name="ota_fail_damaged">Загруженный файл поврежден. Попробуйте загрузить его снова.</string>
+    <string name="ota_fail_replaced">Обновление на сервере изменилось. Попробуйте загрузить его снова.</string>
+    <string name="ota_fail_metered">Не удалось загрузить по этой сети. Подключитесь к Wi-Fi или повторите попытку, чтобы использовать мобильные данные.</string>
+    <string name="ota_fail_queued">На этом телефоне уже ожидает выполнения другая задача обновления. Повторите попытку после ее завершения.</string>
+    <string name="ota_fail_other">Что-то пошло не так. Повторите попытку позже.</string>
+    <string name="ota_pause_time_limit">Система приостановила загрузку, так как истекло отведенное время. Ее можно продолжить сейчас.</string>
 </resources>

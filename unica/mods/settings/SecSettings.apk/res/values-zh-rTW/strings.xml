@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA 更新</string>
     <string name="sec_ext_vulkan_summary">這不穩定，可能會出現問題！</string>
     <string name="sec_ext_vulkan_title">啟用 Vulkan 著色器</string>
+    <string name="sec_ext_kernel_err_battery">請將電池充電至至少 %d%% 或連接充電器，然後再試一次。未做任何變更。</string>
 </resources>

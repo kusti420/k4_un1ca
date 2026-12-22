@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA更新</string>
     <string name="sec_ext_vulkan_summary">此功能不稳定，可能会导致问题！</string>
     <string name="sec_ext_vulkan_title">启用 Vulkan 渲染器</string>
+    <string name="sec_ext_kernel_err_battery">请将电池充电至至少 %d%% 或连接充电器，然后重试。未做任何更改。</string>
 </resources>

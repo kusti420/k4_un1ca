@@ -22,14 +22,24 @@
 # fragments of the ART module, of /system and of every other APEX (sorted by name), APEX jars are extracted from
 # the APEX payloads (erofs: extract.erofs, ext4: debugfs) into a cache keyed by the payload CRC.
 #
+# ART on the target logs to logd, which does not exist under qemu (art_dex2oat64): dex2oat then exits 0 without a
+# line, and every broken class passes. So dex2oat is told to log to stderr, and before the result of any run is
+# believed it must reject a known-bad dex (the canary below), else the check fails as blind.
+#
+# What ART accepts by design and this check therefore does not see: a missing method, or invoke-static / -virtual
+# on a method of the other kind (linkage errors thrown when the instruction runs), dead code, and code that
+# verifies but does the wrong thing (a call in the wrong place, a static call before super.<init>).
+#
 # Results are cached by content (dex CRCs of the file, of every class path jar and of dex2oat itself), so the stock
 # side is verified once per firmware and an unchanged rebuild costs nothing.
 #
 # Usage: verify_dex.py --dex2oat <dex2oat> --rom <work dir> [--stock <dir>]... [--apktool-dir <dir>]
 #                      [--target <host file>=<device path>]... [--cache <dir>] [-j N]
-# Exit status: 0 = no new hard failure (or the check could not run: a warning says why), 1 = new hard failures.
+# Exit status: 0 = every rebuilt file was verified and has no new hard failure, 1 = new hard failures, a file or the
+# whole check could not run, or the check is blind (dex2oat ran but did not reject the canary).
 
 import argparse
+import base64
 import concurrent.futures
 import fcntl
 import hashlib
@@ -43,7 +53,7 @@ import threading
 import time
 import zipfile
 
-CACHE_VERSION = "1"
+CACHE_VERSION = "2"  # 1: results of runs that logged nowhere, all empty
 INDENT = " " * int(os.environ.get("INDENT_LEVEL", "0") or 0)
 YELLOW, RED, RESET = "\033[0;33m", "\033[0;31m", "\033[0m"
 
@@ -51,6 +61,16 @@ BOOTCLASSPATH, SYSTEMSERVERCLASSPATH, DEX2OATBOOTCLASSPATH, STANDALONE_SYSTEMSER
 DEX_ENTRY = re.compile(r"^classes\d*\.dex$")
 LOG_LINE = re.compile(r"^\S+ \S+\s+\d+\s+(\d+) ([VDIWEF]) [^:]+: (\S+:\d+) ?(.*)$")
 HARD_FAIL = "Verification error in "
+CANARY = "VerifyDexCanary"
+# public class VerifyDexCanary { static f()V { const/4 v0, 1; invoke-virtual {v0}, Object.hashCode(); } }
+CANARY_DEX = (
+    "ZGV4CjAzNQB4MJTeDjRY6SB1LNa+As/npvU6DHmDuIDQAQAAcAAAAHhWNBIAAAAAAAAAAEgBAAAGAAAAcAAAAAQAAACIAAAAAgAA"
+    "AJgAAAAAAAAAAAAAAAIAAACwAAAAAQAAAMAAAADwAAAA4AAAAOAAAADjAAAA9gAAAAoBAAANAQAAEAEAAAAAAAABAAAAAgAAAAMA"
+    "AAAAAAAAAAAAAAAAAAADAAAAAwAAAAAAAAABAAEABAAAAAIAAAAFAAAAAQAAAAEAAAACAAAAAAAAAP////8AAAAAPgEAAAAAAAAB"
+    "SQARTFZlcmlmeURleENhbmFyeTsAEkxqYXZhL2xhbmcvT2JqZWN0OwABVgABZgAIaGFzaENvZGUAAAAAAAAAAAAAAAEAAAABAAAA"
+    "AAAAAAUAAAASEG4QAQAAAA4AAAABAAAJpAIAAAsAAAAAAAAAAQAAAAAAAAABAAAABgAAAHAAAAACAAAABAAAAIgAAAADAAAAAgAA"
+    "AJgAAAAFAAAAAgAAALAAAAAGAAAAAQAAAMAAAAACIAAABgAAAOAAAAADEAAAAgAAABwBAAABIAAAAQAAACQBAAAAIAAAAQAAAD4B"
+    "AAAAEAAAAQAAAEgBAAA=")
 
 
 class SkipCheck(Exception):
@@ -483,10 +503,24 @@ class Runner:
                                     " ".join(job["args"]))]).encode())
         return h.hexdigest()
 
-    def run(self, job):
+    def blind(self, tree):
+        """None if dex2oat rejects the canary against this class path, else why its silence means nothing."""
+        jar = os.path.join(self.work, "canary.jar")
+        with zipfile.ZipFile(jar, "w") as z:
+            z.writestr("classes.dex", base64.b64decode(CANARY_DEX))
+        args, files = tree.bcp_args()
+        res = self.run({"mode": "app", "args": args + ["--class-loader-context=PCL[]"], "files": files,
+                        "host": jar, "device": "/system/framework/verify_dex_canary.jar"}, cache=False)
+        if res["rc"] != 0:
+            return "dex2oat failed (%s)" % res.get("error")
+        if not any(CANARY in f["method"] for f in res["failures"]):
+            return "dex2oat reported nothing for a dex it must reject"
+        return None
+
+    def run(self, job, cache=True):
         key = self.key(job)
         cached = os.path.join(self.cache_dir, key + ".json")
-        if os.path.isfile(cached):
+        if cache and os.path.isfile(cached):
             with open(cached) as f:
                 res = json.load(f)
             os.utime(cached)
@@ -499,7 +533,7 @@ class Runner:
             "--base=0x70000000",  # imageless mode wants it even when no image is written
             "--dex-file=" + job["host"], "--dex-location=" + job["device"], "--oat-file=" + out,
             "--compiler-filter=verify", "--instruction-set=arm64", "--avoid-storing-invocation",
-            "-j%d" % self.threads]
+            "-j%d" % self.threads, "--runtime-arg", "-Xuse-stderr-logger"]
         t = time.time()
         p = subprocess.run(cmd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            errors="replace")
@@ -596,8 +630,8 @@ def main():
             overrides.setdefault(device, None)
             manifests[device] = os.path.join(decoded, "AndroidManifest.xml")
     if not overrides:
-        log("Nothing to verify")
-        return 0
+        err("No rebuilt file given or found in %s, nothing was verified" % a.apktool_dir)
+        return 1
 
     os.makedirs(a.cache, exist_ok=True)
     apexes = ApexCache(a.cache)
@@ -605,11 +639,11 @@ def main():
         rom = Tree(a.rom, "rom", apexes, {d: h for d, h in overrides.items() if h})
         stock = [Tree(s, "stock", apexes) for s in a.stock if os.path.isdir(s)]
     except SkipCheck as e:
-        warn("%s, the dex files are not verified" % e)
-        return 0
+        err("%s, the dex files are not verified" % e)
+        return 1
     if not rom.has_art():
-        warn("No ART module boot jars found in the ROM, the dex files are not verified")
-        return 0
+        err("No ART module boot jars found in the ROM, the dex files are not verified")
+        return 1
     if stock and not stock[0].has_art():
         warn("No ART module boot jars found in the stock firmware, failures cannot be compared with stock")
         stock = []
@@ -630,8 +664,8 @@ def main():
                 break
         targets.append((job, base))
     if not targets:
-        log("No rebuilt dex to verify")
-        return 0
+        err("None of the %d rebuilt files is in the ROM with dex code, nothing was verified" % len(overrides))
+        return 1
 
     jobs = [j for t in targets for j in t if j]
     jobs.sort(key=lambda j: -os.path.getsize(j["host"]))
@@ -639,6 +673,10 @@ def main():
     runner = Runner(a.dex2oat, a.cache, threads)
     results = {}
     try:
+        blind = runner.blind(rom)
+        if blind:
+            err("The ART verifier check is blind: %s. No rebuilt dex file was verified" % blind)
+            return 1
         with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs // threads)) as ex:
             futs = {ex.submit(runner.run, j): id(j) for j in jobs}
             for f in concurrent.futures.as_completed(futs):
@@ -658,10 +696,10 @@ def main():
         report.append(entry)
         if r["rc"] != 0:
             if b is not None and b["rc"] != 0:
-                warn("%s: dex2oat fails on it and on the stock file too (%s), not verified" % (name, r.get("error")))
+                err("%s: dex2oat fails on it and on the stock file too (%s), not verified" % (name, r.get("error")))
             else:
                 err("%s: dex2oat failed (%s)" % (name, r.get("error")))
-                blocked.append(name)
+            blocked.append(name)
             continue
         stock_methods = {f["method"] for f in b["failures"]} if b and b["rc"] == 0 else set()
         new = [f for f in r["failures"] if f["method"] not in stock_methods]

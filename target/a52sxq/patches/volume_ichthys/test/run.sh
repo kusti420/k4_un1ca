@@ -128,7 +128,7 @@ eq "no other SystemUI class calls the helper" \
     "$(grep -rl "Lcom/android/systemui/volume/oneui/" "$D"/smali* --include='*.smali' | grep -v "/$HELPER/" | sed "s|$D/smali[^/]*/||" | sort | tr '\n' ' ')" \
     "$SVDI_REL\$callbacks\$1.smali $SVDI_REL.smali "
 OV="$A/product/overlay/OneUi6Volume/OneUi6Volume.apk"
-overlay_files=(./AndroidManifest.xml ./apktool.yml ./res/values/dimens.xml ./res/values{,-ar,-de,-es,-ja,-ru,-tr}/strings.xml)
+overlay_files=(./AndroidManifest.xml ./apktool.yml ./res/values/dimens.xml ./res/values{,-ar,-de,-es,-fr,-ja,-ru,-tr}/strings.xml)
 eq "overlay sources" "$(cd "$OV" && find . -type f | LC_ALL=C sort)" "$(printf '%s\n' "${overlay_files[@]}" | LC_ALL=C sort)"
 overlay_tree="$(cd "$OV" && find res -mindepth 1 | LC_ALL=C sort)"
 [ -d "$OV/original/META-INF" ] && ok || bad "overlay has no original/META-INF"

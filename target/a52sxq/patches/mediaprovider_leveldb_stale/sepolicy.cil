@@ -5,6 +5,7 @@
 (allow mp_leveldb_cleanup shell_exec (file (read getattr map execute open entrypoint)))
 (allow mp_leveldb_cleanup toolbox_exec (file (read getattr map execute open execute_no_trans)))
 (allow mp_leveldb_cleanup system_file (file (read getattr map open)))
+; neverallow exception (reviewed): it unlinks files in MediaProvider directories owned by an app uid
 (allow mp_leveldb_cleanup self (capability (dac_override)))
 (allow mp_leveldb_cleanup kmsg_device (chr_file (getattr write open)))
 (allow mp_leveldb_cleanup system_data_root_file (dir (getattr search)))
@@ -14,3 +15,5 @@
 (allow mp_leveldb_cleanup media_rw_data_file (dir (getattr search read open write remove_name rmdir)))
 (allow mp_leveldb_cleanup media_rw_data_file (file (getattr unlink)))
 (allow mp_leveldb_cleanup media_rw_data_file (lnk_file (getattr)))
+; a /system process, so a platform domain: without this every platform property / file it uses breaks a neverallow
+; (coredomain: added to the platform's own statement in customize.sh)

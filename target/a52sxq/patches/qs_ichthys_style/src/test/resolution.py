@@ -31,7 +31,9 @@ panel, collapsed, dialog = map(read, ['PanelView', 'Collapsed', 'DetailDialog'])
 # 232 uses the formation density and initial scroll limit for the view lifetime.
 fresh = ('ShoalLayout.replaceTree(' in panel and 'new ShoalPanelView(' in panel
          and 'ShoalQs.livePanel = next' in panel and 'post(this::refreshDensity)' in panel)
-for text, token in [(panel, 'WIDE_HEIGHT = 52f'), (panel, 'GAP = 8f'), (panel, 'CELL = 48f'),
+# the big tile's normal height is ShoalFit's since 239 (its lower steps scale the same way: FitTest at three sizes)
+wide = (read('Fit'), 'WIDE = 52f') if 'WIDE_HEIGHT = ShoalFit.WIDE;' in panel else (panel, 'WIDE_HEIGHT = 52f')
+for text, token in [wide, (panel, 'GAP = 8f'), (panel, 'CELL = 48f'),
                     (read('CollapsedRow'), 'CELL_HEIGHT = 44f')]:
     if token not in text:
         raise SystemExit('Update Shoal geometry input ' + token)

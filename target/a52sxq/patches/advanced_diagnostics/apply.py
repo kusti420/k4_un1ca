@@ -117,6 +117,7 @@ ENTRY_STRINGS={
     '-ja': ('詳細診断', '端末のイベントを記録し、診断用のZIPファイルを共有'),
     '-ru': ('Расширенная диагностика', 'Запись событий устройства и отправка ZIP-архива с диагностическими данными'),
     '-tr': ('Gelişmiş tanılama', 'Cihaz olaylarını kaydedin ve tanılama ZIP dosyasını paylaşın'),
+    '-fr': ('Diagnostic avancé', 'Enregistrer les événements de l’appareil et partager un ZIP de diagnostic'),
 }
 
 def localize_entry(snippet,include_summary=False):

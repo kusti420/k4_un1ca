@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -eu
+# every controller, fragment and activity: only the owner changes device-wide settings
+python3 "$(dirname "$0")/owner_guard.py"
+python3 "$(dirname "$0")/reboot_dialog.py"
+python3 "$(dirname "$0")/ui_rows.py"
+python3 "$(dirname "$0")/values.py"
 cd "$(dirname "$0")/../SecSettings.apk/smali_classes3/com/samsung/android/settings/extended"
 python3 - <<'PY'
 from pathlib import Path
@@ -31,10 +36,8 @@ for name,key in [('pm/AppDowngrade','sec_ext_allow_downgrade'),('wm/SecureScreen
     context='iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;'
     resolver='invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;'
     assert body('getAvailabilityStatus()I')==[
-        context, 'invoke-virtual {p0}, Landroid/content/Context;->getUserId()I',
-        'move-result v0','if-nez v0, :disabled',resolver,'move-result-object p0',
-        'invoke-virtual {p0}, Landroid/content/ContentResolver;->getUserId()I',
-        'move-result v0','if-nez v0, :disabled','const/4 v0, 0x0','return v0',
+        context, 'invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z',
+        'move-result v0','if-eqz v0, :disabled','const/4 v0, 0x0','return v0',
         ':disabled','const/4 v0, 0x4','return v0'],name
     guard=['invoke-virtual {p0}, '+cls+'->getAvailabilityStatus()I','move-result v0',
            'if-eqz v0, :owner','const/4 v0, 0x0','return v0',':owner']

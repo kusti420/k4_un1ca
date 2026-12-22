@@ -20,7 +20,7 @@ assert "R.string." + failure in source
 used = set(re.findall(r"R\.string\.zzz_net_(\w+)", source)) | {"mark", "title", failure}
 formats = {"about": ["%1$s"], "status": ["%1$s", "%2$s", "%3$d", "%4$d", "%5$d"],
            "chooser": ["%1$s"], "failed": ["%1$s"]}
-for lang in ("", "-ar", "-de", "-es", "-ja", "-ru", "-tr"):
+for lang in ("", "-ar", "-de", "-es", "-fr", "-ja", "-ru", "-tr"):
     path = app / "res" / ("values" + lang) / "strings_net.xml"
     nodes = ET.parse(path).findall("string")
     strings = {n.attrib["name"].removeprefix("zzz_net_"): n.text for n in nodes}
@@ -41,4 +41,4 @@ for key in used:
     name = key if key == failure else "zzz_net_" + key
     matches = re.findall(r"\.field public static final " + name + r":I = (0x[0-9a-f]+)", ids)
     assert len(matches) == 1 and matches[0] in smali, (key, matches)
-print("Network log labels and opt-in checked in seven resource sets")
+print("Network log labels and opt-in checked in eight resource sets")

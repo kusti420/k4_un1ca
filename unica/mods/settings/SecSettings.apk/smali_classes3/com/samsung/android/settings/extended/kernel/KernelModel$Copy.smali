@@ -28,19 +28,19 @@
 .method constructor <init>(Ljava/io/File;Ljava/io/File;JLjava/lang/String;)V
     .registers 6
 
-    .line 219
+    .line 223
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 220
+    .line 224
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->src:Ljava/io/File;
 
-    .line 221
+    .line 225
     iput-object p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->dst:Ljava/io/File;
 
-    .line 222
+    .line 226
     iput-wide p3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->size:J
 
-    .line 223
+    .line 227
     iput-object p5, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->sha256:Ljava/lang/String;
 
     return-void

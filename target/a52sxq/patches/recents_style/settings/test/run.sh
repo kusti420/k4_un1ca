@@ -8,7 +8,7 @@ JAR="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)/android.jar"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/stubs" "$TMP/cls"
-STUBS=$(find "$HERE/../src/stubs" -name '*.java' ! -name SemSystemProperties.java)
+STUBS=$(find "$HERE/../src/stubs" -name '*.java' ! -name SemSystemProperties.java ! -name OwnerOnly.java)
 javac -nowarn -source 11 -target 11 -cp "$JAR" -d "$TMP/stubs" $STUBS $(find "$HERE/stubs" -name '*.java')
 javac -nowarn -source 11 -target 11 -cp "$TMP/stubs:$JAR" -d "$TMP/cls" \
     "$HERE/../src/com/samsung/android/settings/extended/ui/RecentsStyleController.java" \

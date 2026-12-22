@@ -8,6 +8,7 @@
     value = {
         Lcom/android/systemui/k4/K4Network$Sink;,
         Lcom/android/systemui/k4/K4Network$Session;,
+        Lcom/android/systemui/k4/K4Network$DataCause;,
         Lcom/android/systemui/k4/K4Network$DataPolicy;
     }
 .end annotation
@@ -81,23 +82,23 @@
 .method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/k4/K4Network$Sink;)V
     .registers 3
 
-    .line 36
+    .line 38
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 37
+    .line 39
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network;->context:Landroid/content/Context;
 
-    .line 38
+    .line 40
     iput-object p2, p0, Lcom/android/systemui/k4/K4Network;->sink:Lcom/android/systemui/k4/K4Network$Sink;
 
-    .line 39
+    .line 41
     return-void
 .end method
 
 .method private static flag(Z)Ljava/lang/String;
     .registers 1
 
-    .line 73
+    .line 75
     if-eqz p0, :cond_5
 
     const-string p0, "on"
@@ -114,14 +115,14 @@
 .method static fwState(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 58
+    .line 60
     const-string v0, "unknown"
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 59
+    .line 61
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -229,20 +230,20 @@
     :goto_54
     packed-switch p0, :pswitch_data_7e
 
-    .line 63
+    .line 65
     return-object v0
 
-    .line 62
+    .line 64
     :pswitch_58
     return-object v2
 
-    .line 61
+    .line 63
     :pswitch_59
     const-string p0, "recovering"
 
     return-object p0
 
-    .line 60
+    .line 62
     :pswitch_5c
     const-string p0, "ok"
 
@@ -278,10 +279,10 @@
 .method drainWake()Z
     .registers 3
 
-    .line 51
+    .line 53
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 52
+    .line 54
     if-eqz v0, :cond_e
 
     iget-boolean v1, v0, Lcom/android/systemui/k4/K4Network$Session;->screenKnown:Z
@@ -290,16 +291,16 @@
 
     goto :goto_e
 
-    .line 53
+    .line 55
     :cond_9
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->screen(Z)V
 
-    .line 54
+    .line 56
     return v1
 
-    .line 52
+    .line 54
     :cond_e
     :goto_e
     const/4 v0, 0x0
@@ -310,14 +311,14 @@
 .method public start()V
     .registers 3
 
-    .line 42
+    .line 44
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 43
+    .line 45
     :cond_5
     new-instance v0, Lcom/android/systemui/k4/K4Network$Session;
 
@@ -327,32 +328,32 @@
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 44
+    .line 46
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->open()V
 
-    .line 45
+    .line 47
     return-void
 .end method
 
 .method public stop()V
     .registers 3
 
-    .line 68
+    .line 70
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 69
+    .line 71
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 70
+    .line 72
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->close()V
 
-    .line 71
+    .line 73
     :cond_a
     return-void
 .end method

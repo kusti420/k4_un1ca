@@ -120,13 +120,37 @@ public final class HomeDepthClock {
             i3.c subject = data.d instanceof i3.c ? (i3.c) data.d : null;
             i3.c background = data.c instanceof i3.c ? (i3.c) data.c : null;
             String fp = fingerprint(p.a); // before makeClock reads the settings
-            DepthClock clock = makeClock(p.a, p.g, p.h, HomeClockPresenter.subjectTop(subject), null, background, p, true);
+            // the clock's colour comes from the picture under it, like the home-only presenter's
+            android.graphics.Bitmap under = surfaceBitmap(background, p.g, p.h);
+            DepthClock clock = makeClock(p.a, p.g, p.h, HomeClockPresenter.subjectTop(subject), under, background, p, true);
+            if (under != null) {
+                under.recycle();
+            }
             list.add(at, clock);
             setClock(p, clock);
             built(p, fp);
             Log.i(TAG, "shared home+lock wallpaper (which=" + p.c + "): gated clock at layer " + at + "/" + list.size());
         } catch (Throwable t) {
             Log.e(TAG, "afterBuild", t);
+        }
+    }
+
+    /** The background node's picture as the surface shows it (w x h), or null. The caller recycles it. */
+    private static android.graphics.Bitmap surfaceBitmap(i3.c node, int w, int h) {
+        try {
+            if (node == null || !(node.c instanceof android.graphics.drawable.BitmapDrawable) || w <= 0 || h <= 0) {
+                return null;
+            }
+            android.graphics.Bitmap source = ((android.graphics.drawable.BitmapDrawable) node.c).getBitmap();
+            if (source == null || source.isRecycled() || source.getConfig() == android.graphics.Bitmap.Config.HARDWARE) {
+                return null;
+            }
+            android.graphics.Bitmap out = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+            node.c.draw(new android.graphics.Canvas(out));
+            return out;
+        } catch (RuntimeException | OutOfMemoryError e) {
+            Log.w(TAG, "background not readable, clock colour without it", e);
+            return null;
         }
     }
 

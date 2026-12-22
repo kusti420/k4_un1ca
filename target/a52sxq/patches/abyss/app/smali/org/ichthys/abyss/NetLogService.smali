@@ -459,7 +459,7 @@
 
     new-instance v1, Landroid/app/NotificationChannel;
 
-    const v2, 0x7f040118
+    const v2, 0x7f040119
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/NetLogService;->getString(I)Ljava/lang/String;
 
@@ -497,7 +497,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040111
+    const v2, 0x7f040112
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/NetLogService;->getString(I)Ljava/lang/String;
 
@@ -507,7 +507,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040107
+    const v2, 0x7f040108
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/NetLogService;->getString(I)Ljava/lang/String;
 
@@ -1438,7 +1438,7 @@
 
     :catch_1c
     :cond_1c
-    const v0, 0x7f040145
+    const v0, 0x7f040146
 
     const/4 v1, 0x0
 
@@ -2265,7 +2265,7 @@
     :cond_23
     if-eqz v0, :cond_2f
 
-    const p1, 0x7f04011a
+    const p1, 0x7f04011b
 
     invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
 
@@ -2293,12 +2293,12 @@
 
     if-eqz p1, :cond_45
 
-    const p1, 0x7f040117
+    const p1, 0x7f040118
 
     goto :goto_48
 
     :cond_45
-    const p1, 0x7f040110
+    const p1, 0x7f040111
 
     :goto_48
     const-string v0, "MARK"
@@ -2314,7 +2314,7 @@
     goto :goto_56
 
     :cond_53
-    const p1, 0x7f040145
+    const p1, 0x7f040146
 
     :goto_56
     invoke-static {p0, p1, p3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;

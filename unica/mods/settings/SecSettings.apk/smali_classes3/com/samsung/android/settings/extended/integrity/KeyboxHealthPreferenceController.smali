@@ -4,10 +4,6 @@
 
 
 # static fields
-.field private static final COLOR_BAD:I
-
-.field private static final COLOR_PENDING:I
-
 .field static final HELPER_RC:Ljava/io/File;
 
 .field private static final HELPER_TIMEOUT_MS:J = 0x1770L
@@ -69,7 +65,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 55
+    .line 56
     new-instance v0, Ljava/io/File;
 
     const-string v1, "/data/misc/k4"
@@ -78,7 +74,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->REPORT_DIR:Ljava/io/File;
 
-    .line 56
+    .line 57
     new-instance v1, Ljava/io/File;
 
     const-string v2, "kbhealth.json"
@@ -87,7 +83,7 @@
 
     sput-object v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->REPORT:Ljava/io/File;
 
-    .line 57
+    .line 58
     new-instance v0, Ljava/io/File;
 
     const-string v1, "/system_ext/etc/init/kbhealth.rc"
@@ -96,42 +92,16 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->HELPER_RC:Ljava/io/File;
 
-    const/16 v0, 0x30
-
-    const/16 v1, 0x25
-
-    const/16 v2, 0xd9
-
-    .line 62
-    invoke-static {v2, v0, v1}, Landroid/graphics/Color;->rgb(III)I
-
-    move-result v0
-
-    sput v0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
-
-    const/16 v0, 0x7c
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0xf5
-
-    .line 63
-    invoke-static {v2, v0, v1}, Landroid/graphics/Color;->rgb(III)I
-
-    move-result v0
-
-    sput v0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_PENDING:I
-
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 3
 
-    .line 76
+    .line 75
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/BasePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 69
+    .line 68
     new-instance p1, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1196,7 +1166,7 @@
 
     if-nez v0, :cond_6
 
-    goto/16 :goto_120
+    goto/16 :goto_134
 
     .line 261
     :cond_6
@@ -1209,7 +1179,7 @@
 
     const/4 v2, 0x0
 
-    packed-switch v1, :pswitch_data_17c
+    packed-switch v1, :pswitch_data_196
 
     .line 300
     iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
@@ -1229,7 +1199,7 @@
 
     move-object v0, v7
 
-    goto/16 :goto_e1
+    goto/16 :goto_f5
 
     .line 296
     :pswitch_1f
@@ -1256,7 +1226,7 @@
 
     move-result v1
 
-    goto/16 :goto_e1
+    goto/16 :goto_f5
 
     .line 292
     :pswitch_37
@@ -1279,12 +1249,16 @@
     move-result-object v0
 
     .line 293
-    sget v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_PENDING:I
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
-    goto/16 :goto_e1
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->pending(Landroid/content/Context;)I
+
+    move-result v1
+
+    goto/16 :goto_f5
 
     .line 288
-    :pswitch_4d
+    :pswitch_51
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     const-string v1, "sec_ext_kbhealth_unreadable"
@@ -1296,12 +1270,16 @@
     move-result-object v0
 
     .line 289
-    sget v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
-    goto/16 :goto_e1
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->bad(Landroid/content/Context;)I
+
+    move-result v1
+
+    goto/16 :goto_f5
 
     .line 284
-    :pswitch_5b
+    :pswitch_63
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     const-string v1, "sec_ext_kbhealth_software"
@@ -1313,12 +1291,16 @@
     move-result-object v0
 
     .line 285
-    sget v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
-    goto/16 :goto_e1
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->bad(Landroid/content/Context;)I
+
+    move-result v1
+
+    goto/16 :goto_f5
 
     .line 280
-    :pswitch_69
+    :pswitch_75
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     iget-object v1, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->date:Ljava/lang/String;
@@ -1338,12 +1320,16 @@
     move-result-object v0
 
     .line 281
-    sget v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
-    goto :goto_e1
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->bad(Landroid/content/Context;)I
+
+    move-result v1
+
+    goto :goto_f5
 
     .line 268
-    :pswitch_7e
+    :pswitch_8e
     const-string v0, "KEY_COMPROMISE"
 
     iget-object v1, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->reason:Ljava/lang/String;
@@ -1352,7 +1338,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_93
+    if-eqz v0, :cond_a3
 
     .line 269
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
@@ -1365,10 +1351,10 @@
 
     move-result-object v0
 
-    goto :goto_c7
+    goto :goto_d7
 
     .line 270
-    :cond_93
+    :cond_a3
     const-string v0, "SOFTWARE_FLAW"
 
     iget-object v1, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->reason:Ljava/lang/String;
@@ -1377,7 +1363,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a8
+    if-eqz v0, :cond_b8
 
     .line 271
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
@@ -1390,10 +1376,10 @@
 
     move-result-object v0
 
-    goto :goto_c7
+    goto :goto_d7
 
     .line 272
-    :cond_a8
+    :cond_b8
     const-string v0, "SUSPENDED"
 
     iget-object v1, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->reason:Ljava/lang/String;
@@ -1402,7 +1388,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_cd
 
     .line 273
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
@@ -1415,10 +1401,10 @@
 
     move-result-object v0
 
-    goto :goto_c7
+    goto :goto_d7
 
     .line 275
-    :cond_bd
+    :cond_cd
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     const-string v1, "sec_ext_kbhealth_revoked_other"
@@ -1430,13 +1416,17 @@
     move-result-object v0
 
     .line 277
-    :goto_c7
-    sget v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
+    :goto_d7
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
-    goto :goto_e1
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->bad(Landroid/content/Context;)I
+
+    move-result v1
+
+    goto :goto_f5
 
     .line 264
-    :pswitch_ca
+    :pswitch_de
     iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     const-string v3, "persist.sys.keystore_compat"
@@ -1445,17 +1435,17 @@
 
     move-result v3
 
-    if-eqz v3, :cond_d7
+    if-eqz v3, :cond_eb
 
     .line 265
     const-string v3, "sec_ext_kbhealth_none_rom"
 
-    goto :goto_d9
+    goto :goto_ed
 
-    :cond_d7
+    :cond_eb
     const-string v3, "sec_ext_kbhealth_none"
 
-    :goto_d9
+    :goto_ed
     new-array v4, v2, [Ljava/lang/Object;
 
     .line 264
@@ -1466,7 +1456,7 @@
     goto/16 :goto_1a
 
     .line 303
-    :goto_e1
+    :goto_f5
     iget-object v3, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->provider:Ljava/lang/String;
 
     invoke-static {v3}, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->providerName(Ljava/lang/String;)Ljava/lang/String;
@@ -1475,16 +1465,16 @@
 
     const/4 v4, 0x1
 
-    if-eqz v3, :cond_112
+    if-eqz v3, :cond_126
 
     .line 304
     iget v5, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->kind:I
 
-    if-eq v5, v4, :cond_112
+    if-eq v5, v4, :cond_126
 
     iget v5, p1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;->kind:I
 
-    if-eqz v5, :cond_112
+    if-eqz v5, :cond_126
 
     .line 305
     iget-object v5, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
@@ -1516,7 +1506,7 @@
     move-result-object v0
 
     .line 307
-    :cond_112
+    :cond_126
     iget-object v3, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mPref:Landroidx/preference/Preference;
 
     invoke-virtual {v3, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
@@ -1529,13 +1519,13 @@
     .line 310
     iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mWarning:Landroidx/preference/Preference;
 
-    if-nez v0, :cond_121
+    if-nez v0, :cond_135
 
-    :goto_120
+    :goto_134
     return-void
 
     .line 311
-    :cond_121
+    :cond_135
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1547,12 +1537,12 @@
 
     move-result-object p1
 
-    :goto_12c
+    :goto_140
     invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_15b
+    if-eqz v1, :cond_16f
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1569,29 +1559,29 @@
 
     move-result v3
 
-    if-lez v3, :cond_147
+    if-lez v3, :cond_15b
 
     const/16 v3, 0xa
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 314
-    :cond_147
+    :cond_15b
     iget-object v3, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
 
     const/4 v5, 0x2
 
-    if-ne v1, v5, :cond_14f
+    if-ne v1, v5, :cond_163
 
     .line 315
     const-string v1, "sec_ext_kbhealth_warn_double_pif"
 
-    goto :goto_151
+    goto :goto_165
 
-    :cond_14f
+    :cond_163
     const-string v1, "sec_ext_kbhealth_warn_vending"
 
-    :goto_151
+    :goto_165
     new-array v5, v2, [Ljava/lang/Object;
 
     .line 314
@@ -1601,36 +1591,41 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto :goto_12c
+    goto :goto_140
 
     .line 317
-    :cond_15b
+    :cond_16f
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result p1
 
-    .line 321
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mWarning:Landroidx/preference/Preference;
-
-    if-nez p1, :cond_167
+    if-nez p1, :cond_17b
 
     .line 318
-    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setVisible(Z)V
+    iget-object p0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mWarning:Landroidx/preference/Preference;
+
+    invoke-virtual {p0, v2}, Landroidx/preference/Preference;->setVisible(Z)V
 
     return-void
 
     .line 321
-    :cond_167
+    :cond_17b
+    iget-object p1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mWarning:Landroidx/preference/Preference;
+
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v0
 
-    invoke-virtual {v1, p1}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
     .line 322
     iget-object p1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mWarning:Landroidx/preference/Preference;
 
-    sget v0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->COLOR_BAD:I
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->bad(Landroid/content/Context;)I
+
+    move-result v0
 
     invoke-virtual {p1, v0}, Landroidx/preference/Preference;->seslSetSummaryColor(I)V
 
@@ -1643,13 +1638,13 @@
 
     nop
 
-    :pswitch_data_17c
+    :pswitch_data_196
     .packed-switch 0x1
-        :pswitch_ca
-        :pswitch_7e
-        :pswitch_69
-        :pswitch_5b
-        :pswitch_4d
+        :pswitch_de
+        :pswitch_8e
+        :pswitch_75
+        :pswitch_63
+        :pswitch_51
         :pswitch_37
         :pswitch_1f
     .end packed-switch
@@ -1717,9 +1712,9 @@
     .line 115
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$1;
+    new-instance v1, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$ExternalSyntheticLambda1;
 
-    invoke-direct {v1, p0}, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$1;-><init>(Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;)V
+    invoke-direct {v1, p0}, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$ExternalSyntheticLambda1;-><init>(Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;)V
 
     const-string p0, "KeyboxHealth"
 
@@ -1867,9 +1862,9 @@
     .line 129
     iget-object v1, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mMain:Landroid/os/Handler;
 
-    new-instance v2, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$0;
+    new-instance v2, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$ExternalSyntheticLambda0;
 
-    invoke-direct {v2, p0, v0}, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$0;-><init>(Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;)V
+    invoke-direct {v2, p0, v0}, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;Lcom/samsung/android/settings/extended/integrity/KeyboxHealth$Verdict;)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -1928,20 +1923,34 @@
 .method public getAvailabilityStatus()I
     .registers 1
 
+    .line 80
+    iget-object p0, p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_a
+
+    const/4 p0, 0x4
+
+    return p0
+
     .line 83
+    :cond_a
     sget-object p0, Lcom/samsung/android/settings/extended/integrity/KeyboxHealthPreferenceController;->HELPER_RC:Ljava/io/File;
 
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result p0
 
-    if-eqz p0, :cond_a
+    if-eqz p0, :cond_14
 
     const/4 p0, 0x0
 
     return p0
 
-    :cond_a
+    :cond_14
     const/4 p0, 0x3
 
     return p0

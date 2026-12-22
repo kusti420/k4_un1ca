@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Обновления K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Это нестабильно и может вызвать проблемы!</string>
     <string name="sec_ext_vulkan_title">Включить рендерер Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Зарядите аккумулятор не менее чем до %d%% или подключите зарядное устройство и повторите попытку. Ничего не изменено.</string>
 </resources>

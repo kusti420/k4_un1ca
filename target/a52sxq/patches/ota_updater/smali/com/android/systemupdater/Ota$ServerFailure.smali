@@ -1,5 +1,5 @@
 .class final Lcom/android/systemupdater/Ota$ServerFailure;
-.super Ljava/io/IOException;
+.super Lcom/android/systemupdater/Ota$Failure;
 
 
 # annotations
@@ -33,7 +33,9 @@
 
     move-result-object p1
 
-    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    sget-object v0, Lcom/android/systemupdater/Ota$Reason;->NETWORK:Lcom/android/systemupdater/Ota$Reason;
+
+    invoke-direct {p0, p1, v0}, Lcom/android/systemupdater/Ota$Failure;-><init>(Ljava/lang/String;Lcom/android/systemupdater/Ota$Reason;)V
 
     return-void
 .end method

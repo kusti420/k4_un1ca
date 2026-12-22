@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 524
+    .line 585
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$2;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-direct {p0}, Landroid/telephony/SubscriptionManager$OnSubscriptionsChangedListener;-><init>()V
@@ -43,7 +43,7 @@
 .method public onSubscriptionsChanged()V
     .registers 2
 
-    .line 525
+    .line 586
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$2;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->sim()V

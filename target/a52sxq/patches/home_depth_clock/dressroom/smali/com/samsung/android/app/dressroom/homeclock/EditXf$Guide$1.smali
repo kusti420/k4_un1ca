@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lcom/samsung/android/app/dressroom/homeclock/EditXf$Guide;)V
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     iput-object p1, p0, Lcom/samsung/android/app/dressroom/homeclock/EditXf$Guide$1;->this$0:Lcom/samsung/android/app/dressroom/homeclock/EditXf$Guide;
 

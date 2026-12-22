@@ -104,7 +104,7 @@
     .line 67
     invoke-direct {p0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 232
+    .line 233
     new-instance v0, Lcom/android/systemui/recents/slim/SlimSidebar$4;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimSidebar$4;-><init>(Lcom/android/systemui/recents/slim/SlimSidebar;)V
@@ -221,7 +221,7 @@
 .method private fling(Landroid/view/View;Lcom/android/systemui/recents/slim/SlimSidebar$Entry;Landroid/view/MotionEvent;)V
     .registers 11
 
-    .line 181
+    .line 182
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mIconSize:I
 
     int-to-float v0, v0
@@ -234,12 +234,12 @@
 
     move-result v0
 
-    .line 182
+    .line 183
     new-instance v1, Landroid/animation/AnimatorSet;
 
     invoke-direct {v1}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 183
+    .line 184
     invoke-virtual {p3}, Landroid/view/MotionEvent;->getX()F
 
     move-result p3
@@ -294,15 +294,15 @@
 
     invoke-virtual {v1, p1}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
-    .line 184
+    .line 185
     const-wide/16 v5, 0x12c
 
     invoke-virtual {v1, v5, v6}, Landroid/animation/AnimatorSet;->setDuration(J)Landroid/animation/AnimatorSet;
 
-    .line 185
+    .line 186
     invoke-virtual {v1}, Landroid/animation/AnimatorSet;->start()V
 
-    .line 186
+    .line 187
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
     if-ne p1, p2, :cond_47
@@ -312,7 +312,7 @@
     :cond_47
     move v4, v2
 
-    .line 187
+    .line 188
     :goto_48
     if-eqz v4, :cond_4c
 
@@ -326,7 +326,7 @@
     :goto_4d
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
-    .line 188
+    .line 189
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mToast:Landroid/widget/Toast;
 
     if-eqz p1, :cond_58
@@ -335,7 +335,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->cancel()V
 
-    .line 189
+    .line 190
     :cond_58
     if-eqz v4, :cond_65
 
@@ -343,7 +343,7 @@
 
     move-result-object p1
 
-    const-string p3, "Cancelled app launch"
+    const-string p3, "Canceled app launch"
 
     invoke-static {p1, p3}, Lcom/android/systemui/recents/slim/SlimText;->get(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
@@ -351,11 +351,11 @@
 
     goto :goto_7c
 
-    .line 191
+    .line 192
     :cond_65
     nop
 
-    .line 190
+    .line 191
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getContext()Landroid/content/Context;
 
     move-result-object p1
@@ -368,7 +368,7 @@
 
     iget-object p3, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->label:Ljava/lang/CharSequence;
 
-    .line 191
+    .line 192
     invoke-static {p3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p3
@@ -379,7 +379,7 @@
 
     move-result-object p1
 
-    .line 192
+    .line 193
     :goto_7c
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getContext()Landroid/content/Context;
 
@@ -391,12 +391,12 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mToast:Landroid/widget/Toast;
 
-    .line 193
+    .line 194
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mToast:Landroid/widget/Toast;
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 194
+    .line 195
     if-eqz v4, :cond_90
 
     const-string p1, "cancelled "
@@ -439,14 +439,14 @@
 
     invoke-static {p2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 195
+    .line 196
     return-void
 .end method
 
 .method private launch(Lcom/android/systemui/recents/slim/SlimSidebar$Entry;)V
     .registers 7
 
-    .line 218
+    .line 219
     const-string v0, "SlimRecents"
 
     :try_start_2
@@ -464,19 +464,19 @@
 
     iget-object v2, p1, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->component:Landroid/content/ComponentName;
 
-    .line 219
+    .line 220
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
 
     move-result-object v1
 
-    .line 220
+    .line 221
     const/high16 v2, 0x10200000
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     move-result-object v1
 
-    .line 222
+    .line 223
     iget v2, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mOwner:I
 
     if-ltz v2, :cond_54
@@ -491,7 +491,7 @@
 
     goto :goto_54
 
-    .line 223
+    .line 224
     :cond_28
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getContext()Landroid/content/Context;
 
@@ -503,7 +503,7 @@
 
     invoke-static {v2, v3, v1, v4}, Lcom/android/systemui/recents/slim/SlimTasks;->startForUser(Landroid/content/Context;ILandroid/content/Intent;Landroid/os/Bundle;)V
 
-    .line 224
+    .line 225
     iget-object v1, p1, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->component:Landroid/content/ComponentName;
 
     invoke-virtual {v1}, Landroid/content/ComponentName;->flattenToShortString()Ljava/lang/String;
@@ -530,26 +530,26 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 225
+    .line 226
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mHost:Lcom/android/systemui/recents/slim/SlimSidebar$Host;
 
     invoke-interface {v1}, Lcom/android/systemui/recents/slim/SlimSidebar$Host;->sidebarLaunched()V
     :try_end_53
     .catchall {:try_start_2 .. :try_end_53} :catchall_55
 
-    .line 228
+    .line 229
     goto :goto_72
 
-    .line 222
+    .line 223
     :cond_54
     :goto_54
     return-void
 
-    .line 226
+    .line 227
     :catchall_55
     move-exception v1
 
-    .line 227
+    .line 228
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->component:Landroid/content/ComponentName;
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -576,7 +576,7 @@
 
     invoke-static {v0, p1, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 229
+    .line 230
     :goto_72
     return-void
 .end method
@@ -781,12 +781,12 @@
 .method cancelQueued()V
     .registers 2
 
-    .line 212
+    .line 213
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
-    .line 213
+    .line 214
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mToast:Landroid/widget/Toast;
 
     if-eqz v0, :cond_c
@@ -795,7 +795,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->cancel()V
 
-    .line 214
+    .line 215
     :cond_c
     return-void
 .end method
@@ -803,7 +803,7 @@
 .method public dispatchKeyEventPreIme(Landroid/view/KeyEvent;)Z
     .registers 4
 
-    .line 271
+    .line 272
     :try_start_0
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -825,20 +825,20 @@
     :try_end_12
     .catchall {:try_start_0 .. :try_end_12} :catchall_13
 
-    .line 274
+    .line 275
     :cond_12
     goto :goto_19
 
-    .line 272
+    .line 273
     :catchall_13
     move-exception v0
 
-    .line 273
+    .line 274
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mHost:Lcom/android/systemui/recents/slim/SlimSidebar$Host;
 
     invoke-interface {v1, v0}, Lcom/android/systemui/recents/slim/SlimSidebar$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 275
+    .line 276
     :goto_19
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchKeyEventPreIme(Landroid/view/KeyEvent;)Z
 
@@ -850,7 +850,7 @@
 .method hasQueued()Z
     .registers 2
 
-    .line 199
+    .line 200
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
     if-eqz v0, :cond_6
@@ -869,34 +869,34 @@
 .method launchQueued()V
     .registers 2
 
-    .line 204
+    .line 205
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 205
+    .line 206
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mQueued:Lcom/android/systemui/recents/slim/SlimSidebar$Entry;
 
-    .line 206
+    .line 207
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->cancelQueued()V
 
-    .line 207
+    .line 208
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimSidebar;->launch(Lcom/android/systemui/recents/slim/SlimSidebar$Entry;)V
 
-    .line 208
+    .line 209
     return-void
 .end method
 
 .method protected onAttachedToWindow()V
     .registers 4
 
-    .line 246
+    .line 247
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 248
+    .line 249
     :try_start_3
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
 
@@ -904,12 +904,12 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
-    .line 249
+    .line 250
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
     if-eqz v0, :cond_15
 
-    .line 250
+    .line 251
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mBack:Landroid/window/OnBackInvokedCallback;
@@ -920,22 +920,22 @@
     :try_end_15
     .catchall {:try_start_3 .. :try_end_15} :catchall_16
 
-    .line 254
+    .line 255
     :cond_15
     goto :goto_1e
 
-    .line 252
+    .line 253
     :catchall_16
     move-exception v0
 
-    .line 253
+    .line 254
     const-string v1, "SlimRecents"
 
     const-string v2, "sidebar back callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 255
+    .line 256
     :goto_1e
     return-void
 .end method
@@ -943,7 +943,7 @@
 .method protected onDetachedFromWindow()V
     .registers 4
 
-    .line 260
+    .line 261
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
@@ -957,31 +957,31 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 263
+    .line 264
     :cond_b
     goto :goto_14
 
-    .line 261
+    .line 262
     :catchall_c
     move-exception v0
 
-    .line 262
+    .line 263
     const-string v1, "SlimRecents"
 
     const-string v2, "sidebar back callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 264
+    .line 265
     :goto_14
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
-    .line 265
+    .line 266
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 266
+    .line 267
     return-void
 .end method
 
@@ -1064,7 +1064,9 @@
 
     move-result p2
 
-    if-eqz p2, :cond_bc
+    const/4 v3, -0x1
+
+    if-eqz p2, :cond_bd
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1085,7 +1087,7 @@
     .line 129
     iget-object v7, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->icon:Landroid/graphics/drawable/Drawable;
 
-    if-eqz v7, :cond_73
+    if-eqz v7, :cond_74
 
     .line 130
     iget-object v7, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->icon:Landroid/graphics/drawable/Drawable;
@@ -1094,7 +1096,7 @@
 
     move-result-object v7
 
-    if-eqz v7, :cond_61
+    if-eqz v7, :cond_62
 
     iget-object v7, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->icon:Landroid/graphics/drawable/Drawable;
 
@@ -1110,13 +1112,13 @@
 
     move-result-object v7
 
-    goto :goto_63
+    goto :goto_64
 
-    :cond_61
+    :cond_62
     iget-object v7, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->icon:Landroid/graphics/drawable/Drawable;
 
     .line 131
-    :goto_63
+    :goto_64
     new-instance v8, Landroid/graphics/Rect;
 
     iget v9, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mIconSize:I
@@ -1133,7 +1135,7 @@
     invoke-virtual {v4, v8, v7, v8, v8}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
     .line 134
-    :cond_73
+    :cond_74
     iget-object v7, p2, Lcom/android/systemui/recents/slim/SlimSidebar$Entry;->label:Ljava/lang/CharSequence;
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1152,18 +1154,18 @@
     .line 138
     iget-boolean v7, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mHideLabels:Z
 
-    if-eqz v7, :cond_89
+    if-eqz v7, :cond_8a
 
     const/4 v7, 0x0
 
-    goto :goto_8c
+    goto :goto_8d
 
-    :cond_89
+    :cond_8a
     iget v7, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mTextSize:I
 
     int-to-float v7, v7
 
-    :goto_8c
+    :goto_8d
     invoke-virtual {v4, v6, v7}, Landroid/widget/TextView;->setTextSize(IF)V
 
     .line 139
@@ -1197,7 +1199,7 @@
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 168
+    .line 169
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     iget v7, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mItemHeight:I
@@ -1206,11 +1208,11 @@
 
     invoke-virtual {v0, v4, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 169
+    .line 170
     goto/16 :goto_31
 
-    .line 170
-    :cond_bc
+    .line 171
+    :cond_bd
     new-instance p1, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getContext()Landroid/content/Context;
@@ -1221,38 +1223,36 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mScroll:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
-    .line 171
+    .line 172
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mScroll:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     invoke-virtual {p1, v5}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->setOverScrollMode(I)V
 
-    .line 172
+    .line 173
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mScroll:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     invoke-virtual {p1, v6}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 173
+    .line 174
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mScroll:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     new-instance p2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x2
 
-    const/4 v2, -0x1
-
-    invoke-direct {p2, v2, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {p2, v3, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {p1, v0, p2}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 175
+    .line 176
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar;->mScroll:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     new-instance p2, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-direct {p2, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-direct {p2, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/recents/slim/SlimSidebar;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 177
+    .line 178
     return-void
 .end method

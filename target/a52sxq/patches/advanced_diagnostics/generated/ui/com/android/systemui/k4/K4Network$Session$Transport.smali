@@ -48,25 +48,25 @@
         }
     .end annotation
 
-    .line 273
+    .line 309
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-direct {p0}, Landroid/net/ConnectivityManager$NetworkCallback;-><init>()V
 
-    .line 271
+    .line 307
     new-instance p1, Ljava/util/HashSet;
 
     invoke-direct {p1}, Ljava/util/HashSet;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->seen:Ljava/util/HashSet;
 
-    .line 274
+    .line 310
     iput-object p2, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->key:Ljava/lang/String;
 
-    .line 275
+    .line 311
     iput p3, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->type:I
 
-    .line 276
+    .line 312
     return-void
 .end method
 
@@ -75,7 +75,7 @@
 .method public onAvailable(Landroid/net/Network;)V
     .registers 4
 
-    .line 279
+    .line 315
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
@@ -92,7 +92,7 @@
 
     if-eqz p1, :cond_2b
 
-    .line 280
+    .line 316
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     iget-boolean p1, p1, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
@@ -115,7 +115,7 @@
     :goto_1f
     invoke-virtual {p1, v1}, Lcom/android/systemui/k4/K4Network$Session;->finishLoss(Z)V
 
-    .line 281
+    .line 317
     :cond_22
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
@@ -125,7 +125,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 283
+    .line 319
     :cond_2b
     return-void
 .end method
@@ -133,7 +133,7 @@
 .method public onLost(Landroid/net/Network;)V
     .registers 6
 
-    .line 285
+    .line 321
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
@@ -160,7 +160,7 @@
 
     goto/16 :goto_98
 
-    .line 286
+    .line 322
     :cond_1a
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
@@ -186,7 +186,7 @@
 
     if-eqz p1, :cond_73
 
-    .line 287
+    .line 323
     iget p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->type:I
 
     const/4 v0, 0x0
@@ -195,7 +195,7 @@
 
     if-ne p1, v1, :cond_56
 
-    .line 288
+    .line 324
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     iget-object v2, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
@@ -229,7 +229,7 @@
 
     goto :goto_73
 
-    .line 289
+    .line 325
     :cond_56
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
@@ -262,7 +262,7 @@
     :cond_71
     iput-boolean v0, p1, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
-    .line 293
+    .line 329
     :cond_73
     :goto_73
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
@@ -291,7 +291,7 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/k4/K4Network$Session;->sim()V
 
-    .line 294
+    .line 330
     :cond_8e
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Transport;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
@@ -301,10 +301,10 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 295
+    .line 331
     return-void
 
-    .line 285
+    .line 321
     :cond_98
     :goto_98
     return-void

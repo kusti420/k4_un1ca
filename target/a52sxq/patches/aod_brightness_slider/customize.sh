@@ -107,7 +107,7 @@ assert h.count(LITERAL) >= 3 and ("\n.class public %s\n" % OURS) in h, "unexpect
 # The controller is AdaptiveDelayPreferenceController (patches/hfr) renamed, so everything it references in
 # SecSettings is what that patch already asserts on every build. If this patch can run without hfr, copy hfr's
 # reference / abstract-method checks (its python steps 1 and 2) here.
-for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h)) - {OURS}):
+for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h)) - {OURS, "Lcom/samsung/android/settings/extended/OwnerOnly;"}):  # unica/mods adds it later, post_mods.sh checks it
     assert glob.glob(root + "/smali*/" + cls[1:-1] + ".smali"), "%s is not in this SecSettings" % cls
 
 dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),

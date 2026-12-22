@@ -1,0 +1,50 @@
+    const-string v6, "blue_light_filter_scheduled"
+
+    const-string v7, "blue_light_filter_type"
+
+    const-string v8, "blue_light_filter"
+
+    const/4 v9, 0x2
+
+    const/4 v10, 0x1
+    :pswitch_4
+    invoke-static {p1, v8, v11, v0}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+
+    move-result p1
+
+    if-eqz p1, :cond_1f
+
+    const-string p1, "Observer Setting : blue_light_filter_on_time/off_time"
+
+    invoke-static {p2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object p1, p0, Lcom/samsung/android/bluelightfilter/b;->a:Lcom/samsung/android/bluelightfilter/BlueLightFilterService;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p1
+
+    invoke-static {p1, v7, v11, v0}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+
+    iget-object p1, p0, Lcom/samsung/android/bluelightfilter/b;->a:Lcom/samsung/android/bluelightfilter/BlueLightFilterService;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p1
+
+    invoke-static {p1, v6, v11, v0}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+
+    move-result p1
+
+    if-eqz p1, :cond_1f
+
+    iget-object p0, p0, Lcom/samsung/android/bluelightfilter/b;->a:Lcom/samsung/android/bluelightfilter/BlueLightFilterService;
+
+    invoke-static {p0, v10}, Ld/a;->d(Landroid/content/Context;I)V
+
+    return-void
+    :cond_1f
+    :goto_6
+    return-void
+        :pswitch_4
+        :pswitch_4

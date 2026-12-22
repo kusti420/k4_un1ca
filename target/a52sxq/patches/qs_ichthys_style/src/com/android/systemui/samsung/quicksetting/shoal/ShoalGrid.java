@@ -26,16 +26,36 @@ final class ShoalGrid extends ViewGroup {
     int[] junctionAt = new int[0];
 
     private final float density;
+    /** The heights now in force (ShoalPanelView.applyFit). */
+    private ShoalFit fit;
     private int innerLeft, honeyTop, wideWidth, junctions;
     private int[] honey;
 
     ShoalGrid(Context context) {
         super(context);
         density = context.getResources().getDisplayMetrics().density;
+        fit = ShoalFit.of(ShoalFit.NORMAL, density);
     }
 
     private int px(float dp) {
         return Math.round(dp * density);
+    }
+
+    void setFit(ShoalFit f) {
+        if (f == fit) return;
+        fit = f;
+        requestLayout();
+    }
+
+    /** {big tiles, height of the circles} for ShoalFit, at a content {@code room} wide. */
+    int[] fitPage(int room) {
+        int n = getChildCount(), wide = Math.min(wideCount, n), cells = n - wide - Math.min(junctionAt.length, n - wide);
+        return new int[] {wide, cells > 0 ? cells(cells, Math.min(room, ShoalPanelView.contentCapPx(getContext())))[1] : 0};
+    }
+
+    private int[] cells(int cells, int inner) {
+        return ShoalLayout.honeycomb(ShoalLayout.rows(cells), cells, inner,
+                ShoalPanelView.CELL * density, px(ShoalPanelView.GAP), ShoalPanelView.OVERLAP * density);
     }
 
     /** Sets what the children are (see the class comment); call before adding them. */
@@ -59,9 +79,9 @@ final class ShoalGrid extends ViewGroup {
         int y = getPaddingTop();
         boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
 
-        // ShoalWideLayout (:283-294): tileWidth = (width - gap) / 2, fixed WIDE_HEIGHT rows
+        // ShoalWideLayout (:283-294): tileWidth = (width - gap) / 2, rows of one height (WIDE_HEIGHT, or ShoalFit's)
         int gap = px(ShoalPanelView.GAP);                 // WIDE_GAP.roundToPx()
-        int wideHeight = px(ShoalPanelView.WIDE_HEIGHT);
+        int wideHeight = fit.wide, rowGap = fit.rowGap;
         wideWidth = Math.max(0, (inner - gap) / 2);
         float scoopRadius = ShoalPanelView.JUNCTION_SCOOP * density / 2f;   // JUNCTION_SCOOP.toPx() / 2f (:350)
         int[] occupied = new int[junctions];
@@ -76,7 +96,7 @@ final class ShoalGrid extends ViewGroup {
                 boolean below = ShoalLayout.scooped(row, occupied);
                 // the first tile of a row meets its junctions with its end-side corners (:210-212, :351)
                 boolean innerOnRight = (i % 2 == 0) != rtl;
-                float[] s = ShoalLayout.scoopCentres(wideWidth, wideHeight, gap, innerOnRight);
+                float[] s = ShoalLayout.scoopCentres(wideWidth, wideHeight, gap, rowGap, innerOnRight);
                 ((ShoalTileView) c).setShape(ShoalTileView.SHAPE_WIDE, above ? s[1] : Float.NaN,
                         below ? s[2] : Float.NaN, s[0], scoopRadius);
             }
@@ -91,13 +111,12 @@ final class ShoalGrid extends ViewGroup {
             }
         }
         if (wide > 0) {
-            y += ShoalLayout.wideBlockHeight(wide, wideHeight, gap);
-            if (cells > 0) y += px(ShoalPanelView.SECTION_GAP);      // Column spacedBy(SECTION_GAP) (:182)
+            y += ShoalLayout.wideBlockHeight(wide, wideHeight, rowGap);
+            if (cells > 0) y += fit.sectionGap;      // Column spacedBy(SECTION_GAP) (:182)
         }
         honeyTop = y;
         if (cells > 0) {
-            honey = ShoalLayout.honeycomb(ShoalLayout.rows(cells), cells, inner,
-                    ShoalPanelView.CELL * density, px(ShoalPanelView.GAP), ShoalPanelView.OVERLAP * density);
+            honey = cells(cells, inner);
             int cell = MeasureSpec.makeMeasureSpec(honey[0], MeasureSpec.EXACTLY);
             for (int i = first; i < n; i++) {
                 View c = getChildAt(i);
@@ -122,19 +141,19 @@ final class ShoalGrid extends ViewGroup {
         int wide = Math.min(wideCount, n);
         int first = Math.min(wide + junctions, n);
         int gap = px(ShoalPanelView.GAP);
-        int wideHeight = px(ShoalPanelView.WIDE_HEIGHT);
+        int wideHeight = fit.wide, rowGap = fit.rowGap;
         boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
         for (int i = 0; i < wide; i++) {
             // placeRelative (:297-300): mirrored in right-to-left
             int col = rtl ? 1 - i % 2 : i % 2;
             int x = innerLeft + col * (wideWidth + gap);
-            int y = getPaddingTop() + (i / 2) * (wideHeight + gap);
+            int y = getPaddingTop() + (i / 2) * (wideHeight + rowGap);
             getChildAt(i).layout(x, y, x + wideWidth, y + wideHeight);
         }
         int scoop = px(ShoalPanelView.JUNCTION_SCOOP);
         for (int i = wide; i < first; i++) {
             // the centre the scooped corners are cut around (:304-312; symmetric, so the same in right-to-left)
-            float[] c = ShoalLayout.junctionCentre(junctionAt[i - wide], wideWidth, wideHeight, gap);
+            float[] c = ShoalLayout.junctionCentre(junctionAt[i - wide], wideWidth, wideHeight, gap, rowGap);
             int x = innerLeft + Math.round(c[0] - scoop / 2f);
             int y = getPaddingTop() + Math.round(c[1] - scoop / 2f);
             getChildAt(i).layout(x, y, x + scoop, y + scoop);

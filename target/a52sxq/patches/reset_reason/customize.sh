@@ -21,16 +21,17 @@ if ! grep -q -x -F "(type k4_reset_reason)" "$CIL"; then
     [ "$(grep -c "^(typeattributeset domain (" "$CIL")" = 1 ] || ABORT "reset_reason: no single domain attribute set"
     sed -i "s/^(typeattributeset domain (/(typeattributeset domain (k4_reset_reason /" "$CIL"
     grep -q "^(typeattributeset domain (k4_reset_reason " "$CIL" || ABORT "reset_reason: failed to add the domain"
+    SEPOLICY_ADD_TO_ATTRIBUTE "$CIL" coredomain k4_reset_reason
     for a in property_type system_property_type system_internal_property_type; do
         [ "$(grep -c "^(typeattributeset $a (" "$CIL")" = 1 ] || ABORT "reset_reason: no single $a attribute set"
         sed -i "s/^(typeattributeset $a (/(typeattributeset $a (k4_reset_reason_prop /" "$CIL"
         grep -q "^(typeattributeset $a (k4_reset_reason_prop " "$CIL" || ABORT "reset_reason: failed to add the prop to $a"
     done
     PC="$SYS/etc/selinux/plat_property_contexts"
-    grep -q "^\(persist\.\)\{0,1\}sys\.k4\.reset_" "$PC" && ABORT "reset_reason: sys.k4.reset_ already in plat_property_contexts"
+    grep -q "^sys\.k4\.reset_\|^persist\.sys\.bootreset_" "$PC" && ABORT "reset_reason: reset properties already in plat_property_contexts"
     [ -z "$(tail -c 1 "$PC")" ] || echo >> "$PC"
     echo "sys.k4.reset_              u:object_r:k4_reset_reason_prop:s0" >> "$PC"
-    echo "persist.sys.k4.reset_      u:object_r:k4_reset_reason_prop:s0" >> "$PC"
+    echo "persist.sys.bootreset_      u:object_r:k4_reset_reason_prop:s0" >> "$PC"
     [ -z "$(tail -c 1 "$CIL")" ] || echo >> "$CIL"
     cat "$SRC/sepolicy.cil" >> "$CIL"
     while read -r RULE; do

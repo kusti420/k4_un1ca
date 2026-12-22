@@ -23,6 +23,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.BasePreferenceController;
 import com.samsung.android.settings.cube.ControlResult;
 import com.samsung.android.settings.cube.ControlValue;
@@ -43,6 +44,7 @@ public class AdaptiveDelayPreferenceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4; // DISABLED_FOR_USER
         return 0;
     }
 
@@ -127,6 +129,9 @@ public class AdaptiveDelayPreferenceController extends BasePreferenceController
         if (preference == null || !TextUtils.equals(preference.getKey(), getPreferenceKey())) {
             return false;
         }
+        if (!OwnerOnly.isOwner(mContext)) {
+            return true;
+        }
         int[] values = values();
         if (values.length == 0 || !isAdaptive()) {
             return true;
@@ -150,7 +155,7 @@ public class AdaptiveDelayPreferenceController extends BasePreferenceController
     @Override
     public void onClick(DialogInterface dialog, int which) {
         int[] values = values();
-        if (which >= 0 && which < values.length) {
+        if (OwnerOnly.isOwner(mContext) && which >= 0 && which < values.length) {
             try {
                 SemSystemProperties.set(PROP, Integer.toString(values[which]));
             } catch (RuntimeException e) {

@@ -26,9 +26,14 @@ STRINGS = (
 ARRAYS = (
     ("sec_ext_home_depth_clock_position_entries", ["Automatic (behind the subject)", "Top", "Middle"]),
     ("sec_ext_home_depth_clock_position_values", ["auto", "20", "50"]),
-    ("sec_ext_home_depth_clock_color_entries", ["White", "Theme color"]),
-    ("sec_ext_home_depth_clock_color_values", ["white", "accent"]),
+    ("sec_ext_home_depth_clock_color_entries", ["Automatic", "White", "Theme color"]),
+    ("sec_ext_home_depth_clock_color_values", ["auto", "white", "accent"]),
 )
+# Earlier contents: a SecSettings decode that already carries them is updated instead of aborting (as qs_ichthys_style)
+SUPERSEDED = {
+    "sec_ext_home_depth_clock_color_entries": ["White", "Theme color"],
+    "sec_ext_home_depth_clock_color_values": ["white", "accent"],
+}
 
 _cache = {}
 def load(desc):
@@ -119,6 +124,10 @@ def add(path, items, render, existing):
     for item in items:
         name, want = item[0], render(item)
         m = re.search(existing % re.escape(name), s, re.S)
+        if m and name in SUPERSEDED and re.sub(r"\s+", "", m.group(0)) == re.sub(r"\s+", "", render((name, SUPERSEDED[name]))):
+            s = s[:m.start()] + want.strip() + s[m.end():]
+            added.append(name)
+            continue
         if m:
             assert re.sub(r"\s+", "", m.group(0)) == re.sub(r"\s+", "", want), "%s already exists with other content" % name
             continue

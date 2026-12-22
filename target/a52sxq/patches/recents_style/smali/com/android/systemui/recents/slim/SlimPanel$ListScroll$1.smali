@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 2004
+    .line 2021
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     invoke-direct {p0}, Landroid/view/ScaleGestureDetector$SimpleOnScaleGestureListener;-><init>()V
@@ -43,7 +43,7 @@
 .method public onScale(Landroid/view/ScaleGestureDetector;)Z
     .registers 5
 
-    .line 2012
+    .line 2029
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->-$$Nest$fgetmCanceled(Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;)Z
@@ -56,7 +56,7 @@
 
     return v1
 
-    .line 2013
+    .line 2030
     :cond_a
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
@@ -76,7 +76,7 @@
 
     invoke-static {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->-$$Nest$fputmScale(Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;F)V
 
-    .line 2014
+    .line 2031
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
@@ -91,7 +91,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->-$$Nest$fputmArmed(Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;Z)V
 
-    .line 2015
+    .line 2032
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -122,7 +122,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 2016
+    .line 2033
     :cond_4b
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
@@ -158,7 +158,7 @@
     :goto_68
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2017
+    .line 2034
     :cond_6b
     const/4 p1, 0x1
 
@@ -168,7 +168,7 @@
 .method public onScaleBegin(Landroid/view/ScaleGestureDetector;)Z
     .registers 2
 
-    .line 2007
+    .line 2024
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->-$$Nest$fgetmCanceled(Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;)Z

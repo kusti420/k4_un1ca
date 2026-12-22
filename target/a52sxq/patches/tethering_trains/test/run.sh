@@ -167,5 +167,31 @@ run "$TRAIN" "" '<apex-info-list>
 <apex-info	moduleName="com.android.tethering" versionCode="374099999" subversionCode="372038420"/>
 </apex-info-list>'
 eq "tab separator and suffix attribute" "$(prop sys.tethering_gap)" "unknown Tethering 374099999"
+CASE="the device open mode is one the gate's SELinux domain has"
+# A plain file stands for /dev/kmsg: a sentinel that survives means the gate opened it for append, else for write.
+grep -q 'exec u:r:apex_dm_relabel:s0 .*/system/bin/tethering_gate' "$HERE/../mainline_tethering_gate.rc" && ok || bad "the rc no longer runs the gate in apex_dm_relabel"
+printf 'sentinel\n' > "$T/devkmsg"
+sed "s|/dev/kmsg|$T/devkmsg|g" "$SCRIPT" > "$T/gate_dev"
+printf '%s\n' "$without_teth" > "$T/updated.xml"
+env -u TGATE_KMSG TGATE_UPDATED="$T/updated.xml" TGATE_PROPFILE="$T/props" "$SH" "$T/gate_dev"
+has "device line" "tethering_gate: Tethering not updated" "$T/devkmsg"
+mode=write; grep -q -x sentinel "$T/devkmsg" && mode=append
+python3 "$HERE/../../wifi_watchdog/test/kmsg_policy.py" apex_dm_relabel "$mode" > "$T/policy" 2>&1 && ok || bad "$(cat "$T/policy")"
+
+CASE="mainline_diag names the cause from the line the gate writes to the kernel log"
+awk '/^gate_request\(\) \{/,/^}/' "$HERE/../../play_system_updates/mainline_diag" > "$T/gate_request.sh"
+for c in "unknown|$TRAIN|$with_teth_unknown|374099999" "pins|$TRAIN373|$with_teth373|373041100" "loader|$TRAIN373|$with_teth373|373041100"; do
+    IFS='|' read -r want live xml ver <<< "$c"
+    case "$want" in
+        pins) cp "$OLD" "$T/bpf/a52_netd.373041100.o"; TGATE_KNOWN_OVERRIDE="$T/legacy.known" run "$live" "" "$xml" ;;
+        loader) rm "$T/bpf/a52_netd.373041100.o"; run "$live" "" "$xml" ;;
+        *) run "$live" "" "$xml" ;;
+    esac
+    cp "$V373" "$T/bpf/a52_netd.373041100.o"
+    mkdir -p "$T/cap"; sed 's/^/<12>[   12.345678] /' "$T/kmsg" > "$T/cap/failed_staged_boot_kmsg.txt"
+    got="$(CAP="$T/cap" CAP_FRESH=1 GATE_VER="$ver" bash -c '. "$1"; gate_request' _ "$T/gate_request.sh")"
+    eq "diag cause" "$got" "$want"
+done
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

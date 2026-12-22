@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 232
+    .line 233
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$4;->this$0:Lcom/android/systemui/recents/slim/SlimSidebar;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onBackInvoked()V
     .registers 3
 
-    .line 236
+    .line 237
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$4;->this$0:Lcom/android/systemui/recents/slim/SlimSidebar;
 
@@ -58,14 +58,14 @@
     :try_end_9
     .catchall {:try_start_0 .. :try_end_9} :catchall_a
 
-    .line 239
+    .line 240
     goto :goto_14
 
-    .line 237
+    .line 238
     :catchall_a
     move-exception v0
 
-    .line 238
+    .line 239
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$4;->this$0:Lcom/android/systemui/recents/slim/SlimSidebar;
 
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimSidebar;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimSidebar;)Lcom/android/systemui/recents/slim/SlimSidebar$Host;
@@ -74,7 +74,7 @@
 
     invoke-interface {v1, v0}, Lcom/android/systemui/recents/slim/SlimSidebar$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 240
+    .line 241
     :goto_14
     return-void
 .end method

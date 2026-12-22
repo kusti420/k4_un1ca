@@ -12,6 +12,8 @@
 
 .field private static final REQUEST_PICK:I = 0x1
 
+.field private static final STATE_PICKING:Ljava/lang/String; = "picking"
+
 
 # instance fields
 .field private mBusy:Z
@@ -20,12 +22,14 @@
 
 .field private mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
+.field private mPicking:Z
+
 
 # direct methods
 .method public constructor <init>()V
     .registers 1
 
-    .line 36
+    .line 38
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 
     return-void
@@ -34,7 +38,7 @@
 .method private builder()Landroid/app/AlertDialog$Builder;
     .registers 3
 
-    .line 254
+    .line 276
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -58,7 +62,7 @@
     :cond_12
     const/4 v0, 0x0
 
-    .line 256
+    .line 278
     :goto_13
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -71,7 +75,7 @@
     :cond_1b
     const v0, 0x10302d2
 
-    .line 257
+    .line 279
     :goto_1e
     invoke-direct {v1, p0, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
 
@@ -81,7 +85,7 @@
 .method private static chmod(Ljava/io/File;I)V
     .registers 2
 
-    .line 294
+    .line 316
     :try_start_0
     invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
@@ -98,7 +102,7 @@
 .method private confirmRemove(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
     .registers 10
 
-    .line 218
+    .line 240
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->root()Ljava/lang/String;
@@ -130,7 +134,7 @@
 
     move-result-object v0
 
-    .line 219
+    .line 241
     :goto_1c
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
 
@@ -148,14 +152,14 @@
 
     move-result-object v2
 
-    .line 220
+    .line 242
     iget-boolean v3, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->external:Z
 
     const/4 v4, 0x0
 
     if-eqz v3, :cond_55
 
-    .line 221
+    .line 243
     iget-object v3, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
 
     iget-object v5, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
@@ -184,7 +188,7 @@
 
     new-array v1, v1, [Ljava/lang/Object;
 
-    .line 222
+    .line 244
     invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -193,7 +197,7 @@
 
     goto :goto_c1
 
-    .line 223
+    .line 245
     :cond_55
     iget v3, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->kind:I
 
@@ -203,7 +207,7 @@
 
     if-ne v3, v5, :cond_8f
 
-    .line 224
+    .line 246
     iget-object v3, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
 
     iget-object v5, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
@@ -232,14 +236,14 @@
 
     new-array v5, v1, [Ljava/lang/Object;
 
-    .line 225
+    .line 247
     invoke-direct {p0, v3, v5}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v3
 
-    new-instance v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$0;
+    new-instance v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda0;
 
-    invoke-direct {v5, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$0;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
+    invoke-direct {v5, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
 
     invoke-virtual {v0, v3, v5}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -247,7 +251,7 @@
 
     new-array v0, v1, [Ljava/lang/Object;
 
-    .line 226
+    .line 248
     invoke-direct {p0, v6, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -256,7 +260,7 @@
 
     goto :goto_c1
 
-    .line 228
+    .line 250
     :cond_8f
     iget v0, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->kind:I
 
@@ -268,7 +272,7 @@
 
     goto :goto_99
 
-    .line 229
+    .line 251
     :cond_97
     const-string v0, "sec_ext_gpu_driver_remove_added_msg"
 
@@ -279,7 +283,7 @@
 
     move-result-object v3
 
-    .line 228
+    .line 250
     invoke-direct {p0, v0, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -292,14 +296,14 @@
 
     new-array v5, v1, [Ljava/lang/Object;
 
-    .line 230
+    .line 252
     invoke-direct {p0, v3, v5}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v3
 
-    new-instance v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$1;
+    new-instance v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda1;
 
-    invoke-direct {v5, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$1;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
+    invoke-direct {v5, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda1;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
 
     invoke-virtual {v0, v3, v5}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -307,14 +311,14 @@
 
     new-array v0, v1, [Ljava/lang/Object;
 
-    .line 231
+    .line 253
     invoke-direct {p0, v6, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p1, v0, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    .line 233
+    .line 255
     :goto_c1
     invoke-virtual {v2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
@@ -322,14 +326,14 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
-    .line 234
-    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$2;
+    .line 256
+    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda2;
 
-    invoke-direct {v0, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$2;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
+    invoke-direct {v0, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda2;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 235
+    .line 257
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/AlertDialog;->show()V
@@ -345,33 +349,33 @@
         }
     .end annotation
 
-    if-eqz p0, :cond_4f
+    if-eqz p0, :cond_4d
 
-    .line 303
+    .line 325
     :try_start_2
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_7
-    .catchall {:try_start_2 .. :try_end_7} :catchall_24
+    .catchall {:try_start_2 .. :try_end_7} :catchall_41
 
     const/high16 v1, 0x10000
 
-    .line 304
+    .line 326
     :try_start_9
     new-array v1, v1, [B
 
     const-wide/16 v2, 0x0
 
-    .line 306
+    .line 328
     :goto_d
     invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
 
     move-result v4
     :try_end_11
-    .catchall {:try_start_9 .. :try_end_11} :catchall_2b
+    .catchall {:try_start_9 .. :try_end_11} :catchall_37
 
-    if-lez v4, :cond_2d
+    if-lez v4, :cond_29
 
     int-to-long v5, v4
 
@@ -379,13 +383,13 @@
 
     cmp-long v5, v2, p2
 
-    if-lez v5, :cond_26
+    if-lez v5, :cond_24
 
-    .line 311
+    .line 333
     :try_start_19
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
     :try_end_1c
-    .catchall {:try_start_19 .. :try_end_1c} :catchall_24
+    .catchall {:try_start_19 .. :try_end_1c} :catchall_41
 
     const-wide/16 p1, -0x1
 
@@ -396,87 +400,81 @@
     :cond_23
     return-wide p1
 
-    :catchall_24
-    move-exception p1
-
-    goto :goto_44
-
-    :cond_26
+    :cond_24
     const/4 v5, 0x0
 
-    .line 309
-    :try_start_27
+    .line 331
+    :try_start_25
     invoke-virtual {v0, v1, v5, v4}, Ljava/io/OutputStream;->write([BII)V
-    :try_end_2a
-    .catchall {:try_start_27 .. :try_end_2a} :catchall_2b
+    :try_end_28
+    .catchall {:try_start_25 .. :try_end_28} :catchall_37
 
     goto :goto_d
 
-    :catchall_2b
-    move-exception p1
-
-    goto :goto_3b
-
-    .line 311
-    :cond_2d
-    :try_start_2d
+    .line 333
+    :cond_29
+    :try_start_29
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
-    :try_end_30
-    .catchall {:try_start_2d .. :try_end_30} :catchall_24
+    :try_end_2c
+    .catchall {:try_start_29 .. :try_end_2c} :catchall_41
 
-    if-eqz p0, :cond_35
+    if-eqz p0, :cond_31
 
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    :cond_35
+    :cond_31
     const/16 p0, 0x1b0
 
-    .line 312
+    .line 334
     invoke-static {p1, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->chmod(Ljava/io/File;I)V
 
     return-wide v2
 
-    .line 303
-    :goto_3b
-    :try_start_3b
+    :catchall_37
+    move-exception p1
+
+    .line 325
+    :try_start_38
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
-    :try_end_3e
-    .catchall {:try_start_3b .. :try_end_3e} :catchall_3f
+    :try_end_3b
+    .catchall {:try_start_38 .. :try_end_3b} :catchall_3c
 
-    goto :goto_43
+    goto :goto_40
 
-    :catchall_3f
+    :catchall_3c
     move-exception p2
 
-    :try_start_40
+    :try_start_3d
     invoke-virtual {p1, p2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_43
+    :goto_40
     throw p1
-    :try_end_44
-    .catchall {:try_start_40 .. :try_end_44} :catchall_24
+    :try_end_41
+    .catchall {:try_start_3d .. :try_end_41} :catchall_41
 
-    :goto_44
-    if-eqz p0, :cond_4e
+    :catchall_41
+    move-exception p1
 
-    :try_start_46
+    if-eqz p0, :cond_4c
+
+    :try_start_44
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
-    :try_end_49
-    .catchall {:try_start_46 .. :try_end_49} :catchall_4a
+    :try_end_47
+    .catchall {:try_start_44 .. :try_end_47} :catchall_48
 
-    goto :goto_4e
+    goto :goto_4c
 
-    :catchall_4a
+    :catchall_48
     move-exception p0
 
     invoke-virtual {p1, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :cond_4e
-    :goto_4e
+    :cond_4c
+    :goto_4c
     throw p1
 
-    .line 301
-    :cond_4f
+    .line 323
+    :cond_4d
     new-instance p0, Ljava/io/IOException;
 
     const-string p1, "no input"
@@ -493,7 +491,7 @@
 
     const/4 v2, 0x0
 
-    .line 270
+    .line 292
     :try_start_2
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -524,7 +522,7 @@
 
     if-eqz p0, :cond_2f
 
-    .line 271
+    .line 293
     :try_start_16
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -547,7 +545,7 @@
 
     if-eqz p0, :cond_2e
 
-    .line 270
+    .line 292
     :try_start_25
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
     :try_end_28
@@ -571,7 +569,7 @@
     :goto_2f
     if-eqz p0, :cond_36
 
-    .line 272
+    .line 294
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
     :try_end_34
     .catch Ljava/lang/RuntimeException; {:try_start_2b .. :try_end_34} :catch_36
@@ -586,7 +584,7 @@
     :goto_36
     if-nez v2, :cond_3c
 
-    .line 274
+    .line 296
     invoke-virtual {v4}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
 
     move-result-object v2
@@ -594,10 +592,10 @@
     :cond_3c
     if-nez v2, :cond_40
 
-    .line 275
+    .line 297
     const-string v2, "zip"
 
-    .line 276
+    .line 298
     :cond_40
     sget-object p0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -623,7 +621,7 @@
 
     move-result-object v2
 
-    .line 277
+    .line 299
     :cond_58
     invoke-static {v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage;->sanitize(Ljava/lang/String;)Ljava/lang/String;
 
@@ -635,7 +633,7 @@
 .method private doRemove(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
     .registers 3
 
-    .line 239
+    .line 261
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     iget-object p1, p1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->id:Ljava/lang/String;
@@ -667,7 +665,7 @@
 .method private fail(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
     .registers 5
 
-    .line 174
+    .line 196
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "sec_ext_gpu_driver_err_"
@@ -700,7 +698,7 @@
 .method private label(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 250
+    .line 272
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-static {p0, v0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Landroid/content/Context;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;Ljava/lang/String;)Ljava/lang/String;
@@ -713,21 +711,21 @@
 .method private lockedMessage()Ljava/lang/String;
     .registers 5
 
-    .line 243
+    .line 265
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->external()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 244
+    .line 266
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v1, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->entry(Ljava/lang/String;)Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;
 
     move-result-object v1
 
-    .line 245
+    .line 267
     iget-object v2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->root()Ljava/lang/String;
@@ -762,7 +760,7 @@
     :goto_28
     if-eqz v1, :cond_2d
 
-    .line 246
+    .line 268
     iget-object v1, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
 
     goto :goto_2e
@@ -799,7 +797,7 @@
 
     return v0
 
-    .line 286
+    .line 308
     :cond_4
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
@@ -811,7 +809,7 @@
 
     return v2
 
-    .line 287
+    .line 309
     :cond_c
     invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
@@ -840,7 +838,7 @@
     :cond_23
     const/16 v0, 0x1f8
 
-    .line 288
+    .line 310
     invoke-static {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->chmod(Ljava/io/File;I)V
 
     return v2
@@ -858,17 +856,17 @@
         }
     .end annotation
 
-    .line 317
+    .line 339
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
     const/16 v1, 0x1000
 
-    .line 318
+    .line 340
     new-array v1, v1, [B
 
-    .line 320
+    .line 342
     :goto_9
     invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -888,7 +886,7 @@
 
     goto :goto_9
 
-    .line 321
+    .line 343
     :cond_1a
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
@@ -900,12 +898,12 @@
 .method private showRemoveList()V
     .registers 7
 
-    .line 199
+    .line 221
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 200
+    .line 222
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->entries()Ljava/util/List;
@@ -938,7 +936,7 @@
 
     goto :goto_f
 
-    .line 201
+    .line 223
     :cond_23
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
@@ -946,12 +944,12 @@
 
     if-eqz v1, :cond_2d
 
-    .line 202
+    .line 224
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
     return-void
 
-    .line 205
+    .line 227
     :cond_2d
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -966,7 +964,7 @@
     :goto_35
     if-ge v4, v1, :cond_44
 
-    .line 206
+    .line 228
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -981,7 +979,7 @@
 
     goto :goto_35
 
-    .line 207
+    .line 229
     :cond_44
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
 
@@ -999,11 +997,11 @@
 
     move-result-object v1
 
-    new-instance v4, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$3;
+    new-instance v4, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda3;
 
-    invoke-direct {v4, p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$3;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Ljava/util/List;)V
+    invoke-direct {v4, p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda3;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Ljava/util/List;)V
 
-    .line 208
+    .line 230
     invoke-virtual {v1, v2, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
@@ -1012,7 +1010,7 @@
 
     new-array v2, v3, [Ljava/lang/Object;
 
-    .line 212
+    .line 234
     invoke-direct {p0, v1, v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -1029,14 +1027,14 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
-    .line 213
-    new-instance v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$4;
+    .line 235
+    new-instance v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda4;
 
-    invoke-direct {v1, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$4;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
+    invoke-direct {v1, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda4;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 214
+    .line 236
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/AlertDialog;->show()V
@@ -1049,17 +1047,17 @@
 
     const/4 v0, 0x0
 
-    .line 178
+    .line 200
     iput-boolean v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mBusy:Z
 
-    .line 179
+    .line 201
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     if-eqz v1, :cond_a
 
     invoke-virtual {v1}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 180
+    .line 202
     :cond_a
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->isFinishing()Z
 
@@ -1075,13 +1073,13 @@
 
     goto/16 :goto_aa
 
-    .line 181
+    .line 203
     :cond_18
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->reload()V
 
-    .line 182
+    .line 204
     aget-object v1, p1, v0
 
     const/4 v2, 0x0
@@ -1090,7 +1088,7 @@
 
     if-nez v1, :cond_4c
 
-    .line 183
+    .line 205
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
@@ -1117,7 +1115,7 @@
 
     new-array v0, v0, [Ljava/lang/Object;
 
-    .line 184
+    .line 206
     invoke-direct {p0, v1, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1134,7 +1132,7 @@
 
     goto :goto_9b
 
-    .line 187
+    .line 209
     :cond_4c
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
 
@@ -1158,7 +1156,7 @@
 
     iget-object v3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
-    .line 188
+    .line 210
     invoke-virtual {v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->stockDriver()Ljava/lang/String;
 
     move-result-object v3
@@ -1185,14 +1183,14 @@
 
     new-array v4, v0, [Ljava/lang/Object;
 
-    .line 189
+    .line 211
     invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v3
 
-    new-instance v4, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$6;
+    new-instance v4, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda5;
 
-    invoke-direct {v4, p0, v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$6;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Ljava/lang/String;)V
+    invoke-direct {v4, p0, v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda5;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Ljava/lang/String;)V
 
     invoke-virtual {p1, v3, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -1202,7 +1200,7 @@
 
     new-array v0, v0, [Ljava/lang/Object;
 
-    .line 192
+    .line 214
     invoke-direct {p0, v1, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1217,17 +1215,17 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
-    .line 194
+    .line 216
     :goto_9b
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
-    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$7;
+    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda6;
 
-    invoke-direct {v0, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$7;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
+    invoke-direct {v0, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda6;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 195
+    .line 217
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/AlertDialog;->show()V
@@ -1240,18 +1238,18 @@
 .method private stage(Landroid/net/Uri;)[Ljava/lang/String;
     .registers 4
 
-    .line 332
+    .line 354
     const-class v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;
 
     monitor-enter v0
 
-    .line 333
+    .line 355
     :try_start_3
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->reload()V
 
-    .line 334
+    .line 356
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->stageLocked(Landroid/net/Uri;)[Ljava/lang/String;
 
     move-result-object p0
@@ -1263,7 +1261,7 @@
     :catchall_e
     move-exception p0
 
-    .line 335
+    .line 357
     monitor-exit v0
     :try_end_10
     .catchall {:try_start_3 .. :try_end_10} :catchall_e
@@ -1276,7 +1274,7 @@
 
     move-object/from16 v1, p0
 
-    .line 100
+    .line 122
     const-string v2, "io"
 
     const-string v3, ""
@@ -1287,12 +1285,12 @@
 
     move-result-object v0
 
-    .line 101
+    .line 123
     invoke-virtual {v0}, Ljava/io/File;->list()[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 102
+    .line 124
     const-string v5, ".tmp-"
 
     if-eqz v4, :cond_2b
@@ -1323,7 +1321,7 @@
 
     goto :goto_16
 
-    .line 103
+    .line 125
     :cond_2b
     new-instance v4, Ljava/io/File;
 
@@ -1349,7 +1347,7 @@
 
     invoke-direct {v4, v0, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 105
+    .line 127
     :try_start_46
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mkdir(Ljava/io/File;)Z
 
@@ -1365,12 +1363,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_46 .. :try_end_50} :catch_260
     .catchall {:try_start_46 .. :try_end_50} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 106
+    .line 128
     :cond_54
     :try_start_54
     new-instance v5, Ljava/io/File;
@@ -1379,7 +1377,7 @@
 
     invoke-direct {v5, v4, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 107
+    .line 129
     invoke-virtual {v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v6
@@ -1404,7 +1402,7 @@
 
     cmp-long v6, v9, v11
 
-    .line 108
+    .line 130
     const-string v13, "too_large"
 
     if-gez v6, :cond_82
@@ -1424,12 +1422,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_76 .. :try_end_7e} :catch_260
     .catchall {:try_start_76 .. :try_end_7e} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 109
+    .line 131
     :cond_82
     :try_start_82
     invoke-virtual {v0}, Ljava/io/File;->getUsableSpace()J
@@ -1454,12 +1452,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_82 .. :try_end_94} :catch_260
     .catchall {:try_start_82 .. :try_end_94} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 110
+    .line 132
     :cond_98
     :try_start_98
     invoke-direct/range {p0 .. p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->displayName(Landroid/net/Uri;)Ljava/lang/String;
@@ -1470,7 +1468,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_98 .. :try_end_9c} :catch_260
     .catchall {:try_start_98 .. :try_end_9c} :catchall_25e
 
-    .line 113
+    .line 135
     :try_start_9c
     new-instance v7, Ljava/util/zip/ZipFile;
 
@@ -1480,18 +1478,18 @@
     .catch Ljava/lang/RuntimeException; {:try_start_9c .. :try_end_a1} :catch_260
     .catchall {:try_start_9c .. :try_end_a1} :catchall_25e
 
-    .line 118
+    .line 140
     :try_start_a1
     new-instance v9, Ljava/util/ArrayList;
 
     invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
 
-    .line 119
+    .line 141
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
     move-result-object v10
 
-    .line 120
+    .line 142
     :cond_aa
     :goto_aa
     invoke-interface {v10}, Ljava/util/Enumeration;->hasMoreElements()Z
@@ -1500,14 +1498,14 @@
 
     if-eqz v14, :cond_c4
 
-    .line 121
+    .line 143
     invoke-interface {v10}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v14
 
     check-cast v14, Ljava/util/zip/ZipEntry;
 
-    .line 122
+    .line 144
     invoke-virtual {v14}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v15
@@ -1522,7 +1520,7 @@
 
     goto :goto_aa
 
-    .line 124
+    .line 146
     :cond_c4
     const-string v10, "module.prop"
 
@@ -1532,7 +1530,7 @@
 
     if-eqz v10, :cond_fb
 
-    .line 125
+    .line 147
     invoke-virtual {v10}, Ljava/util/zip/ZipEntry;->getSize()J
 
     move-result-wide v14
@@ -1543,7 +1541,7 @@
 
     if-gez v14, :cond_fb
 
-    .line 126
+    .line 148
     invoke-virtual {v7, v10}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
 
     move-result-object v10
@@ -1552,7 +1550,7 @@
 
     const/high16 v14, 0x10000
 
-    .line 127
+    .line 149
     :try_start_dd
     invoke-static {v10, v14}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->readAll(Ljava/io/InputStream;I)[B
 
@@ -1571,7 +1569,7 @@
     :cond_e8
     if-eqz v10, :cond_fb
 
-    .line 129
+    .line 151
     :try_start_ea
     invoke-virtual {v10}, Ljava/io/InputStream;->close()V
     :try_end_ed
@@ -1586,7 +1584,7 @@
 
     if-eqz v10, :cond_fa
 
-    .line 126
+    .line 148
     :try_start_f2
     invoke-virtual {v10}, Ljava/io/InputStream;->close()V
     :try_end_f5
@@ -1604,14 +1602,14 @@
     :goto_fa
     throw v5
 
-    .line 131
+    .line 153
     :cond_fb
     :goto_fb
     invoke-static {v9}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage;->plan(Ljava/util/List;)Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Plan;
 
     move-result-object v9
 
-    .line 132
+    .line 154
     iget-object v10, v9, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Plan;->error:Ljava/lang/String;
 
     if-eqz v10, :cond_112
@@ -1626,7 +1624,7 @@
     :try_end_10b
     .catchall {:try_start_f7 .. :try_end_10b} :catchall_24f
 
-    .line 142
+    .line 164
     :try_start_10b
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
     :try_end_10e
@@ -1634,12 +1632,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_10b .. :try_end_10e} :catch_260
     .catchall {:try_start_10b .. :try_end_10e} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 134
+    .line 156
     :cond_112
     :try_start_112
     iget-object v9, v9, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Plan;->files:Ljava/util/Map;
@@ -1669,7 +1667,7 @@
 
     move-wide/from16 v16, v11
 
-    .line 135
+    .line 157
     new-instance v11, Ljava/io/File;
 
     invoke-interface {v10}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
@@ -1680,7 +1678,7 @@
 
     invoke-direct {v11, v4, v12}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 136
+    .line 158
     invoke-virtual {v11}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v12
@@ -1697,7 +1695,7 @@
     :try_end_144
     .catchall {:try_start_112 .. :try_end_144} :catchall_24f
 
-    .line 142
+    .line 164
     :try_start_144
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
     :try_end_147
@@ -1705,12 +1703,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_144 .. :try_end_147} :catch_260
     .catchall {:try_start_144 .. :try_end_147} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 137
+    .line 159
     :cond_14b
     :try_start_14b
     invoke-interface {v10}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
@@ -1743,7 +1741,7 @@
 
     const-wide/16 v5, 0x12c
 
-    .line 138
+    .line 160
     invoke-static {v5, v6}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v0
@@ -1754,7 +1752,7 @@
     :try_end_172
     .catchall {:try_start_14b .. :try_end_172} :catchall_24f
 
-    .line 142
+    .line 164
     :try_start_172
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
     :try_end_175
@@ -1762,7 +1760,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_172 .. :try_end_175} :catch_260
     .catchall {:try_start_172 .. :try_end_175} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
@@ -1778,20 +1776,20 @@
 
     goto :goto_11d
 
-    .line 142
+    .line 164
     :cond_181
     :try_start_181
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
 
-    .line 144
+    .line 166
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
 
-    .line 145
+    .line 167
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage;->check(Ljava/io/File;)Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;
 
     move-result-object v5
 
-    .line 146
+    .line 168
     iget-object v7, v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;->error:Ljava/lang/String;
 
     if-eqz v7, :cond_19b
@@ -1808,12 +1806,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_181 .. :try_end_197} :catch_260
     .catchall {:try_start_181 .. :try_end_197} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 147
+    .line 169
     :cond_19b
     :try_start_19b
     iget-object v7, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
@@ -1826,7 +1824,7 @@
 
     if-eqz v7, :cond_1b5
 
-    .line 148
+    .line 170
     const-string v0, "duplicate"
 
     iget-object v5, v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;->version:Ljava/lang/String;
@@ -1843,12 +1841,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_19b .. :try_end_1b1} :catch_260
     .catchall {:try_start_19b .. :try_end_1b1} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
 
-    .line 150
+    .line 172
     :cond_1b5
     :try_start_1b5
     iget-object v7, v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;->version:Ljava/lang/String;
@@ -1871,19 +1869,19 @@
 
     move-result-object v7
 
-    .line 151
+    .line 173
     new-instance v8, Ljava/io/File;
 
     invoke-direct {v8, v0, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 152
+    .line 174
     new-instance v0, Ljava/io/File;
 
     const-string v9, "info"
 
     invoke-direct {v0, v4, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 153
+    .line 175
     new-instance v9, Ljava/io/FileOutputStream;
 
     invoke-direct {v9, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
@@ -1892,7 +1890,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_1b5 .. :try_end_1da} :catch_260
     .catchall {:try_start_1b5 .. :try_end_1da} :catchall_25e
 
-    .line 154
+    .line 176
     :try_start_1da
     iget-object v10, v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;->version:Ljava/lang/String;
 
@@ -1930,16 +1928,16 @@
     :try_end_203
     .catchall {:try_start_1da .. :try_end_203} :catchall_244
 
-    .line 155
+    .line 177
     :try_start_203
     invoke-virtual {v9}, Ljava/io/OutputStream;->close()V
 
     const/16 v9, 0x1b0
 
-    .line 156
+    .line 178
     invoke-static {v0, v9}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->chmod(Ljava/io/File;I)V
 
-    .line 157
+    .line 179
     invoke-virtual {v8}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -1957,35 +1955,35 @@
     :cond_218
     const/4 v4, 0x0
 
-    .line 159
+    .line 181
     new-instance v0, Ljava/io/File;
 
     const-string v10, "ready"
 
     invoke-direct {v0, v8, v10}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 160
+    .line 182
     invoke-static {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->touch(Ljava/io/File;)Z
 
     move-result v10
 
     if-nez v10, :cond_22e
 
-    .line 161
+    .line 183
     invoke-static {v8}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
-    .line 162
+    .line 184
     invoke-direct {v1, v2, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->fail(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 
-    .line 164
+    .line 186
     :cond_22e
     invoke-static {v0, v9}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->chmod(Ljava/io/File;I)V
 
-    .line 165
+    .line 187
     iget-object v0, v5, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPackage$Result;->version:Ljava/lang/String;
 
     invoke-static {v0, v6}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->addedLabel(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1998,7 +1996,7 @@
 
     return-object v0
 
-    .line 157
+    .line 179
     :cond_23c
     :goto_23c
     invoke-direct {v1, v2, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->fail(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
@@ -2009,7 +2007,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_203 .. :try_end_240} :catch_260
     .catchall {:try_start_203 .. :try_end_240} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
@@ -2019,7 +2017,7 @@
 
     move-object v5, v0
 
-    .line 153
+    .line 175
     :try_start_246
     invoke-virtual {v9}, Ljava/io/OutputStream;->close()V
     :try_end_249
@@ -2039,13 +2037,13 @@
     :catchall_24f
     move-exception v0
 
-    .line 142
+    .line 164
     invoke-virtual {v7}, Ljava/util/zip/ZipFile;->close()V
 
-    .line 143
+    .line 165
     throw v0
 
-    .line 115
+    .line 137
     :catch_254
     const-string v0, "not_zip"
 
@@ -2057,7 +2055,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_24b .. :try_end_25a} :catch_260
     .catchall {:try_start_24b .. :try_end_25a} :catchall_25e
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     return-object v0
@@ -2067,7 +2065,7 @@
 
     goto :goto_26a
 
-    .line 167
+    .line 189
     :catch_260
     :try_start_260
     invoke-direct {v1, v2, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->fail(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
@@ -2078,7 +2076,7 @@
 
     if-eqz v4, :cond_269
 
-    .line 169
+    .line 191
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
     :cond_269
@@ -2089,7 +2087,7 @@
 
     invoke-static {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->deleteTree(Ljava/io/File;)Z
 
-    .line 170
+    .line 192
     :cond_26f
     throw v0
 .end method
@@ -2097,7 +2095,7 @@
 .method private varargs str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 4
 
-    .line 265
+    .line 287
     const-string v0, "string"
 
     invoke-static {v0, p1}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -2116,7 +2114,7 @@
 
     const/4 v0, 0x1
 
-    .line 261
+    .line 283
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p0
@@ -2128,71 +2126,71 @@
 
 
 # virtual methods
-.method synthetic lambda$confirmRemove$6$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$confirmRemove$0$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 225
+    .line 247
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->doRemove(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
 
     return-void
 .end method
 
-.method synthetic lambda$confirmRemove$7$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$confirmRemove$1$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 230
+    .line 252
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->doRemove(Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;)V
 
     return-void
 .end method
 
-.method synthetic lambda$confirmRemove$8$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
+.method synthetic lambda$confirmRemove$2$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
     .registers 2
 
-    .line 234
+    .line 256
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
     return-void
 .end method
 
-.method synthetic lambda$onActivityResult$0$com-samsung-android-settings-display-gpudriver-GpuDriverActivity([Ljava/lang/String;)V
-    .registers 2
-
-    .line 88
-    invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->showResult([Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method synthetic lambda$onActivityResult$1$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/net/Uri;)V
+.method synthetic lambda$onActivityResult$0$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/net/Uri;)V
     .registers 3
 
-    .line 87
+    .line 103
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->stage(Landroid/net/Uri;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 88
-    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$5;
+    .line 104
+    new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda8;
 
-    invoke-direct {v0, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$5;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;[Ljava/lang/String;)V
+    invoke-direct {v0, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda8;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;[Ljava/lang/String;)V
 
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     return-void
 .end method
 
-.method synthetic lambda$showRemoveList$4$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Ljava/util/List;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$onActivityResult$1$com-samsung-android-settings-display-gpudriver-GpuDriverActivity([Ljava/lang/String;)V
+    .registers 2
+
+    .line 104
+    invoke-direct {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->showResult([Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method synthetic lambda$showRemoveList$0$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Ljava/util/List;Landroid/content/DialogInterface;I)V
     .registers 5
 
-    .line 209
+    .line 231
     iget-object p2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     const/4 v0, 0x0
 
     invoke-virtual {p2, v0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 210
+    .line 232
     invoke-interface {p1, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
@@ -2204,19 +2202,19 @@
     return-void
 .end method
 
-.method synthetic lambda$showRemoveList$5$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
+.method synthetic lambda$showRemoveList$1$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
     .registers 2
 
-    .line 213
+    .line 235
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
     return-void
 .end method
 
-.method synthetic lambda$showResult$2$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
+.method synthetic lambda$showResult$0$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 190
+    .line 212
     iget-object p2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {p2, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->select(Ljava/lang/String;)Z
@@ -2235,10 +2233,10 @@
     return-void
 .end method
 
-.method synthetic lambda$showResult$3$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
+.method synthetic lambda$showResult$1$com-samsung-android-settings-display-gpudriver-GpuDriverActivity(Landroid/content/DialogInterface;)V
     .registers 2
 
-    .line 194
+    .line 216
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
     return-void
@@ -2247,110 +2245,125 @@
 .method protected onActivityResult(IILandroid/content/Intent;)V
     .registers 6
 
-    .line 76
+    .line 88
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
     const/4 v0, 0x1
 
-    if-eq p1, v0, :cond_7
+    if-ne p1, v0, :cond_5b
 
-    return-void
+    .line 89
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
 
-    :cond_7
-    if-eqz p3, :cond_e
+    move-result p1
 
-    .line 78
-    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+    if-nez p1, :cond_d
 
-    move-result-object p1
+    goto :goto_5b
 
-    goto :goto_f
-
-    :cond_e
+    :cond_d
     const/4 p1, 0x0
 
-    .line 79
-    :goto_f
-    iget-object p3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
+    .line 90
+    iput-boolean p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mPicking:Z
 
-    invoke-virtual {p3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->rootFree()Z
+    if-eqz p3, :cond_17
 
-    move-result p3
-
-    if-nez p3, :cond_4d
-
-    const/4 p3, -0x1
-
-    if-ne p2, p3, :cond_4d
-
-    if-nez p1, :cond_1d
-
-    goto :goto_4d
-
-    .line 83
-    :cond_1d
-    iput-boolean v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mBusy:Z
-
-    .line 84
-    invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
-
-    move-result-object p2
-
-    const-string p3, "sec_ext_gpu_driver_add_checking"
-
-    const/4 v0, 0x0
-
-    new-array v1, v0, [Ljava/lang/Object;
-
-    invoke-direct {p0, p3, v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    .line 91
+    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object p3
 
-    invoke-virtual {p2, p3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    goto :goto_18
 
-    move-result-object p2
+    :cond_17
+    const/4 p3, 0x0
 
-    invoke-virtual {p2, v0}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
+    .line 92
+    :goto_18
+    iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
-    move-result-object p2
+    invoke-virtual {v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->rootFree()Z
 
-    invoke-virtual {p2}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+    move-result v1
 
-    move-result-object p2
+    if-nez v1, :cond_58
 
+    const/4 v1, -0x1
+
+    if-ne p2, v1, :cond_58
+
+    if-nez p3, :cond_26
+
+    goto :goto_58
+
+    .line 96
+    :cond_26
+    iput-boolean v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mBusy:Z
+
+    .line 97
+    new-instance p2, Landroid/app/ProgressDialog;
+
+    invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->builder()Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-direct {p2, v0}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;)V
+
+    .line 98
+    const-string v0, "sec_ext_gpu_driver_add_checking"
+
+    new-array v1, p1, [Ljava/lang/Object;
+
+    invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Landroid/app/ProgressDialog;->setMessage(Ljava/lang/CharSequence;)V
+
+    .line 99
+    invoke-virtual {p2, p1}, Landroid/app/ProgressDialog;->setCancelable(Z)V
+
+    .line 100
     iput-object p2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
-    .line 85
+    .line 101
     invoke-virtual {p2}, Landroid/app/AlertDialog;->show()V
 
-    .line 86
-    new-instance p2, Ljava/lang/Thread;
+    .line 102
+    new-instance p1, Ljava/lang/Thread;
 
-    new-instance p3, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$8;
+    new-instance p2, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda7;
 
-    invoke-direct {p3, p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$8;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Landroid/net/Uri;)V
+    invoke-direct {p2, p0, p3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity$$ExternalSyntheticLambda7;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;Landroid/net/Uri;)V
 
     const-string p0, "gpudrv-add"
 
-    invoke-direct {p2, p3, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+    invoke-direct {p1, p2, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 89
-    invoke-virtual {p2}, Ljava/lang/Thread;->start()V
+    .line 105
+    invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
     return-void
 
-    .line 80
-    :cond_4d
-    :goto_4d
+    .line 93
+    :cond_58
+    :goto_58
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
+    :cond_5b
+    :goto_5b
     return-void
 .end method
 
 .method public onBackPressed()V
     .registers 2
 
-    .line 326
+    .line 348
     iget-boolean v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mBusy:Z
 
     if-nez v0, :cond_7
@@ -2364,10 +2377,10 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 6
 
-    .line 48
+    .line 53
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 49
+    .line 54
     new-instance v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     new-instance v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController$SystemProps;
@@ -2384,12 +2397,20 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
-    .line 50
+    .line 55
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_87
+
+    iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
+
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->rootFree()Z
 
     move-result v0
 
-    if-nez v0, :cond_70
+    if-nez v0, :cond_87
 
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
@@ -2397,17 +2418,31 @@
 
     move-result v0
 
-    if-nez v0, :cond_25
+    if-nez v0, :cond_2d
 
-    goto :goto_70
+    goto :goto_87
 
-    :cond_25
-    if-eqz p1, :cond_28
+    :cond_2d
+    if-eqz p1, :cond_3d
 
-    goto :goto_6f
+    .line 62
+    const-string v0, "picking"
 
-    .line 55
-    :cond_28
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mPicking:Z
+
+    if-nez p1, :cond_86
+
+    .line 63
+    invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
+
+    return-void
+
+    .line 66
+    :cond_3d
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->getIntent()Landroid/content/Intent;
 
     move-result-object p1
@@ -2422,15 +2457,15 @@
 
     move-result p1
 
-    if-eqz p1, :cond_3c
+    if-eqz p1, :cond_51
 
-    .line 56
+    .line 67
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->showRemoveList()V
 
     return-void
 
-    .line 59
-    :cond_3c
+    .line 70
+    :cond_51
     const-string p1, "application/x-zip-compressed"
 
     const-string v0, "application/octet-stream"
@@ -2453,16 +2488,19 @@
 
     const/4 v0, 0x1
 
-    .line 63
-    :try_start_51
+    .line 74
+    :try_start_66
+    iput-boolean v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mPicking:Z
+
+    .line 75
     invoke-virtual {p0, p1, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_54
-    .catch Ljava/lang/RuntimeException; {:try_start_51 .. :try_end_54} :catch_55
+    :try_end_6b
+    .catch Ljava/lang/RuntimeException; {:try_start_66 .. :try_end_6b} :catch_6c
 
     return-void
 
-    .line 65
-    :catch_55
+    .line 77
+    :catch_6c
     new-instance p1, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
@@ -2481,24 +2519,25 @@
 
     move-result-object p1
 
-    .line 67
-    :try_start_68
+    .line 79
+    :try_start_7f
     invoke-virtual {p0, p1, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_6b
-    .catch Ljava/lang/RuntimeException; {:try_start_68 .. :try_end_6b} :catch_6c
+    :try_end_82
+    .catch Ljava/lang/RuntimeException; {:try_start_7f .. :try_end_82} :catch_83
 
-    goto :goto_6f
+    goto :goto_86
 
-    .line 69
-    :catch_6c
+    .line 81
+    :catch_83
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
-    :goto_6f
+    :cond_86
+    :goto_86
     return-void
 
-    .line 51
-    :cond_70
-    :goto_70
+    .line 56
+    :cond_87
+    :goto_87
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->finish()V
 
     return-void
@@ -2507,16 +2546,32 @@
 .method protected onDestroy()V
     .registers 2
 
-    .line 94
+    .line 116
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mDialog:Landroid/app/AlertDialog;
 
     if-eqz v0, :cond_7
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 95
+    .line 117
     :cond_7
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
+
+    return-void
+.end method
+
+.method protected onSaveInstanceState(Landroid/os/Bundle;)V
+    .registers 3
+
+    .line 110
+    invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
+
+    .line 111
+    const-string v0, "picking"
+
+    iget-boolean p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverActivity;->mPicking:Z
+
+    invoke-virtual {p1, v0, p0}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
     return-void
 .end method

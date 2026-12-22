@@ -23,9 +23,10 @@ python3 "$HERE/gpu_import.py" "$U/GpuDriverActivity.java" "$TMP/GpuDriverActivit
 "$JAVA" -cp "$TMP" com.samsung.android.settings.display.gpudriver.GpuDriverActivity "$TMP"
 "$JAVA" -cp "$TMP" com.samsung.android.settings.extended.integrity.KeyboxHealthHostTest
 "$JAVA" -cp "$TMP" com.samsung.android.settings.extended.kernel.KernelHostTest
+python3 "$HERE/ui.py" "$HERE/.." "$TMP" "$JAVAC" "$JAVA"
 
 # Exercise picker callbacks and mirrored SettingsProvider failures in isolation.
 python3 "$HERE/selection_ui.py"
 SEL="$HERE/../selection"
-"$JAVAC" --release 11 -d "$TMP/selection" "$SEL/SelectionSave.java" $(find "$SEL/test" -name '*.java')
+"$JAVAC" --release 11 -d "$TMP/selection" "$SEL/SelectionSave.java" "$SEL/OwnerOnly.java" $(find "$SEL/test" -name '*.java')
 "$JAVA" -cp "$TMP/selection" SelectionSaveTest

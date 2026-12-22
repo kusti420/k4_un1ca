@@ -61,6 +61,7 @@ class Context {
     void boundary(){send(Intent.ACTION_SCREEN_OFF);}
 }
 class Settings { static class System { static int getInt(Object o,String k,int d){return d;} } }
+class ShoalUser { static int systemInt(Context c,String k,int d){return d;} }
 class QSHost {
     final Context root, guest=new Context();
     boolean stale, wrongContext, missing;

@@ -59,7 +59,7 @@
         }
     .end annotation
 
-    .line 1805
+    .line 1822
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$23;->val$owner:I
 
     iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$23;->val$pkg:Ljava/lang/String;
@@ -82,7 +82,7 @@
 .method public run()V
     .registers 12
 
-    .line 1809
+    .line 1826
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23;->val$owner:I
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -93,7 +93,7 @@
 
     return-void
 
-    .line 1810
+    .line 1827
     :cond_9
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -117,7 +117,7 @@
 
     move-result v7
 
-    .line 1811
+    .line 1828
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -138,6 +138,6 @@
 
     invoke-virtual {v0, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1832
+    .line 1849
     return-void
 .end method

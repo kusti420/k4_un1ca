@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 338
+    .line 339
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$5;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -43,13 +43,13 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 4
 
-    .line 342
+    .line 343
     :try_start_0
     invoke-virtual {p2}, Landroid/content/Intent;->getData()Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 343
+    .line 344
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$5;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     if-eqz p1, :cond_d
@@ -68,21 +68,21 @@
     :try_end_11
     .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
-    .line 346
+    .line 347
     goto :goto_1a
 
-    .line 344
+    .line 345
     :catchall_12
     move-exception p1
 
-    .line 345
+    .line 346
     const-string p2, "SlimRecents"
 
     const-string v0, "package change"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 347
+    .line 348
     :goto_1a
     return-void
 .end method

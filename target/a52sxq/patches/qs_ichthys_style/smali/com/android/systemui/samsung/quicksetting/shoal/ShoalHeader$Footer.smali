@@ -24,11 +24,21 @@
 
 .field private static final BUTTON_PAD:F = 4.0f
 
+.field private static final DOTS_ROW:F = 36.0f
+
 .field private static final TOP:F = 8.0f
 
 
 # instance fields
 .field private final density:F
+
+.field private final dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
+
+.field private final edit:Landroid/view/View;
+
+.field private final indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
+
+.field private ownRow:Z
 
 .field private final power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
 
@@ -38,160 +48,143 @@
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;I)V
-    .registers 16
+.method constructor <init>(Landroid/content/Context;ILandroid/view/View;Landroid/view/View;Landroid/view/View;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;)V
+    .registers 9
 
-    .line 546
+    .line 560
     invoke-direct {p0, p1}, Landroid/view/ViewGroup;-><init>(Landroid/content/Context;)V
 
-    .line 547
-    iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+    .line 561
+    iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
 
-    .line 548
+    .line 562
+    iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->edit:Landroid/view/View;
+
+    .line 563
+    move-object p2, p4
+
+    check-cast p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
+
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
+
+    .line 564
+    move-object p2, p5
+
+    check-cast p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
+
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
+
+    .line 565
+    iput-object p6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    .line 566
+    iput-object p7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    .line 567
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    move-result-object p3
+    move-result-object p1
 
-    invoke-virtual {p3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object p3
+    move-result-object p1
 
-    iget p3, p3, Landroid/util/DisplayMetrics;->density:F
+    iget p1, p1, Landroid/util/DisplayMetrics;->density:F
 
-    iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->density:F
+    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->density:F
 
-    .line 549
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    .line 568
+    const/4 p1, 0x5
 
-    .line 550
-    const-string p3, "accessibility_quick_settings_settings"
+    new-array p2, p1, [Landroid/view/View;
 
-    const-string v1, "Settings"
+    const/4 v0, 0x0
 
-    invoke-static {p1, p3, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smstring(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    aput-object p3, p2, v0
 
-    move-result-object v5
+    const/4 p3, 0x1
 
-    const-string v3, "ic_settings"
+    aput-object p4, p2, p3
 
-    const v4, 0x1080049
+    const/4 p3, 0x2
 
-    move-object v1, p1
+    aput-object p5, p2, p3
 
-    move-object v2, p2
+    const/4 p3, 0x3
 
-    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/String;ILjava/lang/String;)V
+    aput-object p6, p2, p3
 
-    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    const/4 p3, 0x4
 
-    .line 551
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    aput-object p7, p2, p3
 
-    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda1;
+    :goto_33
+    if-ge v0, p1, :cond_3f
 
-    invoke-direct {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda1;-><init>()V
+    aget-object p3, p2, v0
 
-    invoke-virtual {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    if-eqz p3, :cond_3c
 
-    .line 552
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    invoke-virtual {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->addView(Landroid/view/View;)V
 
-    .line 553
-    const-string p1, "accessibility_quick_settings_power_menu"
+    :cond_3c
+    add-int/lit8 v0, v0, 0x1
 
-    const-string p2, "Power menu"
+    goto :goto_33
 
-    invoke-static {v1, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smstring(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v11
-
-    const-string v9, "ic_qs_footer_power"
-
-    const v10, 0x1080030
-
-    move-object v7, v1
-
-    move-object v8, v2
-
-    invoke-direct/range {v6 .. v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/String;ILjava/lang/String;)V
-
-    iput-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    .line 554
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda2;
-
-    invoke-direct {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda2;-><init>()V
-
-    invoke-virtual {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 555
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->addView(Landroid/view/View;)V
-
-    .line 556
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->addView(Landroid/view/View;)V
-
-    .line 557
+    .line 569
+    :cond_3f
     return-void
 .end method
 
-.method static synthetic lambda$new$0(Landroid/view/View;)V
-    .registers 2
+.method private middle()Landroid/view/View;
+    .registers 3
 
-    .line 551
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda3;
+    .line 583
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
 
-    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda3;-><init>(Landroid/view/View;)V
+    const/16 v1, 0x8
 
-    const-string p0, "settings"
+    if-eqz v0, :cond_11
 
-    invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smguarded(Ljava/lang/String;Ljava/lang/Runnable;)V
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
 
-    return-void
-.end method
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->getVisibility()I
 
-.method static synthetic lambda$new$1(Landroid/view/View;)V
-    .registers 1
+    move-result v0
 
-    .line 551
-    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smopenSettings(Landroid/view/View;)V
+    if-eq v0, v1, :cond_11
 
-    return-void
-.end method
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
 
-.method static synthetic lambda$new$2(Landroid/view/View;)V
-    .registers 2
+    goto :goto_1d
 
-    .line 554
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda0;
+    .line 584
+    :cond_11
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
 
-    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer$$ExternalSyntheticLambda0;-><init>(Landroid/view/View;)V
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getVisibility()I
 
-    const-string p0, "power"
+    move-result v0
 
-    invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smguarded(Ljava/lang/String;Ljava/lang/Runnable;)V
+    if-eq v0, v1, :cond_1c
 
-    return-void
-.end method
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
 
-.method static synthetic lambda$new$3(Landroid/view/View;)V
-    .registers 1
+    goto :goto_1d
 
-    .line 554
-    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smopenPowerMenu(Landroid/view/View;)V
+    :cond_1c
+    const/4 v0, 0x0
 
-    return-void
+    .line 583
+    :goto_1d
+    return-object v0
 .end method
 
 .method private px(F)I
     .registers 3
 
-    .line 560
+    .line 572
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->density:F
 
     mul-float/2addr p1, v0
@@ -206,9 +199,9 @@
 
 # virtual methods
 .method protected onLayout(ZIIII)V
-    .registers 8
+    .registers 12
 
-    .line 579
+    .line 607
     sub-int/2addr p4, p2
 
     const/high16 p1, 0x42300000    # 44.0f
@@ -217,93 +210,210 @@
 
     move-result p1
 
-    const/high16 p2, 0x41000000    # 8.0f
+    iget-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    const/4 p3, 0x0
+
+    if-eqz p2, :cond_13
+
+    const/high16 p2, 0x42100000    # 36.0f
 
     invoke-direct {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
 
     move-result p2
 
-    .line 580
+    goto :goto_14
+
+    :cond_13
+    move p2, p3
+
+    :goto_14
+    const/high16 p5, 0x41000000    # 8.0f
+
+    invoke-direct {p0, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v0
+
+    add-int/2addr p2, v0
+
+    .line 608
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->getLayoutDirection()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_23
+
+    goto :goto_24
+
+    :cond_23
+    move v1, p3
+
+    .line 610
+    :goto_24
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+
+    if-eqz v1, :cond_29
+
+    goto :goto_2c
+
+    :cond_29
+    sub-int v0, p4, v0
+
+    sub-int/2addr v0, p1
+
+    .line 611
+    :goto_2c
+    const/high16 v2, 0x40800000    # 4.0f
+
+    if-eqz v1, :cond_3a
+
+    add-int v3, v0, p1
+
+    invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v2
+
+    mul-int/lit8 v2, v2, 0x2
+
+    add-int/2addr v3, v2
+
+    goto :goto_44
+
+    :cond_3a
+    invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v2
+
+    mul-int/lit8 v2, v2, 0x2
+
+    sub-int v2, v0, v2
+
+    sub-int v3, v2, p1
+
+    .line 612
+    :goto_44
+    if-eqz v1, :cond_4c
+
+    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+
+    sub-int v1, p4, v1
+
+    sub-int/2addr v1, p1
+
+    goto :goto_4e
+
+    :cond_4c
+    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+
+    .line 613
+    :goto_4e
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    if-eqz v2, :cond_5b
+
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    add-int v4, v0, p1
+
+    add-int v5, p2, p1
+
+    invoke-virtual {v2, v0, p2, v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->layout(IIII)V
+
+    .line 614
+    :cond_5b
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    if-eqz v0, :cond_68
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    add-int v2, v3, p1
+
+    add-int v4, p2, p1
+
+    invoke-virtual {v0, v3, p2, v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->layout(IIII)V
+
+    .line 615
+    :cond_68
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->edit:Landroid/view/View;
+
+    add-int v2, v1, p1
+
+    add-int v3, p2, p1
+
+    invoke-virtual {v0, v1, p2, v2, v3}, Landroid/view/View;->layout(IIII)V
+
+    .line 616
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->middle()Landroid/view/View;
+
+    move-result-object p2
+
+    .line 617
+    if-eqz p2, :cond_9e
+
+    .line 618
+    invoke-virtual {p2}, Landroid/view/View;->getMeasuredWidth()I
+
+    move-result v0
+
+    sub-int/2addr p4, v0
+
+    div-int/lit8 p4, p4, 0x2
+
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    if-eqz v0, :cond_83
+
+    goto :goto_91
+
+    :cond_83
+    invoke-direct {p0, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
 
     move-result p3
 
-    const/4 p5, 0x1
+    div-int/lit8 p1, p1, 0x2
 
-    if-ne p3, p5, :cond_15
+    add-int/2addr p3, p1
 
-    goto :goto_16
+    invoke-virtual {p2}, Landroid/view/View;->getMeasuredHeight()I
 
-    :cond_15
-    const/4 p5, 0x0
+    move-result p1
 
-    .line 582
-    :goto_16
-    iget p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+    div-int/lit8 p1, p1, 0x2
 
-    if-eqz p5, :cond_1b
+    sub-int/2addr p3, p1
 
-    goto :goto_1e
+    .line 619
+    :goto_91
+    invoke-virtual {p2}, Landroid/view/View;->getMeasuredWidth()I
 
-    :cond_1b
-    sub-int/2addr p4, p3
+    move-result p1
 
-    sub-int p3, p4, p1
+    add-int/2addr p1, p4
 
-    .line 583
-    :goto_1e
-    const/high16 p4, 0x40800000    # 4.0f
+    invoke-virtual {p2}, Landroid/view/View;->getMeasuredHeight()I
 
-    if-eqz p5, :cond_2c
+    move-result p5
 
-    add-int p5, p3, p1
+    add-int/2addr p5, p3
 
-    invoke-direct {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+    invoke-virtual {p2, p4, p3, p1, p5}, Landroid/view/View;->layout(IIII)V
 
-    move-result p4
-
-    mul-int/lit8 p4, p4, 0x2
-
-    add-int/2addr p5, p4
-
-    goto :goto_36
-
-    :cond_2c
-    invoke-direct {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
-
-    move-result p4
-
-    mul-int/lit8 p4, p4, 0x2
-
-    sub-int p4, p3, p4
-
-    sub-int p5, p4, p1
-
-    .line 584
-    :goto_36
-    iget-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    add-int v0, p3, p1
-
-    add-int v1, p2, p1
-
-    invoke-virtual {p4, p3, p2, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->layout(IIII)V
-
-    .line 585
-    iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
-
-    add-int/2addr p1, p5
-
-    invoke-virtual {p3, p5, p2, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->layout(IIII)V
-
-    .line 586
+    .line 621
+    :cond_9e
     return-void
 .end method
 
 .method protected onMeasure(II)V
-    .registers 5
+    .registers 12
 
-    .line 571
+    .line 589
+    invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
+
+    move-result p1
+
     const/high16 p2, 0x42300000    # 44.0f
 
     invoke-direct {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
@@ -316,21 +426,47 @@
 
     move-result v0
 
-    .line 572
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    .line 590
+    const/4 v2, 0x3
 
-    invoke-virtual {v1, v0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->measure(II)V
+    new-array v3, v2, [Landroid/view/View;
 
-    .line 573
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->edit:Landroid/view/View;
 
-    invoke-virtual {v1, v0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->measure(II)V
+    const/4 v5, 0x0
 
-    .line 574
-    invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
+    aput-object v4, v3, v5
 
-    move-result p1
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
 
+    const/4 v6, 0x1
+
+    aput-object v4, v3, v6
+
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    const/4 v7, 0x2
+
+    aput-object v4, v3, v7
+
+    move v4, v5
+
+    :goto_23
+    if-ge v4, v2, :cond_2f
+
+    aget-object v8, v3, v4
+
+    if-eqz v8, :cond_2c
+
+    invoke-virtual {v8, v0, v0}, Landroid/view/View;->measure(II)V
+
+    :cond_2c
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_23
+
+    .line 591
+    :cond_2f
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
@@ -339,37 +475,162 @@
 
     invoke-direct {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
 
-    move-result p2
+    move-result v2
 
-    add-int/2addr v0, p2
+    add-int/2addr v0, v2
 
-    const/high16 p2, 0x40800000    # 4.0f
+    const/high16 v2, 0x40800000    # 4.0f
+
+    invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v3
+
+    add-int/2addr v0, v3
+
+    .line 592
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->middle()Landroid/view/View;
+
+    move-result-object v3
+
+    .line 593
+    iput-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    .line 594
+    if-eqz v3, :cond_9b
+
+    .line 595
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
+
+    if-ne v3, v4, :cond_54
+
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
+
+    invoke-virtual {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->naturalWidth()I
+
+    move-result v4
+
+    goto :goto_5a
+
+    :cond_54
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->indicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
+
+    invoke-virtual {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->naturalWidth()I
+
+    move-result v4
+
+    .line 596
+    :goto_5a
+    iget v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
 
     invoke-direct {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
 
     move-result p2
 
+    invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v2
+
+    invoke-static {p1, v8, p2, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->footerMiddle(IIII)I
+
+    move-result p2
+
+    .line 597
+    if-le v4, p2, :cond_6b
+
+    goto :goto_6c
+
+    :cond_6b
+    move v6, v5
+
+    :goto_6c
+    iput-boolean v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    .line 598
+    iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    if-eqz v2, :cond_7b
+
+    iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->side:I
+
+    mul-int/2addr p2, v7
+
+    sub-int p2, p1, p2
+
+    invoke-static {v5, p2}, Ljava/lang/Math;->max(II)I
+
+    move-result p2
+
+    :cond_7b
+    invoke-static {p2, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result p2
+
+    .line 599
+    iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    const/high16 v4, 0x42100000    # 36.0f
+
+    if-eqz v2, :cond_8a
+
+    invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result v2
+
+    goto :goto_8b
+
+    :cond_8a
+    move v2, v0
+
+    :goto_8b
+    invoke-static {v2, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result v1
+
+    .line 598
+    invoke-virtual {v3, p2, v1}, Landroid/view/View;->measure(II)V
+
+    .line 600
+    iget-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->ownRow:Z
+
+    if-eqz p2, :cond_9b
+
+    invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->px(F)I
+
+    move-result p2
+
     add-int/2addr v0, p2
 
+    .line 602
+    :cond_9b
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->setMeasuredDimension(II)V
 
-    .line 575
+    .line 603
     return-void
 .end method
 
 .method public restyle()V
     .registers 2
 
-    .line 565
+    .line 577
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    if-eqz v0, :cond_9
+
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->restyle()V
 
-    .line 566
+    .line 578
+    :cond_9
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    if-eqz v0, :cond_12
+
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->power:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->restyle()V
 
-    .line 567
+    .line 579
+    :cond_12
     return-void
 .end method

@@ -125,6 +125,11 @@ setp() { echo "$1=$2" >> "$T/props"; }
 boot() {
     grep -v '^sys\.' "$T/props" > "$T/props.n"; mv "$T/props.n" "$T/props"
     : > "$T/mounts"
+    # init's post-fs-data latch of the boot reason (customize.sh writes it into gpudrv.rc)
+    local why
+    why="$(sed -n 's/^persist\.sys\.boot\.reason=//p' "$T/props" | tail -n 1)"
+    echo "sys.gpudrv.why=${why:-none}" >> "$T/props"
+    grep -q -F 'setprop sys.gpudrv.why ${persist.sys.boot.reason:-none}' "$HERE/../customize.sh" || { echo "FAIL: gpudrv.rc does not latch the boot reason"; exit 1; }
     local n0 empty
     setp sys.gpudrv.resetboot "$(prop persist.sys.gpudrv.reset)"
     n0="$(wc -l < "$T/props")"

@@ -1,3 +1,4 @@
+import com.samsung.android.settings.extended.OwnerOnly;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.UserInfo;
@@ -97,7 +98,7 @@ public final class SelectionSaveTest extends ContentResolver {
         checked++;
         if (!ok) { failed++; System.out.println("FAIL "+name); }
     }
-    static SelectionSaveTest sample() { return new SelectionSaveTest(11,11,0,42); }
+    static SelectionSaveTest sample() { return new SelectionSaveTest(0,0,11,42); }
     boolean all(String expected) { return saved.values().stream().allMatch(expected::equals); }
     public static void main(String[] args) {
         legacy=args.length>0;
@@ -105,35 +106,35 @@ public final class SelectionSaveTest extends ContentResolver {
         Map<Integer,String> old;
         for(String item:new String[]{null,"c","b"}) {
             x=sample();
-            x.badReadId=11;
+            x.badReadId=0;
             old=new HashMap<>(x.saved);
             check("unavailable source "+(item==null?"attach":item.equals("b")?"remove":"add"),
                     !x.update(item,!"b".equals(item)) && x.writes.isEmpty() && x.saved.equals(old));
         }
         x=sample(); old=new HashMap<>(x.saved); x.badWriteCall=2;
         check("failed second write", !x.update("c",true) && x.saved.equals(old));
-        x=sample(); x.saved.put(11,null); old=new HashMap<>(x.saved);
+        x=sample(); x.saved.put(0,null); old=new HashMap<>(x.saved);
         check("missing attach", x.update(null,false) && x.writes.isEmpty() && x.saved.equals(old));
         x=sample(); check("attach control",x.update(null,false)&&x.all("a,b"));
         x=sample(); check("add control",x.update("c",true)&&x.all("a,b,c"));
         x=sample(); check("remove control",x.update("a",false)&&x.all("b"));
-        x=sample(); x.saved.put(11,null);
+        x=sample(); x.saved.put(0,null);
         check("first add",x.update("c",true)&&x.all("c"));
         if (!legacy) {
             for (String value : new String[]{null, "", ","}) {
                 x = sample();
-                x.saved.put(11, value);
+                x.saved.put(0, value);
                 check("load empty selection", SelectionSave.load(x.c, KEY).isEmpty()
-                        && x.writes.isEmpty() && x.reads.equals(Collections.singletonMap(11, 1)));
+                        && x.writes.isEmpty() && x.reads.equals(Collections.singletonMap(0, 1)));
             }
             x = sample();
-            x.saved.put(11, "a,b,a,");
+            x.saved.put(0, "a,b,a,");
             check("load current selection", SelectionSave.load(x.c, KEY).equals(
                     new HashSet<>(Arrays.asList("a", "b"))) && x.writes.isEmpty()
-                    && x.reads.equals(Collections.singletonMap(11, 1)));
+                    && x.reads.equals(Collections.singletonMap(0, 1)));
             for (String fault : new String[]{"transport", "throw", "wrong", "empty"}) {
                 x = sample();
-                x.badReadId = 11;
+                x.badReadId = 0;
                 x.readFault = fault;
                 boolean thrown = false;
                 try {
@@ -142,23 +143,23 @@ public final class SelectionSaveTest extends ContentResolver {
                     thrown = true;
                 }
                 check("load failure " + fault, thrown && x.writes.isEmpty()
-                        && x.reads.equals(Collections.singletonMap(11, 1)));
+                        && x.reads.equals(Collections.singletonMap(0, 1)));
             }
             for(String v:new String[]{"",","}) {
-                x=sample(); x.saved.put(11,v);
+                x=sample(); x.saved.put(0,v);
                 check("explicit empty", x.update(null,false) && x.all(""));
             }
-            x=sample(); x.saved.put(11,null);
+            x=sample(); x.saved.put(0,null);
             check("absent remove",x.update("c",false)&&x.writes.isEmpty());
-            x=sample(); check("noncontiguous users", x.update("c",true) && x.writes.equals(Arrays.asList(0,42,11)));
+            x=sample(); check("noncontiguous users", x.update("c",true) && x.writes.equals(Arrays.asList(11,42,0)));
             x.writes.clear(); check("no-op",x.update("c",true)&&x.writes.isEmpty());
-            for(int id:new int[]{11,0,42}) for(String fault:new String[]{"transport","throw","wrong","empty"}) {
+            for(int id:new int[]{0,11,42}) for(String fault:new String[]{"transport","throw","wrong","empty"}) {
                 x=sample(); old=new HashMap<>(x.saved);
                 x.badReadId=id; x.readFault=fault;
                 check("snapshot "+id+" "+fault,!x.update("c",true) && x.saved.equals(old) && x.writes.isEmpty());
             }
             for(int n=1;n<=3;n++) for(String f:new String[]{"false","ignored","throw","late","lateFalse"}) {
-                x=sample(); x.saved.put(0,null); old=new HashMap<>(x.saved);
+                x=sample(); x.saved.put(11,null); old=new HashMap<>(x.saved);
                 x.badWriteCall=n; x.writeFault=f;
                 check("rollback "+n+" "+f,!x.update("c",true)&&x.saved.equals(old));
             }
@@ -168,16 +169,24 @@ public final class SelectionSaveTest extends ContentResolver {
                 check("read interrupted "+n,!x.update("c",true)&&x.saved.equals(old));
             }
             x=sample(); x.badReadId=42; x.badReadCall=2; x.readFault="race";
-            check("before commit race",!x.update("c",true)&&x.saved.get(42).equals("other")&&x.saved.get(0).equals("old0"));
+            check("before commit race",!x.update("c",true)&&x.saved.get(42).equals("other")&&x.saved.get(11).equals("old11"));
             x=sample(); x.concurrent=true; x.badWriteCall=2;
-            check("rollback race",!x.update("c",true)&&x.saved.get(0).equals("other")&&x.writes.size()==2);
+            check("rollback race",!x.update("c",true)&&x.saved.get(11).equals("other")&&x.writes.size()==2);
             x=sample(); x.badWriteCall=3; x.rollbackFault=4;
-            check("rollback interrupted",!x.update("c",true)&&x.saved.get(0).equals("old0")&&x.writes.size()==5);
-            for(int[] ids:new int[][]{{},{11,11},{0,42},{11,-1},{11,0,0}}) {
-                x=new SelectionSaveTest(11,ids); check("invalid users",!x.update("c",true)&&x.writes.isEmpty());
+            check("rollback interrupted",!x.update("c",true)&&x.saved.get(11).equals("old11")&&x.writes.size()==5);
+            for(int[] ids:new int[][]{{},{0,0},{11,42},{0,-1},{0,11,11}}) {
+                x=new SelectionSaveTest(0,ids); check("invalid users",!x.update("c",true)&&x.writes.isEmpty());
             }
+            // Another user or a profile of the owner: nothing is read, nothing is written.
+            for(int caller:new int[]{10,150}) for(String item:new String[]{null,"c"}) {
+                x=new SelectionSaveTest(caller,caller,0,42); old=new HashMap<>(x.saved);
+                check("refused user "+caller,!x.update(item,true)&&x.writes.isEmpty()&&x.reads.isEmpty()
+                        &&x.saved.equals(old)&&!OwnerOnly.isOwner(x.c));
+            }
+            x=sample(); check("owner",OwnerOnly.isOwner(x.c));
+            x.c.userId=10; check("context of another user",!OwnerOnly.isOwner(x.c));
             x=sample(); check("invalid item",!x.update("a,b",true)&&x.writes.isEmpty());
-            x=sample(); x.saved.put(11,"a");
+            x=sample(); x.saved.put(0,"a");
             check("last removal",x.update("a",false)&&x.all(""));
         }
         System.out.println((legacy?"old model":"production")+" passed="+(checked-failed)+" failed="+failed);

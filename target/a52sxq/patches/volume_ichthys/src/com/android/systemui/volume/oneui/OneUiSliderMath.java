@@ -102,4 +102,12 @@ public final class OneUiSliderMath {
     public static float slideAlpha(float fraction) {
         return (float) Math.ceil(fraction);
     }
+
+    /** A step in tenths as the language writes it: 75 is "7.5", "7,5" in German, Arabic digits in Arabic. */
+    static String stepLabel(int tenths, java.util.Locale locale) {
+        java.text.NumberFormat f = java.text.NumberFormat.getInstance(locale);
+        f.setGroupingUsed(false);
+        f.setMaximumFractionDigits(1);
+        return f.format(tenths / 10.0);
+    }
 }

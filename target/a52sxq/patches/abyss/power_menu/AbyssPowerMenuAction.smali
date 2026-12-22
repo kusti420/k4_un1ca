@@ -261,6 +261,43 @@
 .end method
 
 
+# The confirm line in the phone's language: SystemUI string added by power_menu.sh, English if it is missing.
+.method private confirmText()Ljava/lang/String;
+    .locals 4
+
+    iget-object v0, p0, Lcom/android/systemui/globalactions/features/AbyssPowerMenuAction;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "k4_abyss_power_menu_confirm"
+
+    const-string v3, "string"
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    if-nez v0, :cond_found
+
+    const-string v0, "Tap again to enter Abyss"
+
+    return-object v0
+
+    :cond_found
+    invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
 # virtual methods
 .method public getActionInfo()Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
     .locals 1
@@ -325,7 +362,9 @@
 
     invoke-virtual {v1, v2}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setLabel(Ljava/lang/String;)V
 
-    const-string v2, "Tap again to enter Abyss"
+    invoke-direct {p0}, Lcom/android/systemui/globalactions/features/AbyssPowerMenuAction;->confirmText()Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setDescription(Ljava/lang/String;)V
 

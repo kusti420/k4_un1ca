@@ -441,7 +441,7 @@
     .line 1368
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;
 
-    const-string v16, "Colour"
+    const-string v16, "Color"
 
     invoke-static/range {v16 .. v16}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
@@ -792,7 +792,7 @@
     .line 1651
     if-nez v1, :cond_1c
 
-    const-string v3, "No colour"
+    const-string v3, "No color"
 
     invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
@@ -809,7 +809,7 @@
 
     move-result-object v3
 
-    const-string v4, "Colour %1$s"
+    const-string v4, "Color %1$s"
 
     invoke-static {v4, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 

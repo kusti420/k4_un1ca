@@ -8,6 +8,10 @@
 
 .field private static clearPending:Z
 
+.field private static current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+.field private static exporting:Z
+
 .field private static stopPending:Z
 
 .field private static final worker:Ljava/util/concurrent/ExecutorService;
@@ -38,12 +42,14 @@
 
 .field private status:Landroid/widget/TextView;
 
+.field private working:Landroid/widget/ProgressBar;
+
 
 # direct methods
 .method static constructor <clinit>()V
     .registers 7
 
-    .line 30
+    .line 31
     new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
 
     sget-object v5, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
@@ -68,10 +74,10 @@
 .method public constructor <init>()V
     .registers 3
 
-    .line 28
+    .line 29
     invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 
-    .line 32
+    .line 33
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -86,12 +92,12 @@
 .end method
 
 .method private anomalyText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 702
-    const-string v6, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0430 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u044f."
-
+    .line 793
     const-string v7, "\u00d6nceki anormallik kaydedildi."
+
+    const-string v8, "Anomalie pr\u00e9c\u00e9dente enregistr\u00e9e."
 
     const-string v1, "Earlier anomaly saved."
 
@@ -103,9 +109,11 @@
 
     const-string v5, "\u4ee5\u524d\u306e\u7570\u5e38\u3092\u4fdd\u5b58\u3057\u307e\u3057\u305f\u3002"
 
+    const-string v6, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0430 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u044f."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -113,12 +121,12 @@
 .end method
 
 .method private anywayText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 614
-    const-string v6, "\u0412\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u043f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f"
-
+    .line 697
     const-string v7, "Yine de payla\u015f"
+
+    const-string v8, "Partager quand m\u00eame"
 
     const-string v1, "Share anyway"
 
@@ -130,9 +138,11 @@
 
     const-string v5, "\u3053\u306e\u307e\u307e\u5171\u6709"
 
+    const-string v6, "\u0412\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u043f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -140,12 +150,12 @@
 .end method
 
 .method private cacheFailedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 482
-    const-string v6, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0432\u0441\u0435 \u043e\u0442\u0447\u0451\u0442\u044b \u0438\u0437 \u043a\u0435\u0448\u0430. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435."
-
+    .line 553
     const-string v7, "\u00d6nbellekteki raporlar\u0131n t\u00fcm\u00fc silinemedi. Durdurmay\u0131 ve silmeyi tekrar deneyin."
+
+    const-string v8, "Impossible de supprimer tous les rapports en cache. R\u00e9essayez d\u2019arr\u00eater et d\u2019effacer."
 
     const-string v1, "Could not remove all cached reports. Retry stop and clear."
 
@@ -157,9 +167,11 @@
 
     const-string v5, "\u30ad\u30e3\u30c3\u30b7\u30e5\u5185\u306e\u30ec\u30dd\u30fc\u30c8\u3092\u4e00\u90e8\u524a\u9664\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u505c\u6b62\u3068\u524a\u9664\u3092\u518d\u8a66\u884c\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0432\u0441\u0435 \u043e\u0442\u0447\u0451\u0442\u044b \u0438\u0437 \u043a\u0435\u0448\u0430. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -167,12 +179,12 @@
 .end method
 
 .method private checkingText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 339
-    const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 SystemUI\u2026"
-
+    .line 397
     const-string v7, "SystemUI kontrol ediliyor\u2026"
+
+    const-string v8, "V\u00e9rification de SystemUI\u2026"
 
     const-string v1, "Checking SystemUI\u2026"
 
@@ -184,9 +196,11 @@
 
     const-string v5, "SystemUI\u3092\u78ba\u8a8d\u4e2d\u2026"
 
+    const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 SystemUI\u2026"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -194,12 +208,12 @@
 .end method
 
 .method private chooseText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 570
-    const-string v6, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435"
-
+    .line 649
     const-string v7, "Uygulama se\u00e7"
+
+    const-string v8, "Choisir une application"
 
     const-string v1, "Choose app"
 
@@ -211,9 +225,11 @@
 
     const-string v5, "\u30a2\u30d7\u30ea\u3092\u9078\u629e"
 
+    const-string v6, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -221,12 +237,12 @@
 .end method
 
 .method private clearFailedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 471
-    const-string v6, "\u0414\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u043c\u043e\u0433\u043b\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u0441\u044f. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435."
-
+    .line 541
     const-string v7, "Kay\u0131t verileri kalm\u0131\u015f olabilir. Durdurmay\u0131 ve silmeyi tekrar deneyin."
+
+    const-string v8, "Des donn\u00e9es enregistr\u00e9es peuvent subsister. R\u00e9essayez d\u2019arr\u00eater et d\u2019effacer."
 
     const-string v1, "Recording data may remain. Retry stop and clear."
 
@@ -238,9 +254,11 @@
 
     const-string v5, "\u8a18\u9332\u30c7\u30fc\u30bf\u304c\u6b8b\u3063\u3066\u3044\u308b\u53ef\u80fd\u6027\u304c\u3042\u308a\u307e\u3059\u3002\u505c\u6b62\u3068\u524a\u9664\u3092\u518d\u8a66\u884c\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u0414\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u043c\u043e\u0433\u043b\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u0441\u044f. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -248,12 +266,12 @@
 .end method
 
 .method private clearText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 383
-    const-string v6, "\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u044c, \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u043e\u0442\u0447\u0451\u0442\u044b \u0438\u0437 \u043a\u0435\u0448\u0430"
-
+    .line 445
     const-string v7, "Kayd\u0131 durdur, kay\u0131t verilerini ve \u00f6nbellekteki raporlar\u0131 sil"
+
+    const-string v8, "Arr\u00eater et effacer l\u2019enregistrement et les rapports en cache"
 
     const-string v1, "Stop and clear recording and cached reports"
 
@@ -265,9 +283,11 @@
 
     const-string v5, "\u8a18\u9332\u3092\u505c\u6b62\u3057\u3001\u8a18\u9332\u30c7\u30fc\u30bf\u3068\u30ad\u30e3\u30c3\u30b7\u30e5\u5185\u306e\u30ec\u30dd\u30fc\u30c8\u3092\u524a\u9664"
 
+    const-string v6, "\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u044c, \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438 \u043e\u0442\u0447\u0451\u0442\u044b \u0438\u0437 \u043a\u0435\u0448\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -277,7 +297,7 @@
 .method private confirm()V
     .registers 4
 
-    .line 209
+    .line 243
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -290,7 +310,7 @@
 
     move-result-object v0
 
-    .line 210
+    .line 244
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->recipientText()Ljava/lang/String;
 
     move-result-object v1
@@ -299,7 +319,7 @@
 
     move-result-object v0
 
-    .line 211
+    .line 245
     const/high16 v1, 0x1040000
 
     const/4 v2, 0x0
@@ -308,7 +328,7 @@
 
     move-result-object v0
 
-    .line 212
+    .line 246
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->chooseText()Ljava/lang/String;
 
     move-result-object v1
@@ -323,17 +343,17 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 213
+    .line 247
     return-void
 .end method
 
 .method private contentsText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 361
-    const-string v6, "\u041e\u0442\u0447\u0451\u0442\u044b \u043c\u043e\u0433\u0443\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0438 \u0441\u0431\u043e\u0435\u0432, \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u0441\u0442\u0440\u043e\u043a\u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f, \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\u0445 \u0441\u0435\u0442\u0438, \u0441\u043f\u044f\u0449\u0435\u043c \u0440\u0435\u0436\u0438\u043c\u0435, \u0431\u0430\u0442\u0430\u0440\u0435\u0435 \u0438 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0435, \u0432\u0435\u0440\u0441\u0438\u044f\u0445 ROM \u0438 \u044f\u0434\u0440\u0430, \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u044d\u043a\u0440\u0430\u043d\u0430 \u0438 \u044f\u0437\u044b\u043a\u0430, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043c\u043e\u0434\u0443\u043b\u044f\u0445 Good Lock. \u0421\u043d\u0438\u043c\u043a\u0438 \u044d\u043a\u0440\u0430\u043d\u0430, \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u0441\u0435\u0442\u0435\u0439 \u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u044e\u0442\u0441\u044f."
-
+    .line 421
     const-string v7, "Raporlar yeniden ba\u015flatma ve \u00e7\u00f6kme ge\u00e7mi\u015fini, durum \u00e7ubu\u011fu d\u00fczenini, a\u011f de\u011fi\u015fikliklerini, uyku durumunu, pil ve s\u0131cakl\u0131k bilgilerini, ROM ve \u00e7ekirdek s\u00fcr\u00fcmlerini, ekran ve dil ayarlar\u0131n\u0131 ve Good Lock mod\u00fcllerini i\u00e7erebilir. Ekran g\u00f6r\u00fcnt\u00fcleri, mesajlar ve a\u011f adlar\u0131 dahil edilmez."
+
+    const-string v8, "Les rapports peuvent contenir l\u2019historique des red\u00e9marrages et des plantages, la disposition de la barre d\u2019\u00e9tat, les changements de r\u00e9seau, la veille, la batterie et la temp\u00e9rature, les versions de la ROM et du noyau, les r\u00e9glages d\u2019affichage et de langue et les modules Good Lock. Aucune capture d\u2019\u00e9cran, aucun message ni nom de r\u00e9seau."
 
     const-string v1, "Reports can include restart and crash history, status bar layout, network changes, sleep, battery and temperature, ROM and kernel versions, display and language settings and Good Lock modules. No screenshots, messages or network names."
 
@@ -345,9 +365,11 @@
 
     const-string v5, "\u30ec\u30dd\u30fc\u30c8\u306b\u306f\u3001\u518d\u8d77\u52d5\u3068\u30af\u30e9\u30c3\u30b7\u30e5\u306e\u5c65\u6b74\u3001\u30b9\u30c6\u30fc\u30bf\u30b9\u30d0\u30fc\u306e\u914d\u7f6e\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u306e\u5909\u5316\u3001\u30b9\u30ea\u30fc\u30d7\u3001\u30d0\u30c3\u30c6\u30ea\u30fc\u3068\u6e29\u5ea6\u3001ROM\u3068\u30ab\u30fc\u30cd\u30eb\u306e\u30d0\u30fc\u30b8\u30e7\u30f3\u3001\u753b\u9762\u3068\u8a00\u8a9e\u306e\u8a2d\u5b9a\u3001Good Lock\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002\u30b9\u30af\u30ea\u30fc\u30f3\u30b7\u30e7\u30c3\u30c8\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u540d\u306f\u542b\u307e\u308c\u307e\u305b\u3093\u3002"
 
+    const-string v6, "\u041e\u0442\u0447\u0451\u0442\u044b \u043c\u043e\u0433\u0443\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0438 \u0441\u0431\u043e\u0435\u0432, \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u0441\u0442\u0440\u043e\u043a\u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f, \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\u0445 \u0441\u0435\u0442\u0438, \u0441\u043f\u044f\u0449\u0435\u043c \u0440\u0435\u0436\u0438\u043c\u0435, \u0431\u0430\u0442\u0430\u0440\u0435\u0435 \u0438 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0435, \u0432\u0435\u0440\u0441\u0438\u044f\u0445 ROM \u0438 \u044f\u0434\u0440\u0430, \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u044d\u043a\u0440\u0430\u043d\u0430 \u0438 \u044f\u0437\u044b\u043a\u0430, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043c\u043e\u0434\u0443\u043b\u044f\u0445 Good Lock. \u0421\u043d\u0438\u043c\u043a\u0438 \u044d\u043a\u0440\u0430\u043d\u0430, \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u0441\u0435\u0442\u0435\u0439 \u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u044e\u0442\u0441\u044f."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -357,7 +379,7 @@
 .method private controls(Z)V
     .registers 4
 
-    .line 124
+    .line 158
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
     const/4 v1, 0x1
@@ -378,7 +400,7 @@
     :goto_c
     invoke-virtual {v0, p1}, Landroid/widget/Switch;->setEnabled(Z)V
 
-    .line 125
+    .line 159
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
@@ -387,7 +409,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 126
+    .line 160
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
 
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
@@ -396,17 +418,17 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 127
+    .line 161
     return-void
 .end method
 
 .method private createText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 548
-    const-string v6, "\u0421\u043e\u0437\u0434\u0430\u0442\u044c ZIP-\u0430\u0440\u0445\u0438\u0432 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438?"
-
+    .line 625
     const-string v7, "Tan\u0131lama ZIP dosyas\u0131 olu\u015fturulsun mu?"
+
+    const-string v8, "Cr\u00e9er un fichier ZIP de diagnostic ?"
 
     const-string v1, "Create a diagnostic ZIP?"
 
@@ -418,9 +440,11 @@
 
     const-string v5, "\u8a3a\u65ad\u7528ZIP\u30d5\u30a1\u30a4\u30eb\u3092\u4f5c\u6210\u3057\u307e\u3059\u304b\uff1f"
 
+    const-string v6, "\u0421\u043e\u0437\u0434\u0430\u0442\u044c ZIP-\u0430\u0440\u0445\u0438\u0432 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438?"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -430,7 +454,7 @@
 .method private dp(I)I
     .registers 3
 
-    .line 42
+    .line 48
     int-to-float p1, p1
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->getResources()Landroid/content/res/Resources;
@@ -453,12 +477,12 @@
 .end method
 
 .method private droppedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 636
-    const-string v6, "\u041d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u044f \u043f\u0440\u043e\u043f\u0443\u0449\u0435\u043d\u044b \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u0430\u043d\u044b. \u041e\u0442\u0447\u0451\u0442 \u043d\u0435\u043f\u043e\u043b\u043d\u044b\u0439."
-
+    .line 721
     const-string v7, "Baz\u0131 olaylar atland\u0131 veya \u00fczerlerine yaz\u0131ld\u0131. Rapor eksik."
+
+    const-string v8, "Certains \u00e9v\u00e9nements ont \u00e9t\u00e9 ignor\u00e9s ou \u00e9cras\u00e9s. Le rapport est partiel."
 
     const-string v1, "Some events were skipped or overwritten. The report is partial."
 
@@ -470,9 +494,11 @@
 
     const-string v5, "\u4e00\u90e8\u306e\u30a4\u30d9\u30f3\u30c8\u304c\u30b9\u30ad\u30c3\u30d7\u307e\u305f\u306f\u4e0a\u66f8\u304d\u3055\u308c\u305f\u305f\u3081\u3001\u30ec\u30dd\u30fc\u30c8\u306f\u4e0d\u5b8c\u5168\u3067\u3059\u3002"
 
+    const-string v6, "\u041d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u044f \u043f\u0440\u043e\u043f\u0443\u0449\u0435\u043d\u044b \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u0430\u043d\u044b. \u041e\u0442\u0447\u0451\u0442 \u043d\u0435\u043f\u043e\u043b\u043d\u044b\u0439."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -480,12 +506,12 @@
 .end method
 
 .method private emptyText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 669
-    const-string v6, "\u041e\u0431\u0440\u0430\u0437\u0446\u044b \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0437\u043d\u0430\u0447\u043a\u043e\u0432 \u043d\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b."
-
+    .line 757
     const-string v7, "Simge d\u00fczeni \u00f6rne\u011fi saklanmad\u0131."
+
+    const-string v8, "Aucun relev\u00e9 de la disposition des ic\u00f4nes conserv\u00e9."
 
     const-string v1, "No icon layout samples retained."
 
@@ -497,9 +523,11 @@
 
     const-string v5, "\u30a2\u30a4\u30b3\u30f3\u914d\u7f6e\u306e\u30b5\u30f3\u30d7\u30eb\u306f\u4fdd\u5b58\u3055\u308c\u3066\u3044\u307e\u305b\u3093\u3002"
 
+    const-string v6, "\u041e\u0431\u0440\u0430\u0437\u0446\u044b \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0437\u043d\u0430\u0447\u043a\u043e\u0432 \u043d\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -509,20 +537,20 @@
 .method private export()V
     .registers 4
 
-    .line 216
+    .line 250
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
-    if-nez v0, :cond_29
+    if-nez v0, :cond_2e
 
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
 
-    if-eqz v0, :cond_29
+    if-eqz v0, :cond_2e
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->isDestroyed()Z
 
     move-result v0
 
-    if-nez v0, :cond_29
+    if-nez v0, :cond_2e
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->isFinishing()Z
 
@@ -530,23 +558,29 @@
 
     if-eqz v0, :cond_15
 
-    goto :goto_29
+    goto :goto_2e
 
-    .line 217
+    .line 251
     :cond_15
     iget v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pauseCount:I
 
-    .line 218
+    .line 252
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
-    .line 219
+    .line 253
+    sput-boolean v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->exporting:Z
+
+    .line 254
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderExport()V
+
+    .line 255
     const/4 v1, 0x0
 
     invoke-direct {p0, v1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->controls(Z)V
 
-    .line 220
+    .line 256
     sget-object v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda6;
@@ -555,22 +589,56 @@
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 254
+    .line 295
     return-void
 
-    .line 216
-    :cond_29
-    :goto_29
+    .line 250
+    :cond_2e
+    :goto_2e
+    return-void
+.end method
+
+.method private exportInterrupted()V
+    .registers 3
+
+    .line 133
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderExport()V
+
+    .line 134
+    iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_14
+
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interruptedText()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    goto :goto_16
+
+    .line 135
+    :cond_14
+    iput-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interrupted:Z
+
+    .line 136
+    :goto_16
     return-void
 .end method
 
 .method private flaggedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 691
-    const-string v6, "\u041e\u0431\u0440\u0430\u0437\u0446\u043e\u0432 \u0434\u043b\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438, \u0432\u043a\u043b\u044e\u0447\u0430\u044f \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u0443\u044e \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044e: %1$d."
-
+    .line 781
     const-string v7, "Olas\u0131 animasyonlar dahil incelenecek \u00f6rnek say\u0131s\u0131: %1$d."
+
+    const-string v8, "Relev\u00e9s \u00e0 v\u00e9rifier, y compris de possibles animations : %1$d."
 
     const-string v1, "%1$d samples to review, including possible animations."
 
@@ -582,9 +650,11 @@
 
     const-string v5, "\u30a2\u30cb\u30e1\u30fc\u30b7\u30e7\u30f3\u306e\u53ef\u80fd\u6027\u304c\u3042\u308b\u3082\u306e\u3092\u542b\u3081\u3001\u78ba\u8a8d\u304c\u5fc5\u8981\u306a\u30b5\u30f3\u30d7\u30eb\u306f%1$d\u4ef6\u3067\u3059\u3002"
 
+    const-string v6, "\u041e\u0431\u0440\u0430\u0437\u0446\u043e\u0432 \u0434\u043b\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438, \u0432\u043a\u043b\u044e\u0447\u0430\u044f \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u0443\u044e \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044e: %1$d."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -592,12 +662,12 @@
 .end method
 
 .method private headingText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 306
-    const-string v6, "\u0423\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0438 SystemUI"
-
+    .line 349
     const-string v7, "Cihaz ve SystemUI"
+
+    const-string v8, "Appareil et SystemUI"
 
     const-string v1, "Device and SystemUI"
 
@@ -609,9 +679,11 @@
 
     const-string v5, "\u7aef\u672b\u3068SystemUI"
 
+    const-string v6, "\u0423\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0438 SystemUI"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -619,12 +691,12 @@
 .end method
 
 .method private historyOffText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 438
-    const-string v6, "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
-
+    .line 505
     const-string v7, "Cihaz ge\u00e7mi\u015fi kapal\u0131"
+
+    const-string v8, "Historique de l\u2019appareil d\u00e9sactiv\u00e9"
 
     const-string v1, "Device history off"
 
@@ -636,9 +708,11 @@
 
     const-string v5, "\u7aef\u672b\u5c65\u6b74\u306e\u8a18\u9332\u30aa\u30d5"
 
+    const-string v6, "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -646,12 +720,12 @@
 .end method
 
 .method private historyOnText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 427
-    const-string v6, "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
-
+    .line 493
     const-string v7, "Cihaz ge\u00e7mi\u015fi a\u00e7\u0131k"
+
+    const-string v8, "Historique de l\u2019appareil activ\u00e9"
 
     const-string v1, "Device history on"
 
@@ -663,9 +737,11 @@
 
     const-string v5, "\u7aef\u672b\u5c65\u6b74\u306e\u8a18\u9332\u30aa\u30f3"
 
+    const-string v6, "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -673,12 +749,12 @@
 .end method
 
 .method private historyUnknownText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 449
-    const-string v6, "\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438."
-
+    .line 517
     const-string v7, "Cihaz ge\u00e7mi\u015finin durumu bilinmiyor. Durdurmay\u0131 tekrar deneyin."
+
+    const-string v8, "\u00c9tat de l\u2019historique de l\u2019appareil inconnu. R\u00e9essayez de l\u2019arr\u00eater."
 
     const-string v1, "Device history unknown. Try stopping again."
 
@@ -690,9 +766,11 @@
 
     const-string v5, "\u7aef\u672b\u5c65\u6b74\u306e\u8a18\u9332\u72b6\u614b\u304c\u4e0d\u660e\u3067\u3059\u3002\u3082\u3046\u4e00\u5ea6\u505c\u6b62\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -700,12 +778,12 @@
 .end method
 
 .method private incompleteText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 537
-    const-string v6, "\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u043e \u043d\u0435 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
-
+    .line 613
     const-string v7, "Kay\u0131t de\u011fi\u015fikli\u011fi tamamlanamad\u0131. Tekrar deneyin."
+
+    const-string v8, "Le changement d\u2019enregistrement est incomplet. R\u00e9essayez."
 
     const-string v1, "Recording change incomplete. Try again."
 
@@ -717,9 +795,11 @@
 
     const-string v5, "\u8a18\u9332\u72b6\u614b\u306e\u5909\u66f4\u304c\u5b8c\u4e86\u3057\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u043e \u043d\u0435 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -727,12 +807,12 @@
 .end method
 
 .method private interruptedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 405
-    const-string v6, "\u041e\u0442\u043f\u0440\u0430\u0432\u043a\u0430 \u043f\u0440\u0435\u0440\u0432\u0430\u043d\u0430. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f\u00bb, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
-
+    .line 469
     const-string v7, "Payla\u015f\u0131m kesildi. Tekrar denemek i\u00e7in Payla\u015f\u2019a dokunun."
+
+    const-string v8, "Partage interrompu. Appuyez sur Partager pour r\u00e9essayer."
 
     const-string v1, "Sharing interrupted. Tap Share to try again."
 
@@ -744,9 +824,11 @@
 
     const-string v5, "\u5171\u6709\u304c\u4e2d\u65ad\u3055\u308c\u307e\u3057\u305f\u3002\u300c\u5171\u6709\u300d\u3092\u30bf\u30c3\u30d7\u3057\u3066\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u041e\u0442\u043f\u0440\u0430\u0432\u043a\u0430 \u043f\u0440\u0435\u0440\u0432\u0430\u043d\u0430. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f\u00bb, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -756,20 +838,20 @@
 .method private label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
     .registers 6
 
-    .line 44
+    .line 50
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 45
+    .line 51
     int-to-float p3, p3
 
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 46
+    .line 52
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 47
+    .line 53
     const/16 p2, 0x8
 
     invoke-direct {p0, p2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
@@ -786,17 +868,17 @@
 
     invoke-virtual {v0, v1, p2, v1, p3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 48
+    .line 54
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 49
+    .line 55
     return-object v0
 .end method
 
 .method static synthetic lambda$onCreate$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 6
 
-    .line 65
+    .line 72
     invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
 
     move-result v0
@@ -811,7 +893,7 @@
 
     move-result-object v0
 
-    .line 66
+    .line 73
     iget v1, v0, Landroid/graphics/Insets;->left:I
 
     iget v2, v0, Landroid/graphics/Insets;->top:I
@@ -822,17 +904,17 @@
 
     invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 67
+    .line 74
     return-object p1
 .end method
 
 .method private lostText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 713
-    const-string v6, "\u041f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043e: %1$d \u00b7 \u041f\u0440\u043e\u0431\u0435\u043b\u044b: %2$d \u00b7 \u041f\u0440\u043e\u043f\u0443\u0449\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0441\u0435\u0439: %3$d"
-
+    .line 805
     const-string v7, "\u00dczerine yaz\u0131lan %1$d \u00b7 bo\u015fluk %2$d \u00b7 atlanan yazma %3$d"
+
+    const-string v8, "%1$d \u00e9cras\u00e9s \u00b7 %2$d lacunes \u00b7 %3$d \u00e9critures ignor\u00e9es"
 
     const-string v1, "%1$d overwritten \u00b7 %2$d gaps \u00b7 %3$d writes skipped"
 
@@ -844,9 +926,11 @@
 
     const-string v5, "\u4e0a\u66f8\u304d%1$d\u4ef6 \u00b7 \u6b20\u843d%2$d\u4ef6 \u00b7 \u66f8\u304d\u8fbc\u307f\u30b9\u30ad\u30c3\u30d7%3$d\u4ef6"
 
+    const-string v6, "\u041f\u0435\u0440\u0435\u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043e: %1$d \u00b7 \u041f\u0440\u043e\u0431\u0435\u043b\u044b: %2$d \u00b7 \u041f\u0440\u043e\u043f\u0443\u0449\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0441\u0435\u0439: %3$d"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -854,12 +938,12 @@
 .end method
 
 .method private noSamplesText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 625
-    const-string v6, "\u041d\u0435\u0442 \u043f\u0440\u0438\u0433\u043e\u0434\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445 \u043e \u0441\u0442\u0440\u043e\u043a\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f. ZIP-\u0430\u0440\u0445\u0438\u0432 \u0432\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435."
-
+    .line 709
     const-string v7, "Kullan\u0131labilir durum \u00e7ubu\u011fu \u00f6rne\u011fi yok. ZIP dosyas\u0131 yine de sistem ayr\u0131nt\u0131lar\u0131n\u0131 i\u00e7erir."
+
+    const-string v8, "Aucun relev\u00e9 utilisable de la barre d\u2019\u00e9tat. Le fichier ZIP contient quand m\u00eame les d\u00e9tails du syst\u00e8me."
 
     const-string v1, "No usable status bar samples. The ZIP still contains system details."
 
@@ -871,9 +955,11 @@
 
     const-string v5, "\u5229\u7528\u3067\u304d\u308b\u30b9\u30c6\u30fc\u30bf\u30b9\u30d0\u30fc\u306e\u30b5\u30f3\u30d7\u30eb\u304c\u3042\u308a\u307e\u305b\u3093\u3002ZIP\u306b\u306f\u30b7\u30b9\u30c6\u30e0\u306e\u8a73\u7d30\u304c\u542b\u307e\u308c\u307e\u3059\u3002"
 
+    const-string v6, "\u041d\u0435\u0442 \u043f\u0440\u0438\u0433\u043e\u0434\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445 \u043e \u0441\u0442\u0440\u043e\u043a\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f. ZIP-\u0430\u0440\u0445\u0438\u0432 \u0432\u0441\u0451 \u0440\u0430\u0432\u043d\u043e \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -881,12 +967,12 @@
 .end method
 
 .method private ownerText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 317
-    const-string v6, "\u0427\u0442\u043e\u0431\u044b \u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0442\u044c \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u0438 \u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f \u0438\u043c\u0438, \u043e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 K4 \u0432 \u043f\u0440\u043e\u0444\u0438\u043b\u0435 \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430."
-
+    .line 361
     const-string v7, "Tan\u0131lama verilerini kaydetmek ve payla\u015fmak i\u00e7in cihaz sahibinin profilinde K4 ayarlar\u0131n\u0131 a\u00e7\u0131n."
+
+    const-string v8, "Ouvrez les param\u00e8tres K4 dans le profil du propri\u00e9taire pour enregistrer et partager des donn\u00e9es de diagnostic."
 
     const-string v1, "Open K4 settings in the owner profile to record and share diagnostics."
 
@@ -898,9 +984,11 @@
 
     const-string v5, "\u8a3a\u65ad\u30c7\u30fc\u30bf\u3092\u8a18\u9332\u3001\u5171\u6709\u3059\u308b\u306b\u306f\u3001\u6240\u6709\u8005\u306e\u30d7\u30ed\u30d5\u30a1\u30a4\u30eb\u3067K4\u8a2d\u5b9a\u3092\u958b\u3044\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u0427\u0442\u043e\u0431\u044b \u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0442\u044c \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u0438 \u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f \u0438\u043c\u0438, \u043e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 K4 \u0432 \u043f\u0440\u043e\u0444\u0438\u043b\u0435 \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -910,10 +998,10 @@
 .method private partialNotice(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 287
+    .line 329
     nop
 
-    .line 288
+    .line 330
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restartNoticeText()Ljava/lang/String;
 
     move-result-object v0
@@ -924,7 +1012,7 @@
 
     move-result-object p1
 
-    .line 289
+    .line 331
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->noSamplesText()Ljava/lang/String;
 
     move-result-object v0
@@ -935,7 +1023,7 @@
 
     move-result-object p1
 
-    .line 290
+    .line 332
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->droppedText()Ljava/lang/String;
 
     move-result-object v0
@@ -946,7 +1034,7 @@
 
     move-result-object p1
 
-    .line 291
+    .line 333
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->sectionsText()Ljava/lang/String;
 
     move-result-object v0
@@ -957,17 +1045,17 @@
 
     move-result-object p1
 
-    .line 287
+    .line 329
     return-object p1
 .end method
 
 .method private partialText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 603
-    const-string v6, "\u041d\u0435\u043f\u043e\u043b\u043d\u044b\u0439 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442"
-
+    .line 685
     const-string v7, "Eksik tan\u0131lama raporu"
+
+    const-string v8, "Rapport de diagnostic incomplet"
 
     const-string v1, "Incomplete diagnostic report"
 
@@ -979,9 +1067,11 @@
 
     const-string v5, "\u4e0d\u5b8c\u5168\u306a\u8a3a\u65ad\u30ec\u30dd\u30fc\u30c8"
 
+    const-string v6, "\u041d\u0435\u043f\u043e\u043b\u043d\u044b\u0439 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -989,12 +1079,12 @@
 .end method
 
 .method private persistenceText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 350
-    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f \u0434\u0430\u0436\u0435 \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438, \u043f\u043e\u043a\u0430 \u0432\u044b \u0435\u0451 \u043d\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u0442\u0435. \u041e\u043d\u0430 \u043c\u043e\u0436\u0435\u0442 \u0432\u043b\u0438\u044f\u0442\u044c \u043d\u0430 \u043f\u043b\u0430\u0432\u043d\u043e\u0441\u0442\u044c \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u0438. \u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0438\u0442\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443 \u0438 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u0442\u0435 \u0437\u0430\u043f\u0438\u0441\u044c. \u041f\u043e\u0441\u043b\u0435 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043c\u043e\u0436\u0435\u0442 \u043f\u043e\u044f\u0432\u0438\u0442\u044c\u0441\u044f \u0431\u0435\u0437\u0437\u0432\u0443\u0447\u043d\u043e\u0435 \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0435 \u043e \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0438 \u043e\u0442\u0447\u0451\u0442\u0430."
-
+    .line 409
     const-string v7, "Siz kapatana kadar yeniden ba\u015flatmalardan sonra da kay\u0131t devam eder. Animasyonlar\u0131n ak\u0131c\u0131l\u0131\u011f\u0131 etkilenebilir. Sorunu yeniden olu\u015fturduktan sonra kayd\u0131 kapat\u0131n. Beklenmedik bir yeniden ba\u015flatman\u0131n ard\u0131ndan rapor kaydetmeniz i\u00e7in sessiz bir hat\u0131rlatma alabilirsiniz."
+
+    const-string v8, "L\u2019enregistrement reste actif apr\u00e8s un red\u00e9marrage, jusqu\u2019\u00e0 ce que vous le d\u00e9sactiviez. Il peut ralentir les animations. Reproduisez le probl\u00e8me, puis d\u00e9sactivez l\u2019enregistrement. Un red\u00e9marrage inattendu peut afficher un rappel discret pour enregistrer un rapport."
 
     const-string v1, "Recording stays on across restarts until you switch it off. It can affect animation performance. Reproduce the issue, then turn recording off. An unexpected restart may trigger a quiet reminder to save a report."
 
@@ -1006,9 +1096,11 @@
 
     const-string v5, "\u8a18\u9332\u3092\u30aa\u30d5\u306b\u3059\u308b\u307e\u3067\u3001\u518d\u8d77\u52d5\u5f8c\u3082\u8a18\u9332\u304c\u7d9a\u304d\u307e\u3059\u3002\u30a2\u30cb\u30e1\u30fc\u30b7\u30e7\u30f3\u306e\u6ed1\u3089\u304b\u3055\u306b\u5f71\u97ff\u3059\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002\u554f\u984c\u3092\u518d\u73fe\u3057\u305f\u3089\u3001\u8a18\u9332\u3092\u30aa\u30d5\u306b\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u4e88\u671f\u3057\u306a\u3044\u518d\u8d77\u52d5\u5f8c\u306b\u3001\u30ec\u30dd\u30fc\u30c8\u306e\u4fdd\u5b58\u3092\u4fc3\u3059\u901a\u77e5\u304c\u7121\u97f3\u3067\u5c4a\u304f\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002"
 
+    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f \u0434\u0430\u0436\u0435 \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438, \u043f\u043e\u043a\u0430 \u0432\u044b \u0435\u0451 \u043d\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u0442\u0435. \u041e\u043d\u0430 \u043c\u043e\u0436\u0435\u0442 \u0432\u043b\u0438\u044f\u0442\u044c \u043d\u0430 \u043f\u043b\u0430\u0432\u043d\u043e\u0441\u0442\u044c \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u0438. \u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0438\u0442\u0435 \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0443 \u0438 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u0442\u0435 \u0437\u0430\u043f\u0438\u0441\u044c. \u041f\u043e\u0441\u043b\u0435 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u043c\u043e\u0436\u0435\u0442 \u043f\u043e\u044f\u0432\u0438\u0442\u044c\u0441\u044f \u0431\u0435\u0437\u0437\u0432\u0443\u0447\u043d\u043e\u0435 \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0435 \u043e \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0438 \u043e\u0442\u0447\u0451\u0442\u0430."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1016,12 +1108,12 @@
 .end method
 
 .method private recipientText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 559
-    const-string v6, "\u041f\u0435\u0440\u0435\u0434 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u043e\u0439 \u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f. ZIP-\u0430\u0440\u0445\u0438\u0432 \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435, \u0434\u0430\u0436\u0435 \u0435\u0441\u043b\u0438 \u0441\u043e\u0431\u044b\u0442\u0438\u044f \u043d\u0435 \u0431\u044b\u043b\u0438 \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u044b."
-
+    .line 637
     const-string v7, "G\u00f6ndermeden \u00f6nce al\u0131c\u0131y\u0131 kontrol edin. Hi\u00e7bir olay kaydedilmese bile ZIP dosyas\u0131nda sistem ayr\u0131nt\u0131lar\u0131 bulunur."
+
+    const-string v8, "V\u00e9rifiez le destinataire avant l\u2019envoi. Le fichier ZIP contient les d\u00e9tails du syst\u00e8me m\u00eame si aucun \u00e9v\u00e9nement n\u2019a \u00e9t\u00e9 enregistr\u00e9."
 
     const-string v1, "Check the recipient before sending. The ZIP includes system details even if no events were recorded."
 
@@ -1033,9 +1125,11 @@
 
     const-string v5, "\u9001\u4fe1\u524d\u306b\u5b9b\u5148\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u30a4\u30d9\u30f3\u30c8\u304c\u8a18\u9332\u3055\u308c\u3066\u3044\u306a\u304f\u3066\u3082\u3001ZIP\u306b\u306f\u30b7\u30b9\u30c6\u30e0\u306e\u8a73\u7d30\u304c\u542b\u307e\u308c\u307e\u3059\u3002"
 
+    const-string v6, "\u041f\u0435\u0440\u0435\u0434 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u043e\u0439 \u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f. ZIP-\u0430\u0440\u0445\u0438\u0432 \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435, \u0434\u0430\u0436\u0435 \u0435\u0441\u043b\u0438 \u0441\u043e\u0431\u044b\u0442\u0438\u044f \u043d\u0435 \u0431\u044b\u043b\u0438 \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u044b."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1043,12 +1137,12 @@
 .end method
 
 .method private recordText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 328
-    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438"
-
+    .line 385
     const-string v7, "Tan\u0131lama verilerini kaydet"
+
+    const-string v8, "Enregistrer les donn\u00e9es de diagnostic"
 
     const-string v1, "Record diagnostics"
 
@@ -1060,24 +1154,71 @@
 
     const-string v5, "\u8a3a\u65ad\u30c7\u30fc\u30bf\u3092\u8a18\u9332"
 
+    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0435 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 .end method
 
+.method private renderExport()V
+    .registers 3
+
+    .line 127
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->working:Landroid/widget/ProgressBar;
+
+    sget-boolean v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->exporting:Z
+
+    if-eqz v1, :cond_8
+
+    const/4 v1, 0x0
+
+    goto :goto_a
+
+    :cond_8
+    const/16 v1, 0x8
+
+    :goto_a
+    invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setVisibility(I)V
+
+    .line 128
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+
+    sget-boolean v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->exporting:Z
+
+    if-eqz v1, :cond_18
+
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->workingText()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_1c
+
+    :cond_18
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->shareText()Ljava/lang/String;
+
+    move-result-object v1
+
+    :goto_1c
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 129
+    return-void
+.end method
+
 .method private renderSwitch(Z)V
     .registers 4
 
-    .line 130
+    .line 164
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->rendering:Z
 
-    .line 131
+    .line 165
     const/4 v0, 0x0
 
     :try_start_4
@@ -1087,13 +1228,13 @@
     :try_end_9
     .catchall {:try_start_4 .. :try_end_9} :catchall_c
 
-    .line 132
+    .line 166
     iput-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->rendering:Z
 
-    .line 133
+    .line 167
     return-void
 
-    .line 132
+    .line 166
     :catchall_c
     move-exception p1
 
@@ -1103,12 +1244,12 @@
 .end method
 
 .method private reportText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 581
-    const-string v6, "\u0414\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442"
-
+    .line 661
     const-string v7, "Tan\u0131lama raporu"
+
+    const-string v8, "Rapport de diagnostic"
 
     const-string v1, "Diagnostic report"
 
@@ -1120,9 +1261,11 @@
 
     const-string v5, "\u8a3a\u65ad\u30ec\u30dd\u30fc\u30c8"
 
+    const-string v6, "\u0414\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043e\u0442\u0447\u0451\u0442"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1132,14 +1275,14 @@
 .method private request(Ljava/lang/String;)V
     .registers 5
 
-    .line 136
+    .line 170
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 137
+    .line 171
     :cond_5
     const-string v0, "status"
 
@@ -1147,17 +1290,17 @@
 
     move-result v0
 
-    .line 138
+    .line 172
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
-    .line 139
+    .line 173
     const/4 v1, 0x0
 
     invoke-direct {p0, v1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->controls(Z)V
 
-    .line 140
+    .line 174
     sget-object v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->worker:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda1;
@@ -1166,17 +1309,17 @@
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 206
+    .line 240
     return-void
 .end method
 
 .method private restartNoticeText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 592
-    const-string v6, "\u041f\u043e\u0441\u043b\u0435 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0435 \u0442\u0430\u043a\u0436\u0435 \u043f\u043e\u043b\u043d\u044b\u0439 \u043e\u0442\u0447\u0451\u0442 \u043e\u0431 \u043e\u0448\u0438\u0431\u043a\u0430\u0445 Android. \u041e\u043d \u043c\u043e\u0436\u0435\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u043b\u0438\u0447\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0434 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u043e\u0439."
-
+    .line 673
     const-string v7, "Beklenmedik bir yeniden ba\u015flatman\u0131n ard\u0131ndan tam bir Android hata raporu da kaydedin. Rapor ki\u015fisel bilgiler i\u00e7erebilir. Payla\u015fmadan \u00f6nce raporu inceleyin."
+
+    const-string v8, "Apr\u00e8s un red\u00e9marrage inattendu, enregistrez aussi un rapport de bug Android complet. Il peut contenir des informations priv\u00e9es. V\u00e9rifiez-le avant de le partager."
 
     const-string v1, "After an unexpected restart, please also save a full Android bug report. It may contain private information. Review it before sharing."
 
@@ -1188,9 +1331,11 @@
 
     const-string v5, "\u4e88\u671f\u3057\u306a\u3044\u518d\u8d77\u52d5\u304c\u767a\u751f\u3057\u305f\u5834\u5408\u306f\u3001Android \u306e\u5b8c\u5168\u306a\u30d0\u30b0\u30ec\u30dd\u30fc\u30c8\u3082\u4fdd\u5b58\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u500b\u4eba\u60c5\u5831\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002\u5171\u6709\u3059\u308b\u524d\u306b\u5185\u5bb9\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u041f\u043e\u0441\u043b\u0435 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0435 \u0442\u0430\u043a\u0436\u0435 \u043f\u043e\u043b\u043d\u044b\u0439 \u043e\u0442\u0447\u0451\u0442 \u043e\u0431 \u043e\u0448\u0438\u0431\u043a\u0430\u0445 Android. \u041e\u043d \u043c\u043e\u0436\u0435\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u043b\u0438\u0447\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0435\u0433\u043e \u043f\u0435\u0440\u0435\u0434 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u043e\u0439."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1198,12 +1343,12 @@
 .end method
 
 .method private restartedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 526
-    const-string v6, "SystemUI \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0449\u0435\u043d. \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u043c\u043e\u0433\u043b\u0438 \u0431\u044b\u0442\u044c \u0443\u0442\u0435\u0440\u044f\u043d\u044b."
-
+    .line 601
     const-string v7, "SystemUI yeniden ba\u015flat\u0131ld\u0131. \u00d6nceki d\u00fczen \u00f6rnekleri kaybolmu\u015f olabilir."
+
+    const-string v8, "SystemUI a red\u00e9marr\u00e9. D\u2019anciens relev\u00e9s de disposition peuvent \u00eatre perdus."
 
     const-string v1, "SystemUI restarted. Earlier layout samples may be lost."
 
@@ -1215,9 +1360,11 @@
 
     const-string v5, "SystemUI\u304c\u518d\u8d77\u52d5\u3057\u307e\u3057\u305f\u3002\u4ee5\u524d\u306e\u914d\u7f6e\u30b5\u30f3\u30d7\u30eb\u304c\u5931\u308f\u308c\u305f\u53ef\u80fd\u6027\u304c\u3042\u308a\u307e\u3059\u3002"
 
+    const-string v6, "SystemUI \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0449\u0435\u043d. \u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0438\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u043c\u043e\u0433\u043b\u0438 \u0431\u044b\u0442\u044c \u0443\u0442\u0435\u0440\u044f\u043d\u044b."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1225,12 +1372,12 @@
 .end method
 
 .method private retainedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 680
-    const-string v6, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u043e\u0431\u0440\u0430\u0437\u0446\u043e\u0432 \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f: %1$d."
-
+    .line 769
     const-string v7, "Saklanan d\u00fczen \u00f6rne\u011fi say\u0131s\u0131: %1$d."
+
+    const-string v8, "Relev\u00e9s de disposition conserv\u00e9s : %1$d."
 
     const-string v1, "%1$d layout samples retained."
 
@@ -1242,9 +1389,11 @@
 
     const-string v5, "\u4fdd\u5b58\u3055\u308c\u305f\u914d\u7f6e\u30b5\u30f3\u30d7\u30eb\u306f%1$d\u4ef6\u3067\u3059\u3002"
 
+    const-string v6, "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u043e\u0431\u0440\u0430\u0437\u0446\u043e\u0432 \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f: %1$d."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1252,12 +1401,12 @@
 .end method
 
 .method private retentionText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 394
-    const-string v6, "\u0425\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u044f. \u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0434\u043b\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 ZIP-\u0430\u0440\u0445\u0438\u0432\u0430 \u0440\u0430\u0437\u043c\u0435\u0440\u043e\u043c \u043c\u0435\u043d\u0435\u0435 20 \u041c\u0411. \u0412 \u0437\u0430\u043a\u0440\u044b\u0442\u043e\u043c \u043a\u0435\u0448\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u00ab\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\u00bb \u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f \u0434\u043e \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u043e\u0442\u0447\u0451\u0442\u043e\u0432. \u0421\u0442\u0430\u0440\u044b\u0435 \u043e\u0442\u0447\u0451\u0442\u044b \u0443\u0434\u0430\u043b\u044f\u044e\u0442\u0441\u044f \u043f\u0440\u0438 \u043f\u043e\u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u043c \u044d\u043a\u0441\u043f\u043e\u0440\u0442\u0435."
-
+    .line 457
     const-string v7, "Yaln\u0131zca son olaylar saklan\u0131r. Hi\u00e7bir \u015fey otomatik olarak g\u00f6nderilmez. 20 MB\u2019tan k\u00fc\u00e7\u00fck bir ZIP dosyas\u0131n\u0131 payla\u015fmak i\u00e7in uygulama se\u00e7in. Ayarlar uygulamas\u0131n\u0131n \u00f6zel \u00f6nbelle\u011finde en fazla d\u00f6rt rapor tutulur. Eski raporlar sonraki d\u0131\u015fa aktarmalarda silinir."
+
+    const-string v8, "Seuls les \u00e9v\u00e9nements r\u00e9cents sont conserv\u00e9s. Rien n\u2019est envoy\u00e9 automatiquement. Choisissez une application pour partager un fichier ZIP de moins de 20 Mo. Jusqu\u2019\u00e0 quatre rapports restent dans le cache priv\u00e9 des Param\u00e8tres et sont supprim\u00e9s lors des exports suivants."
 
     const-string v1, "Only recent events are kept. Nothing is sent automatically. Choose an app to share a ZIP under 20 MB. Up to four reports stay in the private Settings cache and are pruned on later exports."
 
@@ -1269,9 +1418,11 @@
 
     const-string v5, "\u6700\u8fd1\u306e\u30a4\u30d9\u30f3\u30c8\u306e\u307f\u304c\u4fdd\u5b58\u3055\u308c\u307e\u3059\u3002\u81ea\u52d5\u9001\u4fe1\u306f\u3055\u308c\u307e\u305b\u3093\u300220 MB\u672a\u6e80\u306eZIP\u30d5\u30a1\u30a4\u30eb\u3092\u5171\u6709\u3059\u308b\u30a2\u30d7\u30ea\u3092\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044\u3002\u8a2d\u5b9a\u30a2\u30d7\u30ea\u306e\u975e\u516c\u958b\u30ad\u30e3\u30c3\u30b7\u30e5\u306b\u6700\u59274\u4ef6\u306e\u30ec\u30dd\u30fc\u30c8\u304c\u4fdd\u5b58\u3055\u308c\u3001\u6b21\u56de\u4ee5\u964d\u306e\u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u6642\u306b\u53e4\u3044\u3082\u306e\u304c\u524a\u9664\u3055\u308c\u307e\u3059\u3002"
 
+    const-string v6, "\u0425\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u044f. \u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0434\u043b\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 ZIP-\u0430\u0440\u0445\u0438\u0432\u0430 \u0440\u0430\u0437\u043c\u0435\u0440\u043e\u043c \u043c\u0435\u043d\u0435\u0435 20 \u041c\u0411. \u0412 \u0437\u0430\u043a\u0440\u044b\u0442\u043e\u043c \u043a\u0435\u0448\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u00ab\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\u00bb \u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f \u0434\u043e \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u043e\u0442\u0447\u0451\u0442\u043e\u0432. \u0421\u0442\u0430\u0440\u044b\u0435 \u043e\u0442\u0447\u0451\u0442\u044b \u0443\u0434\u0430\u043b\u044f\u044e\u0442\u0441\u044f \u043f\u0440\u0438 \u043f\u043e\u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u043c \u044d\u043a\u0441\u043f\u043e\u0440\u0442\u0435."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1279,12 +1430,12 @@
 .end method
 
 .method private retryText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 416
-    const-string v6, "\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435"
-
+    .line 481
     const-string v7, "Durdurmay\u0131 ve silmeyi tekrar dene"
+
+    const-string v8, "R\u00e9essayer d\u2019arr\u00eater et d\u2019effacer"
 
     const-string v1, "Retry stop and clear"
 
@@ -1296,9 +1447,11 @@
 
     const-string v5, "\u505c\u6b62\u3068\u524a\u9664\u3092\u518d\u8a66\u884c"
 
+    const-string v6, "\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1306,12 +1459,12 @@
 .end method
 
 .method private sectionsText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 647
-    const-string v6, "\u041d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0440\u0430\u0437\u0434\u0435\u043b\u044b \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438 \u043d\u0435\u043f\u043e\u043b\u043d\u044b. \u0421\u043c. summary.txt."
-
+    .line 733
     const-string v7, "Baz\u0131 tan\u0131lama b\u00f6l\u00fcmleri eksik. summary.txt dosyas\u0131na bak\u0131n."
+
+    const-string v8, "Certaines sections du diagnostic sont incompl\u00e8tes. Consultez summary.txt."
 
     const-string v1, "Some diagnostic sections are incomplete. See summary.txt."
 
@@ -1323,9 +1476,11 @@
 
     const-string v5, "\u4e00\u90e8\u306e\u8a3a\u65ad\u9805\u76ee\u304c\u4e0d\u5b8c\u5168\u3067\u3059\u3002summary.txt\u3092\u53c2\u7167\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u041d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0440\u0430\u0437\u0434\u0435\u043b\u044b \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438 \u043d\u0435\u043f\u043e\u043b\u043d\u044b. \u0421\u043c. summary.txt."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1333,12 +1488,12 @@
 .end method
 
 .method private sendFailedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 658
-    const-string v6, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0438\u043b\u0438 \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c ZIP-\u0430\u0440\u0445\u0438\u0432."
-
+    .line 745
     const-string v7, "ZIP dosyas\u0131 olu\u015fturulamad\u0131 veya payla\u015f\u0131lamad\u0131."
+
+    const-string v8, "Impossible de cr\u00e9er ou de partager le fichier ZIP."
 
     const-string v1, "Could not create or share the ZIP."
 
@@ -1350,9 +1505,11 @@
 
     const-string v5, "ZIP\u30d5\u30a1\u30a4\u30eb\u3092\u4f5c\u6210\u307e\u305f\u306f\u5171\u6709\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002"
 
+    const-string v6, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0438\u043b\u0438 \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c ZIP-\u0430\u0440\u0445\u0438\u0432."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1362,7 +1519,7 @@
 .method private sendReport(Landroid/net/Uri;)V
     .registers 5
 
-    .line 257
+    .line 298
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
 
     if-eqz v0, :cond_54
@@ -1381,13 +1538,13 @@
 
     goto :goto_54
 
-    .line 259
+    .line 300
     :cond_11
     const/4 v0, 0x1
 
     if-eqz p1, :cond_42
 
-    .line 260
+    .line 301
     :try_start_14
     new-instance v1, Landroid/content/Intent;
 
@@ -1403,7 +1560,7 @@
 
     const-string v2, "android.intent.extra.STREAM"
 
-    .line 261
+    .line 302
     invoke-virtual {v1, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
     move-result-object v1
@@ -1412,7 +1569,7 @@
 
     move-result-object v1
 
-    .line 262
+    .line 303
     const-string v2, "K4 diagnostics"
 
     invoke-static {v2, p1}, Landroid/content/ClipData;->newRawUri(Ljava/lang/CharSequence;Landroid/net/Uri;)Landroid/content/ClipData;
@@ -1421,7 +1578,7 @@
 
     invoke-virtual {v1, p1}, Landroid/content/Intent;->setClipData(Landroid/content/ClipData;)V
 
-    .line 263
+    .line 304
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->shareText()Ljava/lang/String;
 
     move-result-object p1
@@ -1432,16 +1589,16 @@
 
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 266
+    .line 307
     goto :goto_53
 
-    .line 264
+    .line 305
     :catch_40
     move-exception p1
 
     goto :goto_48
 
-    .line 259
+    .line 300
     :cond_42
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -1451,7 +1608,7 @@
     :try_end_48
     .catch Ljava/lang/RuntimeException; {:try_start_14 .. :try_end_48} :catch_40
 
-    .line 265
+    .line 306
     :goto_48
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->sendFailedText()Ljava/lang/String;
 
@@ -1463,23 +1620,23 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 267
+    .line 308
     :goto_53
     return-void
 
-    .line 257
+    .line 298
     :cond_54
     :goto_54
     return-void
 .end method
 
 .method private shareText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 372
-    const-string v6, "\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f \u043e\u0442\u0447\u0451\u0442\u043e\u043c"
-
+    .line 433
     const-string v7, "Tan\u0131lama raporunu payla\u015f"
+
+    const-string v8, "Partager le rapport de diagnostic"
 
     const-string v1, "Share diagnostic report"
 
@@ -1491,9 +1648,11 @@
 
     const-string v5, "\u8a3a\u65ad\u30ec\u30dd\u30fc\u30c8\u3092\u5171\u6709"
 
+    const-string v6, "\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f \u043e\u0442\u0447\u0451\u0442\u043e\u043c"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1501,12 +1660,12 @@
 .end method
 
 .method private stopFailedText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 460
-    const-string v6, "\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0437\u0430\u043f\u0438\u0441\u044c \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0442\u0435\u043b\u044c, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043f\u043e\u043f\u044b\u0442\u043a\u0443 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438."
-
+    .line 529
     const-string v7, "Kay\u0131t h\u00e2l\u00e2 a\u00e7\u0131k olabilir. Durdurmay\u0131 tekrar denemek i\u00e7in anahtara dokunun."
+
+    const-string v8, "L\u2019enregistrement est peut-\u00eatre encore actif. Appuyez sur l\u2019interrupteur pour r\u00e9essayer de l\u2019arr\u00eater."
 
     const-string v1, "Recording may still be on. Tap the switch to retry stopping."
 
@@ -1518,9 +1677,11 @@
 
     const-string v5, "\u8a18\u9332\u304c\u7d9a\u3044\u3066\u3044\u308b\u53ef\u80fd\u6027\u304c\u3042\u308a\u307e\u3059\u3002\u30b9\u30a4\u30c3\u30c1\u3092\u30bf\u30c3\u30d7\u3057\u3066\u3082\u3046\u4e00\u5ea6\u505c\u6b62\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0437\u0430\u043f\u0438\u0441\u044c \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u0442\u0441\u044f. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0442\u0435\u043b\u044c, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c \u043f\u043e\u043f\u044b\u0442\u043a\u0443 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1528,12 +1689,12 @@
 .end method
 
 .method private sysOffText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 515
-    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c SystemUI \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
-
+    .line 589
     const-string v7, "SystemUI kayd\u0131 kapal\u0131"
+
+    const-string v8, "SystemUI d\u00e9sactiv\u00e9"
 
     const-string v1, "SystemUI off"
 
@@ -1545,9 +1706,11 @@
 
     const-string v5, "SystemUI\u306e\u8a18\u9332\u30aa\u30d5"
 
+    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c SystemUI \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1555,12 +1718,12 @@
 .end method
 
 .method private sysOnText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 504
-    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c SystemUI \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
-
+    .line 577
     const-string v7, "SystemUI kayd\u0131 a\u00e7\u0131k"
+
+    const-string v8, "SystemUI activ\u00e9"
 
     const-string v1, "SystemUI on"
 
@@ -1572,9 +1735,11 @@
 
     const-string v5, "SystemUI\u306e\u8a18\u9332\u30aa\u30f3"
 
+    const-string v6, "\u0417\u0430\u043f\u0438\u0441\u044c SystemUI \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1582,12 +1747,12 @@
 .end method
 
 .method private titleText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 295
-    const-string v6, "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u0430\u044f \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0430"
-
+    .line 337
     const-string v7, "Geli\u015fmi\u015f tan\u0131lama"
+
+    const-string v8, "Diagnostic avanc\u00e9"
 
     const-string v1, "Advanced diagnostics"
 
@@ -1599,9 +1764,11 @@
 
     const-string v5, "\u8a73\u7d30\u8a3a\u65ad"
 
+    const-string v6, "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u0430\u044f \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0430"
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1609,12 +1776,12 @@
 .end method
 
 .method private unavailableText()Ljava/lang/String;
-    .registers 9
+    .registers 10
 
-    .line 493
-    const-string v6, "SystemUI \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d. \u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e. \u0412 ZIP-\u0430\u0440\u0445\u0438\u0432\u0435 \u043c\u043e\u0433\u0443\u0442 \u0431\u044b\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435."
-
+    .line 565
     const-string v7, "SystemUI kullan\u0131lam\u0131yor. Kay\u0131t durumu bilinmiyor. ZIP yaln\u0131zca sistem ayr\u0131nt\u0131lar\u0131n\u0131 i\u00e7erebilir."
+
+    const-string v8, "SystemUI indisponible. \u00c9tat de l\u2019enregistrement inconnu. Le fichier ZIP peut ne contenir que les d\u00e9tails du syst\u00e8me."
 
     const-string v1, "SystemUI unavailable. Recording state unknown. The ZIP may contain only system details."
 
@@ -1626,19 +1793,21 @@
 
     const-string v5, "SystemUI\u3092\u5229\u7528\u3067\u304d\u307e\u305b\u3093\u3002\u8a18\u9332\u72b6\u614b\u304c\u4e0d\u660e\u3067\u3059\u3002ZIP\u306b\u30b7\u30b9\u30c6\u30e0\u306e\u8a73\u7d30\u306e\u307f\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002"
 
+    const-string v6, "SystemUI \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d. \u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e. \u0412 ZIP-\u0430\u0440\u0445\u0438\u0432\u0435 \u043c\u043e\u0433\u0443\u0442 \u0431\u044b\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0441\u0438\u0441\u0442\u0435\u043c\u0435."
+
     move-object v0, p0
 
-    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
 .end method
 
-.method private wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .registers 11
+.method private wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .registers 12
 
-    .line 272
+    .line 313
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1657,12 +1826,12 @@
 
     move-result-object v0
 
-    .line 273
+    .line 314
     if-nez v0, :cond_14
 
     return-object p1
 
-    .line 274
+    .line 315
     :cond_14
     invoke-virtual {v0}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
 
@@ -1672,10 +1841,10 @@
 
     move-result v2
 
-    sparse-switch v2, :sswitch_data_66
+    sparse-switch v2, :sswitch_data_72
 
     :cond_1f
-    goto :goto_5b
+    goto :goto_65
 
     :sswitch_20
     const-string v1, "tr"
@@ -1688,7 +1857,7 @@
 
     const/4 v1, 0x5
 
-    goto :goto_5c
+    goto :goto_66
 
     :sswitch_2a
     const-string v1, "ru"
@@ -1701,7 +1870,7 @@
 
     const/4 v1, 0x4
 
-    goto :goto_5c
+    goto :goto_66
 
     :sswitch_34
     const-string v1, "ja"
@@ -1714,9 +1883,22 @@
 
     const/4 v1, 0x3
 
-    goto :goto_5c
+    goto :goto_66
 
     :sswitch_3e
+    const-string v1, "fr"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1f
+
+    const/4 v1, 0x6
+
+    goto :goto_66
+
+    :sswitch_48
     const-string v1, "es"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1727,9 +1909,9 @@
 
     const/4 v1, 0x2
 
-    goto :goto_5c
+    goto :goto_66
 
-    :sswitch_48
+    :sswitch_52
     const-string v1, "de"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1740,9 +1922,9 @@
 
     const/4 v1, 0x1
 
-    goto :goto_5c
+    goto :goto_66
 
-    :sswitch_52
+    :sswitch_5c
     const-string v2, "ar"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1751,60 +1933,97 @@
 
     if-eqz v0, :cond_1f
 
-    goto :goto_5c
+    goto :goto_66
 
-    :goto_5b
+    :goto_65
     const/4 v1, -0x1
 
-    :goto_5c
-    packed-switch v1, :pswitch_data_80
+    :goto_66
+    packed-switch v1, :pswitch_data_90
 
-    .line 281
+    .line 323
     return-object p1
 
-    .line 280
-    :pswitch_60
+    .line 322
+    :pswitch_6a
+    return-object p8
+
+    .line 321
+    :pswitch_6b
     return-object p7
 
-    .line 279
-    :pswitch_61
+    .line 320
+    :pswitch_6c
     return-object p6
 
-    .line 278
-    :pswitch_62
+    .line 319
+    :pswitch_6d
     return-object p5
 
-    .line 277
-    :pswitch_63
+    .line 318
+    :pswitch_6e
     return-object p4
 
-    .line 276
-    :pswitch_64
+    .line 317
+    :pswitch_6f
     return-object p3
 
-    .line 275
-    :pswitch_65
+    .line 316
+    :pswitch_70
     return-object p2
 
-    :sswitch_data_66
+    nop
+
+    :sswitch_data_72
     .sparse-switch
-        0xc31 -> :sswitch_52
-        0xc81 -> :sswitch_48
-        0xcae -> :sswitch_3e
+        0xc31 -> :sswitch_5c
+        0xc81 -> :sswitch_52
+        0xcae -> :sswitch_48
+        0xccc -> :sswitch_3e
         0xd37 -> :sswitch_34
         0xe43 -> :sswitch_2a
         0xe7e -> :sswitch_20
     .end sparse-switch
 
-    :pswitch_data_80
+    :pswitch_data_90
     .packed-switch 0x0
-        :pswitch_65
-        :pswitch_64
-        :pswitch_63
-        :pswitch_62
-        :pswitch_61
-        :pswitch_60
+        :pswitch_70
+        :pswitch_6f
+        :pswitch_6e
+        :pswitch_6d
+        :pswitch_6c
+        :pswitch_6b
+        :pswitch_6a
     .end packed-switch
+.end method
+
+.method private workingText()Ljava/lang/String;
+    .registers 10
+
+    .line 373
+    const-string v7, "Rapor olu\u015fturuluyor\u2026"
+
+    const-string v8, "Cr\u00e9ation du rapport\u2026"
+
+    const-string v1, "Creating report\u2026"
+
+    const-string v2, "\u062c\u0627\u0631\u064d \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062a\u0642\u0631\u064a\u0631\u2026"
+
+    const-string v3, "Bericht wird erstellt\u2026"
+
+    const-string v4, "Creando informe\u2026"
+
+    const-string v5, "\u30ec\u30dd\u30fc\u30c8\u3092\u4f5c\u6210\u4e2d\u2026"
+
+    const-string v6, "\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u043e\u0442\u0447\u0451\u0442\u0430\u2026"
+
+    move-object v0, p0
+
+    invoke-direct/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->wording(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 
@@ -1812,7 +2031,7 @@
 .method synthetic lambda$confirm$0$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 212
+    .line 246
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->export()V
 
     return-void
@@ -1821,15 +2040,15 @@
 .method synthetic lambda$export$0$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(I)V
     .registers 10
 
-    .line 221
+    .line 257
     nop
 
-    .line 222
+    .line 258
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 224
+    .line 260
     const/4 v1, 0x0
 
     :try_start_7
@@ -1841,12 +2060,12 @@
 
     move-result-object v2
 
-    .line 225
+    .line 261
     invoke-virtual {v2}, Ljava/io/File;->length()J
 
     move-result-wide v3
 
-    .line 226
+    .line 262
     const-wide/16 v5, 0x0
 
     cmp-long v5, v3, v5
@@ -1859,7 +2078,7 @@
 
     if-gez v5, :cond_6c
 
-    .line 227
+    .line 263
     new-instance v5, Landroid/net/Uri$Builder;
 
     invoke-direct {v5}, Landroid/net/Uri$Builder;-><init>()V
@@ -1878,7 +2097,7 @@
 
     const-string v6, "k4reports"
 
-    .line 228
+    .line 264
     invoke-virtual {v5, v6}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
 
     move-result-object v5
@@ -1895,7 +2114,7 @@
 
     move-result-object v2
 
-    .line 230
+    .line 266
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v5
@@ -1909,7 +2128,7 @@
     .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_4d} :catch_6b
     .catch Ljava/lang/LinkageError; {:try_start_7 .. :try_end_4d} :catch_6b
 
-    .line 231
+    .line 267
     if-eqz v5, :cond_65
 
     :try_start_4f
@@ -1927,7 +2146,7 @@
 
     goto :goto_65
 
-    .line 230
+    .line 266
     :catchall_59
     move-exception v2
 
@@ -1950,7 +2169,7 @@
     :goto_64
     throw v2
 
-    .line 232
+    .line 268
     :cond_65
     :goto_65
     if-eqz v5, :cond_6c
@@ -1962,7 +2181,7 @@
 
     goto :goto_6c
 
-    .line 235
+    .line 271
     :catch_6b
     move-exception v2
 
@@ -1970,10 +2189,10 @@
     :goto_6c
     nop
 
-    .line 236
+    .line 272
     nop
 
-    .line 237
+    .line 273
     iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->main:Landroid/os/Handler;
 
     new-instance v3, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda9;
@@ -1982,60 +2201,66 @@
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 253
+    .line 294
     return-void
 .end method
 
 .method synthetic lambda$export$1$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(ILandroid/net/Uri;Ljava/lang/StringBuilder;)V
     .registers 6
 
-    .line 238
+    .line 274
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->exporting:Z
+
+    .line 275
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->isDestroyed()Z
 
-    move-result v0
+    move-result v1
 
-    if-nez v0, :cond_7a
+    if-nez v1, :cond_7f
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->isFinishing()Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_d
+    if-eqz v1, :cond_10
 
-    goto :goto_7a
+    goto :goto_7f
 
-    .line 239
-    :cond_d
-    const/4 v0, 0x0
-
+    .line 279
+    :cond_10
     iput-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
-    .line 240
+    .line 280
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderExport()V
+
+    .line 281
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->controls(Z)V
 
-    .line 241
+    .line 282
     iget-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
 
     const/4 v1, 0x1
 
-    if-nez v0, :cond_1b
+    if-nez v0, :cond_20
 
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interrupted:Z
 
     return-void
 
-    .line 242
-    :cond_1b
+    .line 283
+    :cond_20
     const-string v0, "status"
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->request(Ljava/lang/String;)V
 
-    .line 243
+    .line 284
     iget v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pauseCount:I
 
-    if-eq p1, v0, :cond_30
+    if-eq p1, v0, :cond_35
 
-    .line 244
+    .line 285
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interruptedText()Ljava/lang/String;
 
     move-result-object p1
@@ -2046,24 +2271,24 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    goto :goto_79
+    goto :goto_7e
 
-    .line 245
-    :cond_30
-    if-eqz p2, :cond_76
+    .line 286
+    :cond_35
+    if-eqz p2, :cond_7b
 
     invoke-virtual {p3}, Ljava/lang/StringBuilder;->length()I
 
     move-result p1
 
-    if-lez p1, :cond_76
+    if-lez p1, :cond_7b
 
-    .line 246
+    .line 287
     invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 247
+    .line 288
     new-instance p3, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {p3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -2074,25 +2299,25 @@
 
     move-result v0
 
-    if-eqz v0, :cond_4e
+    if-eqz v0, :cond_53
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->reportText()Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_52
+    goto :goto_57
 
-    :cond_4e
+    :cond_53
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->partialText()Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_52
+    :goto_57
     invoke-virtual {p3, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p3
 
-    .line 248
+    .line 289
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->partialNotice(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -2101,7 +2326,7 @@
 
     move-result-object p1
 
-    .line 249
+    .line 290
     const/high16 p3, 0x1040000
 
     const/4 v0, 0x0
@@ -2110,7 +2335,7 @@
 
     move-result-object p1
 
-    .line 250
+    .line 291
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->anywayText()Ljava/lang/String;
 
     move-result-object p3
@@ -2125,26 +2350,40 @@
 
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 251
-    goto :goto_79
+    .line 292
+    goto :goto_7e
 
-    :cond_76
+    :cond_7b
     invoke-direct {p0, p2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->sendReport(Landroid/net/Uri;)V
 
-    .line 252
-    :goto_79
+    .line 293
+    :goto_7e
     return-void
 
-    .line 238
-    :cond_7a
-    :goto_7a
+    .line 276
+    :cond_7f
+    :goto_7f
+    sget-object p1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    if-eqz p1, :cond_8c
+
+    sget-object p1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    if-eq p1, p0, :cond_8c
+
+    sget-object p1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    invoke-direct {p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->exportInterrupted()V
+
+    .line 277
+    :cond_8c
     return-void
 .end method
 
 .method synthetic lambda$export$2$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Landroid/net/Uri;Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 250
+    .line 291
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->sendReport(Landroid/net/Uri;)V
 
     return-void
@@ -2153,20 +2392,20 @@
 .method synthetic lambda$onCreate$1$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Landroid/widget/CompoundButton;Z)V
     .registers 3
 
-    .line 81
+    .line 88
     iget-boolean p1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->rendering:Z
 
     if-eqz p1, :cond_5
 
     return-void
 
-    .line 82
+    .line 89
     :cond_5
     xor-int/lit8 p1, p2, 0x1
 
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderSwitch(Z)V
 
-    .line 83
+    .line 90
     if-eqz p2, :cond_f
 
     const-string p1, "start"
@@ -2179,14 +2418,14 @@
     :goto_11
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->request(Ljava/lang/String;)V
 
-    .line 84
+    .line 91
     return-void
 .end method
 
 .method synthetic lambda$onCreate$2$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Landroid/view/View;)V
     .registers 2
 
-    .line 93
+    .line 100
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->confirm()V
 
     return-void
@@ -2195,7 +2434,7 @@
 .method synthetic lambda$onCreate$3$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Landroid/view/View;)V
     .registers 2
 
-    .line 98
+    .line 108
     const-string p1, "clear"
 
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->request(Ljava/lang/String;)V
@@ -2206,14 +2445,14 @@
 .method synthetic lambda$request$0$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(Ljava/lang/String;Z)V
     .registers 18
 
-    .line 141
+    .line 175
     move-object/from16 v11, p1
 
     const-string v1, "stop"
 
     const-string v2, "clear"
 
-    .line 142
+    .line 176
     :try_start_6
     invoke-static/range {p0 .. p1}, Lcom/samsung/android/settings/extended/ui/K4Report;->request(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
 
@@ -2223,7 +2462,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_6 .. :try_end_a} :catch_d
     .catch Ljava/lang/LinkageError; {:try_start_6 .. :try_end_a} :catch_d
 
-    .line 143
+    .line 177
     nop
 
     :goto_b
@@ -2238,7 +2477,7 @@
 
     goto :goto_b
 
-    .line 144
+    .line 178
     :goto_10
     const-wide/16 v3, -0x1
 
@@ -2256,7 +2495,7 @@
     :goto_1b
     move-wide v6, v3
 
-    .line 145
+    .line 179
     const/4 v3, 0x0
 
     if-nez v13, :cond_21
@@ -2274,7 +2513,7 @@
 
     move v10, v0
 
-    .line 146
+    .line 180
     :goto_28
     const-wide/16 v4, 0x0
 
@@ -2293,11 +2532,11 @@
     :cond_33
     move v8, v3
 
-    .line 147
+    .line 181
     :goto_34
     nop
 
-    .line 149
+    .line 183
     :try_start_35
     const-string v0, "start"
 
@@ -2313,7 +2552,7 @@
 
     invoke-static {p0, v5}, Lcom/samsung/android/settings/extended/ui/K4Boot;->enable(Landroid/content/Context;Z)V
 
-    .line 150
+    .line 184
     :cond_44
     invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2323,7 +2562,7 @@
 
     invoke-static {p0, v3}, Lcom/samsung/android/settings/extended/ui/K4Boot;->enable(Landroid/content/Context;Z)V
 
-    .line 151
+    .line 185
     :cond_4d
     invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2333,7 +2572,7 @@
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->clear(Landroid/content/Context;)V
 
-    .line 152
+    .line 186
     :cond_56
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->enabled(Landroid/content/Context;)Z
 
@@ -2342,10 +2581,10 @@
     .catch Ljava/lang/RuntimeException; {:try_start_35 .. :try_end_5a} :catch_60
     .catch Ljava/lang/LinkageError; {:try_start_35 .. :try_end_5a} :catch_60
 
-    .line 153
+    .line 187
     nop
 
-    .line 154
+    .line 188
     move v12, v3
 
     move v9, v4
@@ -2365,13 +2604,13 @@
 
     move v4, v12
 
-    .line 155
+    .line 189
     :goto_64
     invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 156
+    .line 190
     if-nez v0, :cond_70
 
     invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2380,7 +2619,7 @@
 
     if-eqz v1, :cond_7e
 
-    .line 157
+    .line 191
     :cond_70
     if-eqz v8, :cond_7b
 
@@ -2404,37 +2643,37 @@
     :goto_7c
     sput-boolean v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
 
-    .line 159
+    .line 193
     :cond_7e
     if-eqz v0, :cond_8d
 
-    .line 160
+    .line 194
     sget-boolean v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
 
     sput-boolean v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clearPending:Z
 
-    .line 162
+    .line 196
     :try_start_84
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Report;->clearCache(Landroid/content/Context;)V
 
-    .line 163
+    .line 197
     sput-boolean v12, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->cachePending:Z
     :try_end_89
     .catch Ljava/io/IOException; {:try_start_84 .. :try_end_89} :catch_8a
     .catch Ljava/lang/RuntimeException; {:try_start_84 .. :try_end_89} :catch_8a
     .catch Ljava/lang/LinkageError; {:try_start_84 .. :try_end_89} :catch_8a
 
-    .line 166
+    .line 200
     goto :goto_8d
 
-    .line 164
+    .line 198
     :catch_8a
     move-exception v0
 
-    .line 165
+    .line 199
     sput-boolean v5, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->cachePending:Z
 
-    .line 168
+    .line 202
     :cond_8d
     :goto_8d
     sget-boolean v5, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
@@ -2445,13 +2684,13 @@
 
     sget-boolean v9, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->cachePending:Z
 
-    .line 169
+    .line 203
     nop
 
-    .line 170
+    .line 204
     nop
 
-    .line 171
+    .line 205
     iget-object v14, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->main:Landroid/os/Handler;
 
     new-instance v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda8;
@@ -2464,14 +2703,14 @@
 
     invoke-virtual {v14, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 205
+    .line 239
     return-void
 .end method
 
 .method synthetic lambda$request$1$com-samsung-android-settings-extended-ui-K4DiagnosticsActivity(ZZZZJZZILjava/lang/String;ZLandroid/os/Bundle;)V
     .registers 27
 
-    .line 172
+    .line 206
     move/from16 v0, p2
 
     move/from16 v1, p9
@@ -2494,13 +2733,13 @@
 
     goto/16 :goto_235
 
-    .line 173
+    .line 207
     :cond_16
     const/4 v4, 0x0
 
     iput-boolean v4, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->busy:Z
 
-    .line 174
+    .line 208
     const/4 v5, 0x1
 
     if-nez p1, :cond_25
@@ -2525,7 +2764,7 @@
     :goto_26
     invoke-direct {p0, v6}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->controls(Z)V
 
-    .line 175
+    .line 209
     const-wide/16 v6, 0x0
 
     if-nez p4, :cond_3a
@@ -2554,7 +2793,7 @@
     :goto_3b
     invoke-direct {p0, v8}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderSwitch(Z)V
 
-    .line 176
+    .line 210
     iget-object v8, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
     if-nez p7, :cond_4a
@@ -2563,7 +2802,7 @@
 
     goto :goto_4a
 
-    .line 177
+    .line 211
     :cond_45
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clearText()Ljava/lang/String;
 
@@ -2571,7 +2810,7 @@
 
     goto :goto_4e
 
-    .line 176
+    .line 210
     :cond_4a
     :goto_4a
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->retryText()Ljava/lang/String;
@@ -2581,7 +2820,7 @@
     :goto_4e
     invoke-virtual {v8, v9}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 178
+    .line 212
     if-eqz p3, :cond_5f
 
     if-eqz v0, :cond_5a
@@ -2599,13 +2838,13 @@
 
     goto :goto_63
 
-    .line 179
+    .line 213
     :cond_5f
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->historyUnknownText()Ljava/lang/String;
 
     move-result-object v8
 
-    .line 180
+    .line 214
     :goto_63
     const-string v9, "\n"
 
@@ -2635,7 +2874,7 @@
 
     move-result-object v8
 
-    .line 181
+    .line 215
     :cond_80
     if-eqz p7, :cond_9b
 
@@ -2663,7 +2902,7 @@
 
     move-result-object v8
 
-    .line 182
+    .line 216
     :cond_9b
     if-eqz p8, :cond_b6
 
@@ -2691,11 +2930,11 @@
 
     move-result-object v8
 
-    .line 183
+    .line 217
     :cond_b6
     if-nez p1, :cond_d7
 
-    .line 184
+    .line 218
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->unavailableText()Ljava/lang/String;
@@ -2724,10 +2963,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 185
+    .line 219
     return-void
 
-    .line 187
+    .line 221
     :cond_d7
     iget v10, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pid:I
 
@@ -2739,7 +2978,7 @@
 
     iput-boolean v5, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restarted:Z
 
-    .line 188
+    .line 222
     :cond_e1
     const-string v10, "start"
 
@@ -2760,11 +2999,11 @@
     :cond_f1
     iput-boolean v4, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restarted:Z
 
-    .line 189
+    .line 223
     :cond_f3
     iput v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pid:I
 
-    .line 190
+    .line 224
     cmp-long v1, p5, v6
 
     if-lez v1, :cond_fe
@@ -2803,7 +3042,7 @@
 
     move-result-object v8
 
-    .line 191
+    .line 225
     iget-boolean v11, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restarted:Z
 
     if-eqz v11, :cond_136
@@ -2832,7 +3071,7 @@
 
     move-result-object v8
 
-    .line 192
+    .line 226
     :cond_136
     if-nez p11, :cond_161
 
@@ -2859,7 +3098,7 @@
     :cond_146
     if-eq v0, v4, :cond_161
 
-    .line 193
+    .line 227
     :cond_148
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->incompleteText()Ljava/lang/String;
 
@@ -2885,7 +3124,7 @@
 
     move-result-object v8
 
-    .line 194
+    .line 228
     :cond_161
     const-string v0, "rows"
 
@@ -2893,7 +3132,7 @@
 
     move-result v0
 
-    .line 195
+    .line 229
     const-string v1, "lost"
 
     invoke-virtual {v3, v1}, Landroid/os/Bundle;->getLong(Ljava/lang/String;)J
@@ -2912,7 +3151,7 @@
 
     move-result-wide v10
 
-    .line 196
+    .line 230
     if-nez v0, :cond_180
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->emptyText()Ljava/lang/String;
@@ -2921,7 +3160,7 @@
 
     goto :goto_192
 
-    .line 197
+    .line 231
     :cond_180
     sget-object v12, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -2962,14 +3201,14 @@
 
     move-result-object v0
 
-    .line 198
+    .line 232
     const-string v8, "flagged"
 
     invoke-virtual {v3, v8}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
 
     move-result v8
 
-    .line 199
+    .line 233
     if-lez v8, :cond_1d6
 
     sget-object v12, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -3010,7 +3249,7 @@
 
     move-result-object v0
 
-    .line 200
+    .line 234
     :cond_1d6
     const-string v8, "incidentSaved"
 
@@ -3046,7 +3285,7 @@
 
     move-result-object v0
 
-    .line 201
+    .line 235
     :cond_1f9
     add-long v12, v1, v4
 
@@ -3056,7 +3295,7 @@
 
     if-lez v3, :cond_22f
 
-    .line 202
+    .line 236
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->lostText()Ljava/lang/String;
@@ -3103,38 +3342,54 @@
 
     move-result-object v0
 
-    .line 203
+    .line 237
     :cond_22f
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 204
+    .line 238
     return-void
 
-    .line 172
+    .line 206
     :cond_235
     :goto_235
     return-void
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .registers 8
+    .registers 9
 
-    .line 53
+    .line 59
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 54
+    .line 60
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->titleText()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 55
-    if-eqz p1, :cond_1c
+    .line 61
+    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->getActionBar()Landroid/app/ActionBar;
 
-    .line 56
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_18
+
+    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->getActionBar()Landroid/app/ActionBar;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V
+
+    .line 62
+    :cond_18
+    if-eqz p1, :cond_2a
+
+    .line 63
     const-string v0, "pid"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;)I
@@ -3143,7 +3398,7 @@
 
     iput v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pid:I
 
-    .line 57
+    .line 64
     const-string v0, "restarted"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
@@ -3152,80 +3407,78 @@
 
     iput-boolean p1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restarted:Z
 
-    .line 59
-    :cond_1c
+    .line 66
+    :cond_2a
     new-instance p1, Landroid/widget/ScrollView;
 
     invoke-direct {p1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 60
+    .line 67
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 61
-    const/4 v1, 0x1
-
+    .line 68
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 62
-    const/16 v1, 0x18
+    .line 69
+    const/16 v2, 0x18
 
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
-
-    move-result v2
-
-    const/16 v3, 0x14
-
-    invoke-direct {p0, v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
+    invoke-direct {p0, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
 
     move-result v3
 
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
+    const/16 v4, 0x14
+
+    invoke-direct {p0, v4}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
 
     move-result v4
 
-    const/16 v5, 0x20
-
-    invoke-direct {p0, v5}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
+    invoke-direct {p0, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
 
     move-result v5
 
-    invoke-virtual {v0, v2, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    const/16 v6, 0x20
 
-    .line 63
+    invoke-direct {p0, v6}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-virtual {v0, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 70
     invoke-virtual {p1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 64
-    new-instance v2, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda2;
+    .line 71
+    new-instance v3, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda2;
 
-    invoke-direct {v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda2;-><init>()V
+    invoke-direct {v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda2;-><init>()V
 
-    invoke-virtual {p1, v2}, Landroid/widget/ScrollView;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
+    invoke-virtual {p1, v3}, Landroid/widget/ScrollView;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
 
-    .line 69
+    .line 76
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->headingText()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-direct {p0, v0, v3, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-direct {p0, v0, v2, v1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
+    sget-object v3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
-    move-result-object v1
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    sget-object v2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 70
+    .line 77
     invoke-static {}, Landroid/os/Process;->myUid()I
 
-    move-result v1
+    move-result v2
 
-    const/16 v2, 0x3e8
+    const/16 v3, 0x3e8
 
-    if-eq v1, v2, :cond_70
+    if-eq v2, v3, :cond_7d
 
-    .line 71
+    .line 78
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->ownerText()Ljava/lang/String;
 
     move-result-object v1
@@ -3234,157 +3487,178 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    .line 72
+    .line 79
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->setContentView(Landroid/view/View;)V
 
-    .line 73
+    .line 80
     return-void
 
-    .line 75
-    :cond_70
-    new-instance v1, Landroid/widget/Switch;
+    .line 82
+    :cond_7d
+    new-instance v2, Landroid/widget/Switch;
 
-    invoke-direct {v1, p0}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, p0}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
 
-    iput-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
+    iput-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
-    .line 76
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
+    .line 83
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->recordText()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v3}, Landroid/widget/Switch;->setText(Ljava/lang/CharSequence;)V
 
-    .line 77
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
+    .line 84
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
-    const/high16 v2, 0x41900000    # 18.0f
+    const/high16 v3, 0x41900000    # 18.0f
 
-    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setTextSize(F)V
-
-    .line 78
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
-
-    const/16 v2, 0x38
-
-    invoke-direct {p0, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setMinHeight(I)V
-
-    .line 79
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setEnabled(Z)V
-
-    .line 80
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
-
-    new-instance v3, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda3;
-
-    invoke-direct {v3, p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda3;-><init>(Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;)V
-
-    invoke-virtual {v1, v3}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+    invoke-virtual {v2, v3}, Landroid/widget/Switch;->setTextSize(F)V
 
     .line 85
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/16 v3, 0x38
+
+    invoke-direct {p0, v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->dp(I)I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/Switch;->setMinHeight(I)V
 
     .line 86
-    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->checkingText()Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
-    move-result-object v1
+    const/4 v3, 0x0
 
-    const/16 v3, 0x10
-
-    invoke-direct {p0, v0, v1, v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    iput-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
+    invoke-virtual {v2, v3}, Landroid/widget/Switch;->setEnabled(Z)V
 
     .line 87
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setAccessibilityLiveRegion(I)V
+    new-instance v4, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda3;
 
-    .line 88
-    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->persistenceText()Ljava/lang/String;
+    invoke-direct {v4, p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda3;-><init>(Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;)V
 
-    move-result-object v1
-
-    invoke-direct {p0, v0, v1, v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
-
-    .line 89
-    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->contentsText()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {p0, v0, v1, v3}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
-
-    .line 90
-    new-instance v1, Landroid/widget/Button;
-
-    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-
-    iput-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
-
-    .line 91
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
-
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setEnabled(Z)V
+    invoke-virtual {v2, v4}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 
     .line 92
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 93
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->checkingText()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v4, 0x10
+
+    invoke-direct {p0, v0, v2, v4}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    iput-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
+
+    .line 94
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->status:Landroid/widget/TextView;
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setAccessibilityLiveRegion(I)V
+
+    .line 95
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->persistenceText()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v0, v2, v4}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    .line 96
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->contentsText()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v0, v2, v4}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    .line 97
+    new-instance v2, Landroid/widget/Button;
+
+    invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    iput-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+
+    .line 98
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setEnabled(Z)V
+
+    .line 99
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->shareText()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v1, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 93
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+    .line 100
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
 
-    new-instance v3, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda4;
+    new-instance v4, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda4;
 
-    invoke-direct {v3, p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda4;-><init>(Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;)V
+    invoke-direct {v4, p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda4;-><init>(Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;)V
 
-    invoke-virtual {v1, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 94
-    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+    .line 101
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->share:Landroid/widget/Button;
+
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 102
+    new-instance v2, Landroid/widget/ProgressBar;
+
+    const/4 v4, 0x0
+
+    const v5, 0x1010078
+
+    invoke-direct {v2, p0, v4, v5}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+
+    iput-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->working:Landroid/widget/ProgressBar;
+
+    .line 103
+    iget-object v2, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->working:Landroid/widget/ProgressBar;
+
+    invoke-virtual {v2, v1}, Landroid/widget/ProgressBar;->setIndeterminate(Z)V
+
+    .line 104
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->working:Landroid/widget/ProgressBar;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 95
+    .line 105
     new-instance v1, Landroid/widget/Button;
 
     invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     iput-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
-    .line 96
+    .line 106
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clearText()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v1, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 97
+    .line 107
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setEnabled(Z)V
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 98
+    .line 108
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
     new-instance v2, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity$$ExternalSyntheticLambda5;
@@ -3393,12 +3667,12 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 99
+    .line 109
     iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clear:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 100
+    .line 110
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->retentionText()Ljava/lang/String;
 
     move-result-object v1
@@ -3407,57 +3681,95 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->label(Landroid/widget/LinearLayout;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    .line 101
+    .line 111
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->setContentView(Landroid/view/View;)V
 
-    .line 102
+    .line 112
+    sput-object p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    .line 113
+    invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->renderExport()V
+
+    .line 114
     return-void
+.end method
+
+.method public onDestroy()V
+    .registers 2
+
+    .line 117
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    if-ne v0, p0, :cond_7
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->current:Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;
+
+    .line 118
+    :cond_7
+    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
+
+    .line 119
+    return-void
+.end method
+
+.method public onNavigateUp()Z
+    .registers 2
+
+    .line 122
+    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->finish()V
+
+    .line 123
+    const/4 v0, 0x1
+
+    return v0
 .end method
 
 .method public onPause()V
     .registers 2
 
-    .line 119
+    .line 153
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
 
-    .line 120
+    .line 154
     iget v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pauseCount:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pauseCount:I
 
-    .line 121
+    .line 155
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
-    .line 122
+    .line 156
     return-void
 .end method
 
 .method public onResume()V
     .registers 3
 
-    .line 110
+    .line 144
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 111
+    .line 145
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->foreground:Z
 
-    .line 112
+    .line 146
     iget-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interrupted:Z
 
     if-eqz v1, :cond_18
 
-    .line 113
+    .line 147
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interrupted:Z
 
-    .line 114
+    .line 148
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->interruptedText()Ljava/lang/String;
 
     move-result-object v1
@@ -3468,7 +3780,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 116
+    .line 150
     :cond_18
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->capture:Landroid/widget/Switch;
 
@@ -3478,7 +3790,7 @@
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->request(Ljava/lang/String;)V
 
-    .line 117
+    .line 151
     :cond_21
     return-void
 .end method
@@ -3486,23 +3798,23 @@
 .method public onSaveInstanceState(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 105
+    .line 139
     const-string v0, "pid"
 
     iget v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->pid:I
 
     invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 106
+    .line 140
     const-string v0, "restarted"
 
     iget-boolean v1, p0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->restarted:Z
 
     invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 107
+    .line 141
     invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 
-    .line 108
+    .line 142
     return-void
 .end method

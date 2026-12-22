@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Actualizări K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Acesta este instabil și poate cauza probleme!</string>
     <string name="sec_ext_vulkan_title">Activați randarea prin Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Încarcă bateria la cel puțin %d%% sau conectează încărcătorul, apoi încearcă din nou. Nu s-a modificat nimic.</string>
 </resources>

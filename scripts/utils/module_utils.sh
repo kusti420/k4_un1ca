@@ -290,6 +290,23 @@ HEX_PATCH_ONCE()
     HEX_PATCH "$1" "$2" "$3"
 }
 
+# SEPOLICY_ADD_TO_ATTRIBUTE "<cil file>" "<attribute>" "<type>"...
+# Puts types into the policy's own typeattributeset statement of that attribute. The modules rely on exactly one
+# statement per attribute, so never append a second one: the next module that extends it would stop the build.
+SEPOLICY_ADD_TO_ATTRIBUTE()
+{
+    local FILE="$1"
+    local ATTRIBUTE="$2"
+    shift 2
+
+    [ "$#" -gt 0 ] || ABORT "SEPOLICY_ADD_TO_ATTRIBUTE: no type given for $ATTRIBUTE"
+    [ -f "$FILE" ] || ABORT "File not found: $FILE"
+    [ "$(grep -c "^(typeattributeset $ATTRIBUTE (" "$FILE")" = 1 ] || \
+        ABORT "No single $ATTRIBUTE attribute set in ${FILE##*/}"
+    sed -i "s/^(typeattributeset $ATTRIBUTE (/&$* /" "$FILE"
+    grep -q "^(typeattributeset $ATTRIBUTE ($* " "$FILE" || ABORT "Failed to add $* to $ATTRIBUTE"
+}
+
 # SET_FLOATING_FEATURE_CONFIG "<config>" "<value>"
 # Sets the supplied config to the desired value.
 # "-d" or "--delete" can be passed as value to delete the config.

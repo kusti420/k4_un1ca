@@ -56,11 +56,11 @@ import java.util.Collections;
  */
 final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightnessController.Listener {
     /** ShoalBrightnessSlider.kt:585 TrackHeight. */
-    static final float HEIGHT = 56f;
+    static final float HEIGHT = ShoalFit.SLIDER;
     /** ShoalBrightnessSlider.kt:739 the 28 dp pills: the label row's height. */
     static final float ROW_HEIGHT = 28f;
     /** ShoalBrightnessSlider.kt:586 LabelRowGap (Column spacedBy). */
-    static final float ROW_GAP = 10f;
+    static final float ROW_GAP = ShoalFit.LABEL_GAP;
     /** The whole block: label row, gap, track. */
     static final float BLOCK_HEIGHT = ROW_HEIGHT + ROW_GAP + HEIGHT;
     /** ShoalBrightnessSlider.kt:205 the row's horizontal padding. */
@@ -146,6 +146,8 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         super(context);
         this.panel = panel;
         density = context.getResources().getDisplayMetrics().density;
+        labelGap = Math.round(dp(ROW_GAP));
+        track = Math.round(dp(HEIGHT));
         touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         int display = Display.DEFAULT_DISPLAY;
         try {
@@ -217,8 +219,19 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, getResources().getDisplayMetrics());
     }
 
+    /** The label gap and the track's height in px (ShoalPanelView.applyFit; the normal sizes until then). */
+    private int labelGap, track;
+
+    void setFit(int newLabelGap, int newTrack) {
+        if (labelGap == newLabelGap && track == newTrack) return;
+        labelGap = newLabelGap;
+        track = newTrack;
+        requestLayout();
+        invalidate();
+    }
+
     private float trackTop() {
-        return Math.round(dp(ROW_HEIGHT + ROW_GAP));
+        return Math.round(dp(ROW_HEIGHT)) + labelGap;
     }
 
     private boolean showFloor() {
@@ -520,57 +533,10 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
 
     // --- Night Light = One UI's Eye comfort shield ------------------------------------------------------------------
 
-    private final QSTile.Callback nightCallback = new QSTile.Callback() {
-        @Override
-        public void onStateChanged(QSTile.State s) {
-            QSTile.State copy = null;
-            try {
-                copy = s != null ? s.copy() : null;
-            } catch (Throwable t) {
-                Log.w(ShoalQs.TAG, "brightness: night state", t);
-            }
-            final QSTile.State c = copy;
-            panel.onMain(() -> nightIcon(c));
-        }
-    };
-
-    /** The tile when it is in the user's tiles (for its glyph and its click's checks); the pill works without it. */
+    /** The tile when it is in the user's tiles (for its label and its click's checks); the pill works without it. */
     private void bindNight(QSTile tile) {
-        if (tile == nightTile) {
-            applyNight();
-            return;
-        }
-        try {
-            if (nightTile != null) nightTile.removeCallback(nightCallback);
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "brightness: night unbind", t);
-        }
         nightTile = tile;
-        QSTile.State s = null;
-        try {
-            if (tile != null) {
-                tile.addCallback(nightCallback);
-                s = tile.getState();
-                if (s != null) s = s.copy();
-            }
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "brightness: night bind", t);
-        }
-        nightIcon(s);
         applyNight();
-    }
-
-    private void nightIcon(QSTile.State s) {
-        if (s == null) return;
-        try {
-            QSTile.Icon ic = s.iconSupplier != null ? (QSTile.Icon) s.iconSupplier.get() : null;
-            if (ic == null) ic = s.icon;
-            Drawable d = ic != null ? ShoalIcons.own(ic.getDrawable(getContext()), getResources()) : null;
-            if (d != null) night.icon = d.mutate();
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "brightness: night icon", t);
-        }
-        night.invalidate();
     }
 
     /** ShoalBrightnessSlider.kt:232-262: shown while there is a Night Light; lit whenever it is not off. */
@@ -582,6 +548,10 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         }
         night.active = nightMode != ShoalSteps.MODE_OFF;
         night.iconLit = nightTinted;
+        if (!(night.icon instanceof ShoalNightGlyph) || ((ShoalNightGlyph) night.icon).lit != nightTinted) {
+            night.icon = new ShoalNightGlyph(nightTinted);
+        }
+        night.invalidate();
         String nightText = ShoalSteps.nightPillText(nightMode);
         night.text = nightText == null ? null : ShoalBrightnessLabels.text(nightText);
         CharSequence name = nightTile != null && nightTile.getTileLabel() != null ? nightTile.getTileLabel()
@@ -690,7 +660,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         auto.measure(pw, ph);
         fitRowHeight(labelPaint, sp(LABEL_SP));
         fitRowHeight(valuePaint, sp(VALUE_SP));
-        setMeasuredDimension(w, Math.round(dp(BLOCK_HEIGHT)));
+        setMeasuredDimension(w, Math.round(trackTop()) + track);
     }
 
     @Override
@@ -733,12 +703,12 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
     }
 
     private float corner() {
-        return dp(ShoalBrightnessMath.cornerDp(shape, HEIGHT));
+        return dp(ShoalBrightnessMath.cornerDp(shape, track / density));
     }
 
     private void rebuildTrack() {
         int w = getWidth();
-        float top = trackTop(), th = dp(HEIGHT), c = corner();
+        float top = trackTop(), th = track, c = corner();
         trackPath.reset();
         if (w > 0) trackPath.addRoundRect(0f, top, w, top + th, c, c, Path.Direction.CW);
         invalidate();
@@ -757,7 +727,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
     protected void onDraw(Canvas canvas) {
         try {
             drawLabelRow(canvas, getWidth());
-            drawTrack(canvas, getWidth(), trackTop(), dp(HEIGHT));
+            drawTrack(canvas, getWidth(), trackTop(), track);
         } catch (Throwable t) {
             Log.e(ShoalQs.TAG, "brightness: draw", t);
         }
@@ -1221,17 +1191,10 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
                 boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
                 float il = rtl ? getWidth() - start - s : start;
                 if (kind == NIGHT) {
-                    if (icon != null) {
-                        // the tile's own glyph (so the pill and the tile show the same picture); dim while not tinted
-                        int c = iconLit || !active ? content : ShoalColor.withAlpha(content, 0.6f);
-                        float density = getResources().getDisplayMetrics().density;
-                        ShoalIcons.paint(canvas, icon, il + s / 2f, tp + s / 2f, s, density, c);
-                    } else {
-                        canvas.save();
-                        canvas.translate(il, tp);
-                        drawMoon(canvas, s, content);
-                        canvas.restore();
-                    }
+                    // the same glyph as the tile and the editor; dim while not tinted
+                    int c = iconLit || !active ? content : ShoalColor.withAlpha(content, 0.6f);
+                    float density = getResources().getDisplayMetrics().density;
+                    ShoalIcons.paint(canvas, icon, il + s / 2f, tp + s / 2f, s, density, c);
                 } else {
                     canvas.save();
                     canvas.translate(il, tp);
@@ -1308,15 +1271,5 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         }
 
         /** Without the Eye comfort tile's glyph: a crescent (the Night Light picture). */
-        private void drawMoon(Canvas c, float size, int color) {
-            float u = size / 16f;
-            glyph.setColor(color);
-            glyph.setStyle(Paint.Style.STROKE);
-            glyph.setStrokeWidth(1.5f * u);
-            rect.set(2.5f * u, 2.5f * u, 13.5f * u, 13.5f * u);
-            c.drawArc(rect, 70f, 220f, false, glyph);
-            rect.set(5.5f * u, 1.5f * u, 15f * u, 11f * u);
-            c.drawArc(rect, 110f, 110f, false, glyph);
-        }
     }
 }

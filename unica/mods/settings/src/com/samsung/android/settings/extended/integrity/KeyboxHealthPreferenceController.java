@@ -12,6 +12,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.core.BasePreferenceController;
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.samsung.android.settings.extended.utils.Utils;
 
 import org.json.JSONArray;
@@ -59,8 +60,6 @@ public class KeyboxHealthPreferenceController extends BasePreferenceController {
     static final String STATUS_URL = "https://android.googleapis.com/attestation/status";
     private static final long HELPER_TIMEOUT_MS = 6000;
     private static final long LIST_TTL_MS = 60 * 60 * 1000;
-    private static final int COLOR_BAD = Color.rgb(0xD9, 0x30, 0x25);
-    private static final int COLOR_PENDING = Color.rgb(0xF5, 0x7C, 0x00);
 
     /** The last report, for the PIF switch decoration (UI thread only). */
     private static Map<String, String[]> sRevoked;
@@ -78,6 +77,7 @@ public class KeyboxHealthPreferenceController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4 /* DISABLED_FOR_USER */;
         // The helper's init script (system_file, readable here; the binary's own label is not). Not the report
         // directory: nothing of the helper runs at boot, init creates /data/misc/k4 on the first request.
         return HELPER_RC.isFile() ? 0 /* AVAILABLE */ : 3 /* UNSUPPORTED_ON_DEVICE */;
@@ -274,23 +274,23 @@ public class KeyboxHealthPreferenceController extends BasePreferenceController {
                 } else {
                     summary = string(mContext, "sec_ext_kbhealth_revoked_other");
                 }
-                color = COLOR_BAD;
+                color = SummaryColors.bad(mContext);
                 break;
             case KeyboxHealth.EXPIRED:
                 summary = string(mContext, "sec_ext_kbhealth_expired", date(v.date));
-                color = COLOR_BAD;
+                color = SummaryColors.bad(mContext);
                 break;
             case KeyboxHealth.SOFTWARE:
                 summary = string(mContext, "sec_ext_kbhealth_software");
-                color = COLOR_BAD;
+                color = SummaryColors.bad(mContext);
                 break;
             case KeyboxHealth.UNREADABLE:
                 summary = string(mContext, "sec_ext_kbhealth_unreadable");
-                color = COLOR_BAD;
+                color = SummaryColors.bad(mContext);
                 break;
             case KeyboxHealth.UNCHECKED:
                 summary = string(mContext, "sec_ext_kbhealth_unchecked", date(v.date));
-                color = COLOR_PENDING;
+                color = SummaryColors.pending(mContext);
                 break;
             case KeyboxHealth.VALID:
                 summary = string(mContext, "sec_ext_kbhealth_valid", date(v.date));
@@ -319,7 +319,7 @@ public class KeyboxHealthPreferenceController extends BasePreferenceController {
             return;
         }
         mWarning.setSummary(w.toString());
-        mWarning.seslSetSummaryColor(COLOR_BAD);
+        mWarning.seslSetSummaryColor(SummaryColors.bad(mContext));
         mWarning.setVisible(true);
     }
 

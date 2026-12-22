@@ -1,4 +1,4 @@
 id=signature
 name=Platform signature spoof
 author=salvogiangri, ata-kaner
-description=Allows the signing of system apps with a custom certificate.
+description=Allows the signing of system apps with a custom certificate. Only packages on a read-only system partition are accepted.

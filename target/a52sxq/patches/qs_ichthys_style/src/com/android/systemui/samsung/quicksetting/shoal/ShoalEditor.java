@@ -84,7 +84,7 @@ final class ShoalEditor {
     /** Whether the Edit entries show (both: the grid cell and the pager row's button). */
     static boolean available(Context c) {
         try {
-            return Settings.System.getInt(c.getContentResolver(), SHOW_EDIT, 1) != 0;
+            return ShoalUser.systemInt(c, SHOW_EDIT, 1) != 0;
         } catch (Throwable t) {
             return true;
         }

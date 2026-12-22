@@ -16,6 +16,7 @@
     <string name="enter">Abyss’e gir</string>
     <string name="going">Ekran kapanıyor…</string>
     <string name="not_installed">Abyss kapalı. Önce Ayarlar › K4_UN1CA Ayarları › Abyss yolunu izleyerek açın.</string>
+    <string name="open_k4_settings">K4_UN1CA Ayarlarını aç</string>
     <string name="busy">Abyss meşgul (%1$s). Biraz sonra tekrar deneyin.</string>
     <string name="failed">Abyss başlatılamadı.</string>
     <string name="not_owner">Abyss’i yalnızca telefonun sahibi başlatabilir. Diğer kullanıcılar ve misafirler başlatamaz.</string>

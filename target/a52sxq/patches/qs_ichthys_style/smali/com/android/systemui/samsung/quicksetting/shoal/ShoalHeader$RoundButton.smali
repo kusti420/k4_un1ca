@@ -34,20 +34,20 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/String;ILjava/lang/String;)V
     .registers 7
 
-    .line 613
+    .line 648
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 607
+    .line 642
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ground:Landroid/graphics/drawable/GradientDrawable;
 
-    .line 614
+    .line 649
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    .line 615
+    .line 650
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -60,34 +60,34 @@
 
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->density:F
 
-    .line 616
+    .line 651
     invoke-static {p1, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smicon(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->glyph:Landroid/graphics/drawable/Drawable;
 
-    .line 617
+    .line 652
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ground:Landroid/graphics/drawable/GradientDrawable;
 
     const/4 p2, 0x1
 
     invoke-virtual {p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 618
+    .line 653
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 619
+    .line 654
     invoke-virtual {p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 620
+    .line 655
     const/4 p3, -0x1
 
     invoke-virtual {p1, p3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 621
+    .line 656
     new-instance p3, Landroid/graphics/drawable/RippleDrawable;
 
     const/4 p4, 0x0
@@ -102,24 +102,24 @@
 
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
-    .line 622
+    .line 657
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 623
+    .line 658
     invoke-virtual {p0, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 624
+    .line 659
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setClickable(Z)V
 
-    .line 625
+    .line 660
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setFocusable(Z)V
 
-    .line 626
+    .line 661
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->restyle()V
 
-    .line 627
+    .line 662
     return-void
 .end method
 
@@ -128,7 +128,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 631
+    .line 666
     const-class v0, Landroid/widget/Button;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
@@ -141,7 +141,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 7
 
-    .line 647
+    .line 682
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->glyph:Landroid/graphics/drawable/Drawable;
 
@@ -149,7 +149,7 @@
 
     return-void
 
-    .line 648
+    .line 683
     :cond_5
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->density:F
 
@@ -161,7 +161,7 @@
 
     move-result v0
 
-    .line 649
+    .line 684
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->getWidth()I
 
     move-result v1
@@ -178,7 +178,7 @@
 
     div-int/lit8 v2, v2, 0x2
 
-    .line 650
+    .line 685
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->glyph:Landroid/graphics/drawable/Drawable;
 
     add-int v4, v1, v0
@@ -187,7 +187,7 @@
 
     invoke-virtual {v3, v1, v2, v4, v0}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
-    .line 651
+    .line 686
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->glyph:Landroid/graphics/drawable/Drawable;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
@@ -198,28 +198,28 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
-    .line 652
+    .line 687
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->glyph:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
     :try_end_34
     .catchall {:try_start_0 .. :try_end_34} :catchall_35
 
-    .line 655
+    .line 690
     goto :goto_3d
 
-    .line 653
+    .line 688
     :catchall_35
     move-exception p1
 
-    .line 654
+    .line 689
     const-string v0, "ShoalQs"
 
     const-string v1, "footer button draw"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 656
+    .line 691
     :goto_3d
     return-void
 .end method
@@ -227,19 +227,19 @@
 .method restyle()V
     .registers 5
 
-    .line 635
+    .line 670
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 636
+    .line 671
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ground:Landroid/graphics/drawable/GradientDrawable;
 
     iget v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->footerFill:I
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 637
+    .line 672
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ground:Landroid/graphics/drawable/GradientDrawable;
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->density:F
@@ -258,7 +258,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 639
+    .line 674
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
     iget v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->buttonRipple:I
@@ -269,9 +269,9 @@
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
-    .line 641
+    .line 676
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->invalidate()V
 
-    .line 642
+    .line 677
     return-void
 .end method

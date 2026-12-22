@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2$$ExternalSyntheticLambda0;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->lambda$onChange$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$2()V
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->lambda$onReceive$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$2()V
 
     return-void
 .end method

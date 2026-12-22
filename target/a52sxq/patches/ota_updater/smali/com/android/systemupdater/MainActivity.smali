@@ -168,160 +168,83 @@
 .end method
 
 .method private buttons(Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/String;Ljava/lang/Runnable;ZZ)V
-    .registers 15
+    .registers 11
 
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/android/systemupdater/MainActivity;->progressMode:I
 
-    const/4 v1, 0x1
+    iget-object v1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
 
-    if-eqz p1, :cond_a
+    const/16 v2, 0x8
 
-    if-eqz p3, :cond_a
-
-    move v2, v1
-
-    goto :goto_b
-
-    :cond_a
-    move v2, v0
-
-    :goto_b
-    invoke-virtual {p0}, Lcom/android/systemupdater/MainActivity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v3
-
-    const-string v4, "button_single_min_width"
-
-    const-string v5, "dimen"
-
-    invoke-direct {p0, v5, v4}, Lcom/android/systemupdater/MainActivity;->res(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
-
-    move-result v3
-
-    iget-object v4, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    const/16 v6, 0x8
-
-    if-eqz p1, :cond_23
-
-    move v7, v0
-
-    goto :goto_24
-
-    :cond_23
-    move v7, v6
-
-    :goto_24
-    invoke-virtual {v4, v7}, Landroid/widget/Button;->setVisibility(I)V
-
-    iget-object v4, p0, Lcom/android/systemupdater/MainActivity;->highFrame:Landroid/view/View;
-
-    if-eqz p3, :cond_2d
-
-    move v7, v0
-
-    goto :goto_2e
-
-    :cond_2d
-    move v7, v6
-
-    :goto_2e
-    invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
-
-    const/high16 v4, 0x3f800000    # 1.0f
-
-    if-eqz p1, :cond_70
-
-    iget-object v7, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    invoke-virtual {v7, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    new-instance v7, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda7;
-
-    invoke-direct {v7, p2}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda7;-><init>(Ljava/lang/Runnable;)V
-
-    invoke-virtual {p1, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    invoke-virtual {p1, v1}, Landroid/widget/Button;->setEnabled(Z)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    invoke-virtual {p1, v4}, Landroid/widget/Button;->setAlpha(F)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    invoke-static {p1, v2, v3}, Lcom/android/systemupdater/MainActivity;->layoutButton(Landroid/view/View;ZI)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
-
-    invoke-virtual {p1}, Landroid/widget/Button;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/widget/LinearLayout$LayoutParams;
-
-    if-eqz v2, :cond_6c
-
-    invoke-virtual {p0}, Lcom/android/systemupdater/MainActivity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p2
-
-    const-string v1, "spacing_horizontal_small"
-
-    invoke-direct {p0, v5, v1}, Lcom/android/systemupdater/MainActivity;->res(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result v1
-
-    invoke-virtual {p2, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
-
-    move-result p2
-
-    goto :goto_6d
-
-    :cond_6c
-    move p2, v0
-
-    :goto_6d
-    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
-
-    :cond_70
-    if-eqz p3, :cond_b3
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->highFrame:Landroid/view/View;
-
-    invoke-static {p1, v2, v3}, Lcom/android/systemupdater/MainActivity;->layoutButton(Landroid/view/View;ZI)V
-
-    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->high:Landroid/widget/Button;
-
-    if-eqz v2, :cond_7c
+    if-eqz p1, :cond_b
 
     move v3, v0
 
-    :cond_7c
-    invoke-virtual {p1, v3}, Landroid/widget/Button;->setMinWidth(I)V
+    goto :goto_c
+
+    :cond_b
+    move v3, v2
+
+    :goto_c
+    invoke-virtual {v1, v3}, Landroid/widget/Button;->setVisibility(I)V
+
+    iget-object v1, p0, Lcom/android/systemupdater/MainActivity;->highFrame:Landroid/view/View;
+
+    if-eqz p3, :cond_15
+
+    move v3, v0
+
+    goto :goto_16
+
+    :cond_15
+    move v3, v2
+
+    :goto_16
+    invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    if-eqz p1, :cond_37
+
+    iget-object v3, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
+
+    invoke-virtual {v3, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
+
+    new-instance v3, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda7;
+
+    invoke-direct {v3, p2}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda7;-><init>(Ljava/lang/Runnable;)V
+
+    invoke-virtual {p1, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
+
+    const/4 p2, 0x1
+
+    invoke-virtual {p1, p2}, Landroid/widget/Button;->setEnabled(Z)V
+
+    iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->medium:Landroid/widget/Button;
+
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setAlpha(F)V
+
+    :cond_37
+    if-eqz p3, :cond_6d
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->high:Landroid/widget/Button;
 
-    if-eqz p6, :cond_86
+    if-eqz p6, :cond_40
 
     const-string p2, ""
 
-    goto :goto_87
+    goto :goto_41
 
-    :cond_86
+    :cond_40
     move-object p2, p3
 
-    :goto_87
+    :goto_41
     invoke-virtual {p1, p2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->high:Landroid/widget/Button;
@@ -342,29 +265,29 @@
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->high:Landroid/widget/Button;
 
-    if-nez p6, :cond_a4
+    if-nez p6, :cond_5e
 
-    if-nez p5, :cond_a7
+    if-nez p5, :cond_61
 
-    :cond_a4
-    const v4, 0x3ecccccd    # 0.4f
+    :cond_5e
+    const v1, 0x3ecccccd    # 0.4f
 
-    :cond_a7
-    invoke-virtual {p1, v4}, Landroid/widget/Button;->setAlpha(F)V
+    :cond_61
+    invoke-virtual {p1, v1}, Landroid/widget/Button;->setAlpha(F)V
 
     iget-object p0, p0, Lcom/android/systemupdater/MainActivity;->busy:Landroid/widget/ProgressBar;
 
-    if-eqz p6, :cond_af
+    if-eqz p6, :cond_69
 
-    goto :goto_b0
+    goto :goto_6a
 
-    :cond_af
-    move v0, v6
+    :cond_69
+    move v0, v2
 
-    :goto_b0
+    :goto_6a
     invoke-virtual {p0, v0}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    :cond_b3
+    :cond_6d
     return-void
 .end method
 
@@ -693,51 +616,86 @@
     return-void
 .end method
 
-.method private static layoutButton(Landroid/view/View;ZI)V
+.method private offerBody(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
     .registers 6
 
-    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    iget-object v0, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+
+    iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "fail:"
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    const/4 v1, 0x0
+    move-result-object v1
 
-    if-eqz p1, :cond_b
+    const-string v2, "result"
 
-    move v2, v1
+    const/4 v3, 0x0
 
-    goto :goto_c
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    :cond_b
-    const/4 v2, -0x2
+    move-result-object v1
 
-    :goto_c
-    iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->width:I
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-eqz p1, :cond_13
+    move-result v0
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    if-nez v0, :cond_24
 
-    goto :goto_14
+    return-object p1
 
-    :cond_13
-    const/4 v2, 0x0
+    :cond_24
+    iget-object v0, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    :goto_14
-    iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->weight:F
+    iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
-    if-eqz p1, :cond_19
+    filled-new-array {v0}, [Ljava/lang/Object;
 
-    move p2, v1
+    move-result-object v0
 
-    :cond_19
-    invoke-virtual {p0, p2}, Landroid/view/View;->setMinimumWidth(I)V
+    const-string v1, "ota_last_update_failed"
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {p0, v1, v0}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    return-void
+    move-result-object p0
+
+    if-nez p1, :cond_35
+
+    return-object p0
+
+    :cond_35
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\n\n"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method private static oneUiVersion()Ljava/lang/String;
@@ -995,7 +953,7 @@
 
     if-eqz v1, :cond_43
 
-    invoke-virtual {v1}, Lcom/android/systemupdater/Ota$Meta;->newerThanRunning()Z
+    invoke-virtual {v1}, Lcom/android/systemupdater/Ota$Meta;->offerable()Z
 
     move-result v1
 
@@ -1088,45 +1046,39 @@
     move v5, v0
 
     :goto_1f
-    iget-object v6, p1, Lcom/android/systemupdater/DownloadService$State;->error:Ljava/lang/String;
+    iget-object p1, p1, Lcom/android/systemupdater/DownloadService$State;->error:Lcom/android/systemupdater/Ota$Reason;
 
-    if-eqz v6, :cond_2e
+    if-eqz p1, :cond_28
 
-    iget-object v6, p1, Lcom/android/systemupdater/DownloadService$State;->error:Ljava/lang/String;
+    iget-boolean v6, p1, Lcom/android/systemupdater/Ota$Reason;->failed:Z
 
-    const-string v7, "Download paused"
+    if-eqz v6, :cond_28
 
-    invoke-virtual {v6, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    goto :goto_29
 
-    move-result v6
-
-    if-nez v6, :cond_2e
-
-    goto :goto_2f
-
-    :cond_2e
+    :cond_28
     move v4, v0
 
-    :goto_2f
+    :goto_29
     iget-object v6, p0, Lcom/android/systemupdater/MainActivity;->title:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_36
+    if-eqz v4, :cond_30
 
     const-string v4, "STR_FOTA_DOWNLOAD_FAIL_TITLE"
 
-    goto :goto_3d
+    goto :goto_37
 
-    :cond_36
-    if-eqz v5, :cond_3b
+    :cond_30
+    if-eqz v5, :cond_35
 
     const-string v4, "STR_DOWNLOAD_PAUSED"
 
-    goto :goto_3d
+    goto :goto_37
 
-    :cond_3b
+    :cond_35
     const-string v4, "STR_FOTA_DOWNLOAD_CONFIRM_TITLE_PHONE"
 
-    :goto_3d
+    :goto_37
     new-array v7, v0, [Ljava/lang/Object;
 
     invoke-direct {p0, v4, v7}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -1135,19 +1087,19 @@
 
     invoke-virtual {v6, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v4, p1, Lcom/android/systemupdater/DownloadService$State;->error:Ljava/lang/String;
+    if-eqz p1, :cond_47
 
-    if-eqz v4, :cond_4d
+    invoke-virtual {p1, p0}, Lcom/android/systemupdater/Ota$Reason;->text(Landroid/content/Context;)Ljava/lang/String;
 
-    iget-object p1, p1, Lcom/android/systemupdater/DownloadService$State;->error:Ljava/lang/String;
+    move-result-object p1
 
-    goto :goto_4e
+    goto :goto_48
 
-    :cond_4d
+    :cond_47
     const/4 p1, 0x0
 
-    :goto_4e
-    if-nez p1, :cond_66
+    :goto_48
+    if-nez p1, :cond_60
 
     const-class v4, Landroid/net/ConnectivityManager;
 
@@ -1161,7 +1113,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_66
+    if-eqz v4, :cond_60
 
     const-string p1, "STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING_AND_WIFI_RECOMMENDATION"
 
@@ -1171,7 +1123,11 @@
 
     move-result-object p1
 
-    :cond_66
+    :cond_60
+    invoke-direct {p0, p1}, Lcom/android/systemupdater/MainActivity;->offerBody(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
     invoke-direct {p0, p1}, Lcom/android/systemupdater/MainActivity;->setBody(Ljava/lang/CharSequence;)V
 
     const-string p1, "available"
@@ -1180,7 +1136,7 @@
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->progressContainer:Landroid/view/View;
 
-    if-eqz v5, :cond_b2
+    if-eqz v5, :cond_b0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
@@ -1246,14 +1202,14 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_b7
+    goto :goto_b5
 
-    :cond_b2
+    :cond_b0
     const/16 v1, 0x8
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    :goto_b7
+    :goto_b5
     const-string p1, "STR_BTN_LATER"
 
     new-array v1, v0, [Ljava/lang/Object;
@@ -1266,16 +1222,16 @@
 
     invoke-direct {v6, p0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemupdater/MainActivity;)V
 
-    if-lez v3, :cond_c9
+    if-lez v3, :cond_c7
 
     const-string p1, "STR_BTN_RESUME_DOWNLOAD"
 
-    goto :goto_cb
+    goto :goto_c9
 
-    :cond_c9
+    :cond_c7
     const-string p1, "STR_BTN_DOWNLOAD"
 
-    :goto_cb
+    :goto_c9
     new-array v0, v0, [Ljava/lang/Object;
 
     invoke-direct {p0, p1, v0}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -1822,6 +1778,10 @@
     new-array v2, v0, [Ljava/lang/Object;
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v1}, Lcom/android/systemupdater/MainActivity;->offerBody(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
     move-result-object v1
 
@@ -2517,7 +2477,7 @@
 
     const/4 v1, 0x0
 
-    iput-object v1, v0, Lcom/android/systemupdater/DownloadService$State;->error:Ljava/lang/String;
+    iput-object v1, v0, Lcom/android/systemupdater/DownloadService$State;->error:Lcom/android/systemupdater/Ota$Reason;
 
     sget-object v0, Lcom/android/systemupdater/DownloadService;->state:Lcom/android/systemupdater/DownloadService$State;
 
@@ -3386,11 +3346,11 @@
 
     move-result-object p2
 
-    invoke-virtual {p1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+    invoke-static {p1}, Lcom/android/systemupdater/Ota;->installFailure(Ljava/lang/Exception;)Lcom/android/systemupdater/Ota$Reason;
 
     move-result-object p1
 
-    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {p1, p0}, Lcom/android/systemupdater/Ota$Reason;->text(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -3563,6 +3523,17 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {}, Lcom/android/systemupdater/Ota;->systemUser()Z
+
+    move-result p1
+
+    if-nez p1, :cond_d
+
+    invoke-virtual {p0}, Lcom/android/systemupdater/MainActivity;->finish()V
+
+    return-void
+
+    :cond_d
     invoke-virtual {p0}, Lcom/android/systemupdater/MainActivity;->getWindow()Landroid/view/Window;
 
     move-result-object p1
@@ -3915,7 +3886,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_17c
+    if-eqz v0, :cond_186
 
     filled-new-array {p1}, [Ljava/lang/String;
 
@@ -3923,7 +3894,7 @@
 
     invoke-virtual {p0, p1, v2}, Lcom/android/systemupdater/MainActivity;->requestPermissions([Ljava/lang/String;I)V
 
-    :cond_17c
+    :cond_186
     invoke-static {p0}, Lcom/android/systemupdater/CheckJobService;->schedule(Landroid/content/Context;)V
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->cached(Landroid/content/Context;)Lcom/android/systemupdater/Ota$Meta;

@@ -29,7 +29,7 @@ public final class StubAgent {
                     if(m.localVariables!=null)m.localVariables.clear();
                     Type ret=Type.getReturnType(m.desc);
                     String key=name.substring(name.lastIndexOf('/')+1)+"."+m.name;
-                    Set<String> hooked=Set.of("View.getContext","View.setContentDescription","MediaSessionManager.getActiveSessions","MediaController.getMetadata","MediaController.getPlaybackState","MediaController.getSessionToken","MediaMetadata.getBitmap","MediaMetadata.getText","PlaybackState.getState","TextUtils.isEmpty","View.getLayoutParams","View.isAttachedToWindow","View.isLaidOut","ValueAnimator.ofFloat","Animator.addListener","ValueAnimator.cancel","View.setVisibility","View.getVisibility");
+                    Set<String> hooked=Set.of("View.getContext","View.setContentDescription","MediaSessionManager.getActiveSessions","MediaController.getMetadata","MediaController.getPlaybackState","MediaController.getSessionToken","MediaMetadata.getBitmap","MediaMetadata.getText","PlaybackState.getState","TextUtils.isEmpty","View.getLayoutParams","View.isAttachedToWindow","View.isLaidOut","View.isShown","View.getAlpha","ValueAnimator.ofFloat","Animator.addListener","ValueAnimator.cancel","View.setVisibility","View.getVisibility");
                     if(hooked.contains(key)){
                         boolean stat=(m.access&Opcodes.ACC_STATIC)!=0;
                         String desc=stat?m.desc:"(L"+name+";"+m.desc.substring(1);

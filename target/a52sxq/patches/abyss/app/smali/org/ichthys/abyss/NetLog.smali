@@ -1049,7 +1049,7 @@
     :try_start_da
     new-instance p1, Ljava/io/IOException;
 
-    const-string v1, "Export cancelled"
+    const-string v1, "Export canceled"
 
     invoke-direct {p1, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 

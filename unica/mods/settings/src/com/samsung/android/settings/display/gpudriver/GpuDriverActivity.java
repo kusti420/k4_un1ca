@@ -2,6 +2,7 @@ package com.samsung.android.settings.display.gpudriver;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.database.Cursor;
@@ -23,6 +24,7 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.samsung.android.settings.extended.utils.Utils;
 
 /**
@@ -42,16 +44,25 @@ public class GpuDriverActivity extends Activity {
     private GpuDriverModel mModel;
     private AlertDialog mDialog;
     private boolean mBusy;
+    /** The system file picker is open and its result is still to come. */
+    private boolean mPicking;
+    private static final String STATE_PICKING = "picking";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mModel = new GpuDriverModel(new GpuDriverPreferenceController.SystemProps(), new File(BASE));
-        if (mModel.rootFree() || !mModel.available()) {
+        if (!OwnerOnly.isOwner(this) || mModel.rootFree() || !mModel.available()) {
             finish();
             return;
         }
-        if (savedInstanceState != null) return;
+        if (savedInstanceState != null) {
+            // Recreated: only the picker's result can still arrive. Any dialog is gone, and this translucent
+            // activity would stay as an invisible screen over the page.
+            mPicking = savedInstanceState.getBoolean(STATE_PICKING);
+            if (!mPicking) finish();
+            return;
+        }
         if (ACTION_REMOVE.equals(getIntent().getAction())) {
             showRemoveList();
             return;
@@ -60,6 +71,7 @@ public class GpuDriverActivity extends Activity {
                 new String[] {"application/zip", "application/x-zip-compressed", "application/octet-stream"},
                 new String[] {"zip"});
         try {
+            mPicking = true;
             startActivityForResult(pick, REQUEST_PICK);
         } catch (RuntimeException e) {
             Intent doc = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
@@ -74,19 +86,29 @@ public class GpuDriverActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQUEST_PICK) return;
+        if (requestCode != REQUEST_PICK || !OwnerOnly.isOwner(this)) return;
+        mPicking = false;
         Uri uri = data != null ? data.getData() : null;
         if (mModel.rootFree() || resultCode != RESULT_OK || uri == null) {
             finish();
             return;
         }
         mBusy = true;
-        mDialog = builder().setMessage(str("sec_ext_gpu_driver_add_checking")).setCancelable(false).create();
+        ProgressDialog wait = new ProgressDialog(builder().getContext());    // the dialog theme, with a spinner
+        wait.setMessage(str("sec_ext_gpu_driver_add_checking"));
+        wait.setCancelable(false);
+        mDialog = wait;
         mDialog.show();
         new Thread(() -> {
             String[] r = stage(uri);
             runOnUiThread(() -> showResult(r));
         }, "gpudrv-add").start();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_PICKING, mPicking);
     }
 
     @Override

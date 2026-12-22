@@ -53,6 +53,21 @@
 .method public getAvailabilityStatus()I
     .locals 1
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :sec_ext_owner
+
+
     const-string p0, "ro.hwui.use_vulkan"
 
     const/4 v0, 0x0
@@ -168,7 +183,22 @@
 .end method
 
 .method public isControllable()Z
-    .locals 0
+    .locals 1
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
 
     const/4 p0, 0x1
 
@@ -196,7 +226,29 @@
 .end method
 
 .method public setChecked(Z)Z
-    .locals 3
+    .locals 4
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
+
+    # the renderer before this tap: init may copy the property written below into it at once
+    const-string v0, "debug.hwui.renderer"
+
+    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const-string v0, "persist.sys.hwui_vulkan"
 
@@ -219,17 +271,11 @@
     iput-object v0, p0, Lcom/samsung/android/settings/extended/ui/VulkanPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
     :cond_0
-    const-string v0, "debug.hwui.renderer"
-
-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
     const-string v1, "skiavk"
 
     if-eqz p1, :cond_1
 
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -238,7 +284,7 @@
     :cond_1
     if-nez p1, :cond_3
 
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 

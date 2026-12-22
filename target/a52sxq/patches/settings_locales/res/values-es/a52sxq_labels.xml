@@ -174,4 +174,128 @@
         <item>V@0849.0 (sept. 2025, predeterminado)</item>
         <item>V@0863.1 (dic. 2025)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">Resolución de pantalla, resolución, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Modo de música solo con teclas y con Android apagado. Desactivado: Abyss no deja rastro en el sistema hasta que lo actives.</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">Entrar en Abyss, Bluetooth, internet, módulos</string>
+    <string name="sec_ext_abyss_title">Centro de control de Abyss</string>
+    <string name="sec_ext_allow_downgrade_title">Permitir reinstalar versiones anteriores de aplicaciones</string>
+    <string name="sec_ext_allow_sdkbypass_title">Permitir apps para Android antiguo</string>
+    <string name="sec_ext_asks_title">Desactivar ASKS</string>
+    <string name="sec_ext_boot_sound_title">Sonido de encendido</string>
+    <string name="sec_ext_category_experimental">Experimental</string>
+    <string name="sec_ext_category_graphics">Gráficos</string>
+    <string name="sec_ext_category_home_clock">Reloj de inicio</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_performance">Batería y memoria</string>
+    <string name="sec_ext_charging_in_use_summary">No reducir la velocidad de carga cuando el teléfono se caliente mientras lo usas. Carga más rápido, pero el teléfono se calienta más. La protección de temperatura de la batería sigue activada.</string>
+    <string name="sec_ext_charging_in_use_title">Carga rápida durante el uso</string>
+    <string name="sec_ext_device_name_title">Nombre del dispositivo</string>
+    <string name="sec_ext_dialog_reboot_msg">Es necesario reiniciar tu dispositivo para que se apliquen los cambios.</string>
+    <string name="sec_ext_dialog_reboot_negative">Ahora no</string>
+    <string name="sec_ext_dialog_reboot_positive">Reiniciar</string>
+    <string name="sec_ext_dialog_reboot_title">Se requiere reiniciar</string>
+    <string name="sec_ext_drawer_icon_summary">Añadir un icono de Ajustes de K4_UN1CA a la pantalla de aplicaciones</string>
+    <string name="sec_ext_drawer_icon_title">Mostrar en aplicaciones</string>
+    <string name="sec_ext_extra_settings_title">Ajustes adicionales</string>
+    <string name="sec_ext_games_spoof_title">Más FPS en juegos</string>
+    <string name="sec_ext_gphotos_title">Almacenamiento ilimitado en Google Fotos</string>
+    <string name="sec_ext_hide_dev_title">Ocultar estado de desarrollador</string>
+    <string name="sec_ext_hma_summary">Impedir que las aplicaciones detecten otras aplicaciones instaladas.</string>
+    <string name="sec_ext_hma_title">Ocultar apps instaladas</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automático</item>
+        <item>Blanco</item>
+        <item>Color del tema</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">Color del reloj</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automática (detrás del sujeto)</item>
+        <item>Arriba</item>
+        <item>Centro</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">Posición del reloj</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Cámbialo en Fondo de pantalla y estilo &gt; Galería: elige la imagen y, después, Definir como fondo &gt; Pantalla de inicio</string>
+    <string name="sec_ext_home_depth_clock_style_title">Estilo de reloj</string>
+    <string name="sec_ext_home_depth_clock_summary">Reloj grande detrás de la persona u objeto en un fondo creado con el editor de fondos de Galería. Solo se muestra en la pantalla de inicio, incluso si el fondo está definido para ambas pantallas.</string>
+    <string name="sec_ext_home_depth_clock_title">Reloj con profundidad</string>
+    <string name="sec_ext_kbhealth_checking">Comprobando…</string>
+    <string name="sec_ext_kbhealth_expired">Caducó el %1$s</string>
+    <string name="sec_ext_kbhealth_none">No se encontró ninguna keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">No se encontró ningún módulo de keybox. Se usa la keybox de la ROM indicada arriba.</string>
+    <string name="sec_ext_kbhealth_pif_double">Hay dos capas de Play Integrity activas: desactiva este interruptor o el módulo PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Desactivado: el módulo %1$s gestiona Play Integrity</string>
+    <string name="sec_ext_kbhealth_revoked">REVOCADA (clave comprometida)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">REVOCADA (fallo de software)</string>
+    <string name="sec_ext_kbhealth_revoked_other">REVOCADA por Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox por software: no puede superar la integridad del dispositivo</string>
+    <string name="sec_ext_kbhealth_source">De %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Suspendida por Google</string>
+    <string name="sec_ext_kbhealth_title">Estado de la keybox</string>
+    <string name="sec_ext_kbhealth_unavailable">Estado no disponible. Toca para volver a comprobar.</string>
+    <string name="sec_ext_kbhealth_unchecked">Caduca el %1$s. No se pudo comprobar si está revocada (¿sin conexión?)</string>
+    <string name="sec_ext_kbhealth_unreadable">Se encontró una keybox, pero no se puede leer</string>
+    <string name="sec_ext_kbhealth_valid">Válida hasta %1$s</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Hay dos capas de Play Integrity activas: desactiva el interruptor Play Integrity Fix o el módulo PIF</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store no está en la lista de apps objetivo de tu módulo de keybox</string>
+    <string name="sec_ext_kbhealth_warning_title">Atención</string>
+    <string name="sec_ext_keybox_clear_title">Borrar datos de keybox</string>
+    <string name="sec_ext_keybox_load_title">Importar archivo XML de keybox</string>
+    <string name="sec_ext_keybox_status_checking">Comprobando validez…</string>
+    <string name="sec_ext_keybox_status_loaded">Keybox cargada</string>
+    <string name="sec_ext_keybox_status_no_data">Sin datos de keybox</string>
+    <string name="sec_ext_keybox_status_revoked">Keybox revocada</string>
+    <string name="sec_ext_keybox_status_valid">Keybox válida</string>
+    <string name="sec_ext_keybox_title">Simular atestación de hardware</string>
+    <string name="sec_ext_keybox_toast_cleared">Datos de keybox eliminados.</string>
+    <string name="sec_ext_keybox_toast_error">Ocurrió un error.</string>
+    <string name="sec_ext_keybox_toast_error_xml">No se pudo procesar el archivo XML.</string>
+    <string name="sec_ext_keybox_toast_loaded">Archivo de keybox cargado.</string>
+    <string name="sec_ext_keybox_toast_not_gak">La keybox no está firmada por Google.</string>
+    <string name="sec_ext_keybox_toast_not_valid">Archivo de keybox inválido.</string>
+    <string name="sec_ext_launcher_anim_type_title">Tipo de animación del launcher</string>
+    <string name="sec_ext_max_refresh_rate_title">Forzar frecuencia máxima</string>
+    <string name="sec_ext_menu_item_reboot_download_title">Reiniciar en modo Download</string>
+    <string name="sec_ext_menu_item_reboot_fastboot_title">Reiniciar en modo Fastboot</string>
+    <string name="sec_ext_menu_item_reboot_recovery_title">Reiniciar en modo Recovery</string>
+    <string name="sec_ext_menu_item_reboot_title">Reiniciar</string>
+    <string name="sec_ext_menu_reboot_title">Opciones de reinicio</string>
+    <string name="sec_ext_native_blur_title">Desenfoque en vivo</string>
+    <string name="sec_ext_pif_custom_title">Importar props personalizadas de PIF desde archivo</string>
+    <string name="sec_ext_pif_summary">Suplantar tu dispositivo para pasar la certificación de Google Play.</string>
+    <string name="sec_ext_pif_title">Play Integrity Fix</string>
+    <string name="sec_ext_pif_toast_checking">Comprobando actualizaciones…</string>
+    <string name="sec_ext_pif_toast_custom">Props personalizadas cargadas.</string>
+    <string name="sec_ext_pif_toast_error">Ocurrió un error.</string>
+    <string name="sec_ext_pif_toast_error_custom">Archivo inválido.</string>
+    <string name="sec_ext_pif_toast_up_to_date">\"Estás usando la versión más reciente.\"</string>
+    <string name="sec_ext_pif_toast_updated">La actualización se instaló correctamente.</string>
+    <string name="sec_ext_pif_update_title">Actualizar Play Integrity Fix</string>
+    <string name="sec_ext_play_profile_dialog_msg">Se borrarán los datos de Play Store (ajustes e historial de búsqueda). Tus apps y tu cuenta de Google se conservan. Después, reinicia el teléfono y abre Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_negative">Cancelar</string>
+    <string name="sec_ext_play_profile_dialog_positive">Borrar</string>
+    <string name="sec_ext_play_profile_dialog_title">¿Renovar el perfil del dispositivo en Play?</string>
+    <string name="sec_ext_play_profile_done">Datos de Play Store borrados. Reinicia y abre Play Store.</string>
+    <string name="sec_ext_play_profile_failed">No se pudieron borrar los datos de Play Store</string>
+    <string name="sec_ext_play_profile_summary">Borrar los datos de Play Store para que vuelva a registrar este dispositivo</string>
+    <string name="sec_ext_play_profile_title">Renovar perfil de Play</string>
+    <string name="sec_ext_rom_version_title">Versión de ROM</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">La resolución anterior se restaurará en %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">¿Mantener esta resolución?</string>
+    <string name="sec_ext_screen_resolution_custom">Personalizada</string>
+    <string name="sec_ext_screen_resolution_keep">Mantener</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ nativa</string>
+    <string name="sec_ext_screen_resolution_revert">Revertir</string>
+    <string name="sec_ext_screen_resolution_title">Resolución de pantalla</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">El zoom de pantalla no está disponible a 540p. Cambia la resolución de pantalla a HD+ o a la nativa para modificarlo.</string>
+    <string name="sec_ext_secure_ss_title">Capturas en apps protegidas</string>
+    <string name="sec_ext_settings_title">Ajustes de K4_UN1CA</string>
+    <string name="sec_ext_spoof_settings_title">Ajustes de spoofing</string>
+    <string name="sec_ext_ss_detection_title">Desactivar detección de capturas</string>
+    <string name="sec_ext_ui_settings_title">Ajustes de interfaz</string>
+    <string name="sec_ext_updates_title">Actualizaciones de K4_UN1CA</string>
+    <string name="sec_ext_vulkan_summary">Experimental. Algunas apps pueden mostrar errores gráficos o cerrarse.</string>
+    <string name="sec_ext_vulkan_title">Renderizador Vulkan</string>
+    <string name="sec_ext_zram_zstd_summary">Caben más apps en la memoria, pero se usa más la CPU. Se aplica tras reiniciar.</string>
+    <string name="sec_ext_zram_zstd_title">Más compresión de RAM (zstd)</string>
 </resources>

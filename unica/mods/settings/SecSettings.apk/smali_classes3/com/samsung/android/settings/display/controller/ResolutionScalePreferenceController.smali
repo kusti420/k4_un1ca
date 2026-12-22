@@ -76,6 +76,21 @@
 .method public getAvailabilityStatus()I
     .locals 2
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :sec_ext_owner
+
+
     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
 
     move-result-object v0
@@ -146,6 +161,21 @@
 .method public handlePreferenceTreeClick(Landroidx/preference/Preference;)Z
     .locals 1
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
+
     invoke-virtual {p1}, Landroidx/preference/Preference;->getKey()Ljava/lang/String;
 
     move-result-object p1
@@ -174,6 +204,19 @@
 
 .method public showChooser()V
     .locals 7
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
 
     invoke-static {}, Lcom/samsung/android/settings/display/controller/ResolutionScaleUtils;->readState()[I
 
@@ -256,6 +299,19 @@
 .method public onModeSelected(I)V
     .locals 1
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/controller/ResolutionScalePreferenceController;->mChooserDialog:Landroidx/appcompat/app/AlertDialog;
@@ -325,6 +381,19 @@
 
 .method public showConfirmDialog()V
     .locals 6
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
 
     invoke-static {}, Lcom/samsung/android/settings/display/controller/ResolutionScaleUtils;->isPending()Z
 
@@ -429,6 +498,19 @@
 .method public tick()V
     .locals 4
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
+
     iget-object v0, p0, Lcom/samsung/android/settings/display/controller/ResolutionScalePreferenceController;->mConfirmDialog:Landroidx/appcompat/app/AlertDialog;
 
     if-nez v0, :cond_0
@@ -473,6 +555,19 @@
 .method public onKeep()V
     .locals 2
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
+
     invoke-static {}, Lcom/samsung/android/settings/display/controller/ResolutionScaleUtils;->keep()V
 
     iget-object v0, p0, Lcom/samsung/android/settings/display/controller/ResolutionScalePreferenceController;->mHandler:Landroid/os/Handler;
@@ -492,6 +587,19 @@
 
 .method public onRevert()V
     .locals 2
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    return-void
+
+    :sec_ext_owner
+
 
     iget-object v0, p0, Lcom/samsung/android/settings/display/controller/ResolutionScalePreferenceController;->mHandler:Landroid/os/Handler;
 

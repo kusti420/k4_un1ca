@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA Yeniləmələri</string>
     <string name="sec_ext_vulkan_summary">Bu stabil deyil və problemlərə səbəb ola bilər!</string>
     <string name="sec_ext_vulkan_title">Vulkan renderini aktiv et</string>
+    <string name="sec_ext_kernel_err_battery">Batareyanı ən azı %d%% doldurun və ya şarj cihazını qoşun, sonra yenidən cəhd edin. Heç nə dəyişdirilmədi.</string>
 </resources>

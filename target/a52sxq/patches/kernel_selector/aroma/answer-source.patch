@@ -1,0 +1,110 @@
+diff --git a/src/aroma.h b/src/aroma.h
+index 6af7ba5..ed5778f 100644
+--- a/src/aroma.h
++++ b/src/aroma.h
+@@ -874,6 +874,7 @@ void      aw_show(AWINDOWP win);                            // Show Window
+ void      aw_draw(AWINDOWP win);                            // Redraw Window
+ void      aw_add(AWINDOWP win, ACONTROLP ctl);              // Add Control into Window
+ void      aw_post(dword msg);                               // Post Message
++dword     aw_dispatch_page(AWINDOWP win, const char * page);
+ dword     aw_dispatch(AWINDOWP win);                        // Dispatch Event, Message & Input
+ byte      aw_touchoncontrol(ACONTROLP ctl, int x, int y);   // Calculate Touch Position
+ byte      aw_setfocus(AWINDOWP win, ACONTROLP ctl);         // Set Focus into Control
+diff --git a/src/controls/aroma_control_optbox.c b/src/controls/aroma_control_optbox.c
+index a90967c..b1e02a2 100644
+--- a/src/controls/aroma_control_optbox.c
++++ b/src/controls/aroma_control_optbox.c
+@@ -574,6 +574,7 @@ dword acopt_oninput(void * x, int action, ATEV * atev) {
+               d->focusedItem              = i;
+               d->touchedItem              = i;
+               d->selectedIndexs[grp]  = i;
++              fprintf(stderr, "K4 AROMA action=option source=touch row=%d\n", i);
+               
+               if ((prevfocus != -1) && (prevfocus != i)) {
+                 acopt_redrawitem(ctl, prevfocus);
+@@ -696,6 +697,7 @@ dword acopt_oninput(void * x, int action, ATEV * atev) {
+             }
+             
+             d->selectedIndexs[grp] = d->focusedItem;
++            fprintf(stderr, "K4 AROMA action=option source=key row=%d key=%d\n", d->focusedItem, (int) atev->k);
+             d->touchedItem = -1;
+             acopt_redrawitem(ctl, d->focusedItem);
+             ctl->ondraw(ctl);
+diff --git a/src/controls/aroma_controls.c b/src/controls/aroma_controls.c
+index 4e291b4..5dc917e 100644
+--- a/src/controls/aroma_controls.c
++++ b/src/controls/aroma_controls.c
+@@ -846,6 +846,12 @@ byte aw_reopen_appearance = 0;
+ 
+ //-- Dispatch Messages
+ dword aw_dispatch(AWINDOWP win) {
++  return aw_dispatch_page(win, NULL);
++}
++
++// Bind the receipt to the event that actually completed this dispatch.
++// A preceding row tap, focus move or nested dialog cannot supply the source.
++dword aw_dispatch_page(AWINDOWP win, const char * page) {
+   dword msg;
+   int i;
+   // ui_clear_key_queue();
+@@ -1034,6 +1040,13 @@ dword aw_dispatch(AWINDOWP win) {
+     }
+     
+     if (aw_gm(msg) != 0) {
++      if (page && aw_gm(msg) == 6) {
++        const char * source = action == ATEV_MOUSEUP ? "touch" :
++                              action == ATEV_SELECT ? "key" :
++                              action == ATEV_MESSAGE ? "message" : "other";
++        fprintf(stderr, "K4 AROMA page=%s action=next source=%s key=%d\n",
++                page, source, action == ATEV_SELECT ? (int) atev.k : 0);
++      }
+       return msg;
+     }
+   }
+diff --git a/src/main/aroma_volkey.c b/src/main/aroma_volkey.c
+index 364f73c..66a043b 100644
+--- a/src/main/aroma_volkey.c
++++ b/src/main/aroma_volkey.c
+@@ -688,6 +688,8 @@ static int avk_pick_from_list(
+       char ct[256];
+       avk_strip_markup(titles[cur] ? titles[cur] : "", ct, sizeof(ct));
+       avk_printf("  [*] Selected: %s", ct);
++      fprintf(stderr, "K4 AROMA mode=volkey action=select source=%s\n",
++              k == AVK_KEY_NONE ? "default" : g_vk_use_stdin ? "stdin" : "key");
+       return cur;
+     }
+   }
+@@ -800,6 +802,7 @@ void avk_selectbox(int argc, char ** args, const char * prop_path, byte can_back
+       g->chosen_idx = sel;
+       char ct[256];
+       avk_strip_markup(g->item_titles[sel] ? g->item_titles[sel] : "", ct, sizeof(ct));
++      fprintf(stderr, "K4 AROMA mode=volkey action=select source=preset\n");
+       avk_printf("  [PRESET] %s=%d (%s)", pkey, sel + 1, ct);
+     }
+     else {
+diff --git a/src/ui/aui_pages.c b/src/ui/aui_pages.c
+index 2710fc7..0ec6dab 100644
+--- a/src/ui/aui_pages.c
++++ b/src/ui/aui_pages.c
+@@ -438,8 +438,9 @@ Value * AROMA_VIEWBOX(const char * name, State * state, int argc, Expr * argv[])
+   byte ondispatch     = 1;
+   byte is_checked     = 0;
+   
++  fprintf(stderr, "K4 AROMA page=welcome action=ready\n");
+   while (ondispatch) {
+-    dword msg = aw_dispatch(hWin);
++    dword msg = aw_dispatch_page(hWin, "welcome");
+     
+     switch (aw_gm(msg)) {
+       case 6: {
+@@ -1404,8 +1405,9 @@ Value * AROMA_SELECTBOX(const char * name, State * state, int argc, Expr * argv[
+   */
+   byte ondispatch = 1;
+   
++  fprintf(stderr, "K4 AROMA page=kernel action=ready\n");
+   while (ondispatch) {
+-    dword msg = aw_dispatch(hWin);
++    dword msg = aw_dispatch_page(hWin, "kernel");
+     
+     switch (aw_gm(msg)) {
+       case 6: {

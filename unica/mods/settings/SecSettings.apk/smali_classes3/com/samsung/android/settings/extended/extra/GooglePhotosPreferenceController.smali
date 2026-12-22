@@ -17,6 +17,21 @@
 .method public getAvailabilityStatus()I
     .locals 2
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :sec_ext_owner
+
+
     :try_start_0
     const-string v0, "com.samsung.android.core.compat.SamsungPropsHooks"
 
@@ -165,7 +180,22 @@
 .end method
 
 .method public isControllable()Z
-    .locals 0
+    .locals 1
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
 
     const/4 p0, 0x1
 
@@ -194,6 +224,21 @@
 
 .method public setChecked(Z)Z
     .locals 2
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
 
     iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzz_refusal_duplicate">Le fichier contient \"%1$s\" deux fois.</string>
+    <string name="zzzzz_refusal_count">Trop de fichiers (au plus %1$s).</string>
+    <string name="zzzzz_refusal_size">Trop volumineux (au plus 4 MiB).</string>
+    <string name="zzzzz_refusal_unsigned">Non signé : le fichier n\'a pas de SIGNATURE.</string>
+    <string name="zzzzz_refusal_header">SIGNATURE n\'est pas une signature d\'application Abyss (#abyss-tree v1).</string>
+    <string name="zzzzz_refusal_line">La ligne %1$s de SIGNATURE est mal formée.</string>
+    <string name="zzzzz_refusal_order">SIGNATURE liste les fichiers dans le désordre.</string>
+    <string name="zzzzz_refusal_missing">\"%1$s\" est signé mais absent du fichier.</string>
+    <string name="zzzzz_refusal_changed">\"%1$s\" a été modifié après la signature.</string>
+    <string name="zzzzz_refusal_unlisted">\"%1$s\" est dans le fichier mais n\'est pas signé.</string>
+    <string name="zzzzz_refusal_limits">Trop volumineux (au plus %1$s fichiers, 4 MiB).</string>
+    <string name="zzzzz_refusal_signature">Signature non valide : %1$s.</string>
+    <string name="zzzzz_refusal_path">Un nom de fichier n\'est pas autorisé : \"%1$s\".</string>
+    <string name="zzzzz_refusal_file">\"%1$s\" est trop volumineux (au plus 1 MiB).</string>
+</resources>

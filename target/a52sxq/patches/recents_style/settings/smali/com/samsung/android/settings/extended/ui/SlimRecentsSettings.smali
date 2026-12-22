@@ -89,7 +89,7 @@
 .end method
 
 .method static choiceLabel(Ljava/util/Locale;Ljava/lang/String;I)Ljava/lang/String;
-    .locals 8
+    .locals 9
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
@@ -231,9 +231,9 @@
     :pswitch_0
     if-ne p2, v3, :cond_7
 
-    const-string v6, "\u041c\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0438 \u0437\u0430\u0442\u0443\u0445\u0430\u043d\u0438\u0435"
-
     const-string v7, "\u00d6l\u00e7eklendir ve soldur"
+
+    const-string v8, "Zoom et fondu"
 
     const-string v1, "Scale and fade"
 
@@ -245,9 +245,11 @@
 
     const-string v5, "\u62e1\u5927\u7e2e\u5c0f\u3068\u30d5\u30a7\u30fc\u30c9"
 
+    const-string v6, "\u041c\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0438 \u0437\u0430\u0442\u0443\u0445\u0430\u043d\u0438\u0435"
+
     move-object v0, p0
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -256,9 +258,9 @@
     :cond_7
     move-object v0, p0
 
-    const-string v6, "\u0421\u0434\u0432\u0438\u0433 \u043e\u0442 \u043a\u0440\u0430\u044f \u044d\u043a\u0440\u0430\u043d\u0430"
-
     const-string v7, "Ekran kenar\u0131ndan kayd\u0131r"
+
+    const-string v8, "Glissement depuis le bord de l\'\u00e9cran"
 
     const-string v1, "Slide from the screen edge"
 
@@ -270,7 +272,9 @@
 
     const-string v5, "\u753b\u9762\u306e\u7aef\u304b\u3089\u30b9\u30e9\u30a4\u30c9"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u0421\u0434\u0432\u0438\u0433 \u043e\u0442 \u043a\u0440\u0430\u044f \u044d\u043a\u0440\u0430\u043d\u0430"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -288,9 +292,9 @@
     goto :goto_1
 
     :cond_8
-    const-string v6, "\u0421\u043f\u0440\u0430\u0432\u0430"
-
     const-string v7, "Sa\u011f"
+
+    const-string v8, "Droite"
 
     const-string v1, "Right"
 
@@ -302,7 +306,9 @@
 
     const-string v5, "\u53f3"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u0421\u043f\u0440\u0430\u0432\u0430"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -310,9 +316,9 @@
 
     :cond_9
     :goto_1
-    const-string v6, "\u0421\u043b\u0435\u0432\u0430"
-
     const-string v7, "Sol"
+
+    const-string v8, "Gauche"
 
     const-string v1, "Left"
 
@@ -324,7 +330,9 @@
 
     const-string v5, "\u5de6"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u0421\u043b\u0435\u0432\u0430"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -339,9 +347,9 @@
 
     if-eq p2, v2, :cond_a
 
-    const-string v6, "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438"
-
     const-string v7, "Otomatik"
+
+    const-string v8, "Automatique"
 
     const-string v1, "Automatic"
 
@@ -353,16 +361,18 @@
 
     const-string v5, "\u81ea\u52d5"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
     :cond_a
-    const-string v6, "\u041e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e (\u0431\u0435\u0437 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440)"
-
     const-string v7, "Kapal\u0131 (\u00f6nizleme yok)"
+
+    const-string v8, "D\u00e9sactiv\u00e9s (sans aper\u00e7u)"
 
     const-string v1, "Disabled (no previews)"
 
@@ -374,16 +384,18 @@
 
     const-string v5, "\u7121\u52b9\uff08\u30d7\u30ec\u30d3\u30e5\u30fc\u306a\u3057\uff09"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u041e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e (\u0431\u0435\u0437 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440)"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
     :cond_b
-    const-string v6, "\u041d\u0438\u043a\u043e\u0433\u0434\u0430 \u043d\u0435 \u0440\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044c"
-
     const-string v7, "Asla geni\u015fletme"
+
+    const-string v8, "Jamais d\u00e9velopp\u00e9s"
 
     const-string v1, "Never expanded"
 
@@ -395,16 +407,18 @@
 
     const-string v5, "\u5e38\u306b\u6298\u308a\u305f\u305f\u3080"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u041d\u0438\u043a\u043e\u0433\u0434\u0430 \u043d\u0435 \u0440\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044c"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
     :cond_c
-    const-string v6, "\u0412\u0441\u0435\u0433\u0434\u0430 \u0440\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044c"
-
     const-string v7, "Her zaman geni\u015flet"
+
+    const-string v8, "Toujours d\u00e9velopp\u00e9s"
 
     const-string v1, "Always expanded"
 
@@ -416,7 +430,9 @@
 
     const-string v5, "\u5e38\u306b\u5c55\u958b"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "\u0412\u0441\u0435\u0433\u0434\u0430 \u0440\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0442\u044c"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -762,13 +778,13 @@
 .end method
 
 .method static chooseColor(Ljava/util/Locale;)Ljava/lang/String;
-    .locals 8
-
-    const-string v6, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0446\u0432\u0435\u0442"
+    .locals 9
 
     const-string v7, "Renk se\u00e7"
 
-    const-string v1, "Choose a colour"
+    const-string v8, "Choisir une couleur"
+
+    const-string v1, "Choose a color"
 
     const-string v2, "\u0627\u062e\u062a\u064a\u0627\u0631 \u0644\u0648\u0646"
 
@@ -778,9 +794,11 @@
 
     const-string v5, "\u8272\u3092\u9078\u629e"
 
+    const-string v6, "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0446\u0432\u0435\u0442"
+
     move-object v0, p0
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -788,7 +806,7 @@
 .end method
 
 .method static colorLabel(Ljava/util/Locale;I)Ljava/lang/String;
-    .locals 9
+    .locals 10
 
     invoke-static {p1}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->isAuto(I)Z
 
@@ -796,9 +814,9 @@
 
     if-eqz v0, :cond_0
 
-    const-string v7, "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 (\u0442\u0435\u043c\u0430)"
-
     const-string v8, "Otomatik (tema)"
+
+    const-string v9, "Automatique (th\u00e8me)"
 
     const-string v2, "Automatic (theme)"
 
@@ -810,9 +828,11 @@
 
     const-string v6, "\u81ea\u52d5\uff08\u30c6\u30fc\u30de\uff09"
 
+    const-string v7, "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 (\u0442\u0435\u043c\u0430)"
+
     move-object v1, p0
 
-    invoke-static/range {v1 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v1 .. v9}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -843,11 +863,11 @@
 .end method
 
 .method static defaultIcons(Ljava/util/Locale;)Ljava/lang/String;
-    .locals 8
-
-    const-string v6, "\u0417\u043d\u0430\u0447\u043a\u0438 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439 (\u0431\u0435\u0437 \u043d\u0430\u0431\u043e\u0440\u0430 \u0437\u043d\u0430\u0447\u043a\u043e\u0432)"
+    .locals 9
 
     const-string v7, "Uygulama simgeleri (simge paketi yok)"
+
+    const-string v8, "Ic\u00f4nes des applications (sans pack d\'ic\u00f4nes)"
 
     const-string v1, "App icons (no icon pack)"
 
@@ -859,9 +879,11 @@
 
     const-string v5, "\u30a2\u30d7\u30ea\u30a2\u30a4\u30b3\u30f3\uff08\u30a2\u30a4\u30b3\u30f3\u30d1\u30c3\u30af\u306a\u3057\uff09"
 
+    const-string v6, "\u0417\u043d\u0430\u0447\u043a\u0438 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439 (\u0431\u0435\u0437 \u043d\u0430\u0431\u043e\u0440\u0430 \u0437\u043d\u0430\u0447\u043a\u043e\u0432)"
+
     move-object v0, p0
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1614,7 +1636,7 @@
 .end method
 
 .method static listSummary(Ljava/util/Locale;Ljava/util/List;)Ljava/lang/String;
-    .locals 9
+    .locals 10
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1632,9 +1654,9 @@
 
     if-eqz v0, :cond_0
 
-    const-string v7, "\u041d\u0435\u0442"
-
     const-string v8, "Yok"
+
+    const-string v9, "Aucune"
 
     const-string v2, "None"
 
@@ -1646,9 +1668,11 @@
 
     const-string v6, "\u306a\u3057"
 
+    const-string v7, "\u041d\u0435\u0442"
+
     move-object v1, p0
 
-    invoke-static/range {v1 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v1 .. v9}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1657,9 +1681,9 @@
     :cond_0
     move-object v0, p0
 
-    const-string v6, ", "
-
     const-string v7, ", "
+
+    const-string v8, ", "
 
     const-string v1, ", "
 
@@ -1671,7 +1695,9 @@
 
     const-string v5, "\u3001"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, ", "
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1679,9 +1705,9 @@
 
     move-result v1
 
-    const/4 v8, 0x3
+    const/4 v9, 0x3
 
-    invoke-static {v1, v8}, Ljava/lang/Math;->min(II)I
+    invoke-static {v1, v9}, Ljava/lang/Math;->min(II)I
 
     move-result v1
 
@@ -1699,14 +1725,14 @@
 
     move-result v1
 
-    if-gt v1, v8, :cond_1
+    if-gt v1, v9, :cond_1
 
     return-object p0
 
     :cond_1
-    const-string v6, " \u0438 \u0435\u0449\u0451 %d"
-
     const-string v7, " ve %d tane daha"
+
+    const-string v8, " et %d de plus"
 
     const-string v1, " and %d more"
 
@@ -1718,7 +1744,9 @@
 
     const-string v5, "\u3001\u4ed6%d\u4ef6"
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, " \u0438 \u0435\u0449\u0451 %d"
+
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1726,7 +1754,7 @@
 
     move-result p1
 
-    sub-int/2addr p1, v8
+    sub-int/2addr p1, v9
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -1958,7 +1986,7 @@
     return-object v0
 .end method
 
-.method private static text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+.method private static text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
     invoke-virtual {p0}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
@@ -1989,7 +2017,7 @@
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x5
+    const/4 v1, 0x6
 
     goto :goto_0
 
@@ -2005,7 +2033,7 @@
     goto :goto_0
 
     :cond_1
-    const/4 v1, 0x4
+    const/4 v1, 0x5
 
     goto :goto_0
 
@@ -2021,12 +2049,12 @@
     goto :goto_0
 
     :cond_2
-    const/4 v1, 0x3
+    const/4 v1, 0x4
 
     goto :goto_0
 
     :sswitch_3
-    const-string v0, "es"
+    const-string v0, "fr"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2037,12 +2065,12 @@
     goto :goto_0
 
     :cond_3
-    const/4 v1, 0x2
+    const/4 v1, 0x3
 
     goto :goto_0
 
     :sswitch_4
-    const-string v0, "de"
+    const-string v0, "es"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2053,12 +2081,12 @@
     goto :goto_0
 
     :cond_4
-    const/4 v1, 0x1
+    const/4 v1, 0x2
 
     goto :goto_0
 
     :sswitch_5
-    const-string v0, "ar"
+    const-string v0, "de"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2069,6 +2097,22 @@
     goto :goto_0
 
     :cond_5
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :sswitch_6
+    const-string v0, "ar"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_6
+
+    goto :goto_0
+
+    :cond_6
     const/4 v1, 0x0
 
     :goto_0
@@ -2086,21 +2130,25 @@
     return-object p5
 
     :pswitch_3
-    return-object p4
+    return-object p8
 
     :pswitch_4
-    return-object p3
+    return-object p4
 
     :pswitch_5
+    return-object p3
+
+    :pswitch_6
     return-object p2
 
     nop
 
     :sswitch_data_0
     .sparse-switch
-        0xc31 -> :sswitch_5
-        0xc81 -> :sswitch_4
-        0xcae -> :sswitch_3
+        0xc31 -> :sswitch_6
+        0xc81 -> :sswitch_5
+        0xcae -> :sswitch_4
+        0xccc -> :sswitch_3
         0xd37 -> :sswitch_2
         0xe43 -> :sswitch_1
         0xe7e -> :sswitch_0
@@ -2108,6 +2156,7 @@
 
     :pswitch_data_0
     .packed-switch 0x0
+        :pswitch_6
         :pswitch_5
         :pswitch_4
         :pswitch_3
@@ -2118,11 +2167,11 @@
 .end method
 
 .method static tryAgain(Ljava/util/Locale;)Ljava/lang/String;
-    .locals 8
-
-    const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
+    .locals 9
 
     const-string v7, "Ayar\u0131 kontrol edip tekrar deneyin."
+
+    const-string v8, "V\u00e9rifiez le param\u00e8tre et r\u00e9essayez."
 
     const-string v1, "Check the setting and try again."
 
@@ -2134,9 +2183,11 @@
 
     const-string v5, "\u8a2d\u5b9a\u3092\u78ba\u8a8d\u3057\u3066\u3001\u3082\u3046\u4e00\u5ea6\u304a\u8a66\u3057\u304f\u3060\u3055\u3044\u3002"
 
+    const-string v6, "\u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
+
     move-object v0, p0
 
-    invoke-static/range {v0 .. v7}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static/range {v0 .. v8}, Lcom/samsung/android/settings/extended/ui/SlimRecentsSettings;->text(Ljava/util/Locale;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 

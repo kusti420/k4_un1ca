@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA Ažuriranje</string>
     <string name="sec_ext_vulkan_summary">Ovo je nestabilni i može da izazove probleme!</string>
     <string name="sec_ext_vulkan_title">Omogući Vulkan renderer</string>
+    <string name="sec_ext_kernel_err_battery">Napunite bateriju najmanje do %d%% ili priključite punjač, pa pokušajte ponovo. Ništa nije promenjeno.</string>
 </resources>

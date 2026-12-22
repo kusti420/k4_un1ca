@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">Entrée dans Abyss</string>
+    <string name="countdown_in">dans %1$d s</string>
+    <string name="countdown_cancel_hint">Une touche ou un appui annule.</string>
+    <string name="countdown_note">Android s\'éteint. Back to Android se trouve sur l\'écran d\'accueil d\'Abyss.</string>
+    <string name="countdown_cancel">Annuler</string>
+    <string name="countdown_close">Fermer</string>
+    <string name="countdown_a11y">Entrée dans Abyss dans %1$d secondes. Une touche ou un appui annule.</string>
+</resources>

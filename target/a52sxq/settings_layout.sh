@@ -8,7 +8,7 @@ GROUPS = (
     (None, ("sec_ext_native_blur", "sec_ext_oneui6_volume", "sec_ext_boot_sound")),
     ("home_clock", ("sec_ext_home_depth_clock", "sec_ext_home_depth_clock_style", "sec_ext_home_depth_clock_position",
                     "sec_ext_home_depth_clock_color")),
-    ("experimental", ("sec_ext_slim_recents", "sec_ext_shoal_qs", "sec_ext_shoal_*")),
+    ("experimental", ("sec_ext_slim_recents", "sec_ext_shoal_page")),
 )
 x = open(path).read()
 head = x.index(">\n", x.index("<PreferenceScreen")) + 2

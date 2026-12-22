@@ -16,7 +16,7 @@ assert set(re.findall(r"new Refused\(Refused\.(\w+)", reader)) == reasons.keys()
 smali = app / "smali" / package
 table = (smali / "R$string.smali").read_text()
 activity = (smali / "ModuleInstallActivity.smali").read_text()
-for lang in ("", "-ar", "-de", "-es", "-ja", "-ru", "-tr"):
+for lang in ("", "-ar", "-de", "-es", "-fr", "-ja", "-ru", "-tr"):
     path = app / "res" / ("values" + lang) / "strings_refusal.xml"
     nodes = ET.parse(path).findall("string")
     strings = {n.attrib["name"]: n.text for n in nodes}

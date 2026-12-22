@@ -51,4 +51,10 @@
     <string name="ota_mobile_data_body">حجم التحديث ⁨%s⁩. تستخدم حاليًا اتصالًا يتم احتساب تكلفته حسب الاستخدام.</string>
     <string name="ota_last_update_failed">لم يتم تثبيت التحديث الأخير (⁦%s⁩).</string>
     <string name="ota_last_update_ok">تم التحديث إلى ⁦%s⁩.</string>
+    <string name="ota_fail_damaged">الملف الذي تم تنزيله تالف. حاول تنزيله مرة أخرى.</string>
+    <string name="ota_fail_replaced">تغيّر التحديث الموجود على الخادم. حاول تنزيله مرة أخرى.</string>
+    <string name="ota_fail_metered">تعذر التنزيل عبر هذه الشبكة. اتصل بشبكة Wi-Fi، أو حاول مرة أخرى لاستخدام بيانات الهاتف المحمول.</string>
+    <string name="ota_fail_queued">هناك مهمة تحديث أخرى قيد الانتظار على هذا الهاتف. حاول مرة أخرى بعد انتهائها.</string>
+    <string name="ota_fail_other">حدث خطأ ما. حاول مرة أخرى لاحقًا.</string>
+    <string name="ota_pause_time_limit">أوقف النظام التنزيل مؤقتًا لأنه بلغ الحد الزمني. يمكنك استئنافه الآن.</string>
 </resources>

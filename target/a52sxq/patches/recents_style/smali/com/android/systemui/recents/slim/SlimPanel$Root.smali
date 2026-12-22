@@ -36,20 +36,20 @@
         }
     .end annotation
 
-    .line 2179
+    .line 2196
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
-    .line 2180
+    .line 2197
     invoke-direct {p0, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 2167
+    .line 2184
     new-instance p1, Lcom/android/systemui/recents/slim/SlimPanel$Root$1;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/recents/slim/SlimPanel$Root$1;-><init>(Lcom/android/systemui/recents/slim/SlimPanel$Root;)V
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mBack:Landroid/window/OnBackInvokedCallback;
 
-    .line 2181
+    .line 2198
     return-void
 .end method
 
@@ -58,13 +58,13 @@
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
     .registers 4
 
-    .line 2200
+    .line 2217
     :try_start_0
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v0
 
-    .line 2201
+    .line 2218
     const/4 v1, 0x4
 
     if-eq v0, v1, :cond_11
@@ -75,7 +75,7 @@
 
     goto :goto_11
 
-    .line 2205
+    .line 2222
     :cond_c
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
@@ -83,7 +83,7 @@
 
     return p1
 
-    .line 2202
+    .line 2219
     :cond_11
     :goto_11
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
@@ -100,20 +100,20 @@
     :try_end_1d
     .catchall {:try_start_0 .. :try_end_1d} :catchall_1e
 
-    .line 2203
+    .line 2220
     :cond_1d
     return v0
 
-    .line 2206
+    .line 2223
     :catchall_1e
     move-exception p1
 
-    .line 2207
+    .line 2224
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2208
+    .line 2225
     const/4 p1, 0x0
 
     return p1
@@ -122,7 +122,7 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 4
 
-    .line 2186
+    .line 2203
     :try_start_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -132,17 +132,17 @@
 
     if-ne v0, v1, :cond_e
 
-    .line 2187
+    .line 2204
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 2188
+    .line 2205
     return v0
 
-    .line 2190
+    .line 2207
     :cond_e
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -152,16 +152,16 @@
 
     return p1
 
-    .line 2191
+    .line 2208
     :catchall_13
     move-exception p1
 
-    .line 2192
+    .line 2209
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2193
+    .line 2210
     const/4 p1, 0x0
 
     return p1
@@ -170,10 +170,10 @@
 .method protected onAttachedToWindow()V
     .registers 4
 
-    .line 2245
+    .line 2262
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 2247
+    .line 2264
     :try_start_3
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimPanel$Root;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
 
@@ -181,12 +181,12 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
-    .line 2248
+    .line 2265
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
     if-eqz v0, :cond_15
 
-    .line 2249
+    .line 2266
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mBack:Landroid/window/OnBackInvokedCallback;
@@ -197,22 +197,22 @@
     :try_end_15
     .catchall {:try_start_3 .. :try_end_15} :catchall_16
 
-    .line 2253
+    .line 2270
     :cond_15
     goto :goto_1e
 
-    .line 2251
+    .line 2268
     :catchall_16
     move-exception v0
 
-    .line 2252
+    .line 2269
     const-string v1, "SlimRecents"
 
     const-string v2, "back callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2254
+    .line 2271
     :goto_1e
     return-void
 .end method
@@ -220,7 +220,7 @@
 .method public onCloseSystemDialogs(Ljava/lang/String;)V
     .registers 3
 
-    .line 2215
+    .line 2232
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -228,19 +228,19 @@
     :try_end_5
     .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    .line 2218
+    .line 2235
     goto :goto_c
 
-    .line 2216
+    .line 2233
     :catchall_6
     move-exception p1
 
-    .line 2217
+    .line 2234
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2219
+    .line 2236
     :goto_c
     return-void
 .end method
@@ -248,10 +248,10 @@
 .method protected onConfigurationChanged(Landroid/content/res/Configuration;)V
     .registers 3
 
-    .line 2224
+    .line 2241
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
-    .line 2226
+    .line 2243
     :try_start_3
     iget p1, p1, Landroid/content/res/Configuration;->densityDpi:I
 
@@ -265,7 +265,7 @@
 
     return-void
 
-    .line 2227
+    .line 2244
     :cond_e
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -273,7 +273,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mforgetLabels(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/lang/String;)V
 
-    .line 2228
+    .line 2245
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -288,19 +288,19 @@
     :try_end_22
     .catchall {:try_start_3 .. :try_end_22} :catchall_23
 
-    .line 2240
+    .line 2257
     goto :goto_29
 
-    .line 2238
+    .line 2255
     :catchall_23
     move-exception p1
 
-    .line 2239
+    .line 2256
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2241
+    .line 2258
     :goto_29
     return-void
 .end method
@@ -308,7 +308,7 @@
 .method protected onDetachedFromWindow()V
     .registers 4
 
-    .line 2259
+    .line 2276
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
@@ -322,30 +322,30 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 2262
+    .line 2279
     :cond_b
     goto :goto_14
 
-    .line 2260
+    .line 2277
     :catchall_c
     move-exception v0
 
-    .line 2261
+    .line 2278
     const-string v1, "SlimRecents"
 
     const-string v2, "back callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2263
+    .line 2280
     :goto_14
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$Root;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
-    .line 2264
+    .line 2281
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 2265
+    .line 2282
     return-void
 .end method

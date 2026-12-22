@@ -32,15 +32,15 @@
         }
     .end annotation
 
-    .line 151
+    .line 157
     iput-object p1, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter$InPlace;->this$0:Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
 
-    .line 152
+    .line 158
     const-string p1, "ClockInPlace"
 
     invoke-direct {p0, p2, p1}, Li3/j;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 153
+    .line 159
     return-void
 .end method
 
@@ -49,7 +49,7 @@
 .method public a(Landroid/graphics/Canvas;)V
     .registers 4
 
-    .line 157
+    .line 163
     iget-object v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter$InPlace;->this$0:Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
 
     invoke-static {v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->postDimInstalled(Lh3/a;)Z
@@ -58,14 +58,14 @@
 
     if-nez v0, :cond_e
 
-    .line 158
+    .line 164
     iget-object v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter$InPlace;->this$0:Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, p1, v1}, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;->drawAbove(Landroid/graphics/Canvas;F)V
 
-    .line 160
+    .line 166
     :cond_e
     return-void
 .end method

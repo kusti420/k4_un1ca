@@ -88,19 +88,25 @@ def matrix(saved):
             observed = old_y if saved else round(new * .21)
             failures += abs(observed - expected) > 1
     print(f'{failures}/{len(sizes)**2} position mismatches including same-size controls')
-    return int(bool(failures))
+    return failures
 
 
 if __name__ == '__main__':
     args = argparse.ArgumentParser()
-    group = args.add_mutually_exclusive_group(required=True)
+    group = args.add_mutually_exclusive_group()
     group.add_argument('--capture')
     group.add_argument('--plugin-smali', type=Path)
     group.add_argument('--proportional-control', action='store_true')
     opt = args.parse_args()
     if not __debug__:
         raise SystemExit('assertions required')
-    if opt.capture:
+    if opt.capture is None and opt.plugin_smali is None and not opt.proportional_control:
+        # Legacy px anchors drift on all six height changes at every density pair.
+        assert matrix(True) == 6 * 9
+        assert matrix(False) == 0
+        print('NOT TESTED: no ROM code ran, only this file\'s own arithmetic; the volume position needs '
+              '--plugin-smali DIR (decoded plugin) or resolution_scaling/test/run.sh')
+    elif opt.capture is not None:
         try:
             capture(opt.capture)
         except (ValueError, OSError, subprocess.SubprocessError):
@@ -108,4 +114,4 @@ if __name__ == '__main__':
     else:
         if opt.plugin_smali:
             plugin(opt.plugin_smali)
-        raise SystemExit(matrix(bool(opt.plugin_smali)))
+        raise SystemExit(int(bool(matrix(bool(opt.plugin_smali)))))

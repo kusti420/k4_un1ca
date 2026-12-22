@@ -11,12 +11,10 @@
 
 .field public final synthetic f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-.field public final synthetic f$2:Lcom/android/systemupdater/Ota$Meta;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemupdater/DownloadService;Lcom/android/systemupdater/Ota$Transfer;Lcom/android/systemupdater/Ota$Meta;)V
-    .registers 4
+.method public synthetic constructor <init>(Lcom/android/systemupdater/DownloadService;Lcom/android/systemupdater/Ota$Transfer;)V
+    .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -25,24 +23,20 @@
 
     iput-object p2, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-    iput-object p3, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$2:Lcom/android/systemupdater/Ota$Meta;
-
     return-void
 .end method
 
 
 # virtual methods
 .method public final run()V
-    .registers 3
+    .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$0:Lcom/android/systemupdater/DownloadService;
 
-    iget-object v1, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$1:Lcom/android/systemupdater/Ota$Transfer;
+    iget-object p0, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-    iget-object p0, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda1;->f$2:Lcom/android/systemupdater/Ota$Meta;
-
-    invoke-virtual {v0, v1, p0}, Lcom/android/systemupdater/DownloadService;->lambda$run$0$com-android-systemupdater-DownloadService(Lcom/android/systemupdater/Ota$Transfer;Lcom/android/systemupdater/Ota$Meta;)V
+    invoke-virtual {v0, p0}, Lcom/android/systemupdater/DownloadService;->lambda$interrupted$0$com-android-systemupdater-DownloadService(Lcom/android/systemupdater/Ota$Transfer;)V
 
     return-void
 .end method

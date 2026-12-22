@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 146
+    .line 145
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-direct {p0}, Landroid/media/session/MediaController$Callback;-><init>()V
@@ -41,7 +41,7 @@
 .method static synthetic lambda$onMetadataChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
     .registers 1
 
-    .line 154
+    .line 153
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mpick(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
@@ -50,7 +50,7 @@
 .method static synthetic lambda$onPlaybackStateChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
     .registers 1
 
-    .line 149
+    .line 148
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mpick(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
@@ -59,7 +59,7 @@
 .method static synthetic lambda$onSessionDestroyed$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
     .registers 1
 
-    .line 159
+    .line 158
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
@@ -70,7 +70,7 @@
 .method public onMetadataChanged(Landroid/media/MediaMetadata;)V
     .registers 3
 
-    .line 154
+    .line 153
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1$$ExternalSyntheticLambda1;
@@ -79,14 +79,14 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 155
+    .line 154
     return-void
 .end method
 
 .method public onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V
     .registers 3
 
-    .line 149
+    .line 148
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1$$ExternalSyntheticLambda2;
@@ -95,14 +95,14 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 150
+    .line 149
     return-void
 .end method
 
 .method public onSessionDestroyed()V
     .registers 3
 
-    .line 159
+    .line 158
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$1$$ExternalSyntheticLambda0;
@@ -111,6 +111,6 @@
 
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 160
+    .line 159
     return-void
 .end method

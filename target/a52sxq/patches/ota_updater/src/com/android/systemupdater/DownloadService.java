@@ -36,7 +36,7 @@ public class DownloadService extends Service {
         volatile boolean running;
         volatile String phase = "";   // "download" | "verify"
         volatile long done, total;
-        volatile String error;
+        volatile Ota.Reason error; // null while idle, after a plain pause and after success
     }
     static final State state = new State();
     static Runnable listener;
@@ -55,6 +55,7 @@ public class DownloadService extends Service {
     private String lastProgressPhase;
 
     static void start(Context c, Ota.Meta accepted, boolean allowMetered) {
+        if (!Ota.systemUser()) return;
         c.startForegroundService(new Intent(c, DownloadService.class)
                 .putExtra("accepted", accepted.identity()).putExtra("allowMetered", allowMetered));
     }
@@ -77,8 +78,18 @@ public class DownloadService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         latestStartId = startId;
+        if (!Ota.systemUser()) {
+            // Only a transfer an older version left in this account can arrive here.
+            // Answer its foreground start, then drop it.
+            ensureChannel(this);
+            startForeground(NOTIF, progressNotification(0, 0, alert(this, "ota_alert_preparing")),
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
         if (intent != null && "cancel".equals(intent.getAction())) {
-            pause("Download paused.");
+            pause(null);
             return START_NOT_STICKY;
         }
         if (active == null) {
@@ -114,16 +125,16 @@ public class DownloadService extends Service {
 
     @Override
     public void onTimeout(int startId, int fgsType) {
-        pause("Download paused by the system time limit. Tap Download to resume.");
+        pause(Ota.Reason.TIME_LIMIT);
     }
 
     @Override
     public void onDestroy() {
-        if (active != null) pause("Download paused.");
+        if (active != null) pause(null);
         super.onDestroy();
     }
 
-    private void pause(String reason) {
+    private void pause(Ota.Reason reason) {
         if (active != null) active.pause();
         finish(reason);
     }
@@ -132,43 +143,36 @@ public class DownloadService extends Service {
         if (active != transfer) return;
         pendingRetry = null;
         if (getSystemService(ConnectivityManager.class).isActiveNetworkMetered()) {
-            finish("Check your connection and tap Download to resume.");
+            finish(Ota.Reason.METERED);
             return;
         }
         state.error = null;
         downloads.execute(() -> run(transfer, false));
     }
 
-    /** Only updater-authored advice can go verbatim into a notification. */
-    private static final class DownloadFailure extends Exception {
-        DownloadFailure(String message) { super(message); }
-    }
-
-    private void interrupted(Ota.Transfer transfer, String error, boolean transientFailure, boolean userFacing) {
+    private void interrupted(Ota.Transfer transfer, Exception cause, boolean transientFailure) {
         if (active != transfer) return;
+        // Socket errors name addresses, ports and hosts: log them, never show them.
+        android.util.Log.w("SystemUpdater", "Download stopped", cause);
+        Ota.Reason reason = cause instanceof Ota.Failure ? ((Ota.Failure) cause).reason
+                : transientFailure || cause instanceof javax.net.ssl.SSLException
+                        || cause instanceof java.net.ProtocolException ? Ota.Reason.NETWORK : Ota.Reason.OTHER;
         if (retried || !transientFailure) {
-            // Android socket errors can include the local address and port. Keep
-            // diagnostics in the activity, even if lock screen previews are enabled.
-            String text = userFacing ? error : transientFailure ? alert(this, "STR_DM_CONNECT_FAIL") : null;
-            finish(error, text);
+            finish(reason);
             return;
         }
         retried = true;
-        state.error = error;
+        state.error = reason;
         postNotification(NOTIF, progressNotification(state.done, state.total, alert(this, "ota_alert_retry")));
         pendingRetry = () -> resumeUnmetered(transfer);
         main.postDelayed(pendingRetry, 30_000);
     }
 
-    private void finish(String error) {
-        finish(error, error);
-    }
-
-    private void finish(String error, String notificationText) {
+    private void finish(Ota.Reason reason) {
         if (pendingRetry != null) main.removeCallbacks(pendingRetry);
         pendingRetry = null;
-        if (error != null && !error.startsWith("Download paused"))
-            postNotification(FAILURE, simple(alert(this, "ota_alert_stopped"), notificationText));
+        if (reason != null && reason.failed)
+            postNotification(FAILURE, simple(alert(this, "ota_alert_stopped"), reason.text(this)));
         // A legacy check ran before metadata arrived. Keep the comparison
         // hash when the transfer ends, without replacing an alert.
         if (active != null && active.deferredCheck) {
@@ -178,7 +182,7 @@ public class DownloadService extends Service {
         }
         inFlight = null;
         active = null;
-        state.error = error;
+        state.error = reason;
         state.running = false;
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf(latestStartId); // preserve a successor start still queued by the framework
@@ -196,19 +200,21 @@ public class DownloadService extends Service {
             transfer.check();
             // Check every fresh response, including retries and framework redelivery,
             // before touching the old package, requesting bytes or claiming this digest.
-            if (!m.identity().equals(transfer.accepted)) {
+            // Another variant was never acceptable: show what the server has, as for a replaced build.
+            if (!m.identity().equals(transfer.accepted) || !m.sameVariant()) {
                 main.post(() -> offer(transfer, m));
                 return;
             }
             transfer.downloadSha = m.sha256;
-            if (!m.newerThanRunning()) throw new DownloadFailure("No newer build on the server.");
+            if (!m.offerable()) throw new Ota.Failure("No newer build on the server.", Ota.Reason.REPLACED);
             if (Ota.readyFor(this, m)) {
                 main.post(() -> offer(transfer, m));
                 return;
             }
             // The process may have died after rename but before the preference write.
             // Recheck the file itself, never infer verification from size or part_sha.
-            if (Ota.ZIP.isFile() && Ota.ZIP.length() == m.size) {
+            // An unreadable file is another account's: publication renames over it.
+            if (Ota.ZIP.isFile() && Ota.ZIP.canRead() && Ota.ZIP.length() == m.size) {
                 String published = Ota.sha256(Ota.ZIP, (done, total) -> {
                     transfer.check();
                     progress(transfer, "verify", done, total);
@@ -228,11 +234,9 @@ public class DownloadService extends Service {
             });
             main.post(() -> verified(transfer, m, sha));
         } catch (Exception e) {
-            String error = e.getMessage() == null ? e.toString() : e.getMessage();
             boolean retry = e instanceof Ota.ServerFailure || e instanceof java.net.SocketException || e instanceof java.net.SocketTimeoutException
                     || e instanceof java.net.UnknownHostException || e instanceof java.io.EOFException;
-            boolean userFacing = e instanceof DownloadFailure || e instanceof Ota.ServerFailure;
-            main.post(() -> interrupted(transfer, error, retry, userFacing));
+            main.post(() -> interrupted(transfer, e, retry));
         } finally {
             if (wl.isHeld()) wl.release();
         }
@@ -257,7 +261,7 @@ public class DownloadService extends Service {
         if (active != transfer) return;
         if (!sha.equals(m.sha256)) {
             Ota.PART.delete();
-            finish("Checksum mismatch, the download was damaged. Try again.");
+            finish(Ota.Reason.DAMAGED);
             return;
         }
         publish(m, true);
@@ -269,17 +273,19 @@ public class DownloadService extends Service {
     }
 
     private void publish(Ota.Meta m, boolean replace) {
-        String error = null;
+        Ota.Reason error = null;
         synchronized (Ota.class) {
             // Recovery installs a fixed path. Protect both its bytes and its receipt,
             // including when rechecking an existing ZIP after process death.
             if (recoveryPending()) {
-                error = "Another recovery operation is already queued.";
+                error = Ota.Reason.QUEUED;
             } else if (replace && !Ota.prefs(this).edit().remove("verified_sha").remove("verified_version").commit()) {
                 // A crash must not leave the previous digest attached to new bytes.
-                error = "Could not save update state.";
+                android.util.Log.w("SystemUpdater", "Could not save update state.", null);
+                error = Ota.Reason.OTHER;
             } else if (replace && !Ota.PART.renameTo(Ota.ZIP)) {
-                error = "Could not finalize the download.";
+                android.util.Log.w("SystemUpdater", "Could not finalize the download.", null);
+                error = Ota.Reason.OTHER;
             } else {
                 Ota.prefs(this).edit().putString("verified_sha", m.sha256)
                         .putString("verified_version", m.version).apply();
@@ -319,7 +325,11 @@ public class DownloadService extends Service {
     private void replaceConflict(InputStream in, java.io.RandomAccessFile saved, long matched,
             byte[] incoming, int count, Ota.Meta m, Ota.Transfer transfer) throws Exception {
         if (Ota.DIR.getUsableSpace() < m.size + (512L << 20))
-            throw new DownloadFailure("Not enough space to replace conflicting update. Free storage and retry.");
+            {
+            long needed = m.size + (512L << 20), free = Ota.DIR.getUsableSpace();
+            throw new Ota.Failure("Not enough space to replace conflicting update.",
+                    Ota.Reason.space(ceilMiB(Math.max(1, needed - free)), ceilMiB(needed), free >> 20));
+        }
         java.io.File stage = new java.io.File(Ota.DIR, "update.zip.replay");
         try {
             java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
@@ -338,7 +348,7 @@ public class DownloadService extends Service {
                 for (long done = matched + count, last = done; done < m.size; ) {
                     transfer.check();
                     int n = in.read(buf, 0, (int) Math.min(buf.length, m.size - done));
-                    if (n <= 0) throw new java.io.EOFException("Connection lost. Tap Download to resume.");
+                    if (n <= 0) throw new java.io.EOFException("Connection lost.");
                     stream.write(buf, 0, n);
                     done += n;
                     if (done - last > (4 << 20)) { last = done; progress(transfer, "download", done, m.size); }
@@ -353,11 +363,11 @@ public class DownloadService extends Service {
                 hex.append(Character.forDigit(value & 15, 16));
             }
             if (!m.sha256.equals(hex.toString()))
-                throw new DownloadFailure("Checksum mismatch. Tap Download to retry.");
+                throw new Ota.Failure("Checksum mismatch.", Ota.Reason.DAMAGED);
             // Serialize only the rename with Transfer.pause(), never the digest or sync.
             synchronized (transfer) {
                 transfer.check();
-                if (!stage.renameTo(Ota.PART)) throw new DownloadFailure("Could not replace partial download.");
+                if (!stage.renameTo(Ota.PART)) throw new Ota.Failure("Could not replace partial download.", Ota.Reason.OTHER);
             }
         } finally {
             stage.delete();
@@ -373,7 +383,7 @@ public class DownloadService extends Service {
     private void download(Ota.Meta m, Ota.Transfer transfer, boolean allowMetered) throws Exception {
         // The serialized writer may have been killed during a conflicting replay.
         java.io.File stale = new java.io.File(Ota.DIR, "update.zip.replay");
-        if (stale.exists() && !stale.delete()) throw new DownloadFailure("Could not clear interrupted update.");
+        if (stale.exists() && !stale.delete()) throw new Ota.Failure("Could not clear interrupted update.", Ota.Reason.OTHER);
         long have = Ota.reusableBytes(this, m);
         if (have == 0) java.nio.file.Files.deleteIfExists(Ota.PART.toPath());
         Ota.prefs(this).edit().putString("part_sha", m.sha256)
@@ -387,7 +397,7 @@ public class DownloadService extends Service {
             network = cm.getActiveNetwork();
             NetworkCapabilities caps = network == null ? null : cm.getNetworkCapabilities(network);
             if (caps == null || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
-                throw new DownloadFailure("Check your connection and tap Download to resume.");
+                throw new Ota.Failure("Metered or unknown network.", Ota.Reason.METERED);
         }
         long free = Ota.DIR.getUsableSpace();
         long neededBytes = (m.size - have) + (512L << 20);
@@ -403,8 +413,8 @@ public class DownloadService extends Service {
             }
         }
         if (free < neededBytes)
-            throw new DownloadFailure(alert(this, "ota_alert_space",
-                    ceilMiB(neededBytes - free), ceilMiB(neededBytes), free >> 20));
+            throw new Ota.Failure("Not enough space.",
+                    Ota.Reason.space(ceilMiB(neededBytes - free), ceilMiB(neededBytes), free >> 20));
         HttpURLConnection h = transfer.open(m.url(), network);
         h.setConnectTimeout(20000);
         h.setReadTimeout(60000);
@@ -413,23 +423,23 @@ public class DownloadService extends Service {
             int code = h.getResponseCode();
             transfer.check();
             if (code >= 500 && code < 600) throw new Ota.ServerFailure(code);
-            if (code == 404) throw new DownloadFailure("The build was replaced on the server. Check again.");
+            if (code == 404) throw new Ota.Failure("The build was replaced on the server. Check again.", Ota.Reason.REPLACED);
             // Reject a known short response before truncating or appending to the partial ZIP.
             if (code == 200 || code == 206) {
                 long length = h.getContentLengthLong();
                 long needed = code == 206 ? m.size - have : m.size;
                 if (length >= 0 && length < needed)
-                    throw new DownloadFailure("Incomplete server response. Tap Download to retry.");
+                    throw new Ota.Failure("Incomplete server response.", Ota.Reason.NETWORK);
             }
             boolean replay = code == 200 && have > 0;
             if (replay) { have = 0; }
-            else if (code != 200 && code != 206) throw new DownloadFailure("Server answered " + code + ".");
+            else if (code != 200 && code != 206) throw new Ota.Failure("Server answered " + code + ".", Ota.Reason.NETWORK);
             // Only append a response that covers the requested suffix of this build.
             if (code == 206) {
                 String range = h.getHeaderField("Content-Range");
                 String expected = "bytes " + have + "-" + (m.size - 1) + "/" + m.size;
                 if (have == 0 || range == null || !expected.equalsIgnoreCase(range.trim()))
-                    throw new DownloadFailure("Unexpected download range. Tap Download to retry.");
+                    throw new Ota.Failure("Unexpected download range.", Ota.Reason.NETWORK);
             }
             transfer.check(); // Header lookup can finish after cancellation.
             try (InputStream in = h.getInputStream(); java.io.RandomAccessFile out = openPartial(transfer)) {
@@ -441,7 +451,7 @@ public class DownloadService extends Service {
                     while (have < prefix) {
                         transfer.check();
                         int n = in.read(b, 0, (int) Math.min(b.length, prefix - have));
-                        if (n <= 0) throw new java.io.EOFException("Connection lost. Tap Download to resume.");
+                        if (n <= 0) throw new java.io.EOFException("Connection lost.");
                         // A pending prefix read can finish after pause. Do not start a replacement or another read.
                         transfer.check();
                         out.readFully(saved, 0, n);
@@ -468,7 +478,7 @@ public class DownloadService extends Service {
                 }
                 transfer.check();
                 out.getFD().sync();
-                if (done != m.size) throw new java.io.EOFException("Connection lost. Tap Download to resume.");
+                if (done != m.size) throw new java.io.EOFException("Connection lost.");
             }
         } finally {
             transfer.close(h);

@@ -1,6 +1,9 @@
 """Offline regression for wrapper-backed dex verification results."""
 from concurrent.futures import ThreadPoolExecutor
 import os
+import sys
+import subprocess
+import json
 from threading import Barrier
 from pathlib import Path
 import tempfile
@@ -88,6 +91,138 @@ def check(root):
             print("PASS", package.name)
 
 
+def check_old_results_dropped(root):
+    """What version 1 cached came from runs that logged nowhere: it must be verified again."""
+    jar = root / "old-cache.jar"
+    with zipfile.ZipFile(jar, "w") as archive:
+        archive.writestr("classes.dex", b"fixture")
+    job = {"device": "/system/app.jar", "mode": "app", "host": str(jar), "files": [], "args": []}
+    runner = Runner("/bin/true", str(root / "old-cache"), 1)
+    try:
+        with patch("verify_dex.CACHE_VERSION", "1"):
+            (Path(runner.cache_dir) / (runner.key(job) + ".json")).write_text('{"failures": [], "rc": 0, "seconds": 1}')
+        assert not runner.run(job)["cached"], "a result of the blind version was reused"
+        print("PASS old results dropped")
+    finally:
+        runner.cleanup()
+
+
+def check_log_reaches_us(root):
+    """ART under qemu logs to logd, which is not there: it must be told to use stderr, and silence must not pass."""
+    android = root / "android-dex2oat"
+    android.write_text("""#!/bin/sh
+case "$*" in *-Xuse-stderr-logger*)
+    for c in VerifyDexCanary Broken; do
+        echo "01-01 00:00:00.000 1 1 W dex2oat64: method_verifier.cc:1 Verification error in void $c.f()"
+    done ;;
+esac
+""")
+    silent = root / "silent-dex2oat"
+    silent.write_text("#!/bin/sh\nexit 0\n")
+    broken = root / "broken-dex2oat"
+    broken.write_text("#!/bin/sh\necho nope\nexit 1\n")
+    for tool in (android, silent, broken):
+        tool.chmod(0o755)
+    jar = root / "app.jar"
+    with zipfile.ZipFile(jar, "w") as archive:
+        archive.writestr("classes.dex", b"fixture")
+    job = {"device": "/system/app.jar", "mode": "app", "host": str(jar), "files": [], "args": []}
+
+    class Tree:
+        def bcp_args(self):
+            return [], []
+
+    for tool, seen, blind in ((android, 2, None), (silent, 0, "reported nothing"), (broken, 0, "dex2oat failed")):
+        runner = Runner(str(tool), str(root / (tool.name + "-cache")), 1)
+        try:
+            assert len(runner.run(job)["failures"]) == seen, tool.name
+            why = runner.blind(Tree())
+            assert why is None if blind is None else blind in (why or ""), (tool.name, why)
+            print("PASS", tool.name)
+        finally:
+            runner.cleanup()
+
+
+# Faults planted the way a patch would plant them. True: ART rejects the class. False: ART accepts it by design.
+GC = "invoke-static {}, Ljava/lang/System;->gc()V"
+LEN = "invoke-virtual {p0}, Ljava/lang/String;->length()I"
+CATCH = ".catch Ljava/lang/Exception; {:s .. :e} :h"
+PLANTED = {
+    "Clean": (False, [LEN, "move-result v0", GC, "return-void"]),
+    "InvokeBeforeMoveResult": (True, [LEN, GC, "move-result v0", "return-void"]),
+    "MoveResultAfterNoInvoke": (True, ["const/4 v0, 0x0", "move-result v1", "return-void"]),
+    "UndefinedRegister": (True, ["invoke-virtual {v0}, Ljava/lang/String;->length()I", "return-void"]),
+    "WrongTypeRegister": (True, ["const/4 v0, 0x1", "invoke-virtual {v0}, Ljava/lang/String;->length()I",
+                                 "return-void"]),
+    "WrongArgumentCount": (True, ["invoke-static {p0, p0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+                                  "return-void"]),
+    "FallsOffEnd": (True, [GC]),
+    "InvokeBeforeMoveResultInTry": (True, [":s", LEN, GC, "move-result v0", ":e", CATCH, "return-void",
+                                           ":h", "move-exception v0", "return-void"]),
+    "CallBeforeMoveException": (True, [":s", LEN, ":e", CATCH, "return-void",
+                                       ":h", GC, "move-exception v0", "return-void"]),
+    "WrongArgumentClass": (True, ["invoke-static {p0, p0, p0}, Ljava/io/File;->createTempFile("
+                                  "Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;",
+                                  "return-void"]),
+    "WrongReceiver": (True, ["invoke-virtual {p0}, Ljava/lang/Thread;->start()V", "return-void"]),
+    "WrongUnknownReceiver": (True, ["invoke-virtual {p0}, Lno/such/Cls;->x()V", "return-void"]),
+    "ThisUsedBeforeSuper": (True, ["invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I",
+                                   "invoke-direct {p0}, Ljava/lang/Object;-><init>()V", "return-void"]),
+    "StaticCallBeforeSuper": (False, [GC, "invoke-direct {p0}, Ljava/lang/Object;-><init>()V", "return-void"]),
+    "CodeAfterReturn": (False, ["return-void", GC, "return-void"]),
+    "ExtraCallInTry": (False, [":s", LEN, GC, ":e", CATCH, "return-void",
+                               ":h", "move-exception v0", "return-void"]),
+    "StaticCallOfInstanceMethod": (False, ["invoke-static {}, LStaticCallOfInstanceMethod;->inst()V", "return-void"]),
+    "VirtualCallOfStaticMethod": (False, ["const/4 v0, 0x0",
+                                          "invoke-virtual {v0}, LVirtualCallOfStaticMethod;->stat()V", "return-void"]),
+    "MissingMethod": (False, ["invoke-static {}, Ljava/lang/System;->noSuchMethod()V", "return-void"]),
+}
+
+
+def check_planted(root, rom, apktool_jar):
+    """The whole tool with the ROM's own ART: arguments <work dir> <apktool.jar>."""
+    sources = []
+    for name, (_, body) in PLANTED.items():
+        head = "constructor <init>()V" if "Super" in name else "static f(Ljava/lang/String;)V"
+        extra = "".join(".method public %s()V\n.locals 0\nreturn-void\n.end method\n" % m for m in ("inst", "static stat"))
+        source = root / (name + ".smali")
+        source.write_text(".class public L%s;\n.super Ljava/lang/Object;\n%s.method public %s\n.locals %d\n%s\n"
+                          ".end method\n" % (name, extra, head, 0 if "Super" in name else 2, "\n".join(body)))
+        sources.append(str(source))
+
+    def verify(label, files):
+        jar = root / (label + ".jar")
+        subprocess.run(["java", "-cp", apktool_jar, "com.android.tools.smali.smali.Main", "a", "-o",
+                        str(root / "classes.dex")] + files, check=True)
+        with zipfile.ZipFile(jar, "w") as archive:
+            archive.write(root / "classes.dex", "classes.dex")
+        report = root / (label + ".json")
+        here = Path(__file__).parent
+        result = subprocess.run(
+            [sys.executable, str(here / "verify_dex.py"), "--dex2oat", str(here / "art_dex2oat64"), "--rom", rom,
+             "--cache", str(root / "planted-cache"), "--report", str(report),
+             "--target", "%s=/system/framework/%s.jar" % (jar, label)],
+            env=dict(os.environ, WORK_DIR=rom, TMP_DIR=str(root),
+                     PATH=os.path.dirname(apktool_jar) + os.pathsep + os.environ["PATH"]), capture_output=True, text=True)
+        assert report.is_file(), result.stdout + result.stderr
+        failed = {f["method"].split()[1].split(".")[0] for f in json.loads(report.read_text())[0]["new"]}
+        return result.returncode, failed
+
+    assert verify("control", [sources[list(PLANTED).index("Clean")]]) == (0, set())
+    print("PASS clean control")
+    code, failed = verify("planted", sources)
+    expected = {name for name, (rejected, _) in PLANTED.items() if rejected}
+    assert code == 1 and failed == expected, "exit %d, missed %s, unexpected %s" % (
+        code, sorted(expected - failed), sorted(failed - expected))
+    print("PASS %d planted faults rejected" % len(expected))
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
         check(Path(work))
+        check_old_results_dropped(Path(work))
+        check_log_reaches_us(Path(work))
+        if len(sys.argv) == 3:
+            check_planted(Path(work), os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]))
+        else:
+            print("SKIPPED PART planted faults: give <work dir> <apktool.jar>")

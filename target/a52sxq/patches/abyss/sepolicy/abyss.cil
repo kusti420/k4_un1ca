@@ -158,7 +158,9 @@
 ; vendor rc; the socket object is hal_wifi_supplicant_default, reached through its attribute)
 (allow abyssd self (packet_socket (read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
 (allow abyssd wpa_socket (sock_file (write)))
+; neverallow exception (reviewed): abyssd drives wpa_supplicant over its control socket, replies come back the same way
 (allow abyssd hal_wifi_supplicant_server (unix_dgram_socket (sendto)))
+; neverallow exception (reviewed): the replies of that control socket
 (allow hal_wifi_supplicant_server abyssd (unix_dgram_socket (sendto)))
 ; mobile data: QMI over QRTR, RTM_GETLINK, rmnet statistics
 (allow abyssd self (qipcrtr_socket (read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
@@ -179,6 +181,7 @@
 (allow abyssd abyss_net (unix_stream_socket (connectto)))
 (allow abyss_net servicemanager (binder (call transfer)))
 (allow servicemanager abyss_net (binder (call transfer)))
+; neverallow exception (reviewed): the recovery network helper asks netd over binder to set the network up
 (allow abyss_net netd_service (service_manager (find)))
 (allow abyss_net netd (binder (call transfer)))
 (allow netd abyss_net (binder (transfer)))

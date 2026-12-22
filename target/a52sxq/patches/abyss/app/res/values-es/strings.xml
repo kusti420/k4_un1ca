@@ -16,6 +16,7 @@
     <string name="enter">Entrar en Abyss</string>
     <string name="going">Apagando la pantalla…</string>
     <string name="not_installed">Abyss está desactivado. Actívalo primero en Ajustes › Ajustes de K4_UN1CA › Abyss.</string>
+    <string name="open_k4_settings">Abrir Ajustes de K4_UN1CA</string>
     <string name="busy">Abyss está ocupado (%1$s). Inténtalo de nuevo en un momento.</string>
     <string name="failed">No se ha podido iniciar Abyss.</string>
     <string name="not_owner">Solo el propietario del teléfono puede iniciar Abyss. Los demás usuarios e invitados no pueden hacerlo.</string>

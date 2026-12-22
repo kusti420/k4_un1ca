@@ -35,11 +35,11 @@ with tempfile.TemporaryDirectory() as tmp:
         for resumed in (False,True):
             allowed=resumed and b is not None and b.get(a+'tag')=='k4_supported'
             assert allowed==(resumed and b is buttons[0])
-    locales={'values','values-tr','values-ja','values-ar','values-de','values-ru','values-es'}
+    locales={'values','values-tr','values-ja','values-ar','values-de','values-ru','values-es','values-fr'}
     assert {x.parent.name for x in (d/'res').glob('values*/a52sxq_reset.xml')}==locales
     for loc in locales:
         strings={x.get('name'):x.text for x in ET.parse(d/'res'/loc/'a52sxq_reset.xml').getroot()}
         assert set(strings)=={'k4_reset_'+k for k in ('title','unknown','stop','help','twrp','fox')}
         for k in ('twrp','fox'):
             assert 'Format Data' in strings['k4_reset_'+k] and 'yes' in strings['k4_reset_'+k]
-    print('PASS final click, lifecycle, 10 choice controls, 7 locales')
+    print('PASS final click, lifecycle, 10 choice controls, 8 locales')

@@ -7,8 +7,8 @@
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;,
-        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Restylable;
     }
 .end annotation
@@ -215,22 +215,6 @@
     move-result-object p0
 
     return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$smopenPowerMenu(Landroid/view/View;)V
-    .registers 1
-
-    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->openPowerMenu(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method static bridge synthetic -$$Nest$smopenSettings(Landroid/view/View;)V
-    .registers 1
-
-    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->openSettings(Landroid/view/View;)V
-
-    return-void
 .end method
 
 .method static bridge synthetic -$$Nest$smstring(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -441,9 +425,9 @@
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->addView(Landroid/view/View;)V
 
     .line 197
-    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda7;
+    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda11;
 
-    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
+    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -477,7 +461,7 @@
         }
     .end annotation
 
-    .line 666
+    .line 701
     const/4 v0, 0x0
 
     invoke-static {}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->loader()Ljava/lang/ClassLoader;
@@ -494,7 +478,7 @@
 .method private static collapseFallback(Landroid/content/Context;)V
     .registers 5
 
-    .line 806
+    .line 841
     const-string v0, "collapsePanels"
 
     :try_start_2
@@ -504,7 +488,7 @@
 
     move-result-object p0
 
-    .line 807
+    .line 842
     if-eqz p0, :cond_1a
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -525,20 +509,20 @@
     :try_end_1a
     .catchall {:try_start_2 .. :try_end_1a} :catchall_1b
 
-    .line 810
+    .line 845
     :cond_1a
     goto :goto_21
 
-    .line 808
+    .line 843
     :catchall_1b
     move-exception p0
 
-    .line 809
+    .line 844
     const-string v1, "ShoalQs"
 
     invoke-static {v1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 811
+    .line 846
     :goto_21
     return-void
 .end method
@@ -634,34 +618,140 @@
     return-object p0
 .end method
 
-.method static createFooter(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;I)Landroid/view/View;
-    .registers 4
+.method static createFooter(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;ILandroid/view/View;Landroid/view/View;Landroid/view/View;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
+    .registers 15
 
-    .line 532
-    :try_start_0
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
-
-    invoke-direct {v0, p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;I)V
-    :try_end_5
-    .catchall {:try_start_0 .. :try_end_5} :catchall_6
-
-    return-object v0
+    .line 531
+    nop
 
     .line 533
-    :catchall_6
-    move-exception p0
+    const/4 v7, 0x0
+
+    :try_start_2
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    const-string v4, "ic_settings"
+
+    const-string v0, "accessibility_quick_settings_settings"
+
+    const-string v3, "Settings"
 
     .line 534
-    const-string p1, "ShoalQs"
+    invoke-static {p0, v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->string(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const-string p2, "footer failed, panel without Settings / Power"
+    move-result-object v6
 
-    invoke-static {p1, p2, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const v5, 0x1080049
+
+    move-object v2, p0
+
+    move-object v3, p1
+
+    invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/String;ILjava/lang/String;)V
+    :try_end_16
+    .catchall {:try_start_2 .. :try_end_16} :catchall_44
+
+    move-object v8, v1
 
     .line 535
-    const/4 p0, 0x0
+    :try_start_17
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda6;
 
-    return-object p0
+    invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda6;-><init>()V
+
+    invoke-virtual {v8, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 536
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;
+
+    const-string v4, "ic_qs_footer_power"
+
+    const-string v0, "accessibility_quick_settings_power_menu"
+
+    const-string v3, "Power menu"
+
+    .line 537
+    invoke-static {p0, v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->string(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    const v5, 0x1080030
+
+    move-object v2, p0
+
+    move-object v3, p1
+
+    invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/String;ILjava/lang/String;)V
+    :try_end_33
+    .catchall {:try_start_17 .. :try_end_33} :catchall_40
+
+    .line 538
+    :try_start_33
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda7;
+
+    invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda7;-><init>()V
+
+    invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :try_end_3b
+    .catchall {:try_start_33 .. :try_end_3b} :catchall_3e
+
+    .line 541
+    move-object v6, v8
+
+    move-object v7, v1
+
+    goto :goto_4f
+
+    .line 539
+    :catchall_3e
+    move-exception v0
+
+    goto :goto_42
+
+    :catchall_40
+    move-exception v0
+
+    move-object v1, v7
+
+    :goto_42
+    move-object v7, v8
+
+    goto :goto_46
+
+    :catchall_44
+    move-exception v0
+
+    move-object v1, v7
+
+    .line 540
+    :goto_46
+    const-string v2, "ShoalQs"
+
+    const-string v3, "footer failed, panel without Settings / Power"
+
+    invoke-static {v2, v3, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    move-object v6, v7
+
+    move-object v7, v1
+
+    .line 542
+    :goto_4f
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
+
+    move-object v1, p0
+
+    move v2, p2
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    move-object v5, p5
+
+    invoke-direct/range {v0 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;-><init>(Landroid/content/Context;ILandroid/view/View;Landroid/view/View;Landroid/view/View;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RoundButton;)V
+
+    return-object v0
 .end method
 
 .method private static dep(Ljava/lang/Class;)Ljava/lang/Object;
@@ -675,10 +765,10 @@
         }
     .end annotation
 
-    .line 671
+    .line 706
     sget-object v0, Lcom/android/systemui/Dependency;->sDependency:Lcom/android/systemui/Dependency;
 
-    .line 672
+    .line 707
     if-eqz v0, :cond_9
 
     invoke-virtual {v0, p0}, Lcom/android/systemui/Dependency;->getDependencyInner(Ljava/lang/Object;)Ljava/lang/Object;
@@ -772,10 +862,10 @@
 .method private static icon(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
     .registers 8
 
-    .line 814
+    .line 849
     const-string v0, "ShoalQs"
 
-    .line 816
+    .line 851
     const/4 v1, 0x0
 
     :try_start_3
@@ -793,7 +883,7 @@
 
     move-result v2
 
-    .line 817
+    .line 852
     if-eqz v2, :cond_18
 
     invoke-virtual {p0, v2}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
@@ -807,15 +897,15 @@
     :cond_18
     move-object v2, v1
 
-    .line 820
+    .line 855
     :goto_19
     goto :goto_32
 
-    .line 818
+    .line 853
     :catchall_1a
     move-exception v2
 
-    .line 819
+    .line 854
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -838,13 +928,13 @@
 
     move-object v2, v1
 
-    .line 821
+    .line 856
     :goto_32
     if-nez v2, :cond_52
 
     if-eqz p2, :cond_52
 
-    .line 823
+    .line 858
     :try_start_36
     invoke-virtual {p0, p2}, Landroid/content/Context;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
@@ -852,14 +942,14 @@
     :try_end_3a
     .catchall {:try_start_36 .. :try_end_3a} :catchall_3b
 
-    .line 826
+    .line 861
     goto :goto_52
 
-    .line 824
+    .line 859
     :catchall_3b
     move-exception p0
 
-    .line 825
+    .line 860
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -880,7 +970,7 @@
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 828
+    .line 863
     :cond_52
     :goto_52
     if-eqz v2, :cond_58
@@ -893,10 +983,58 @@
     return-object v1
 .end method
 
+.method static synthetic lambda$createFooter$0(Landroid/view/View;)V
+    .registers 2
+
+    .line 535
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda3;
+
+    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda3;-><init>(Landroid/view/View;)V
+
+    const-string p0, "settings"
+
+    invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->guarded(Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$createFooter$1(Landroid/view/View;)V
+    .registers 1
+
+    .line 535
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->openSettings(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$createFooter$2(Landroid/view/View;)V
+    .registers 2
+
+    .line 538
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda4;
+
+    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda4;-><init>(Landroid/view/View;)V
+
+    const-string p0, "power"
+
+    invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->guarded(Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method static synthetic lambda$createFooter$3(Landroid/view/View;)V
+    .registers 1
+
+    .line 538
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->openPowerMenu(Landroid/view/View;)V
+
+    return-void
+.end method
+
 .method private static loader()Ljava/lang/ClassLoader;
     .registers 1
 
-    .line 662
+    .line 697
     const-class v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
@@ -1010,7 +1148,7 @@
 .method private static openPowerMenu(Landroid/view/View;)V
     .registers 8
 
-    .line 748
+    .line 783
     const-string p0, "GLOBALACTIONS_BLUR"
 
     const-string v0, "handleShowGlobalActionsMenu"
@@ -1023,7 +1161,7 @@
 
     invoke-static {v3, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 750
+    .line 785
     :try_start_d
     const-string v2, "com.android.systemui.globalactions.presentation.view.SamsungGlobalActionsDialog"
 
@@ -1037,19 +1175,19 @@
     :try_end_17
     .catchall {:try_start_d .. :try_end_17} :catchall_18
 
-    .line 753
+    .line 788
     goto :goto_1e
 
-    .line 751
+    .line 786
     :catchall_18
     move-exception v2
 
-    .line 752
+    .line 787
     const-string v4, "SamsungGlobalActionsDialog init"
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 755
+    .line 790
     :goto_1e
     const/4 v2, 0x0
 
@@ -1060,12 +1198,12 @@
 
     move-result-object v4
 
-    .line 756
+    .line 791
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->dep(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v5
 
-    .line 757
+    .line 792
     if-eqz v5, :cond_36
 
     new-array v6, v2, [Ljava/lang/Class;
@@ -1080,25 +1218,25 @@
     :try_end_36
     .catchall {:try_start_1f .. :try_end_36} :catchall_37
 
-    .line 760
+    .line 795
     :cond_36
     goto :goto_3b
 
-    .line 758
+    .line 793
     :catchall_37
     move-exception v4
 
-    .line 759
+    .line 794
     invoke-static {v3, v1, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 761
+    .line 796
     :goto_3b
     nop
 
-    .line 762
+    .line 797
     nop
 
-    .line 764
+    .line 799
     const/4 v1, 0x0
 
     :try_start_3e
@@ -1110,7 +1248,7 @@
     :try_end_44
     .catchall {:try_start_3e .. :try_end_44} :catchall_4b
 
-    .line 765
+    .line 800
     :try_start_44
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->dep(Ljava/lang/Class;)Ljava/lang/Object;
 
@@ -1118,10 +1256,10 @@
     :try_end_48
     .catchall {:try_start_44 .. :try_end_48} :catchall_49
 
-    .line 768
+    .line 803
     goto :goto_53
 
-    .line 766
+    .line 801
     :catchall_49
     move-exception v5
 
@@ -1132,7 +1270,7 @@
 
     move-object v4, v1
 
-    .line 767
+    .line 802
     :goto_4d
     const-string v6, "GlobalActionsComponent"
 
@@ -1140,7 +1278,7 @@
 
     move-object v5, v1
 
-    .line 769
+    .line 804
     :goto_53
     if-eqz v4, :cond_fe
 
@@ -1148,7 +1286,7 @@
 
     goto/16 :goto_fe
 
-    .line 774
+    .line 809
     :cond_59
     :try_start_59
     sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -1175,13 +1313,13 @@
     :try_end_6f
     .catchall {:try_start_59 .. :try_end_6f} :catchall_f9
 
-    .line 778
+    .line 813
     nop
 
-    .line 779
+    .line 814
     nop
 
-    .line 781
+    .line 816
     :try_start_71
     const-string v0, "com.android.systemui.BasicRune"
 
@@ -1199,25 +1337,25 @@
     :try_end_7f
     .catchall {:try_start_71 .. :try_end_7f} :catchall_80
 
-    .line 784
+    .line 819
     goto :goto_85
 
-    .line 782
+    .line 817
     :catchall_80
     move-exception v0
 
-    .line 783
+    .line 818
     invoke-static {v3, p0, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     move p0, v2
 
-    .line 785
+    .line 820
     :goto_85
     if-nez p0, :cond_88
 
     return-void
 
-    .line 787
+    .line 822
     :cond_88
     :try_start_88
     const-string p0, "com.android.systemui.plugins.statusbar.StatusBarStateController"
@@ -1226,12 +1364,12 @@
 
     move-result-object p0
 
-    .line 788
+    .line 823
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->dep(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 789
+    .line 824
     if-eqz v0, :cond_a9
 
     const-string v1, "getState"
@@ -1259,11 +1397,11 @@
     :cond_a9
     move p0, v2
 
-    .line 790
+    .line 825
     :goto_aa
     if-eqz p0, :cond_da
 
-    .line 791
+    .line 826
     const-string p0, "com.android.systemui.statusbar.phone.CentralSurfaces"
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
@@ -1274,7 +1412,7 @@
 
     move-result-object p0
 
-    .line 792
+    .line 827
     const-string v0, "com.android.systemui.statusbar.phone.CentralSurfacesImpl"
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
@@ -1291,7 +1429,7 @@
 
     move-result-object p0
 
-    .line 793
+    .line 828
     const-string v0, "com.android.systemui.shade.ShadeViewController"
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
@@ -1310,10 +1448,10 @@
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 794
+    .line 829
     goto :goto_f1
 
-    .line 795
+    .line 830
     :cond_da
     const-string p0, "com.android.systemui.shade.ShadeController"
 
@@ -1321,7 +1459,7 @@
 
     move-result-object p0
 
-    .line 796
+    .line 831
     const-string v0, "animateCollapseShadeForcedDelayed"
 
     new-array v1, v2, [Ljava/lang/Class;
@@ -1340,55 +1478,55 @@
     :try_end_f1
     .catchall {:try_start_88 .. :try_end_f1} :catchall_f2
 
-    .line 800
+    .line 835
     :goto_f1
     goto :goto_f8
 
-    .line 798
+    .line 833
     :catchall_f2
     move-exception p0
 
-    .line 799
+    .line 834
     const-string v0, "power menu collapse"
 
     invoke-static {v3, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 801
+    .line 836
     :goto_f8
     return-void
 
-    .line 775
+    .line 810
     :catchall_f9
     move-exception p0
 
-    .line 776
+    .line 811
     invoke-static {v3, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 777
+    .line 812
     return-void
 
-    .line 770
+    .line 805
     :cond_fe
     :goto_fe
     const-string p0, "no GlobalActionsComponent: power menu unavailable"
 
     invoke-static {v3, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 771
+    .line 806
     return-void
 .end method
 
 .method private static openSettings(Landroid/view/View;)V
     .registers 4
 
-    .line 736
+    .line 771
     const-string v0, "ShoalQs"
 
     const-string v1, "footer: settings"
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 737
+    .line 772
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.settings.SETTINGS"
@@ -1401,7 +1539,7 @@
 
     move-result-object v0
 
-    .line 738
+    .line 773
     const/4 v1, 0x0
 
     const-string v2, "footer settings"
@@ -1414,7 +1552,7 @@
 
     invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->startDismissingKeyguard(Landroid/view/View;Landroid/content/Intent;)V
 
-    .line 739
+    .line 774
     :cond_20
     return-void
 .end method
@@ -1427,14 +1565,14 @@
         }
     .end annotation
 
-    .line 703
+    .line 738
     move-object/from16 v1, p2
 
     invoke-static/range {p1 .. p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeaderWeather;->launchIntent(Landroid/content/Context;)Landroid/content/Intent;
 
     move-result-object v2
 
-    .line 704
+    .line 739
     const-class v0, Landroid/os/UserHandle;
 
     sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -1469,7 +1607,7 @@
 
     check-cast v10, Landroid/os/UserHandle;
 
-    .line 706
+    .line 741
     :try_start_26
     const-string v0, "com.android.systemui.plugins.ActivityStarter"
 
@@ -1477,32 +1615,32 @@
 
     move-result-object v0
 
-    .line 707
+    .line 742
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->dep(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v12
 
-    .line 708
+    .line 743
     if-eqz v12, :cond_9d
 
-    .line 710
+    .line 745
     invoke-static {}, Landroid/app/ActivityOptions;->makeBasic()Landroid/app/ActivityOptions;
 
     move-result-object v11
 
-    .line 711
+    .line 746
     const/4 v3, 0x0
 
     invoke-virtual {v11, v3}, Landroid/app/ActivityOptions;->setLaunchDisplayId(I)Landroid/app/ActivityOptions;
 
-    .line 712
+    .line 747
     const-string v4, "com.android.systemui.plugins.ActivityStartOptions"
 
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v13
 
-    .line 713
+    .line 748
     const-class v14, Landroid/content/Intent;
 
     sget-object v15, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
@@ -1511,7 +1649,7 @@
 
     const-string v4, "com.android.systemui.plugins.ActivityStarter$Callback"
 
-    .line 714
+    .line 749
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v17
@@ -1536,12 +1674,12 @@
 
     move-result-object v4
 
-    .line 713
+    .line 748
     invoke-virtual {v13, v4}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v14
 
-    .line 716
+    .line 751
     const/4 v4, 0x1
 
     move v5, v3
@@ -1576,7 +1714,7 @@
 
     move-result-object v3
 
-    .line 717
+    .line 752
     const-string v4, "startActivityDismissingKeyguard"
 
     filled-new-array {v13}, [Ljava/lang/Class;
@@ -1587,7 +1725,7 @@
 
     move-result-object v0
 
-    .line 718
+    .line 753
     invoke-static/range {p0 .. p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
     move-result-object v4
@@ -1606,26 +1744,26 @@
     :try_end_9c
     .catchall {:try_start_26 .. :try_end_9c} :catchall_9e
 
-    .line 719
+    .line 754
     :cond_9c
     return-void
 
-    .line 723
+    .line 758
     :cond_9d
     goto :goto_a6
 
-    .line 721
+    .line 756
     :catchall_9e
     move-exception v0
 
-    .line 722
+    .line 757
     const-string v3, "ShoalQs"
 
     const-string v4, "weather: ActivityStarter path failed"
 
     invoke-static {v3, v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 725
+    .line 760
     :goto_a6
     invoke-static/range {p0 .. p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
@@ -1639,7 +1777,7 @@
 
     return-void
 
-    .line 726
+    .line 761
     :cond_b1
     const-class v0, Landroid/content/Context;
 
@@ -1657,10 +1795,10 @@
 
     move-result-object v0
 
-    .line 727
+    .line 762
     invoke-static/range {p0 .. p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->collapseFallback(Landroid/content/Context;)V
 
-    .line 728
+    .line 763
     invoke-static/range {p0 .. p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
     move-result-object v3
@@ -1679,7 +1817,7 @@
 
     invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 729
+    .line 764
     :cond_d7
     return-void
 .end method
@@ -1988,7 +2126,7 @@
 .method static startDismissingKeyguard(Landroid/view/View;Landroid/content/Intent;)V
     .registers 16
 
-    .line 682
+    .line 717
     const-string v1, "ShoalQs"
 
     :try_start_2
@@ -1998,25 +2136,25 @@
 
     move-result-object v0
 
-    .line 683
+    .line 718
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->dep(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 684
+    .line 719
     if-eqz v2, :cond_3f
 
-    .line 685
+    .line 720
     invoke-static {}, Landroid/app/ActivityOptions;->makeBasic()Landroid/app/ActivityOptions;
 
     move-result-object v7
 
-    .line 686
+    .line 721
     const/4 v3, 0x0
 
     invoke-virtual {v7, v3}, Landroid/app/ActivityOptions;->setLaunchDisplayId(I)Landroid/app/ActivityOptions;
 
-    .line 687
+    .line 722
     const-string v3, "startActivityDismissingKeyguard"
 
     const-class v8, Landroid/content/Intent;
@@ -2031,7 +2169,7 @@
 
     const-string v4, "com.android.systemui.plugins.ActivityStarter$Callback"
 
-    .line 688
+    .line 723
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->cls(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v13
@@ -2040,12 +2178,12 @@
 
     move-result-object v4
 
-    .line 687
+    .line 722
     invoke-virtual {v0, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
 
-    .line 689
+    .line 724
     sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -2065,10 +2203,10 @@
 
     invoke-virtual {v0, v2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 690
+    .line 725
     return-void
 
-    .line 692
+    .line 727
     :cond_3f
     move-object v3, p1
 
@@ -2078,10 +2216,10 @@
     :try_end_45
     .catchall {:try_start_37 .. :try_end_45} :catchall_46
 
-    .line 695
+    .line 730
     goto :goto_50
 
-    .line 693
+    .line 728
     :catchall_46
     move-exception v0
 
@@ -2095,12 +2233,12 @@
     :goto_4a
     move-object p1, v0
 
-    .line 694
+    .line 729
     const-string v0, "ActivityStarter path failed, plain start"
 
     invoke-static {v1, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 696
+    .line 731
     :goto_50
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -2108,14 +2246,14 @@
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->collapseFallback(Landroid/content/Context;)V
 
-    .line 697
+    .line 732
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
 
     invoke-virtual {p0, v3}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 698
+    .line 733
     return-void
 .end method
 
@@ -2141,7 +2279,7 @@
 .method private static string(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 591
+    .line 626
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -2157,7 +2295,7 @@
 
     move-result p1
 
-    .line 592
+    .line 627
     if-eqz p1, :cond_19
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -2172,15 +2310,15 @@
 
     return-object p0
 
-    .line 595
+    .line 630
     :cond_19
     goto :goto_1b
 
-    .line 593
+    .line 628
     :catchall_1a
     move-exception p0
 
-    .line 596
+    .line 631
     :goto_1b
     return-object p2
 .end method
@@ -2482,9 +2620,9 @@
     invoke-super {p0, p1}, Landroid/view/ViewGroup;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
     .line 361
-    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda3;
+    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda5;
 
-    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
+    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     const-string v0, "config"
 
@@ -2498,18 +2636,18 @@
     .registers 3
 
     .line 346
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda4;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda8;
 
-    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
+    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     const-string v1, "clock detach"
 
     invoke-static {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->guarded(Ljava/lang/String;Ljava/lang/Runnable;)V
 
     .line 347
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda5;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda9;
 
-    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
+    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda9;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     const-string v1, "detach"
 
@@ -3557,9 +3695,9 @@
     invoke-super {p0, p1}, Landroid/view/ViewGroup;->onVisibilityAggregated(Z)V
 
     .line 313
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda6;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda10;
 
-    invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;Z)V
+    invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$$ExternalSyntheticLambda10;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;Z)V
 
     const-string p1, "visibility"
 
@@ -3592,14 +3730,14 @@
 .method setNotesFraction(F)V
     .registers 4
 
-    .line 843
+    .line 878
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->ringer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 844
+    .line 879
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->ringer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
@@ -3609,19 +3747,19 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setAlpha(F)V
 
-    .line 845
+    .line 880
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes;->ringerHidden(F)Z
 
     move-result p1
 
-    .line 846
+    .line 881
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->ringer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
     xor-int/lit8 v1, p1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setEnabled(Z)V
 
-    .line 847
+    .line 882
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->ringer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
     if-eqz p1, :cond_1f
@@ -3630,14 +3768,14 @@
 
     goto :goto_20
 
-    .line 848
+    .line 883
     :cond_1f
     const/4 p1, 0x1
 
-    .line 847
+    .line 882
     :goto_20
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setImportantForAccessibility(I)V
 
-    .line 849
+    .line 884
     return-void
 .end method

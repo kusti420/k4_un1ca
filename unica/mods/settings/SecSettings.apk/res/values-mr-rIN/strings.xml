@@ -10,4 +10,5 @@
     <string name="sec_ext_gphotos_title">Google Photos वर अमर्यादित स्टोरेज</string>
     <string name="sec_ext_hma_summary">इतर स्थापित ॲप्स शोधण्यापासून (detecting) ॲप्सना प्रतिबंधित करा.</string>
     <string name="sec_ext_system_settings_title">सिस्टम सेटिंग्स</string>
+    <string name="sec_ext_kernel_err_battery">बॅटरी किमान %d%% पर्यंत चार्ज करा किंवा चार्जर जोडा, नंतर पुन्हा प्रयत्न करा. काहीही बदललेले नाही.</string>
 </resources>

@@ -62,6 +62,9 @@ class Context {
     Context getPackageManager(){return this;}
     Object getPackageInfo(String p,int n){return this;}
 }
+class OwnerOnly {
+    static boolean isOwner(Context c){return true;}
+}
 class Intent {
     static final int FLAG_RECEIVER_FOREGROUND=1;
     Intent(String s){}

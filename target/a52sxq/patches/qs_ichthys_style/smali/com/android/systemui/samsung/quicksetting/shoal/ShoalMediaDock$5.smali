@@ -1,14 +1,11 @@
 .class Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;
-.super Ljava/lang/Object;
+.super Landroid/animation/AnimatorListenerAdapter;
 .source "ShoalMediaDock.java"
-
-# interfaces
-.implements Landroid/media/session/MediaSessionManager$OnActiveSessionsChangedListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->refresh(Z)V
+    value = Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->show(Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,70 +30,90 @@
         }
     .end annotation
 
-    .line 506
+    .line 813
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
-
-.method static synthetic lambda$onActiveSessionsChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
-    .registers 1
-
-    .line 510
-    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onActiveSessionsChanged(Ljava/util/List;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "Landroid/media/session/MediaController;",
-            ">;)V"
-        }
-    .end annotation
+.method synthetic lambda$onAnimationEnd$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$5(Landroid/animation/Animator;)V
+    .registers 4
 
-    .line 508
+    .line 817
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetappear(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/animation/ValueAnimator;
+
+    move-result-object v0
+
+    if-eq v0, p1, :cond_9
+
+    return-void
+
+    .line 818
+    :cond_9
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsessionsListener(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/media/session/MediaSessionManager$OnActiveSessionsChangedListener;
+    const/4 v0, 0x0
 
-    move-result-object p1
+    invoke-static {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fputappear(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;Landroid/animation/ValueAnimator;)V
 
-    if-ne p0, p1, :cond_1c
-
+    .line 819
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetlistening(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Z
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-static {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$msetGrown(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;F)V
+
+    .line 820
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$msetDockAlpha(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;F)V
+
+    .line 821
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetpresent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Z
 
     move-result p1
 
-    if-nez p1, :cond_11
+    if-nez p1, :cond_33
 
-    goto :goto_1c
-
-    .line 510
-    :cond_11
+    .line 822
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
+    const/16 v1, 0x8
+
+    invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setVisibility(I)V
+
+    .line 823
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetart(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->setBitmap(Landroid/graphics/Bitmap;)V
+
+    .line 825
+    :cond_33
+    return-void
+.end method
+
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+    .registers 3
+
+    .line 816
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5$$ExternalSyntheticLambda0;
 
-    invoke-direct {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+    invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$5;Landroid/animation/Animator;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 511
-    return-void
-
-    .line 508
-    :cond_1c
-    :goto_1c
+    .line 826
     return-void
 .end method

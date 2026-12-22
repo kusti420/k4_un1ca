@@ -35,6 +35,10 @@ public class Os {
                     "\nboot_history=1797711111:watchdog\npstore=unavailable\n";
         }
         return "boot_reason=watchdog\n"; } }''',
+    PKG+'K4Radio': r'''class K4Radio { static String summary(android.content.Context c){
+        if ("partial".equals(c.mode)) throw new SecurityException("PRIVATE");
+        if ("planted".equals(c.mode)) return "slot0_sim=active\n1\tril_dial number=PRIVATE\n";
+        return "slot0_sim=active\n1\tcp_reset_refused errno=13\n"; } }''',
     PKG+'K4State': r'''class K4State { static String summary(android.content.Context c){
         if ("partial".equals(c.mode)) throw new LinkageError("PRIVATE");
         return "kernel_release=6.12.81\n"; } }''',
@@ -47,7 +51,7 @@ public class Bundle {
     }
     public String getString(String key) {
         if ("events".equals(key) && "counters".equals(android.content.Context.mode))
-            return "1\\tairplane\\ton\\tunknown\\n2\\toff_airplane\\t1\\tunknown\\n3\\toff_subscriptions\\t2\\tunknown\\n4\\toff_elapsed_ms\\t60000\\tunknown\\n5\\toff_uptime_ms\\t1000\\tunknown\\n6\\toff_suspend_ms\\t59000\\tunknown\\n7\\toff_wifi_loss\\t1\\tunknown\\n8\\toff_sim0_loss\\t1\\tunknown\\n9\\toff_data_loss\\t2\\tunknown\\n10\\tstandby_wifi\\tbad\\tunknown\\n11\\tstandby\\tok\\tunknown\\n12\\tdisplay\\tbad\\tunknown\\n";
+            return "1\\tairplane\\ton\\tunknown\\n2\\toff_airplane\\t1\\tunknown\\n3\\toff_subscriptions\\t2\\tunknown\\n4\\toff_elapsed_ms\\t60000\\tunknown\\n5\\toff_uptime_ms\\t1000\\tunknown\\n6\\toff_suspend_ms\\t59000\\tunknown\\n7\\toff_wifi_loss\\t1\\tunknown\\n8\\toff_sim0_loss\\t1\\tunknown\\n9\\toff_data_loss\\t2\\tunknown\\n10\\tstandby_wifi\\tbad\\tunknown\\n11\\tstandby\\tok\\tunknown\\n12\\tdisplay\\tbad\\tunknown\\n13\\ttouch_sensitivity\\ton\\tunknown\\n";
         if ("events".equals(key)) return "planted".equals(android.content.Context.mode)
                 ? "1\\twifi\\tPRIVATE@foo.com\\tunknown\\n" : "1\\twifi\\ton\\tunknown\\n";
         if ("rules".equals(key)) return "planted".equals(android.content.Context.mode)
@@ -103,12 +107,28 @@ public class ActivityManager {
     public void getMemoryInfo(MemoryInfo m){}
     public java.util.List<ApplicationExitInfo> getHistoricalProcessExitReasons(String pkg,int pid,int n){
         if ("com.android.systemui".equals(pkg) && "denied".equals(android.content.Context.mode)) throw new SecurityException("PRIVATE");
-        if (!(pkg.equals("org.test.PRIVATE") || pkg.equals("com.android.systemui")) || pid!=0 || n!=8) throw new AssertionError();
-        return java.util.Collections.nCopies(14,new ApplicationExitInfo());
+        if (!(pkg.equals("org.test.PRIVATE") || pkg.equals("com.android.systemui")) || pid!=0) throw new AssertionError();
+        java.util.List<ApplicationExitInfo> all=new java.util.ArrayList<>();
+        boolean ui="com.android.systemui".equals(pkg);
+        if (ui && "split".equals(android.content.Context.mode)) {
+            all.add(new ApplicationExitInfo(pkg+":edgelighting",3,3500));
+            all.add(new ApplicationExitInfo(pkg,4,3500));
+        } else if (ui && "crowded".equals(android.content.Context.mode)) {
+            all.add(new ApplicationExitInfo(pkg+":PRIVATE@example.com",4,3500));
+            for (int i=0;i<20;i++) all.add(new ApplicationExitInfo(pkg+":edgelighting",3,3500));
+            all.add(new ApplicationExitInfo(pkg,4,172800000));
+        } else for (int i=0;i<14;i++) all.add(new ApplicationExitInfo(pkg,4,3500));
+        return n>0&&n<all.size() ? all.subList(0,n) : all;
     }
 }''',
     'android.app.ApplicationExitInfo': '''
-public class ApplicationExitInfo { public int getReason(){return 4;} public long getTimestamp(){return System.currentTimeMillis()-3500;} }''',
+public class ApplicationExitInfo {
+    final String process; final int reason; final long age;
+    ApplicationExitInfo(String p,int r,long a){process=p;reason=r;age=a;}
+    public String getProcessName(){return process;}
+    public int getReason(){return reason;}
+    public long getTimestamp(){return System.currentTimeMillis()-age;}
+}''',
     'android.view.View': 'public class View { public static final int LAYOUT_DIRECTION_RTL=1; }',
     'android.content.res.Resources': '''
 public class Resources { public Configuration getConfiguration(){return new Configuration();} }''',
@@ -230,7 +250,7 @@ class Report(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(f'package {package};\n{source}')
         (cls.work / 'Export.java').write_text(HARNESS)
-        subprocess.run(['javac', '--release', '11', '-nowarn', '-d', cls.work, *sorted((ROOT/'src/settings').glob('K4*Facts.java')), ROOT/'src/settings/K4DeviceSchema.java', ROOT / 'src/settings/K4Report.java', ROOT / 'src/settings/K4RuleIds.java', ROOT / 'src/settings/K4BootEvidence.java',
+        subprocess.run(['javac', '--release', '11', '-nowarn', '-d', cls.work, *sorted((ROOT/'src/settings').glob('K4*Facts.java')), ROOT/'src/settings/K4DeviceSchema.java', ROOT / 'src/settings/K4Report.java', *(ROOT/'src/settings').glob('K4Exits.java'), ROOT / 'src/settings/K4RuleIds.java', ROOT / 'src/settings/K4BootEvidence.java',
                         *cls.work.rglob('*.java')], check=True)
 
     def setUp(self):
@@ -252,11 +272,15 @@ class Report(unittest.TestCase):
             self.assertIsNone(z.testzip())
             self.assertEqual(z.namelist(), ['summary.txt'] + (['systemui.txt'] if accepted else [])
                              + ([] if mode == 'partial' else ['boot.txt','state.txt'])
+                             + ([] if mode in ('partial','planted') else ['radio.txt'])
                              + ([] if mode in ('partial','missing','planted') else ['events.txt','rules.txt'])
                              + (['events_previous.txt'] if mode == 'previous' else []))
             self.assertLess(path.stat().st_size, 20_000_000)
             for entry in z.namelist():
                 self.assertNotIn(b'PRIVATE',z.read(entry))
+            if mode == 'ok':
+                self.assertEqual(z.read('radio.txt'), b'slot0_sim=active\n1\tcp_reset_refused errno=13\n')
+                self.assertIn(b'radio=received\n', z.read('summary.txt'))
             if 'events.txt' in z.namelist():
                 self.assertEqual(z.read('events.txt'), b'1\twifi\ton\tunknown\n')
                 self.assertEqual(z.read('rules.txt'), b'2\twifi_loss\twarn\tunknown\n')
@@ -346,7 +370,7 @@ class Report(unittest.TestCase):
             self.assertIn(b'events_lost=41',z.read('summary.txt'))
             self.assertIn(b'rules_lost=17',z.read('summary.txt'))
             self.assertEqual(z.read('events.txt').splitlines(), [
-                b'1\tairplane\ton\tunknown', b'2\toff_airplane\t1\tunknown', b'3\toff_subscriptions\t2\tunknown',b'4\toff_elapsed_ms\t60000\tunknown',b'5\toff_uptime_ms\t1000\tunknown',b'6\toff_suspend_ms\t59000\tunknown',b'7\toff_wifi_loss\t1\tunknown',b'8\toff_sim0_loss\t1\tunknown',b'9\toff_data_loss\t2\tunknown',b'10\tstandby_wifi\tbad\tunknown',b'11\tstandby\tok\tunknown',b'12\tdisplay\tbad\tunknown'])
+                b'1\tairplane\ton\tunknown', b'2\toff_airplane\t1\tunknown', b'3\toff_subscriptions\t2\tunknown',b'4\toff_elapsed_ms\t60000\tunknown',b'5\toff_uptime_ms\t1000\tunknown',b'6\toff_suspend_ms\t59000\tunknown',b'7\toff_wifi_loss\t1\tunknown',b'8\toff_sim0_loss\t1\tunknown',b'9\toff_data_loss\t2\tunknown',b'10\tstandby_wifi\tbad\tunknown',b'11\tstandby\tok\tunknown',b'12\tdisplay\tbad\tunknown',b'13\ttouch_sensitivity\ton\tunknown'])
 
     def test_previous_boot(self):
         self.assertIn('events_previous=received', self.contents(mode='previous'))
@@ -371,6 +395,17 @@ class Report(unittest.TestCase):
                          'font_scale=1.25', 'density_dpi=420', 'thermal_status=1', 'elapsed_seconds=123',
                          'power_saver=true', 'memory=available_mib=1024 total_mib=6144 low=false'):
             self.assertIn(expected, text.splitlines())
+
+    def test_helper_exit_is_not_systemui(self):
+        lines = self.contents(mode='split').splitlines()
+        self.assertIn('systemui_exit_reasons=4@minute', lines)
+        self.assertIn('systemui_helper_exit_reasons=edgelighting:3@minute', lines)
+
+    def test_helper_exits_do_not_hide_an_older_main_exit(self):
+        text = self.contents(mode='crowded')
+        self.assertIn('systemui_exit_reasons=4@older', text.splitlines())
+        self.assertIn('systemui_helper_exit_reasons=other:4@minute,'+','.join(['edgelighting:3@minute']*7), text.splitlines())
+        self.assertNotIn('example.com', text)
 
     def test_ui_exit_query_denied(self):
         text = self.contents(mode='denied')

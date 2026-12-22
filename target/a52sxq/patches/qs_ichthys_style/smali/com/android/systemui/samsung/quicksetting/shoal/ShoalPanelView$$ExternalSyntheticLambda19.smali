@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/function/Consumer;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
-    .registers 2
+.method public final accept(Ljava/lang/Object;)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda19;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$cbAQsMBTyXE7s4n5YVRNABxl5hI(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$start$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Ljava/lang/Object;)V
 
     return-void
 .end method

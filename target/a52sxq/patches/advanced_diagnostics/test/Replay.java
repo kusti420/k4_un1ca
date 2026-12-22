@@ -36,6 +36,12 @@ public final class Replay {
             case "wifi_network": case "data": allowed="connected|disconnected"; break;
             case "ims": allowed="registered|unregistered"; break;
             case "sim": case "sim0": case "sim1": allowed="absent|present"; break;
+            case "radio0": case "radio1": allowed="on|off|unavailable|absent"; break;
+            case "svc0": case "svc1": allowed="in|emergency|out|off|absent"; break;
+            case "ps0": case "ps1": allowed="in|out|absent"; break;
+            case "rej0": case "rej1": allowed="none|absent|cause_[0-9]{1,3}"; break;
+            case "pdn0": case "pdn1": allowed="connected|suspended|disconnected|absent"; break;
+            case "data_slot": allowed="[01]"; break;
             case "camera": case "hotspot": case "abyss": case "dex": case "call":
                 allowed="active|idle"; break;
             case "reboot": case "update": case "baseline": allowed="begin|end"; break;

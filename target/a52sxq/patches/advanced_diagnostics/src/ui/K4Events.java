@@ -153,8 +153,8 @@ final class K4Events implements K4Network.Sink, Runnable {
     }
 
     private static final class Allowed {
-        static final Pattern KEY = Pattern.compile("standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|screen|wake|call|battery|charging|thermal|font_scale|rotation|tuning|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|hotspot|update|watch|status_icons");
-        static final Pattern VALUE = Pattern.compile("on|off|connected|disconnected|present|absent|interactive|active|idle|low|normal|same|changed|good|bad|begin|end|ok|recovering|stuck|unknown|[0-6]");
+        static final Pattern KEY = Pattern.compile("standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|data_cause|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|(radio|svc|ps|rej|pdn|rat|vrat)[01]|data_slot|data_on|screen|wake|call|battery|charging|thermal|font_scale|rotation|tuning|touch_sensitivity|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|hotspot|update|watch|status_icons");
+        static final Pattern VALUE = Pattern.compile("on|off|connected|disconnected|present|absent|interactive|active|idle|low|normal|same|changed|good|bad|begin|end|ok|recovering|stuck|in|out|emergency|suspended|unavailable|none|cause_[0-9]{1,6}|[2-5]g|wifi|unknown|[0-6]");
         static final Pattern COUNT = Pattern.compile("[0-9]{1,10}");
     }
 

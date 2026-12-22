@@ -174,4 +174,72 @@
         <item>V@0849.0 (سبتمبر 2025، افتراضي)</item>
         <item>V@0863.1 (ديسمبر 2025)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">دقة الشاشة, الدقة, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">وضع موسيقى بالمفاتيح فقط مع إيقاف تشغيل Android. عند الإيقاف: لا يترك Abyss أي أثر في النظام حتى تقوم بتشغيله.</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">الدخول إلى Abyss، وBluetooth، والإنترنت، والوحدات</string>
+    <string name="sec_ext_abyss_title">مركز تحكم Abyss</string>
+    <string name="sec_ext_category_experimental">تجريبي</string>
+    <string name="sec_ext_category_graphics">الرسومات</string>
+    <string name="sec_ext_category_home_clock">ساعة الشاشة الرئيسية</string>
+    <string name="sec_ext_category_kernel">النواة</string>
+    <string name="sec_ext_category_performance">البطارية والذاكرة</string>
+    <string name="sec_ext_charging_in_use_summary">عدم إبطاء الشحن عندما يسخن الهاتف أثناء استخدامه. يكون الشحن أسرع لكن حرارة الهاتف تزداد. تظل حماية البطارية من الحرارة مفعّلة.</string>
+    <string name="sec_ext_charging_in_use_title">شحن كامل السرعة أثناء الاستخدام</string>
+    <string name="sec_ext_drawer_icon_summary">إضافة أيقونة إعدادات K4_UN1CA إلى شاشة التطبيقات</string>
+    <string name="sec_ext_drawer_icon_title">الإظهار في شاشة التطبيقات</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>تلقائي</item>
+        <item>أبيض</item>
+        <item>لون السمة</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">لون الساعة</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>تلقائي (خلف العنصر)</item>
+        <item>أعلى</item>
+        <item>الوسط</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">موضع الساعة</string>
+    <string name="sec_ext_home_depth_clock_style_summary">للتغيير: الخلفية والنمط &gt; الاستوديو: اختر الصورة، ثم تعيين كخلفية &gt; الشاشة الرئيسية</string>
+    <string name="sec_ext_home_depth_clock_style_title">نمط الساعة</string>
+    <string name="sec_ext_home_depth_clock_summary">ساعة كبيرة خلف الشخص أو الجسم في خلفية أُنشئت بمحرر الخلفيات في الاستوديو. تظهر على الشاشة الرئيسية فقط، حتى عند تعيين الخلفية للشاشتين.</string>
+    <string name="sec_ext_home_depth_clock_title">ساعة العمق على الشاشة الرئيسية</string>
+    <string name="sec_ext_kbhealth_checking">جارٍ التحقق…</string>
+    <string name="sec_ext_kbhealth_expired">انتهت الصلاحية: %1$s</string>
+    <string name="sec_ext_kbhealth_none">لم يتم العثور على Keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">لم يتم العثور على وحدة Keybox. يتم استخدام Keybox الخاص بالروم أعلاه.</string>
+    <string name="sec_ext_kbhealth_pif_double">طبقتان من Play Integrity نشطتان: أوقف تشغيل هذا المفتاح أو وحدة PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">متوقف: تتولى الوحدة %1$s أمر Play Integrity</string>
+    <string name="sec_ext_kbhealth_revoked">تم الإلغاء (المفتاح مخترق)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">تم الإلغاء (ثغرة برمجية)</string>
+    <string name="sec_ext_kbhealth_revoked_other">تم الإلغاء من Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox برمجي: لا يمكنه اجتياز فحص سلامة الجهاز</string>
+    <string name="sec_ext_kbhealth_source">المصدر: %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">موقوف من Google</string>
+    <string name="sec_ext_kbhealth_title">حالة Keybox</string>
+    <string name="sec_ext_kbhealth_unavailable">الحالة غير متاحة. اضغط للتحقق مرة أخرى.</string>
+    <string name="sec_ext_kbhealth_unchecked">تنتهي الصلاحية في %1$s. تعذر التحقق مما إذا كان قد أُلغي (غير متصل؟)</string>
+    <string name="sec_ext_kbhealth_unreadable">تم العثور على Keybox لكن تتعذر قراءته</string>
+    <string name="sec_ext_kbhealth_valid">صالح حتى %1$s</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">طبقتان من Play Integrity نشطتان: أوقف تشغيل مفتاح Play Integrity Fix أو وحدة PIF</string>
+    <string name="sec_ext_kbhealth_warn_vending">متجر Play ليس ضمن قائمة الأهداف في وحدة Keybox لديك</string>
+    <string name="sec_ext_kbhealth_warning_title">انتباه</string>
+    <string name="sec_ext_play_profile_dialog_msg">سيتم محو بيانات متجر Play (الإعدادات وسجل البحث). تبقى تطبيقاتك وحساب Google. أعد تشغيل الهاتف بعد ذلك، ثم افتح متجر Play.</string>
+    <string name="sec_ext_play_profile_dialog_negative">إلغاء</string>
+    <string name="sec_ext_play_profile_dialog_positive">محو</string>
+    <string name="sec_ext_play_profile_dialog_title">تحديث ملف الجهاز في Play؟</string>
+    <string name="sec_ext_play_profile_done">تم محو بيانات متجر Play. أعد التشغيل، ثم افتح متجر Play.</string>
+    <string name="sec_ext_play_profile_failed">تعذر محو بيانات متجر Play</string>
+    <string name="sec_ext_play_profile_summary">محو بيانات متجر Play ليقوم بتسجيل هذا الجهاز من جديد</string>
+    <string name="sec_ext_play_profile_title">تحديث ملف الجهاز في Play</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">ستتم استعادة الدقة السابقة خلال %1$d ث.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">هل تريد الإبقاء على هذه الدقة؟</string>
+    <string name="sec_ext_screen_resolution_custom">مخصص</string>
+    <string name="sec_ext_screen_resolution_keep">إبقاء</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ الأصلية</string>
+    <string name="sec_ext_screen_resolution_revert">استعادة</string>
+    <string name="sec_ext_screen_resolution_title">دقة الشاشة</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">تكبير الشاشة وتصغيرها غير متاح بدقة 540p. غيّر دقة الشاشة إلى HD+ أو الأصلية لتعديله.</string>
+    <string name="sec_ext_zram_zstd_summary">يتسع لعدد أكبر من التطبيقات في الذاكرة لكنه يستهلك المعالج أكثر. يسري بعد إعادة التشغيل.</string>
+    <string name="sec_ext_zram_zstd_title">ضغط أقوى لذاكرة RAM (zstd)</string>
 </resources>

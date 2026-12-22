@@ -4,6 +4,12 @@ from pathlib import Path
 import sys
 
 FAKES = {
+'com.android.systemui.k4.K4Sims': '''class K4Sims {
+ interface Change{void change(String k,String v);}
+ static Change last; static int binds, closes;
+ K4Sims(android.content.Context c,Change out){last=out;}
+ void bind(android.telephony.TelephonyManager t,int slots){binds++;} void close(){closes++;}
+}''',
 'com.android.systemui.k4.K4Audio': '''class K4Audio {
  K4Audio(android.content.Context c,K4Network.Sink s){}
  void open(){} void close(){} void phase(String p){}
@@ -80,7 +86,16 @@ public class Context {
  }
  public void unregisterNetworkCallback(NetworkCallback c){for(int i=0;i<2;i++)if(cb[i]==c)cb[i]=null;}
 }''',
-'android.telephony.TelephonyCallback':'public class TelephonyCallback{public interface UserMobileDataStateListener{void onUserMobileDataStateChanged(boolean on);} public interface CallStateListener{void onCallStateChanged(int s);}}',
+'android.telephony.TelephonyCallback':'public class TelephonyCallback{public interface UserMobileDataStateListener{void onUserMobileDataStateChanged(boolean on);} public interface CallStateListener{void onCallStateChanged(int s);} public interface PreciseDataConnectionStateListener{void onPreciseDataConnectionStateChanged(PreciseDataConnectionState s);}}',
+'android.telephony.data.ApnSetting':'''public class ApnSetting{public static final int TYPE_DEFAULT=17;
+ public int types; public ApnSetting(int t){types=t;} public int getApnTypeBitmask(){return types;}
+ public String toString(){return "secret.apn secretuser secretpass 244051234567890 8935801234567890123 +358401234567 10.23.45.67";}}''',
+'android.telephony.PreciseDataConnectionState':'''public class PreciseDataConnectionState{
+ int state,cause; android.telephony.data.ApnSetting apn;
+ public PreciseDataConnectionState(int s,int c,android.telephony.data.ApnSetting a){state=s;cause=c;apn=a;}
+ public int getState(){return state;} public int getLastCauseCode(){return cause;}
+ public android.telephony.data.ApnSetting getApnSetting(){return apn;}
+ public String toString(){return String.valueOf(apn);}}''',
 'android.telephony.TelephonyManager':'''public class TelephonyManager{
  public static final int SIM_STATE_ABSENT=1, SIM_STATE_READY=5,SIM_STATE_PIN_REQUIRED=2,
  SIM_STATE_PUK_REQUIRED=3,SIM_STATE_NETWORK_LOCKED=4,SIM_STATE_PERM_DISABLED=7,
@@ -92,15 +107,18 @@ public class Context {
     boundId=sub;binds++;return this;
  }
  public int reads=0; public boolean denyPolicy;
+ public static final int DATA_DISCONNECTED=0, DATA_CONNECTED=2;
+ public boolean denyPrecise; public TelephonyCallback.PreciseDataConnectionStateListener precise;
  public int getActiveModemCount(){return 2;}
  public int getSimState(int index){reads++;if(states[index]<0)throw new SecurityException("PERSONAL_SSID");return states[index];}
  public TelephonyCallback.UserMobileDataStateListener policy;
  public TelephonyCallback.CallStateListener listener;
  public void registerTelephonyCallback(java.util.concurrent.Executor e,TelephonyCallback l){
    if(l instanceof TelephonyCallback.UserMobileDataStateListener) { if(denyPolicy)throw new SecurityException(); policy=(TelephonyCallback.UserMobileDataStateListener)l; }
+   else if(l instanceof TelephonyCallback.PreciseDataConnectionStateListener) { if(denyPrecise)throw new SecurityException(); precise=(TelephonyCallback.PreciseDataConnectionStateListener)l; }
    else listener=(TelephonyCallback.CallStateListener)l;
  }
- public void unregisterTelephonyCallback(TelephonyCallback l){if(policy==l){policy=null;unbinds++;}else if(listener==l)listener=null;}
+ public void unregisterTelephonyCallback(TelephonyCallback l){if(precise==l){precise=null;}else if(policy==l){policy=null;unbinds++;}else if(listener==l)listener=null;}
 }''',
 'android.telephony.SubscriptionManager':'''public class SubscriptionManager{
  public static int dataId=7, slotId=7;
@@ -126,8 +144,11 @@ import com.android.systemui.k4.K4Network;
 public class Trial {
  // Run real rules against both callback orders. Use one populated SIM unless
  // the case requests two. The passive Wi-Fi handle stays connected throughout.
+ // The user's data switch has its own list: the exact checks on transport events stay as they are.
+ static final List<String> switches=new ArrayList<>();
  static void policy(boolean off, boolean first, boolean denied, boolean dual, boolean disable) {
     Context c=new Context();
+    switches.clear();
     TelephonyManager t=new TelephonyManager();
     t.denyPolicy=denied;
     if(dual)t.states[0]=5;
@@ -138,20 +159,25 @@ public class Trial {
     K4Rules rules=new K4Rules();
     long[] now={0};
     K4Network recorder=new K4Network(c,(key,value)->{
-        events.add(key+"="+value);rules.accept(now[0],key,value,"unknown");
+        (key.endsWith("data_on")?switches:events).add(key+"="+value);rules.accept(now[0],key,value,"unknown");
     });
     recorder.start();
     Network n=new Network();
     cm.cb[0].onAvailable(n);
     if(!denied)t.policy.onUserMobileDataStateChanged(true);
+    assert switches.equals(denied?List.of():List.of("data_on=on")):switches;
     if(off)c.fire("off",0);
     events.clear();
     if(disable && first)t.policy.onUserMobileDataStateChanged(false);
     cm.cb[0].onLost(n);
     if(disable && !first)t.policy.onUserMobileDataStateChanged(false);
+    // One or two SIMs: a manual toggle must be told from a lost connection.
+    if(disable && !off)assert switches.equals(List.of("data_on=on","data_on=off")):switches;
+    if(off)assert switches.size()==(denied?0:1):switches;
     if(off){
         assert events.isEmpty():events;
         c.fire("on",0);
+        if(disable)assert switches.subList(1,3).equals(List.of("off_data_on=1","data_on=off")):switches;
         assert events.contains("standby_wifi=ok"):events;
         assert events.contains("off_data=1"):events;
     }
@@ -202,7 +228,7 @@ public class Trial {
     K4Rules rules=new K4Rules();
     long[] now={0};
     K4Network recorder=new K4Network(c,(key,value)->{
-        events.add(key+"="+value);rules.accept(now[0],key,value,"unknown");
+        (key.endsWith("data_on")?switches:events).add(key+"="+value);rules.accept(now[0],key,value,"unknown");
     });
     recorder.start();
     Network n=new Network();
@@ -258,7 +284,7 @@ public class Trial {
     K4Rules rules=new K4Rules();
     long[] now={0};
     K4Network recorder=new K4Network(c,(key,value)->{
-        events.add(key+"="+value);rules.accept(now[0],key,value,"unknown");
+        (key.endsWith("data_on")?switches:events).add(key+"="+value);rules.accept(now[0],key,value,"unknown");
     });
     recorder.start();
     Network n=new Network();
@@ -324,7 +350,7 @@ public class Trial {
     c.services.put(TelephonyManager.class,tm);
     List<String> events=new ArrayList<>();
     for(int pass=0;pass<3;pass++){
-        K4Network recorder=new K4Network(c,(key,value)->events.add(key+"="+value));
+        K4Network recorder=new K4Network(c,(key,value)->(key.endsWith("data_on")?switches:events).add(key+"="+value));
         block[0]=pass!=2;
         recorder.start();
         assert tm.binds==(pass==2?2:1);
@@ -397,7 +423,7 @@ public class Trial {
     PowerManager p=new PowerManager();
     for(Object svc:new Object[]{t,s,cm,p,new WifiManager()})c.services.put(svc.getClass(),svc);
     List<String> events=new ArrayList<>();
-    K4Network recorder=new K4Network(c,(key,value)->events.add(key+"="+value));
+    K4Network recorder=new K4Network(c,(key,value)->(key.endsWith("data_on")?switches:events).add(key+"="+value));
     assert c.receiver==null && events.isEmpty();
     recorder.start();recorder.start();
     assert events.containsAll(List.of("screen=on","airplane=off","wifi=on","data=disconnected","wifi_network=connected",
@@ -445,6 +471,16 @@ public class Trial {
     c.fire("air",0);c.fire("air",1);
     c.fire("on",0);
     assert events.contains("standby_wifi=unknown"):events;
+    // Per-SIM changes go through the same path: live when awake, counted when dark.
+    events.clear();
+    assert K4Sims.binds>0;
+    K4Sims.last.change("svc0","in"); K4Sims.last.change("svc0","in");
+    assert events.equals(List.of("svc0=in")):events;
+    c.fire("off",0); events.clear();
+    K4Sims.last.change("svc0","emergency"); K4Sims.last.change("svc0","out"); K4Sims.last.change("svc0","emergency");
+    assert events.isEmpty():events;
+    c.fire("on",0);
+    assert events.contains("off_svc0=3") && events.contains("svc0=emergency"):events;
     // Wi-Fi firmware recovery from sys.wifi_fw_recovery (wifi_watchdog), read on a Wi-Fi change.
     events.clear();
     android.os.SemSystemProperties.fw="stuck"; c.fire("wifi",3);
@@ -508,6 +544,7 @@ public class Trial {
     events.clear(); old.onLost(b);old.onAvailable(b);old.onLost(b);
     assert events.isEmpty();
     recorder.stop();
+    assert K4Sims.closes>0:"per-SIM callbacks never released";
     System.out.println("K4Network simulated handover, callbacks, screen-off counters and teardown verified");
  }
 }

@@ -1,0 +1,5 @@
+# target/a52sxq/patches/perf_tuning: userfaultfd GC on a 6.12 kernel only. ro.boot.a52sxq.k612vb=1 comes from the 6.12
+# package's vendor command line (see kernel_6x_mode). Without it this property stays unset and init.rc writes "false"
+# to persist.device_config.runtime_native_boot.enable_uffd_gc_2 before odsign.
+on early-init && property:ro.boot.a52sxq.k612vb=1
+    setprop ro.a52s.uffd_gc true

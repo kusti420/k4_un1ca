@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 306
+    .line 310
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$5;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 3
 
-    .line 309
+    .line 313
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$5;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -57,6 +57,6 @@
 
     invoke-interface {v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->info(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
-    .line 310
+    .line 314
     return-void
 .end method

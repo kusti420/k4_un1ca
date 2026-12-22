@@ -26,18 +26,21 @@ if [ ! -f "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" ]; then
     LOG_STEP_OUT
 fi
 
-# Disable VaultKeeper support
+# Disable VaultKeeper support, only for a target without its own VaultKeeper libraries. A target whose vaultkeeper module
+# installs them keeps the stock gate. The two patterns end in the gate's tbnz; a pattern that merely matches is not
+# enough: "e863403948050037" is std::string code in the One UI 9 library, so it must not come back.
 # Before: [tbnz w8, #0, #0xXXXXXX]
 # After: [b #0xXXXXXX]
-if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" | grep -q "2897773948050037"; then
+VK_MODULE="$SRC_DIR/target/$TARGET_CODENAME/patches/vaultkeeper"
+if [ -f "$VK_MODULE/customize.sh" ] && [ ! -f "$VK_MODULE/disable" ]; then
+    LOG "- VaultKeeper is supported by the target, libbluetooth_jni.so stays as it is"
+elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" | grep -q "2897773948050037"; then
     HEX_PATCH "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" \
         "2897773948050037" "289777392a000014"
 elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" | grep -q "2897663948050037"; then
     HEX_PATCH "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" \
         "2897663948050037" "289766392a000014"
-elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" | grep -q "e863403948050037"; then
-    HEX_PATCH "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" \
-        "e863403948050037" "e86340392a000014" 
 else
     ABORT "No known patch available for the supplied libbluetooth_jni.so"
 fi
+unset VK_MODULE

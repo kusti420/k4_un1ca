@@ -90,19 +90,19 @@ public final class LayoutTest {
         check(Math.abs(two[0] - (top + 23f)) < 1e-3 && Math.abs(two[1] - (top + 47f + 19.5f)) < 1e-3, "two lines");
         int tw = Math.round(178 * density), rh = Math.round(52 * density);
         for (int j = 0; j < 3; j++) {
-            float[] c = ShoalLayout.junctionCentre(j, tw, rh, gap);
+            float[] c = ShoalLayout.junctionCentre(j, tw, rh, gap, gap);
             // the junction is equidistant from the four tiles around it
             check(Math.abs(c[0] - tw - gap / 2f) < 1e-3, "junction " + j + " x");
             float upperBottom = (j + 1) * rh + j * gap, lowerTop = (j + 1) * (rh + gap);
             check(Math.abs((c[1] - upperBottom) - (lowerTop - c[1])) < 1e-3, "junction " + j + " y between rows");
             // the scoops cut from the upper-left tile's bottom and the lower-left tile's top are that same point
-            float[] upper = ShoalLayout.scoopCentres(tw, rh, gap, true);
-            float[] lower = ShoalLayout.scoopCentres(tw, rh, gap, true);
+            float[] upper = ShoalLayout.scoopCentres(tw, rh, gap, gap, true);
+            float[] lower = ShoalLayout.scoopCentres(tw, rh, gap, gap, true);
             float upperTileTop = j * (rh + gap), lowerTileTop = (j + 1) * (rh + gap);
             check(Math.abs(upper[0] - c[0]) < 1e-3 && Math.abs(upperTileTop + upper[2] - c[1]) < 1e-3, "upper scoop " + j);
             check(Math.abs(lowerTileTop + lower[1] - c[1]) < 1e-3, "lower scoop " + j);
             // the right column's tiles: x measured from their own left edge
-            float[] right = ShoalLayout.scoopCentres(tw, rh, gap, false);
+            float[] right = ShoalLayout.scoopCentres(tw, rh, gap, gap, false);
             check(Math.abs(tw + gap + right[0] - c[0]) < 1e-3, "right scoop " + j);
         }
         // a 46 dp scoop bites into the 22 dp corner but leaves the label area (from 56 dp in) alone

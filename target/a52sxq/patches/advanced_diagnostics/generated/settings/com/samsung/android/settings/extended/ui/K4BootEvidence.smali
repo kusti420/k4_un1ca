@@ -3,18 +3,52 @@
 .source "K4BootEvidence.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+    }
+.end annotation
+
+
 # static fields
 .field private static final BUILDS:Ljava/util/regex/Pattern;
+
+.field private static final DFC:Ljava/lang/String; = "(rmnet_dfc: (?:added|removed|dropped|stopped|resumed) mux=[0-9]{1,3} bearer=[0-9]{1,3} t=[0-9]{1,12} stopped=-?[0-9]{1,12} grant=[0-9]{1,10} tx_off=[0-9] rat=-?[0-9]{1,3} off=[0-9]{1,10} on=[0-9]{1,10} held=[0-9]{1,10} held_all=[0-9]{1,10} wd=[0-9]{1,10})$"
 
 .field private static final END_SUSPEND:Ljava/util/regex/Pattern;
 
 .field private static final EVENTS:Ljava/util/regex/Pattern;
 
+.field private static final FILE:Ljava/lang/String; = "(?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6})"
+
 .field private static final INPUT_TIMEOUT:Ljava/util/regex/Pattern;
+
+.field private static final MOD:Ljava/lang/String; = "(?: \\[([a-z0-9_]{1,40})(?: [0-9a-f]{40})?\\])?"
+
+.field private static final MODULE:Ljava/util/regex/Pattern;
+
+.field private static final MODULES:Ljava/util/regex/Pattern;
+
+.field private static final PANIC:Ljava/lang/String; = "(Oops(?:: Fatal exception(?: in interrupt)?| - BUG: Fatal exception)?|Fatal exception(?: in interrupt)?|hung_task: blocked tasks|softlockup: hung tasks|Hard LOCKUP|RCU Stall|Attempted to kill init|Attempted to kill the idle task|sysrq triggered crash|Asynchronous SError Interrupt|panic_on_warn set|Out of memory)"
+
+.field private static final PERSONAL:Ljava/util/regex/Pattern;
+
+.field private static final PREFIX:Ljava/util/regex/Pattern;
+
+.field private static final REGISTER:Ljava/util/regex/Pattern;
+
+.field private static final REGISTERS:Ljava/util/regex/Pattern;
 
 .field private static final RELEASE:Ljava/util/regex/Pattern;
 
+.field private static final RULES:[Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
 .field private static final SCREEN_ON:Ljava/util/regex/Pattern;
+
+.field private static final SUB:Ljava/lang/String; = "(wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws)"
+
+.field private static final SYM:Ljava/lang/String; = "([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})"
 
 .field private static final VERSION:Ljava/lang/String; = "[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,6}(-degoogled)?"
 
@@ -52,7 +86,632 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->EVENTS:Ljava/util/regex/Pattern;
 
-    .line 95
+    .line 82
+    const-string v0, "([0-9][ .:-]?){7}|([0-9A-Fa-f]{2}[:.-]){5}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2}"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->PERSONAL:Ljava/util/regex/Pattern;
+
+    .line 121
+    const/16 v0, 0x2c
+
+    new-array v0, v0, [Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    .line 122
+    const-string v1, "^Kernel panic - not syncing: (Oops(?:: Fatal exception(?: in interrupt)?| - BUG: Fatal exception)?|Fatal exception(?: in interrupt)?|hung_task: blocked tasks|softlockup: hung tasks|Hard LOCKUP|RCU Stall|Attempted to kill init|Attempted to kill the idle task|sysrq triggered crash|Asynchronous SError Interrupt|panic_on_warn set|Out of memory)"
+
+    const-string v2, "Kernel panic - not syncing: $1"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    .line 123
+    const-string v1, "^Kernel panic - not syncing: subsys-restart: Resetting the SoC - (wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws) crashed"
+
+    const-string v2, "Kernel panic - not syncing: subsys-restart $1 crashed"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    .line 125
+    const-string v1, "^Kernel panic - not syncing"
+
+    const-string v2, "Kernel panic - not syncing: -"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    .line 126
+    const-string v1, "^Unable to handle kernel (NULL pointer dereference|paging request|read from unreadable memory|write to read-only memory|execute from non-executable memory|access to user memory outside uaccess routines) at virtual address ([0-9a-f]{16})"
+
+    const-string v2, "Unable to handle kernel $1 at virtual address $2"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x3
+
+    aput-object v1, v0, v2
+
+    .line 129
+    const-string v1, "^Internal error: (Oops(?: - [A-Za-z]{1,20})?|synchronous external abort|SP/PC alignment exception): ([0-9a-f]{1,16}) \\[#([0-9]{1,3})\\]"
+
+    const-string v2, "Internal error: $1: $2 [#$3]"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x4
+
+    aput-object v1, v0, v2
+
+    .line 131
+    const-string v1, "^kernel BUG at (?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6})"
+
+    const-string v2, "kernel BUG at $1"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x5
+
+    aput-object v1, v0, v2
+
+    .line 132
+    const-string v1, "^BUG: (KASAN|KFENCE): ([a-z]+(?:[ -][a-z]+){0,4}) in ([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})"
+
+    const-string v2, "BUG: $1: $2 in $3"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x6
+
+    aput-object v1, v0, v2
+
+    .line 133
+    const-string v1, "^BUG: (scheduling while atomic|spinlock lockup suspected|spinlock recursion|sleeping function called from invalid context|workqueue lockup|Bad page state|Bad page map|list corruption)"
+
+    const-string v2, "BUG: $1"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/4 v2, 0x7
+
+    aput-object v1, v0, v2
+
+    .line 135
+    const-string v1, "^(?:watchdog: )?BUG: (soft|hard) lockup - CPU#([0-9]{1,2}) stuck for ([0-9]{1,5})s"
+
+    const-string v2, "BUG: $1 lockup - CPU#$2 stuck for $3s"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v2, 0x8
+
+    aput-object v1, v0, v2
+
+    .line 137
+    const-string v1, "^WARNING: CPU: ([0-9]{1,2}) PID: [0-9]{1,7} at (?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6}) ([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})(?: \\[([a-z0-9_]{1,40})(?: [0-9a-f]{40})?\\])?"
+
+    const-string v2, "WARNING: CPU: $1 at $2 $3 [$4]"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v2, 0x9
+
+    aput-object v1, v0, v2
+
+    .line 139
+    const-string v1, "^(Watchdog (?:bark|bite))"
+
+    const-string v2, "$1"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xa
+
+    aput-object v1, v0, v3
+
+    .line 140
+    const-string v1, "^INFO: task .*:[0-9]{1,7} blocked for more than ([0-9]{1,6}) seconds"
+
+    const-string v3, "INFO: task - blocked for more than $1 seconds"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xb
+
+    aput-object v1, v0, v3
+
+    .line 142
+    const-string v1, "^rcu: INFO: (rcu_[a-z]+) (self-detected stall|detected stalls|detected expedited stalls)"
+
+    const-string v3, "rcu: $1 $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xc
+
+    aput-object v1, v0, v3
+
+    .line 143
+    const-string v1, "^SError Interrupt on CPU([0-9]{1,2}), code 0x([0-9a-f]{1,16})"
+
+    const-string v3, "SError Interrupt on CPU$1, code 0x$2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xd
+
+    aput-object v1, v0, v3
+
+    .line 144
+    const-string v1, "^UBSAN: (array-index-out-of-bounds|shift-out-of-bounds|signed-integer-overflow|misaligned-access|null-ptr-deref|object-size-mismatch|load of invalid value|Undefined behaviour)(?: in (?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6}))?"
+
+    const-string v3, "UBSAN: $1 $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xe
+
+    aput-object v1, v0, v3
+
+    .line 147
+    const-string v1, "^UBSAN: "
+
+    const-string v3, "UBSAN: -"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0xf
+
+    aput-object v1, v0, v3
+
+    .line 148
+    const-string v1, "^CFI failure at ([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6}) \\(target: ([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})"
+
+    const-string v3, "CFI failure at $1 target $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x10
+
+    aput-object v1, v0, v3
+
+    .line 149
+    const-string v1, "^remoteproc remoteproc[0-9]{1,2}: (crash detected|handling crash #[0-9]{1,3}) in [a-z0-9:]{0,12}(?:remoteproc-)?(wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws)(?:@[0-9a-f]{1,8})?(?:: type (fatal error|watchdog|mmufault))?"
+
+    const-string v3, "remoteproc: $1 in $2 $3"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x11
+
+    aput-object v1, v0, v3
+
+    .line 152
+    const-string v1, "^(?:qcom_q6v5_pas|qcom_q6v5|subsys-pil-tz) [a-z0-9:,._-]{0,30}?(?:remoteproc-)?(wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws)(?:@[0-9a-f]{1,8})?: (fatal error received|watchdog received|rproc crash)(?:: (?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6}))?"
+
+    const-string v3, "remoteproc: $1 $2 $3"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x12
+
+    aput-object v1, v0, v3
+
+    .line 155
+    const-string v1, "^subsys-restart: (?:subsystem_restart_dev\\(\\): )?.{0,20}?(wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws) crash"
+
+    const-string v3, "subsys-restart: $1 crash"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x13
+
+    aput-object v1, v0, v3
+
+    .line 156
+    const-string v1, "^(Mem abort info:|Data abort info:|Call trace:|---\\[ end trace)"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x14
+
+    aput-object v1, v0, v3
+
+    .line 157
+    const-string v1, "^ESR = 0x([0-9a-f]{1,16})$"
+
+    const-string v3, "ESR = 0x$1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x15
+
+    aput-object v1, v0, v3
+
+    .line 158
+    const-string v1, "^EC = 0x([0-9a-f]{1,2}): (DABT|IABT) \\((current|lower) EL\\)"
+
+    const-string v3, "EC = 0x$1: $2 $3 EL"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x16
+
+    aput-object v1, v0, v3
+
+    .line 159
+    const-string v1, "^FSC = 0x([0-9a-f]{1,2}): (level [0-3] (?:translation|permission|access flag) fault)"
+
+    const-string v3, "FSC = 0x$1: $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x17
+
+    aput-object v1, v0, v3
+
+    .line 160
+    const-string v1, "^(pc|lr) : ([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})(?: \\[([a-z0-9_]{1,40})(?: [0-9a-f]{40})?\\])?"
+
+    const-string v3, "$1 : $2 [$3]"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x18
+
+    aput-object v1, v0, v3
+
+    .line 161
+    const-string v1, "^([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})(?: \\[([a-z0-9_]{1,40})(?: [0-9a-f]{40})?\\])?$"
+
+    const-string v3, "$1 [$2]"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x19
+
+    aput-object v1, v0, v3
+
+    .line 162
+    const-string v1, "^CPU: ([0-9]{1,2}) (?:UID: [0-9]{1,7} )?PID: ([0-9]{1,7}) Comm: .*?(?: ([0-9]\\.[0-9]{1,3}\\.[0-9]{1,3}-[0-9a-z]{1,8}(?:-g[0-9a-f]{7,16})?)(?: #[0-9]+.*)?)?$"
+
+    const-string v3, "CPU: $1 PID: $2 Comm: - $3"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1a
+
+    aput-object v1, v0, v3
+
+    .line 165
+    const-string v1, "^Workqueue: .* ([a-z_][a-z0-9_]{2,60})(?: \\[([a-z0-9_]{1,40})\\])?$"
+
+    const-string v3, "Workqueue: - $1 [$2]"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1b
+
+    aput-object v1, v0, v3
+
+    .line 166
+    const-string v1, "(?:^|: )(Watchdog (?:bark|bite))"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1c
+
+    aput-object v1, v0, v3
+
+    .line 167
+    const-string v1, "^(POFF|OFF|ON|PON|FAULT[0-9]?|WARM RESET|S3 RESET) ?: ?([A-Z][A-Z0-9_]{1,30})(?:\\[[A-Z]\\])?"
+
+    const-string v3, "$1 : $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1d
+
+    aput-object v1, v0, v3
+
+    .line 168
+    const-string v1, "^PM: PON by ([A-Z0-9_]{2,20})$"
+
+    const-string v3, "PM: PON by $1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1e
+
+    aput-object v1, v0, v3
+
+    .line 169
+    const-string v1, "^\\(sec_debug_update_restart_reason\\) .{0,20}?pon reason = 0x([0-9a-f]{1,4})"
+
+    const-string v3, "pon reason = 0x$1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x1f
+
+    aput-object v1, v0, v3
+
+    .line 170
+    const-string v1, "^\\(sec_debug_update_restart_reason\\) reboot cmd : (shell|recovery|bootloader|download|userrequested)\\b"
+
+    const-string v3, "reboot cmd : $1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x20
+
+    aput-object v1, v0, v3
+
+    .line 172
+    const-string v1, "^reboot: (Restarting system|Power down|System halted)"
+
+    const-string v3, "reboot: $1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x21
+
+    aput-object v1, v0, v3
+
+    .line 173
+    const-string v1, "(?i)^thermal thermal_zone([0-9]{1,3}): .{0,30}?critical temperature reached ?\\(?([0-9]{1,7})"
+
+    const-string v3, "thermal zone $1 critical temperature $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x22
+
+    aput-object v1, v0, v3
+
+    .line 175
+    const-string v1, "(?i)^(?:[a-z_-]{1,20}: )?thermal shutdown"
+
+    const-string v3, "thermal shutdown"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x23
+
+    aput-object v1, v0, v3
+
+    .line 176
+    const-string v1, "^(UVLO) on (PM[0-9A-Z]{3,8})$"
+
+    const-string v3, "$1 on $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x24
+
+    aput-object v1, v0, v3
+
+    .line 177
+    const-string v1, "(?i)^(?:[a-z0-9_-]{1,30}: )?(under-?voltage)"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x25
+
+    aput-object v1, v0, v3
+
+    .line 178
+    const-string v1, "^ufshcd-qcom [0-9a-f]{1,8}\\.ufsh?c: (saved_err=0x[0-9a-f]{1,8}, saved_uic_err=0x[0-9a-f]{1,8})"
+
+    const-string v3, "ufs $1"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x26
+
+    aput-object v1, v0, v3
+
+    .line 179
+    const-string v1, "^ufshcd-qcom [0-9a-f]{1,8}\\.ufsh?c: (ufshcd_[a-z_]{3,50}): .{0,60}?(?:err|failed)[a-z =]{0,12}(-[0-9]{1,5})"
+
+    const-string v3, "ufs $1 error $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x27
+
+    aput-object v1, v0, v3
+
+    .line 181
+    const-string v1, "^(mmc[0-9]): (?:error (-[0-9]{1,5})|(Timeout waiting for hardware (?:cmd )?interrupt))"
+
+    const-string v3, "$1: error $2$3"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x28
+
+    aput-object v1, v0, v3
+
+    .line 182
+    const-string v1, "I/O error, dev (sd[a-z][0-9]{0,3}|mmcblk[0-9]{1,2}(?:p[0-9]{1,3})?), sector ([0-9]{1,12})"
+
+    const-string v3, "I/O error, dev $1, sector $2"
+
+    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v3, 0x29
+
+    aput-object v1, v0, v3
+
+    .line 184
+    const-string v1, "^(rmnet_dfc: (?:added|removed|dropped|stopped|resumed) mux=[0-9]{1,3} bearer=[0-9]{1,3} t=[0-9]{1,12} stopped=-?[0-9]{1,12} grant=[0-9]{1,10} tx_off=[0-9] rat=-?[0-9]{1,3} off=[0-9]{1,10} on=[0-9]{1,10} held=[0-9]{1,10} held_all=[0-9]{1,10} wd=[0-9]{1,10})$"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v2, 0x2a
+
+    aput-object v1, v0, v2
+
+    .line 185
+    const-string v1, "^rmnet_dfc: (flow add failed mux=[0-9]{1,3} bearer=[0-9]{1,3} rc=-?[0-9]{1,5})$"
+
+    const-string v2, "rmnet_dfc: $1"
+
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    move-result-object v1
+
+    const/16 v2, 0x2b
+
+    aput-object v1, v0, v2
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->RULES:[Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    .line 188
+    const-string v0, "^(?:<[0-9]{1,3}>)?\\s*(?:\\[\\s*([0-9]{1,8}\\.[0-9]{6})\\])?\\s*(?:\\[[^\\]]{0,60}\\]\\s*)?(?:\\{[0-9]{1,12}\\}\\s*|[A-Z] -\\s+[0-9]{1,10} - )?"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->PREFIX:Ljava/util/regex/Pattern;
+
+    .line 190
+    const-string v0, "^(?:(?:x[0-9]{1,2} ?|sp ): [0-9a-f]{16} ?){1,4}$"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->REGISTERS:Ljava/util/regex/Pattern;
+
+    .line 192
+    const-string v0, "(x[0-9]{1,2}|sp) ?: ([0-9a-f]{16})"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->REGISTER:Ljava/util/regex/Pattern;
+
+    .line 193
+    const-string v0, "^(?:Modules linked in:)?(?: ?[a-z0-9_]{1,40}\\([A-Z]{1,6}\\))+"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->MODULES:Ljava/util/regex/Pattern;
+
+    .line 194
+    const-string v0, "[a-z0-9_]{1,40}\\([A-Z]{1,6}\\)"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->MODULE:Ljava/util/regex/Pattern;
+
+    .line 301
     const-string v0, "powermanagerservice(: |\\x00)screen on took ([0-9]{1,9}) ms(?=[\\r\\n\\x00]|$)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -61,7 +720,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->SCREEN_ON:Ljava/util/regex/Pattern;
 
-    .line 97
+    .line 303
     const-string v0, "activitymanager(: |\\x00)(reason: )?input dispatching timed out[ .(]"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -70,7 +729,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->INPUT_TIMEOUT:Ljava/util/regex/Pattern;
 
-    .line 99
+    .line 305
     const-string v0, "android\\.system\\.suspend-service(: |\\x00)!@systemsuspend: write mem\\+[\\r\\n\\x00]*\\z"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -79,7 +738,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->END_SUSPEND:Ljava/util/regex/Pattern;
 
-    .line 111
+    .line 317
     const-string v0, "wlan_forced_stop"
 
     const-string v1, "wlan driver forced stop"
@@ -184,6 +843,846 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
+.end method
+
+.method private static allowed(Ljava/lang/String;[Z)Ljava/lang/String;
+    .registers 11
+
+    .line 203
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->REGISTERS:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v0
+
+    const-string v1, ""
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_4e
+
+    .line 204
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 205
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->REGISTER:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    .line 206
+    :goto_1a
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_49
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v0
+
+    if-lez v0, :cond_29
+
+    const-string v0, " "
+
+    goto :goto_2a
+
+    :cond_29
+    move-object v0, v1
+
+    :goto_2a
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, ": "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/4 v3, 0x2
+
+    invoke-virtual {p0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->register(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1a
+
+    .line 207
+    :cond_49
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 209
+    :cond_4e
+    const-string v0, "Modules linked in:"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_d7
+
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->MODULES:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_64
+
+    goto/16 :goto_d7
+
+    .line 215
+    :cond_64
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->RULES:[Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    array-length v3, v0
+
+    const/4 v4, 0x0
+
+    move v5, v4
+
+    :goto_69
+    if-ge v5, v3, :cond_d5
+
+    aget-object v6, v0, v5
+
+    .line 216
+    iget-object v7, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->pattern:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v7, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v7
+
+    .line 217
+    invoke-virtual {v7}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v8
+
+    if-nez v8, :cond_7c
+
+    .line 215
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_69
+
+    .line 218
+    :cond_7c
+    iget-boolean p0, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->headline:Z
+
+    aput-boolean p0, p1, v4
+
+    .line 219
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 220
+    nop
+
+    :goto_86
+    iget-object p1, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    if-ge v4, p1, :cond_c6
+
+    .line 221
+    iget-object p1, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
+
+    invoke-virtual {p1, v4}, Ljava/lang/String;->charAt(I)C
+
+    move-result p1
+
+    .line 222
+    const/16 v0, 0x24
+
+    if-ne p1, v0, :cond_c1
+
+    add-int/lit8 v0, v4, 0x1
+
+    iget-object v3, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
+
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    if-ge v0, v3, :cond_c1
+
+    iget-object v3, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
+
+    invoke-virtual {v3, v0}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Character;->isDigit(C)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_c1
+
+    .line 223
+    iget-object p1, v6, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->charAt(I)C
+
+    move-result p1
+
+    add-int/lit8 p1, p1, -0x30
+
+    invoke-virtual {v7, p1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 224
+    if-eqz p1, :cond_bf
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 225
+    :cond_bf
+    move v4, v0
+
+    goto :goto_c4
+
+    .line 226
+    :cond_c1
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 220
+    :goto_c4
+    add-int/2addr v4, v2
+
+    goto :goto_86
+
+    .line 229
+    :cond_c6
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, " []"
+
+    invoke-virtual {p0, p1, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 231
+    :cond_d5
+    const/4 p0, 0x0
+
+    return-object p0
+
+    .line 210
+    :cond_d7
+    :goto_d7
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    const-string v0, "modules:"
+
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 211
+    sget-object v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->MODULE:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    .line 212
+    :goto_e4
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_100
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v0
+
+    const/16 v1, 0x8c
+
+    if-ge v0, v1, :cond_100
+
+    const/16 v0, 0x20
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->group()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_e4
+
+    .line 213
+    :cond_100
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static cause(Ljava/lang/String;)Ljava/lang/String;
+    .registers 5
+
+    .line 73
+    if-eqz p0, :cond_5f
+
+    const-string v0, "rwc=[0-9]{1,10} new=[01] [A-Za-z0-9_=|:./ -]{1,91}"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b
+
+    goto :goto_5f
+
+    .line 75
+    :cond_b
+    const-string v0, " new="
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    const/16 v1, 0x20
+
+    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    .line 76
+    sget-object v2, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->PERSONAL:Ljava/util/regex/Pattern;
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v2
+
+    const/16 v3, 0x5f
+
+    if-eqz v2, :cond_4a
+
+    .line 77
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v2, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v1, v3}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object p0
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, "withheld"
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 78
+    :cond_4a
+    invoke-virtual {p0, v1, v3}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object p0
+
+    const/16 v0, 0x7c
+
+    const/16 v1, 0x2c
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object p0
+
+    const/16 v0, 0x2f
+
+    const/16 v1, 0x3a
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 73
+    :cond_5f
+    :goto_5f
+    const-string p0, "unknown"
+
+    return-object p0
+.end method
+
+.method static console(Ljava/lang/String;I)Ljava/lang/String;
+    .registers 14
+
+    .line 239
+    const-string v0, "\nBoot info:\nLast boot reason:"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    .line 240
+    const/4 v1, 0x0
+
+    if-gez v0, :cond_a
+
+    goto :goto_e
+
+    :cond_a
+    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_e
+    const-string v0, "\n"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 241
+    array-length v0, p0
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    .line 242
+    array-length v2, p0
+
+    new-array v2, v2, [Z
+
+    .line 243
+    new-instance v3, Ljava/util/HashSet;
+
+    invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
+
+    .line 244
+    nop
+
+    .line 245
+    array-length v4, p0
+
+    const/4 v5, 0x1
+
+    sub-int/2addr v4, v5
+
+    move v6, v1
+
+    :goto_24
+    if-ltz v4, :cond_c2
+
+    .line 246
+    aget-object v7, p0, v4
+
+    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 247
+    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_34
+
+    goto/16 :goto_be
+
+    .line 248
+    :cond_34
+    add-int/lit8 v6, v6, 0x1
+
+    .line 249
+    invoke-virtual {v7}, Ljava/lang/String;->length()I
+
+    move-result v8
+
+    const/16 v9, 0x7d0
+
+    if-le v8, v9, :cond_42
+
+    invoke-virtual {v7, v1, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 250
+    :cond_42
+    sget-object v8, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->PREFIX:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v8, v7}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v8
+
+    .line 251
+    invoke-virtual {v8}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_53
+
+    invoke-virtual {v8, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v9
+
+    goto :goto_54
+
+    :cond_53
+    const/4 v9, 0x0
+
+    .line 252
+    :goto_54
+    new-array v10, v5, [Z
+
+    aput-boolean v1, v10, v1
+
+    .line 253
+    invoke-virtual {v8}, Ljava/util/regex/Matcher;->end()I
+
+    move-result v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v7, v10}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->allowed(Ljava/lang/String;[Z)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 254
+    if-eqz v7, :cond_be
+
+    if-nez v9, :cond_73
+
+    invoke-virtual {v3, v7}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_73
+
+    goto :goto_be
+
+    .line 255
+    :cond_73
+    if-eqz v9, :cond_8c
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, " "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 256
+    :cond_8c
+    const/16 v8, 0x20
+
+    const/16 v9, 0x5f
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v7
+
+    const/16 v8, 0x2f
+
+    const/16 v9, 0x3a
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v7
+
+    const/16 v8, 0x2b
+
+    const/16 v9, 0x40
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v8, "[^a-zA-Z0-9._,:@=-]"
+
+    const-string v9, "-"
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 257
+    invoke-virtual {v7}, Ljava/lang/String;->length()I
+
+    move-result v8
+
+    const/16 v9, 0xdc
+
+    if-le v8, v9, :cond_b8
+
+    invoke-virtual {v7, v1, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v7
+
+    :cond_b8
+    aput-object v7, v0, v4
+
+    .line 258
+    aget-boolean v7, v10, v1
+
+    aput-boolean v7, v2, v4
+
+    .line 245
+    :cond_be
+    :goto_be
+    add-int/lit8 v4, v4, -0x1
+
+    goto/16 :goto_24
+
+    .line 260
+    :cond_c2
+    array-length v3, p0
+
+    new-array v3, v3, [Z
+
+    .line 261
+    nop
+
+    .line 262
+    move v4, v1
+
+    move v7, v4
+
+    move v8, v7
+
+    :goto_c9
+    const/4 v9, 0x2
+
+    if-ge v4, v9, :cond_101
+
+    .line 263
+    array-length v9, p0
+
+    sub-int/2addr v9, v5
+
+    :goto_ce
+    if-ltz v9, :cond_fe
+
+    const/16 v10, 0xa0
+
+    if-ge v7, v10, :cond_fe
+
+    .line 264
+    aget-object v10, v0, v9
+
+    if-eqz v10, :cond_fb
+
+    aget-boolean v10, v2, v9
+
+    if-nez v4, :cond_de
+
+    move v11, v5
+
+    goto :goto_df
+
+    :cond_de
+    move v11, v1
+
+    :goto_df
+    if-eq v10, v11, :cond_e2
+
+    goto :goto_fb
+
+    .line 266
+    :cond_e2
+    aget-object v10, v0, v9
+
+    invoke-virtual {v10}, Ljava/lang/String;->length()I
+
+    move-result v10
+
+    add-int/2addr v10, v8
+
+    add-int/lit8 v10, v10, 0x16
+
+    if-le v10, p1, :cond_ee
+
+    goto :goto_fb
+
+    .line 267
+    :cond_ee
+    aget-object v10, v0, v9
+
+    invoke-virtual {v10}, Ljava/lang/String;->length()I
+
+    move-result v10
+
+    add-int/lit8 v10, v10, 0x16
+
+    add-int/2addr v8, v10
+
+    .line 268
+    aput-boolean v5, v3, v9
+
+    .line 269
+    add-int/lit8 v7, v7, 0x1
+
+    .line 263
+    :cond_fb
+    :goto_fb
+    add-int/lit8 v9, v9, -0x1
+
+    goto :goto_ce
+
+    .line 262
+    :cond_fe
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_c9
+
+    .line 272
+    :cond_101
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    sub-int/2addr v6, v7
+
+    invoke-virtual {p1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 273
+    nop
+
+    :goto_10c
+    array-length v2, p0
+
+    if-ge v1, v2, :cond_121
+
+    aget-boolean v2, v3, v1
+
+    if-eqz v2, :cond_11e
+
+    const/16 v2, 0xa
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    aget-object v4, v0, v1
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_11e
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_10c
+
+    .line 274
+    :cond_121
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static head(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+    .registers 4
+
+    .line 101
+    new-instance v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1, p0, p1}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;-><init>(ZLjava/lang/String;Ljava/lang/String;)V
+
+    return-object v0
 .end method
 
 .method static history(Ljava/lang/String;Z)Ljava/lang/String;
@@ -294,7 +1793,7 @@
 .method static synthetic lambda$wlan$0(Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/lang/Integer;
     .registers 2
 
-    .line 146
+    .line 352
     invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
 
     move-result p0
@@ -376,43 +1875,43 @@
         }
     .end annotation
 
-    .line 79
+    .line 285
     const v0, 0x40001
 
     new-array v1, v0, [B
 
-    .line 80
+    .line 286
     const/4 v2, 0x0
 
     move v3, v2
 
-    .line 81
+    .line 287
     :goto_7
     if-ge v3, v0, :cond_1e
 
-    .line 82
+    .line 288
     sub-int v4, v0, v3
 
     invoke-virtual {p0, v1, v3, v4}, Ljava/io/InputStream;->read([BII)I
 
     move-result v4
 
-    .line 83
+    .line 289
     if-gez v4, :cond_12
 
     goto :goto_1e
 
-    .line 84
+    .line 290
     :cond_12
     if-eqz v4, :cond_16
 
-    .line 85
+    .line 291
     add-int/2addr v3, v4
 
-    .line 86
+    .line 292
     goto :goto_7
 
-    .line 84
+    .line 290
     :cond_16
     new-instance p0, Ljava/io/IOException;
 
@@ -422,7 +1921,7 @@
 
     throw p0
 
-    .line 87
+    .line 293
     :cond_1e
     :goto_1e
     if-nez v3, :cond_23
@@ -431,7 +1930,7 @@
 
     return-object p0
 
-    .line 88
+    .line 294
     :cond_23
     new-instance p0, Ljava/lang/String;
 
@@ -454,12 +1953,12 @@
 
     move-result-object p0
 
-    .line 89
+    .line 295
     if-ge v3, v0, :cond_3a
 
     return-object p0
 
-    .line 90
+    .line 296
     :cond_3a
     const-string v0, "no_signature"
 
@@ -1149,6 +2648,36 @@
     .end packed-switch
 .end method
 
+.method private static register(Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+
+    .line 198
+    const-string v0, "ffffff"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    const-string v0, "000000000000"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    goto :goto_13
+
+    :cond_11
+    const-string p0, "-"
+
+    :cond_13
+    :goto_13
+    return-object p0
+.end method
+
 .method static release(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
@@ -1174,10 +2703,23 @@
     return-object p0
 .end method
 
+.method private static rule(Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+    .registers 4
+
+    .line 105
+    new-instance v0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1, p0, p1}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;-><init>(ZLjava/lang/String;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
 .method static scan(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 103
+    .line 309
     const/4 v0, 0x1
 
     invoke-static {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->scan(Ljava/lang/String;Z)Ljava/lang/String;
@@ -1190,19 +2732,19 @@
 .method private static scan(Ljava/lang/String;Z)Ljava/lang/String;
     .registers 5
 
-    .line 156
+    .line 362
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 157
+    .line 363
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 158
+    .line 364
     const-string v1, "boot_status: !@ infinite reset happened"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1211,7 +2753,7 @@
 
     if-nez v1, :cond_2b
 
-    .line 159
+    .line 365
     const-string v1, "restarting system with command \'rescueparty_by_bootchecker"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1220,7 +2762,7 @@
 
     if-nez v1, :cond_2b
 
-    .line 160
+    .line 366
     const-string v1, "restarting system with command \'rescuehardy_by_coldchecker"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1229,7 +2771,7 @@
 
     if-nez v1, :cond_2b
 
-    .line 161
+    .line 367
     const-string v1, "restarting system with command \'rescueparty_by_coldchecker"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1243,7 +2785,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 162
+    .line 368
     :cond_30
     const-string v1, "restarting system with command \'rescueparty warm_reboot"
 
@@ -1253,7 +2795,7 @@
 
     if-nez v1, :cond_50
 
-    .line 163
+    .line 369
     const-string v1, "rescueparty: !@ attempting rescue level warm_reboot"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1262,7 +2804,7 @@
 
     if-nez v1, :cond_50
 
-    .line 164
+    .line 370
     const-string v1, "restarting system with command \'rescueparty_warm_reboot"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1271,7 +2813,7 @@
 
     if-nez v1, :cond_50
 
-    .line 165
+    .line 371
     const-string v1, "rescueparty: attempting rescue level warm_reboot"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1285,7 +2827,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 166
+    .line 372
     :cond_55
     const-string v1, "kernel panic - not syncing"
 
@@ -1299,7 +2841,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 167
+    .line 373
     :cond_62
     const-string v1, "watchdog: *** watchdog killing"
 
@@ -1317,7 +2859,7 @@
 
     if-nez v1, :cond_7a
 
-    .line 168
+    .line 374
     const-string v1, "watchdog: bug: soft lockup"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1331,7 +2873,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 169
+    .line 375
     :cond_7f
     const-string v1, "fatal exception:"
 
@@ -1354,7 +2896,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 170
+    .line 376
     :cond_94
     const-string v1, "activitymanager: anr in "
 
@@ -1377,7 +2919,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 171
+    .line 377
     :cond_a9
     const-string v1, "shutdown,thermal"
 
@@ -1391,7 +2933,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 172
+    .line 378
     :cond_b6
     const-string v1, "shutdown,battery"
 
@@ -1405,7 +2947,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 175
+    .line 381
     :cond_c3
     if-eqz p1, :cond_d6
 
@@ -1425,7 +2967,7 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 176
+    .line 382
     :cond_d6
     sget-object p1, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->SCREEN_ON:Ljava/util/regex/Pattern;
 
@@ -1433,7 +2975,7 @@
 
     move-result-object p1
 
-    .line 177
+    .line 383
     :cond_dc
     invoke-virtual {p1}, Ljava/util/regex/Matcher;->find()Z
 
@@ -1441,7 +2983,7 @@
 
     if-eqz v1, :cond_f5
 
-    .line 178
+    .line 384
     const/4 v1, 0x2
 
     invoke-virtual {p1, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -1456,15 +2998,15 @@
 
     if-le v1, v2, :cond_dc
 
-    .line 179
+    .line 385
     const-string p1, ",display_timeout"
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 180
+    .line 386
     nop
 
-    .line 183
+    .line 389
     :cond_f5
     sget-object p1, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->INPUT_TIMEOUT:Ljava/util/regex/Pattern;
 
@@ -1482,7 +3024,7 @@
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 184
+    .line 390
     :cond_106
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -1508,7 +3050,7 @@
 .method static unexpected(Ljava/lang/String;)Z
     .registers 2
 
-    .line 72
+    .line 278
     const-string v0, "bootchecker"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1525,7 +3067,7 @@
 
     if-nez v0, :cond_3b
 
-    .line 73
+    .line 279
     const-string v0, "watchdog"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1542,7 +3084,7 @@
 
     if-nez v0, :cond_3b
 
-    .line 74
+    .line 280
     const-string v0, "thermal"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1559,7 +3101,7 @@
 
     if-nez v0, :cond_3b
 
-    .line 75
+    .line 281
     const-string v0, "hardware_reset"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1579,7 +3121,7 @@
     :goto_3b
     const/4 p0, 0x1
 
-    .line 72
+    .line 278
     :goto_3c
     return p0
 .end method
@@ -1592,43 +3134,43 @@
         }
     .end annotation
 
-    .line 127
+    .line 333
     const v0, 0x200001
 
     new-array v1, v0, [B
 
-    .line 128
+    .line 334
     const/4 v2, 0x0
 
     move v3, v2
 
-    .line 129
+    .line 335
     :goto_7
     if-ge v3, v0, :cond_1e
 
-    .line 130
+    .line 336
     sub-int v4, v0, v3
 
     invoke-virtual {p0, v1, v3, v4}, Ljava/io/InputStream;->read([BII)I
 
     move-result v4
 
-    .line 131
+    .line 337
     if-gez v4, :cond_12
 
     goto :goto_1e
 
-    .line 132
+    .line 338
     :cond_12
     if-eqz v4, :cond_16
 
-    .line 133
+    .line 339
     add-int/2addr v3, v4
 
-    .line 134
+    .line 340
     goto :goto_7
 
-    .line 132
+    .line 338
     :cond_16
     new-instance p0, Ljava/io/IOException;
 
@@ -1638,7 +3180,7 @@
 
     throw p0
 
-    .line 135
+    .line 341
     :cond_1e
     :goto_1e
     if-nez v3, :cond_23
@@ -1647,7 +3189,7 @@
 
     return-object p0
 
-    .line 136
+    .line 342
     :cond_23
     new-instance p0, Ljava/lang/String;
 
@@ -1665,7 +3207,7 @@
 
     move-result-object p0
 
-    .line 137
+    .line 343
     if-ge v3, v0, :cond_37
 
     goto :goto_4a
@@ -1696,19 +3238,19 @@
 .method static wlan(Ljava/lang/String;)Ljava/lang/String;
     .registers 11
 
-    .line 141
+    .line 347
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 142
+    .line 348
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 143
+    .line 349
     sget-object v1, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->WLAN:[[Ljava/lang/String;
 
     array-length v2, v1
@@ -1722,12 +3264,12 @@
 
     aget-object v5, v1, v4
 
-    .line 144
+    .line 350
     move v6, v3
 
     move v7, v6
 
-    .line 145
+    .line 351
     :goto_16
     const/4 v8, 0x1
 
@@ -1755,7 +3297,7 @@
 
     goto :goto_16
 
-    .line 146
+    .line 352
     :cond_2d
     if-lez v7, :cond_3d
 
@@ -1771,13 +3313,13 @@
 
     invoke-virtual {v0, v5, v6, v7}, Ljava/util/LinkedHashMap;->merge(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
 
-    .line 143
+    .line 349
     :cond_3d
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_10
 
-    .line 148
+    .line 354
     :cond_40
     invoke-virtual {v0}, Ljava/util/LinkedHashMap;->isEmpty()Z
 
@@ -1789,13 +3331,13 @@
 
     return-object p0
 
-    .line 149
+    .line 355
     :cond_49
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 150
+    .line 356
     invoke-virtual {v0}, Ljava/util/LinkedHashMap;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -1817,7 +3359,7 @@
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 151
+    .line 357
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
@@ -1860,7 +3402,7 @@
 
     goto :goto_56
 
-    .line 152
+    .line 358
     :cond_89
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

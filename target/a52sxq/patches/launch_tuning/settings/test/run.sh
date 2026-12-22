@@ -12,7 +12,7 @@ RC="$HERE/../a52sxq_launch_tuning.rc"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/stubs" "$TMP/cls"
 javac -nowarn -d "$TMP/stubs" $(find "$HERE/test/stubs" -name '*.java') \
-    $(find "$HERE/src/stubs" -name '*.java' ! -name SemSystemProperties.java)
+    $(find "$HERE/src/stubs" -name '*.java' ! -name SemSystemProperties.java ! -name OwnerOnly.java)
 javac -nowarn -cp "$TMP/stubs" -d "$TMP/cls" "$HERE/src/com/samsung/android/settings/extended/ui/ZramAlgorithmController.java" \
     "$HERE/test/ZramAlgorithmControllerTest.java"
 java -cp "$TMP/cls:$TMP/stubs" com.samsung.android.settings.extended.ui.ZramAlgorithmControllerTest

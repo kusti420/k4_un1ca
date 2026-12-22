@@ -51,4 +51,10 @@ Dies kann einige Minuten dauern."</string>
     <string name="ota_mobile_data_body">Das Update ist %s groß. Du nutzt eine getaktete Verbindung.</string>
     <string name="ota_last_update_failed">Das letzte Update (%s) wurde nicht installiert.</string>
     <string name="ota_last_update_ok">Auf %s aktualisiert.</string>
+    <string name="ota_fail_damaged">Die heruntergeladene Datei ist beschädigt. Versuche, sie erneut herunterzuladen.</string>
+    <string name="ota_fail_replaced">Das Update auf dem Server wurde geändert. Versuche, es erneut herunterzuladen.</string>
+    <string name="ota_fail_metered">Download über dieses Netzwerk nicht möglich. Stelle eine WLAN-Verbindung her oder versuche es erneut, um mobile Daten zu verwenden.</string>
+    <string name="ota_fail_queued">Auf diesem Telefon wartet bereits ein anderer Aktualisierungsvorgang. Versuche es erneut, wenn er abgeschlossen ist.</string>
+    <string name="ota_fail_other">Ein Fehler ist aufgetreten. Versuche es später erneut.</string>
+    <string name="ota_pause_time_limit">Das System hat den Download angehalten, weil das Zeitlimit erreicht wurde. Du kannst ihn jetzt fortsetzen.</string>
 </resources>

@@ -325,6 +325,19 @@
 .method public getAvailabilityStatus()I
     .locals 3
 
+    iget-object v0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x4
+
+    return p0
+
+    :cond_0
     const-string v0, "style"
 
     invoke-direct {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->kind()Ljava/lang/String;
@@ -339,20 +352,20 @@
 
     const/4 v2, 0x2
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_2
 
     invoke-direct {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->editorClock()Z
 
     move-result p0
 
-    if-eqz p0, :cond_0
+    if-eqz p0, :cond_1
 
     return v1
 
-    :cond_0
+    :cond_1
     return v2
 
-    :cond_1
+    :cond_2
     const-string v0, "_values"
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->array(Ljava/lang/String;)[Ljava/lang/String;
@@ -361,22 +374,22 @@
 
     array-length v0, v0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_3
 
     const/4 p0, 0x3
 
     return p0
 
-    :cond_2
+    :cond_3
     invoke-direct {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->editorClock()Z
 
     move-result p0
 
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_4
 
     return v2
 
-    :cond_3
+    :cond_4
     return v1
 .end method
 
@@ -490,7 +503,7 @@
 .method public handlePreferenceTreeClick(Landroidx/preference/Preference;)Z
     .locals 6
 
-    if-eqz p1, :cond_4
+    if-eqz p1, :cond_5
 
     invoke-virtual {p1}, Landroidx/preference/Preference;->getKey()Ljava/lang/String;
 
@@ -509,19 +522,30 @@
     goto/16 :goto_1
 
     :cond_0
-    const-string p1, "style"
+    iget-object p1, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->mContext:Landroid/content/Context;
 
-    invoke-direct {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->kind()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {p1}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
 
     move-result p1
 
     const/4 v0, 0x1
 
-    if-eqz p1, :cond_1
+    if-nez p1, :cond_1
+
+    return v0
+
+    :cond_1
+    const-string p1, "style"
+
+    invoke-direct {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->kind()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
 
     :try_start_0
     iget-object p0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->mContext:Landroid/content/Context;
@@ -562,7 +586,7 @@
     :goto_0
     return v0
 
-    :cond_1
+    :cond_2
     const-string p1, "_entries"
 
     invoke-direct {p0, p1}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->array(Ljava/lang/String;)[Ljava/lang/String;
@@ -571,11 +595,11 @@
 
     array-length v1, p1
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_3
 
     return v0
 
-    :cond_2
+    :cond_3
     new-instance v1, Landroidx/appcompat/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->mContext:Landroid/content/Context;
@@ -620,11 +644,11 @@
 
     move-result v2
 
-    if-eqz v2, :cond_3
+    if-eqz v2, :cond_4
 
     invoke-virtual {v1, v2}, Landroidx/appcompat/app/AlertDialog$Builder;->setTitle(I)V
 
-    :cond_3
+    :cond_4
     const-string v2, "_values"
 
     invoke-direct {p0, v2}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->array(Ljava/lang/String;)[Ljava/lang/String;
@@ -653,7 +677,7 @@
 
     return v0
 
-    :cond_4
+    :cond_5
     :goto_1
     const/4 p0, 0x0
 
@@ -684,6 +708,14 @@
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->array(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
+
+    iget-object v1, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockChoiceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
 
     if-ltz p2, :cond_0
 

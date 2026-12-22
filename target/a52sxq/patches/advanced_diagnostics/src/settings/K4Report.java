@@ -53,16 +53,17 @@ public final class K4Report {
             + "|(children|screen|boxes)=(none|[-0-9,;]{1,8192})"
             + "|callers=(unknown|((android|com[.]android[.]systemui)[.][A-Za-z0-9_.$<>-]+@-?[0-9]{1,10},?){1,4})");
     private static final Pattern EVENT_KEY = Pattern.compile(
-            "(off_)?(baseline|reboot|recorder|standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|screen|wake|call|battery|charging|thermal|font_scale|rotation|"
-            + "tuning|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|"
+            "(off_)?(baseline|reboot|recorder|standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|data_cause|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|(radio|svc|ps|rej|pdn|rat|vrat)[01]|data_slot|data_on|screen|wake|call|battery|charging|thermal|font_scale|rotation|"
+            + "tuning|touch_sensitivity|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|"
             + "hotspot|update|watch|status_icons)");
     private static final Pattern EVENT_VALUE = Pattern.compile(
             "on|off|connected|disconnected|present|absent|interactive|active|idle|low|normal|same|changed|"
-            + "good|bad|begin|end|ok|recovering|stuck|unknown|[0-6]");
+            + "good|bad|begin|end|ok|recovering|stuck|in|out|emergency|suspended|unavailable|none|cause_[0-9]{1,6}|[2-5]g|wifi|unknown|[0-6]");
     private static final String[] KEYS = {
         "rom_release", "rom_commit", "sdk", "boot_count", "elapsed_seconds", "font_scale",
         "density_dpi", "language", "rtl", "power_saver", "thermal_status", "memory",
-        "settings_exit_reasons", "systemui_exit_reasons"
+        "settings_exit_reasons", "systemui_exit_reasons",
+        "settings_helper_exit_reasons", "systemui_helper_exit_reasons"
     };
 
     private static String checked(String value, String pattern) {
@@ -97,13 +98,21 @@ public final class K4Report {
                             + " low=" + m.lowMemory;
                 case "settings_exit_reasons":
                 case "systemui_exit_reasons":
-                    String host = key.equals("settings_exit_reasons") ? c.getPackageName() : "com.android.systemui";
+                case "settings_helper_exit_reasons":
+                case "systemui_helper_exit_reasons":
+                    boolean helpers = key.contains("_helper_");
+                    String host = key.startsWith("settings_") ? c.getPackageName() : "com.android.systemui";
+                    // All retained records: a fetch limit would let helper exits hide the main process.
                     List<ApplicationExitInfo> exits = c.getSystemService(ActivityManager.class)
-                            .getHistoricalProcessExitReasons(host, 0, 8);
+                            .getHistoricalProcessExitReasons(host, 0, 0);
                     StringBuilder codes = new StringBuilder();
-                    for (int i = 0; i < Math.min(8, exits.size()); i++) {
-                        if (i > 0) codes.append(',');
+                    int listed = 0;
+                    for (int i = 0; i < exits.size() && listed < 8; i++) {
                         ApplicationExitInfo exit = exits.get(i);
+                        String helper = K4Exits.helper(exit, host);
+                        if ((helper != null) != helpers) continue;
+                        if (listed++ > 0) codes.append(',');
+                        if (helpers) codes.append(helper).append(':');
                         long stamp = exit.getTimestamp();
                         long age = System.currentTimeMillis() - stamp;
                         codes.append(exit.getReason()).append('@').append(stamp <= 0 || age < 0 ? "unknown"
@@ -190,6 +199,18 @@ public final class K4Report {
         }
     }
 
+    private static final Pattern RADIO = Pattern.compile("[a-z0-9_]+=[a-z0-9_,]+|"
+            + "[0-9]{1,13}\\t[a-z0-9_]+( (dir|slot|error|cause|reason|step|errno)=[A-Za-z0-9_-]+){0,4}");
+
+    private static String radio(Context c) {
+        try {
+            String text = K4Radio.summary(c);
+            if (text == null || text.isEmpty() || text.length() > 65536 || !text.endsWith("\n")) return null;
+            for (String line : text.split("\n")) if (!RADIO.matcher(line).matches()) return null;
+            return text;
+        } catch (RuntimeException | LinkageError failure) { return null; }
+    }
+
     private static String timeline(String text, boolean rules) {
         if (text == null) return UNKNOWN;
         if (text.isEmpty()) return "empty";
@@ -262,7 +283,7 @@ public final class K4Report {
             notice.append("Some events were skipped or overwritten. The report is partial.");
         }
         text.append("incident=").append(saved).append('\n');
-        String boot = local(c,true), state = local(c,false);
+        String boot = local(c,true), state = local(c,false), radio = radio(c);
         String eventStatus = timeline(events,false), ruleStatus = timeline(rules,true);
         // The last recorded boot's persisted timeline: its own file, because elapsed time restarts at boot.
         String previousStatus = previous == null ? "none" : timeline(previous,false);
@@ -271,6 +292,7 @@ public final class K4Report {
         catch (NumberFormatException ignored) { start = -1; }
         text.append("boot=").append(boot == null ? UNKNOWN : "received").append('\n')
             .append("state=").append(state == null ? UNKNOWN : "received").append('\n')
+            .append("radio=").append(radio == null ? UNKNOWN : "received").append('\n')
             .append("events=").append(eventStatus).append('\n')
             .append("events_lost=").append(eventsLost<0 ? UNKNOWN : Integer.toString(eventsLost)).append('\n')
             .append("rules_lost=").append(rulesLost<0 ? UNKNOWN : Integer.toString(rulesLost)).append('\n')
@@ -297,7 +319,7 @@ public final class K4Report {
         text.append(K4DeviceFacts.summary(c));
         text.append("Values describe export time. SystemUI history is bounded and may have gaps or losses.\n")
             .append("Missing or empty history cannot rule out failures. This report does not determine cause.\n")
-            .append("Up to eight exits per host, reason@age at export. History can predate capture. No raw logs included.\n")
+            .append("Up to eight exits per host, reason@age at export. History can predate capture. boot.txt includes crash lines from the previous boot (fixed kernel crash and reset patterns only).\n")
             .append("The private cache keeps up to four reports and prunes files older than one day on export.\n");
         try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(pending, StandardOpenOption.WRITE))) {
             writeEntry(zip, "summary.txt", text.toString());
@@ -307,6 +329,7 @@ public final class K4Report {
             if ("snapshot_received".equals(saved)) writeEntry(zip, "incident.txt", incident);
             if (boot != null) writeEntry(zip,"boot.txt",boot);
             if (state != null) writeEntry(zip,"state.txt",state);
+            if (radio != null) writeEntry(zip,"radio.txt",radio);
             if ("received".equals(eventStatus)) writeEntry(zip,"events.txt",events);
             if ("received".equals(ruleStatus)) writeEntry(zip,"rules.txt",rules);
             if ("received".equals(previousStatus)) writeEntry(zip,"events_previous.txt",previous);

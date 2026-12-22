@@ -55,7 +55,7 @@
         }
     .end annotation
 
-    .line 1451
+    .line 1468
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->val$generation:I
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->val$id:I
@@ -76,7 +76,7 @@
 .method public run()V
     .registers 5
 
-    .line 1455
+    .line 1472
     :try_start_0
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->val$generation:I
 
@@ -102,7 +102,7 @@
 
     goto :goto_5d
 
-    .line 1457
+    .line 1474
     :cond_17
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->val$id:I
 
@@ -116,7 +116,7 @@
 
     return-void
 
-    .line 1458
+    .line 1475
     :cond_22
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$18;
 
@@ -130,7 +130,7 @@
 
     move-result v0
 
-    .line 1459
+    .line 1476
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$18;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$18;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -145,7 +145,7 @@
 
     invoke-interface {v1, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1460
+    .line 1477
     if-eqz v0, :cond_5c
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$18;
@@ -178,27 +178,27 @@
     :try_end_5c
     .catchall {:try_start_0 .. :try_end_5c} :catchall_5e
 
-    .line 1463
+    .line 1480
     :cond_5c
     goto :goto_66
 
-    .line 1455
+    .line 1472
     :cond_5d
     :goto_5d
     return-void
 
-    .line 1461
+    .line 1478
     :catchall_5e
     move-exception v0
 
-    .line 1462
+    .line 1479
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$18$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$18;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$18;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1464
+    .line 1481
     :goto_66
     return-void
 .end method

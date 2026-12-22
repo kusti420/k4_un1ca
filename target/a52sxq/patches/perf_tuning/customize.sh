@@ -31,6 +31,42 @@ unset _P
 # Match the target (A52s stock has it off) so the runtime and odrefresh agree from the start.
 SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
 
+# A 6.12 kernel (ro.boot.a52sxq.k612vb=1, target/a52sxq/patches/kernel_6x_mode) has userfaultfd, and there the CC
+# collector crashes GCash (its library maps a page MAP_FIXED where CC's LinearAlloc sits). The runtime switch is
+# persist.device_config.runtime_native_boot.enable_uffd_gc_2: init writes it on EVERY boot, "true" only on 6.12,
+# directly before odsign (odrefresh validates the /data artifacts against it) and after load_persist_props (a value
+# stored by the previous kernel, or by a device_config push, would otherwise win). "true" left over on 5.4 makes
+# libart reject the boot image. The ro.dalvik.vm prop above stays false: /system is compiled for CC.
+UFFD_SYS="$WORK_DIR/system/system"
+UFFD_SRC="${MODPATH:-$SRC_DIR/target/a52sxq/patches/perf_tuning}"
+[ -f "$UFFD_SYS/etc/init/hw/init.rc" ] || ABORT "perf_tuning: no /system/etc/init/hw/init.rc"
+python3 - "$UFFD_SYS/etc/init/hw/init.rc" << 'PYEOF' || ABORT "perf_tuning: cannot set the userfaultfd GC flag before odsign in init.rc"
+import sys
+p = sys.argv[1]
+lines = open(p).read().split("\n")
+NEW = "    setprop persist.device_config.runtime_native_boot.enable_uffd_gc_2 ${ro.a52s.uffd_gc:-false}"
+odsign = [i for i, l in enumerate(lines) if l.strip() == "start odsign"]
+if len(odsign) != 1:
+    sys.exit("expected one 'start odsign', found %d" % len(odsign))
+i = odsign[0]
+a = max((j for j in range(i) if lines[j].startswith("on ")), default=None)
+if a is None or lines[a].strip() != "on post-fs-data":
+    sys.exit("'start odsign' is not in 'on post-fs-data'")
+before = [l.strip() for l in lines[a:i]]
+if before.count("load_persist_props") != 1 or before.count("exec_start art_boot") != 1:
+    sys.exit("load_persist_props and 'exec_start art_boot' must each come once before 'start odsign'")
+have = [j for j, l in enumerate(lines) if l.split()[:2] == ["setprop", NEW.split()[1]]]
+if not have:
+    lines[i:i] = ["    # a52sxq perf_tuning: userfaultfd GC only on a kernel that has it, rewritten every boot", NEW]
+    open(p, "w").write("\n".join(lines))
+elif have != [i - 1] or lines[i - 1] != NEW:
+    sys.exit("init.rc already sets enable_uffd_gc_2 elsewhere or differently")
+PYEOF
+EVAL "cp -f \"$UFFD_SRC/a52sxq_uffd_gc.rc\" \"$UFFD_SYS/etc/init/a52sxq_uffd_gc.rc\"" || ABORT "perf_tuning: rc copy failed"
+SET_METADATA "system" "system/etc/init/a52sxq_uffd_gc.rc" 0 0 644 "u:object_r:system_file:s0"
+LOG "- userfaultfd GC: on with a 6.12 kernel, off otherwise (written before odsign on every boot)"
+unset UFFD_SYS UFFD_SRC
+
 # The S26U product build.prop enables Settings' large-screen activity embedding (two-pane split); stock A52s does not
 # set it. On this 6.5" panel Settings never splits (isEmbedded=false even in landscape), but every Settings page opened
 # by intent (Quick Settings long-press, notifications, other apps) still goes through the embedding trampoline:

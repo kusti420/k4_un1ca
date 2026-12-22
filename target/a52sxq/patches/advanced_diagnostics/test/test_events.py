@@ -142,6 +142,8 @@ class Check {
         assert events().equals("0\tscreen\ton\tunknown\n");
         K4Events.geometry(true);
         assert events().endsWith("0\tstatus_icons\tbad\tunknown\n");
+        old.event("touch_sensitivity","on");
+        assert events().endsWith("0\ttouch_sensitivity\ton\tunknown\n") : events();
         old.event("wifi","on");
         assert (Handler.alarm!=null)==K4Catalog.LAB;
         old.event("screen","off");
@@ -160,7 +162,7 @@ class Check {
         for(int i=0;i<5000;i++)old.event("off_watch","7");
         String history=events();
         Bundle report=K4Events.command("snapshot");
-        assert Integer.parseInt(report.get("events_lost"))+history.lines().count()==5005;
+        assert Integer.parseInt(report.get("events_lost"))+history.lines().count()==5006;
         if(K4Catalog.LAB) assert Integer.parseInt(report.get("rules_lost"))+report.get("rules").lines().count()==10001;
         assert history.length()<=32768 && history.length()>32000 && history.endsWith("\n");
         assert history.matches("([0-9]+\toff_watch\t7\tunknown\n)++");

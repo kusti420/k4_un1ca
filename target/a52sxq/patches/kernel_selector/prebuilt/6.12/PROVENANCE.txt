@@ -1,5 +1,4 @@
-9.3.232 r9, 2026-12-20. 6.12, Linux 6.12.97-4k-g11eb79be566c.
-Source: a52sxq-mainline fix/all232@483e6a32. Build receipts in agents/kernel133/candidate232/r9/RESULT.md.
-Lab ZIP SHA256 263466b66cda1383ef0c68e21724a6b74a05c49a1cfbe4b695a8088bbbc35136. Only README-TWRP.txt, TITLE in a52s-k612.conf and SHA256SUMS changed for release. F042 and F092 installer unchanged.
-No r9 plain phone result.
-Boot flag update after r9: only META-INF/com/google/android/update-binary changed. Preserve normal 0 or 1, convert recovery 2 to 1 and verify the exact byte after sync. Host tests in test/fixtures/boot-flag.py.
+9.3.240 r15, 2026-12-22. 6.12 plain, Linux 6.12.97-4k-g11eb79be566c.
+Same kernel image as r9 (9.3.232) and r14. Against r14: qcom_rpmh.ko in kernel/vendor-ramdisk-a52.cpio.lz4 and the CPU2 power domain in kernel/vendor_boot.dtb. Sources: k1222/aop (b42a4309, patches 0032 and 0033). Gates: agents/kernel133/candidate232/r15.
+Lab ZIP SHA256 starts 2cec14db. For release only TITLE in a52s-k612.conf, README-TWRP.txt, SHA256SUMS and the installer changed.
+Installer META-INF/com/google/android/update-binary is the one of the previous prebuilt (sha256 afbf4458...): keeps boot flag 0 or 1, converts recovery 2 to 1 and verifies the byte after sync.

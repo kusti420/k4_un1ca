@@ -11,7 +11,7 @@ CLS = "com/samsung/android/settings/extended/ui/ShoalQsStyleController"
 OPT_CLS = "com/samsung/android/settings/extended/ui/ShoalQsOptionController"
 # the panel's own options (ShoalQsOptionController.ROWS): key, title, summary
 OPTIONS = (
-    ("sec_ext_shoal_accent", "Accent colour", "Active tiles, dots, clock seconds and sliders in the theme colour, as IchthysOS"),
+    ("sec_ext_shoal_accent", "Accent color", "Active tiles, dots, clock seconds and sliders in the theme color, as IchthysOS"),
     ("sec_ext_shoal_clock", "Clock in the collapsed shade", "The IchthysOS clock with seconds also in the collapsed shade. The status bar restarts when you change this"),
     ("sec_ext_shoal_tile_haptic", "Tile haptics", "Vibrate when a tile turns on or off and on a long press"),
     ("sec_ext_shoal_slider", "Brightness slider", "Show the brightness slider in the quick panel"),

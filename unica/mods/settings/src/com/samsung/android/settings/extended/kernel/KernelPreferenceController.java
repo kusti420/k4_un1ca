@@ -9,6 +9,8 @@ import android.util.Log;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.systemupdater.InstallPower;
+
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.widget.BannerMessagePreference;
 
@@ -16,6 +18,7 @@ import java.io.File;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.samsung.android.settings.extended.utils.Utils;
 
 /**
@@ -45,6 +48,11 @@ public class KernelPreferenceController extends BasePreferenceController {
         @Override
         public String prop(String key) {
             return SemSystemProperties.get(key, "");
+        }
+
+        @Override
+        public boolean installPowerOk() {
+            return InstallPower.ok(mContext);
         }
 
         @Override
@@ -98,6 +106,7 @@ public class KernelPreferenceController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4 /* DISABLED_FOR_USER */;
         return model().available() ? 0 /* AVAILABLE */ : 3 /* UNSUPPORTED_ON_DEVICE */;
     }
 
@@ -113,6 +122,7 @@ public class KernelPreferenceController extends BasePreferenceController {
             mBanner.setVisible(false);
             mBanner.setNegativeButtonVisible(false);
             mBanner.setPositiveButtonOnClickListener(v -> {
+                if (!OwnerOnly.isOwner(mContext)) return;
                 model().acknowledge();
                 refresh();
             });
@@ -136,7 +146,8 @@ public class KernelPreferenceController extends BasePreferenceController {
                     : string("sec_ext_kernel_running_unknown", m.release()));
         }
         StringBuilder labels = new StringBuilder();
-        for (KernelModel.Entry e : m.choices()) labels.append(labels.length() == 0 ? "" : ", ").append(e.label);
+        // one line each: the labels carry commas of their own
+        for (KernelModel.Entry e : m.choices()) labels.append("\n\u2022 ").append(e.label);
         mPref.setSummary(string("sec_ext_kernel_summary", labels));
 
         if (mBanner != null) {

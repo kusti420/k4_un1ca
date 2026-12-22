@@ -59,7 +59,7 @@
         }
     .end annotation
 
-    .line 1445
+    .line 1462
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->val$generation:I
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->val$id:I
@@ -82,7 +82,7 @@
 .method public run()V
     .registers 10
 
-    .line 1448
+    .line 1465
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->val$generation:I
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -95,7 +95,7 @@
 
     return-void
 
-    .line 1449
+    .line 1466
     :cond_b
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->val$id:I
 
@@ -107,7 +107,7 @@
 
     move-result-object v7
 
-    .line 1451
+    .line 1468
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$18;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -128,6 +128,6 @@
 
     invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1466
+    .line 1483
     return-void
 .end method

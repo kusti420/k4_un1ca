@@ -174,4 +174,128 @@
         <item>V@0849.0 (2025年9月、デフォルト)</item>
         <item>V@0863.1 (2025年12月)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">画面の解像度, 解像度, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Androidをオフにし、キー操作だけで使う音楽モードです。オフの場合、オンにするまでAbyssはシステムに何も残しません。</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">Abyssの開始、Bluetooth、インターネット、モジュール</string>
+    <string name="sec_ext_abyss_title">Abyssコントロールセンター</string>
+    <string name="sec_ext_allow_downgrade_title">アプリのダウングレードを許可</string>
+    <string name="sec_ext_allow_sdkbypass_title">古いAndroid向けアプリを許可</string>
+    <string name="sec_ext_asks_title">ASKSを無効化</string>
+    <string name="sec_ext_boot_sound_title">起動音</string>
+    <string name="sec_ext_category_experimental">試験運用</string>
+    <string name="sec_ext_category_graphics">グラフィック</string>
+    <string name="sec_ext_category_home_clock">ホーム画面の時計</string>
+    <string name="sec_ext_category_kernel">カーネル</string>
+    <string name="sec_ext_category_performance">バッテリーとメモリ</string>
+    <string name="sec_ext_charging_in_use_summary">使用中に本体が温かくなっても充電速度を下げません。充電は速くなりますが、本体はより熱くなります。バッテリーの温度保護は引き続き有効です。</string>
+    <string name="sec_ext_charging_in_use_title">使用中もフル速度で充電</string>
+    <string name="sec_ext_device_name_title">端末名</string>
+    <string name="sec_ext_dialog_reboot_msg">変更を適用するには、本体を再起動してください。</string>
+    <string name="sec_ext_dialog_reboot_negative">後で</string>
+    <string name="sec_ext_dialog_reboot_positive">再起動</string>
+    <string name="sec_ext_dialog_reboot_title">再起動が必要です</string>
+    <string name="sec_ext_drawer_icon_summary">アプリ画面にK4_UN1CA設定のアイコンを追加します</string>
+    <string name="sec_ext_drawer_icon_title">アプリ画面に表示</string>
+    <string name="sec_ext_extra_settings_title">追加設定</string>
+    <string name="sec_ext_games_spoof_title">ゲームの高FPSを解放</string>
+    <string name="sec_ext_gphotos_title">Googleフォトの容量無制限</string>
+    <string name="sec_ext_hide_dev_title">開発者の状態を隠す</string>
+    <string name="sec_ext_hma_summary">他のアプリがインストール済みのアプリを検出できないようにします。</string>
+    <string name="sec_ext_hma_title">インストール済みアプリを隠す</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>自動</item>
+        <item>白</item>
+        <item>テーマの色</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">時計の色</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>自動（被写体の後ろ）</item>
+        <item>上</item>
+        <item>中央</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">時計の位置</string>
+    <string name="sec_ext_home_depth_clock_style_summary">「壁紙とスタイル」&gt;「ギャラリー」で画像を選び、「壁紙に設定」&gt;「ホーム画面」で変更します</string>
+    <string name="sec_ext_home_depth_clock_style_title">時計のスタイル</string>
+    <string name="sec_ext_home_depth_clock_summary">ギャラリーの壁紙エディターで作成した壁紙の人物や被写体の後ろに大きな時計を表示します。壁紙を両方の画面に設定した場合も、ホーム画面にのみ表示されます。</string>
+    <string name="sec_ext_home_depth_clock_title">ホーム画面の奥行き時計</string>
+    <string name="sec_ext_kbhealth_checking">確認中…</string>
+    <string name="sec_ext_kbhealth_expired">有効期限切れ：%1$s</string>
+    <string name="sec_ext_kbhealth_none">Keyboxが見つかりません</string>
+    <string name="sec_ext_kbhealth_none_rom">Keyboxモジュールが見つかりません。上記のROMのKeyboxを使用しています。</string>
+    <string name="sec_ext_kbhealth_pif_double">Play Integrityの仕組みが2つ有効です。このスイッチかPIFモジュールをオフにしてください</string>
+    <string name="sec_ext_kbhealth_pif_locked">オフ：Play Integrityは%1$sモジュールが処理します</string>
+    <string name="sec_ext_kbhealth_revoked">失効（鍵が漏えい）</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">失効（ソフトウェアの欠陥）</string>
+    <string name="sec_ext_kbhealth_revoked_other">Googleにより失効</string>
+    <string name="sec_ext_kbhealth_software">ソフトウェアKeybox：デバイス完全性の判定に合格できません</string>
+    <string name="sec_ext_kbhealth_source">取得元：%1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Googleにより一時停止</string>
+    <string name="sec_ext_kbhealth_title">Keyboxの状態</string>
+    <string name="sec_ext_kbhealth_unavailable">状態を取得できません。タップして再確認してください。</string>
+    <string name="sec_ext_kbhealth_unchecked">有効期限：%1$s。失効しているか確認できませんでした（オフライン？）</string>
+    <string name="sec_ext_kbhealth_unreadable">Keyboxが見つかりましたが、読み取れません</string>
+    <string name="sec_ext_kbhealth_valid">%1$sまで有効</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Play Integrityの仕組みが2つ有効です。「Play Integrity Fix」スイッチかPIFモジュールをオフにしてください</string>
+    <string name="sec_ext_kbhealth_warn_vending">Playストアがkeyboxモジュールの対象リストに含まれていません</string>
+    <string name="sec_ext_kbhealth_warning_title">注意</string>
+    <string name="sec_ext_keybox_clear_title">Keyboxデータを削除</string>
+    <string name="sec_ext_keybox_load_title">Keybox XMLファイルをインポート</string>
+    <string name="sec_ext_keybox_status_checking">有効性を確認中…</string>
+    <string name="sec_ext_keybox_status_loaded">Keyboxを読み込みました</string>
+    <string name="sec_ext_keybox_status_no_data">Keyboxデータがありません</string>
+    <string name="sec_ext_keybox_status_revoked">失効したKeybox</string>
+    <string name="sec_ext_keybox_status_valid">有効なKeybox</string>
+    <string name="sec_ext_keybox_title">ハードウェア認証を偽装</string>
+    <string name="sec_ext_keybox_toast_cleared">Keyboxデータを消去しました。</string>
+    <string name="sec_ext_keybox_toast_error">エラーが発生しました。</string>
+    <string name="sec_ext_keybox_toast_error_xml">XMLファイルを解析できませんでした。</string>
+    <string name="sec_ext_keybox_toast_loaded">Keyboxファイルを読み込みました。</string>
+    <string name="sec_ext_keybox_toast_not_gak">KeyboxはGoogleによって署名されていません。</string>
+    <string name="sec_ext_keybox_toast_not_valid">Keyboxファイルが無効です。</string>
+    <string name="sec_ext_launcher_anim_type_title">ランチャーのアニメーション</string>
+    <string name="sec_ext_max_refresh_rate_title">最大リフレッシュレートを固定</string>
+    <string name="sec_ext_menu_item_reboot_download_title">Downloadモードで再起動</string>
+    <string name="sec_ext_menu_item_reboot_fastboot_title">Fastbootで再起動</string>
+    <string name="sec_ext_menu_item_reboot_recovery_title">リカバリーで再起動</string>
+    <string name="sec_ext_menu_item_reboot_title">再起動</string>
+    <string name="sec_ext_menu_reboot_title">再起動オプション</string>
+    <string name="sec_ext_native_blur_title">ライブブラー</string>
+    <string name="sec_ext_pif_custom_title">PIFプロパティをファイルからインポート</string>
+    <string name="sec_ext_pif_summary">端末を偽装してGoogle Playの認証に合格します。</string>
+    <string name="sec_ext_pif_title">Play Integrity Fix</string>
+    <string name="sec_ext_pif_toast_checking">アップデートを確認中…</string>
+    <string name="sec_ext_pif_toast_custom">カスタムプロパティを読み込みました。</string>
+    <string name="sec_ext_pif_toast_error">エラーが発生しました。</string>
+    <string name="sec_ext_pif_toast_error_custom">ファイルが無効です。</string>
+    <string name="sec_ext_pif_toast_up_to_date">最新バージョンを使用しています。</string>
+    <string name="sec_ext_pif_toast_updated">アップデートが完了しました。</string>
+    <string name="sec_ext_pif_update_title">Play Integrity Fixを更新</string>
+    <string name="sec_ext_play_profile_dialog_msg">Playストアのデータ（設定、検索履歴）が消去されます。アプリとGoogleアカウントは残ります。消去後に本体を再起動してから、Playストアを開いてください。</string>
+    <string name="sec_ext_play_profile_dialog_negative">キャンセル</string>
+    <string name="sec_ext_play_profile_dialog_positive">消去</string>
+    <string name="sec_ext_play_profile_dialog_title">Playの端末情報を更新しますか？</string>
+    <string name="sec_ext_play_profile_done">Playストアのデータを消去しました。再起動してからPlayストアを開いてください。</string>
+    <string name="sec_ext_play_profile_failed">Playストアのデータを消去できませんでした</string>
+    <string name="sec_ext_play_profile_summary">Playストアのデータを消去して、この端末を再登録させます</string>
+    <string name="sec_ext_play_profile_title">Playの端末情報を更新</string>
+    <string name="sec_ext_rom_version_title">ROMバージョン</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">%1$d秒後に以前の解像度に戻ります。</string>
+    <string name="sec_ext_screen_resolution_confirm_title">この解像度を維持しますか？</string>
+    <string name="sec_ext_screen_resolution_custom">カスタム</string>
+    <string name="sec_ext_screen_resolution_keep">維持</string>
+    <string name="sec_ext_screen_resolution_native">ネイティブFHD+</string>
+    <string name="sec_ext_screen_resolution_revert">元に戻す</string>
+    <string name="sec_ext_screen_resolution_title">画面の解像度</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540pでは画面のズームを使用できません。変更するには、画面の解像度をHD+またはネイティブに切り替えてください。</string>
+    <string name="sec_ext_secure_ss_title">保護されたアプリの画面キャプチャを許可</string>
+    <string name="sec_ext_settings_title">K4_UN1CA設定</string>
+    <string name="sec_ext_spoof_settings_title">偽装設定</string>
+    <string name="sec_ext_ss_detection_title">画面キャプチャの検出を無効化</string>
+    <string name="sec_ext_ui_settings_title">UI設定</string>
+    <string name="sec_ext_updates_title">K4_UN1CAアップデート</string>
+    <string name="sec_ext_vulkan_summary">試験運用中の機能です。一部のアプリで表示の乱れや強制終了が発生することがあります。</string>
+    <string name="sec_ext_vulkan_title">Vulkanレンダラー</string>
+    <string name="sec_ext_zram_zstd_summary">より多くのアプリをメモリに保持できますが、CPUの使用量が増えます。再起動後に有効になります。</string>
+    <string name="sec_ext_zram_zstd_title">RAM圧縮を強化（zstd）</string>
 </resources>

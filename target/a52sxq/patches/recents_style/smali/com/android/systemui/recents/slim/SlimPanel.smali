@@ -913,6 +913,16 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$muserLocked(Lcom/android/systemui/recents/slim/SlimPanel;I)Z
+    .registers 2
+
+    invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->userLocked(I)Z
+
+    move-result p0
+
+    return p0
+.end method
+
 .method static bridge synthetic -$$Nest$mwatchIconTheme(Lcom/android/systemui/recents/slim/SlimPanel;)V
     .registers 1
 
@@ -962,10 +972,10 @@
 .method constructor <init>(Landroid/content/Context;Ljava/lang/Object;)V
     .registers 6
 
-    .line 361
+    .line 362
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 68
+    .line 69
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -976,21 +986,21 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
-    .line 69
+    .line 70
     new-instance v0, Lcom/android/systemui/recents/slim/SlimTheme;
 
     invoke-direct {v0}, Lcom/android/systemui/recents/slim/SlimTheme;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
-    .line 74
+    .line 75
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
-    .line 80
+    .line 81
     const-string v0, "SlimRecents-load"
 
     const/4 v1, 0x1
@@ -1001,7 +1011,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLoader:Ljava/util/concurrent/ExecutorService;
 
-    .line 81
+    .line 82
     const-string v0, "SlimRecents-thumb"
 
     const/4 v2, 0x2
@@ -1012,7 +1022,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mThumbs:Ljava/util/concurrent/ExecutorService;
 
-    .line 82
+    .line 83
     const-string v0, "SlimRecents-act"
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->executor(Ljava/lang/String;I)Ljava/util/concurrent/ExecutorService;
@@ -1021,7 +1031,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
-    .line 83
+    .line 84
     const-string v0, "SlimRecents-sys"
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->executor(Ljava/lang/String;I)Ljava/util/concurrent/ExecutorService;
@@ -1030,28 +1040,28 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSystem:Ljava/util/concurrent/ExecutorService;
 
-    .line 85
+    .line 86
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPending:Ljava/util/Map;
 
-    .line 86
+    .line 87
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$1;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimPanel$1;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBatch:Ljava/lang/Runnable;
 
-    .line 219
+    .line 220
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$3;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimPanel$3;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 313
+    .line 314
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$4;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
@@ -1060,61 +1070,61 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettings:Landroid/database/ContentObserver;
 
-    .line 338
+    .line 339
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$5;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimPanel$5;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPackages:Landroid/content/BroadcastReceiver;
 
-    .line 455
+    .line 456
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 514
+    .line 515
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 1041
+    .line 1058
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemTotal:I
 
-    .line 1119
+    .line 1136
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
-    .line 1124
+    .line 1141
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
-    .line 1306
+    .line 1323
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$17;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimPanel$17;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLate:Ljava/lang/Runnable;
 
-    .line 362
+    .line 363
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
-    .line 363
+    .line 364
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRecents:Ljava/lang/Object;
 
-    .line 364
+    .line 365
     return-void
 .end method
 
 .method private addCard(I)Lcom/android/systemui/recents/slim/SlimCardView;
     .registers 13
 
-    .line 1396
+    .line 1413
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1125,7 +1135,7 @@
 
     check-cast v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1398
+    .line 1415
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
@@ -1134,7 +1144,7 @@
 
     if-nez v0, :cond_28
 
-    .line 1399
+    .line 1416
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     iget-object v1, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->identifier:Ljava/lang/String;
@@ -1145,10 +1155,10 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 1400
+    .line 1417
     if-eqz v0, :cond_28
 
-    .line 1401
+    .line 1418
     iget v1, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->state:I
 
     and-int/lit8 v1, v1, -0x4
@@ -1161,18 +1171,18 @@
 
     iput v0, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->state:I
 
-    .line 1405
+    .line 1422
     :cond_28
     invoke-direct {p0, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->previewAllowed(Lcom/android/systemui/recents/slim/SlimTasks$Item;)Z
 
     move-result v0
 
-    .line 1406
+    .line 1423
     if-nez v0, :cond_31
 
     invoke-direct {p0, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->redact(Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 1408
+    .line 1425
     :cond_31
     const/4 v10, 0x0
 
@@ -1213,7 +1223,7 @@
     :cond_4e
     move v5, v10
 
-    .line 1410
+    .line 1427
     :goto_4f
     new-instance v1, Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -1231,7 +1241,7 @@
 
     invoke-direct/range {v1 .. v9}, Lcom/android/systemui/recents/slim/SlimCardView;-><init>(Landroid/content/Context;Lcom/android/systemui/recents/slim/SlimTasks$Item;Lcom/android/systemui/recents/slim/SlimTheme;ZIIZLcom/android/systemui/recents/slim/SlimCardView$Host;)V
 
-    .line 1411
+    .line 1428
     iget-boolean p1, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->top:Z
 
     if-nez p1, :cond_77
@@ -1242,7 +1252,7 @@
 
     if-eq p1, v2, :cond_77
 
-    .line 1412
+    .line 1429
     if-eqz v0, :cond_71
 
     iget p1, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -1256,13 +1266,13 @@
     :cond_71
     const/4 p1, 0x0
 
-    .line 1413
+    .line 1430
     :goto_72
     if-eqz p1, :cond_77
 
     invoke-virtual {v1, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->setThumbnail(Landroid/graphics/Bitmap;)V
 
-    .line 1415
+    .line 1432
     :cond_77
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -1272,7 +1282,7 @@
 
     invoke-direct {p1, v0, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1417
+    .line 1434
     const/high16 v0, 0x40a00000    # 5.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
@@ -1293,22 +1303,22 @@
 
     invoke-virtual {p1, v2, v3, v4, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 1418
+    .line 1435
     iget-object v0, v9, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1, v10, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1419
+    .line 1436
     return-object v1
 .end method
 
 .method private addSidebar()V
     .registers 8
 
-    .line 792
+    .line 793
     iget-object v6, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarContent:Ljava/lang/String;
 
-    .line 793
+    .line 794
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarUse:I
 
     invoke-static {v0, v6}, Lcom/android/systemui/recents/slim/SlimLogic;->sidebarEnabled(ILjava/lang/String;)Z
@@ -1319,19 +1329,19 @@
 
     return-void
 
-    .line 795
+    .line 796
     :cond_b
     iget v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 796
+    .line 797
     iget-object v5, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsContext:Landroid/content/Context;
 
-    .line 797
+    .line 798
     if-nez v5, :cond_12
 
     return-void
 
-    .line 798
+    .line 799
     :cond_12
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarScale:I
 
@@ -1341,17 +1351,17 @@
 
     div-float v4, v0, v1
 
-    .line 799
-    iget v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
+    .line 801
+    iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
-    .line 800
+    .line 802
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$10;
 
     move-object v1, p0
 
-    invoke-direct/range {v0 .. v6}, Lcom/android/systemui/recents/slim/SlimPanel$10;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;IIFLandroid/content/Context;Ljava/lang/String;)V
+    invoke-direct/range {v0 .. v6}, Lcom/android/systemui/recents/slim/SlimPanel$10;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;Lcom/android/systemui/recents/slim/SlimPanel$Root;IFLandroid/content/Context;Ljava/lang/String;)V
 
-    .line 852
+    .line 855
     iget v2, v1, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarSimultaneous:I
 
     const/4 v3, 0x1
@@ -1364,7 +1374,7 @@
 
     goto :goto_33
 
-    .line 853
+    .line 856
     :cond_2c
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
@@ -1372,7 +1382,7 @@
 
     invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 854
+    .line 857
     :goto_33
     return-void
 .end method
@@ -1380,7 +1390,7 @@
 .method private addWindow()V
     .registers 7
 
-    .line 1326
+    .line 1343
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAdded:Z
 
     if-nez v0, :cond_22
@@ -1391,13 +1401,13 @@
 
     goto :goto_22
 
-    .line 1327
+    .line 1344
     :cond_9
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAdded:Z
 
-    .line 1328
+    .line 1345
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
@@ -1416,13 +1426,13 @@
 
     invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1329
+    .line 1346
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->afterAdd()V
 
-    .line 1330
+    .line 1347
     return-void
 
-    .line 1326
+    .line 1343
     :cond_22
     :goto_22
     return-void
@@ -1431,7 +1441,7 @@
 .method private afterAdd()V
     .registers 3
 
-    .line 651
+    .line 652
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSystem:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$8;
@@ -1440,17 +1450,17 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 658
+    .line 659
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->updateMemory()V
 
-    .line 659
+    .line 660
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRestricted:Z
 
     if-nez v0, :cond_14
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->addSidebar()V
 
-    .line 660
+    .line 661
     :cond_14
     return-void
 .end method
@@ -1458,10 +1468,10 @@
 .method private announceClosed(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 5
 
-    .line 1763
+    .line 1780
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->guardCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
-    .line 1764
+    .line 1781
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -1488,14 +1498,14 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->announceForAccessibility(Ljava/lang/CharSequence;)V
 
-    .line 1765
+    .line 1782
     return-void
 .end method
 
 .method private applyFavorites(Ljava/lang/String;)V
     .registers 5
 
-    .line 1920
+    .line 1937
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
     invoke-static {p1, v0}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -1506,21 +1516,21 @@
 
     return-void
 
-    .line 1921
+    .line 1938
     :cond_9
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
-    .line 1922
+    .line 1939
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimLogic;->favorites(Ljava/lang/String;)Ljava/util/Set;
 
     move-result-object p1
 
-    .line 1924
+    .line 1941
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
     if-eqz v0, :cond_2e
 
-    .line 1925
+    .line 1942
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1550,7 +1560,7 @@
 
     goto :goto_19
 
-    .line 1927
+    .line 1944
     :cond_2e
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
@@ -1581,7 +1591,7 @@
 
     goto :goto_34
 
-    .line 1928
+    .line 1945
     :cond_49
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
@@ -1616,7 +1626,7 @@
 
     goto :goto_51
 
-    .line 1929
+    .line 1946
     :cond_69
     return-void
 .end method
@@ -1624,7 +1634,7 @@
 .method private applyPending()V
     .registers 6
 
-    .line 1471
+    .line 1488
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPending:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
@@ -1635,7 +1645,7 @@
 
     return-void
 
-    .line 1472
+    .line 1489
     :cond_9
     new-instance v0, Ljava/util/HashMap;
 
@@ -1643,12 +1653,12 @@
 
     invoke-direct {v0, v1}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
 
-    .line 1473
+    .line 1490
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPending:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->clear()V
 
-    .line 1474
+    .line 1491
     invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -1671,14 +1681,14 @@
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 1475
+    .line 1492
     invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1476
+    .line 1493
     invoke-virtual {v2}, Lcom/android/systemui/recents/slim/SlimCardView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
@@ -1693,7 +1703,7 @@
 
     goto :goto_1d
 
-    .line 1477
+    .line 1494
     :cond_3c
     iget-object v3, v2, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
@@ -1717,11 +1727,11 @@
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->setThumbnail(Landroid/graphics/Bitmap;)V
 
-    .line 1478
+    .line 1495
     :cond_53
     goto :goto_1d
 
-    .line 1479
+    .line 1496
     :cond_54
     return-void
 .end method
@@ -1729,12 +1739,12 @@
 .method private bindSettings()V
     .registers 10
 
-    .line 461
+    .line 462
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
     move-result v0
 
-    .line 462
+    .line 463
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
     if-eqz v1, :cond_11
@@ -1749,7 +1759,7 @@
 
     return-void
 
-    .line 463
+    .line 464
     :cond_11
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
@@ -1759,7 +1769,7 @@
 
     if-eqz v1, :cond_36
 
-    .line 465
+    .line 466
     :try_start_18
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
@@ -1769,28 +1779,28 @@
     :try_end_1f
     .catch Ljava/lang/RuntimeException; {:try_start_18 .. :try_end_1f} :catch_20
 
-    .line 468
+    .line 469
     goto :goto_26
 
-    .line 466
+    .line 467
     :catch_20
     move-exception v1
 
-    .line 467
+    .line 468
     const-string v4, "Cannot unbind settings"
 
     invoke-static {v2, v4, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 469
+    .line 470
     :goto_26
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
-    .line 470
+    .line 471
     iput-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mObserved:Z
 
-    .line 471
+    .line 472
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
     if-eq v0, v1, :cond_33
@@ -1799,36 +1809,36 @@
 
     goto :goto_36
 
-    .line 472
+    .line 473
     :cond_33
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 474
+    .line 475
     :cond_36
     :goto_36
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 475
+    .line 476
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 476
+    .line 477
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     invoke-static {v4, v0}, Lcom/android/systemui/recents/slim/SlimTasks;->forUser(Landroid/content/Context;I)Landroid/content/Context;
 
     move-result-object v0
 
-    .line 477
+    .line 478
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsContext:Landroid/content/Context;
 
-    .line 478
+    .line 479
     if-nez v0, :cond_46
 
     return-void
 
-    .line 479
+    .line 480
     :cond_46
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -1836,7 +1846,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
-    .line 481
+    .line 482
     :try_start_4c
     sget-object v0, Lcom/android/systemui/recents/slim/SlimLogic;->READ_KEYS:[Ljava/lang/String;
 
@@ -1849,7 +1859,7 @@
 
     aget-object v6, v0, v5
 
-    .line 482
+    .line 483
     iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
     invoke-static {v6}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
@@ -1860,30 +1870,30 @@
 
     invoke-virtual {v7, v6, v3, v8}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
-    .line 481
+    .line 482
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_50
 
-    .line 484
+    .line 485
     :cond_62
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mObserved:Z
     :try_end_64
     .catch Ljava/lang/RuntimeException; {:try_start_4c .. :try_end_64} :catch_65
 
-    .line 492
+    .line 493
     goto :goto_74
 
-    .line 485
+    .line 486
     :catch_65
     move-exception v0
 
-    .line 486
+    .line 487
     const-string v1, "Cannot observe settings"
 
     invoke-static {v2, v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 488
+    .line 489
     :try_start_6b
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
@@ -1893,14 +1903,14 @@
     :try_end_72
     .catch Ljava/lang/RuntimeException; {:try_start_6b .. :try_end_72} :catch_73
 
-    .line 491
+    .line 492
     goto :goto_74
 
-    .line 489
+    .line 490
     :catch_73
     move-exception v0
 
-    .line 493
+    .line 494
     :goto_74
     return-void
 .end method
@@ -1908,7 +1918,7 @@
 .method private boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
     .registers 4
 
-    .line 1680
+    .line 1697
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_20
@@ -1951,9 +1961,9 @@
 .end method
 
 .method private build(ZLjava/lang/String;)V
-    .registers 14
+    .registers 15
 
-    .line 884
+    .line 898
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -1962,7 +1972,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
-    .line 885
+    .line 899
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -1971,14 +1981,14 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
-    .line 886
+    .line 900
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 887
+    .line 901
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
@@ -1987,7 +1997,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 892
+    .line 906
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -1996,19 +2006,19 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
-    .line 893
+    .line 907
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
 
-    .line 894
+    .line 908
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
     invoke-virtual {v0, v2}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
 
-    .line 895
+    .line 909
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
@@ -2021,10 +2031,10 @@
 
     invoke-virtual {v0, v3, v4}, Lcom/android/systemui/recents/slim/SlimPanel$Root;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 897
+    .line 911
     if-nez p2, :cond_60
 
-    .line 898
+    .line 912
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
     iget-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLeft:Z
@@ -2053,27 +2063,27 @@
     :goto_56
     invoke-virtual {v0, v3, v2, v4, v2}, Landroid/widget/FrameLayout;->setPadding(IIII)V
 
-    .line 899
+    .line 913
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     const/high16 v3, 0x42480000    # 50.0f
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setElevation(F)V
 
-    .line 901
+    .line 915
     :cond_60
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, v5, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    .line 903
+    .line 917
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 904
+    .line 918
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
     new-instance v4, Lcom/android/systemui/recents/slim/SlimPanel$11;
@@ -2082,7 +2092,7 @@
 
     invoke-virtual {v3, v4}, Lcom/android/systemui/recents/slim/SlimPanel$Root;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
 
-    .line 917
+    .line 931
     const/16 v3, 0x11
 
     const v4, -0x4c4c4d
@@ -2091,19 +2101,19 @@
 
     if-eqz p2, :cond_d2
 
-    .line 919
+    .line 933
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 920
+    .line 934
     new-instance p1, Landroid/widget/ImageView;
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-direct {p1, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 921
+    .line 935
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     const-string v2, "slim_recents_keyguard"
@@ -2114,7 +2124,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 922
+    .line 936
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -2133,14 +2143,14 @@
 
     invoke-virtual {v0, p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 923
+    .line 937
     new-instance p1, Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-direct {p1, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 924
+    .line 938
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-static {v0, p2}, Lcom/android/systemui/recents/slim/SlimText;->get(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -2149,18 +2159,18 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 925
+    .line 939
     invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 926
+    .line 940
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 927
+    .line 941
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 929
+    .line 943
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
@@ -2169,276 +2179,297 @@
 
     iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 930
+    .line 944
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 931
+    .line 945
     return-void
 
-    .line 934
+    .line 948
     :cond_d2
     const/4 p2, 0x0
 
-    if-eqz p1, :cond_19a
+    const/4 v7, 0x2
 
-    .line 936
+    if-eqz p1, :cond_1ad
+
+    .line 950
     new-instance p1, Landroid/widget/LinearLayout;
-
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
-
-    invoke-direct {p1, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 937
-    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 938
-    new-instance v7, Landroid/widget/TextView;
 
     iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    invoke-direct {v7, v8}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    iput-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
+    .line 951
+    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 939
-    iget v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemTextColor:I
+    .line 952
+    new-instance v8, Landroid/widget/TextView;
 
-    .line 940
+    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+
+    invoke-direct {v8, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iput-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
+
+    .line 953
+    iget v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemTextColor:I
+
+    .line 954
+    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
+
+    invoke-static {v8}, Lcom/android/systemui/recents/slim/SlimLogic;->autoColor(I)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_f4
+
+    move v8, v5
+
+    :cond_f4
+    invoke-virtual {v9, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 955
     iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    invoke-static {v7}, Lcom/android/systemui/recents/slim/SlimLogic;->autoColor(I)Z
+    invoke-virtual {v8, v7}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    move-result v9
+    .line 956
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    if-eqz v9, :cond_f3
+    sget-object v9, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    move v7, v5
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    :cond_f3
-    invoke-virtual {v8, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 957
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    .line 941
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v9, 0x5
 
-    invoke-direct {v7, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTextAlignment(I)V
 
-    .line 943
-    const/high16 v8, 0x41c80000    # 25.0f
+    .line 958
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p0, v8}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+    invoke-direct {v8, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v9
-
-    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
-
-    const/high16 v9, 0x40a00000    # 5.0f
+    .line 960
+    const/high16 v9, 0x41c80000    # 25.0f
 
     invoke-direct {p0, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
 
     move-result v10
 
-    invoke-virtual {v7, v10}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
     invoke-direct {p0, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
 
-    move-result v9
+    move-result v10
 
-    iput v9, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
 
-    .line 944
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
-
-    invoke-virtual {p1, v9, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 945
-    new-instance v7, Landroid/widget/ProgressBar;
-
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
-
-    const v10, 0x1010078
-
-    invoke-direct {v7, v9, p2, v10}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    iput-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
-
-    .line 946
-    iget v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBarColor:I
-
-    .line 947
-    invoke-static {v7}, Lcom/android/systemui/recents/slim/SlimLogic;->autoColor(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_131
-
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
-
-    iget v7, v7, Lcom/android/systemui/recents/slim/SlimTheme;->accent:I
-
-    goto :goto_134
-
-    :cond_131
-    const/high16 v9, -0x1000000
-
-    or-int/2addr v7, v9
-
-    .line 948
-    :goto_134
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
-
-    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v10
-
-    invoke-virtual {v9, v10}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 949
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
-
-    const v10, 0xffffff
-
-    and-int/2addr v7, v10
-
-    const/high16 v10, 0x4d000000    # 1.3421773E8f
-
-    or-int/2addr v7, v10
-
-    invoke-static {v7}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v7
-
-    invoke-virtual {v9, v7}, Landroid/widget/ProgressBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 950
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v7, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 952
-    invoke-direct {p0, v8}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
-
-    move-result v9
-
-    const/high16 v10, 0x40e00000    # 7.0f
+    const/high16 v10, 0x40a00000    # 5.0f
 
     invoke-direct {p0, v10}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
 
     move-result v10
 
-    invoke-direct {p0, v8}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+    iput v10, v8, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    move-result v8
+    .line 961
+    iget-object v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    invoke-virtual {v7, v9, v10, v8, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    invoke-virtual {p1, v10, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 953
-    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
+    .line 962
+    new-instance v8, Landroid/widget/ProgressBar;
 
-    invoke-virtual {p1, v8, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget-object v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    .line 955
-    const/high16 v7, 0x40c00000    # 6.0f
+    const v11, 0x1010078
 
-    invoke-direct {p0, v7}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+    invoke-direct {v8, v10, p2, v11}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    move-result v7
+    iput-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
-    int-to-float v7, v7
+    .line 963
+    iget v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBarColor:I
 
-    invoke-virtual {p1, v7}, Landroid/widget/LinearLayout;->setElevation(F)V
+    .line 964
+    invoke-static {v8}, Lcom/android/systemui/recents/slim/SlimLogic;->autoColor(I)Z
 
-    .line 958
-    iget-boolean v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemClear:Z
+    move-result v10
 
-    if-eqz v7, :cond_189
+    if-eqz v10, :cond_144
 
-    .line 959
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
-    const-string v8, "Memory. Touch and hold to close all apps"
+    iget v8, v8, Lcom/android/systemui/recents/slim/SlimTheme;->accent:I
 
-    invoke-static {v7, v8}, Lcom/android/systemui/recents/slim/SlimText;->get(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    goto :goto_147
 
-    move-result-object v7
+    :cond_144
+    const/high16 v10, -0x1000000
 
-    invoke-virtual {p1, v7}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+    or-int/2addr v8, v10
 
-    .line 960
-    new-instance v7, Lcom/android/systemui/recents/slim/SlimPanel$12;
+    .line 965
+    :goto_147
+    iget-object v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
-    invoke-direct {v7, p0}, Lcom/android/systemui/recents/slim/SlimPanel$12;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
+    invoke-static {v8}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
-    invoke-virtual {p1, v7}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+    move-result-object v11
 
-    .line 974
-    :cond_189
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
+    invoke-virtual {v10, v11}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
 
+    .line 966
+    iget-object v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
+
+    const v11, 0xffffff
+
+    and-int/2addr v8, v11
+
+    const/high16 v11, 0x4d000000    # 1.3421773E8f
+
+    or-int/2addr v8, v11
+
+    invoke-static {v8}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v8
+
+    invoke-virtual {v10, v8}, Landroid/widget/ProgressBar;->setProgressBackgroundTintList(Landroid/content/res/ColorStateList;)V
+
+    .line 967
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v8, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v7, p1, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 969
+    invoke-direct {p0, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+
+    move-result v10
+
+    const/high16 v11, 0x40e00000    # 7.0f
+
+    invoke-direct {p0, v11}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {p0, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+
+    move-result v9
+
+    invoke-virtual {v8, v10, v11, v9, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+
+    .line 970
+    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
+
+    invoke-virtual {p1, v9, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 972
+    const/high16 v8, 0x40c00000    # 6.0f
+
+    invoke-direct {p0, v8}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
+
+    move-result v8
+
+    int-to-float v8, v8
+
+    invoke-virtual {p1, v8}, Landroid/widget/LinearLayout;->setElevation(F)V
+
+    .line 975
+    iget-boolean v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemClear:Z
+
+    if-eqz v8, :cond_19c
 
     .line 976
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+
+    const-string v9, "Memory. Touch and hold to close all apps"
+
+    invoke-static {v8, v9}, Lcom/android/systemui/recents/slim/SlimText;->get(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {p1, v8}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 977
+    new-instance v8, Lcom/android/systemui/recents/slim/SlimPanel$12;
+
+    invoke-direct {v8, p0}, Lcom/android/systemui/recents/slim/SlimPanel$12;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
+
+    invoke-virtual {p1, v8}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    .line 991
+    :cond_19c
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
+
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v9, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v8, p1, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 993
     iget p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
 
-    if-ltz p1, :cond_19a
+    if-ltz p1, :cond_1ad
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->showMemory()V
 
-    .line 980
-    :cond_19a
+    .line 997
+    :cond_1ad
     new-instance p1, Landroid/widget/ImageView;
 
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    invoke-direct {p1, v7}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, v8}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
-    .line 981
+    .line 998
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
-    iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+    iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    const-string v8, "slim_recents_empty"
+    const-string v9, "slim_recents_empty"
 
-    invoke-static {v7, v8, v4}, Lcom/android/systemui/recents/slim/SlimRes;->drawable(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
+    invoke-static {v8, v9, v4}, Lcom/android/systemui/recents/slim/SlimRes;->drawable(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v4
 
     invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 982
+    .line 999
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     sget-object v4, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 983
+    .line 1000
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     iget-boolean v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLeft:Z
 
-    const/4 v7, 0x0
+    const/4 v8, 0x0
 
-    if-eqz v4, :cond_1c1
+    if-eqz v4, :cond_1d4
 
     const/high16 v4, 0x43340000    # 180.0f
 
-    goto :goto_1c2
+    goto :goto_1d5
 
-    :cond_1c1
-    move v4, v7
+    :cond_1d4
+    move v4, v8
 
-    :goto_1c2
+    :goto_1d5
     invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setRotation(F)V
 
-    .line 984
+    .line 1001
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->emptyText()Ljava/lang/CharSequence;
@@ -2447,31 +2478,31 @@
 
     invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 985
+    .line 1002
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     const/16 v4, 0x8
 
     invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 986
+    .line 1003
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v9, 0x3f800000    # 1.0f
 
-    invoke-direct {p1, v5, v2, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {p1, v5, v2, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 987
+    .line 1004
     iput v3, p1, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 988
+    .line 1005
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
+    iget-object v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
-    invoke-virtual {v3, v9, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v10, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 990
+    .line 1007
     new-instance p1, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -2480,97 +2511,95 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
-    .line 991
+    .line 1008
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->setFillViewport(Z)V
 
-    .line 992
+    .line 1009
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     invoke-virtual {p1, v2}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->setVerticalScrollBarEnabled(Z)V
 
-    .line 993
+    .line 1010
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
-    const/4 v3, 0x2
+    invoke-virtual {p1, v7}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->setOverScrollMode(I)V
 
-    invoke-virtual {p1, v3}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->setOverScrollMode(I)V
-
-    .line 995
+    .line 1012
     new-instance p1, Landroid/widget/LinearLayout;
 
-    iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
+    iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    invoke-direct {p1, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {p1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
-    .line 996
+    .line 1013
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 997
+    .line 1014
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
-    const/16 v9, 0x50
+    const/16 v3, 0x50
 
-    invoke-virtual {p1, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1000
+    .line 1017
     new-instance p1, Landroid/animation/LayoutTransition;
 
     invoke-direct {p1}, Landroid/animation/LayoutTransition;-><init>()V
 
-    .line 1001
-    invoke-virtual {p1, v3}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
+    .line 1018
+    invoke-virtual {p1, v7}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
-    .line 1002
+    .line 1019
     invoke-virtual {p1, v2}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
-    .line 1003
+    .line 1020
     const/4 v3, 0x4
 
     invoke-virtual {p1, v3}, Landroid/animation/LayoutTransition;->disableTransitionType(I)V
 
-    .line 1004
-    const-wide/16 v9, 0x78
+    .line 1021
+    const-wide/16 v10, 0x78
 
-    invoke-virtual {p1, v9, v10}, Landroid/animation/LayoutTransition;->setDuration(J)V
+    invoke-virtual {p1, v10, v11}, Landroid/animation/LayoutTransition;->setDuration(J)V
 
-    .line 1007
+    .line 1024
     move-object v3, p2
 
     check-cast v3, Landroid/view/View;
 
     sget-object v3, Landroid/view/View;->ALPHA:Landroid/util/Property;
 
-    new-array v9, v1, [F
+    new-array v7, v1, [F
 
-    aput v7, v9, v2
+    aput v8, v7, v2
 
-    .line 1008
-    invoke-static {p2, v3, v9}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+    .line 1025
+    invoke-static {p2, v3, v7}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
     move-result-object p2
 
-    .line 1007
+    .line 1024
     const/4 v3, 0x3
 
     invoke-virtual {p1, v3, p2}, Landroid/animation/LayoutTransition;->setAnimator(ILandroid/animation/Animator;)V
 
-    .line 1009
-    const-wide/16 v9, 0x0
+    .line 1026
+    const-wide/16 v7, 0x0
 
-    invoke-virtual {p1, v1, v9, v10}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
+    invoke-virtual {p1, v1, v7, v8}, Landroid/animation/LayoutTransition;->setStartDelay(IJ)V
 
-    .line 1010
+    .line 1027
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {p2, p1}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
 
-    .line 1011
+    .line 1028
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
@@ -2581,45 +2610,45 @@
 
     invoke-virtual {p1, p2, v3}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1013
+    .line 1030
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v3, v5, v2, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v3, v5, v2, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {p1, p2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1016
+    .line 1033
     new-instance p1, Landroid/widget/LinearLayout;
 
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-direct {p1, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1017
+    .line 1034
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1018
+    .line 1035
     const/16 p2, 0x31
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1019
+    .line 1036
     const/high16 p2, -0x10000
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 1020
+    .line 1037
     new-instance p2, Landroid/widget/ImageView;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-direct {p2, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 1021
+    .line 1038
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     const-string v2, "slim_recents_delete"
@@ -2630,7 +2659,7 @@
 
     invoke-virtual {p2, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1022
+    .line 1039
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x42000000    # 32.0f
@@ -2645,7 +2674,7 @@
 
     invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1023
+    .line 1040
     const/high16 v2, 0x41f00000    # 30.0f
 
     invoke-direct {p0, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
@@ -2654,16 +2683,16 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1024
+    .line 1041
     invoke-virtual {p1, p2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1025
+    .line 1042
     invoke-virtual {p1, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 1026
+    .line 1043
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWarning:Landroid/view/View;
 
-    .line 1027
+    .line 1044
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
@@ -2672,7 +2701,7 @@
 
     invoke-virtual {p2, p1, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1028
+    .line 1045
     return-void
 .end method
 
@@ -2687,7 +2716,7 @@
         }
     .end annotation
 
-    .line 1591
+    .line 1608
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_24
@@ -2716,7 +2745,7 @@
 
     if-ne p2, p1, :cond_24
 
-    .line 1592
+    .line 1609
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
     move-result p2
@@ -2730,7 +2759,7 @@
     :cond_24
     const/4 p1, 0x0
 
-    .line 1591
+    .line 1608
     :goto_25
     return p1
 .end method
@@ -2746,19 +2775,19 @@
         }
     .end annotation
 
-    .line 1106
+    .line 1123
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1107
+    .line 1124
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     if-nez v1, :cond_a
 
     return-object v0
 
-    .line 1108
+    .line 1125
     :cond_a
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
@@ -2771,14 +2800,14 @@
     :goto_12
     if-ltz v1, :cond_26
 
-    .line 1109
+    .line 1126
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 1110
+    .line 1127
     instance-of v3, v2, Lcom/android/systemui/recents/slim/SlimCardView;
 
     if-eqz v3, :cond_23
@@ -2787,13 +2816,13 @@
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1108
+    .line 1125
     :cond_23
     add-int/lit8 v1, v1, -0x1
 
     goto :goto_12
 
-    .line 1112
+    .line 1129
     :cond_26
     return-object v0
 .end method
@@ -2801,7 +2830,7 @@
 .method private clearAll(Ljava/lang/String;)Z
     .registers 14
 
-    .line 1520
+    .line 1537
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
@@ -2810,11 +2839,11 @@
 
     return v1
 
-    .line 1521
+    .line 1538
     :cond_6
     iget v5, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1522
+    .line 1539
     if-ltz v5, :cond_e1
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -2825,13 +2854,13 @@
 
     goto/16 :goto_e1
 
-    .line 1523
+    .line 1540
     :cond_12
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimPanel;->keepOpenTasks()Ljava/util/List;
 
     move-result-object v0
 
-    .line 1524
+    .line 1541
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->refreshFavorites()Z
 
     move-result v2
@@ -2840,21 +2869,21 @@
 
     return v1
 
-    .line 1525
+    .line 1542
     :cond_1d
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
-    .line 1526
+    .line 1543
     new-instance v6, Ljava/util/HashMap;
 
     invoke-direct {v6}, Ljava/util/HashMap;-><init>()V
 
-    .line 1527
+    .line 1544
     new-instance v7, Ljava/util/LinkedHashMap;
 
     invoke-direct {v7}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 1528
+    .line 1545
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2874,7 +2903,7 @@
 
     check-cast v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1529
+    .line 1546
     iget-boolean v8, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->favorite:Z
 
     iget v9, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -2887,7 +2916,7 @@
 
     goto :goto_2f
 
-    .line 1530
+    .line 1547
     :cond_46
     iget v8, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
@@ -2899,7 +2928,7 @@
 
     invoke-interface {v7, v8, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1531
+    .line 1548
     iget v8, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
     invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -2910,22 +2939,22 @@
 
     invoke-interface {v6, v8, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1532
+    .line 1549
     iget-object v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     iget-object v9, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->identifier:Ljava/lang/String;
 
     invoke-interface {v8, v9}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1533
+    .line 1550
     iget v3, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
     invoke-static {v3}, Lcom/android/systemui/recents/slim/SlimThumbs;->remove(I)V
 
-    .line 1534
+    .line 1551
     goto :goto_2f
 
-    .line 1535
+    .line 1552
     :cond_69
     invoke-interface {v7}, Ljava/util/Map;->isEmpty()Z
 
@@ -2935,21 +2964,21 @@
 
     return v1
 
-    .line 1536
+    .line 1553
     :cond_70
     invoke-interface {v7}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v10
 
-    .line 1537
+    .line 1554
     invoke-direct {p0, v10}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetTasks(Ljava/util/Set;)V
 
-    .line 1538
+    .line 1555
     new-instance v8, Ljava/util/HashSet;
 
     invoke-direct {v8, v10}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 1539
+    .line 1556
     iget-wide v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
     const-wide/16 v2, 0x1
@@ -2960,7 +2989,7 @@
 
     move-result-object v11
 
-    .line 1540
+    .line 1557
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/android/systemui/recents/slim/SlimPanel$19;
@@ -2973,7 +3002,7 @@
 
     invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1571
+    .line 1588
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
     move-result-object p1
@@ -2995,7 +3024,7 @@
 
     check-cast v0, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1572
+    .line 1589
     iget-object v1, v0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v1, v1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -3012,7 +3041,7 @@
 
     goto :goto_99
 
-    .line 1573
+    .line 1590
     :cond_b4
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -3038,13 +3067,13 @@
 
     move-result-object v0
 
-    .line 1583
+    .line 1600
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 1584
+    .line 1601
     goto :goto_99
 
-    .line 1585
+    .line 1602
     :cond_d0
     iget-object p1, v3, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
@@ -3060,15 +3089,15 @@
 
     goto :goto_e0
 
-    .line 1586
+    .line 1603
     :cond_dd
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->updateMemoryLater()V
 
-    .line 1587
+    .line 1604
     :goto_e0
     return v0
 
-    .line 1522
+    .line 1539
     :cond_e1
     :goto_e1
     return v1
@@ -3077,7 +3106,7 @@
 .method private closeSystemDialogs(Ljava/lang/String;)V
     .registers 3
 
-    .line 785
+    .line 786
     const-string v0, "recentapps"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3088,7 +3117,7 @@
 
     return-void
 
-    .line 786
+    .line 787
     :cond_9
     const-string v0, "homekey"
 
@@ -3100,83 +3129,83 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 787
+    .line 788
     return-void
 .end method
 
 .method private detach()V
     .registers 4
 
-    .line 765
+    .line 766
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
-    .line 766
+    .line 767
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
-    .line 767
+    .line 768
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSlide:Landroid/widget/FrameLayout;
 
-    .line 768
+    .line 769
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
-    .line 769
+    .line 770
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
-    .line 770
+    .line 771
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
-    .line 771
+    .line 772
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWarning:Landroid/view/View;
 
-    .line 772
+    .line 773
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    .line 773
+    .line 774
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
-    .line 774
+    .line 775
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
-    .line 775
+    .line 776
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimRecents;->showing(Z)V
 
-    .line 776
+    .line 777
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAdded:Z
 
-    .line 777
+    .line 778
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLate:Ljava/lang/Runnable;
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 778
+    .line 779
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPending:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->clear()V
 
-    .line 779
+    .line 780
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
-    .line 780
+    .line 781
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSwipes:Lcom/android/systemui/recents/slim/SlimPanel$Swipes;
 
-    .line 781
+    .line 782
     return-void
 .end method
 
 .method private dp(F)I
     .registers 3
 
-    .line 562
+    .line 563
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -3201,7 +3230,7 @@
 .method private emptyText()Ljava/lang/CharSequence;
     .registers 5
 
-    .line 1032
+    .line 1049
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
@@ -3223,7 +3252,7 @@
 
     move-result v0
 
-    .line 1033
+    .line 1050
     if-eqz v0, :cond_1d
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
@@ -3236,15 +3265,15 @@
 
     return-object v0
 
-    .line 1036
+    .line 1053
     :cond_1d
     goto :goto_1f
 
-    .line 1034
+    .line 1051
     :catchall_1e
     move-exception v0
 
-    .line 1037
+    .line 1054
     :goto_1f
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
@@ -3260,19 +3289,19 @@
 .method private ensureContext()V
     .registers 3
 
-    .line 612
+    .line 613
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     if-nez v0, :cond_16
 
-    .line 613
+    .line 614
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->windowContext()Landroid/content/Context;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    .line 614
+    .line 615
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     const-class v1, Landroid/view/WindowManager;
@@ -3285,7 +3314,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
-    .line 616
+    .line 617
     :cond_16
     return-void
 .end method
@@ -3293,7 +3322,7 @@
 .method private static executor(Ljava/lang/String;I)Ljava/util/concurrent/ExecutorService;
     .registers 3
 
-    .line 351
+    .line 352
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$6;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimPanel$6;-><init>(Ljava/lang/String;)V
@@ -3308,7 +3337,7 @@
 .method private static fade(Landroid/view/View;FFI)Landroid/animation/Animator;
     .registers 6
 
-    .line 2153
+    .line 2170
     const/4 v0, 0x2
 
     new-array v0, v0, [F
@@ -3325,26 +3354,26 @@
 
     move-result-object p1
 
-    .line 2154
+    .line 2171
     int-to-long p2, p3
 
     invoke-virtual {p1, p2, p3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 2155
+    .line 2172
     new-instance p2, Lcom/android/systemui/recents/slim/SlimPanel$25;
 
     invoke-direct {p2, p0}, Lcom/android/systemui/recents/slim/SlimPanel$25;-><init>(Landroid/view/View;)V
 
     invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 2161
+    .line 2178
     return-object p1
 .end method
 
 .method private find(I)Lcom/android/systemui/recents/slim/SlimTasks$Item;
     .registers 5
 
-    .line 1868
+    .line 1885
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
     move-result-object v0
@@ -3366,7 +3395,7 @@
 
     check-cast v1, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1869
+    .line 1886
     iget-object v2, v1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v2, v2, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -3377,11 +3406,11 @@
 
     return-object p1
 
-    .line 1870
+    .line 1887
     :cond_1d
     goto :goto_8
 
-    .line 1871
+    .line 1888
     :cond_1e
     const/4 p1, 0x0
 
@@ -3399,18 +3428,18 @@
         }
     .end annotation
 
-    .line 1669
+    .line 1686
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     monitor-enter v0
 
-    .line 1670
+    .line 1687
     :try_start_3
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->removeAll(Ljava/util/Collection;)Z
 
-    .line 1671
+    .line 1688
     iget-wide v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
     const-wide/16 v3, 0x1
@@ -3419,13 +3448,13 @@
 
     iput-wide v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
-    .line 1672
+    .line 1689
     monitor-exit v0
 
-    .line 1673
+    .line 1690
     return-void
 
-    .line 1672
+    .line 1689
     :catchall_11
     move-exception p1
 
@@ -3439,20 +3468,20 @@
 .method private forgetLabels(Ljava/lang/String;)V
     .registers 3
 
-    .line 1127
+    .line 1144
     sget-object v0, Lcom/android/systemui/recents/slim/SlimTasks;->labels:Lcom/android/systemui/recents/slim/SlimLabelCache;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimLabelCache;->forget(Ljava/lang/String;)V
 
-    .line 1128
+    .line 1145
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
-    .line 1129
+    .line 1146
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPreload:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1130
+    .line 1147
     return-void
 .end method
 
@@ -3467,12 +3496,12 @@
         }
     .end annotation
 
-    .line 1646
+    .line 1663
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     monitor-enter v0
 
-    .line 1647
+    .line 1664
     :try_start_3
     iget-wide v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
@@ -3482,17 +3511,17 @@
 
     iput-wide v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
-    .line 1648
+    .line 1665
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     invoke-interface {v1, p1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
 
-    .line 1649
+    .line 1666
     monitor-exit v0
     :try_end_10
     .catchall {:try_start_3 .. :try_end_10} :catchall_61
 
-    .line 1650
+    .line 1667
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
     if-eqz v0, :cond_19
@@ -3501,7 +3530,7 @@
 
     invoke-static {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->removeIds(Ljava/util/List;Ljava/util/Set;)V
 
-    .line 1651
+    .line 1668
     :cond_19
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
@@ -3514,7 +3543,7 @@
     :goto_21
     if-ltz v0, :cond_60
 
-    .line 1652
+    .line 1669
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3537,13 +3566,13 @@
 
     goto :goto_5d
 
-    .line 1653
+    .line 1670
     :cond_38
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mOwnColors:[Z
 
     if-eqz v1, :cond_4e
 
-    .line 1654
+    .line 1671
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mOwnColors:[Z
 
     add-int/lit8 v2, v0, 0x1
@@ -3562,13 +3591,13 @@
 
     invoke-static {v1, v2, v3, v0, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 1656
+    .line 1673
     :cond_4e
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1657
+    .line 1674
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBuilt:I
 
     if-ge v0, v1, :cond_5d
@@ -3579,18 +3608,18 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBuilt:I
 
-    .line 1651
+    .line 1668
     :cond_5d
     :goto_5d
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_21
 
-    .line 1659
+    .line 1676
     :cond_60
     return-void
 
-    .line 1649
+    .line 1666
     :catchall_61
     move-exception p1
 
@@ -3605,7 +3634,7 @@
 .method private guardCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
     .registers 3
 
-    .line 186
+    .line 187
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->previewAllowed(Lcom/android/systemui/recents/slim/SlimTasks$Item;)Z
@@ -3618,7 +3647,7 @@
 
     return p1
 
-    .line 187
+    .line 188
     :cond_a
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
@@ -3626,17 +3655,17 @@
 
     if-nez v0, :cond_1a
 
-    .line 188
+    .line 189
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->redact(Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 189
+    .line 190
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->redact(Lcom/android/systemui/recents/slim/SlimTheme;)V
 
-    .line 191
+    .line 192
     :cond_1a
     const/4 p1, 0x0
 
@@ -3646,7 +3675,7 @@
 .method private hasClearable()Z
     .registers 6
 
-    .line 1497
+    .line 1514
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->refreshFavorites()Z
 
     move-result v0
@@ -3657,13 +3686,13 @@
 
     return v1
 
-    .line 1498
+    .line 1515
     :cond_8
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimPanel;->keepOpenTasks()Ljava/util/List;
 
     move-result-object v0
 
-    .line 1499
+    .line 1516
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3683,7 +3712,7 @@
 
     check-cast v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1500
+    .line 1517
     iget-boolean v4, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->favorite:Z
 
     iget v3, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -3698,11 +3727,11 @@
 
     return v0
 
-    .line 1501
+    .line 1518
     :cond_2a
     goto :goto_12
 
-    .line 1502
+    .line 1519
     :cond_2b
     return v1
 .end method
@@ -3710,7 +3739,7 @@
 .method private hasProtectedTask()Z
     .registers 6
 
-    .line 1506
+    .line 1523
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->refreshFavorites()Z
 
     move-result v0
@@ -3721,13 +3750,13 @@
 
     return v1
 
-    .line 1507
+    .line 1524
     :cond_8
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimPanel;->keepOpenTasks()Ljava/util/List;
 
     move-result-object v0
 
-    .line 1508
+    .line 1525
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3747,7 +3776,7 @@
 
     check-cast v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1509
+    .line 1526
     iget-boolean v4, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->favorite:Z
 
     iget v3, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
@@ -3760,11 +3789,11 @@
 
     return v1
 
-    .line 1510
+    .line 1527
     :cond_29
     goto :goto_12
 
-    .line 1511
+    .line 1528
     :cond_2a
     const/4 v0, 0x0
 
@@ -3782,7 +3811,7 @@
         }
     .end annotation
 
-    .line 420
+    .line 421
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
@@ -3807,7 +3836,7 @@
         }
     .end annotation
 
-    .line 426
+    .line 427
     const-string v0, "value"
 
     const/4 v1, 0x0
@@ -3824,19 +3853,19 @@
 
     goto :goto_45
 
-    .line 428
+    .line 429
     :cond_e
     :try_start_e
     new-instance v2, Landroid/os/Bundle;
 
     invoke-direct {v2}, Landroid/os/Bundle;-><init>()V
 
-    .line 429
+    .line 430
     const-string v3, "_user"
 
     invoke-virtual {v2, v3, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 430
+    .line 431
     sget-object v3, Landroid/provider/Settings$System;->CONTENT_URI:Landroid/net/Uri;
 
     const-string v4, "GET_system"
@@ -3847,7 +3876,7 @@
 
     move-result-object p0
 
-    .line 432
+    .line 433
     if-eqz p0, :cond_3b
 
     invoke-virtual {p0, v0}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
@@ -3862,7 +3891,7 @@
 
     if-ne p1, v2, :cond_3b
 
-    .line 433
+    .line 434
     invoke-virtual {p0, v0}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -3877,26 +3906,26 @@
 
     return-object p0
 
-    .line 437
+    .line 438
     :cond_3b
     goto :goto_44
 
-    .line 435
+    .line 436
     :catch_3c
     move-exception p0
 
-    .line 436
+    .line 437
     const-string p1, "SlimRecents"
 
     const-string v0, "Cannot read hidden apps"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 438
+    .line 439
     :goto_44
     return-object v1
 
-    .line 426
+    .line 427
     :cond_45
     :goto_45
     return-object v1
@@ -3905,7 +3934,7 @@
 .method private invalidateTaskSettings()V
     .registers 5
 
-    .line 1136
+    .line 1153
     iget-wide v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mListSettingsVersion:J
 
     const-wide/16 v2, 0x1
@@ -3914,15 +3943,15 @@
 
     iput-wide v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mListSettingsVersion:J
 
-    .line 1137
+    .line 1154
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
-    .line 1138
+    .line 1155
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPreload:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1139
+    .line 1156
     return-void
 .end method
 
@@ -3936,7 +3965,7 @@
         }
     .end annotation
 
-    .line 1485
+    .line 1502
     const/4 v0, 0x0
 
     :try_start_1
@@ -3958,7 +3987,7 @@
 
     move-result-object v1
 
-    .line 1486
+    .line 1503
     const-string v2, "android.app.IActivityManager"
 
     invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -3973,7 +4002,7 @@
 
     move-result-object v4
 
-    .line 1487
+    .line 1504
     invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
@@ -3994,7 +4023,7 @@
 
     check-cast v1, Ljava/util/List;
 
-    .line 1488
+    .line 1505
     if-eqz v1, :cond_36
 
     goto :goto_3a
@@ -4009,25 +4038,25 @@
     :goto_3a
     return-object v1
 
-    .line 1489
+    .line 1506
     :catchall_3b
     move-exception v1
 
-    .line 1490
+    .line 1507
     const-string v2, "SlimRecents"
 
     const-string v3, "Cannot check Keep open tasks"
 
     invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1491
+    .line 1508
     return-object v0
 .end method
 
 .method private labelVersion()J
     .registers 6
 
-    .line 1143
+    .line 1160
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -4038,7 +4067,7 @@
 
     move-result-object v0
 
-    .line 1144
+    .line 1161
     sget-object v1, Lcom/android/systemui/recents/slim/SlimTasks;->labels:Lcom/android/systemui/recents/slim/SlimLabelCache;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconPack:Ljava/lang/String;
@@ -4067,7 +4096,7 @@
 .method private load()V
     .registers 11
 
-    .line 1159
+    .line 1176
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
     const/4 v1, 0x1
@@ -4076,25 +4105,25 @@
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 1160
+    .line 1177
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 1161
+    .line 1178
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPreload:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1162
+    .line 1179
     const/4 v5, 0x0
 
     iput-object v5, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPreload:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1163
+    .line 1180
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->labelVersion()J
 
     move-result-wide v6
 
-    .line 1164
+    .line 1181
     iget-wide v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLastLabelVersion:J
 
     cmp-long v8, v8, v6
@@ -4103,7 +4132,7 @@
 
     iput-object v5, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLast:Ljava/util/List;
 
-    .line 1165
+    .line 1182
     :cond_1b
     if-eqz v4, :cond_2c
 
@@ -4126,7 +4155,7 @@
     :cond_2c
     const/4 v1, 0x0
 
-    .line 1166
+    .line 1183
     :goto_2d
     if-nez v1, :cond_33
 
@@ -4134,16 +4163,16 @@
 
     move-result-object v4
 
-    .line 1167
+    .line 1184
     :cond_33
     nop
 
-    .line 1168
+    .line 1185
     new-instance v2, Lcom/android/systemui/recents/slim/SlimPanel$15;
 
     invoke-direct {v2, p0, v0, v4, v1}, Lcom/android/systemui/recents/slim/SlimPanel$15;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;ILcom/android/systemui/recents/slim/SlimPanel$Pending;Z)V
 
-    .line 1194
+    .line 1211
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLate:Ljava/lang/Runnable;
@@ -4152,7 +4181,7 @@
 
     invoke-virtual {v0, v1, v5, v6}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1195
+    .line 1212
     iget-boolean v0, v4, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->done:Z
 
     if-eqz v0, :cond_4a
@@ -4161,11 +4190,11 @@
 
     goto :goto_4c
 
-    .line 1196
+    .line 1213
     :cond_4a
     iput-object v2, v4, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->consumer:Ljava/lang/Runnable;
 
-    .line 1197
+    .line 1214
     :goto_4c
     return-void
 .end method
@@ -4173,7 +4202,7 @@
 .method private loadThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;I)V
     .registers 11
 
-    .line 1441
+    .line 1458
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-boolean v0, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->top:Z
@@ -4188,18 +4217,18 @@
 
     goto :goto_2b
 
-    .line 1442
+    .line 1459
     :cond_d
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v4, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
-    .line 1443
+    .line 1460
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v5, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->pkg:Ljava/lang/String;
 
-    .line 1444
+    .line 1461
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->thumbWidth()I
 
     move-result v0
@@ -4208,7 +4237,7 @@
 
     move-result-object v6
 
-    .line 1445
+    .line 1462
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mThumbs:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$18;
@@ -4223,10 +4252,10 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1468
+    .line 1485
     return-void
 
-    .line 1441
+    .line 1458
     :cond_2b
     :goto_2b
     return-void
@@ -4235,7 +4264,7 @@
 .method private matchesList(Lcom/android/systemui/recents/slim/SlimPanel$Pending;J)Z
     .registers 6
 
-    .line 1213
+    .line 1230
     iget-wide v0, p1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->labelVersion:J
 
     cmp-long p2, v0, p2
@@ -4262,7 +4291,7 @@
 
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
-    .line 1214
+    .line 1231
     invoke-static {p1, p2}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result p1
@@ -4276,7 +4305,7 @@
     :cond_22
     const/4 p1, 0x0
 
-    .line 1213
+    .line 1230
     :goto_23
     return p1
 .end method
@@ -4284,7 +4313,7 @@
 .method private params(IZLjava/lang/String;Z)Landroid/view/WindowManager$LayoutParams;
     .registers 11
 
-    .line 576
+    .line 577
     new-instance v0, Landroid/view/WindowManager$LayoutParams;
 
     const v4, 0x1870120
@@ -4299,7 +4328,7 @@
 
     invoke-direct/range {v0 .. v5}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
 
-    .line 584
+    .line 585
     if-eqz p2, :cond_11
 
     const/4 p1, 0x3
@@ -4314,12 +4343,12 @@
 
     iput p1, v0, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    .line 585
+    .line 586
     const/4 p1, 0x0
 
     invoke-virtual {v0, p1}, Landroid/view/WindowManager$LayoutParams;->setFitInsetsTypes(I)V
 
-    .line 586
+    .line 587
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     iget p4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAnimation:I
@@ -4336,7 +4365,7 @@
 
     iput p1, v0, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
 
-    .line 587
+    .line 588
     iget p1, v0, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
 
     if-nez p1, :cond_4c
@@ -4369,51 +4398,51 @@
 
     invoke-static {p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 588
+    .line 589
     :cond_4c
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->unblurred(Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 589
+    .line 590
     invoke-virtual {v0, p3}, Landroid/view/WindowManager$LayoutParams;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 590
+    .line 591
     return-object v0
 .end method
 
 .method private pinchEnded(Z)V
     .registers 12
 
-    .line 2109
+    .line 2126
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mContent:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWarning:Landroid/view/View;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
-    .line 2110
+    .line 2127
     if-nez v0, :cond_9
 
     return-void
 
-    .line 2111
+    .line 2128
     :cond_9
     invoke-virtual {v0}, Landroid/view/View;->getAlpha()F
 
     move-result v3
 
-    .line 2112
+    .line 2129
     const/high16 v4, 0x3f800000    # 1.0f
 
     if-nez p1, :cond_2e
 
-    .line 2113
+    .line 2130
     if-eqz v1, :cond_18
 
     const/16 p1, 0x8
 
     invoke-virtual {v1, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2114
+    .line 2131
     :cond_18
     cmpg-float p1, v3, v4
 
@@ -4435,11 +4464,11 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2115
+    .line 2132
     :cond_2d
     return-void
 
-    .line 2117
+    .line 2134
     :cond_2e
     const-string p1, "SlimRecents"
 
@@ -4447,22 +4476,22 @@
 
     invoke-static {p1, v5}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 2118
+    .line 2135
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->hasProtectedTask()Z
 
     move-result p1
 
-    .line 2119
+    .line 2136
     new-instance v5, Landroid/animation/AnimatorSet;
 
     invoke-direct {v5}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 2120
+    .line 2137
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2121
+    .line 2138
     const/4 v7, 0x0
 
     const/16 v8, 0x12c
@@ -4473,7 +4502,7 @@
 
     invoke-interface {v6, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2122
+    .line 2139
     const/16 v9, 0x190
 
     invoke-static {v0, v3, v4, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->fade(Landroid/view/View;FFI)Landroid/animation/Animator;
@@ -4482,36 +4511,36 @@
 
     invoke-interface {v6, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2123
+    .line 2140
     if-nez p1, :cond_79
 
     if-eqz v2, :cond_79
 
-    .line 2124
+    .line 2141
     invoke-static {v2, v4, v7, v8}, Lcom/android/systemui/recents/slim/SlimPanel;->fade(Landroid/view/View;FFI)Landroid/animation/Animator;
 
     move-result-object p1
 
     invoke-interface {v6, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2125
+    .line 2142
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     if-eqz p1, :cond_79
 
-    .line 2126
+    .line 2143
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     invoke-virtual {p1, v7}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 2127
+    .line 2144
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     const/4 v3, 0x0
 
     invoke-virtual {p1, v3}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 2128
+    .line 2145
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
     invoke-static {p1, v7, v4, v9}, Lcom/android/systemui/recents/slim/SlimPanel;->fade(Landroid/view/View;FFI)Landroid/animation/Animator;
@@ -4520,21 +4549,21 @@
 
     invoke-interface {v6, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2131
+    .line 2148
     :cond_79
     invoke-virtual {v5, v6}, Landroid/animation/AnimatorSet;->playTogether(Ljava/util/Collection;)V
 
-    .line 2132
+    .line 2149
     new-instance p1, Lcom/android/systemui/recents/slim/SlimPanel$24;
 
     invoke-direct {p1, p0, v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel$24;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
 
     invoke-virtual {v5, p1}, Landroid/animation/AnimatorSet;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 2149
+    .line 2166
     invoke-virtual {v5}, Landroid/animation/AnimatorSet;->start()V
 
-    .line 2150
+    .line 2167
     return-void
 .end method
 
@@ -4549,12 +4578,12 @@
         }
     .end annotation
 
-    .line 1337
+    .line 1354
     const/4 v0, 0x1
 
     invoke-direct {p0, p1, p2, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->populate(Ljava/util/List;IZ)V
 
-    .line 1338
+    .line 1355
     return-void
 .end method
 
@@ -4569,14 +4598,14 @@
         }
     .end annotation
 
-    .line 1341
+    .line 1358
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1342
+    .line 1359
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
@@ -4584,41 +4613,41 @@
 
     move-result-object v0
 
-    .line 1343
+    .line 1360
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
 
-    .line 1344
+    .line 1361
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 1345
+    .line 1362
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setLayoutTransition(Landroid/animation/LayoutTransition;)V
 
-    .line 1346
+    .line 1363
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
-    .line 1347
+    .line 1364
     iput-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSwipes:Lcom/android/systemui/recents/slim/SlimPanel$Swipes;
 
-    .line 1348
+    .line 1365
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
     new-array v1, v0, [I
 
-    .line 1349
+    .line 1366
     const/4 v2, 0x0
 
     move v3, v2
@@ -4640,7 +4669,7 @@
 
     goto :goto_2c
 
-    .line 1350
+    .line 1367
     :cond_3b
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
@@ -4652,14 +4681,14 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mOwnColors:[Z
 
-    .line 1351
+    .line 1368
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
     new-array v1, v0, [I
 
-    .line 1352
+    .line 1369
     move v3, v2
 
     :goto_4c
@@ -4679,11 +4708,11 @@
 
     goto :goto_4c
 
-    .line 1353
+    .line 1370
     :cond_5b
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimThumbs;->retain([I)V
 
-    .line 1355
+    .line 1372
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -4696,7 +4725,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 1356
+    .line 1373
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
     invoke-interface {v1}, Landroid/view/WindowManager;->getCurrentWindowMetrics()Landroid/view/WindowMetrics;
@@ -4729,14 +4758,14 @@
 
     sub-int/2addr v1, v3
 
-    .line 1357
+    .line 1374
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v3
 
     new-array v4, v3, [I
 
-    .line 1358
+    .line 1375
     move v5, v2
 
     :goto_8d
@@ -4744,14 +4773,14 @@
 
     if-ge v5, v3, :cond_bb
 
-    .line 1359
+    .line 1376
     invoke-interface {p1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
 
     check-cast v7, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1360
+    .line 1377
     iget-boolean v8, v7, Lcom/android/systemui/recents/slim/SlimTasks$Item;->top:Z
 
     if-nez v8, :cond_ad
@@ -4779,7 +4808,7 @@
     :cond_ad
     move v6, v2
 
-    .line 1361
+    .line 1378
     :goto_ae
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->thumbWidth()I
 
@@ -4791,23 +4820,23 @@
 
     aput v6, v4, v5
 
-    .line 1358
+    .line 1375
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_8d
 
-    .line 1363
+    .line 1380
     :cond_bb
     invoke-static {v1, v4}, Lcom/android/systemui/recents/slim/SlimLogic;->firstBatch(I[I)I
 
     move-result p1
 
-    .line 1364
+    .line 1381
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1365
+    .line 1382
     iput v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBuilt:I
 
     :goto_c6
@@ -4831,11 +4860,11 @@
 
     goto :goto_c6
 
-    .line 1366
+    .line 1383
     :cond_d9
     invoke-direct {p0, v0, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->requestThumbnails(Ljava/util/List;I)V
 
-    .line 1367
+    .line 1384
     iget p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBuilt:I
 
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
@@ -4856,11 +4885,11 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->postOnAnimation(Ljava/lang/Runnable;)V
 
-    .line 1368
+    .line 1385
     :cond_f2
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->updateEmpty()V
 
-    .line 1369
+    .line 1386
     if-eqz p3, :cond_100
 
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
@@ -4871,7 +4900,7 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->resetAnchor()V
 
-    .line 1370
+    .line 1387
     :cond_100
     return-void
 .end method
@@ -4879,7 +4908,7 @@
 .method private previewAllowed(Lcom/android/systemui/recents/slim/SlimTasks$Item;)Z
     .registers 6
 
-    .line 196
+    .line 197
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
@@ -4891,7 +4920,7 @@
 
     check-cast v0, Landroid/app/KeyguardManager;
 
-    .line 197
+    .line 198
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     const-class v2, Landroid/os/UserManager;
@@ -4902,7 +4931,7 @@
 
     check-cast v1, Landroid/os/UserManager;
 
-    .line 198
+    .line 199
     iget-boolean v2, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->redacted:Z
 
     if-nez v2, :cond_4f
@@ -4919,14 +4948,14 @@
 
     iget v2, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->userId:I
 
-    .line 200
+    .line 201
     const v3, 0x186a0
 
     invoke-static {v2, v3}, Ljava/lang/Math;->multiplyExact(II)I
 
     move-result v2
 
-    .line 199
+    .line 200
     invoke-static {v2}, Landroid/os/UserHandle;->getUserHandleForUid(I)Landroid/os/UserHandle;
 
     move-result-object v2
@@ -4943,7 +4972,7 @@
 
     iget v3, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->userId:I
 
-    .line 201
+    .line 202
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -4968,28 +4997,28 @@
 
     return p1
 
-    .line 204
+    .line 205
     :cond_4f
     goto :goto_58
 
-    .line 202
+    .line 203
     :catchall_50
     move-exception v0
 
-    .line 203
+    .line 204
     const-string v1, "SlimRecents"
 
     const-string v2, "Cannot check profile lock"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 205
+    .line 206
     :goto_58
     iget p1, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimThumbs;->remove(I)V
 
-    .line 206
+    .line 207
     const/4 p1, 0x0
 
     return p1
@@ -4998,65 +5027,65 @@
 .method private profileChanged()V
     .registers 3
 
-    .line 210
+    .line 211
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 211
+    .line 212
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 212
+    .line 213
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->clear()V
 
-    .line 213
+    .line 214
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
-    .line 214
+    .line 215
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 215
+    .line 216
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetLabels(Ljava/lang/String;)V
 
-    .line 216
+    .line 217
     new-array v0, v0, [I
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimThumbs;->retain([I)V
 
-    .line 217
+    .line 218
     return-void
 .end method
 
 .method private profileLocked(I)V
     .registers 6
 
-    .line 153
+    .line 154
     const/4 v0, 0x0
 
     new-array v0, v0, [I
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimThumbs;->retain([I)V
 
-    .line 154
+    .line 155
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPending:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 155
+    .line 156
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 156
+    .line 157
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetLabels(Ljava/lang/String;)V
 
-    .line 158
+    .line 159
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -5076,18 +5105,18 @@
 
     check-cast v1, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 159
+    .line 160
     iget v2, v1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->userId:I
 
     if-ne v2, p1, :cond_2b
 
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->redact(Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 160
+    .line 161
     :cond_2b
     goto :goto_18
 
-    .line 161
+    .line 162
     :cond_2c
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
@@ -5110,26 +5139,26 @@
 
     check-cast v1, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 162
+    .line 163
     iget-object v2, v1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v2, v2, Lcom/android/systemui/recents/slim/SlimTasks$Item;->userId:I
 
     if-ne v2, p1, :cond_51
 
-    .line 163
+    .line 164
     iget-object v2, v1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     invoke-direct {p0, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->redact(Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 164
+    .line 165
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
     invoke-virtual {v1, v2}, Lcom/android/systemui/recents/slim/SlimCardView;->redact(Lcom/android/systemui/recents/slim/SlimTheme;)V
 
     goto :goto_67
 
-    .line 165
+    .line 166
     :cond_51
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->guardCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
@@ -5149,17 +5178,17 @@
 
     if-nez v2, :cond_67
 
-    .line 166
+    .line 167
     iget v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->loadThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;I)V
 
-    .line 168
+    .line 169
     :cond_67
     :goto_67
     goto :goto_34
 
-    .line 169
+    .line 170
     :cond_68
     return-void
 .end method
@@ -5167,15 +5196,15 @@
 .method private profileUnlocked()V
     .registers 2
 
-    .line 172
+    .line 173
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 173
+    .line 174
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetLabels(Ljava/lang/String;)V
 
-    .line 174
+    .line 175
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_12
@@ -5186,7 +5215,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->load()V
 
-    .line 175
+    .line 176
     :cond_12
     return-void
 .end method
@@ -5194,17 +5223,17 @@
 .method private static readFavorites(Landroid/content/ContentResolver;I)Ljava/lang/String;
     .registers 5
 
-    .line 1934
+    .line 1951
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 1935
+    .line 1952
     const-string v1, "_user"
 
     invoke-virtual {v0, v1, p1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 1936
+    .line 1953
     sget-object p1, Landroid/provider/Settings$System;->CONTENT_URI:Landroid/net/Uri;
 
     const-string v1, "GET_system"
@@ -5215,7 +5244,7 @@
 
     move-result-object p0
 
-    .line 1938
+    .line 1955
     if-eqz p0, :cond_25
 
     const-string p1, "value"
@@ -5226,7 +5255,7 @@
 
     if-eqz v0, :cond_25
 
-    .line 1941
+    .line 1958
     invoke-virtual {p0, p1}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -5235,7 +5264,7 @@
 
     return-object p0
 
-    .line 1939
+    .line 1956
     :cond_25
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -5249,26 +5278,26 @@
 .method private readSettings()V
     .registers 6
 
-    .line 521
+    .line 522
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->bindSettings()V
 
-    .line 522
+    .line 523
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->watchIconTheme()V
 
-    .line 523
+    .line 524
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
     if-nez v0, :cond_b
 
     return-void
 
-    .line 524
+    .line 525
     :cond_b
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 525
+    .line 526
     const-string v1, "recent_panel_expanded_mode"
 
     invoke-direct {p0, v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5281,7 +5310,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMode:I
 
-    .line 526
+    .line 527
     const-string v1, "recents_max_apps"
 
     const/16 v2, 0xf
@@ -5296,7 +5325,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMaxApps:I
 
-    .line 527
+    .line 528
     const-string v1, "slim_recents_corner_radius"
 
     const/4 v2, 0x5
@@ -5311,7 +5340,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRadiusDp:I
 
-    .line 528
+    .line 529
     const-string v1, "slim_recent_enter_exit_animation"
 
     invoke-direct {p0, v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5320,7 +5349,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAnimation:I
 
-    .line 529
+    .line 530
     const-string v1, "lock_to_app_enabled"
 
     invoke-direct {p0, v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5341,7 +5370,7 @@
     :goto_49
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPinning:Z
 
-    .line 530
+    .line 531
     const-string v1, "slim_recents_mem_display"
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5360,7 +5389,7 @@
     :goto_56
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemShown:Z
 
-    .line 531
+    .line 532
     const-string v1, "slim_recents_mem_display_long_click_clear"
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5379,7 +5408,7 @@
     :goto_63
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemClear:Z
 
-    .line 532
+    .line 533
     const-string v1, "slim_mem_text_color"
 
     const v3, 0xffffff
@@ -5390,7 +5419,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemTextColor:I
 
-    .line 533
+    .line 534
     const-string v1, "slim_mem_bar_color"
 
     invoke-direct {p0, v1, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5399,12 +5428,12 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBarColor:I
 
-    .line 534
+    .line 535
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->hiddenApps()Ljava/util/Set;
 
     move-result-object v1
 
-    .line 535
+    .line 536
     if-eqz v1, :cond_86
 
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBlacklist:Ljava/util/Set;
@@ -5418,16 +5447,16 @@
     :cond_86
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 536
+    .line 537
     :cond_89
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBlacklist:Ljava/util/Set;
 
-    .line 537
+    .line 538
     if-nez v1, :cond_8f
 
     iput-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 538
+    .line 539
     :cond_8f
     const-string v1, "recent_panel_gravity"
 
@@ -5443,7 +5472,7 @@
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLeft:Z
 
-    .line 539
+    .line 540
     const-string v1, "recent_panel_scale_factor"
 
     const/16 v4, 0x73
@@ -5454,10 +5483,10 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScale:I
 
-    .line 540
+    .line 541
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->refreshFavorites()Z
 
-    .line 541
+    .line 542
     const-string v1, "slim_recents_icon_pack"
 
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->string(Ljava/lang/String;)Ljava/lang/String;
@@ -5466,7 +5495,7 @@
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconPack:Ljava/lang/String;
 
-    .line 542
+    .line 543
     const-string v1, "recent_app_sidebar_content"
 
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->string(Ljava/lang/String;)Ljava/lang/String;
@@ -5475,7 +5504,7 @@
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarContent:Ljava/lang/String;
 
-    .line 543
+    .line 544
     const-string v1, "use_recent_app_sidebar"
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5484,7 +5513,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarUse:I
 
-    .line 544
+    .line 545
     const-string v1, "recent_app_sidebar_scale_factor"
 
     const/16 v4, 0x64
@@ -5495,7 +5524,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarScale:I
 
-    .line 545
+    .line 546
     const-string v1, "recent_app_sidebar_bg_color"
 
     invoke-direct {p0, v1, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5504,7 +5533,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarBg:I
 
-    .line 546
+    .line 547
     const-string v1, "recent_app_sidebar_text_color"
 
     invoke-direct {p0, v1, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5513,7 +5542,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarText:I
 
-    .line 547
+    .line 548
     const-string v1, "recent_app_sidebar_disable_labels"
 
     invoke-direct {p0, v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5522,7 +5551,7 @@
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarNoLabels:I
 
-    .line 548
+    .line 549
     const-string v0, "recent_app_sidebar_open_simultaneously"
 
     invoke-direct {p0, v0, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->setting(Ljava/lang/String;I)I
@@ -5531,7 +5560,7 @@
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarSimultaneous:I
 
-    .line 549
+    .line 550
     return-void
 .end method
 
@@ -5547,16 +5576,16 @@
         }
     .end annotation
 
-    .line 1600
+    .line 1617
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
-    .line 1601
+    .line 1618
     iget v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 1602
+    .line 1619
     iget-wide v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mListSettingsVersion:J
 
-    .line 1641
+    .line 1658
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;
 
     move-object v1, p0
@@ -5575,12 +5604,12 @@
 .method private redact(Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
     .registers 4
 
-    .line 178
+    .line 179
     const/4 v0, 0x1
 
     iput-boolean v0, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->redacted:Z
 
-    .line 179
+    .line 180
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     const-string v1, "Content hidden"
@@ -5591,30 +5620,30 @@
 
     iput-object v0, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->label:Ljava/lang/CharSequence;
 
-    .line 180
+    .line 181
     const/4 v0, 0x0
 
     iput-object v0, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 181
+    .line 182
     const/4 v0, 0x0
 
     iput v0, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->color:I
 
-    .line 182
+    .line 183
     iput-boolean v0, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->media:Z
 
-    .line 183
+    .line 184
     return-void
 .end method
 
 .method private refreshFavorites()Z
     .registers 6
 
-    .line 1945
+    .line 1962
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1946
+    .line 1963
     const/4 v1, 0x0
 
     if-ltz v0, :cond_2e
@@ -5631,7 +5660,7 @@
 
     goto :goto_2e
 
-    .line 1949
+    .line 1966
     :cond_10
     const/4 v2, 0x1
 
@@ -5644,10 +5673,10 @@
     :try_end_17
     .catchall {:try_start_11 .. :try_end_17} :catchall_23
 
-    .line 1955
+    .line 1972
     nop
 
-    .line 1956
+    .line 1973
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
     move-result v4
@@ -5656,31 +5685,31 @@
 
     return v1
 
-    .line 1957
+    .line 1974
     :cond_1f
     invoke-direct {p0, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->applyFavorites(Ljava/lang/String;)V
 
-    .line 1958
+    .line 1975
     return v2
 
-    .line 1950
+    .line 1967
     :catchall_23
     move-exception v0
 
-    .line 1952
+    .line 1969
     iput-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 1953
+    .line 1970
     const-string v2, "SlimRecents"
 
     const-string v3, "Cannot read favorites"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1954
+    .line 1971
     return v1
 
-    .line 1946
+    .line 1963
     :cond_2e
     :goto_2e
     return v1
@@ -5689,75 +5718,75 @@
 .method private registerOnce()V
     .registers 10
 
-    .line 667
+    .line 668
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mReceiving:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 668
+    .line 669
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mReceiving:Z
 
-    .line 669
+    .line 670
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->watchProfileLocks()V
 
-    .line 670
+    .line 671
     new-instance v0, Landroid/content/IntentFilter;
 
     const-string v1, "android.intent.action.CLOSE_SYSTEM_DIALOGS"
 
     invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 671
+    .line 672
     const-string v1, "android.intent.action.SCREEN_OFF"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 672
+    .line 673
     const-string v1, "android.intent.action.LOCALE_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 673
+    .line 674
     const-string v1, "android.intent.action.USER_UNLOCKED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 674
+    .line 675
     const-string v1, "android.intent.action.MANAGED_PROFILE_UNLOCKED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 675
+    .line 676
     const-string v1, "android.intent.action.USER_SWITCHED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 676
+    .line 677
     const-string v1, "android.intent.action.PROFILE_AVAILABLE"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 677
+    .line 678
     const-string v1, "android.intent.action.PROFILE_UNAVAILABLE"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 678
+    .line 679
     const-string v1, "android.intent.action.PROFILE_ADDED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 679
+    .line 680
     const-string v1, "android.intent.action.PROFILE_REMOVED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 680
+    .line 681
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mReceiver:Landroid/content/BroadcastReceiver;
@@ -5766,34 +5795,34 @@
 
     invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 681
+    .line 682
     new-instance v0, Landroid/content/IntentFilter;
 
     const-string v1, "android.intent.action.PACKAGE_CHANGED"
 
     invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 682
+    .line 683
     const-string v1, "android.intent.action.PACKAGE_REPLACED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 683
+    .line 684
     const-string v1, "android.intent.action.PACKAGE_REMOVED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 684
+    .line 685
     const-string v1, "android.intent.action.PACKAGE_ADDED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 685
+    .line 686
     const-string v1, "package"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addDataScheme(Ljava/lang/String;)V
 
-    .line 689
+    .line 690
     :try_start_62
     const-class v1, Landroid/content/Context;
 
@@ -5821,7 +5850,7 @@
 
     iget-object v4, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPackages:Landroid/content/BroadcastReceiver;
 
-    .line 691
+    .line 692
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
@@ -5837,28 +5866,28 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_62 .. :try_end_88} :catch_89
     .catch Ljava/lang/RuntimeException; {:try_start_62 .. :try_end_88} :catch_89
 
-    .line 695
+    .line 696
     goto :goto_98
 
-    .line 692
+    .line 693
     :catch_89
     move-exception v1
 
-    .line 693
+    .line 694
     const-string v2, "SlimRecents"
 
     const-string v4, "All-user package updates unavailable"
 
     invoke-static {v2, v4, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 694
+    .line 695
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPackages:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 696
+    .line 697
     :goto_98
     return-void
 .end method
@@ -5866,25 +5895,25 @@
 .method private removeCard(Lcom/android/systemui/recents/slim/SlimCardView;Z)V
     .registers 4
 
-    .line 1768
+    .line 1785
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1769
+    .line 1786
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 1770
+    .line 1787
     if-eqz p2, :cond_f
 
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->announceClosed(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
-    .line 1771
+    .line 1788
     :cond_f
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
@@ -5894,22 +5923,22 @@
 
     if-eqz p1, :cond_1c
 
-    .line 1772
+    .line 1789
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1773
+    .line 1790
     return-void
 
-    .line 1775
+    .line 1792
     :cond_1c
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->updateEmpty()V
 
-    .line 1776
+    .line 1793
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->updateMemoryLater()V
 
-    .line 1777
+    .line 1794
     return-void
 .end method
 
@@ -5927,7 +5956,7 @@
         }
     .end annotation
 
-    .line 1662
+    .line 1679
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v0
@@ -5937,7 +5966,7 @@
     :goto_6
     if-ltz v0, :cond_20
 
-    .line 1663
+    .line 1680
     invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
@@ -5958,13 +5987,13 @@
 
     invoke-interface {p0, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1662
+    .line 1679
     :cond_1d
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_6
 
-    .line 1665
+    .line 1682
     :cond_20
     return-void
 .end method
@@ -5972,10 +6001,10 @@
 .method private removeSidebar(ZZ)V
     .registers 5
 
-    .line 857
+    .line 871
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
-    .line 858
+    .line 872
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarAttached:Z
 
     if-eqz v1, :cond_29
@@ -5984,23 +6013,23 @@
 
     goto :goto_29
 
-    .line 859
+    .line 873
     :cond_9
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarAttached:Z
 
-    .line 860
+    .line 874
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
-    .line 861
+    .line 875
     if-eqz p2, :cond_14
 
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimSidebar;->launchQueued()V
 
-    .line 862
+    .line 876
     :cond_14
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -6010,7 +6039,7 @@
 
     if-eqz p2, :cond_24
 
-    .line 863
+    .line 877
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimSidebar;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p2
@@ -6024,14 +6053,14 @@
     :cond_24
     nop
 
-    .line 864
+    .line 878
     :goto_25
     invoke-direct {p0, v0, v1, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->removeWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;Z)V
 
-    .line 865
+    .line 879
     return-void
 
-    .line 858
+    .line 872
     :cond_29
     :goto_29
     return-void
@@ -6040,7 +6069,7 @@
 .method private removeWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;Z)V
     .registers 8
 
-    .line 729
+    .line 730
     if-nez p3, :cond_35
 
     if-eqz p2, :cond_35
@@ -6052,7 +6081,7 @@
 
     goto :goto_35
 
-    .line 737
+    .line 738
     :cond_9
     instance-of p3, p1, Landroid/view/ViewGroup;
 
@@ -6060,12 +6089,12 @@
 
     if-eqz p3, :cond_23
 
-    .line 739
+    .line 740
     move-object p3, p1
 
     check-cast p3, Landroid/view/ViewGroup;
 
-    .line 740
+    .line 741
     move v1, v0
 
     :goto_12
@@ -6087,16 +6116,16 @@
 
     goto :goto_12
 
-    .line 742
+    .line 743
     :cond_23
     iput v0, p2, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
 
-    .line 743
+    .line 744
     iget-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
     invoke-interface {p3, p1, p2}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 744
+    .line 745
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
     new-instance p3, Lcom/android/systemui/recents/slim/SlimPanel$9;
@@ -6105,10 +6134,10 @@
 
     invoke-virtual {p2, p3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 761
+    .line 762
     goto :goto_52
 
-    .line 730
+    .line 731
     :cond_35
     :goto_35
     if-eqz p3, :cond_3d
@@ -6119,7 +6148,7 @@
 
     goto :goto_42
 
-    .line 731
+    .line 732
     :cond_3d
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
@@ -6127,22 +6156,22 @@
     :try_end_42
     .catchall {:try_start_4 .. :try_end_42} :catchall_43
 
-    .line 732
+    .line 733
     :goto_42
     return-void
 
-    .line 754
+    .line 755
     :catchall_43
     move-exception p2
 
-    .line 755
+    .line 756
     const-string p3, "SlimRecents"
 
     const-string v0, "removeView"
 
     invoke-static {p3, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 757
+    .line 758
     :try_start_4b
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
@@ -6150,14 +6179,14 @@
     :try_end_50
     .catchall {:try_start_4b .. :try_end_50} :catchall_51
 
-    .line 760
+    .line 761
     goto :goto_52
 
-    .line 758
+    .line 759
     :catchall_51
     move-exception p1
 
-    .line 762
+    .line 763
     :goto_52
     return-void
 .end method
@@ -6173,7 +6202,7 @@
         }
     .end annotation
 
-    .line 1424
+    .line 1441
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMode:I
 
     const/4 v1, 0x3
@@ -6182,7 +6211,7 @@
 
     return-void
 
-    .line 1425
+    .line 1442
     :cond_6
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -6201,7 +6230,7 @@
 
     check-cast v1, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1426
+    .line 1443
     invoke-virtual {v1}, Lcom/android/systemui/recents/slim/SlimCardView;->isExpanded()Z
 
     move-result v2
@@ -6210,11 +6239,11 @@
 
     invoke-direct {p0, v1, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->loadThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;I)V
 
-    .line 1427
+    .line 1444
     :cond_1f
     goto :goto_a
 
-    .line 1428
+    .line 1445
     :cond_20
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -6233,7 +6262,7 @@
 
     check-cast v0, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1429
+    .line 1446
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->isExpanded()Z
 
     move-result v1
@@ -6242,11 +6271,11 @@
 
     invoke-direct {p0, v0, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->loadThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;I)V
 
-    .line 1430
+    .line 1447
     :cond_39
     goto :goto_24
 
-    .line 1431
+    .line 1448
     :cond_3a
     return-void
 .end method
@@ -6254,14 +6283,14 @@
 .method private setting(Ljava/lang/String;I)I
     .registers 4
 
-    .line 496
+    .line 497
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
     if-nez v0, :cond_5
 
     return p2
 
-    .line 498
+    .line 499
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
@@ -6274,37 +6303,37 @@
 
     return p1
 
-    .line 499
+    .line 500
     :catchall_c
     move-exception p1
 
-    .line 500
+    .line 501
     return p2
 .end method
 
 .method private show(Ljava/lang/String;)V
     .registers 11
 
-    .line 619
+    .line 620
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->ensureContext()V
 
-    .line 620
+    .line 621
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->registerOnce()V
 
-    .line 621
+    .line 622
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->readSettings()V
 
-    .line 622
+    .line 623
     if-nez p1, :cond_11
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBlacklist:Ljava/util/Set;
 
     if-nez v0, :cond_11
 
-    .line 623
+    .line 624
     const-string p1, "Recents settings unavailable. Try again."
 
-    .line 625
+    .line 626
     :cond_11
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mTheme:Lcom/android/systemui/recents/slim/SlimTheme;
 
@@ -6312,10 +6341,10 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/recents/slim/SlimTheme;->load(Landroid/content/Context;)V
 
-    .line 626
+    .line 627
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemShown:Z
 
-    .line 627
+    .line 628
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWm:Landroid/view/WindowManager;
 
     invoke-interface {v1}, Landroid/view/WindowManager;->getCurrentWindowMetrics()Landroid/view/WindowMetrics;
@@ -6332,7 +6361,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScreenWidth:I
 
-    .line 628
+    .line 629
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -6355,7 +6384,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWidth:I
 
-    .line 629
+    .line 630
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -6370,7 +6399,7 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mDensityDpi:I
 
-    .line 631
+    .line 632
     const/high16 v1, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->dp(F)I
@@ -6379,12 +6408,12 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEdge:I
 
-    .line 632
+    .line 633
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAdded:Z
 
-    .line 633
+    .line 634
     const/4 v2, 0x1
 
     if-eqz p1, :cond_5e
@@ -6399,7 +6428,7 @@
     :goto_5f
     iput-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRestricted:Z
 
-    .line 634
+    .line 635
     if-eqz v0, :cond_66
 
     if-nez p1, :cond_66
@@ -6409,24 +6438,24 @@
     :cond_66
     invoke-direct {p0, v1, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->build(ZLjava/lang/String;)V
 
-    .line 635
+    .line 636
     iput-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
-    .line 636
+    .line 637
     invoke-static {v2}, Lcom/android/systemui/recents/slim/SlimRecents;->showing(Z)V
 
-    .line 637
+    .line 638
     if-nez p1, :cond_74
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->load()V
 
     goto :goto_77
 
-    .line 638
+    .line 639
     :cond_74
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->addWindow()V
 
-    .line 639
+    .line 640
     :goto_77
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLeft:Z
 
@@ -6450,7 +6479,7 @@
 
     iget-boolean v6, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPinning:Z
 
-    .line 641
+    .line 642
     if-eqz p1, :cond_a0
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -6559,19 +6588,19 @@
 
     move-result-object p1
 
-    .line 639
+    .line 640
     const-string v0, "SlimRecents"
 
     invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 642
+    .line 643
     return-void
 .end method
 
 .method private showMemory()V
     .registers 5
 
-    .line 1078
+    .line 1095
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
     if-eqz v0, :cond_36
@@ -6582,7 +6611,7 @@
 
     goto :goto_36
 
-    .line 1079
+    .line 1096
     :cond_9
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
@@ -6608,7 +6637,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1080
+    .line 1097
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
     const/4 v1, 0x1
@@ -6621,17 +6650,17 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setMax(I)V
 
-    .line 1081
+    .line 1098
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 1082
+    .line 1099
     return-void
 
-    .line 1078
+    .line 1095
     :cond_36
     :goto_36
     return-void
@@ -6640,12 +6669,12 @@
 .method private startLoad()Lcom/android/systemui/recents/slim/SlimPanel$Pending;
     .registers 6
 
-    .line 1221
+    .line 1238
     new-instance v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;
 
     invoke-direct {v0}, Lcom/android/systemui/recents/slim/SlimTasks$Request;-><init>()V
 
-    .line 1222
+    .line 1239
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->isEmpty()Z
@@ -6670,12 +6699,12 @@
     :goto_19
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->states:Ljava/util/Map;
 
-    .line 1223
+    .line 1240
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBlacklist:Ljava/util/Set;
 
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->blacklist:Ljava/util/Set;
 
-    .line 1224
+    .line 1241
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimLogic;->favorites(Ljava/lang/String;)Ljava/util/Set;
@@ -6684,35 +6713,35 @@
 
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->favorites:Ljava/util/Set;
 
-    .line 1225
+    .line 1242
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMaxApps:I
 
     iput v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->max:I
 
-    .line 1226
+    .line 1243
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMode:I
 
     iput v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->mode:I
 
-    .line 1227
+    .line 1244
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconPack:Ljava/lang/String;
 
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->iconPack:Ljava/lang/String;
 
-    .line 1228
+    .line 1245
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
     iput v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->owner:I
 
-    .line 1229
+    .line 1246
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsContext:Landroid/content/Context;
 
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->settingsContext:Landroid/content/Context;
 
-    .line 1230
+    .line 1247
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    .line 1231
+    .line 1248
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -6737,7 +6766,7 @@
     :goto_4d
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    .line 1232
+    .line 1249
     invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -6748,21 +6777,21 @@
 
     iget v2, v2, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
 
-    .line 1230
+    .line 1247
     invoke-static {v1, v2}, Lcom/android/systemui/recents/slim/SlimLogic;->firstExpandedItems(ZI)I
 
     move-result v1
 
     iput v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Request;->firstExpanded:I
 
-    .line 1233
+    .line 1250
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
     const/4 v2, 0x0
 
     invoke-direct {v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel$Pending;-><init>(Lcom/android/systemui/recents/slim/SlimPanel-IA;)V
 
-    .line 1234
+    .line 1251
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->labelVersion()J
 
     move-result-wide v2
@@ -6771,35 +6800,35 @@
 
     iput-wide v2, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->labelVersion:J
 
-    .line 1235
+    .line 1252
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
     iput-wide v2, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->started:J
 
-    .line 1236
+    .line 1253
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mFavoritesValue:Ljava/lang/String;
 
     iput-object v2, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->favoritesValue:Ljava/lang/String;
 
-    .line 1237
+    .line 1254
     iget-wide v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mListSettingsVersion:J
 
     iput-wide v2, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->settingsVersion:J
 
-    .line 1238
+    .line 1255
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     monitor-enter v2
 
-    .line 1239
+    .line 1256
     :try_start_7e
     iget-wide v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemovalVersion:J
 
     iput-wide v3, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->removalVersion:J
 
-    .line 1240
+    .line 1257
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRemoving:Ljava/util/Set;
 
     invoke-interface {v3}, Ljava/util/Set;->isEmpty()Z
@@ -6816,13 +6845,13 @@
 
     iput-object v3, v1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->removing:Ljava/util/Set;
 
-    .line 1241
+    .line 1258
     :cond_93
     monitor-exit v2
     :try_end_94
     .catchall {:try_start_7e .. :try_end_94} :catchall_9f
 
-    .line 1242
+    .line 1259
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLoader:Ljava/util/concurrent/ExecutorService;
 
     new-instance v3, Lcom/android/systemui/recents/slim/SlimPanel$16;
@@ -6831,10 +6860,10 @@
 
     invoke-interface {v2, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1272
+    .line 1289
     return-object v1
 
-    .line 1241
+    .line 1258
     :catchall_9f
     move-exception v0
 
@@ -6849,10 +6878,10 @@
 .method private startSplit(Lcom/android/systemui/recents/slim/SlimTasks$Item;Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
     .registers 9
 
-    .line 1876
+    .line 1893
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1877
+    .line 1894
     const/4 v1, 0x0
 
     if-ltz v0, :cond_49
@@ -6865,7 +6894,7 @@
 
     goto :goto_49
 
-    .line 1881
+    .line 1898
     :cond_c
     if-eqz p2, :cond_11
 
@@ -6876,7 +6905,7 @@
     :cond_11
     const/4 v2, -0x1
 
-    .line 1882
+    .line 1899
     :goto_12
     iget v3, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
@@ -6904,11 +6933,11 @@
 
     packed-switch p2, :pswitch_data_4e
 
-    .line 1895
+    .line 1912
     :pswitch_27
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1896
+    .line 1913
     iget p1, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
     invoke-static {p1, v2, v0}, Lcom/android/systemui/recents/slim/SlimSystem;->split(III)Z
@@ -6923,42 +6952,42 @@
 
     goto :goto_48
 
-    .line 1887
+    .line 1904
     :pswitch_38
     const-string p1, "App does not support split screen"
 
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->toast(Ljava/lang/String;)V
 
-    .line 1888
+    .line 1905
     return-void
 
-    .line 1884
+    .line 1901
     :pswitch_3e
     const-string p1, "Open another app to split the screen with"
 
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->toast(Ljava/lang/String;)V
 
-    .line 1885
+    .line 1902
     return-void
 
-    .line 1890
+    .line 1907
     :pswitch_44
     invoke-virtual {p0, v5}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1891
+    .line 1908
     return-void
 
-    .line 1897
+    .line 1914
     :cond_48
     :goto_48
     return-void
 
-    .line 1878
+    .line 1895
     :cond_49
     :goto_49
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1879
+    .line 1896
     return-void
 
     nop
@@ -6975,7 +7004,7 @@
 .method private string(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 505
+    .line 506
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
     const/4 v1, 0x0
@@ -6984,7 +7013,7 @@
 
     return-object v1
 
-    .line 507
+    .line 508
     :cond_6
     :try_start_6
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
@@ -6997,18 +7026,18 @@
 
     return-object p1
 
-    .line 508
+    .line 509
     :catchall_d
     move-exception p1
 
-    .line 509
+    .line 510
     return-object v1
 .end method
 
 .method private thumbWidth()I
     .registers 3
 
-    .line 1150
+    .line 1167
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWidth:I
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEdge:I
@@ -7049,7 +7078,7 @@
 .method private toast(Ljava/lang/String;)V
     .registers 4
 
-    .line 1900
+    .line 1917
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
@@ -7066,26 +7095,26 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 1901
+    .line 1918
     return-void
 .end method
 
 .method private static unblurred(Landroid/view/WindowManager$LayoutParams;)V
     .registers 4
 
-    .line 595
+    .line 596
     iget v0, p0, Landroid/view/WindowManager$LayoutParams;->flags:I
 
     and-int/lit8 v0, v0, -0x7
 
     iput v0, p0, Landroid/view/WindowManager$LayoutParams;->flags:I
 
-    .line 596
+    .line 597
     const/4 v0, 0x0
 
     iput v0, p0, Landroid/view/WindowManager$LayoutParams;->dimAmount:F
 
-    .line 598
+    .line 599
     const/4 v0, 0x0
 
     :try_start_a
@@ -7093,32 +7122,32 @@
     :try_end_d
     .catchall {:try_start_a .. :try_end_d} :catchall_e
 
-    .line 601
+    .line 602
     goto :goto_16
 
-    .line 599
+    .line 600
     :catchall_e
     move-exception v0
 
-    .line 600
+    .line 601
     const-string v1, "SlimRecents"
 
     const-string v2, "setBlurBehindRadius"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 602
+    .line 603
     :goto_16
     invoke-static {p0}, Lcom/android/systemui/recents/slim/SlimSystem;->noSamsungBlur(Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 603
+    .line 604
     return-void
 .end method
 
 .method private updateEmpty()V
     .registers 6
 
-    .line 1098
+    .line 1115
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_2e
@@ -7133,7 +7162,7 @@
 
     goto :goto_2e
 
-    .line 1099
+    .line 1116
     :cond_d
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mList:Landroid/widget/LinearLayout;
 
@@ -7152,7 +7181,7 @@
     :cond_18
     move v0, v1
 
-    .line 1100
+    .line 1117
     :goto_19
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mEmpty:Landroid/widget/ImageView;
 
@@ -7170,7 +7199,7 @@
     :goto_22
     invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 1101
+    .line 1118
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mScroll:Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;
 
     if-eqz v0, :cond_2a
@@ -7180,10 +7209,10 @@
     :cond_2a
     invoke-virtual {v2, v1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->setVisibility(I)V
 
-    .line 1102
+    .line 1119
     return-void
 
-    .line 1098
+    .line 1115
     :cond_2e
     :goto_2e
     return-void
@@ -7192,7 +7221,7 @@
 .method private updateMemory()V
     .registers 4
 
-    .line 1048
+    .line 1065
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1d
@@ -7203,7 +7232,7 @@
 
     goto :goto_1d
 
-    .line 1049
+    .line 1066
     :cond_9
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
 
@@ -7211,11 +7240,11 @@
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->showMemory()V
 
-    .line 1050
+    .line 1067
     :cond_10
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 1051
+    .line 1068
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSystem:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/android/systemui/recents/slim/SlimPanel$13;
@@ -7224,10 +7253,10 @@
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1075
+    .line 1092
     return-void
 
-    .line 1048
+    .line 1065
     :cond_1d
     :goto_1d
     return-void
@@ -7236,7 +7265,7 @@
 .method private updateMemoryLater()V
     .registers 5
 
-    .line 1085
+    .line 1102
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMain:Landroid/os/Handler;
 
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$14;
@@ -7247,17 +7276,82 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1095
+    .line 1112
     return-void
+.end method
+
+.method private userLocked(I)Z
+    .registers 7
+
+    .line 862
+    const/4 v0, 0x0
+
+    :try_start_1
+    iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mDeviceLocked:Ljava/lang/reflect/Method;
+
+    if-eqz v1, :cond_24
+
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mDeviceLocked:Ljava/lang/reflect/Method;
+
+    iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
+
+    const-class v4, Landroid/app/KeyguardManager;
+
+    .line 863
+    invoke-virtual {v3, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    filled-new-array {p1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    .line 862
+    invoke-virtual {v2, v3, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+    :try_end_21
+    .catchall {:try_start_1 .. :try_end_21} :catchall_25
+
+    if-eqz p1, :cond_24
+
+    const/4 v0, 0x1
+
+    :cond_24
+    return v0
+
+    .line 864
+    :catchall_25
+    move-exception p1
+
+    .line 865
+    const-string v1, "SlimRecents"
+
+    const-string v2, "Cannot check the user lock"
+
+    invoke-static {v1, v2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 866
+    return v0
 .end method
 
 .method private watchIconTheme()V
     .registers 4
 
-    .line 267
+    .line 268
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconTheme:Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
 
-    .line 268
+    .line 269
     if-eqz v0, :cond_b
 
     iget-object v1, v0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->resolver:Landroid/content/ContentResolver;
@@ -7268,7 +7362,7 @@
 
     return-void
 
-    .line 269
+    .line 270
     :cond_b
     if-eqz v0, :cond_1a
 
@@ -7282,7 +7376,7 @@
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 270
+    .line 271
     :cond_1a
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
@@ -7304,15 +7398,15 @@
     :goto_28
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconTheme:Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
 
-    .line 271
+    .line 272
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconTheme:Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
 
     if-eqz v0, :cond_40
 
-    .line 273
+    .line 274
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetLabels(Ljava/lang/String;)V
 
-    .line 274
+    .line 275
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mLoader:Ljava/util/concurrent/ExecutorService;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mIconTheme:Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
@@ -7325,7 +7419,7 @@
 
     invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 276
+    .line 277
     :cond_40
     return-void
 .end method
@@ -7333,7 +7427,7 @@
 .method private watchProfileLocks()V
     .registers 7
 
-    .line 136
+    .line 137
     :try_start_0
     const-string v0, "android.app.ActivityTaskManager"
 
@@ -7341,12 +7435,12 @@
 
     move-result-object v0
 
-    .line 137
+    .line 138
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$2;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/recents/slim/SlimPanel$2;-><init>(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 143
+    .line 144
     const-string v2, "registerTaskStackListener"
 
     const-class v3, Landroid/app/TaskStackListener;
@@ -7365,7 +7459,7 @@
 
     new-array v5, v4, [Ljava/lang/Class;
 
-    .line 144
+    .line 145
     invoke-virtual {v0, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -7384,7 +7478,7 @@
 
     invoke-virtual {v2, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 145
+    .line 146
     const-class v0, Landroid/app/KeyguardManager;
 
     const-string v1, "isDeviceLocked"
@@ -7403,21 +7497,21 @@
     :try_end_3e
     .catchall {:try_start_0 .. :try_end_3e} :catchall_3f
 
-    .line 148
+    .line 149
     goto :goto_47
 
-    .line 146
+    .line 147
     :catchall_3f
     move-exception v0
 
-    .line 147
+    .line 148
     const-string v1, "SlimRecents"
 
     const-string v2, "Cannot monitor profile locks"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 149
+    .line 150
     :goto_47
     return-void
 .end method
@@ -7425,7 +7519,7 @@
 .method private windowContext()Landroid/content/Context;
     .registers 4
 
-    .line 553
+    .line 554
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
@@ -7443,7 +7537,7 @@
 
     move-result-object v0
 
-    .line 554
+    .line 555
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     invoke-virtual {v1, v0}, Landroid/content/Context;->createDisplayContext(Landroid/view/Display;)Landroid/content/Context;
@@ -7462,18 +7556,18 @@
 
     return-object v0
 
-    .line 555
+    .line 556
     :catchall_1d
     move-exception v0
 
-    .line 556
+    .line 557
     const-string v1, "SlimRecents"
 
     const-string v2, "no window context, using SystemUI\'s"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 557
+    .line 558
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     return-object v0
@@ -7484,12 +7578,12 @@
 .method public dismissed(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 15
 
-    .line 1715
+    .line 1732
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v5, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->owner:I
 
-    .line 1716
+    .line 1733
     if-ltz v5, :cond_5f
 
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
@@ -7498,7 +7592,7 @@
 
     goto :goto_5f
 
-    .line 1717
+    .line 1734
     :cond_b
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
@@ -7506,13 +7600,13 @@
 
     if-eq v5, v0, :cond_15
 
-    .line 1718
+    .line 1735
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->profileChanged()V
 
-    .line 1719
+    .line 1736
     return-void
 
-    .line 1721
+    .line 1738
     :cond_15
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
@@ -7522,20 +7616,20 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1722
+    .line 1739
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v3, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
-    .line 1723
+    .line 1740
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v4, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->pkg:Ljava/lang/String;
 
-    .line 1724
+    .line 1741
     invoke-static {v3}, Lcom/android/systemui/recents/slim/SlimThumbs;->remove(I)V
 
-    .line 1725
+    .line 1742
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
@@ -7544,19 +7638,19 @@
 
     move-result-object v6
 
-    .line 1726
+    .line 1743
     invoke-direct {p0, v6}, Lcom/android/systemui/recents/slim/SlimPanel;->forgetTasks(Ljava/util/Set;)V
 
-    .line 1727
+    .line 1744
     iget v8, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 1728
+    .line 1745
     iget-object v9, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mItems:Ljava/util/List;
 
-    .line 1729
+    .line 1746
     iget-wide v10, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mListSettingsVersion:J
 
-    .line 1730
+    .line 1747
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSwipes:Lcom/android/systemui/recents/slim/SlimPanel$Swipes;
 
     if-nez v0, :cond_46
@@ -7569,18 +7663,18 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSwipes:Lcom/android/systemui/recents/slim/SlimPanel$Swipes;
 
-    .line 1731
+    .line 1748
     :cond_46
     iget-object v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSwipes:Lcom/android/systemui/recents/slim/SlimPanel$Swipes;
 
-    .line 1732
+    .line 1749
     iget v0, v7, Lcom/android/systemui/recents/slim/SlimPanel$Swipes;->pending:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, v7, Lcom/android/systemui/recents/slim/SlimPanel$Swipes;->pending:I
 
-    .line 1733
+    .line 1750
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$22;
@@ -7593,15 +7687,15 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1759
+    .line 1776
     const/4 p1, 0x0
 
     invoke-direct {p0, v12, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->removeCard(Lcom/android/systemui/recents/slim/SlimCardView;Z)V
 
-    .line 1760
+    .line 1777
     return-void
 
-    .line 1716
+    .line 1733
     :cond_5f
     :goto_5f
     return-void
@@ -7610,19 +7704,19 @@
 .method public exit()V
     .registers 2
 
-    .line 878
+    .line 892
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 879
+    .line 893
     return-void
 .end method
 
 .method public expandChanged(Lcom/android/systemui/recents/slim/SlimCardView;Z)V
     .registers 5
 
-    .line 1980
+    .line 1997
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -7631,7 +7725,7 @@
 
     return-void
 
-    .line 1981
+    .line 1998
     :cond_7
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
@@ -7645,7 +7739,7 @@
 
     iput v1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->state:I
 
-    .line 1983
+    .line 2000
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mStates:Ljava/util/Map;
 
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
@@ -7668,17 +7762,17 @@
 
     invoke-interface {v0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1984
+    .line 2001
     return-void
 .end method
 
 .method public fail(Ljava/lang/Throwable;)V
     .registers 2
 
-    .line 443
+    .line 444
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimRecents;->broken(Ljava/lang/Throwable;)V
 
-    .line 445
+    .line 446
     const/4 p1, 0x0
 
     :try_start_4
@@ -7686,14 +7780,14 @@
     :try_end_7
     .catchall {:try_start_4 .. :try_end_7} :catchall_8
 
-    .line 448
+    .line 449
     goto :goto_9
 
-    .line 446
+    .line 447
     :catchall_8
     move-exception p1
 
-    .line 449
+    .line 450
     :goto_9
     return-void
 .end method
@@ -7701,7 +7795,7 @@
 .method public favorite(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 5
 
-    .line 1964
+    .line 1981
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -7722,7 +7816,7 @@
 
     goto :goto_4f
 
-    .line 1966
+    .line 1983
     :cond_13
     :try_start_13
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
@@ -7735,12 +7829,12 @@
 
     move-result-object v0
 
-    .line 1967
+    .line 1984
     iget-object v1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->identifier:Ljava/lang/String;
 
-    .line 1968
+    .line 1985
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimLogic;->favorites(Ljava/lang/String;)Ljava/util/Set;
 
     move-result-object v2
@@ -7753,7 +7847,7 @@
 
     move-result-object v0
 
-    .line 1969
+    .line 1986
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget p1, p1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->owner:I
@@ -7766,7 +7860,7 @@
 
     return-void
 
-    .line 1970
+    .line 1987
     :cond_38
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
@@ -7778,31 +7872,31 @@
 
     if-eqz p1, :cond_45
 
-    .line 1971
+    .line 1988
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->refreshFavorites()Z
     :try_end_45
     .catchall {:try_start_13 .. :try_end_45} :catchall_46
 
-    .line 1975
+    .line 1992
     :cond_45
     goto :goto_4e
 
-    .line 1973
+    .line 1990
     :catchall_46
     move-exception p1
 
-    .line 1974
+    .line 1991
     const-string v0, "SlimRecents"
 
     const-string v1, "writing recent_panel_favorites"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1976
+    .line 1993
     :goto_4e
     return-void
 
-    .line 1964
+    .line 1981
     :cond_4f
     :goto_4f
     return-void
@@ -7811,14 +7905,14 @@
 .method hide(Z)V
     .registers 5
 
-    .line 704
+    .line 705
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 705
+    .line 706
     :cond_5
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
@@ -7828,12 +7922,12 @@
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 706
+    .line 707
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimRecents;->showing(Z)V
 
-    .line 709
+    .line 710
     if-eqz p1, :cond_23
 
     iget-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebarAttached:Z
@@ -7859,17 +7953,17 @@
     :cond_23
     move v2, v0
 
-    .line 710
+    .line 711
     :goto_24
     if-eqz v2, :cond_27
 
     move p1, v0
 
-    .line 711
+    .line 712
     :cond_27
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mInHide:Z
 
-    .line 713
+    .line 714
     if-nez p1, :cond_2f
 
     if-eqz v2, :cond_2e
@@ -7886,19 +7980,19 @@
     :try_end_32
     .catchall {:try_start_2f .. :try_end_32} :catchall_58
 
-    .line 715
+    .line 716
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mInHide:Z
 
-    .line 716
+    .line 717
     nop
 
-    .line 717
+    .line 718
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRoot:Lcom/android/systemui/recents/slim/SlimPanel$Root;
 
-    .line 718
+    .line 719
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mAdded:Z
 
-    .line 719
+    .line 720
     if-eqz v0, :cond_4a
 
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimPanel$Root;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -7909,7 +8003,7 @@
 
     if-eqz v2, :cond_4a
 
-    .line 720
+    .line 721
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimPanel$Root;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
@@ -7921,43 +8015,43 @@
     :cond_4a
     const/4 v2, 0x0
 
-    .line 721
+    .line 722
     :goto_4b
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->detach()V
 
-    .line 722
+    .line 723
     if-eqz v0, :cond_57
 
     if-nez v1, :cond_53
 
     goto :goto_57
 
-    .line 723
+    .line 724
     :cond_53
     invoke-direct {p0, v0, v2, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->removeWindow(Landroid/view/View;Landroid/view/WindowManager$LayoutParams;Z)V
 
-    .line 724
+    .line 725
     return-void
 
-    .line 722
+    .line 723
     :cond_57
     :goto_57
     return-void
 
-    .line 715
+    .line 716
     :catchall_58
     move-exception p1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mInHide:Z
 
-    .line 716
+    .line 717
     throw p1
 .end method
 
 .method public info(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 7
 
-    .line 1782
+    .line 1799
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -7976,23 +8070,23 @@
 
     goto :goto_59
 
-    .line 1783
+    .line 1800
     :cond_11
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->pkg:Ljava/lang/String;
 
-    .line 1784
+    .line 1801
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1785
+    .line 1802
     if-nez v0, :cond_1c
 
     return-void
 
-    .line 1787
+    .line 1804
     :cond_1c
     :try_start_1c
     new-instance v1, Landroid/content/Intent;
@@ -8009,12 +8103,12 @@
 
     invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 1788
+    .line 1805
     const/high16 v2, 0x10000000
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 1789
+    .line 1806
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
@@ -8031,14 +8125,14 @@
     :try_end_3e
     .catchall {:try_start_1c .. :try_end_3e} :catchall_3f
 
-    .line 1792
+    .line 1809
     goto :goto_58
 
-    .line 1790
+    .line 1807
     :catchall_3f
     move-exception p1
 
-    .line 1791
+    .line 1808
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -8061,11 +8155,11 @@
 
     invoke-static {v1, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1793
+    .line 1810
     :goto_58
     return-void
 
-    .line 1782
+    .line 1799
     :cond_59
     :goto_59
     return-void
@@ -8074,7 +8168,7 @@
 .method public kill(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 10
 
-    .line 1798
+    .line 1815
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8083,11 +8177,11 @@
 
     return-void
 
-    .line 1800
+    .line 1817
     :cond_7
     iget v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1801
+    .line 1818
     if-ltz v3, :cond_29
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -8098,21 +8192,21 @@
 
     goto :goto_29
 
-    .line 1802
+    .line 1819
     :cond_12
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v4, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->pkg:Ljava/lang/String;
 
-    .line 1803
+    .line 1820
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget v5, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
-    .line 1804
+    .line 1821
     iget v7, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mGeneration:I
 
-    .line 1805
+    .line 1822
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$23;
@@ -8125,10 +8219,10 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1834
+    .line 1851
     return-void
 
-    .line 1801
+    .line 1818
     :cond_29
     :goto_29
     return-void
@@ -8137,7 +8231,7 @@
 .method public open(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 5
 
-    .line 1687
+    .line 1704
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8146,14 +8240,14 @@
 
     return-void
 
-    .line 1688
+    .line 1705
     :cond_7
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1689
+    .line 1706
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1690
+    .line 1707
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
     if-eqz v1, :cond_14
@@ -8162,13 +8256,13 @@
 
     invoke-virtual {v1}, Lcom/android/systemui/recents/slim/SlimSidebar;->cancelQueued()V
 
-    .line 1693
+    .line 1710
     :cond_14
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1694
+    .line 1711
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, Lcom/android/systemui/recents/slim/SlimPanel$21;
@@ -8177,38 +8271,38 @@
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 1700
+    .line 1717
     return-void
 .end method
 
 .method open(Ljava/lang/String;)V
     .registers 3
 
-    .line 371
+    .line 372
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_9
 
-    .line 372
+    .line 373
     const/4 p1, 0x1
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimRecents;->showing(Z)V
 
-    .line 373
+    .line 374
     return-void
 
-    .line 375
+    .line 376
     :cond_9
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->show(Ljava/lang/String;)V
 
-    .line 376
+    .line 377
     return-void
 .end method
 
 .method public optionsShown(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 5
 
-    .line 1989
+    .line 2006
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
     move-result-object v0
@@ -8230,18 +8324,18 @@
 
     check-cast v1, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1990
+    .line 2007
     if-eq v1, p1, :cond_1a
 
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Lcom/android/systemui/recents/slim/SlimCardView;->hideOptions(Z)V
 
-    .line 1991
+    .line 2008
     :cond_1a
     goto :goto_8
 
-    .line 1992
+    .line 2009
     :cond_1b
     return-void
 .end method
@@ -8249,7 +8343,7 @@
 .method public pin(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 4
 
-    .line 1906
+    .line 1923
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8258,11 +8352,11 @@
 
     return-void
 
-    .line 1907
+    .line 1924
     :cond_7
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 1908
+    .line 1925
     if-ltz v0, :cond_38
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -8273,11 +8367,11 @@
 
     goto :goto_38
 
-    .line 1912
+    .line 1929
     :cond_12
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->guardCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
-    .line 1914
+    .line 1931
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
     if-eqz v0, :cond_1e
@@ -8286,13 +8380,13 @@
 
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimSidebar;->cancelQueued()V
 
-    .line 1915
+    .line 1932
     :cond_1e
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1916
+    .line 1933
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mRecents:Ljava/lang/Object;
 
     iget-object v1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
@@ -8313,56 +8407,56 @@
 
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->toast(Ljava/lang/String;)V
 
-    .line 1917
+    .line 1934
     :cond_37
     return-void
 
-    .line 1909
+    .line 1926
     :cond_38
     :goto_38
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 1910
+    .line 1927
     return-void
 .end method
 
 .method preload()V
     .registers 2
 
-    .line 1277
+    .line 1294
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 1278
+    .line 1295
     :cond_5
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->ensureContext()V
 
-    .line 1279
+    .line 1296
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->registerOnce()V
 
-    .line 1280
+    .line 1297
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->readSettings()V
 
-    .line 1281
+    .line 1298
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->startLoad()Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mPreload:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1282
+    .line 1299
     return-void
 .end method
 
 .method previous()V
     .registers 6
 
-    .line 384
+    .line 385
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     const/4 v1, 0x0
@@ -8373,17 +8467,17 @@
 
     if-eqz v0, :cond_d
 
-    .line 385
+    .line 386
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 386
+    .line 387
     return-void
 
-    .line 388
+    .line 389
     :cond_d
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsUser:I
 
-    .line 389
+    .line 390
     if-ltz v0, :cond_48
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -8394,7 +8488,7 @@
 
     goto :goto_48
 
-    .line 393
+    .line 394
     :cond_18
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
@@ -8404,16 +8498,16 @@
 
     invoke-virtual {v2}, Lcom/android/systemui/recents/slim/SlimSidebar;->cancelQueued()V
 
-    .line 394
+    .line 395
     :cond_21
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 395
+    .line 396
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->hiddenApps()Ljava/util/Set;
 
     move-result-object v1
 
-    .line 396
+    .line 397
     if-eqz v1, :cond_32
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mBlacklist:Ljava/util/Set;
@@ -8424,26 +8518,26 @@
 
     if-nez v2, :cond_38
 
-    .line 397
+    .line 398
     :cond_32
     const/4 v2, 0x1
 
     iput-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mSettingsStale:Z
 
-    .line 398
+    .line 399
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->invalidateTaskSettings()V
 
-    .line 400
+    .line 401
     :cond_38
     if-nez v1, :cond_3b
 
     return-void
 
-    .line 401
+    .line 402
     :cond_3b
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mResolver:Landroid/content/ContentResolver;
 
-    .line 402
+    .line 403
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mActions:Ljava/util/concurrent/ExecutorService;
 
     new-instance v4, Lcom/android/systemui/recents/slim/SlimPanel$7;
@@ -8452,22 +8546,22 @@
 
     invoke-interface {v3, v4}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 417
+    .line 418
     return-void
 
-    .line 390
+    .line 391
     :cond_48
     :goto_48
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->profileChanged()V
 
-    .line 391
+    .line 392
     return-void
 .end method
 
 .method public sidebarLaunched()V
     .registers 2
 
-    .line 871
+    .line 885
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_c
@@ -8480,7 +8574,7 @@
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
-    .line 872
+    .line 886
     :cond_c
     return-void
 .end method
@@ -8488,7 +8582,7 @@
 .method public split(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 8
 
-    .line 1839
+    .line 1856
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8497,33 +8591,33 @@
 
     return-void
 
-    .line 1840
+    .line 1857
     :cond_7
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
     move-result-object v0
 
-    .line 1841
+    .line 1858
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v1
 
     new-array v2, v1, [I
 
-    .line 1842
+    .line 1859
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v3
 
     new-array v3, v3, [Z
 
-    .line 1843
+    .line 1860
     const/4 v4, 0x0
 
     :goto_18
     if-ge v4, v1, :cond_35
 
-    .line 1844
+    .line 1861
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -8536,7 +8630,7 @@
 
     aput v5, v2, v4
 
-    .line 1845
+    .line 1862
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -8549,12 +8643,12 @@
 
     aput-boolean v5, v3, v4
 
-    .line 1843
+    .line 1860
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_18
 
-    .line 1847
+    .line 1864
     :cond_35
     iget-object v0, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
@@ -8564,7 +8658,7 @@
 
     move-result v0
 
-    .line 1848
+    .line 1865
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     if-gez v0, :cond_43
@@ -8581,14 +8675,14 @@
     :goto_47
     invoke-direct {p0, p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->startSplit(Lcom/android/systemui/recents/slim/SlimTasks$Item;Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 1849
+    .line 1866
     return-void
 .end method
 
 .method public splitDrop(Lcom/android/systemui/recents/slim/SlimCardView;F)V
     .registers 8
 
-    .line 1854
+    .line 1871
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8597,13 +8691,13 @@
 
     return-void
 
-    .line 1855
+    .line 1872
     :cond_7
     const/4 v0, 0x2
 
     new-array v0, v0, [I
 
-    .line 1856
+    .line 1873
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->cards()Ljava/util/List;
 
     move-result-object v1
@@ -8625,16 +8719,16 @@
 
     check-cast v2, Lcom/android/systemui/recents/slim/SlimCardView;
 
-    .line 1857
+    .line 1874
     if-ne v2, p1, :cond_21
 
     goto :goto_12
 
-    .line 1858
+    .line 1875
     :cond_21
     invoke-virtual {v2, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->getLocationOnScreen([I)V
 
-    .line 1859
+    .line 1876
     const/4 v3, 0x1
 
     aget v4, v0, v3
@@ -8659,32 +8753,32 @@
 
     if-gez v3, :cond_40
 
-    .line 1860
+    .line 1877
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object p2, v2, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     invoke-direct {p0, p1, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->startSplit(Lcom/android/systemui/recents/slim/SlimTasks$Item;Lcom/android/systemui/recents/slim/SlimTasks$Item;)V
 
-    .line 1861
+    .line 1878
     return-void
 
-    .line 1863
+    .line 1880
     :cond_40
     goto :goto_12
 
-    .line 1864
+    .line 1881
     :cond_41
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->split(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
-    .line 1865
+    .line 1882
     return-void
 .end method
 
 .method public wantsThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;)V
     .registers 3
 
-    .line 1436
+    .line 1453
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->boundCard(Lcom/android/systemui/recents/slim/SlimCardView;)Z
 
     move-result v0
@@ -8693,7 +8787,7 @@
 
     return-void
 
-    .line 1437
+    .line 1454
     :cond_7
     invoke-virtual {p1}, Lcom/android/systemui/recents/slim/SlimCardView;->hasThumbnail()Z
 
@@ -8705,7 +8799,7 @@
 
     invoke-direct {p0, p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->loadThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;I)V
 
-    .line 1438
+    .line 1455
     :cond_12
     return-void
 .end method
@@ -8713,29 +8807,29 @@
 .method warmUp()V
     .registers 6
 
-    .line 1286
+    .line 1303
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mShowing:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 1287
+    .line 1304
     :cond_5
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 1288
+    .line 1305
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->ensureContext()V
 
-    .line 1289
+    .line 1306
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->registerOnce()V
 
-    .line 1290
+    .line 1307
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->readSettings()V
 
-    .line 1293
+    .line 1310
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
     move-result v2
@@ -8750,7 +8844,7 @@
 
     if-ne v2, v3, :cond_36
 
-    .line 1294
+    .line 1311
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mApp:Landroid/content/Context;
 
     const-class v3, Landroid/os/UserManager;
@@ -8761,7 +8855,7 @@
 
     check-cast v2, Landroid/os/UserManager;
 
-    .line 1295
+    .line 1312
     if-eqz v2, :cond_36
 
     invoke-virtual {v2}, Landroid/os/UserManager;->isUserUnlocked()Z
@@ -8770,19 +8864,19 @@
 
     if-nez v2, :cond_36
 
-    .line 1296
+    .line 1313
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mWarmAfterUnlock:Z
 
-    .line 1297
+    .line 1314
     return-void
 
-    .line 1300
+    .line 1317
     :cond_36
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel;->startLoad()Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
-    .line 1301
+    .line 1318
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
@@ -8817,6 +8911,6 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1303
+    .line 1320
     return-void
 .end method

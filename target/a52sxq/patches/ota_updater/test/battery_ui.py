@@ -46,9 +46,12 @@ class Replay {
     }
     BatteryManager b=new BatteryManager();
     BatteryManager getSystemService(Class<?> c) { return b; }
+    static class InstallPower { static int MIN_PERCENT=30; }
     static class Ota {
         static class Meta { String version="v"; }
         static class LowBatteryException extends IOException {}
+        static class Reason { String text(Replay r) { return ""; } }
+        static Reason installFailure(Exception e) { return new Reason(); }
         static boolean installPowerOk(Replay r) { return r.b.level>=30 || r.b.plugged; }
         static void installAndReboot(Replay r, Meta accepted) throws LowBatteryException {
             if (accepted!=r.shown || r.waits!=1) throw new AssertionError("offer or wait changed");

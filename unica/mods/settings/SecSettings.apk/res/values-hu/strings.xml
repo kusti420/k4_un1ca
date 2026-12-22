@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA Frissítések</string>
     <string name="sec_ext_vulkan_summary">Ez instabil és problémákat okozhat!</string>
     <string name="sec_ext_vulkan_title">Vulkan renderer engedélyezése</string>
+    <string name="sec_ext_kernel_err_battery">Töltse fel az akkumulátort legalább %d%%-ra, vagy csatlakoztassa a töltőt, majd próbálja újra. Semmi nem változott.</string>
 </resources>

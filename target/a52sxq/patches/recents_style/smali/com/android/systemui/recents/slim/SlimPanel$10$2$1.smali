@@ -22,8 +22,6 @@
 
 .field final synthetic val$entries:Ljava/util/List;
 
-.field final synthetic val$generation:I
-
 .field final synthetic val$owner:I
 
 .field final synthetic val$retry:Ljava/lang/Runnable;
@@ -32,19 +30,17 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/android/systemui/recents/slim/SlimPanel$10$2;ILcom/android/systemui/recents/slim/SlimSidebar;ILjava/lang/Runnable;Ljava/util/List;)V
-    .registers 7
+.method constructor <init>(Lcom/android/systemui/recents/slim/SlimPanel$10$2;Lcom/android/systemui/recents/slim/SlimSidebar;ILjava/lang/Runnable;Ljava/util/List;)V
+    .registers 6
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
             0x8010,
             0x1010,
             0x1010,
             0x1010,
-            0x1010,
             0x1010
         }
         names = {
-            null,
             null,
             null,
             null,
@@ -59,16 +55,14 @@
         }
     .end annotation
 
-    .line 826
-    iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$generation:I
+    .line 828
+    iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$sidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
-    iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$sidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
+    iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$owner:I
 
-    iput p4, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$owner:I
+    iput-object p4, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$retry:Ljava/lang/Runnable;
 
-    iput-object p5, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$retry:Ljava/lang/Runnable;
-
-    iput-object p6, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$entries:Ljava/util/List;
+    iput-object p5, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$entries:Ljava/util/List;
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
@@ -82,22 +76,8 @@
 .method public run()V
     .registers 5
 
-    .line 829
+    .line 832
     :try_start_0
-    iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$generation:I
-
-    iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
-
-    iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$10;
-
-    iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$10;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
-
-    invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmGeneration(Lcom/android/systemui/recents/slim/SlimPanel;)I
-
-    move-result v1
-
-    if-ne v0, v1, :cond_9b
-
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$10;
@@ -112,18 +92,32 @@
 
     if-ne v0, v1, :cond_9b
 
-    .line 830
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
 
     move-result v0
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$owner:I
 
-    if-eq v0, v1, :cond_25
+    if-ne v0, v1, :cond_9b
+
+    iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
+
+    iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$10;
+
+    iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$10;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
+
+    iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$owner:I
+
+    .line 833
+    invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$muserLocked(Lcom/android/systemui/recents/slim/SlimPanel;I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_25
 
     goto :goto_9b
 
-    .line 831
+    .line 834
     :cond_25
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
@@ -135,7 +129,7 @@
 
     move-result-wide v0
 
-    .line 832
+    .line 835
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
     iget-wide v2, v2, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->labelStamp:J
@@ -144,7 +138,7 @@
 
     if-eqz v2, :cond_59
 
-    .line 833
+    .line 836
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
     iget-object v3, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
@@ -159,12 +153,12 @@
 
     iput-object v3, v2, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->pack:Ljava/lang/String;
 
-    .line 834
+    .line 837
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
     iput-wide v0, v2, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->labelStamp:J
 
-    .line 835
+    .line 838
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->this$2:Lcom/android/systemui/recents/slim/SlimPanel$10$2;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$10$2;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$10;
@@ -179,10 +173,10 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
-    .line 836
+    .line 839
     return-void
 
-    .line 838
+    .line 841
     :cond_59
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$sidebar:Lcom/android/systemui/recents/slim/SlimSidebar;
 
@@ -212,7 +206,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimSidebar;->setEntries(Ljava/util/List;I)V
 
-    .line 839
+    .line 842
     const-string v0, "SlimRecents"
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$2$1;->val$entries:Ljava/util/List;
@@ -249,15 +243,15 @@
     :try_end_9a
     .catchall {:try_start_0 .. :try_end_9a} :catchall_9c
 
-    .line 840
+    .line 843
     goto :goto_a6
 
-    .line 830
+    .line 833
     :cond_9b
     :goto_9b
     return-void
 
-    .line 840
+    .line 843
     :catchall_9c
     move-exception v0
 
@@ -269,7 +263,7 @@
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 841
+    .line 844
     :goto_a6
     return-void
 .end method

@@ -16,7 +16,7 @@
 # instance fields
 .field volatile done:J
 
-.field volatile error:Ljava/lang/String;
+.field volatile error:Lcom/android/systemupdater/Ota$Reason;
 
 .field offer:Lcom/android/systemupdater/Ota$Meta;
 

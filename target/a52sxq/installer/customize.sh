@@ -200,34 +200,192 @@ PY
     unset -f KSEL_IDS KSEL_GET KSEL_ROM_ID KSEL_CHECK_CONF KSEL_CHECK_PREBUILT KSEL_KEEP_EDIFY KSEL_KEEP_PROP KSEL_IDENT_EDIFY
 fi
 
-# De-Googled variant (target/a52sxq/patches/degoogle enabled): a flash over the Google build keeps /data, where Play
-# Store had placed updated copies of the very packages this build drops. Without their system counterparts the
-# package manager keeps them as plain user apps that crash-loop (no GSF). Remove those orphan copies during the
-# install; the package manager drops the dead package records and their data on the next boot. User-installed Google
-# apps that were never part of the image are left alone.
+# De-Googled variant (target/a52sxq/patches/degoogle enabled): an install keeps /data, where Play Store may have placed
+# updated copies of system apps that this build drops. Without their system counterparts the package manager keeps
+# them as plain user apps that crash-loop (no GSF). Remove those copies during the install; the package manager drops
+# the dead package records and their data on the next boot. The same holds for an updated GMS apex in
+# /data/apex/active when the replaced system shipped that apex.
+# Decided per package: a /data/app copy goes only when the system image being replaced shipped that package (the list
+# below says where) and the new one does not. Everything else in /data was installed by the user (microG, Play Store,
+# Photos, ...) and stays.
+#
+# One owner: degoogle/cleanup.sh (written below), and its one record /data/k4-degoogle-cleanup.list, the exact paths
+# to delete. "plan" runs before anything is written and reads the INSTALLED product and system partitions; "apply"
+# runs after the writes, is the only thing that deletes, and deletes only recorded paths.
+#   no record, installed system shipped a copy    -> plan records that copy                        (pending)
+#   no record, shipped none, or unreadable        -> nothing is recorded, nothing is deleted
+#   pending, flash stopped, retried               -> plan keeps it and adds what is still readable
+#   pending, a recorded path no longer exists     -> plan drops it (none left: no record)
+#   pending, apply deleted every path             -> no record
+#   pending, a path could not be deleted          -> pending, the next de-Googled flash tries again
+# A Google build has no cleanup step and so leaves a pending record alone. That record cannot hit a later install:
+# Android gives each installed copy a new random directory (and each apex version its own file name).
 if [ ! -f "$SRC_DIR/target/$TARGET_CODENAME/patches/degoogle/disable" ]; then
     LOG "- Adding the de-Googled /data cleanup to the updater-script"
-    DEGOOGLE_PKGS="com.google.android.gms com.google.android.gsf com.android.vending com.google.android.configupdater"
-    DEGOOGLE_PKGS+=" com.google.android.googlequicksearchbox com.google.android.apps.messaging com.google.android.apps.photos"
-    DEGOOGLE_PKGS+=" com.google.android.tts com.google.android.euicc com.google.android.projection.gearhead"
-    DEGOOGLE_PKGS+=" com.google.android.partnersetup com.google.android.apps.restore com.google.android.apps.turbo"
-    DEGOOGLE_PKGS+=" com.google.android.aicore com.google.android.as com.google.android.as.oss com.google.ambient.streaming"
-    DEGOOGLE_PKGS+=" com.google.android.apps.carrier.carrierwifi com.google.android.callcore com.google.android.mosey"
-    DEGOOGLE_PKGS+=" com.google.android.verifier com.google.ar.core com.google.android.syncadapters.calendar"
-    DEGOOGLE_PKGS+=" com.google.android.gms.location.history com.google.android.feedback com.google.android.marvin.talkback"
-    DEGOOGLE_PKGS+=" com.google.android.printservice.recommendation com.google.android.apps.aiwallpapers"
-    DEGOOGLE_PKGS+=" com.google.android.glasses.core com.google.android.gms.supervision com.google.android.setupwizard"
-    DEGOOGLE_PKGS+=" com.android.hotwordenrollment.okgoogle com.android.hotwordenrollment.xgoogle"
-    DEGOOGLE_PKGS+=" com.google.mainline.telemetry com.google.mainline.adservices"
-    DEGOOGLE_EDIFY="$(cat << EDIFY
+    # <package> <where a system image ships it>..., from the APK manifests of the port's Google build, the stock A52s
+    # firmware and the S26 source. Relative to the installed partitions (product/, system/).
+    DEGOOGLE_SHIPPED="$(cat << 'LIST'
+com.google.android.gms product/priv-app/GmsCore/GmsCore.apk product/apex/com.google.android.gmssystem*.apex
+com.google.android.gsf system/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk
+com.android.vending product/priv-app/Phonesky/Phonesky.apk
+com.google.android.configupdater product/priv-app/ConfigUpdater/ConfigUpdater.apk
+com.google.android.googlequicksearchbox product/priv-app/Velvet/Velvet.apk
+com.google.android.apps.messaging product/priv-app/Messages/Messages.apk
+com.google.android.apps.photos product/app/Photos/Photos.apk
+com.google.android.tts product/app/SpeechServicesByGoogle/SpeechServicesByGoogle.apk
+com.google.android.euicc system/system/priv-app/EuiccGoogle/EuiccGoogle.apk
+com.google.android.projection.gearhead product/priv-app/AndroidAutoStub/AndroidAutoStub.apk
+com.google.android.partnersetup product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk
+com.google.android.apps.restore product/priv-app/GoogleRestore/GoogleRestore.apk
+com.google.android.apps.turbo product/priv-app/Turbo/Turbo.apk
+com.google.android.aicore product/priv-app/AICore/AICore.apk
+com.google.android.as product/priv-app/AndroidSystemIntelligence/AndroidSystemIntelligence.apk
+com.google.android.as.oss product/priv-app/PrivateComputeServices/PrivateComputeServices.apk
+com.google.ambient.streaming product/priv-app/CrossDeviceServices/CrossDeviceServices.apk
+com.google.android.apps.carrier.carrierwifi product/priv-app/CarrierWifi/CarrierWifi.apk
+com.google.android.callcore product/priv-app/CallCore/CallCore.apk
+com.google.android.mosey system/system/system_ext/priv-app/MoseyApp/MoseyApp.apk
+com.google.android.verifier product/priv-app/AndroidDeveloperVerifier/AndroidDeveloperVerifier.apk
+com.google.ar.core system/system/app/ARCore/ARCore.apk
+com.google.android.syncadapters.calendar product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk
+com.google.android.gms.location.history product/app/GoogleLocationHistory/GoogleLocationHistory.apk
+com.google.android.feedback system/system/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk
+com.google.android.marvin.talkback system/system/app/TalkBack/TalkBack.apk
+com.google.android.printservice.recommendation system/system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk
+com.google.android.apps.aiwallpapers product/priv-app/AiWallpaper/AiWallpaper.apk
+com.google.android.glasses.core product/priv-app/AndroidGlassesCore/AndroidGlassesCore.apk
+com.google.android.gms.supervision product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk
+com.google.android.setupwizard system/system/system_ext/priv-app/SetupWizard/SetupWizard.apk
+com.android.hotwordenrollment.okgoogle product/priv-app/HotwordEnrollmentOKGoogleEx3HEXAGON/HotwordEnrollmentOKGoogleEx3HEXAGON.apk product/priv-app/HotwordEnrollmentYGoogleEx6_WIDEBAND_LARGE/HotwordEnrollmentYGoogleEx6_WIDEBAND_LARGE.apk
+com.android.hotwordenrollment.xgoogle product/priv-app/HotwordEnrollmentXGoogleEx3HEXAGON/HotwordEnrollmentXGoogleEx3HEXAGON.apk product/priv-app/HotwordEnrollmentXGoogleEx6_WIDEBAND_LARGE/HotwordEnrollmentXGoogleEx6_WIDEBAND_LARGE.apk
+com.google.mainline.telemetry product/app/com.google.mainline.telemetry/com.google.mainline.telemetry.apk
+com.google.mainline.adservices product/app/com.google.mainline.adservices/com.google.mainline.adservices.apk
+LIST
+)"
+    if ! grep -qx "ro.build.version.rom_variant=degoogled" "$WORK_DIR/system/system/build.prop"; then
+        LOGE "degoogle: the work dir is not a de-Googled build, cannot tell which packages it drops"
+        return 1
+    fi
+    mkdir -p "$TMP_DIR/degoogle" || return 1
+    # A package the new system still ships is not cleaned up.
+    while read -r -a row; do
+        for path in "${row[@]:1}"; do
+            compgen -G "$WORK_DIR/$path" > /dev/null && continue 2
+        done
+        for path in "${row[@]:1}"; do
+            echo "${row[0]} $path"
+        done
+    done <<< "$DEGOOGLE_SHIPPED" > "$TMP_DIR/degoogle/shipped.list" || return 1
+    cat > "$TMP_DIR/degoogle/cleanup.sh" << 'SH' || return 1
+#!/system/bin/sh
+# cleanup.sh plan <shipped list> | apply   (states: target/a52sxq/installer/customize.sh)
+REC=/data/k4-degoogle-cleanup.list
+STATE=/tmp/k4-degoogle.prop
+MP=/tmp/k4-degoogle-old
+# the /data copies of what the mounted (installed) system ships
+copies() {
+    while read -r p path; do
+        for f in $MP/$path; do
+            [ -f "$f" ] || continue
+            for d in /data/app/*/$p-* /data/app/$p-*; do
+                if [ -e "$d" ]; then printf '%s\n' "$d" || return 1; fi
+            done
+            case $f in
+            *.apex)
+                for d in /data/apex/active/com.google.android.gmssystem*; do
+                    if [ -e "$d" ]; then printf '%s\n' "$d" || return 1; fi
+                done
+                ;;
+            esac
+        done
+    done < "$1"
+}
+# what an earlier, unfinished install recorded and is still there
+recorded() {
+    [ -f $REC ] || return 0
+    while IFS= read -r d; do
+        if [ -e "$d" ]; then printf '%s\n' "$d" || return 1; fi
+    done < $REC
+}
+case $1 in
+plan)
+    [ -f "$2" ] || exit 1
+    had=0
+    [ ! -f $REC ] || had=1
+    unreadable=0
+    slot=$(getprop ro.boot.slot_suffix)
+    for part in product system; do
+        dev=
+        for n in "$part$slot" $part; do
+            [ -e "/dev/block/mapper/$n" ] && { dev=/dev/block/mapper/$n; break; }
+        done
+        # read-only and without journal replay: an incremental update verifies these blocks afterwards
+        if [ -n "$dev" ] && mkdir -p $MP/$part &&
+            { mount -t erofs -o ro "$dev" $MP/$part || mount -t ext4 -o ro,noload "$dev" $MP/$part; }; then
+            [ -f $MP/$part/etc/build.prop ] || [ -f $MP/$part/system/build.prop ] || unreadable=1
+        else
+            unreadable=1
+        fi
+    done
+    # A failed scan stops the flash, but only after the unmount: a partition left mounted here keeps its mapping busy
+    # and fails every retry until the recovery itself is restarted.
+    scan=0
+    { recorded && copies "$2"; } > $REC.all || scan=1
+    for part in product system; do
+        if grep -q " $MP/$part " /proc/mounts; then umount $MP/$part || exit 1; fi
+    done
+    [ $scan = 0 ] || exit 1
+    sort -u $REC.all > $REC.new || exit 1
+    rm -f $REC.all
+    if [ -s $REC.new ]; then
+        sync && mv -f $REC.new $REC && sync || exit 1
+    else
+        rm -f $REC.new $REC
+    fi
+    state=none
+    [ $unreadable = 0 ] || [ $had = 1 ] || state=unknown
+    [ ! -f $REC ] || [ $state = unknown ] || state=pending
+    echo "state=$state" > $STATE || exit 1
+    ;;
+apply)
+    [ -f $REC ] || exit 0
+    left=0
+    while IFS= read -r d; do
+        case $d in
+        *..*) ;;
+        /data/app/*|/data/apex/active/com.google.android.gmssystem*)
+            rm -rf "$d"
+            [ ! -e "$d" ] || left=1
+            ;;
+        esac
+    done < $REC
+    [ $left = 0 ] && rm -f $REC
+    ;;
+*) exit 1 ;;
+esac
+SH
+    DEGOOGLE_PLAN="$(cat << EDIFY
+# De-Googled cleanup: decide from the installed system, before anything is written.
 if is_mounted("/data") then
-  run_program("/system/bin/sh", "-c", "for p in $DEGOOGLE_PKGS; do rm -rf /data/app/*/\$p-* /data/app/\$p-*; done; rm -rf /data/apex/active/com.google.android.gmssystem*; exit 0");
+  assert(package_extract_file("degoogle/cleanup.sh", "/tmp/k4-degoogle.sh"));
+  assert(package_extract_file("degoogle/shipped.list", "/tmp/k4-degoogle.list"));
+  run_program("/system/bin/sh", "/tmp/k4-degoogle.sh", "plan", "/tmp/k4-degoogle.list") == "0" || abort("E3012: Cleanup check failed. No partitions were changed.");
+  if file_getprop("/tmp/k4-degoogle.prop", "state") == "unknown" then
+    ui_print("Cannot read the installed system.");
+    ui_print("Google package cleanup skipped.");
+  endif;
+endif;
+EDIFY
+)"
+    DEGOOGLE_APPLY="$(cat << 'EDIFY'
+if is_mounted("/data") then
+  run_program("/system/bin/sh", "/tmp/k4-degoogle.sh", "apply") == "0" || ui_print("WARNING: Google cleanup incomplete.");
 else
   ui_print("WARNING: Data mount unavailable or unsafe. Google package cleanup skipped.");
 endif;
 EDIFY
 )"
-    python3 - "$TMP_DIR/META-INF/com/google/android/updater-script" "$DEGOOGLE_EDIFY" << 'PY' || return 1
+    python3 - "$TMP_DIR/META-INF/com/google/android/updater-script" "$DEGOOGLE_APPLY" << 'PY' || return 1
 import sys
 p, block = sys.argv[1], sys.argv[2]
 s = open(p).read()
@@ -236,7 +394,20 @@ if s.count(marker) != 1 or marker not in s.splitlines():
     raise SystemExit("set_progress marker not unique")
 open(p, "w").write(s.replace(marker, block + "\n" + marker))
 PY
-    unset DEGOOGLE_PKGS DEGOOGLE_EDIFY
+    # the plan goes in front of the first write; incremental source verification can already write
+    python3 - "$TMP_DIR/META-INF/com/google/android/updater-script" "$DEGOOGLE_PLAN" << 'PLAN' || return 1
+import sys
+p, plan = sys.argv[1], sys.argv[2]
+lines = open(p).read().split("\n")
+start = "# --- Before incremental source verification ---"
+if start not in lines:
+    start = "# --- Start patching dynamic partitions ---"
+if lines.count(start) != 1:
+    raise SystemExit("dynamic partitions marker not unique")
+lines.insert(lines.index(start) + 1, plan)
+open(p, "w").write("\n".join(lines))
+PLAN
+    unset DEGOOGLE_SHIPPED row path DEGOOGLE_PLAN DEGOOGLE_APPLY
 fi
 
 # /data must be mounted in the recovery: install-end.edify clears the previous build's ART boot image and

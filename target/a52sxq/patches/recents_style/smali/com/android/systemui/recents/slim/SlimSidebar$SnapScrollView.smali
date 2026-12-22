@@ -44,37 +44,37 @@
         }
     .end annotation
 
-    .line 289
+    .line 290
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->this$0:Lcom/android/systemui/recents/slim/SlimSidebar;
 
-    .line 290
+    .line 291
     invoke-direct {p0, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 281
+    .line 282
     new-instance p1, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView$1;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView$1;-><init>(Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;)V
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
-    .line 291
+    .line 292
     return-void
 .end method
 
 .method private cancelSnap()V
     .registers 2
 
-    .line 303
+    .line 304
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnap:Z
 
-    .line 304
+    .line 305
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 305
+    .line 306
     return-void
 .end method
 
@@ -83,7 +83,7 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 3
 
-    .line 310
+    .line 311
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -92,7 +92,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->cancelSnap()V
 
-    .line 311
+    .line 312
     :cond_9
     invoke-super {p0, p1}, Landroid/widget/ScrollView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -104,23 +104,23 @@
 .method protected onDetachedFromWindow()V
     .registers 1
 
-    .line 316
+    .line 317
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->cancelSnap()V
 
-    .line 317
+    .line 318
     invoke-super {p0}, Landroid/widget/ScrollView;->onDetachedFromWindow()V
 
-    .line 318
+    .line 319
     return-void
 .end method
 
 .method protected onScrollChanged(IIII)V
     .registers 5
 
-    .line 295
+    .line 296
     invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/ScrollView;->onScrollChanged(IIII)V
 
-    .line 296
+    .line 297
     sub-int/2addr p4, p2
 
     invoke-static {p4}, Ljava/lang/Math;->abs(I)I
@@ -135,19 +135,19 @@
 
     if-eqz p1, :cond_1b
 
-    .line 297
+    .line 298
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 298
+    .line 299
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
     const-wide/16 p2, 0x64
 
     invoke-virtual {p0, p1, p2, p3}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 300
+    .line 301
     :cond_1b
     return-void
 .end method
@@ -155,12 +155,12 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 322
+    .line 323
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 323
+    .line 324
     const/4 v1, 0x1
 
     if-eq v0, v1, :cond_a
@@ -169,23 +169,23 @@
 
     if-ne v0, v2, :cond_18
 
-    .line 324
+    .line 325
     :cond_a
     iput-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnap:Z
 
-    .line 325
+    .line 326
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 326
+    .line 327
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->mSnapRunnable:Ljava/lang/Runnable;
 
     const-wide/16 v1, 0x64
 
     invoke-virtual {p0, v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 328
+    .line 329
     :cond_18
     invoke-super {p0, p1}, Landroid/widget/ScrollView;->onTouchEvent(Landroid/view/MotionEvent;)Z
 

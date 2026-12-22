@@ -2,15 +2,20 @@ package com.samsung.android.settings.extended.kernel;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.app.KeyguardManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.util.Log;
 
+import com.android.systemupdater.InstallPower;
+
+import java.io.File;
 import java.lang.reflect.Method;
 import java.util.List;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.samsung.android.settings.extended.utils.Utils;
 
 /**
@@ -20,7 +25,7 @@ import com.samsung.android.settings.extended.utils.Utils;
  * main thread KernelModel.prepare (free space on /cache and /data first, then verify the built-in package, stage it in
  * /cache/recovery and this build's own kernel in /data/ota_package, write the TWRP script) and a reboot to recovery.
  * TWRP installs the zip and restarts the phone. With a lock screen credential the reboot goes through
- * RecoverySystem's recovery arguments, asking TWRP to skip its decrypt page (KernelModel.skipDecryptCommand). Going back to 5.4 from another kernel is refused while a Tethering train this build does not
+ * RecoverySystem's recovery arguments, naming the zip for K4 recovery and asking TWRP to skip its decrypt page (KernelModel.recoveryArguments). Going back to 5.4 from another kernel is refused while a Tethering train this build does not
  * know is active (KernelModel.tetheringBlock).
  */
 public class KernelSelectorActivity extends Activity {
@@ -38,7 +43,7 @@ public class KernelSelectorActivity extends Activity {
             finish();
             return;
         }
-        if (!mModel.available()) {
+        if (!OwnerOnly.isOwner(this) || !mModel.available()) {
             finish();
             return;
         }
@@ -126,7 +131,10 @@ public class KernelSelectorActivity extends Activity {
 
     private void run(KernelModel.Entry e) {
         mBusy = true;
-        mDialog = builder().setMessage(str("sec_ext_kernel_preparing")).setCancelable(false).create();
+        ProgressDialog wait = new ProgressDialog(builder().getContext());    // the dialog theme, with a spinner
+        wait.setMessage(str("sec_ext_kernel_preparing"));
+        wait.setCancelable(false);
+        mDialog = wait;
         mDialog.show();
         final boolean secure = deviceSecure();
         new Thread(() -> {
@@ -135,7 +143,7 @@ public class KernelSelectorActivity extends Activity {
                 KernelModel.Plan plan = mModel.lastPlan();
                 Log.i(TAG, "installing " + e.id + " (" + plan.zip + ") through TWRP; lock screen credential: " + secure
                         + "; /cache need " + (plan.cacheNeed >> 10) + " KiB, /data need " + (plan.dataNeed >> 10) + " KiB");
-                if (secure) rebootSkippingDecrypt();
+                rebootWithArguments(plan.zip, secure);
                 try {
                     getSystemService(PowerManager.class).reboot("recovery");
                 } catch (RuntimeException ex) {
@@ -143,7 +151,7 @@ public class KernelSelectorActivity extends Activity {
                 }
                 // only returns when the reboot was refused
                 mModel.abortPrepared();
-                if (secure) clearRecoveryArguments();
+                clearRecoveryArguments();
                 err = "reboot";
             } else if (KernelModel.ERR_SPACE.equals(err) && mModel.lastShort() != null) {
                 KernelModel.Short sh = mModel.lastShort();
@@ -160,6 +168,9 @@ public class KernelSelectorActivity extends Activity {
         if (isFinishing() || isDestroyed()) return;
         String msg;
         switch (code) {
+            case KernelModel.ERR_BATTERY:
+                msg = getString(Utils.getResourceId("string", "sec_ext_kernel_err_battery"), InstallPower.MIN_PERCENT);
+                break;
             case KernelModel.ERR_DAMAGED: msg = str("sec_ext_kernel_err_damaged", e.label); break;
             case KernelModel.ERR_SPACE:
                 KernelModel.Short sh = mModel.lastShort();
@@ -196,17 +207,19 @@ public class KernelSelectorActivity extends Activity {
     }
 
     /**
-     * Restarts to recovery with KernelModel.skipDecryptCommand() in the bootloader control block (RecoverySystem's own
+     * Restarts to recovery with KernelModel.recoveryArguments() in the bootloader control block (RecoverySystem's own
      * mechanism, the one a system update uses; hidden API, Settings is a platform app). Returns when that is not
-     * available or was refused: the caller then restarts the plain way, and recovery asks for the credential.
+     * available or was refused: the caller then restarts the plain way (TWRP runs the script and asks for the
+     * credential; a K4 recovery without script support installs nothing).
      */
-    private void rebootSkippingDecrypt() {
+    private void rebootWithArguments(File zip, boolean secure) {
         try {
             Object rs = getSystemService("recovery");
             Method m = rs.getClass().getDeclaredMethod("rebootRecoveryWithCommand", String.class);
             m.setAccessible(true);
-            Log.i(TAG, "restarting with recovery arguments " + KernelModel.skipDecryptCommand().trim());
-            m.invoke(rs, KernelModel.skipDecryptCommand());
+            String arguments = KernelModel.recoveryArguments(zip, secure);
+            Log.i(TAG, "restarting with recovery arguments " + arguments.trim().replace('\n', ' '));
+            m.invoke(rs, arguments);
             Thread.sleep(5000);  // the restart is on its way when the arguments were written
             Log.w(TAG, "the recovery arguments were not accepted (no restart)");
         } catch (ReflectiveOperationException | RuntimeException ex) {

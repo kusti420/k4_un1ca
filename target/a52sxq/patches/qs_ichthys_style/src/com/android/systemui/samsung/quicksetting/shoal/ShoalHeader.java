@@ -527,33 +527,45 @@ final class ShoalHeader extends ViewGroup {
      * (FooterActions.kt:425), the row's outer 4 dp folded back into the side (FooterActions.kt:229-247), so the Power
      * circle ends exactly {@code side} px in. null when it failed to build.
      */
-    static View createFooter(Context context, ShoalPanelView panel, int side) {
+    static Footer createFooter(Context context, ShoalPanelView panel, int side, View edit, View dots, View indicator) {
+        RoundButton settings = null, power = null;
         try {
-            return new Footer(context, panel, side);
-        } catch (Throwable t) {
-            Log.e(ShoalQs.TAG, "footer failed, panel without Settings / Power", t);
-            return null;
-        }
-    }
-
-    static final class Footer extends ViewGroup implements Restylable {
-        private static final float TOP = 8f, BOTTOM = 4f, BUTTON = 44f, BUTTON_PAD = 4f;
-        private final float density;
-        private final int side;
-        private final RoundButton settings, power;
-
-        Footer(Context context, ShoalPanelView panel, int side) {
-            super(context);
-            this.side = side;
-            density = context.getResources().getDisplayMetrics().density;
             settings = new RoundButton(context, panel, "ic_settings", android.R.drawable.ic_menu_preferences,
                     string(context, "accessibility_quick_settings_settings", "Settings"));
             settings.setOnClickListener(v -> guarded("settings", () -> openSettings(v)));
             power = new RoundButton(context, panel, "ic_qs_footer_power", android.R.drawable.ic_lock_power_off,
                     string(context, "accessibility_quick_settings_power_menu", "Power menu"));
             power.setOnClickListener(v -> guarded("power", () -> openPowerMenu(v)));
-            addView(settings);
-            addView(power);
+        } catch (Throwable t) {
+            Log.e(ShoalQs.TAG, "footer failed, panel without Settings / Power", t);
+        }
+        return new Footer(context, side, edit, dots, indicator, settings, power);
+    }
+
+    /**
+     * The panel's last row: Edit at the start, the page dots (or the notes indicator) in the middle, Settings and Power
+     * at the end. With too many pages for the middle the dots get a row of their own above the buttons.
+     */
+    static final class Footer extends ViewGroup implements Restylable {
+        private static final float TOP = 8f, BOTTOM = 4f, BUTTON = 44f, BUTTON_PAD = 4f, DOTS_ROW = 36f;
+        private final float density;
+        private final int side;
+        private final View edit;
+        private final ShoalPageDots dots;
+        private final ShoalNotesHost.Indicator indicator;
+        private final RoundButton settings, power;
+        private boolean ownRow;
+
+        Footer(Context context, int side, View edit, View dots, View indicator, RoundButton settings, RoundButton power) {
+            super(context);
+            this.side = side;
+            this.edit = edit;
+            this.dots = (ShoalPageDots) dots;
+            this.indicator = (ShoalNotesHost.Indicator) indicator;
+            this.settings = settings;
+            this.power = power;
+            density = context.getResources().getDisplayMetrics().density;
+            for (View v : new View[] {edit, dots, indicator, settings, power}) if (v != null) addView(v);
         }
 
         private int px(float dp) {
@@ -562,27 +574,50 @@ final class ShoalHeader extends ViewGroup {
 
         @Override
         public void restyle() {
-            settings.restyle();
-            power.restyle();
+            if (settings != null) settings.restyle();
+            if (power != null) power.restyle();
+        }
+
+        /** What stands in the middle now, or null. */
+        private View middle() {
+            return indicator != null && indicator.getVisibility() != GONE ? indicator
+                    : dots.getVisibility() != GONE ? dots : null;
         }
 
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
-            int b = MeasureSpec.makeMeasureSpec(px(BUTTON), MeasureSpec.EXACTLY);
-            settings.measure(b, b);
-            power.measure(b, b);
-            setMeasuredDimension(MeasureSpec.getSize(widthSpec), px(TOP) + px(BUTTON) + px(BOTTOM));
+            int w = MeasureSpec.getSize(widthSpec), b = MeasureSpec.makeMeasureSpec(px(BUTTON), MeasureSpec.EXACTLY);
+            for (View v : new View[] {edit, settings, power}) if (v != null) v.measure(b, b);
+            int row = px(TOP) + px(BUTTON) + px(BOTTOM), h = row;
+            View m = middle();
+            ownRow = false;
+            if (m != null) {
+                int natural = m == dots ? dots.naturalWidth() : indicator.naturalWidth();
+                int room = ShoalLayout.footerMiddle(w, side, px(BUTTON), px(BUTTON_PAD));
+                ownRow = natural > room;
+                m.measure(MeasureSpec.makeMeasureSpec(ownRow ? Math.max(0, w - 2 * side) : room, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(ownRow ? px(DOTS_ROW) : row, MeasureSpec.EXACTLY));
+                if (ownRow) h += px(DOTS_ROW);
+            }
+            setMeasuredDimension(w, h);
         }
 
         @Override
         protected void onLayout(boolean changed, int l, int t, int r, int b) {
-            int w = r - l, bs = px(BUTTON), top = px(TOP);
+            int w = r - l, bs = px(BUTTON), top = (ownRow ? px(DOTS_ROW) : 0) + px(TOP);
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
             // Row order Settings, Power (FooterActions.kt:274-285), each with BUTTON_PAD around: Power at the end
             int powerStart = rtl ? side : w - side - bs;
             int settingsStart = rtl ? powerStart + bs + 2 * px(BUTTON_PAD) : powerStart - 2 * px(BUTTON_PAD) - bs;
-            power.layout(powerStart, top, powerStart + bs, top + bs);
-            settings.layout(settingsStart, top, settingsStart + bs, top + bs);
+            int editStart = rtl ? w - side - bs : side;
+            if (power != null) power.layout(powerStart, top, powerStart + bs, top + bs);
+            if (settings != null) settings.layout(settingsStart, top, settingsStart + bs, top + bs);
+            edit.layout(editStart, top, editStart + bs, top + bs);
+            View m = middle();
+            if (m != null) {
+                int x = (w - m.getMeasuredWidth()) / 2, y = ownRow ? 0 : px(TOP) + bs / 2 - m.getMeasuredHeight() / 2;
+                m.layout(x, y, x + m.getMeasuredWidth(), y + m.getMeasuredHeight());
+            }
         }
     }
 

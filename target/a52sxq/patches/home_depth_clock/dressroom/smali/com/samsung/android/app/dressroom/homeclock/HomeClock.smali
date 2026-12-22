@@ -76,6 +76,8 @@
     .end annotation
 .end field
 
+.field private static sLauncherHidden:Z
+
 .field private static sMediator:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -631,6 +633,8 @@
     invoke-direct {v2, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v2, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sMediator:Ljava/lang/ref/WeakReference;
+
+    sput-boolean v1, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sLauncherHidden:Z
 
     const/4 v2, 0x0
 
@@ -1964,23 +1968,32 @@
 .end method
 
 .method static hideLauncher(Lp8/a;)V
-    .locals 2
+    .locals 3
 
     iget-object p0, p0, Lp8/a;->f:Landroid/view/View;
 
     sget-boolean v0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->active:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_2
 
-    if-eqz p0, :cond_0
+    if-nez p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    sget-boolean v0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->on:Z
+
+    const-string v1, "SecHomeClock"
+
+    if-eqz v0, :cond_1
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
     move-result v0
 
-    const/4 v1, 0x4
+    const/4 v2, 0x4
 
-    if-eq v0, v1, :cond_0
+    if-eq v0, v2, :cond_2
 
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -1988,15 +2001,39 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    const-string p0, "SecHomeClock"
+    const/4 p0, 0x1
 
-    const-string v0, "launcher preview hidden"
+    sput-boolean p0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sLauncherHidden:Z
 
-    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    const-string p0, "launcher preview hidden"
 
-    :cond_0
+    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    return-void
+
+    :cond_1
+    sget-boolean v0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sLauncherHidden:Z
+
+    if-eqz v0, :cond_2
+
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sLauncherHidden:Z
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {p0, v2}, Landroid/view/View;->setAlpha(F)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    const-string p0, "launcher preview shown again"
+
+    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_2
+    :goto_0
     return-void
 .end method
 

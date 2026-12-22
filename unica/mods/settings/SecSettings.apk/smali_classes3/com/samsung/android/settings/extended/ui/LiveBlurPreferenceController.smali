@@ -21,6 +21,21 @@
 .method public getAvailabilityStatus()I
     .locals 1
 
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x4
+
+    return v0
+
+    :sec_ext_owner
+
+
     :try_start_0
     const-string p0, "com.samsung.android.core.compat.FloatingFeatureHooks"
 
@@ -138,7 +153,22 @@
 .end method
 
 .method public isControllable()Z
-    .locals 0
+    .locals 1
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
 
     const/4 p0, 0x1
 
@@ -166,7 +196,33 @@
 .end method
 
 .method public setChecked(Z)Z
-    .locals 2
+    .locals 3
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
+
+    # what is in effect before this tap: the feature flag is answered from the property written below
+    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+
+    move-result-object v0
+
+    const-string v1, "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG"
+
+    invoke-virtual {v0, v1}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
+
+    move-result v2
 
     const-string v0, "persist.sys.native_blur"
 
@@ -189,24 +245,14 @@
     iput-object v0, p0, Lcom/samsung/android/settings/extended/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
     :cond_0
-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
-
-    move-result-object v0
-
-    const-string v1, "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG"
-
-    invoke-virtual {v0, v1}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
-
-    move-result v0
-
     if-eqz p1, :cond_1
 
-    if-eqz v0, :cond_2
+    if-eqz v2, :cond_2
 
     :cond_1
     if-nez p1, :cond_3
 
-    if-eqz v0, :cond_3
+    if-eqz v2, :cond_3
 
     :cond_2
     iget-object p0, p0, Lcom/samsung/android/settings/extended/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;

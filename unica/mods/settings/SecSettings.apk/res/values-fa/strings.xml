@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">به‌روزرسانی‌ها K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">این گزینه پایدار نیست و ممکن است باعث مشکل شود!</string>
     <string name="sec_ext_vulkan_title">فعال کردن پردازش Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">باتری را دست‌کم تا %d%% شارژ کنید یا شارژر را وصل کنید و دوباره امتحان کنید. چیزی تغییر نکرد.</string>
 </resources>

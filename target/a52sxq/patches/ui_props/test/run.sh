@@ -22,7 +22,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 BIN="${ANDROID_HOST_BIN:-$HOME/git/android/out/host/linux-x86/bin}"
 
 # exact names -> ui_config_prop
-NAMES="persist.sys.qs_panel_style persist.sys.qs_panel_clock persist.sys.qs_panel_top persist.sys.qs_panel_wide persist.sys.recents_style persist.sys.zram_algorithm persist.sys.boot_sound persist.sys.a52sxq.k6x_perf sys.a52sxq.k6x_perf ro.boot.a52sxq.k612vb ro.boot.a52sxq.susfs
+NAMES="persist.sys.qs_panel_style persist.sys.qs_panel_clock persist.sys.qs_panel_top persist.sys.qs_panel_wide persist.sys.recents_style persist.sys.zram_algorithm persist.sys.boot_sound persist.sys.a52sxq.k6x_perf sys.a52sxq.k6x_perf ro.boot.a52sxq.k612vb ro.boot.a52sxq.susfs ro.a52s.uffd_gc
 persist.sys.asks_check persist.sys.hwui_vulkan persist.sys.aod_brightness persist.sys.adaptive_idle_ms persist.sys.lock_bfu_snapshot persist.sys.remaster_dn_kpx persist.sys.samsung_wakeup persist.sys.wakeup_dsp_bits persist.sys.staged_base_fp persist.sys.setup_defaults_v1 sys.mainline.legacy sys.mainline.legacy_prefix sys.mainline.staged_boot
 ro.build.version.rom ro.build.version.rom_release ro.build.version.rom_commit ro.build.version.rom_name ro.build.version.rom_variant ro.build.version.rom_device ro.build.version.rom_timestamp"
 # prefix families -> ui_config_prop
@@ -175,9 +175,10 @@ fi
 compile "$TMP/base" "" "$TMP/base.policy" "$TMP/base.nlog" || true
 compile "$TMP/new" "" "$TMP/new.policy2" "$TMP/new.nlog" || true
 grep -E "^ +\(allow " "$TMP/new.nlog" | grep -E "ui_config_prop|ui_hook_prop" | grep -v hal_mpp_default && fail "a neverallow names ui_config_prop / ui_hook_prop"
+# no violation at all is grep status 1, which set -e with pipefail took for a failure; 2 (no log) still stops
 # every violation line naming kernel_check_prop must be one the baseline already had (kernel_check is not a coredomain: set)
-grep -E "^ +\(allow .*kernel_check_prop" "$TMP/new.nlog" | sort -u > "$TMP/kcp.new"
-grep -E "^ +\(allow .*kernel_check_prop" "$TMP/base.nlog" | sort -u > "$TMP/kcp.base"
+{ grep -E "^ +\(allow .*kernel_check_prop" "$TMP/new.nlog" || [ $? = 1 ]; } | sort -u > "$TMP/kcp.new"
+{ grep -E "^ +\(allow .*kernel_check_prop" "$TMP/base.nlog" || [ $? = 1 ]; } | sort -u > "$TMP/kcp.base"
 NEWV="$(comm -13 "$TMP/kcp.base" "$TMP/kcp.new")"
 [ -z "$NEWV" ] || fail "new neverallow violation(s) on kernel_check_prop: $NEWV"
 echo "neverallow (secilc without -N): baseline $(violations "$TMP/base.nlog"), now $(violations "$TMP/new.nlog"); none names ui_config_prop, none new for kernel_check_prop"

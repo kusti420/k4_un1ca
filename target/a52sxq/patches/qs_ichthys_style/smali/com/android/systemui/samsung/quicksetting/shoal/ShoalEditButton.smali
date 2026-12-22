@@ -14,9 +14,9 @@
 # static fields
 .field static final BORDER:F = 1.0f
 
-.field static final COMPACT_ICON:F = 16.0f
+.field static final COMPACT_ICON:F = 20.0f
 
-.field static final COMPACT_SIZE:F = 32.0f
+.field static final COMPACT_SIZE:F = 44.0f
 
 .field static final DASH:F = 4.0f
 
@@ -205,18 +205,8 @@
     .registers 4
 
     .line 103
-    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->compact:Z
-
-    if-eqz v0, :cond_7
-
-    const/high16 v0, 0x42000000    # 32.0f
-
-    goto :goto_9
-
-    :cond_7
     const/high16 v0, 0x42300000    # 44.0f
 
-    :goto_9
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->density:F
 
     mul-float/2addr v0, v1
@@ -580,18 +570,8 @@
     invoke-virtual {p1, v0, v1, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     .line 128
-    iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->compact:Z
-
-    if-eqz v2, :cond_33
-
-    const/high16 v2, 0x41800000    # 16.0f
-
-    goto :goto_35
-
-    :cond_33
     const/high16 v2, 0x41a00000    # 20.0f
 
-    :goto_35
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->density:F
 
     mul-float/2addr v2, v4
@@ -639,18 +619,8 @@
     invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
     .line 110
-    iget-boolean p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->compact:Z
-
-    if-eqz p3, :cond_a
-
-    const/high16 p3, 0x42000000    # 32.0f
-
-    goto :goto_c
-
-    :cond_a
     const/high16 p3, 0x42300000    # 44.0f
 
-    :goto_c
     iget p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditButton;->density:F
 
     mul-float/2addr p3, p4

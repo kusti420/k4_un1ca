@@ -18,6 +18,12 @@ i = calls[0]
 # Source identity and FORWARD_RESULT can both overwrite v13. v0 is the result scratch.
 assert lines[i-1] == "move/from16 v0, v20" and lines[i].startswith("invoke-virtual {v3, v0, v7}, "), lines[i]
 assert lines[i+1] == "move-result v0"
+# executeRequest still reads v6 (the ")" of the start log) after this hook; only v0 and v7 are free here.
+hook = lines[i-3:lines.index(":hma_activity_missing", i)]
+written = {line.split()[1].rstrip(",") for line in hook
+           if line.startswith(("move", "iget", "sget", "const", "new-"))}
+if written != {"v0", "v7"}:
+    sys.exit(f"executeRequest hook writes {sorted(written)}, only v0 and v7 are free")
 start = lines.index(".method public final canHideApp(ILjava/lang/String;)Z")
 body = lines[start:lines.index(".end method", start)]
 guard = body.index("invoke-static {p1}, Landroid/os/Process;->isIsolated(I)Z")

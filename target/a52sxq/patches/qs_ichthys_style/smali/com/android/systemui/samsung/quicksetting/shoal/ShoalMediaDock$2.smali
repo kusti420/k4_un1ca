@@ -1,5 +1,5 @@
 .class Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;
-.super Landroid/database/ContentObserver;
+.super Landroid/content/BroadcastReceiver;
 .source "ShoalMediaDock.java"
 
 
@@ -19,69 +19,92 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;Landroid/os/Handler;)V
-    .registers 3
+.method constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+    .registers 2
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
-            0x8010,
-            0x0
+            0x8010
         }
         names = {
-            null,
             null
         }
     .end annotation
 
-    .line 350
+    .line 365
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
+    invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+
+    return-void
+.end method
+
+.method static synthetic lambda$onReceive$1(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+    .registers 1
+
+    .line 371
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method synthetic lambda$onChange$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$2()V
+.method synthetic lambda$onReceive$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$2()V
     .registers 2
 
-    .line 356
+    .line 369
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsettings(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_19
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsettings(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mreadSettings(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
-    .line 357
-    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
-
-    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mpick(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
-
-    .line 358
+    .line 370
+    :cond_19
     return-void
 .end method
 
-.method public onChange(Z)V
-    .registers 2
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .registers 3
 
-    .line 354
+    .line 367
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetlistening(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_1a
+    if-eqz p1, :cond_24
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsettingsObserver(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/database/ContentObserver;
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetuserSwitch(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/content/BroadcastReceiver;
 
     move-result-object p1
 
     if-eq p0, p1, :cond_11
 
-    goto :goto_1a
+    goto :goto_24
 
-    .line 355
+    .line 368
     :cond_11
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2$$ExternalSyntheticLambda0;
 
@@ -89,11 +112,20 @@
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 359
+    .line 371
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2$$ExternalSyntheticLambda1;
+
+    invoke-direct {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$2$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+
+    invoke-static {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
+
+    .line 372
     return-void
 
-    .line 354
-    :cond_1a
-    :goto_1a
+    .line 367
+    :cond_24
+    :goto_24
     return-void
 .end method

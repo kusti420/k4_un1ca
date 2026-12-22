@@ -2,7 +2,6 @@ package com.android.systemupdater;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.BatteryManager;
 import android.net.Network;
 import android.os.Build;
 import android.os.UserHandle;
@@ -37,6 +36,12 @@ import java.util.regex.Pattern;
  * when it is newer than the running one. If the bucket changes while a download is running (the old zip is deleted
  * first), the download fails on the next request and the next check offers the new build.
  *
+ * The system software is the owner's: only the system user checks, downloads, installs or schedules
+ * ({@link #systemUser}). Every user's copy of this app holds the same permissions and shares {@link #DIR}.
+ *
+ * Variants: ota.json names the variant of its build in "variant" (absent for the normal build). It is only offered
+ * to a phone whose ro.build.version.rom_variant is the same, so installing an update never changes the variant.
+ *
  * Install: TWRP reads files in /data/ota_package without the user's credentials (CE storage stays locked in TWRP),
  * so the zip is downloaded there. /cache/recovery/openrecoveryscript then tells TWRP to clear Samsung's
  * "boot to recovery" param flag (byte 0 of the param partition: 1 = normal, 2 = set by "reboot recovery"; TWRP never
@@ -50,10 +55,13 @@ final class Ota {
     static final File PART = new File(DIR, "update.zip.part");
     static final File ORS = new File("/cache/recovery/openrecoveryscript");
     static final String PREFS = "ota";
+    static final String VARIANT = runningVariant();
 
     /** Bytes the downloader can reuse, including a complete file awaiting verification. */
     static long reusableBytes(Context c, Meta m) {
-        if (!m.sha256.equals(prefs(c).getString("part_sha", "")) || !PART.isFile()) return 0;
+        // Another account's private file cannot be resumed; the download replaces it.
+        if (!m.sha256.equals(prefs(c).getString("part_sha", "")) || !PART.isFile()
+                || !PART.canRead() || !PART.canWrite()) return 0;
         long have = PART.length();
         return have <= m.size ? have : 0;
     }
@@ -72,6 +80,18 @@ final class Ota {
         }
         if (!u.matches("https?://[^\\s]+/")) u = "https://pub-6767d80b221d428f97378974ab2f32f0.r2.dev/";
         return u;
+    }
+
+    /** "" for the normal build; null when unreadable, which matches no build. */
+    private static String runningVariant() {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{"getprop", "ro.build.version.rom_variant"});
+            byte[] b = new byte[128];
+            int n = p.getInputStream().read(b); // an unset property still prints an empty line
+            if (n > 0) return new String(b, 0, n, StandardCharsets.UTF_8).trim();
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     /** Version of the running build, from ro.build.display.id (a52sxq_OneUI9.3.134.202611171656 ...). */
@@ -113,7 +133,7 @@ final class Ota {
                     .putLong("checked", System.currentTimeMillis()).apply();
         }
 
-        String version, file, sha256, uploaded, changelog;
+        String version, variant, file, sha256, uploaded, changelog;
         long size;
 
         // A release may move to another URL without changing the package the user accepted.
@@ -121,13 +141,17 @@ final class Ota {
 
         String url() { return BASE_URL + file; }
 
-        boolean newerThanRunning() { return compare(version, currentVersion()) > 0; }
+        boolean sameVariant() { return variant.equals(VARIANT); }
+
+        /** The only rule for what may be announced, downloaded or installed. */
+        boolean offerable() { return sameVariant() && compare(version, currentVersion()) > 0; }
 
         static Meta parse(String json) throws Exception {
             JSONObject o = new JSONObject(json);
             Meta m = new Meta();
             m.json = json;
             m.version = o.getString("version");
+            m.variant = o.optString("variant", "");
             m.file = o.getString("file");
             m.size = o.getLong("size");
             m.sha256 = o.getString("sha256").toLowerCase();
@@ -140,8 +164,59 @@ final class Ota {
         }
     }
 
-    static final class ServerFailure extends IOException {
-        ServerFailure(int status) { super("Server answered " + status + "."); }
+    /**
+     * Why a transfer or an install stopped. The screen and the notification turn it into text; the raw exception
+     * only goes to the log.
+     */
+    static final class Reason {
+        static final Reason NETWORK = new Reason("STR_DM_CONNECT_FAIL", true);
+        static final Reason DAMAGED = new Reason("ota_fail_damaged", true);
+        static final Reason REPLACED = new Reason("ota_fail_replaced", true);
+        static final Reason METERED = new Reason("ota_fail_metered", true);
+        static final Reason QUEUED = new Reason("ota_fail_queued", true);
+        static final Reason OTHER = new Reason("ota_fail_other", true);
+        /** A pause the user did not ask for: shown, but not as a failure. */
+        static final Reason TIME_LIMIT = new Reason("ota_pause_time_limit", false);
+
+        static Reason space(long free, long required, long available) {
+            return new Reason("ota_alert_space", true, free, required, available);
+        }
+
+        final String key; // string resource
+        final boolean failed;
+        private final Object[] args;
+
+        private Reason(String key, boolean failed, Object... args) {
+            this.key = key;
+            this.failed = failed;
+            this.args = args;
+        }
+
+        String text(Context c) {
+            return c.getString(c.getResources().getIdentifier(key, "string", c.getPackageName()), args);
+        }
+
+        @Override public String toString() {
+            return args.length == 0 ? key : key + ":" + Arrays.toString(args);
+        }
+    }
+
+    static class Failure extends IOException {
+        final Reason reason;
+        Failure(String detail, Reason reason) {
+            super(detail);
+            this.reason = reason;
+        }
+    }
+
+    static final class ServerFailure extends Failure {
+        ServerFailure(int status) { super("Server answered " + status + ".", Reason.NETWORK); }
+    }
+
+    /** Logs why an install could not start and returns what to show for it. */
+    static Reason installFailure(Exception e) {
+        android.util.Log.w("SystemUpdater", "Could not start the install", e);
+        return e instanceof Failure ? ((Failure) e).reason : Reason.OTHER;
     }
 
     /** One worker owns the connection. Pause must never wait for blocked network I/O on the main thread. */
@@ -212,6 +287,7 @@ final class Ota {
 
     // The periodic job publishes on the main thread only after accepting the result.
     static Meta query(Transfer transfer) throws Exception {
+        if (!systemUser()) throw new IOException("Not the system user.");
         HttpURLConnection h = transfer.open(META_URL + "?t=" + System.currentTimeMillis());
         h.setConnectTimeout(15000);
         h.setReadTimeout(15000);
@@ -220,7 +296,7 @@ final class Ota {
             int code = h.getResponseCode();
             transfer.check();
             if (code >= 500 && code < 600) throw new ServerFailure(code);
-            if (code != 200) throw new Exception("server answered " + code);
+            if (code != 200) throw new Failure("server answered " + code, Reason.NETWORK);
             InputStream in = h.getInputStream();
             transfer.check();
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -247,10 +323,10 @@ final class Ota {
         }
     }
 
-    /** True when update.zip is complete and verified for exactly this build. */
+    /** True when update.zip is complete and verified for exactly this build, and the build is offerable. */
     static boolean readyFor(Context c, Meta m) {
         SharedPreferences p = prefs(c);
-        return m != null && ZIP.isFile() && ZIP.length() == m.size
+        return m != null && m.offerable() && ZIP.isFile() && ZIP.canRead() && ZIP.length() == m.size
                 && m.sha256.equals(p.getString("verified_sha", ""));
     }
 
@@ -281,20 +357,62 @@ final class Ota {
                 + "reboot\n";
     }
 
+    // TWRP reads only the script above (and deletes "command" when it restarts the phone). K4 recovery reads only
+    // "command". The same job is queued in both forms. Android's cleanup after a boot removes the script and our
+    // receipts but keeps "command", so cleanup() knows that one by its text: it names this updater's own download.
+    private static String command() {
+        return "--update_package=" + ZIP.getAbsolutePath() + "\n";
+    }
+
+    private static File commandFile() {
+        return new File(ORS.getParentFile(), "command");
+    }
+
     private static File stagedScript() {
         return new File(ORS.getParentFile(), "k4-update-script");
     }
 
-    private static boolean hasScriptContents() throws IOException {
-        byte[] expected = script().getBytes(StandardCharsets.UTF_8);
-        return Files.isRegularFile(ORS.toPath(), LinkOption.NOFOLLOW_LINKS) && ORS.length() == expected.length
-                && Arrays.equals(Files.readAllBytes(ORS.toPath()), expected);
+    private static File stagedCommand() {
+        return new File(ORS.getParentFile(), "k4-update-command");
+    }
+
+    private static boolean exists(File f) {
+        return Files.exists(f.toPath(), LinkOption.NOFOLLOW_LINKS);
+    }
+
+    private static boolean has(File f, String text) throws IOException {
+        byte[] expected = text.getBytes(StandardCharsets.UTF_8);
+        return Files.isRegularFile(f.toPath(), LinkOption.NOFOLLOW_LINKS) && f.length() == expected.length
+                && Arrays.equals(Files.readAllBytes(f.toPath()), expected);
+    }
+
+    // Never replaces an existing name: a job that appeared meanwhile makes this fail.
+    private static void link(File job, File staged) throws IOException {
+        Files.createLink(job.toPath(), staged.toPath());
+    }
+
+    private static boolean owns(File job, File staged, String text) throws IOException {
+        return Files.isRegularFile(staged.toPath(), LinkOption.NOFOLLOW_LINKS) && has(job, text)
+                && Files.isSameFile(job.toPath(), staged.toPath());
     }
 
     private static boolean ownsScript() throws IOException {
-        File staged = stagedScript();
-        return Files.isRegularFile(staged.toPath(), LinkOption.NOFOLLOW_LINKS) && hasScriptContents()
-                && Files.isSameFile(ORS.toPath(), staged.toPath());
+        return owns(ORS, stagedScript(), script());
+    }
+
+    private static boolean ownsCommand() throws IOException {
+        return owns(commandFile(), stagedCommand(), command());
+    }
+
+    private static void stage(File staged, String text) throws IOException {
+        // A previous process may have died before publishing. Removing the private
+        // name never changes the contents of another job, including a hard link.
+        Files.deleteIfExists(staged.toPath());
+        Files.createFile(staged.toPath());
+        try (FileOutputStream o = new FileOutputStream(staged)) {
+            o.write(text.getBytes(StandardCharsets.UTF_8));
+            o.getFD().sync();
+        }
     }
 
     private static int bootCount(Context c) {
@@ -306,39 +424,53 @@ final class Ota {
         }
     }
 
+    static boolean systemUser() {
+        return UserHandle.getUserHandleForUid(0).equals(android.os.Process.myUserHandle());
+    }
+
     static boolean installPowerOk(Context c) {
-        BatteryManager battery = c.getSystemService(BatteryManager.class);
-        return battery != null && (battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) >= 30
-                || battery.isCharging());
+        return InstallPower.ok(c);
     }
 
     static final class LowBatteryException extends IOException {
         LowBatteryException() { super("Low battery"); }
     }
 
+    private static Failure queueFailure(IOException cause) {
+        Failure failure = new Failure("Could not queue update.",
+                cause instanceof java.nio.file.FileAlreadyExistsException ? Reason.QUEUED : Reason.OTHER);
+        failure.initCause(cause);
+        return failure;
+    }
+
     /** Publish only a complete script, keeping its inode under our own name as a receipt. */
     static synchronized void installAndReboot(Context c, Meta m) throws Exception {
+        if (!systemUser()) throw new IllegalStateException("not the system user");
         if (!readyFor(c, m)) throw new IllegalStateException("update not downloaded and verified");
         SharedPreferences p = prefs(c);
         File staged = stagedScript();
         int boot = bootCount(c);
         if (boot < 0) throw new IOException("Could not save update state.");
-        if (Files.exists(ORS.toPath(), LinkOption.NOFOLLOW_LINKS)) {
-            if (!ownsScript() || !m.version.equals(p.getString("installing", null)))
-                throw new IOException("Another recovery operation is already queued.");
+        File command = commandFile();
+        if (exists(ORS) || exists(command)) {
+            if (exists(ORS) && !ownsScript() || exists(command) && !ownsCommand()
+                    || !m.version.equals(p.getString("installing", null)))
+                throw new Failure("Another recovery operation is already queued.", Reason.QUEUED);
             // A retry can precede delayed BOOT_COMPLETED on a later boot.
             if (!p.edit().putInt("install_boot", boot).commit())
                 throw new IOException("Could not save update state.");
+            // A process that died between the two names left half of the job.
+            try {
+                if (!exists(ORS)) link(ORS, staged);
+                if (!exists(command)) link(command, stagedCommand());
+            } catch (IOException e) {
+                clearScript(p);
+                throw queueFailure(e);
+            }
         } else {
             if (!installPowerOk(c)) throw new LowBatteryException();
-            // A previous process may have died before publishing. Removing the private
-            // name never changes the contents of another job, including a hard link.
-            Files.deleteIfExists(staged.toPath());
-            Files.createFile(staged.toPath());
-            try (FileOutputStream o = new FileOutputStream(staged)) {
-                o.write(script().getBytes(StandardCharsets.UTF_8));
-                o.getFD().sync();
-            }
+            stage(staged, script());
+            stage(stagedCommand(), command());
             if (!p.edit().putString("installing", m.version).putInt("install_boot", boot).commit()) {
                 // Even a failed commit updated the process map. Undo it before
                 // another preference write can persist a job we never queued.
@@ -351,10 +483,11 @@ final class Ota {
                 throw new LowBatteryException();
             }
             try {
-                Files.createLink(ORS.toPath(), staged.toPath());
+                link(ORS, staged);
+                link(command, stagedCommand());
             } catch (IOException e) {
-                discardPreparation(p);
-                throw new IOException("Could not queue update. Check for another recovery operation.", e);
+                clearScript(p);
+                throw queueFailure(e);
             }
         }
         try {
@@ -371,6 +504,7 @@ final class Ota {
 
     private static void clearScript(SharedPreferences p) throws IOException {
         if (ownsScript()) Files.delete(ORS.toPath());
+        if (ownsCommand()) Files.delete(commandFile().toPath());
         discardPreparation(p);
     }
 
@@ -383,6 +517,7 @@ final class Ota {
             throw new IOException("Could not clear cancelled update state.");
         } finally {
             Files.deleteIfExists(stagedScript().toPath());
+            Files.deleteIfExists(stagedCommand().toPath());
         }
     }
 
@@ -419,7 +554,7 @@ final class Ota {
     /** Clean up our own unconsumed job and report the result after a new boot. */
     static synchronized void cleanup(Context c) {
         // Preferences are per user, but the recovery queue and downloads are shared.
-        if (!UserHandle.getUserHandleForUid(0).equals(android.os.Process.myUserHandle())) return;
+        if (!systemUser()) return;
         SharedPreferences p = prefs(c);
         String installing = p.getString("installing", null);
         if (installing != null && p.contains("install_boot")) {
@@ -436,10 +571,12 @@ final class Ota {
         try {
             // Older versions have no inode receipt. Their recorded version and exact
             // legacy script are the only evidence that they left work for us to remove.
-            if (installing != null && !p.contains("install_boot") && hasScriptContents())
+            if (installing != null && !p.contains("install_boot") && has(ORS, script()))
                 Files.delete(ORS.toPath());
             if (ownsScript()) Files.delete(ORS.toPath());
+            if (has(commandFile(), command())) Files.delete(commandFile().toPath());
             Files.deleteIfExists(stagedScript().toPath());
+            Files.deleteIfExists(stagedCommand().toPath());
         } catch (IOException e) {
             android.util.Log.w("SystemUpdater", "Could not clean up recovery job", e);
             return;

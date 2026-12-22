@@ -75,7 +75,7 @@
     :cond_27
     if-eqz v2, :cond_11b
 
-    invoke-virtual {v2}, Lcom/android/systemupdater/Ota$Meta;->newerThanRunning()Z
+    invoke-virtual {v2}, Lcom/android/systemupdater/Ota$Meta;->offerable()Z
 
     move-result v9
 
@@ -339,7 +339,7 @@
 .end method
 
 .method static schedule(Landroid/content/Context;)V
-    .registers 7
+    .registers 8
 
     const-class v0, Landroid/app/job/JobScheduler;
 
@@ -349,18 +349,29 @@
 
     check-cast v0, Landroid/app/job/JobScheduler;
 
-    const/4 v1, 0x1
+    invoke-static {}, Lcom/android/systemupdater/Ota;->systemUser()Z
 
-    invoke-virtual {v0, v1}, Landroid/app/job/JobScheduler;->getPendingJob(I)Landroid/app/job/JobInfo;
+    move-result v1
 
-    move-result-object v2
+    const/4 v2, 0x1
 
-    if-eqz v2, :cond_10
+    if-nez v1, :cond_13
+
+    invoke-virtual {v0, v2}, Landroid/app/job/JobScheduler;->cancel(I)V
 
     return-void
 
-    :cond_10
-    new-instance v2, Landroid/app/job/JobInfo$Builder;
+    :cond_13
+    invoke-virtual {v0, v2}, Landroid/app/job/JobScheduler;->getPendingJob(I)Landroid/app/job/JobInfo;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1a
+
+    return-void
+
+    :cond_1a
+    new-instance v1, Landroid/app/job/JobInfo$Builder;
 
     new-instance v3, Landroid/content/ComponentName;
 
@@ -368,21 +379,21 @@
 
     invoke-direct {v3, p0, v4}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    invoke-direct {v2, v1, v3}, Landroid/app/job/JobInfo$Builder;-><init>(ILandroid/content/ComponentName;)V
+    invoke-direct {v1, v2, v3}, Landroid/app/job/JobInfo$Builder;-><init>(ILandroid/content/ComponentName;)V
 
-    invoke-virtual {v2, v1}, Landroid/app/job/JobInfo$Builder;->setRequiredNetworkType(I)Landroid/app/job/JobInfo$Builder;
-
-    move-result-object p0
-
-    const-wide/32 v2, 0x5265c00
-
-    const-wide/32 v4, 0x1499700
-
-    invoke-virtual {p0, v2, v3, v4, v5}, Landroid/app/job/JobInfo$Builder;->setPeriodic(JJ)Landroid/app/job/JobInfo$Builder;
+    invoke-virtual {v1, v2}, Landroid/app/job/JobInfo$Builder;->setRequiredNetworkType(I)Landroid/app/job/JobInfo$Builder;
 
     move-result-object p0
 
-    invoke-virtual {p0, v1}, Landroid/app/job/JobInfo$Builder;->setPersisted(Z)Landroid/app/job/JobInfo$Builder;
+    const-wide/32 v3, 0x5265c00
+
+    const-wide/32 v5, 0x1499700
+
+    invoke-virtual {p0, v3, v4, v5, v6}, Landroid/app/job/JobInfo$Builder;->setPeriodic(JJ)Landroid/app/job/JobInfo$Builder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v2}, Landroid/app/job/JobInfo$Builder;->setPersisted(Z)Landroid/app/job/JobInfo$Builder;
 
     move-result-object p0
 
@@ -457,13 +468,26 @@
 .method public onStartJob(Landroid/app/job/JobParameters;)Z
     .registers 5
 
+    invoke-static {}, Lcom/android/systemupdater/Ota;->systemUser()Z
+
+    move-result v0
+
+    if-nez v0, :cond_b
+
+    invoke-static {p0}, Lcom/android/systemupdater/CheckJobService;->schedule(Landroid/content/Context;)V
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_b
     iget-object v0, p0, Lcom/android/systemupdater/CheckJobService;->request:Lcom/android/systemupdater/Ota$Transfer;
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_12
 
     invoke-virtual {v0}, Lcom/android/systemupdater/Ota$Transfer;->pause()V
 
-    :cond_7
+    :cond_12
     new-instance v0, Lcom/android/systemupdater/Ota$Transfer;
 
     invoke-direct {v0}, Lcom/android/systemupdater/Ota$Transfer;-><init>()V

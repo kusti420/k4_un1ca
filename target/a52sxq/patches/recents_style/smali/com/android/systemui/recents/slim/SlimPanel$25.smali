@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 2155
+    .line 2172
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$25;->val$v:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 2158
+    .line 2175
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$25;->val$v:Landroid/view/View;
 
     if-eqz v0, :cond_13
@@ -62,7 +62,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 2159
+    .line 2176
     :cond_13
     return-void
 .end method

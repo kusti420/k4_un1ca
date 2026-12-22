@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 351
+    .line 352
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$6;->val$name:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,18 +43,18 @@
 .method public newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 4
 
-    .line 354
+    .line 355
     new-instance v0, Ljava/lang/Thread;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$6;->val$name:Ljava/lang/String;
 
     invoke-direct {v0, p1, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 355
+    .line 356
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 356
+    .line 357
     return-object v0
 .end method

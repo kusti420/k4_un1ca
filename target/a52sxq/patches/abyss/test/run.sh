@@ -101,6 +101,7 @@ python3 "$HERE/test/netlog_export.py"
 python3 "$HERE/test/netlog_erase.py"
 python3 "$HERE/test/netlog_mark.py"
 python3 "$HERE/test/header_locale.py"
+python3 -B "$HERE/test/confirm_locale.py" >&2
 
 # ---- Settings switch: logic --------------------------------------------------------------------------------------------
 mkdir -p "$TMP/stubs" "$TMP/cls"
@@ -207,6 +208,7 @@ daemon_sum="$(grep -E '^[0-9a-f]{64}  [.]/system_ext/bin/abyssd$' "$HERE/prebuil
 (cd "$HERE/prebuilt" && sha256sum --status -c <<< "$daemon_sum") || fail "missing or corrupt abyssd binary"
 LC_ALL=C grep -aFq 'sys.abyss.leave_why' "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd lacks the leave reason required by abyss.rc"
 LC_ALL=C grep -aFq "Opening library…" "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd startup must describe both cache hits and scans"
+LC_ALL=C grep -aFq 'output lost: paused' "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd must pause, not skip, when the USB DAC is pulled"
 
 # ---- abyss-guard (the 10 s power-key escape): the rc service, its SELinux domain, the install line ---------------------
 guard_sum="$(grep -F '  ./system_ext/bin/abyss-guard' "$HERE/prebuilt/SHA256SUMS")" || fail "missing abyss-guard checksum"
@@ -230,6 +232,7 @@ python3 "$HERE/test/entry/wifi_restore.py"
 python3 "$HERE/test/entry/gpu_trial.py"
 python3 -B "$HERE/test/entry/wifi_handoff.py" >&2
 python3 -B "$HERE/test/entry/page_results.py" >&2
+python3 -B "$HERE/test/entry/off_page.py" >&2
 python3 -B "$HERE/test/entry/captures_export.py" >&2
 bash "$HERE/test/entry/run_welcome.sh" | tail -1
 

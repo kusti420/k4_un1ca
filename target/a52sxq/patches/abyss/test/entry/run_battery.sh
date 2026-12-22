@@ -34,7 +34,7 @@ for name in sorted(keys | {"navigate_up"}):
     check("R.string." + name in code and name in ids, "missing binding " + name)
     check(re.search(r"^\s*const \w+, " + ids[name] + "$", activity, re.M),
           "compiled activity lost " + name)
-for directory in ("values", "values-ar", "values-de", "values-es", "values-ja", "values-ru", "values-tr"):
+for directory in ("values", "values-ar", "values-de", "values-es", "values-fr", "values-ja", "values-ru", "values-tr"):
     resource = base / "res" / directory / "strings_energy.xml"
     rows = ET.parse(resource).getroot()
     texts = {s.attrib["name"]: s.text or "" for s in rows}

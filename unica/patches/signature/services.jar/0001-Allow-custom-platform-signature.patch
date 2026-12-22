@@ -1,3 +1,16 @@
+--- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
++++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
+@@ -24744,8 +24744,10 @@
+     iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
+ 
+     iget-object v2, v2, Lcom/android/server/pm/PackageManagerService;->mPlatformPackage:Lcom/android/server/pm/pkg/AndroidPackage;
+ 
++    invoke-static {v1, v10, v2, v4}, Lcom/android/server/pm/ScanPackageUtils;->restoreOwnSignature(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Lcom/android/server/pm/PackageSetting;)V
++
+     invoke-static {v1, v10, v2, v5}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z)V
+ 
+     iget-object v2, v15, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
+ 
 --- a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
 +++ b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
 @@ -616,8 +616,18 @@
@@ -21,7 +34,20 @@
      invoke-static {p2}, Landroid/os/FileUtils;->isValidExtFilename(Ljava/lang/String;)Z
 --- a/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
 +++ b/smali_classes2/com/android/server/pm/ScanPackageUtils.smali
-@@ -370,8 +370,10 @@
+@@ -159,9 +159,11 @@
+     return-void
+ .end method
+ 
+ .method public static applyPolicy(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z)V
+-    .locals 5
++    .locals 6
++
++    move v5, p1
+ 
+     const/high16 v0, 0x10000
+ 
+     and-int/2addr v0, p1
+@@ -370,8 +372,10 @@
      if-nez p1, :cond_b
  
      if-eqz p2, :cond_c
@@ -32,7 +58,7 @@
  
      move-result-object p1
  
-@@ -382,9 +384,28 @@
+@@ -382,9 +386,63 @@
      invoke-static {p1, p2}, Lcom/android/server/pm/PackageManagerServiceUtils;->compareSignatures(Landroid/content/pm/SigningDetails;Landroid/content/pm/SigningDetails;)I
  
      move-result p1
@@ -53,6 +79,41 @@
 +
 +    if-eqz p1, :cond_c
 +
++    invoke-interface {p0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getPath()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {p1, v5}, Lcom/android/server/pm/ScanPackageUtils;->isOnSystemPartition(Ljava/lang/String;I)Z
++
++    move-result p1
++
++    if-nez p1, :cond_sec_ext_on_system_partition
++
++    const/high16 p1, 0x10000
++
++    and-int/2addr p1, v5
++
++    if-eqz p1, :cond_c
++
++    new-instance p1, Lcom/android/server/pm/PackageManagerException;
++
++    invoke-interface {p0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getPackageName()Ljava/lang/String;
++
++    move-result-object p2
++
++    const-string v0, " is a system app, its update is not signed with the same certificate"
++
++    invoke-virtual {p2, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p2
++
++    const/4 v0, -0x7
++
++    invoke-direct {p1, v0, p2}, Lcom/android/server/pm/PackageManagerException;-><init>(ILjava/lang/String;)V
++
++    throw p1
++
++    :cond_sec_ext_on_system_partition
 +    invoke-interface {v4}, Lcom/android/server/pm/pkg/AndroidPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
 +
 +    move-result-object p1
@@ -62,11 +123,181 @@
      :cond_b
      move v1, v2
  
-@@ -4835,8 +4856,37 @@
+@@ -4835,8 +4893,207 @@
  
      throw v0
  .end method
  
++.method public static isOnSystemPartition(Ljava/lang/String;I)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_1
++
++    const/high16 v1, 0x10000
++
++    and-int/2addr v1, p1
++
++    if-eqz v1, :cond_1
++
++    # APK inside a factory APEX: only InitAppsHelper sets these two flags, from what apexd reports
++    const/high16 v1, 0x2800000
++
++    and-int v2, p1, v1
++
++    if-ne v2, v1, :cond_0
++
++    const-string v1, "/apex/"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_0
++    sget-object v1, Lcom/android/server/pm/PackageManagerService;->SYSTEM_PARTITIONS:Ljava/util/List;
++
++    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :goto_0
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_1
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/content/pm/PackagePartitions$SystemPartition;
++
++    # the path as scanned and the place it resolves to must both be on the partition
++    invoke-virtual {v2}, Landroid/content/pm/PackagePartitions$SystemPartition;->getFolder()Ljava/io/File;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-static {v3, p0}, Landroid/os/FileUtils;->contains(Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :goto_0
++
++    invoke-virtual {v2, p0}, Landroid/content/pm/PackagePartitions$SystemPartition;->containsPath(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :goto_0
++
++    const/4 v0, 0x1
++
++    :cond_1
++    return v0
++.end method
++
++.method public static restoreOwnSignature(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Lcom/android/server/pm/PackageSetting;)V
++    .locals 4
++
++    if-eqz p2, :cond_1
++
++    invoke-interface {p0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getPath()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0, p1}, Lcom/android/server/pm/ScanPackageUtils;->isOnSystemPartition(Ljava/lang/String;I)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    invoke-interface {p2}, Lcom/android/server/pm/pkg/AndroidPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
++
++    move-result-object v0
++
++    invoke-interface {p0}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getSigningDetails()Landroid/content/pm/SigningDetails;
++
++    move-result-object v1
++
++    invoke-static {v0, v1}, Lcom/android/server/pm/PackageManagerServiceUtils;->compareSignatures(Landroid/content/pm/SigningDetails;Landroid/content/pm/SigningDetails;)I
++
++    move-result v2
++
++    if-nez v2, :cond_0
++
++    # may be the stored details of an earlier replacement: read the certificate of the APK itself
++    invoke-static {}, Landroid/content/pm/parsing/result/ParseTypeImpl;->forDefaultParsing()Landroid/content/pm/parsing/result/ParseTypeImpl;
++
++    move-result-object v2
++
++    const/4 v3, 0x1
++
++    invoke-static {v2, p0, v3}, Lcom/android/internal/pm/pkg/parsing/ParsingPackageUtils;->getSigningDetails(Landroid/content/pm/parsing/result/ParseInput;Lcom/android/internal/pm/parsing/pkg/ParsedPackage;Z)Landroid/content/pm/parsing/result/ParseResult;
++
++    move-result-object v2
++
++    invoke-interface {v2}, Landroid/content/pm/parsing/result/ParseResult;->isError()Z
++
++    move-result v3
++
++    if-nez v3, :cond_1
++
++    invoke-interface {v2}, Landroid/content/pm/parsing/result/ParseResult;->getResult()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/content/pm/SigningDetails;
++
++    :cond_0
++    invoke-virtual {v1}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
++
++    move-result-object v2
++
++    invoke-static {v2}, Lcom/android/server/pm/ScanPackageUtils;->signedWithCustomSignature([Landroid/content/pm/Signature;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_1
++
++    invoke-interface {p0, v1}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->setSigningDetails(Landroid/content/pm/SigningDetails;)Lcom/android/internal/pm/parsing/pkg/ParsedPackage;
++
++    if-eqz p3, :cond_1
++
++    const/high16 v2, 0x10000
++
++    and-int/2addr v2, p1
++
++    if-nez v2, :cond_1
++
++    iget-object v2, p3, Lcom/android/server/pm/PackageSetting;->signatures:Lcom/android/server/pm/PackageSignatures;
++
++    iget-object v3, v2, Lcom/android/server/pm/PackageSignatures;->mSigningDetails:Landroid/content/pm/SigningDetails;
++
++    invoke-static {v0, v3}, Lcom/android/server/pm/PackageManagerServiceUtils;->compareSignatures(Landroid/content/pm/SigningDetails;Landroid/content/pm/SigningDetails;)I
++
++    move-result v3
++
++    if-nez v3, :cond_1
++
++    iput-object v1, v2, Lcom/android/server/pm/PackageSignatures;->mSigningDetails:Landroid/content/pm/SigningDetails;
++
++    invoke-virtual {p3}, Lcom/android/server/pm/PackageSetting;->onChanged$2()V
++
++    :cond_1
++    return-void
++.end method
++
 +.method public static signedWithCustomSignature([Landroid/content/pm/Signature;)Z
 +    .locals 2
 +

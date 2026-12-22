@@ -160,6 +160,7 @@ scope = {
     "values-ar": ("بحد أقصى", "المعروض", "الأحدث", "القائمة"),
     "values-de": ("Bis zu", "Angezeigte", "Neueste", "Liste"),
     "values-es": ("Hasta", "visibles", "recientes", "lista"),
+    "values-fr": ("Jusqu", "liste", "récentes", "liste"),
     "values-ja": ("最大", "表示分", "最新", "リスト"),
     "values-ru": ("До ", "список", "последние", "списке"),
     "values-tr": ("En fazla", "Görünenleri", "En yenileri", "Listede"),

@@ -56,6 +56,12 @@ if ! grep -q -x -F "(type ui_config_prop)" "$UP_CIL"; then
         grep -q "^(typeattributeset $a (ui_config_prop ui_hook_prop " "$UP_CIL" || ABORT "ui_props: failed to extend $a"
         [ "$(grep -c "^(typeattributeset $a (" "$UP_CIL")" = 1 ] || ABORT "ui_props: $a attribute set duplicated"
     done
+    # the vendor's slow-motion daemon reads ui_hook_prop: restricted = platform writes, vendor may read (a system_internal
+    # property in a vendor domain breaks a neverallow)
+    a=system_restricted_property_type
+    [ "$(grep -c "^(typeattributeset $a (" "$UP_CIL")" = 1 ] || ABORT "ui_props: no single $a attribute set in plat_sepolicy.cil"
+    sed -i "s/^(typeattributeset $a (/(typeattributeset $a (ui_hook_prop /" "$UP_CIL"
+    grep -q "^(typeattributeset $a (ui_hook_prop " "$UP_CIL" || ABORT "ui_props: failed to extend $a"
 
     [ -z "$(tail -c 1 "$UP_CIL")" ] || echo >> "$UP_CIL"
     cat "$UP_TMP" >> "$UP_CIL"

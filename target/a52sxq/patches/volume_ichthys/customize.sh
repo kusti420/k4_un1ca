@@ -236,6 +236,7 @@ labels = {
     "-ar": "شريط تمرير درجة الصوت في One UI",
     "-de": "One UI-Lautstärkeregler",
     "-es": "Barra de volumen de One UI",
+    "-fr": "Curseur de volume One UI",
     "-ja": "One UIの音量調整バー",
     "-ru": "Ползунок громкости One UI",
     "-tr": "One UI ses kaydırıcısı",

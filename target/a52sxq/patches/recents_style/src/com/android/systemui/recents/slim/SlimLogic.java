@@ -66,6 +66,12 @@ final class SlimLogic {
     static final int FIRST_EXPANDED_ITEMS = 2;
     /** dimens.xml recent_card_height: the header row. card.xml gives the card no inner padding (see SlimCardView). */
     static final int CARD_HEIGHT_DP = 48;
+    /** The app name's lines in the header: only whole ones, at most two, and always one. */
+    static int titleLines(int headerPx, int paddingPx, int lineHeightPx) {
+        if (lineHeightPx <= 0) return 1;
+        return Math.max(1, Math.min(2, (headerPx - paddingPx) / lineHeightPx));
+    }
+
     /** androidx CardView's default cardElevation. */
     static final int CARD_ELEVATION_DP = 2;
 

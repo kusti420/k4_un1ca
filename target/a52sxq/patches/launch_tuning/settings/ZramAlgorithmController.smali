@@ -25,24 +25,24 @@
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 3
 
-    .line 33
+    .line 34
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/TogglePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 34
+    .line 35
     return-void
 .end method
 
 .method static active(Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    .line 78
+    .line 81
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 79
+    .line 82
     :cond_4
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -63,7 +63,7 @@
 
     aget-object v3, p0, v2
 
-    .line 80
+    .line 83
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -94,13 +94,13 @@
 
     return-object p0
 
-    .line 79
+    .line 82
     :cond_30
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_10
 
-    .line 82
+    .line 85
     :cond_33
     return-object v0
 .end method
@@ -108,7 +108,7 @@
 .method static checked(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 3
 
-    .line 86
+    .line 89
     const-string v0, "zstd"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -137,7 +137,7 @@
 .method static readNode()Ljava/lang/String;
     .registers 3
 
-    .line 60
+    .line 63
     :try_start_0
     new-instance v0, Ljava/io/BufferedReader;
 
@@ -151,7 +151,7 @@
     :try_end_c
     .catchall {:try_start_0 .. :try_end_c} :catchall_1e
 
-    .line 61
+    .line 64
     :try_start_c
     invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -159,16 +159,16 @@
     :try_end_10
     .catchall {:try_start_c .. :try_end_10} :catchall_14
 
-    .line 62
+    .line 65
     :try_start_10
     invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
     :try_end_13
     .catchall {:try_start_10 .. :try_end_13} :catchall_1e
 
-    .line 61
+    .line 64
     return-object v1
 
-    .line 60
+    .line 63
     :catchall_14
     move-exception v1
 
@@ -190,11 +190,11 @@
     :try_end_1e
     .catchall {:try_start_1a .. :try_end_1e} :catchall_1e
 
-    .line 62
+    .line 65
     :catchall_1e
     move-exception v0
 
-    .line 63
+    .line 66
     const/4 v0, 0x0
 
     return-object v0
@@ -203,7 +203,7 @@
 .method private static strip(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 95
+    .line 98
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -247,12 +247,12 @@
 .method static summary(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 90
+    .line 93
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->active(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 91
+    .line 94
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->supported(Ljava/lang/String;)Z
 
     move-result p0
@@ -315,7 +315,7 @@
 .method static supported(Ljava/lang/String;)Z
     .registers 7
 
-    .line 69
+    .line 72
     const/4 v0, 0x1
 
     if-eqz p0, :cond_30
@@ -332,7 +332,7 @@
 
     goto :goto_30
 
-    .line 70
+    .line 73
     :cond_e
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -355,7 +355,7 @@
 
     aget-object v4, p0, v3
 
-    .line 71
+    .line 74
     const-string v5, "zstd"
 
     invoke-static {v4}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->strip(Ljava/lang/String;)Ljava/lang/String;
@@ -370,17 +370,17 @@
 
     return v0
 
-    .line 70
+    .line 73
     :cond_2c
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1b
 
-    .line 73
+    .line 76
     :cond_2f
     return v2
 
-    .line 69
+    .line 72
     :cond_30
     :goto_30
     return v0
@@ -391,7 +391,21 @@
 .method public getAvailabilityStatus()I
     .registers 2
 
-    .line 38
+    .line 39
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    const/4 v0, 0x4
+
+    return v0
+
+    .line 40
+    :cond_a
     invoke-static {}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->readNode()Ljava/lang/String;
 
     move-result-object v0
@@ -400,23 +414,23 @@
 
     move-result v0
 
-    if-eqz v0, :cond_c
+    if-eqz v0, :cond_16
 
     const/4 v0, 0x0
 
-    goto :goto_d
+    goto :goto_17
 
-    :cond_c
+    :cond_16
     const/4 v0, 0x5
 
-    :goto_d
+    :goto_17
     return v0
 .end method
 
 .method public getSummary()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 55
+    .line 58
     invoke-static {}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->readNode()Ljava/lang/String;
 
     move-result-object v0
@@ -431,7 +445,7 @@
 .method public isChecked()Z
     .registers 3
 
-    .line 43
+    .line 45
     const-string v0, "persist.sys.zram_algorithm"
 
     invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -450,10 +464,24 @@
 .end method
 
 .method public setChecked(Z)Z
-    .registers 3
+    .registers 4
 
-    .line 48
-    if-eqz p1, :cond_e
+    .line 50
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_a
+
+    return v1
+
+    .line 51
+    :cond_a
+    if-eqz p1, :cond_17
 
     invoke-static {}, Lcom/samsung/android/settings/extended/ui/ZramAlgorithmController;->readNode()Ljava/lang/String;
 
@@ -463,29 +491,27 @@
 
     move-result v0
 
-    if-nez v0, :cond_e
+    if-nez v0, :cond_17
 
-    const/4 p1, 0x0
+    return v1
 
-    return p1
-
-    .line 49
-    :cond_e
-    if-eqz p1, :cond_13
+    .line 52
+    :cond_17
+    if-eqz p1, :cond_1c
 
     const-string p1, "zstd"
 
-    goto :goto_15
+    goto :goto_1e
 
-    :cond_13
+    :cond_1c
     const-string p1, "lz4"
 
-    :goto_15
+    :goto_1e
     const-string v0, "persist.sys.zram_algorithm"
 
     invoke-static {v0, p1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 50
+    .line 53
     const/4 p1, 0x1
 
     return p1

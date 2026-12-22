@@ -15,8 +15,6 @@
 
 
 # static fields
-.field private static final COLOR_PENDING:I
-
 .field private static final KEY_ACTIVE:Ljava/lang/String; = "sec_ext_gpu_driver_active"
 
 .field private static final KEY_ADD:Ljava/lang/String; = "sec_ext_gpu_driver_add"
@@ -45,25 +43,6 @@
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .registers 3
-
-    const/16 v0, 0x7c
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0xf5
-
-    .line 42
-    invoke-static {v2, v0, v1}, Landroid/graphics/Color;->rgb(III)I
-
-    move-result v0
-
-    sput v0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->COLOR_PENDING:I
-
-    return-void
-.end method
-
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 5
 
@@ -93,7 +72,7 @@
 .method static label(Landroid/content/Context;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 217
+    .line 221
     const-string v0, "array"
 
     invoke-virtual {p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->anyEntry(Ljava/lang/String;)Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;
@@ -102,7 +81,7 @@
 
     if-eqz v1, :cond_f
 
-    .line 218
+    .line 222
     iget-object v2, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
 
     if-eqz v2, :cond_f
@@ -111,7 +90,7 @@
 
     return-object p0
 
-    .line 219
+    .line 223
     :cond_f
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->stockDriver()Ljava/lang/String;
 
@@ -133,7 +112,7 @@
 
     if-nez v1, :cond_32
 
-    .line 220
+    .line 224
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->vendorVersion()Ljava/lang/String;
 
     move-result-object p1
@@ -150,7 +129,7 @@
 
     return-object p0
 
-    .line 222
+    .line 226
     :cond_32
     const-string v1, "m_"
 
@@ -176,7 +155,7 @@
 
     return-object p0
 
-    .line 223
+    .line 227
     :cond_49
     const-string p1, "u_"
 
@@ -198,14 +177,14 @@
 
     return-object p0
 
-    .line 225
+    .line 229
     :cond_5b
     :try_start_5b
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    .line 226
+    .line 230
     const-string p1, "sec_ext_gpu_driver_values"
 
     invoke-static {v0, p1}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -216,7 +195,7 @@
 
     move-result-object p1
 
-    .line 227
+    .line 231
     const-string v2, "sec_ext_gpu_driver_entries"
 
     invoke-static {v0, v2}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -227,7 +206,7 @@
 
     move-result-object p0
 
-    .line 228
+    .line 232
     :goto_73
     array-length v0, p1
 
@@ -237,7 +216,7 @@
 
     if-ge v1, v0, :cond_87
 
-    .line 229
+    .line 233
     aget-object v0, p1, v1
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -263,7 +242,7 @@
 
     const/16 p1, 0x2e
 
-    .line 233
+    .line 237
     invoke-virtual {p2, p0, p1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
@@ -286,7 +265,7 @@
 .method private label(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 209
+    .line 213
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
@@ -301,14 +280,14 @@
 .method private lockedMessage()Ljava/lang/String;
     .registers 5
 
-    .line 241
+    .line 245
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->external()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 242
+    .line 246
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -339,21 +318,33 @@
 .method private onBannerButton()V
     .registers 3
 
-    .line 116
+    .line 118
+    iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    return-void
+
+    .line 119
+    :cond_9
     iget v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBannerKind:I
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_27
+    if-eq v0, v1, :cond_30
 
     const/4 v1, 0x3
 
-    if-eq v0, v1, :cond_1a
+    if-eq v0, v1, :cond_23
 
-    .line 125
+    .line 128
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
-    if-nez v0, :cond_14
+    if-nez v0, :cond_1d
 
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
@@ -363,37 +354,37 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
-    .line 126
-    :cond_14
+    .line 129
+    :cond_1d
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
     invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->show()V
 
     return-void
 
-    .line 121
-    :cond_1a
+    .line 124
+    :cond_23
     const-string v0, "sys.gpudrv.missing"
 
     const-string v1, ""
 
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 122
+    .line 125
     const-string v0, "sys.gpudrv.rejected"
 
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_2c
+    goto :goto_35
 
-    .line 118
-    :cond_27
+    .line 121
+    :cond_30
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->acknowledgeFailed()V
 
-    .line 129
-    :goto_2c
+    .line 132
+    :goto_35
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->refresh()V
 
     return-void
@@ -402,10 +393,10 @@
 .method private refresh()V
     .registers 10
 
-    .line 133
+    .line 136
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
-    if-eqz v0, :cond_23e
+    if-eqz v0, :cond_253
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->getAvailabilityStatus()I
 
@@ -413,9 +404,9 @@
 
     if-eqz v0, :cond_c
 
-    goto/16 :goto_23e
+    goto/16 :goto_253
 
-    .line 134
+    .line 137
     :cond_c
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
@@ -427,12 +418,12 @@
 
     if-eqz v0, :cond_4e
 
-    .line 135
+    .line 138
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     invoke-virtual {v0, v1}, Landroidx/preference/DropDownPreference;->setEnabled(Z)V
 
-    .line 136
+    .line 139
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     const-string v2, "sec_ext_gpu_driver_rootfree"
@@ -445,7 +436,7 @@
 
     invoke-virtual {v0, v2}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 137
+    .line 140
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mActive:Landroidx/preference/Preference;
 
     if-eqz v0, :cond_38
@@ -462,7 +453,7 @@
 
     invoke-virtual {v0, v2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 138
+    .line 141
     :cond_38
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mAdd:Landroidx/preference/Preference;
 
@@ -470,7 +461,7 @@
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setEnabled(Z)V
 
-    .line 139
+    .line 142
     :cond_3f
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRemove:Landroidx/preference/Preference;
 
@@ -478,37 +469,37 @@
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 140
+    .line 143
     :cond_46
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    if-eqz p0, :cond_23e
+    if-eqz p0, :cond_253
 
     invoke-virtual {p0, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
     return-void
 
-    .line 143
+    .line 146
     :cond_4e
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->reload()V
 
-    .line 144
+    .line 147
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->entries()Ljava/util/List;
 
     move-result-object v0
 
-    .line 145
+    .line 148
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v2
 
     new-array v3, v2, [Ljava/lang/CharSequence;
 
-    .line 146
+    .line 149
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v4
@@ -520,7 +511,7 @@
     :goto_66
     if-ge v5, v2, :cond_87
 
-    .line 148
+    .line 151
     invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v6
@@ -531,7 +522,7 @@
 
     aput-object v6, v4, v5
 
-    .line 149
+    .line 152
     iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
     iget-object v7, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
@@ -554,58 +545,58 @@
 
     goto :goto_66
 
-    .line 151
+    .line 154
     :cond_87
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     iput-object v4, v0, Landroidx/preference/DropDownPreference;->mEntryValues:[Ljava/lang/CharSequence;
 
-    .line 152
+    .line 155
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     invoke-virtual {v0, v3}, Landroidx/preference/DropDownPreference;->setEntries([Ljava/lang/CharSequence;)V
 
-    .line 154
+    .line 157
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->selected()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 155
+    .line 158
     iget-object v2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->active()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 156
+    .line 159
     iget-object v3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->failed()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 157
+    .line 160
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->external()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 158
+    .line 161
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    .line 160
+    .line 163
     iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     invoke-virtual {v6, v0}, Landroidx/preference/DropDownPreference;->setValue(Ljava/lang/String;)V
 
-    if-nez v5, :cond_ce
+    if-nez v5, :cond_d2
 
-    .line 162
+    .line 165
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
@@ -624,72 +615,91 @@
 
     invoke-virtual {v4, v6}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 163
+    .line 166
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
-    sget v6, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->COLOR_PENDING:I
+    iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v6}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->pending(Landroid/content/Context;)I
+
+    move-result v6
 
     invoke-virtual {v4, v6}, Landroidx/preference/DropDownPreference;->seslSetSummaryColor(I)V
 
-    goto :goto_fd
+    goto :goto_103
 
-    .line 164
-    :cond_ce
+    .line 167
+    :cond_d2
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v4
 
-    .line 167
-    iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
+    if-nez v4, :cond_f0
 
-    if-nez v4, :cond_ec
+    .line 168
+    iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
-    .line 165
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->root()Ljava/lang/String;
 
     move-result-object v7
 
-    filled-new-array {v4, v7}, [Ljava/lang/Object;
+    filled-new-array {v6, v7}, [Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v6
 
     const-string v7, "sec_ext_gpu_driver_external_summary"
 
-    invoke-direct {p0, v7, v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v7, v6}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-virtual {v6, v4}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v6}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    goto :goto_fd
+    goto :goto_103
 
-    .line 167
-    :cond_ec
+    .line 170
+    :cond_f0
+    iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
+
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    filled-new-array {v4}, [Ljava/lang/Object;
+    filled-new-array {v6}, [Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v6
 
     const-string v7, "sec_ext_gpu_driver_selected_active"
 
-    invoke-direct {p0, v7, v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v7, v6}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-virtual {v6, v4}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
+    invoke-virtual {v4, v6}, Landroidx/preference/DropDownPreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 169
-    :goto_fd
+    :goto_103
+    if-eqz v5, :cond_110
+
+    .line 172
+    iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
+
+    iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v6}, Lcom/samsung/android/settings/extended/integrity/SummaryColors;->normal(Landroid/content/Context;)I
+
+    move-result v6
+
+    invoke-virtual {v4, v6}, Landroidx/preference/DropDownPreference;->seslSetSummaryColor(I)V
+
+    .line 173
+    :cond_110
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mActive:Landroidx/preference/Preference;
 
-    if-eqz v4, :cond_108
+    if-eqz v4, :cond_11b
 
     invoke-direct {p0, v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
 
@@ -697,11 +707,11 @@
 
     invoke-virtual {v4, v6}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 170
-    :cond_108
+    .line 174
+    :cond_11b
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRemove:Landroidx/preference/Preference;
 
-    if-eqz v4, :cond_115
+    if-eqz v4, :cond_128
 
     iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
@@ -711,23 +721,23 @@
 
     invoke-virtual {v4, v6}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 172
-    :cond_115
+    .line 176
+    :cond_128
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    if-nez v4, :cond_11b
+    if-nez v4, :cond_12e
 
-    goto/16 :goto_23e
+    goto/16 :goto_253
 
-    .line 173
-    :cond_11b
+    .line 177
+    :cond_12e
     iget-object v4, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->missing()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 174
+    .line 178
     iget-object v6, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v6}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->rejected()Ljava/lang/String;
@@ -736,12 +746,12 @@
 
     const/4 v7, 0x1
 
-    if-nez v5, :cond_166
+    if-nez v5, :cond_179
 
-    .line 176
+    .line 180
     iput v7, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBannerKind:I
 
-    .line 177
+    .line 181
     iget-object v3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const-string v4, "sec_ext_gpu_driver_restart_title"
@@ -754,7 +764,7 @@
 
     invoke-virtual {v3, v4}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 178
+    .line 182
     iget-object v3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
@@ -777,14 +787,14 @@
 
     invoke-virtual {v3, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 179
+    .line 183
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v2, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->HIGH:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
 
     invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setAttentionLevel(Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;)V
 
-    .line 180
+    .line 184
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const-string v2, "sec_ext_gpu_driver_restart_button"
@@ -797,24 +807,24 @@
 
     invoke-virtual {v0, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonText(Ljava/lang/CharSequence;)V
 
-    goto/16 :goto_234
+    goto/16 :goto_249
 
-    .line 181
-    :cond_166
+    .line 185
+    :cond_179
     invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     const-string v5, "sec_ext_gpu_driver_failed_button"
 
-    if-nez v0, :cond_1a9
+    if-nez v0, :cond_1bc
 
     const/4 v0, 0x2
 
-    .line 182
+    .line 186
     iput v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBannerKind:I
 
-    .line 183
+    .line 187
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const-string v4, "sec_ext_gpu_driver_failed_title"
@@ -827,7 +837,7 @@
 
     invoke-virtual {v0, v4}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 184
+    .line 188
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-direct {p0, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
@@ -850,14 +860,14 @@
 
     invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 185
+    .line 189
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v2, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->MEDIUM:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
 
     invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setAttentionLevel(Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;)V
 
-    .line 186
+    .line 190
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     new-array v1, v1, [Ljava/lang/Object;
@@ -868,64 +878,63 @@
 
     invoke-virtual {v0, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonText(Ljava/lang/CharSequence;)V
 
-    goto/16 :goto_234
+    goto/16 :goto_249
 
-    .line 187
-    :cond_1a9
+    .line 191
+    :cond_1bc
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1be
+    if-eqz v0, :cond_1d1
 
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_1b6
+    if-nez v0, :cond_1c9
 
-    goto :goto_1be
+    goto :goto_1d1
 
-    .line 200
-    :cond_1b6
+    .line 204
+    :cond_1c9
     iput v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBannerKind:I
 
-    .line 201
+    .line 205
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {p0, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
     return-void
 
-    :cond_1be
-    :goto_1be
+    :cond_1d1
+    :goto_1d1
     const/4 v0, 0x3
 
-    .line 188
+    .line 192
     iput v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBannerKind:I
 
-    .line 189
+    .line 193
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
+    if-nez v0, :cond_225
+
     .line 194
-    iget-object v3, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
+    iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    if-nez v0, :cond_212
-
-    .line 190
-    const-string v0, "sec_ext_gpu_driver_missing_title"
+    const-string v3, "sec_ext_gpu_driver_missing_title"
 
     new-array v8, v1, [Ljava/lang/Object;
 
-    invoke-direct {p0, v0, v8}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v3, v8}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v3
 
-    invoke-virtual {v3, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v3}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 191
+    .line 195
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-direct {p0, v4}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
@@ -946,18 +955,18 @@
 
     move-result-object v2
 
-    .line 192
+    .line 196
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
 
-    if-eqz v3, :cond_1f1
+    if-eqz v3, :cond_204
 
     const-string v3, ""
 
-    goto :goto_1ff
+    goto :goto_212
 
-    :cond_1f1
+    :cond_204
     new-instance v3, Ljava/lang/StringBuilder;
 
     const-string v4, "\n"
@@ -970,7 +979,7 @@
 
     move-result-object v3
 
-    :goto_1ff
+    :goto_212
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -983,37 +992,39 @@
 
     move-result-object v2
 
-    .line 191
+    .line 195
     invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    goto :goto_222
+    goto :goto_237
 
-    .line 194
-    :cond_212
-    const-string v0, "sec_ext_gpu_driver_rejected_title"
+    .line 198
+    :cond_225
+    iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    new-array v2, v1, [Ljava/lang/Object;
+    const-string v2, "sec_ext_gpu_driver_rejected_title"
 
-    invoke-direct {p0, v0, v2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    new-array v3, v1, [Ljava/lang/Object;
 
-    move-result-object v0
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    invoke-virtual {v3, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
+    move-result-object v2
 
-    .line 195
+    invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
+
+    .line 199
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {v0, v6}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 197
-    :goto_222
+    .line 201
+    :goto_237
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v2, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->MEDIUM:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
 
     invoke-virtual {v0, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setAttentionLevel(Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;)V
 
-    .line 198
+    .line 202
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     new-array v1, v1, [Ljava/lang/Object;
@@ -1024,26 +1035,26 @@
 
     invoke-virtual {v0, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonText(Ljava/lang/CharSequence;)V
 
-    .line 204
-    :goto_234
+    .line 208
+    :goto_249
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {v0, v7}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonVisible(Z)V
 
-    .line 205
+    .line 209
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {p0, v7}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
-    :cond_23e
-    :goto_23e
+    :cond_253
+    :goto_253
     return-void
 .end method
 
 .method private root()Ljava/lang/String;
     .registers 3
 
-    .line 237
+    .line 241
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->root()Ljava/lang/String;
@@ -1081,7 +1092,7 @@
 .method private static varargs string(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 4
 
-    .line 250
+    .line 254
     const-string v0, "string"
 
     invoke-static {v0, p1}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -1098,7 +1109,7 @@
 .method private varargs string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 3
 
-    .line 246
+    .line 250
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
     invoke-static {p0, p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -1113,10 +1124,10 @@
 .method public displayPreference(Landroidx/preference/PreferenceScreen;)V
     .registers 4
 
-    .line 77
+    .line 78
     invoke-super {p0, p1}, Lcom/android/settings/core/BasePreferenceController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
 
-    .line 78
+    .line 79
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->getPreferenceKey()Ljava/lang/String;
 
     move-result-object v0
@@ -1129,7 +1140,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
-    .line 79
+    .line 80
     const-string v0, "sec_ext_gpu_driver_active"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -1138,7 +1149,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mActive:Landroidx/preference/Preference;
 
-    .line 80
+    .line 81
     const-string v0, "sec_ext_gpu_driver_add"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -1147,7 +1158,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mAdd:Landroidx/preference/Preference;
 
-    .line 81
+    .line 82
     const-string v0, "sec_ext_gpu_driver_remove"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -1156,7 +1167,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRemove:Landroidx/preference/Preference;
 
-    .line 82
+    .line 83
     const-string v0, "sec_ext_gpu_driver_restart"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -1167,14 +1178,14 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    .line 83
+    .line 84
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mPref:Landroidx/preference/DropDownPreference;
 
     if-eqz p1, :cond_38
 
     invoke-virtual {p1, p0}, Landroidx/preference/DropDownPreference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$OnPreferenceChangeListener;)V
 
-    .line 84
+    .line 85
     :cond_38
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -1182,19 +1193,19 @@
 
     if-eqz p1, :cond_4a
 
-    .line 85
+    .line 86
     invoke-virtual {p1, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setNegativeButtonVisible(Z)V
 
-    .line 86
+    .line 87
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    new-instance v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController$$0;
+    new-instance v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController$$ExternalSyntheticLambda0;
 
-    invoke-direct {v1, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController$$0;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;)V
+    invoke-direct {v1, p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;)V
 
     invoke-virtual {p1, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 88
+    .line 89
     :cond_4a
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->getAvailabilityStatus()I
 
@@ -1209,7 +1220,7 @@
     :cond_52
     move p1, v0
 
-    .line 89
+    .line 90
     :goto_53
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mActive:Landroidx/preference/Preference;
 
@@ -1217,7 +1228,7 @@
 
     invoke-virtual {v1, p1}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 90
+    .line 91
     :cond_5a
     iget-object v1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mAdd:Landroidx/preference/Preference;
 
@@ -1225,7 +1236,7 @@
 
     invoke-virtual {v1, p1}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 91
+    .line 92
     :cond_61
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mRemove:Landroidx/preference/Preference;
 
@@ -1233,7 +1244,7 @@
 
     invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 92
+    .line 93
     :cond_68
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -1241,7 +1252,7 @@
 
     invoke-virtual {p1, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
-    .line 93
+    .line 94
     :cond_6f
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->refresh()V
 
@@ -1249,22 +1260,36 @@
 .end method
 
 .method public getAvailabilityStatus()I
-    .registers 1
+    .registers 2
 
     .line 72
+    iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    const/4 p0, 0x4
+
+    return p0
+
+    .line 73
+    :cond_a
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->available()Z
 
     move-result p0
 
-    if-eqz p0, :cond_a
+    if-eqz p0, :cond_14
 
     const/4 p0, 0x0
 
     return p0
 
-    :cond_a
+    :cond_14
     const/4 p0, 0x3
 
     return p0
@@ -1366,7 +1391,7 @@
 .method synthetic lambda$displayPreference$0$com-samsung-android-settings-display-gpudriver-GpuDriverPreferenceController(Landroid/view/View;)V
     .registers 2
 
-    .line 86
+    .line 87
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->onBannerButton()V
 
     return-void
@@ -1375,26 +1400,40 @@
 .method public needUserInteraction(Ljava/lang/Object;)Lcom/samsung/android/settings/cube/Controllable$ControllableType;
     .registers 2
 
-    .line 270
+    .line 274
     sget-object p0, Lcom/samsung/android/settings/cube/Controllable$ControllableType;->NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;
 
     return-object p0
 .end method
 
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .registers 4
+    .registers 5
 
-    .line 104
+    .line 105
+    iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {p1}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result p1
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_a
+
+    return v0
+
+    .line 106
+    :cond_a
     invoke-static {p2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 105
+    .line 107
     iget-object p2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->reload()V
 
-    .line 106
+    .line 108
     iget-object p2, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {p2, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->select(Ljava/lang/String;)Z
@@ -1403,9 +1442,9 @@
 
     const/4 p2, 0x1
 
-    if-nez p1, :cond_30
+    if-nez p1, :cond_39
 
-    .line 107
+    .line 109
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->external()Ljava/lang/String;
@@ -1416,30 +1455,28 @@
 
     move-result p1
 
-    if-nez p1, :cond_2b
+    if-nez p1, :cond_35
 
     iget-object p1, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->lockedMessage()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-static {p1, v0, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p1, v1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 108
-    :cond_2b
+    .line 110
+    :cond_35
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->refresh()V
 
-    const/4 p0, 0x0
+    return v0
 
-    return p0
-
-    .line 111
-    :cond_30
+    .line 113
+    :cond_39
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->refresh()V
 
     return p2
@@ -1464,10 +1501,10 @@
 .method public updateState(Landroidx/preference/Preference;)V
     .registers 2
 
-    .line 98
+    .line 99
     invoke-super {p0, p1}, Lcom/android/settings/core/BasePreferenceController;->updateState(Landroidx/preference/Preference;)V
 
-    .line 99
+    .line 100
     invoke-direct {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->refresh()V
 
     return-void

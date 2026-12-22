@@ -11,16 +11,14 @@
 
 .field public final synthetic f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-.field public final synthetic f$2:Ljava/lang/String;
+.field public final synthetic f$2:Ljava/lang/Exception;
 
-.field public final synthetic f$3:J
-
-.field public final synthetic f$4:J
+.field public final synthetic f$3:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemupdater/DownloadService;Lcom/android/systemupdater/Ota$Transfer;Ljava/lang/String;JJ)V
-    .registers 8
+.method public synthetic constructor <init>(Lcom/android/systemupdater/DownloadService;Lcom/android/systemupdater/Ota$Transfer;Ljava/lang/Exception;Z)V
+    .registers 5
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -29,11 +27,9 @@
 
     iput-object p2, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-    iput-object p3, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$2:Ljava/lang/String;
+    iput-object p3, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$2:Ljava/lang/Exception;
 
-    iput-wide p4, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$3:J
-
-    iput-wide p6, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$4:J
+    iput-boolean p4, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$3:Z
 
     return-void
 .end method
@@ -41,20 +37,18 @@
 
 # virtual methods
 .method public final run()V
-    .registers 8
+    .registers 4
 
     .line 0
     iget-object v0, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$0:Lcom/android/systemupdater/DownloadService;
 
     iget-object v1, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$1:Lcom/android/systemupdater/Ota$Transfer;
 
-    iget-object v2, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$2:Ljava/lang/String;
+    iget-object v2, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$2:Ljava/lang/Exception;
 
-    iget-wide v3, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$3:J
+    iget-boolean p0, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$3:Z
 
-    iget-wide v5, p0, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;->f$4:J
-
-    invoke-virtual/range {v0 .. v6}, Lcom/android/systemupdater/DownloadService;->lambda$progress$0$com-android-systemupdater-DownloadService(Lcom/android/systemupdater/Ota$Transfer;Ljava/lang/String;JJ)V
+    invoke-virtual {v0, v1, v2, p0}, Lcom/android/systemupdater/DownloadService;->lambda$run$6$com-android-systemupdater-DownloadService(Lcom/android/systemupdater/Ota$Transfer;Ljava/lang/Exception;Z)V
 
     return-void
 .end method

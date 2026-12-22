@@ -31,6 +31,7 @@ if ! grep -q -x -F "(type mp_leveldb_cleanup)" "$CIL"; then
     [ "$(grep -c "^(typeattributeset domain (" "$CIL")" = 1 ] || ABORT "mediaprovider_leveldb_stale: no single domain attribute set in plat_sepolicy.cil"
     sed -i "s/^(typeattributeset domain (/(typeattributeset domain (mp_leveldb_cleanup /" "$CIL"
     grep -q "^(typeattributeset domain (mp_leveldb_cleanup " "$CIL" || ABORT "mediaprovider_leveldb_stale: failed to add mp_leveldb_cleanup to domain"
+    SEPOLICY_ADD_TO_ATTRIBUTE "$CIL" coredomain mp_leveldb_cleanup
     [ -z "$(tail -c 1 "$CIL")" ] || echo >> "$CIL"
     cat "$SRC/sepolicy.cil" >> "$CIL"
 fi

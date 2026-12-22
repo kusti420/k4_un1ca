@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -33,6 +34,11 @@ public final class K4DiagnosticsActivity extends Activity {
     // Access only on the serial worker. Keep unresolved commands visible
     // across recreation, including when a reply arrives after onDestroy.
     private static boolean stopPending, clearPending, cachePending;
+    // Main thread only. The export outlives a page that rotation, dark mode or a new font size replaces: the page that is
+    // there now shows it and says how it ended.
+    private static boolean exporting;
+    private static K4DiagnosticsActivity current;
+    private ProgressBar working;
     private boolean foreground, busy, rendering;
     private Switch capture;
     private TextView status;
@@ -52,6 +58,7 @@ public final class K4DiagnosticsActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         setTitle(titleText());
+        if (getActionBar()!=null) getActionBar().setDisplayHomeAsUpEnabled(true);
         if (state!=null) {
             pid=state.getInt("pid");
             restarted=state.getBoolean("restarted");
@@ -92,6 +99,9 @@ public final class K4DiagnosticsActivity extends Activity {
         share.setText(shareText());
         share.setOnClickListener(v->confirm());
         list.addView(share);
+        working=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+        working.setIndeterminate(true);
+        list.addView(working);
         clear=new Button(this);
         clear.setText(clearText());
         clear.setEnabled(false);
@@ -99,6 +109,30 @@ public final class K4DiagnosticsActivity extends Activity {
         list.addView(clear);
         label(list,retentionText(),14);
         setContentView(scroll);
+        current=this;
+        renderExport();
+    }
+
+    @Override public void onDestroy() {
+        if (current==this) current=null;
+        super.onDestroy();
+    }
+
+    @Override public boolean onNavigateUp() {
+        finish();
+        return true;
+    }
+
+    private void renderExport() {
+        working.setVisibility(exporting ? View.VISIBLE : View.GONE);
+        share.setText(exporting ? workingText() : shareText());
+    }
+
+    /** The page that asked for the report is gone. Sharing needs a tap here, so say that it did not happen. */
+    private void exportInterrupted() {
+        renderExport();
+        if (foreground) Toast.makeText(this,interruptedText(),Toast.LENGTH_LONG).show();
+        else interrupted=true;
     }
 
     @Override public void onSaveInstanceState(Bundle state) {
@@ -216,6 +250,8 @@ public final class K4DiagnosticsActivity extends Activity {
         if (busy || !foreground || isDestroyed() || isFinishing()) return;
         final int generation=pauseCount;
         busy=true;
+        exporting=true;
+        renderExport();
         controls(false);
         worker.execute(()->{
             Uri output=null;
@@ -235,8 +271,13 @@ public final class K4DiagnosticsActivity extends Activity {
             catch (Exception | LinkageError unavailable) { /* shown below */ }
             final Uri report=output;
             main.post(()->{
-                if (isDestroyed() || isFinishing()) return;
+                exporting=false;
+                if (isDestroyed() || isFinishing()) {
+                    if (current!=null && current!=this) current.exportInterrupted();
+                    return;
+                }
                 busy=false;
+                renderExport();
                 controls(false);
                 if (!foreground) { interrupted=true; return; }
                 request("status");
@@ -268,7 +309,7 @@ public final class K4DiagnosticsActivity extends Activity {
 
     // This injected activity has no compile-time access to SecSettings resource IDs.
     // Use the display context's language, including app overrides. Leave report data untouched.
-    private String wording(String en, String ar, String de, String es, String ja, String ru, String tr) {
+    private String wording(String en, String ar, String de, String es, String ja, String ru, String tr, String fr) {
         java.util.Locale locale=getResources().getConfiguration().getLocales().get(0);
         if (locale==null) return en;
         switch (locale.getLanguage()) {
@@ -278,6 +319,7 @@ public final class K4DiagnosticsActivity extends Activity {
             case "ja": return ja;
             case "ru": return ru;
             case "tr": return tr;
+            case "fr": return fr;
             default: return en;
         }
     }
@@ -299,7 +341,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Diagnóstico avanzado",
             "詳細診断",
             "Расширенная диагностика",
-            "Gelişmiş tanılama");
+            "Gelişmiş tanılama",
+            "Diagnostic avancé");
     }
 
     private String headingText() {
@@ -310,7 +353,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Dispositivo y SystemUI",
             "端末とSystemUI",
             "Устройство и SystemUI",
-            "Cihaz ve SystemUI");
+            "Cihaz ve SystemUI",
+            "Appareil et SystemUI");
     }
 
     private String ownerText() {
@@ -321,7 +365,20 @@ public final class K4DiagnosticsActivity extends Activity {
             "Abre los ajustes de K4 en el perfil del propietario para registrar y compartir datos de diagnóstico.",
             "診断データを記録、共有するには、所有者のプロファイルでK4設定を開いてください。",
             "Чтобы записывать диагностические данные и делиться ими, откройте настройки K4 в профиле владельца.",
-            "Tanılama verilerini kaydetmek ve paylaşmak için cihaz sahibinin profilinde K4 ayarlarını açın.");
+            "Tanılama verilerini kaydetmek ve paylaşmak için cihaz sahibinin profilinde K4 ayarlarını açın.",
+            "Ouvrez les paramètres K4 dans le profil du propriétaire pour enregistrer et partager des données de diagnostic.");
+    }
+
+    private String workingText() {
+        return wording(
+            "Creating report…",
+            "جارٍ إنشاء التقرير…",
+            "Bericht wird erstellt…",
+            "Creando informe…",
+            "レポートを作成中…",
+            "Создание отчёта…",
+            "Rapor oluşturuluyor…",
+            "Création du rapport…");
     }
 
     private String recordText() {
@@ -332,7 +389,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Registrar datos de diagnóstico",
             "診断データを記録",
             "Записывать данные диагностики",
-            "Tanılama verilerini kaydet");
+            "Tanılama verilerini kaydet",
+            "Enregistrer les données de diagnostic");
     }
 
     private String checkingText() {
@@ -343,7 +401,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Comprobando SystemUI…",
             "SystemUIを確認中…",
             "Проверка SystemUI…",
-            "SystemUI kontrol ediliyor…");
+            "SystemUI kontrol ediliyor…",
+            "Vérification de SystemUI…");
     }
 
     private String persistenceText() {
@@ -354,7 +413,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "El registro sigue activo incluso después de reiniciar hasta que lo desactives. Puede afectar a la fluidez de las animaciones. Reproduce el problema y desactiva el registro. Tras un reinicio inesperado, podrías recibir un recordatorio silencioso para guardar un informe.",
             "記録をオフにするまで、再起動後も記録が続きます。アニメーションの滑らかさに影響することがあります。問題を再現したら、記録をオフにしてください。予期しない再起動後に、レポートの保存を促す通知が無音で届くことがあります。",
             "Запись продолжается даже после перезагрузки, пока вы её не отключите. Она может влиять на плавность анимации. Воспроизведите проблему и отключите запись. После неожиданной перезагрузки может появиться беззвучное напоминание о сохранении отчёта.",
-            "Siz kapatana kadar yeniden başlatmalardan sonra da kayıt devam eder. Animasyonların akıcılığı etkilenebilir. Sorunu yeniden oluşturduktan sonra kaydı kapatın. Beklenmedik bir yeniden başlatmanın ardından rapor kaydetmeniz için sessiz bir hatırlatma alabilirsiniz.");
+            "Siz kapatana kadar yeniden başlatmalardan sonra da kayıt devam eder. Animasyonların akıcılığı etkilenebilir. Sorunu yeniden oluşturduktan sonra kaydı kapatın. Beklenmedik bir yeniden başlatmanın ardından rapor kaydetmeniz için sessiz bir hatırlatma alabilirsiniz.",
+            "L’enregistrement reste actif après un redémarrage, jusqu’à ce que vous le désactiviez. Il peut ralentir les animations. Reproduisez le problème, puis désactivez l’enregistrement. Un redémarrage inattendu peut afficher un rappel discret pour enregistrer un rapport.");
     }
 
     private String contentsText() {
@@ -365,7 +425,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Los informes pueden incluir el historial de reinicios y fallos, la disposición de la barra de estado, cambios de red, periodos de suspensión, batería y temperatura, versiones de la ROM y del kernel, ajustes de pantalla e idioma y módulos de Good Lock. No incluyen capturas de pantalla, mensajes ni nombres de redes.",
             "レポートには、再起動とクラッシュの履歴、ステータスバーの配置、ネットワークの変化、スリープ、バッテリーと温度、ROMとカーネルのバージョン、画面と言語の設定、Good Lockのモジュールが含まれる場合があります。スクリーンショット、メッセージ、ネットワーク名は含まれません。",
             "Отчёты могут содержать историю перезагрузок и сбоев, сведения о расположении элементов строки состояния, изменениях сети, спящем режиме, батарее и температуре, версиях ROM и ядра, настройках экрана и языка, а также модулях Good Lock. Снимки экрана, сообщения и названия сетей не включаются.",
-            "Raporlar yeniden başlatma ve çökme geçmişini, durum çubuğu düzenini, ağ değişikliklerini, uyku durumunu, pil ve sıcaklık bilgilerini, ROM ve çekirdek sürümlerini, ekran ve dil ayarlarını ve Good Lock modüllerini içerebilir. Ekran görüntüleri, mesajlar ve ağ adları dahil edilmez.");
+            "Raporlar yeniden başlatma ve çökme geçmişini, durum çubuğu düzenini, ağ değişikliklerini, uyku durumunu, pil ve sıcaklık bilgilerini, ROM ve çekirdek sürümlerini, ekran ve dil ayarlarını ve Good Lock modüllerini içerebilir. Ekran görüntüleri, mesajlar ve ağ adları dahil edilmez.",
+            "Les rapports peuvent contenir l’historique des redémarrages et des plantages, la disposition de la barre d’état, les changements de réseau, la veille, la batterie et la température, les versions de la ROM et du noyau, les réglages d’affichage et de langue et les modules Good Lock. Aucune capture d’écran, aucun message ni nom de réseau.");
     }
 
     private String shareText() {
@@ -376,7 +437,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Compartir informe de diagnóstico",
             "診断レポートを共有",
             "Поделиться отчётом",
-            "Tanılama raporunu paylaş");
+            "Tanılama raporunu paylaş",
+            "Partager le rapport de diagnostic");
     }
 
     private String clearText() {
@@ -387,7 +449,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Detener y borrar el registro y los informes en caché",
             "記録を停止し、記録データとキャッシュ内のレポートを削除",
             "Остановить запись, удалить данные записи и отчёты из кеша",
-            "Kaydı durdur, kayıt verilerini ve önbellekteki raporları sil");
+            "Kaydı durdur, kayıt verilerini ve önbellekteki raporları sil",
+            "Arrêter et effacer l’enregistrement et les rapports en cache");
     }
 
     private String retentionText() {
@@ -398,7 +461,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Solo se conservan los eventos recientes. No se envía nada automáticamente. Elige una aplicación para compartir un ZIP de menos de 20 MB. Se conservan hasta cuatro informes en la caché privada de Ajustes. Los antiguos se eliminan en exportaciones posteriores.",
             "最近のイベントのみが保存されます。自動送信はされません。20 MB未満のZIPファイルを共有するアプリを選択してください。設定アプリの非公開キャッシュに最大4件のレポートが保存され、次回以降のエクスポート時に古いものが削除されます。",
             "Хранятся только недавние события. Ничего не отправляется автоматически. Выберите приложение для отправки ZIP-архива размером менее 20 МБ. В закрытом кеше приложения «Настройки» хранится до четырёх отчётов. Старые отчёты удаляются при последующем экспорте.",
-            "Yalnızca son olaylar saklanır. Hiçbir şey otomatik olarak gönderilmez. 20 MB’tan küçük bir ZIP dosyasını paylaşmak için uygulama seçin. Ayarlar uygulamasının özel önbelleğinde en fazla dört rapor tutulur. Eski raporlar sonraki dışa aktarmalarda silinir.");
+            "Yalnızca son olaylar saklanır. Hiçbir şey otomatik olarak gönderilmez. 20 MB’tan küçük bir ZIP dosyasını paylaşmak için uygulama seçin. Ayarlar uygulamasının özel önbelleğinde en fazla dört rapor tutulur. Eski raporlar sonraki dışa aktarmalarda silinir.",
+            "Seuls les événements récents sont conservés. Rien n’est envoyé automatiquement. Choisissez une application pour partager un fichier ZIP de moins de 20 Mo. Jusqu’à quatre rapports restent dans le cache privé des Paramètres et sont supprimés lors des exports suivants.");
     }
 
     private String interruptedText() {
@@ -409,7 +473,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Se interrumpió el uso compartido. Pulsa Compartir para volver a intentarlo.",
             "共有が中断されました。「共有」をタップしてもう一度お試しください。",
             "Отправка прервана. Нажмите «Поделиться», чтобы повторить попытку.",
-            "Paylaşım kesildi. Tekrar denemek için Paylaş’a dokunun.");
+            "Paylaşım kesildi. Tekrar denemek için Paylaş’a dokunun.",
+            "Partage interrompu. Appuyez sur Partager pour réessayer.");
     }
 
     private String retryText() {
@@ -420,7 +485,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Reintentar detener y borrar",
             "停止と削除を再試行",
             "Повторить остановку и удаление",
-            "Durdurmayı ve silmeyi tekrar dene");
+            "Durdurmayı ve silmeyi tekrar dene",
+            "Réessayer d’arrêter et d’effacer");
     }
 
     private String historyOnText() {
@@ -431,7 +497,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Historial del dispositivo activado",
             "端末履歴の記録オン",
             "История устройства включена",
-            "Cihaz geçmişi açık");
+            "Cihaz geçmişi açık",
+            "Historique de l’appareil activé");
     }
 
     private String historyOffText() {
@@ -442,7 +509,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Historial del dispositivo desactivado",
             "端末履歴の記録オフ",
             "История устройства отключена",
-            "Cihaz geçmişi kapalı");
+            "Cihaz geçmişi kapalı",
+            "Historique de l’appareil désactivé");
     }
 
     private String historyUnknownText() {
@@ -453,7 +521,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Estado del historial desconocido. Intenta detenerlo de nuevo.",
             "端末履歴の記録状態が不明です。もう一度停止してください。",
             "Состояние истории устройства неизвестно. Повторите попытку остановки.",
-            "Cihaz geçmişinin durumu bilinmiyor. Durdurmayı tekrar deneyin.");
+            "Cihaz geçmişinin durumu bilinmiyor. Durdurmayı tekrar deneyin.",
+            "État de l’historique de l’appareil inconnu. Réessayez de l’arrêter.");
     }
 
     private String stopFailedText() {
@@ -464,7 +533,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Es posible que el registro siga activo. Pulsa el interruptor para volver a detenerlo.",
             "記録が続いている可能性があります。スイッチをタップしてもう一度停止してください。",
             "Возможно, запись продолжается. Нажмите на переключатель, чтобы повторить попытку остановки.",
-            "Kayıt hâlâ açık olabilir. Durdurmayı tekrar denemek için anahtara dokunun.");
+            "Kayıt hâlâ açık olabilir. Durdurmayı tekrar denemek için anahtara dokunun.",
+            "L’enregistrement est peut-être encore actif. Appuyez sur l’interrupteur pour réessayer de l’arrêter.");
     }
 
     private String clearFailedText() {
@@ -475,7 +545,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Es posible que queden datos registrados. Vuelve a intentar detener y borrar.",
             "記録データが残っている可能性があります。停止と削除を再試行してください。",
             "Данные записи могли сохраниться. Повторите остановку и удаление.",
-            "Kayıt verileri kalmış olabilir. Durdurmayı ve silmeyi tekrar deneyin.");
+            "Kayıt verileri kalmış olabilir. Durdurmayı ve silmeyi tekrar deneyin.",
+            "Des données enregistrées peuvent subsister. Réessayez d’arrêter et d’effacer.");
     }
 
     private String cacheFailedText() {
@@ -486,7 +557,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "No se pudieron eliminar todos los informes en caché. Vuelve a intentar detener y borrar.",
             "キャッシュ内のレポートを一部削除できませんでした。停止と削除を再試行してください。",
             "Не удалось удалить все отчёты из кеша. Повторите остановку и удаление.",
-            "Önbellekteki raporların tümü silinemedi. Durdurmayı ve silmeyi tekrar deneyin.");
+            "Önbellekteki raporların tümü silinemedi. Durdurmayı ve silmeyi tekrar deneyin.",
+            "Impossible de supprimer tous les rapports en cache. Réessayez d’arrêter et d’effacer.");
     }
 
     private String unavailableText() {
@@ -497,7 +569,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "SystemUI no disponible. Se desconoce el estado del registro. Puede que el ZIP solo contenga detalles del sistema.",
             "SystemUIを利用できません。記録状態が不明です。ZIPにシステムの詳細のみが含まれる場合があります。",
             "SystemUI недоступен. Состояние записи неизвестно. В ZIP-архиве могут быть только сведения о системе.",
-            "SystemUI kullanılamıyor. Kayıt durumu bilinmiyor. ZIP yalnızca sistem ayrıntılarını içerebilir.");
+            "SystemUI kullanılamıyor. Kayıt durumu bilinmiyor. ZIP yalnızca sistem ayrıntılarını içerebilir.",
+            "SystemUI indisponible. État de l’enregistrement inconnu. Le fichier ZIP peut ne contenir que les détails du système.");
     }
 
     private String sysOnText() {
@@ -508,7 +581,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "SystemUI activado",
             "SystemUIの記録オン",
             "Запись SystemUI включена",
-            "SystemUI kaydı açık");
+            "SystemUI kaydı açık",
+            "SystemUI activé");
     }
 
     private String sysOffText() {
@@ -519,7 +593,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "SystemUI desactivado",
             "SystemUIの記録オフ",
             "Запись SystemUI отключена",
-            "SystemUI kaydı kapalı");
+            "SystemUI kaydı kapalı",
+            "SystemUI désactivé");
     }
 
     private String restartedText() {
@@ -530,7 +605,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Se reinició SystemUI. Es posible que se hayan perdido muestras anteriores de la disposición.",
             "SystemUIが再起動しました。以前の配置サンプルが失われた可能性があります。",
             "SystemUI перезапущен. Предыдущие данные о расположении элементов могли быть утеряны.",
-            "SystemUI yeniden başlatıldı. Önceki düzen örnekleri kaybolmuş olabilir.");
+            "SystemUI yeniden başlatıldı. Önceki düzen örnekleri kaybolmuş olabilir.",
+            "SystemUI a redémarré. D’anciens relevés de disposition peuvent être perdus.");
     }
 
     private String incompleteText() {
@@ -541,7 +617,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Cambio de registro incompleto. Inténtalo de nuevo.",
             "記録状態の変更が完了しませんでした。もう一度お試しください。",
             "Состояние записи изменено не полностью. Повторите попытку.",
-            "Kayıt değişikliği tamamlanamadı. Tekrar deneyin.");
+            "Kayıt değişikliği tamamlanamadı. Tekrar deneyin.",
+            "Le changement d’enregistrement est incomplet. Réessayez.");
     }
 
     private String createText() {
@@ -552,7 +629,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "¿Crear un ZIP de diagnóstico?",
             "診断用ZIPファイルを作成しますか？",
             "Создать ZIP-архив диагностики?",
-            "Tanılama ZIP dosyası oluşturulsun mu?");
+            "Tanılama ZIP dosyası oluşturulsun mu?",
+            "Créer un fichier ZIP de diagnostic ?");
     }
 
     private String recipientText() {
@@ -563,7 +641,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Comprueba el destinatario antes de enviar. El ZIP incluye detalles del sistema aunque no se haya registrado ningún evento.",
             "送信前に宛先を確認してください。イベントが記録されていなくても、ZIPにはシステムの詳細が含まれます。",
             "Перед отправкой проверьте получателя. ZIP-архив содержит сведения о системе, даже если события не были записаны.",
-            "Göndermeden önce alıcıyı kontrol edin. Hiçbir olay kaydedilmese bile ZIP dosyasında sistem ayrıntıları bulunur.");
+            "Göndermeden önce alıcıyı kontrol edin. Hiçbir olay kaydedilmese bile ZIP dosyasında sistem ayrıntıları bulunur.",
+            "Vérifiez le destinataire avant l’envoi. Le fichier ZIP contient les détails du système même si aucun événement n’a été enregistré.");
     }
 
     private String chooseText() {
@@ -574,7 +653,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Elegir aplicación",
             "アプリを選択",
             "Выбрать приложение",
-            "Uygulama seç");
+            "Uygulama seç",
+            "Choisir une application");
     }
 
     private String reportText() {
@@ -585,7 +665,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Informe de diagnóstico",
             "診断レポート",
             "Диагностический отчёт",
-            "Tanılama raporu");
+            "Tanılama raporu",
+            "Rapport de diagnostic");
     }
 
     private String restartNoticeText() {
@@ -596,7 +677,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Tras un reinicio inesperado, guarda también un informe de errores completo de Android. Puede contener información privada. Revísalo antes de compartirlo.",
             "予期しない再起動が発生した場合は、Android の完全なバグレポートも保存してください。個人情報が含まれる場合があります。共有する前に内容を確認してください。",
             "После неожиданной перезагрузки сохраните также полный отчёт об ошибках Android. Он может содержать личные данные. Проверьте его перед отправкой.",
-            "Beklenmedik bir yeniden başlatmanın ardından tam bir Android hata raporu da kaydedin. Rapor kişisel bilgiler içerebilir. Paylaşmadan önce raporu inceleyin.");
+            "Beklenmedik bir yeniden başlatmanın ardından tam bir Android hata raporu da kaydedin. Rapor kişisel bilgiler içerebilir. Paylaşmadan önce raporu inceleyin.",
+            "Après un redémarrage inattendu, enregistrez aussi un rapport de bug Android complet. Il peut contenir des informations privées. Vérifiez-le avant de le partager.");
     }
 
     private String partialText() {
@@ -607,7 +689,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Informe de diagnóstico incompleto",
             "不完全な診断レポート",
             "Неполный диагностический отчёт",
-            "Eksik tanılama raporu");
+            "Eksik tanılama raporu",
+            "Rapport de diagnostic incomplet");
     }
 
     private String anywayText() {
@@ -618,7 +701,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Compartir de todos modos",
             "このまま共有",
             "Всё равно поделиться",
-            "Yine de paylaş");
+            "Yine de paylaş",
+            "Partager quand même");
     }
 
     private String noSamplesText() {
@@ -629,7 +713,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "No hay muestras útiles de la barra de estado. El ZIP sigue incluyendo detalles del sistema.",
             "利用できるステータスバーのサンプルがありません。ZIPにはシステムの詳細が含まれます。",
             "Нет пригодных данных о строке состояния. ZIP-архив всё равно содержит сведения о системе.",
-            "Kullanılabilir durum çubuğu örneği yok. ZIP dosyası yine de sistem ayrıntılarını içerir.");
+            "Kullanılabilir durum çubuğu örneği yok. ZIP dosyası yine de sistem ayrıntılarını içerir.",
+            "Aucun relevé utilisable de la barre d’état. Le fichier ZIP contient quand même les détails du système.");
     }
 
     private String droppedText() {
@@ -640,7 +725,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Algunos eventos se omitieron o sobrescribieron. El informe es parcial.",
             "一部のイベントがスキップまたは上書きされたため、レポートは不完全です。",
             "Некоторые события пропущены или перезаписаны. Отчёт неполный.",
-            "Bazı olaylar atlandı veya üzerlerine yazıldı. Rapor eksik.");
+            "Bazı olaylar atlandı veya üzerlerine yazıldı. Rapor eksik.",
+            "Certains événements ont été ignorés ou écrasés. Le rapport est partiel.");
     }
 
     private String sectionsText() {
@@ -651,7 +737,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Algunas secciones de diagnóstico están incompletas. Consulta summary.txt.",
             "一部の診断項目が不完全です。summary.txtを参照してください。",
             "Некоторые разделы диагностики неполны. См. summary.txt.",
-            "Bazı tanılama bölümleri eksik. summary.txt dosyasına bakın.");
+            "Bazı tanılama bölümleri eksik. summary.txt dosyasına bakın.",
+            "Certaines sections du diagnostic sont incomplètes. Consultez summary.txt.");
     }
 
     private String sendFailedText() {
@@ -662,7 +749,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "No se pudo crear o compartir el ZIP.",
             "ZIPファイルを作成または共有できませんでした。",
             "Не удалось создать или отправить ZIP-архив.",
-            "ZIP dosyası oluşturulamadı veya paylaşılamadı.");
+            "ZIP dosyası oluşturulamadı veya paylaşılamadı.",
+            "Impossible de créer ou de partager le fichier ZIP.");
     }
 
     private String emptyText() {
@@ -673,7 +761,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "No se conservan muestras de la disposición de los iconos.",
             "アイコン配置のサンプルは保存されていません。",
             "Образцы расположения значков не сохранены.",
-            "Simge düzeni örneği saklanmadı.");
+            "Simge düzeni örneği saklanmadı.",
+            "Aucun relevé de la disposition des icônes conservé.");
     }
 
     private String retainedText() {
@@ -684,7 +773,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Muestras de disposición conservadas: %1$d.",
             "保存された配置サンプルは%1$d件です。",
             "Сохранено образцов расположения: %1$d.",
-            "Saklanan düzen örneği sayısı: %1$d.");
+            "Saklanan düzen örneği sayısı: %1$d.",
+            "Relevés de disposition conservés : %1$d.");
     }
 
     private String flaggedText() {
@@ -695,7 +785,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Muestras para revisar, incluidas posibles animaciones: %1$d.",
             "アニメーションの可能性があるものを含め、確認が必要なサンプルは%1$d件です。",
             "Образцов для проверки, включая возможную анимацию: %1$d.",
-            "Olası animasyonlar dahil incelenecek örnek sayısı: %1$d.");
+            "Olası animasyonlar dahil incelenecek örnek sayısı: %1$d.",
+            "Relevés à vérifier, y compris de possibles animations : %1$d.");
     }
 
     private String anomalyText() {
@@ -706,7 +797,8 @@ public final class K4DiagnosticsActivity extends Activity {
             "Se guardó una anomalía anterior.",
             "以前の異常を保存しました。",
             "Сохранена предыдущая аномалия.",
-            "Önceki anormallik kaydedildi.");
+            "Önceki anormallik kaydedildi.",
+            "Anomalie précédente enregistrée.");
     }
 
     private String lostText() {
@@ -717,6 +809,7 @@ public final class K4DiagnosticsActivity extends Activity {
             "%1$d sobrescritos · %2$d lagunas · %3$d escrituras omitidas",
             "上書き%1$d件 · 欠落%2$d件 · 書き込みスキップ%3$d件",
             "Перезаписано: %1$d · Пробелы: %2$d · Пропущено записей: %3$d",
-            "Üzerine yazılan %1$d · boşluk %2$d · atlanan yazma %3$d");
+            "Üzerine yazılan %1$d · boşluk %2$d · atlanan yazma %3$d",
+            "%1$d écrasés · %2$d lacunes · %3$d écritures ignorées");
     }
 }

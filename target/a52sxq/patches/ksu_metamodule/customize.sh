@@ -86,7 +86,7 @@ if ! grep -q -x -F "(type metamod)" "$PLAT_CIL"; then
         grep -q -x -F "(type $t)" "$PLAT_CIL" || ABORT "ksu_metamodule: type $t not in plat_sepolicy.cil, review sepolicy.cil"
     done
     # secilc rejects a second typeattributeset for an attribute, so extend the existing ones
-    for a in "domain metamod" "property_type metamod_prop metamod_status_prop" \
+    for a in "domain metamod" "coredomain metamod" "property_type metamod_prop metamod_status_prop" \
         "system_property_type metamod_prop metamod_status_prop"; do
         n="${a%% *}"
         [ "$(grep -c "^(typeattributeset $n (" "$PLAT_CIL")" = 1 ] || ABORT "ksu_metamodule: no single $n attribute set in plat_sepolicy.cil"

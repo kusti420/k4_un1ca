@@ -305,6 +305,21 @@
     .locals 2
 
     invoke-super {p0}, Lcom/android/settings/SettingsPreferenceFragment;->onResume()V
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    invoke-virtual {p0}, Lcom/android/settings/SettingsPreferenceFragment;->finishFragment()V
+
+    return-void
+
+    :sec_ext_owner
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/hma/HideMyApplistFragment;->reloadSelections()V
     return-void
 .end method

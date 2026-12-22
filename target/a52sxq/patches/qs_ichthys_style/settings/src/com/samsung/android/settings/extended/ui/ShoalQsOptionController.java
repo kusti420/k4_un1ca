@@ -5,6 +5,7 @@ import android.content.Context;
 import android.os.SemSystemProperties;
 import android.util.Log;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.TogglePreferenceController;
 
 /**
@@ -64,7 +65,9 @@ public class ShoalQsOptionController extends TogglePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        return row != null ? 0 : 3;     // AVAILABLE, else UNSUPPORTED_ON_DEVICE
+        if (row == null) return 3;      // UNSUPPORTED_ON_DEVICE
+        // the clock choice is a device property: only the owner's (the Secure/System options are each user's own)
+        return Integer.parseInt(row[1]) == PROP && !OwnerOnly.isOwner(mContext) ? 4 : 0; // DISABLED_FOR_USER : AVAILABLE
     }
 
     /** "1" / "0" / null (unset) as stored. */
@@ -110,6 +113,7 @@ public class ShoalQsOptionController extends TogglePreferenceController {
                 return accepted && v.equals(read());
             }
             if (store != PROP) return false;
+            if (!OwnerOnly.isOwner(mContext)) return false;
             SemSystemProperties.set(row[2], v);
             // The property setter is void. Only signal SystemUI after confirming the change.
             if (!v.equals(SemSystemProperties.get(row[2]))) return false;

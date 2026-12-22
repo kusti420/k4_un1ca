@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA Güncellemeleri</string>
     <string name="sec_ext_vulkan_summary">Stabil değildir ve sorunlara sebep olabilir!</string>
     <string name="sec_ext_vulkan_title">Vulkan işleyicisini etkinleştir</string>
+    <string name="sec_ext_kernel_err_battery">Pili en az %%%d düzeyine kadar şarj edin veya şarj cihazını bağlayıp tekrar deneyin. Hiçbir şey değiştirilmedi.</string>
 </resources>

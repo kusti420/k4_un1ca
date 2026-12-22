@@ -84,18 +84,18 @@
         }
     .end annotation
 
-    .line 2002
+    .line 2019
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
-    .line 2003
+    .line 2020
     invoke-direct {p0, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 1998
+    .line 2015
     const/high16 p1, 0x3f800000    # 1.0f
 
     iput p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mScale:F
 
-    .line 2004
+    .line 2021
     new-instance p1, Landroid/view/ScaleGestureDetector;
 
     new-instance v0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll$1;
@@ -106,14 +106,14 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinch:Landroid/view/ScaleGestureDetector;
 
-    .line 2020
+    .line 2037
     return-void
 .end method
 
 .method private contentHeight()I
     .registers 3
 
-    .line 2081
+    .line 2098
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->getChildCount()I
 
     move-result v0
@@ -137,7 +137,7 @@
 .method private finishPinch(Z)V
     .registers 4
 
-    .line 2064
+    .line 2081
     const/4 v0, 0x0
 
     if-eqz p1, :cond_9
@@ -153,24 +153,24 @@
     :cond_9
     move p1, v0
 
-    .line 2065
+    .line 2082
     :goto_a
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
-    .line 2066
+    .line 2083
     const/high16 v1, 0x3f800000    # 1.0f
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mScale:F
 
-    .line 2067
+    .line 2084
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mArmed:Z
 
-    .line 2068
+    .line 2085
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mpinchEnded(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 2069
+    .line 2086
     return-void
 .end method
 
@@ -179,7 +179,7 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 7
 
-    .line 2025
+    .line 2042
     const/4 v0, 0x0
 
     :try_start_1
@@ -217,27 +217,27 @@
 
     goto/16 :goto_8f
 
-    .line 2026
+    .line 2043
     :cond_23
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v1
 
-    .line 2027
+    .line 2044
     if-nez v1, :cond_32
 
-    .line 2028
+    .line 2045
     iget-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
     if-eqz v2, :cond_30
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->finishPinch(Z)V
 
-    .line 2029
+    .line 2046
     :cond_30
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mCanceled:Z
 
-    .line 2031
+    .line 2048
     :cond_32
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getFlags()I
 
@@ -249,10 +249,10 @@
 
     if-eqz v2, :cond_49
 
-    .line 2032
+    .line 2049
     iput-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mCanceled:Z
 
-    .line 2035
+    .line 2052
     iget-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
     if-eqz v2, :cond_49
@@ -265,18 +265,18 @@
 
     invoke-static {v2, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mpinchEnded(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 2037
+    .line 2054
     :cond_49
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v2, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmUserScrolled(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 2038
+    .line 2055
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinch:Landroid/view/ScaleGestureDetector;
 
     invoke-virtual {v2, p1}, Landroid/view/ScaleGestureDetector;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 2041
+    .line 2058
     iget-boolean v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
     const/4 v4, 0x3
@@ -287,7 +287,7 @@
 
     if-ne v1, v4, :cond_69
 
-    .line 2042
+    .line 2059
     :cond_5c
     if-ne v1, v3, :cond_64
 
@@ -305,10 +305,10 @@
     :goto_65
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->finishPinch(Z)V
 
-    .line 2043
+    .line 2060
     return v3
 
-    .line 2045
+    .line 2062
     :cond_69
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinch:Landroid/view/ScaleGestureDetector;
 
@@ -318,33 +318,33 @@
 
     if-eqz v1, :cond_85
 
-    .line 2046
+    .line 2063
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
     if-nez v1, :cond_84
 
-    .line 2047
+    .line 2064
     iput-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
-    .line 2048
+    .line 2065
     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
     move-result-object p1
 
-    .line 2049
+    .line 2066
     invoke-virtual {p1, v4}, Landroid/view/MotionEvent;->setAction(I)V
 
-    .line 2050
+    .line 2067
     invoke-super {p0, p1}, Landroid/widget/ScrollView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 2051
+    .line 2068
     invoke-virtual {p1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 2053
+    .line 2070
     :cond_84
     return v3
 
-    .line 2055
+    .line 2072
     :cond_85
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mPinching:Z
 
@@ -352,7 +352,7 @@
 
     return v3
 
-    .line 2056
+    .line 2073
     :cond_8a
     invoke-super {p0, p1}, Landroid/widget/ScrollView;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
@@ -362,33 +362,33 @@
 
     return p1
 
-    .line 2025
+    .line 2042
     :cond_8f
     :goto_8f
     return v0
 
-    .line 2057
+    .line 2074
     :catchall_90
     move-exception p1
 
-    .line 2058
+    .line 2075
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2059
+    .line 2076
     return v0
 .end method
 
 .method protected onLayout(ZIIII)V
     .registers 7
 
-    .line 2090
+    .line 2107
     invoke-super/range {p0 .. p5}, Landroid/widget/ScrollView;->onLayout(ZIIII)V
 
     move-object p1, p0
 
-    .line 2092
+    .line 2109
     :try_start_4
     iget-object p2, p1, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -410,7 +410,7 @@
 
     move-result p2
 
-    .line 2093
+    .line 2110
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->getScrollY()I
 
     move-result p3
@@ -421,7 +421,7 @@
 
     invoke-virtual {p0, p4, p2}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->scrollTo(II)V
 
-    .line 2094
+    .line 2111
     :cond_22
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->contentHeight()I
 
@@ -447,21 +447,21 @@
     :try_end_36
     .catchall {:try_start_4 .. :try_end_36} :catchall_37
 
-    .line 2097
+    .line 2114
     goto :goto_3e
 
-    .line 2095
+    .line 2112
     :catchall_37
     move-exception v0
 
     move-object p2, v0
 
-    .line 2096
+    .line 2113
     iget-object p1, p1, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {p1, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2098
+    .line 2115
     :goto_3e
     return-void
 .end method
@@ -469,10 +469,10 @@
 .method protected onScrollChanged(IIII)V
     .registers 5
 
-    .line 2102
+    .line 2119
     invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/ScrollView;->onScrollChanged(IIII)V
 
-    .line 2103
+    .line 2120
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->contentHeight()I
 
     move-result p1
@@ -493,26 +493,26 @@
 
     iput p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mFromBottom:I
 
-    .line 2104
+    .line 2121
     return-void
 .end method
 
 .method resetAnchor()V
     .registers 3
 
-    .line 2075
+    .line 2092
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmUserScrolled(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 2076
+    .line 2093
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->mFromBottom:I
 
-    .line 2077
+    .line 2094
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimPanel$ListScroll;->requestLayout()V
 
-    .line 2078
+    .line 2095
     return-void
 .end method

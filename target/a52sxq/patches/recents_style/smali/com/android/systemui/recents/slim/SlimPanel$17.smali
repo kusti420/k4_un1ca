@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 1306
+    .line 1323
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 5
 
-    .line 1310
+    .line 1327
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -66,7 +66,7 @@
 
     goto/16 :goto_8e
 
-    .line 1311
+    .line 1328
     :cond_12
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -90,7 +90,7 @@
 
     goto :goto_88
 
-    .line 1315
+    .line 1332
     :cond_27
     const-string v0, "SlimRecents"
 
@@ -144,7 +144,7 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1316
+    .line 1333
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmLast(Lcom/android/systemui/recents/slim/SlimPanel;)Ljava/util/List;
@@ -185,16 +185,16 @@
 
     invoke-static {v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mpopulate(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/List;I)V
 
-    .line 1317
+    .line 1334
     :cond_82
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$maddWindow(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 1320
+    .line 1337
     goto :goto_95
 
-    .line 1312
+    .line 1329
     :cond_88
     :goto_88
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -203,24 +203,24 @@
     :try_end_8d
     .catchall {:try_start_0 .. :try_end_8d} :catchall_8f
 
-    .line 1313
+    .line 1330
     return-void
 
-    .line 1310
+    .line 1327
     :cond_8e
     :goto_8e
     return-void
 
-    .line 1318
+    .line 1335
     :catchall_8f
     move-exception v0
 
-    .line 1319
+    .line 1336
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$17;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1321
+    .line 1338
     :goto_95
     return-void
 .end method

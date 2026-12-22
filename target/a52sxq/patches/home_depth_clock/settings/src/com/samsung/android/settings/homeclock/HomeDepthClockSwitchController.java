@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.SemSystemProperties;
 import android.util.Log;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.TogglePreferenceController;
 
 public class HomeDepthClockSwitchController extends TogglePreferenceController {
@@ -23,7 +24,7 @@ public class HomeDepthClockSwitchController extends TogglePreferenceController {
     }
 
     /** Tell the layered wallpaper engine to rebuild with the new settings (in-process, no restart). */
-    static void reload(Context context) {
+    private static void reload(Context context) {
         try {
             context.sendBroadcast(new Intent(ACTION_RELOAD).setPackage(WALLPAPER_PACKAGE)
                     .addFlags(Intent.FLAG_RECEIVER_FOREGROUND));
@@ -33,6 +34,7 @@ public class HomeDepthClockSwitchController extends TogglePreferenceController {
     }
 
     static boolean set(Context context, String prop, String value) {
+        if (!OwnerOnly.isOwner(context)) return false;
         try {
             SemSystemProperties.set(prop, value);
             if (!value.equals(SemSystemProperties.get(prop))) {
@@ -50,6 +52,7 @@ public class HomeDepthClockSwitchController extends TogglePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4; // DISABLED_FOR_USER
         try {
             mContext.getPackageManager().getPackageInfo(WALLPAPER_PACKAGE, 0);
             return 0; // AVAILABLE
@@ -66,6 +69,7 @@ public class HomeDepthClockSwitchController extends TogglePreferenceController {
 
     @Override
     public boolean setChecked(boolean checked) {
+        if (!OwnerOnly.isOwner(mContext)) return false;
         return set(mContext, PROP, checked ? "1" : "0");
     }
 

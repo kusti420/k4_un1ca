@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 402
+    .line 403
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$7;->val$owner:I
 
     iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$7;->val$blacklist:Ljava/util/Set;
@@ -68,7 +68,7 @@
 .method static synthetic lambda$run$0(Ljava/util/Set;Landroid/content/ContentResolver;I)Z
     .registers 3
 
-    .line 411
+    .line 412
     invoke-static {p1, p2}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$smhiddenApps(Landroid/content/ContentResolver;I)Ljava/util/Set;
 
     move-result-object p1
@@ -85,7 +85,7 @@
 .method public run()V
     .registers 8
 
-    .line 407
+    .line 408
     :try_start_0
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$7;->val$owner:I
 
@@ -97,7 +97,7 @@
 
     return-void
 
-    .line 408
+    .line 409
     :cond_9
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$7;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -113,7 +113,7 @@
 
     move-result-object v0
 
-    .line 410
+    .line 411
     if-eqz v0, :cond_2f
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$7;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -138,22 +138,22 @@
     :try_end_2f
     .catchall {:try_start_0 .. :try_end_2f} :catchall_30
 
-    .line 414
+    .line 415
     :cond_2f
     goto :goto_38
 
-    .line 412
+    .line 413
     :catchall_30
     move-exception v0
 
-    .line 413
+    .line 414
     const-string v1, "SlimRecents"
 
     const-string v2, "previous app"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 415
+    .line 416
     :goto_38
     return-void
 .end method

@@ -52,15 +52,15 @@
 .method private constructor <init>()V
     .registers 2
 
-    .line 498
+    .line 501
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 503
+    .line 506
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/volume/oneui/OneUiVolumeSlider$Gesture;->tapAlive:Z
 
-    .line 510
+    .line 513
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/volume/oneui/OneUiVolumeSlider$Gesture;->hapticUser:I

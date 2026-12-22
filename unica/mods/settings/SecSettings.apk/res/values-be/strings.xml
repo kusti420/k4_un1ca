@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">Сістэмныя налады</string>
+    <string name="sec_ext_kernel_err_battery">Зарадзіце акумулятар не менш чым да %d%% або падключыце зарадную прыладу і паспрабуйце зноў. Нічога не зменена.</string>
 </resources>

@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 1058
+    .line 1075
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->val$free:I
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->val$total:I
@@ -70,7 +70,7 @@
 .method public run()V
     .registers 3
 
-    .line 1062
+    .line 1079
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$13;
 
@@ -80,7 +80,7 @@
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmMemFree(Lcom/android/systemui/recents/slim/SlimPanel;I)V
 
-    .line 1063
+    .line 1080
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$13;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$13;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -89,7 +89,7 @@
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmMemTotal(Lcom/android/systemui/recents/slim/SlimPanel;I)V
 
-    .line 1064
+    .line 1081
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->val$generation:I
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$13;
@@ -110,22 +110,22 @@
     :try_end_25
     .catchall {:try_start_0 .. :try_end_25} :catchall_26
 
-    .line 1067
+    .line 1084
     :cond_25
     goto :goto_2e
 
-    .line 1065
+    .line 1082
     :catchall_26
     move-exception v0
 
-    .line 1066
+    .line 1083
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$13$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$13;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$13;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1068
+    .line 1085
     :goto_2e
     return-void
 .end method

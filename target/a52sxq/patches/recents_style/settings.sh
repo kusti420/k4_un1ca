@@ -35,9 +35,9 @@ STRINGS = (
     ("sec_ext_slim_recents_mem_display_title", "Show RAM bar"),
     ("sec_ext_slim_recents_mem_display_summary", "Show a memory usage bar at the top of the panel"),
     ("sec_ext_slim_recents_mem_clear_title", "Long-press to clear all"),
-    ("sec_ext_slim_recents_mem_clear_summary", "Long-press the memory bar to close all recent apps except favourites"),
-    ("sec_ext_slim_recents_mem_bar_color_title", "RAM bar colour"),
-    ("sec_ext_slim_recents_mem_text_color_title", "RAM text colour"),
+    ("sec_ext_slim_recents_mem_clear_summary", "Long-press the memory bar to close all recent apps except favorites"),
+    ("sec_ext_slim_recents_mem_bar_color_title", "RAM bar color"),
+    ("sec_ext_slim_recents_mem_text_color_title", "RAM text color"),
     ("sec_ext_slim_recents_sidebar_category", "App sidebar"),
     ("sec_ext_slim_recents_sidebar_title", "Show the app sidebar"),
     ("sec_ext_slim_recents_sidebar_summary", "A column of chosen apps on the other screen edge while the panel is open. Fling an app sideways to start it when recents close"),
@@ -45,10 +45,10 @@ STRINGS = (
     ("sec_ext_slim_recents_sidebar_scale_title", "Sidebar size"),
     ("sec_ext_slim_recents_sidebar_labels_title", "Hide app names"),
     ("sec_ext_slim_recents_sidebar_simultaneous_title", "Open together with the panel"),
-    ("sec_ext_slim_recents_sidebar_bg_title", "Sidebar background colour"),
-    ("sec_ext_slim_recents_sidebar_text_title", "Sidebar text colour"),
+    ("sec_ext_slim_recents_sidebar_bg_title", "Sidebar background color"),
+    ("sec_ext_slim_recents_sidebar_text_title", "Sidebar text color"),
     ("sec_ext_slim_recents_tips_title", "Tips"),
-    ("sec_ext_slim_recents_tips_summary", "Press Recents again to switch to the previous app. Touch and hold a card for app info, split screen and force stop; touch and hold its icon to make it a favourite. Pinch the list together to close all apps. With Pin windows on (Security settings), the pin on the current app pins it"),
+    ("sec_ext_slim_recents_tips_summary", "Press Recents again to switch to the previous app. Touch and hold a card for app info, split screen and force stop; touch and hold its icon to make it a favorite. Pinch the list together to close all apps. With Pin windows on (Security settings), the pin on the current app pins it"),
 )
 
 _cache = {}
@@ -200,7 +200,7 @@ page = (
     '    </SecPreferenceCategory>\n'
     '    <com.samsung.android.settings.widget.SecInsetCategoryPreference />\n'
     '    <SecPreference android:title="@string/sec_ext_slim_recents_tips_title" android:key="sec_ext_slim_recents_tips" '
-    'android:summary="@string/sec_ext_slim_recents_tips_summary" android:selectable="false" />\n'
+    'android:summary="@string/sec_ext_slim_recents_tips_summary" />\n'
     '</PreferenceScreen>\n'
 ) % SWITCH[1:-1].replace("/", ".")
 assert re.search(r'<string name="summary_placeholder">', open(sf).read()), "string/summary_placeholder"

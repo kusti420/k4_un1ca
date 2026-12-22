@@ -69,7 +69,7 @@ def resources(dst):
     expected=ids['k4_report_paths']
     values=dst/'res/values'
     values.mkdir()
-    for locale in ('','ar','de','es','ja','ru','tr'):
+    for locale in ('','ar','de','es','ja','ru','tr','fr'):
         folder='values'+('-'+locale if locale else '')
         strings=dst/'res'/folder/'k4_diagnostics.xml'
         strings.parent.mkdir(exist_ok=True)
@@ -91,6 +91,7 @@ def resources(dst):
         ('ja','詳細診断','端末のイベントを記録し、診断用のZIPファイルを共有'),
         ('ru','Расширенная диагностика','Запись событий устройства и отправка ZIP-архива с диагностическими данными'),
         ('tr','Gelişmiş tanılama','Cihaz olaylarını kaydedin ve tanılama ZIP dosyasını paylaşın'),
+        ('fr','Diagnostic avancé','Enregistrer les événements de l’appareil et partager un ZIP de diagnostic'),
     ]:
         for value in (title,summary):
             need(f'({locale}) "{value}"' in dump.stdout,'missing linked string '+value)

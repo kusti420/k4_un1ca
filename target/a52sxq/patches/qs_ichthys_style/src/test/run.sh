@@ -18,6 +18,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../$PKG/ShoalLayout.java" "$HERE/../$PKG/ShoalTrack.java" \
     "$HERE/../$PKG/ShoalBrightnessMath.java" \
+    "$HERE/../$PKG/ShoalFit.java" "$HERE/$PKG/FitTest.java" \
     "$HERE/../$PKG/ShoalPages.java" "$HERE/../$PKG/ShoalColor.java" "$HERE/../$PKG/ShoalContrast.java" \
     "$HERE/../$PKG/ShoalCam.java" "$HERE/$PKG/LayoutTest.java" "$HERE/$PKG/GeometryTest.java" \
     "$HERE/$PKG/BrightnessTest.java" "$HERE/$PKG/PagesTest.java" "$HERE/$PKG/ColorTest.java" \
@@ -33,9 +34,10 @@ javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../$PKG/ShoalLayout.java" "
     "$HERE/../$PKG/ShoalSteps.java" "$HERE/../$PKG/ShoalClockFormat.java" "$HERE/$PKG/StepsTest.java" \
     "$HERE/../$PKG/ShoalMediaMath.java" "$HERE/$PKG/MediaTest.java" \
     "$HERE/../$PKG/ShoalNotes.java" "$HERE/$PKG/NotesTest.java"
-javac -nowarn -source 11 -target 11 -cp "$JAR:$TMP" -d "$TMP" "$HERE/../$PKG/ShoalTheme.java" "$HERE/$PKG/ThemeTest.java" \
+javac -nowarn -source 11 -target 11 -cp "$JAR:$TMP" -d "$TMP" "$HERE/../$PKG/ShoalTheme.java" "$HERE/../$PKG/ShoalUser.java" "$HERE/$PKG/ThemeTest.java" \
     "$HERE/$PKG/ContrastTest.java"
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.LayoutTest
+java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.FitTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.GeometryTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.JunctionsTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.BrightnessTest
@@ -60,6 +62,7 @@ python3 -B "$HERE/replay/split-profile.py" >&2
 python3 -B "$HERE/replay/dialogs.py"
 python3 -B "$HERE/replay/header-date.py"
 python3 -B "$HERE/replay/header-user.py"
+python3 -B "$HERE/replay/user-settings.py"
 python3 -B "$HERE/replay/ringer.py"
 python3 -B "$HERE/replay/haptics.py" >&2
 python3 -B "$HERE/replay/header-width.py"
@@ -71,6 +74,8 @@ python3 -B "$HERE/replay/dock.py" "$HERE/../$PKG/ShoalMediaDock.java" "$TMP"
 bash "$HERE/replay/player.sh"
 python3 -B "$HERE/replay/icon-work.py" "$HERE/../$PKG/ShoalTileView.java" "$TMP"
 python3 -B "$HERE/replay/icon-geometry.py" >&2
+python3 -B "$HERE/replay/qs-visual.py" >&2
+python3 -B "$HERE/replay/fit.py" >&2
 python3 -B "$HERE/replay/tile-bind.py" >&2
 python3 -B "$HERE/replay/tile-switch.py" >&2
 python3 -B "$HERE/replay/tile-provider.py" >&2

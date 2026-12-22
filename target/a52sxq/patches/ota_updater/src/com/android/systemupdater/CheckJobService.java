@@ -17,6 +17,10 @@ public class CheckJobService extends JobService {
 
     static void schedule(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
+        if (!Ota.systemUser()) {
+            js.cancel(JOB); // left by an older version
+            return;
+        }
         if (js.getPendingJob(JOB) != null) return;
         js.schedule(new JobInfo.Builder(JOB, new ComponentName(c, CheckJobService.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
@@ -31,6 +35,10 @@ public class CheckJobService extends JobService {
 
     @Override
     public boolean onStartJob(JobParameters params) {
+        if (!Ota.systemUser()) {
+            schedule(this); // cancels
+            return false;
+        }
         if (request != null) request.pause();
         Ota.Transfer transfer = new Ota.Transfer();
         request = transfer;
@@ -53,7 +61,7 @@ public class CheckJobService extends JobService {
         boolean retry = m == null;
         try {
             if (m != null) m.publish(this);
-            if (m != null && m.newerThanRunning()) {
+            if (m != null && m.offerable()) {
                 android.content.SharedPreferences prefs = Ota.prefs(this);
                 boolean same = m.version.equals(prefs.getString("notified", ""));
                 String previous = same ? prefs.getString("notified_sha", null) : null;

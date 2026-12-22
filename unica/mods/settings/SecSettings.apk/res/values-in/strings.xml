@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Pembaruan K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Ini tidak stabil dan mungkin menyebabkan masalah!</string>
     <string name="sec_ext_vulkan_title">Aktifkan perender Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Isi daya baterai minimal %d%% atau sambungkan pengisi daya, lalu coba lagi. Tidak ada yang diubah.</string>
 </resources>

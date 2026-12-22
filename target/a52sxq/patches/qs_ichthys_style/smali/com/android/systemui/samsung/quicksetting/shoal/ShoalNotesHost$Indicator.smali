@@ -17,8 +17,6 @@
 # static fields
 .field private static final DOT:F = 6.0f
 
-.field private static final HEIGHT:F = 24.0f
-
 .field private static final PILL:F = 18.0f
 
 .field private static final PIN:F = 14.0f
@@ -107,25 +105,10 @@
     return-void
 .end method
 
-.method static heightPx(F)I
-    .registers 2
-
-    .line 223
-    const/high16 v0, 0x41c00000    # 24.0f
-
-    mul-float/2addr p0, v0
-
-    invoke-static {p0}, Ljava/lang/Math;->round(F)I
-
-    move-result p0
-
-    return p0
-.end method
-
 .method private px(F)F
     .registers 3
 
-    .line 234
+    .line 231
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->density:F
 
     mul-float/2addr p1, v0
@@ -136,14 +119,14 @@
 .method private totalWidth()F
     .registers 6
 
-    .line 238
+    .line 239
     const/high16 v0, 0x41a00000    # 20.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->px(F)F
 
     move-result v0
 
-    .line 239
+    .line 240
     const/4 v1, 0x0
 
     :goto_7
@@ -188,7 +171,7 @@
 
     goto :goto_7
 
-    .line 240
+    .line 241
     :cond_28
     invoke-direct {p0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->px(F)F
 
@@ -204,17 +187,17 @@
 .method bounds(Landroid/graphics/Rect;)Landroid/graphics/Rect;
     .registers 2
 
-    .line 287
+    .line 288
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
 
-    .line 288
+    .line 289
     return-object p1
 .end method
 
 .method synthetic lambda$onTouchEvent$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesHost$Indicator(Z)V
     .registers 4
 
-    .line 266
+    .line 267
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->host:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
     const/4 v1, 0x1
@@ -227,7 +210,7 @@
 .method synthetic lambda$performClick$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesHost$Indicator()V
     .registers 4
 
-    .line 282
+    .line 283
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->host:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->host:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
@@ -245,17 +228,32 @@
     return-void
 .end method
 
+.method naturalWidth()I
+    .registers 2
+
+    .line 235
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->totalWidth()F
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    return v0
+.end method
+
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 23
 
-    .line 245
+    .line 246
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 246
+    .line 247
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->getWidth()I
 
     move-result v2
@@ -288,7 +286,7 @@
 
     div-float/2addr v2, v3
 
-    .line 247
+    .line 248
     const/high16 v4, 0x41600000    # 14.0f
 
     invoke-direct {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->px(F)F
@@ -303,7 +301,7 @@
 
     move-result v9
 
-    .line 248
+    .line 249
     iget-boolean v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->notesOn:Z
 
     if-eqz v4, :cond_35
@@ -322,14 +320,14 @@
 
     iget-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->path:Landroid/graphics/Path;
 
-    .line 247
+    .line 248
     const/4 v6, 0x0
 
     move-object/from16 v5, p1
 
     invoke-static/range {v5 .. v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesGlyphs;->draw(Landroid/graphics/Canvas;IFFFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 249
+    .line 250
     const/high16 v4, 0x41a00000    # 20.0f
 
     invoke-direct {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->px(F)F
@@ -338,14 +336,14 @@
 
     add-float/2addr v7, v4
 
-    .line 250
+    .line 251
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->p:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 251
+    .line 252
     const/4 v4, 0x0
 
     move v5, v4
@@ -355,7 +353,7 @@
 
     if-ge v5, v6, :cond_af
 
-    .line 252
+    .line 253
     const/high16 v6, 0x40c00000    # 6.0f
 
     if-lez v5, :cond_5f
@@ -369,7 +367,7 @@
     :cond_5f
     move v14, v7
 
-    .line 253
+    .line 254
     iget-boolean v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->notesOn:Z
 
     if-nez v7, :cond_6a
@@ -385,7 +383,7 @@
     :cond_6a
     move v7, v4
 
-    .line 254
+    .line 255
     :goto_6b
     if-eqz v7, :cond_74
 
@@ -402,7 +400,7 @@
 
     move-result v8
 
-    .line 255
+    .line 256
     :goto_78
     iget-object v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->p:Landroid/graphics/Paint;
 
@@ -418,7 +416,7 @@
     :goto_81
     invoke-virtual {v9, v7}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 256
+    .line 257
     invoke-direct {v0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->px(F)F
 
     move-result v7
@@ -457,17 +455,17 @@
 
     invoke-virtual/range {v13 .. v20}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 257
+    .line 258
     nop
 
-    .line 251
+    .line 252
     add-int/lit8 v5, v5, 0x1
 
     move/from16 v7, v16
 
     goto :goto_52
 
-    .line 259
+    .line 260
     :cond_af
     return-void
 .end method
@@ -475,10 +473,10 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 4
 
-    .line 274
+    .line 275
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 275
+    .line 276
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->notesOn:Z
 
     if-eqz v0, :cond_e
@@ -519,14 +517,14 @@
     :goto_26
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setStateDescription(Ljava/lang/CharSequence;)V
 
-    .line 276
+    .line 277
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 263
+    .line 264
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -539,7 +537,7 @@
 
     if-eqz v0, :cond_35
 
-    .line 264
+    .line 265
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->getWidth()I
 
     move-result v0
@@ -556,7 +554,7 @@
 
     div-float/2addr v0, v2
 
-    .line 265
+    .line 266
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result p1
@@ -580,7 +578,7 @@
     :cond_29
     const/4 p1, 0x0
 
-    .line 266
+    .line 267
     :goto_2a
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator$$ExternalSyntheticLambda0;
 
@@ -588,10 +586,10 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 267
+    .line 268
     invoke-super {p0}, Landroid/view/View;->performClick()Z
 
-    .line 269
+    .line 270
     :cond_35
     return v1
 .end method
@@ -599,10 +597,10 @@
 .method public performClick()Z
     .registers 2
 
-    .line 281
+    .line 282
     invoke-super {p0}, Landroid/view/View;->performClick()Z
 
-    .line 282
+    .line 283
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->host:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
     if-eqz v0, :cond_f
@@ -613,7 +611,7 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 283
+    .line 284
     :cond_f
     const/4 v0, 0x1
 
@@ -621,26 +619,38 @@
 .end method
 
 .method set(IIZ)V
-    .registers 5
+    .registers 7
 
-    .line 227
-    const/4 v0, 0x1
+    .line 223
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->pages:I
 
-    invoke-static {v0, p1}, Ljava/lang/Math;->max(II)I
+    const/4 v1, 0x1
+
+    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    if-eq v0, v2, :cond_c
+
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->requestLayout()V
+
+    .line 224
+    :cond_c
+    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
 
     move-result p1
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->pages:I
 
-    .line 228
+    .line 225
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->page:I
 
-    .line 229
+    .line 226
     iput-boolean p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->notesOn:Z
 
-    .line 230
+    .line 227
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->invalidate()V
 
-    .line 231
+    .line 228
     return-void
 .end method

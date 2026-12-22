@@ -78,7 +78,7 @@ public final class EntryActivity extends Activity {
     private View mWelcomeCard;
     private LinearLayout mWelcomeCol;
     private TextView mMusicOnly;
-    /** Abyss is turned off in Settings: this screen shows that one line and nothing else. */
+    /** Abyss is turned off in Settings: this screen says so and leads to the switch. */
     private boolean mOff;
 
     private final AudioDeviceCallback mDeviceCallback = new AudioDeviceCallback() {
@@ -105,7 +105,16 @@ public final class EntryActivity extends Activity {
         if (mOff) {
             // No Enter button and no settings pages: they would write persist.abyss.* and
             // /data/misc/abyss, and a turned-off Abyss leaves nothing behind (abyss.rc).
+            if (!Enter.owner(this)) {
+                // The switch works for the owner only: no way to it for anyone else.
+                mPage.intro(getString(R.string.not_owner));
+                return;
+            }
             mPage.intro(getString(R.string.not_installed));
+            // The page with the switch; onResume notices when it was turned on there.
+            mPage.group(0).link(getString(R.string.open_k4_settings), null,
+                    () -> mPage.start(new Intent().setClassName("com.android.settings",
+                            "com.android.settings.Settings$ExtendedSettingsActivity")));
             return;
         }
         mPage.intro(getString(R.string.intro));

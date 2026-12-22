@@ -59,15 +59,13 @@
 
 .field private volatile minLinear:F
 
-.field private observer:Landroid/database/ContentObserver;
-
 .field private pendingRead:Ljava/lang/Runnable;
-
-.field private final resolver:Landroid/content/ContentResolver;
 
 .field private final setBrightness:Ljava/lang/reflect/Method;
 
 .field private final setTemporaryBrightness:Ljava/lang/reflect/Method;
+
+.field private final settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
 
 # direct methods
@@ -75,6 +73,14 @@
     .registers 1
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->register()V
+
+    return-void
+.end method
+
+.method public static synthetic $r8$lambda$QwUfB1CEE3XrJGwtQ981XkrnNdA(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
+    .registers 1
+
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->refreshWhileListening()V
 
     return-void
 .end method
@@ -133,14 +139,6 @@
     iget-boolean p0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
 
     return p0
-.end method
-
-.method static bridge synthetic -$$Nest$fgetobserver(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)Landroid/database/ContentObserver;
-    .registers 1
-
-    iget-object p0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
-
-    return-object p0
 .end method
 
 .method static bridge synthetic -$$Nest$fgetpendingRead(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)Ljava/lang/Runnable;
@@ -206,7 +204,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 52
+    .line 51
     const-string v0, "screen_brightness"
 
     const-string v1, "screen_brightness_mode"
@@ -223,12 +221,12 @@
 .end method
 
 .method constructor <init>(Landroid/content/Context;I)V
-    .registers 12
+    .registers 13
 
-    .line 87
+    .line 85
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 64
+    .line 63
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -239,69 +237,44 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->main:Landroid/os/Handler;
 
-    .line 88
+    .line 86
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayId:I
 
+    .line 87
+    nop
+
+    .line 88
+    nop
+
     .line 89
-    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object p2
-
-    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->resolver:Landroid/content/ContentResolver;
+    nop
 
     .line 90
     nop
 
-    .line 91
-    nop
-
     .line 92
-    nop
-
-    .line 93
-    nop
-
-    .line 95
     const/4 p2, 0x0
 
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
-    :try_start_1c
-    const-class v1, Landroid/hardware/display/DisplayManager;
+    :try_start_16
+    const-class v0, Landroid/hardware/display/DisplayManager;
 
-    invoke-virtual {p1, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
-    move-result-object p1
+    move-result-object v0
 
-    check-cast p1, Landroid/hardware/display/DisplayManager;
-    :try_end_24
-    .catchall {:try_start_1c .. :try_end_24} :catchall_8a
+    move-object v2, v0
 
-    .line 96
-    :try_start_24
-    const-class v1, Landroid/hardware/display/DisplayManager;
+    check-cast v2, Landroid/hardware/display/DisplayManager;
+    :try_end_1f
+    .catchall {:try_start_16 .. :try_end_1f} :catchall_82
 
-    const-string v2, "setTemporaryBrightness"
+    .line 93
+    :try_start_1f
+    const-class v0, Landroid/hardware/display/DisplayManager;
 
-    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    sget-object v4, Ljava/lang/Float;->TYPE:Ljava/lang/Class;
-
-    filled-new-array {v3, v4}, [Ljava/lang/Class;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v1
-    :try_end_34
-    .catchall {:try_start_24 .. :try_end_34} :catchall_87
-
-    .line 97
-    :try_start_34
-    const-class v2, Landroid/hardware/display/DisplayManager;
-
-    const-string v3, "setBrightness"
+    const-string v3, "setTemporaryBrightness"
 
     sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
@@ -311,219 +284,244 @@
 
     move-result-object v4
 
-    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v2
-    :try_end_44
-    .catchall {:try_start_34 .. :try_end_44} :catchall_84
-
-    .line 98
-    :try_start_44
-    const-class v3, Landroid/view/Display;
-
-    const-string v4, "getBrightnessInfo"
-
-    new-array v5, v0, [Ljava/lang/Class;
-
-    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v0, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v3
-    :try_end_4e
-    .catchall {:try_start_44 .. :try_end_4e} :catchall_81
+    :try_end_2f
+    .catchall {:try_start_1f .. :try_end_2f} :catchall_7f
 
-    .line 99
-    :try_start_4e
-    const-string v4, "android.hardware.display.BrightnessInfo"
+    .line 94
+    :try_start_2f
+    const-class v0, Landroid/hardware/display/DisplayManager;
 
-    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+    const-string v4, "setBrightness"
 
-    move-result-object v4
+    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    .line 100
-    const-string v5, "brightness"
+    sget-object v6, Ljava/lang/Float;->TYPE:Ljava/lang/Class;
 
-    invoke-virtual {v4, v5}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    filled-new-array {v5, v6}, [Ljava/lang/Class;
 
     move-result-object v5
-    :try_end_5a
-    .catchall {:try_start_4e .. :try_end_5a} :catchall_7e
 
-    .line 101
-    :try_start_5a
-    const-string v6, "brightnessMinimum"
+    invoke-virtual {v0, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    invoke-virtual {v4, v6}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object v4
+    :try_end_3f
+    .catchall {:try_start_2f .. :try_end_3f} :catchall_7c
+
+    .line 95
+    :try_start_3f
+    const-class v0, Landroid/view/Display;
+
+    const-string v5, "getBrightnessInfo"
+
+    new-array v6, v1, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+    :try_end_49
+    .catchall {:try_start_3f .. :try_end_49} :catchall_79
+
+    .line 96
+    :try_start_49
+    const-string v0, "android.hardware.display.BrightnessInfo"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 97
+    const-string v6, "brightness"
+
+    invoke-virtual {v0, v6}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v6
-    :try_end_60
-    .catchall {:try_start_5a .. :try_end_60} :catchall_7b
+    :try_end_55
+    .catchall {:try_start_49 .. :try_end_55} :catchall_76
 
-    .line 102
-    :try_start_60
-    const-string v7, "brightnessMaximum"
+    .line 98
+    :try_start_55
+    const-string v7, "brightnessMinimum"
 
-    invoke-virtual {v4, v7}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    invoke-virtual {v0, v7}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v7
-    :try_end_66
-    .catchall {:try_start_60 .. :try_end_66} :catchall_79
+    :try_end_5b
+    .catchall {:try_start_55 .. :try_end_5b} :catchall_73
 
-    .line 104
-    :try_start_66
-    const-string v8, "isBrightnessOverrideByWindow"
+    .line 99
+    :try_start_5b
+    const-string v8, "brightnessMaximum"
 
-    invoke-virtual {v4, v8}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    invoke-virtual {v0, v8}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v8
+    :try_end_61
+    .catchall {:try_start_5b .. :try_end_61} :catchall_71
+
+    .line 101
+    :try_start_61
+    const-string v9, "isBrightnessOverrideByWindow"
+
+    invoke-virtual {v0, v9}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object p2
-    :try_end_6c
-    .catchall {:try_start_66 .. :try_end_6c} :catchall_6d
+    :try_end_67
+    .catchall {:try_start_61 .. :try_end_67} :catchall_68
 
-    .line 107
-    goto :goto_6f
+    .line 104
+    goto :goto_6a
 
-    .line 105
-    :catchall_6d
-    move-exception v4
+    .line 102
+    :catchall_68
+    move-exception v0
 
-    .line 106
+    .line 103
     nop
 
-    .line 108
-    :goto_6f
-    if-eqz p1, :cond_72
+    .line 105
+    :goto_6a
+    if-eqz v2, :cond_6e
 
     const/4 v0, 0x1
 
-    .line 111
-    :cond_72
-    move-object v4, v3
-
-    move-object v3, v2
-
-    move-object v2, v1
-
     move v1, v0
 
+    .line 108
+    :cond_6e
     move-object v0, p2
 
-    move-object p2, v7
-
-    goto :goto_9d
-
-    .line 109
-    :catchall_79
-    move-exception v4
+    move-object p2, v8
 
     goto :goto_91
 
-    :catchall_7b
-    move-exception v4
+    .line 106
+    :catchall_71
+    move-exception v0
+
+    goto :goto_89
+
+    :catchall_73
+    move-exception v0
+
+    move-object v7, p2
+
+    goto :goto_89
+
+    :catchall_76
+    move-exception v0
 
     move-object v6, p2
 
-    goto :goto_91
+    goto :goto_88
 
-    :catchall_7e
-    move-exception v4
+    :catchall_79
+    move-exception v0
 
     move-object v5, p2
 
-    goto :goto_90
+    goto :goto_87
 
-    :catchall_81
-    move-exception v4
+    :catchall_7c
+    move-exception v0
+
+    move-object v4, p2
+
+    goto :goto_86
+
+    :catchall_7f
+    move-exception v0
 
     move-object v3, p2
 
-    goto :goto_8f
+    goto :goto_85
 
-    :catchall_84
-    move-exception v4
+    :catchall_82
+    move-exception v0
 
     move-object v2, p2
 
-    goto :goto_8e
-
-    :catchall_87
-    move-exception v4
-
-    move-object v1, p2
-
-    goto :goto_8d
-
-    :catchall_8a
-    move-exception v4
-
-    move-object p1, p2
-
-    move-object v1, p1
-
-    :goto_8d
-    move-object v2, v1
-
-    :goto_8e
     move-object v3, v2
 
-    :goto_8f
-    move-object v5, v3
-
-    :goto_90
-    move-object v6, v5
-
-    .line 110
-    :goto_91
-    const-string v7, "ShoalQs"
-
-    const-string v8, "brightness: framework API missing, no slider"
-
-    invoke-static {v7, v8, v4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
+    :goto_85
     move-object v4, v3
 
-    move-object v3, v2
+    :goto_86
+    move-object v5, v4
 
-    move-object v2, v1
+    :goto_87
+    move-object v6, v5
 
-    move v1, v0
+    :goto_88
+    move-object v7, v6
+
+    .line 107
+    :goto_89
+    const-string v8, "ShoalQs"
+
+    const-string v9, "brightness: framework API missing, no slider"
+
+    invoke-static {v8, v9, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     move-object v0, p2
 
+    .line 109
+    :goto_91
+    iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
+
+    .line 110
+    iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->setTemporaryBrightness:Ljava/lang/reflect/Method;
+
+    .line 111
+    iput-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->setBrightness:Ljava/lang/reflect/Method;
+
     .line 112
-    :goto_9d
-    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
+    iput-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->getBrightnessInfo:Ljava/lang/reflect/Method;
 
     .line 113
-    iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->setTemporaryBrightness:Ljava/lang/reflect/Method;
+    iput-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fBrightness:Ljava/lang/reflect/Field;
 
     .line 114
-    iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->setBrightness:Ljava/lang/reflect/Method;
+    iput-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fMinimum:Ljava/lang/reflect/Field;
 
     .line 115
-    iput-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->getBrightnessInfo:Ljava/lang/reflect/Method;
-
-    .line 116
-    iput-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fBrightness:Ljava/lang/reflect/Field;
-
-    .line 117
-    iput-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fMinimum:Ljava/lang/reflect/Field;
-
-    .line 118
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fMaximum:Ljava/lang/reflect/Field;
 
-    .line 119
+    .line 116
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fOverride:Ljava/lang/reflect/Field;
 
-    .line 120
+    .line 117
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->available:Z
 
-    .line 121
+    .line 118
     invoke-static {}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->background()Landroid/os/Handler;
 
-    move-result-object p1
+    move-result-object p2
 
-    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
-    .line 122
+    .line 119
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
+
+    new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda5;
+
+    invoke-direct {v3, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
+
+    sget-object v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser;->NONE:[Ljava/lang/String;
+
+    sget-object v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->SETTINGS:[Ljava/lang/String;
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;-><init>(Landroid/content/Context;Landroid/os/Handler;Ljava/lang/Runnable;[Ljava/lang/String;[Ljava/lang/String;)V
+
+    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    .line 120
     return-void
 .end method
 
@@ -534,13 +532,13 @@
 
     monitor-enter v0
 
-    .line 57
+    .line 56
     :try_start_3
     sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->sThread:Landroid/os/HandlerThread;
 
     if-nez v1, :cond_15
 
-    .line 58
+    .line 57
     new-instance v1, Landroid/os/HandlerThread;
 
     const-string v2, "ShoalBrightness"
@@ -549,12 +547,12 @@
 
     sput-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->sThread:Landroid/os/HandlerThread;
 
-    .line 59
+    .line 58
     sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->sThread:Landroid/os/HandlerThread;
 
     invoke-virtual {v1}, Landroid/os/HandlerThread;->start()V
 
-    .line 61
+    .line 60
     :cond_15
     new-instance v1, Landroid/os/Handler;
 
@@ -572,7 +570,7 @@
 
     return-object v1
 
-    .line 56
+    .line 55
     :catchall_22
     move-exception v1
 
@@ -589,7 +587,7 @@
 
     monitor-enter p0
 
-    .line 147
+    .line 146
     :try_start_1
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->binding:I
 
@@ -597,7 +595,7 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->binding:I
 
-    .line 148
+    .line 147
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->pendingRead:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_12
@@ -608,7 +606,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 149
+    .line 148
     :cond_12
     const/4 v0, 0x0
 
@@ -616,12 +614,12 @@
     :try_end_15
     .catchall {:try_start_1 .. :try_end_15} :catchall_17
 
-    .line 150
+    .line 149
     monitor-exit p0
 
     return-void
 
-    .line 146
+    .line 145
     :catchall_17
     move-exception v0
 
@@ -636,7 +634,7 @@
 .method static synthetic lambda$commit$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;F)V
     .registers 3
 
-    .line 301
+    .line 281
     const/4 v0, 0x1
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->apply(FZ)V
@@ -647,17 +645,17 @@
 .method private queueRead(I)V
     .registers 6
 
-    .line 161
+    .line 160
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->binding:I
 
-    .line 162
+    .line 161
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;
 
     invoke-direct {v1, p0, v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;II)V
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->pendingRead:Ljava/lang/Runnable;
 
-    .line 173
+    .line 172
     if-nez p1, :cond_13
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
@@ -668,7 +666,7 @@
 
     goto :goto_22
 
-    .line 174
+    .line 173
     :cond_13
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
@@ -688,7 +686,7 @@
     :goto_1f
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 175
+    .line 174
     :goto_22
     return-void
 .end method
@@ -696,7 +694,7 @@
 .method private readInfo(ZI)Z
     .registers 10
 
-    .line 248
+    .line 228
     const/4 v0, 0x0
 
     :try_start_1
@@ -708,7 +706,7 @@
 
     move-result-object v1
 
-    .line 249
+    .line 229
     if-eqz v1, :cond_14
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->getBrightnessInfo:Ljava/lang/reflect/Method;
@@ -724,13 +722,13 @@
     :cond_14
     const/4 v1, 0x0
 
-    .line 250
+    .line 230
     :goto_15
     if-nez v1, :cond_18
 
     return v0
 
-    .line 251
+    .line 231
     :cond_18
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fBrightness:Ljava/lang/reflect/Field;
 
@@ -738,7 +736,7 @@
 
     move-result v2
 
-    .line 252
+    .line 232
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fMinimum:Ljava/lang/reflect/Field;
 
     invoke-virtual {v3, v1}, Ljava/lang/reflect/Field;->getFloat(Ljava/lang/Object;)F
@@ -751,7 +749,7 @@
 
     move-result v4
 
-    .line 253
+    .line 233
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->fOverride:Ljava/lang/reflect/Field;
 
     const/4 v6, 0x1
@@ -773,7 +771,7 @@
     :cond_39
     move v1, v0
 
-    .line 254
+    .line 234
     :goto_3a
     cmpl-float v5, v4, v3
 
@@ -781,30 +779,30 @@
 
     return v0
 
-    .line 255
+    .line 235
     :cond_3f
     iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->minLinear:F
 
-    .line 256
+    .line 236
     iput v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->maxLinear:F
 
-    .line 257
+    .line 237
     iput-boolean v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->haveRange:Z
 
-    .line 258
+    .line 238
     if-eqz p1, :cond_59
 
-    .line 260
+    .line 240
     invoke-static {v2, v3, v4}, Lcom/android/settingslib/display/BrightnessUtils;->convertLinearToGammaFloat(FFF)I
 
     move-result p1
 
-    .line 261
+    .line 241
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->levelOfGamma(I)F
 
     move-result p1
 
-    .line 262
+    .line 242
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->main:Landroid/os/Handler;
 
     new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda2;
@@ -815,22 +813,22 @@
     :try_end_59
     .catchall {:try_start_1 .. :try_end_59} :catchall_5a
 
-    .line 272
+    .line 252
     :cond_59
     return v6
 
-    .line 273
+    .line 253
     :catchall_5a
     move-exception p1
 
-    .line 274
+    .line 254
     const-string p2, "ShoalQs"
 
     const-string v1, "brightness: read failed"
 
     invoke-static {p2, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 275
+    .line 255
     return v0
 .end method
 
@@ -839,7 +837,7 @@
 
     monitor-enter p0
 
-    .line 189
+    .line 188
     :try_start_1
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
 
@@ -849,13 +847,13 @@
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_a
 
-    .line 190
+    .line 189
     :cond_8
     monitor-exit p0
 
     return-void
 
-    .line 188
+    .line 187
     :catchall_a
     move-exception v0
 
@@ -868,130 +866,74 @@
 .end method
 
 .method private register()V
-    .registers 9
+    .registers 6
+
+    .line 192
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
 
     .line 194
-    const-string v0, "ShoalQs"
+    :try_start_5
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    :try_start_2
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
-
-    if-nez v1, :cond_26
+    if-nez v0, :cond_23
 
     .line 195
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$2;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$2;
 
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
+    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
 
-    invoke-direct {v1, p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;Landroid/os/Handler;)V
-
-    iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
-
-    .line 201
-    sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->SETTINGS:[Ljava/lang/String;
-
-    array-length v2, v1
-
-    const/4 v3, 0x0
-
-    move v4, v3
-
-    :goto_14
-    if-ge v4, v2, :cond_26
-
-    aget-object v5, v1, v4
-
-    .line 202
-    iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->resolver:Landroid/content/ContentResolver;
-
-    invoke-static {v5}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v5
-
-    iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
-
-    invoke-virtual {v6, v5, v3, v7}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
-    :try_end_23
-    .catchall {:try_start_2 .. :try_end_23} :catchall_27
-
-    .line 201
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_14
+    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
     .line 207
-    :cond_26
-    goto :goto_2d
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
 
-    .line 205
-    :catchall_27
-    move-exception v1
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
-    .line 206
-    const-string v2, "brightness: settings observer"
+    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda4;
 
-    .line 209
-    :goto_2d
-    :try_start_2d
+    invoke-direct {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda4;-><init>(Landroid/os/Handler;)V
+
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    if-nez v1, :cond_4b
+    const-wide/16 v3, 0x20
+
+    invoke-virtual {v0, v2, v3, v4, v1}, Landroid/hardware/display/DisplayManager;->registerDisplayListener(Ljava/util/concurrent/Executor;JLandroid/hardware/display/DisplayManager$DisplayListener;)V
+    :try_end_23
+    .catchall {:try_start_5 .. :try_end_23} :catchall_24
+
+    .line 212
+    :cond_23
+    goto :goto_2f
+
+    .line 209
+    :catchall_24
+    move-exception v0
 
     .line 210
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$3;
+    const-string v1, "ShoalQs"
 
-    invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
-
-    iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
-
-    .line 222
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
-
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
-
-    invoke-static {v2}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;
-
-    invoke-direct {v3, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;-><init>(Landroid/os/Handler;)V
-
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
-
-    const-wide/16 v4, 0x20
-
-    invoke-virtual {v1, v3, v4, v5, v2}, Landroid/hardware/display/DisplayManager;->registerDisplayListener(Ljava/util/concurrent/Executor;JLandroid/hardware/display/DisplayManager$DisplayListener;)V
-    :try_end_4b
-    .catchall {:try_start_2d .. :try_end_4b} :catchall_4c
-
-    .line 227
-    :cond_4b
-    goto :goto_55
-
-    .line 224
-    :catchall_4c
-    move-exception v1
-
-    .line 225
     const-string v2, "brightness: display listener"
 
-    invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 226
+    .line 211
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    .line 228
-    :goto_55
+    .line 213
+    :goto_2f
     return-void
 .end method
 
 .method private toLinear(F)F
     .registers 4
 
-    .line 389
+    .line 369
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->haveRange:Z
 
     if-nez v0, :cond_10
@@ -1010,7 +952,7 @@
 
     return p1
 
-    .line 390
+    .line 370
     :cond_10
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->linearOf(F)F
 
@@ -1020,75 +962,49 @@
 .end method
 
 .method private unregister()V
-    .registers 5
+    .registers 4
 
-    .line 232
-    const-string v0, "ShoalQs"
+    .line 216
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
-    :try_start_2
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->close()V
 
-    if-eqz v1, :cond_d
+    .line 218
+    :try_start_5
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->resolver:Landroid/content/ContentResolver;
+    if-eqz v0, :cond_10
 
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
 
-    invoke-virtual {v1, v2}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
-    :try_end_d
-    .catchall {:try_start_2 .. :try_end_d} :catchall_e
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    .line 235
-    :cond_d
-    goto :goto_14
+    invoke-virtual {v0, v1}, Landroid/hardware/display/DisplayManager;->unregisterDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;)V
+    :try_end_10
+    .catchall {:try_start_5 .. :try_end_10} :catchall_11
 
-    .line 233
-    :catchall_e
-    move-exception v1
+    .line 221
+    :cond_10
+    goto :goto_19
 
-    .line 234
-    const-string v2, "brightness: settings observer off"
+    .line 219
+    :catchall_11
+    move-exception v0
 
-    invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 220
+    const-string v1, "ShoalQs"
 
-    .line 236
-    :goto_14
-    const/4 v1, 0x0
+    const-string v2, "brightness: display listener off"
 
-    iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->observer:Landroid/database/ContentObserver;
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 238
-    :try_start_17
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
+    .line 222
+    :goto_19
+    const/4 v0, 0x0
 
-    if-eqz v2, :cond_22
+    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
 
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->dm:Landroid/hardware/display/DisplayManager;
-
-    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
-
-    invoke-virtual {v2, v3}, Landroid/hardware/display/DisplayManager;->unregisterDisplayListener(Landroid/hardware/display/DisplayManager$DisplayListener;)V
-    :try_end_22
-    .catchall {:try_start_17 .. :try_end_22} :catchall_23
-
-    .line 241
-    :cond_22
-    goto :goto_29
-
-    .line 239
-    :catchall_23
-    move-exception v2
-
-    .line 240
-    const-string v3, "brightness: display listener off"
-
-    invoke-static {v0, v3, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 242
-    :goto_29
-    iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->displayListener:Landroid/hardware/display/DisplayManager$DisplayListener;
-
-    .line 243
+    .line 223
     return-void
 .end method
 
@@ -1097,24 +1013,24 @@
 .method clearTemporary()V
     .registers 3
 
-    .line 290
+    .line 270
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
     if-eqz v0, :cond_e
 
-    .line 291
+    .line 271
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
     const/high16 v1, 0x7fc00000    # Float.NaN
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->preview(F)V
 
-    .line 292
+    .line 272
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
-    .line 294
+    .line 274
     :cond_e
     return-void
 .end method
@@ -1122,14 +1038,14 @@
 .method commit(FLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)V
     .registers 5
 
-    .line 298
+    .line 278
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->available:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 299
+    .line 279
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
@@ -1146,13 +1062,13 @@
 
     move-object p2, v0
 
-    .line 300
+    .line 280
     :goto_12
     const/4 p3, 0x0
 
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
-    .line 301
+    .line 281
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda1;
@@ -1161,17 +1077,17 @@
 
     invoke-virtual {p3, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 302
+    .line 282
     return-void
 .end method
 
 .method synthetic lambda$readInfo$0$com-android-systemui-samsung-quicksetting-shoal-ShoalBrightnessController(IFZ)V
     .registers 6
 
-    .line 263
+    .line 243
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Listener;
 
-    .line 264
+    .line 244
     if-eqz v0, :cond_16
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->binding:I
@@ -1180,32 +1096,32 @@
 
     goto :goto_16
 
-    .line 266
+    .line 246
     :cond_9
     :try_start_9
     invoke-interface {v0, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Listener;->onBrightness(FZ)V
     :try_end_c
     .catchall {:try_start_9 .. :try_end_c} :catchall_d
 
-    .line 269
+    .line 249
     goto :goto_15
 
-    .line 267
+    .line 247
     :catchall_d
     move-exception p1
 
-    .line 268
+    .line 248
     const-string p2, "ShoalQs"
 
     const-string p3, "brightness: listener"
 
     invoke-static {p2, p3, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 270
+    .line 250
     :goto_15
     return-void
 
-    .line 264
+    .line 244
     :cond_16
     :goto_16
     return-void
@@ -1214,7 +1130,7 @@
 .method levelOf(F)F
     .registers 4
 
-    .line 404
+    .line 384
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->haveRange:Z
 
     if-eqz v0, :cond_16
@@ -1225,7 +1141,7 @@
 
     goto :goto_16
 
-    .line 405
+    .line 385
     :cond_9
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->minLinear:F
 
@@ -1241,7 +1157,7 @@
 
     return p1
 
-    .line 404
+    .line 384
     :cond_16
     :goto_16
     const/high16 p1, 0x7fc00000    # Float.NaN
@@ -1252,7 +1168,7 @@
 .method linearOf(F)F
     .registers 5
 
-    .line 395
+    .line 375
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->haveRange:Z
 
     if-nez v0, :cond_7
@@ -1261,13 +1177,13 @@
 
     return p1
 
-    .line 396
+    .line 376
     :cond_7
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->minLinear:F
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->maxLinear:F
 
-    .line 397
+    .line 377
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->gammaOfLevel(F)I
 
     move-result p1
@@ -1284,12 +1200,12 @@
 
     move-result p1
 
-    .line 398
+    .line 378
     invoke-static {v0, v1, p1}, Lcom/android/settingslib/display/BrightnessUtils;->convertGammaToLinearFloat(FFI)F
 
     move-result p1
 
-    .line 399
+    .line 379
     cmpg-float v2, p1, v0
 
     if-gez v2, :cond_24
@@ -1310,7 +1226,7 @@
 
     monitor-enter p0
 
-    .line 154
+    .line 153
     :try_start_1
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->available:Z
     :try_end_3
@@ -1322,7 +1238,7 @@
 
     return-void
 
-    .line 155
+    .line 154
     :cond_7
     :try_start_7
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->pendingRead:Ljava/lang/Runnable;
@@ -1335,7 +1251,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 156
+    .line 155
     :cond_12
     const/4 v0, 0x0
 
@@ -1343,12 +1259,12 @@
     :try_end_16
     .catchall {:try_start_7 .. :try_end_16} :catchall_18
 
-    .line 157
+    .line 156
     monitor-exit p0
 
     return-void
 
-    .line 153
+    .line 152
     :catchall_18
     move-exception v0
 
@@ -1361,40 +1277,62 @@
 .end method
 
 .method refreshForUser()V
-    .registers 1
+    .registers 3
 
-    .line 142
+    .line 140
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->cancelReads()V
 
-    .line 143
+    .line 141
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
+
+    if-eqz v0, :cond_19
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->settings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
+
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->current()Z
+
+    move-result v0
+
+    if-nez v0, :cond_19
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
+
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;
+
+    invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 142
+    :cond_19
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->refresh()V
 
-    .line 144
+    .line 143
     return-void
 .end method
 
 .method release()V
     .registers 3
 
-    .line 178
+    .line 177
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Listener;
 
-    .line 179
+    .line 178
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->clearTemporary()V
 
-    .line 180
+    .line 179
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
 
     if-eqz v0, :cond_17
 
-    .line 181
+    .line 180
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
 
-    .line 182
+    .line 181
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda0;
@@ -1403,28 +1341,28 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 184
+    .line 183
     :cond_17
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->cancelReads()V
 
-    .line 185
+    .line 184
     return-void
 .end method
 
 .method setListener(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Listener;)V
     .registers 2
 
-    .line 125
+    .line 123
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Listener;
 
-    .line 126
+    .line 124
     return-void
 .end method
 
 .method setListening(Z)V
     .registers 3
 
-    .line 131
+    .line 129
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->available:Z
 
     if-eqz v0, :cond_26
@@ -1435,28 +1373,28 @@
 
     goto :goto_26
 
-    .line 132
+    .line 130
     :cond_9
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->listening:Z
 
-    .line 133
+    .line 131
     if-nez p1, :cond_13
 
-    .line 134
+    .line 132
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->cancelReads()V
 
-    .line 135
+    .line 133
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->clearTemporary()V
 
-    .line 137
+    .line 135
     :cond_13
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->bg:Landroid/os/Handler;
 
     if-eqz p1, :cond_1d
 
-    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda4;
+    new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;
 
-    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
+    invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;)V
 
     goto :goto_22
 
@@ -1468,10 +1406,10 @@
     :goto_22
     invoke-virtual {v0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 138
+    .line 136
     return-void
 
-    .line 131
+    .line 129
     :cond_26
     :goto_26
     return-void
@@ -1480,14 +1418,14 @@
 .method setTemporary(FLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)V
     .registers 5
 
-    .line 283
+    .line 263
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->available:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 284
+    .line 264
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
@@ -1499,12 +1437,12 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
-    .line 285
+    .line 265
     :cond_10
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->gesture:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$Gesture;->preview(F)V
 
-    .line 286
+    .line 266
     return-void
 .end method

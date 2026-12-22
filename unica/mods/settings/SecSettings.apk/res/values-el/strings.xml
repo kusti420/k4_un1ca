@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Ενημερώσεις K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Αυτή η επιλογή είναι ασταθής και μπορεί να προκαλέσει προβλήματα!</string>
     <string name="sec_ext_vulkan_title">Ενεργοποίηση Vulkan renderer</string>
+    <string name="sec_ext_kernel_err_battery">Φορτίστε την μπαταρία τουλάχιστον στο %d%% ή συνδέστε τον φορτιστή και δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</string>
 </resources>

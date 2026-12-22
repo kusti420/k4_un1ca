@@ -31,7 +31,7 @@
         }
     .end annotation
 
-    .line 112
+    .line 113
     invoke-interface {p3}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -56,7 +56,7 @@
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 113
+    .line 114
     invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v3
@@ -67,7 +67,7 @@
 
     move-result v4
 
-    .line 114
+    .line 115
     invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v5
@@ -80,7 +80,7 @@
 
     goto :goto_8
 
-    .line 115
+    .line 116
     :cond_2a
     invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
@@ -98,11 +98,11 @@
 
     return v2
 
-    .line 117
+    .line 118
     :cond_39
     invoke-virtual {p4, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 118
+    .line 119
     invoke-static {p0, p1, p2, v4}, Lcom/samsung/android/settings/extended/SelectionSave;->write(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Z
 
     move-result v1
@@ -111,7 +111,7 @@
 
     return v2
 
-    .line 121
+    .line 122
     :cond_43
     invoke-interface {p3}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
@@ -138,7 +138,7 @@
 
     move-result p4
 
-    .line 122
+    .line 123
     invoke-static {p0, p1, p4}, Lcom/samsung/android/settings/extended/SelectionSave;->read(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p4
@@ -352,9 +352,9 @@
 
     const/4 v1, 0x0
 
-    if-eqz p0, :cond_d4
+    if-eqz p0, :cond_dc
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_dc
 
     .line 55
     :try_start_8
@@ -362,7 +362,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_d4
+    if-nez v2, :cond_dc
 
     if-eqz p2, :cond_20
 
@@ -371,7 +371,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_d4
+    if-nez v2, :cond_dc
 
     const/16 v2, 0x2c
 
@@ -381,33 +381,48 @@
 
     if-ltz v2, :cond_20
 
-    goto/16 :goto_d4
+    goto/16 :goto_dc
 
     .line 57
     :cond_20
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v2
+    :try_end_24
+    .catchall {:try_start_8 .. :try_end_24} :catchall_d9
+
+    if-nez v2, :cond_28
+
+    monitor-exit v0
+
+    return v1
+
+    .line 58
+    :cond_28
+    :try_start_28
     new-instance v2, Ljava/util/LinkedHashMap;
 
     invoke-direct {v2}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 58
+    .line 59
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
-    :try_end_2a
-    .catchall {:try_start_8 .. :try_end_2a} :catchall_d1
+    :try_end_32
+    .catchall {:try_start_28 .. :try_end_32} :catchall_d9
 
-    .line 62
-    :try_start_2a
+    .line 63
+    :try_start_32
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v4
 
-    .line 63
+    .line 64
     invoke-virtual {v4}, Landroid/content/ContentResolver;->getUserId()I
 
     move-result v5
 
-    .line 66
+    .line 67
     invoke-static {p0}, Landroid/os/UserManager;->get(Landroid/content/Context;)Landroid/os/UserManager;
 
     move-result-object p0
@@ -422,14 +437,14 @@
 
     move v6, v1
 
-    :goto_3f
+    :goto_47
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v7
 
     const/4 v8, 0x1
 
-    if-eqz v7, :cond_71
+    if-eqz v7, :cond_79
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -437,12 +452,12 @@
 
     check-cast v7, Landroid/content/pm/UserInfo;
 
-    .line 67
+    .line 68
     iget v7, v7, Landroid/content/pm/UserInfo;->id:I
 
-    if-ltz v7, :cond_6f
+    if-ltz v7, :cond_77
 
-    .line 68
+    .line 69
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v9
@@ -450,32 +465,32 @@
     invoke-interface {v2, v9}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v9
-    :try_end_58
-    .catch Ljava/lang/RuntimeException; {:try_start_2a .. :try_end_58} :catch_cf
-    .catchall {:try_start_2a .. :try_end_58} :catchall_d1
+    :try_end_60
+    .catch Ljava/lang/RuntimeException; {:try_start_32 .. :try_end_60} :catch_d7
+    .catchall {:try_start_32 .. :try_end_60} :catchall_d9
 
-    if-eqz v9, :cond_5b
+    if-eqz v9, :cond_63
 
-    goto :goto_6f
+    goto :goto_77
 
-    :cond_5b
-    if-ne v7, v5, :cond_63
+    :cond_63
+    if-ne v7, v5, :cond_6b
 
-    if-eqz v6, :cond_61
+    if-eqz v6, :cond_69
 
-    .line 70
+    .line 71
     monitor-exit v0
 
     return v1
 
-    :cond_61
+    :cond_69
     move v6, v8
 
-    goto :goto_3f
+    goto :goto_47
 
-    .line 73
-    :cond_63
-    :try_start_63
+    .line 74
+    :cond_6b
+    :try_start_6b
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v8
@@ -485,117 +500,117 @@
     move-result-object v7
 
     invoke-interface {v2, v8, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_6e
-    .catch Ljava/lang/RuntimeException; {:try_start_63 .. :try_end_6e} :catch_cf
-    .catchall {:try_start_63 .. :try_end_6e} :catchall_d1
+    :try_end_76
+    .catch Ljava/lang/RuntimeException; {:try_start_6b .. :try_end_76} :catch_d7
+    .catchall {:try_start_6b .. :try_end_76} :catchall_d9
 
-    goto :goto_3f
+    goto :goto_47
 
-    .line 68
-    :cond_6f
-    :goto_6f
+    .line 69
+    :cond_77
+    :goto_77
     monitor-exit v0
 
     return v1
 
-    :cond_71
-    if-nez v6, :cond_75
-
-    .line 76
-    monitor-exit v0
-
-    return v1
+    :cond_79
+    if-nez v6, :cond_7d
 
     .line 77
-    :cond_75
-    :try_start_75
+    monitor-exit v0
+
+    return v1
+
+    .line 78
+    :cond_7d
+    :try_start_7d
     invoke-static {v4, p1, v5}, Lcom/samsung/android/settings/extended/SelectionSave;->read(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 78
+    .line 79
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
 
     invoke-interface {v2, v5, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_80
-    .catch Ljava/lang/RuntimeException; {:try_start_75 .. :try_end_80} :catch_cf
-    .catchall {:try_start_75 .. :try_end_80} :catchall_d1
+    :try_end_88
+    .catch Ljava/lang/RuntimeException; {:try_start_7d .. :try_end_88} :catch_d7
+    .catchall {:try_start_7d .. :try_end_88} :catchall_d9
 
-    if-nez p0, :cond_88
+    if-nez p0, :cond_90
 
-    if-eqz p2, :cond_86
+    if-eqz p2, :cond_8e
 
-    if-nez p3, :cond_88
+    if-nez p3, :cond_90
 
-    .line 79
-    :cond_86
+    .line 80
+    :cond_8e
     monitor-exit v0
 
     return v8
 
-    .line 81
-    :cond_88
-    :try_start_88
+    .line 82
+    :cond_90
+    :try_start_90
     invoke-static {p0}, Lcom/samsung/android/settings/extended/SelectionSave;->parse(Ljava/lang/String;)Ljava/util/Set;
 
     move-result-object p0
 
-    if-eqz p2, :cond_97
+    if-eqz p2, :cond_9f
 
-    if-eqz p3, :cond_94
-
-    .line 83
-    invoke-interface {p0, p2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-
-    goto :goto_97
+    if-eqz p3, :cond_9c
 
     .line 84
-    :cond_94
+    invoke-interface {p0, p2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_9f
+
+    .line 85
+    :cond_9c
     invoke-interface {p0, p2}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    .line 86
-    :cond_97
-    :goto_97
+    .line 87
+    :cond_9f
+    :goto_9f
     const-string p2, ","
 
     invoke-static {p2, p0}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
 
     move-result-object p0
-    :try_end_9d
-    .catch Ljava/lang/RuntimeException; {:try_start_88 .. :try_end_9d} :catch_cf
-    .catchall {:try_start_88 .. :try_end_9d} :catchall_d1
+    :try_end_a5
+    .catch Ljava/lang/RuntimeException; {:try_start_90 .. :try_end_a5} :catch_d7
+    .catchall {:try_start_90 .. :try_end_a5} :catchall_d9
 
-    .line 92
-    :try_start_9d
+    .line 93
+    :try_start_a5
     invoke-static {v4, p1, p0, v2, v3}, Lcom/samsung/android/settings/extended/SelectionSave;->commit(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/ArrayList;)Z
 
     move-result p2
-    :try_end_a1
-    .catch Ljava/lang/RuntimeException; {:try_start_9d .. :try_end_a1} :catch_a5
-    .catchall {:try_start_9d .. :try_end_a1} :catchall_d1
+    :try_end_a9
+    .catch Ljava/lang/RuntimeException; {:try_start_a5 .. :try_end_a9} :catch_ad
+    .catchall {:try_start_a5 .. :try_end_a9} :catchall_d9
 
-    if-eqz p2, :cond_a5
+    if-eqz p2, :cond_ad
 
     monitor-exit v0
 
     return v8
 
-    .line 97
-    :catch_a5
-    :cond_a5
-    :try_start_a5
+    .line 98
+    :catch_ad
+    :cond_ad
+    :try_start_ad
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
     move-result p2
 
     sub-int/2addr p2, v8
 
-    :goto_aa
-    if-ltz p2, :cond_cd
+    :goto_b2
+    if-ltz p2, :cond_d5
 
-    .line 98
+    .line 99
     invoke-virtual {v3, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object p3
@@ -605,11 +620,11 @@
     invoke-virtual {p3}, Ljava/lang/Integer;->intValue()I
 
     move-result v5
-    :try_end_b6
-    .catchall {:try_start_a5 .. :try_end_b6} :catchall_d1
+    :try_end_be
+    .catchall {:try_start_ad .. :try_end_be} :catchall_d9
 
-    .line 100
-    :try_start_b6
+    .line 101
+    :try_start_be
     invoke-static {v4, p1, v5}, Lcom/samsung/android/settings/extended/SelectionSave;->read(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v6
@@ -618,7 +633,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_ca
+    if-eqz v6, :cond_d2
 
     invoke-interface {v2, p3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -629,41 +644,41 @@
     invoke-static {v4, p1, p3, v5}, Lcom/samsung/android/settings/extended/SelectionSave;->write(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Z
 
     move-result p3
-    :try_end_ca
-    .catch Ljava/lang/RuntimeException; {:try_start_b6 .. :try_end_ca} :catch_ca
-    .catchall {:try_start_b6 .. :try_end_ca} :catchall_d1
+    :try_end_d2
+    .catch Ljava/lang/RuntimeException; {:try_start_be .. :try_end_d2} :catch_d2
+    .catchall {:try_start_be .. :try_end_d2} :catchall_d9
 
-    :catch_ca
-    :cond_ca
+    :catch_d2
+    :cond_d2
     add-int/lit8 p2, p2, -0x1
 
-    goto :goto_aa
+    goto :goto_b2
 
-    .line 107
-    :cond_cd
+    .line 108
+    :cond_d5
     monitor-exit v0
 
     return v1
 
-    .line 88
-    :catch_cf
+    .line 89
+    :catch_d7
     monitor-exit v0
 
     return v1
 
-    :catchall_d1
+    :catchall_d9
     move-exception p0
 
-    :try_start_d2
+    :try_start_da
     monitor-exit v0
-    :try_end_d3
-    .catchall {:try_start_d2 .. :try_end_d3} :catchall_d1
+    :try_end_db
+    .catchall {:try_start_da .. :try_end_db} :catchall_d9
 
     throw p0
 
     .line 56
-    :cond_d4
-    :goto_d4
+    :cond_dc
+    :goto_dc
     monitor-exit v0
 
     return v1

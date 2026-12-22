@@ -10,6 +10,7 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.transition.Fade;
 import android.transition.TransitionManager;
@@ -19,6 +20,7 @@ import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
@@ -33,7 +35,7 @@ import android.widget.TextView;
  * favourite star, name, header button (expand arrow / pin / options); the task's screenshot under it when expanded;
  * the options row in place of the header after a long press: app info, split screen (dockable tasks; tap = with the
  * newest other app, drag onto another card = with that one), force stop, done. Tap opens the task, a sideways swipe
- * removes it (ItemTouchHelper), a long press on the icon makes it a favourite or not.
+ * (or the accessibility dismiss action) removes it (ItemTouchHelper), a long press on the icon makes it a favourite or not.
  */
 final class SlimCardView extends LinearLayout {
     interface Host {
@@ -140,10 +142,12 @@ final class SlimCardView extends LinearLayout {
         bindHeader();
         mName.setTextColor(mContentColor);    // card.xml @id/app_name sets no size: the theme's
         mName.setTypeface(Typeface.create(mName.getTypeface(), Typeface.BOLD));    // ExpandableCardAdapter.java:181
-        mName.setMaxLines(2);
         mName.setEllipsize(TextUtils.TruncateAt.END);
         mName.setGravity(Gravity.CENTER_VERTICAL);
         mName.setPadding(dp(3), dp(3), dp(3), dp(3));
+        mName.setIncludeFontPadding(false);    // n lines are then n line heights
+        mName.setMaxLines(SlimLogic.titleLines(dp(SlimLogic.CARD_HEIGHT_DP),
+                mName.getPaddingTop() + mName.getPaddingBottom(), mName.getLineHeight()));
         mHeader.addView(mName, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
         mButton = new ImageView(c);
         mButton.setPadding(dp(5), dp(5), dp(5), dp(5));
@@ -203,7 +207,7 @@ final class SlimCardView extends LinearLayout {
     private void bindHeader() {
         setContentDescription(item.label);
         mIcon.setImageDrawable(item.icon);
-        mIcon.setContentDescription(SlimText.get(getContext(), "%s. Touch and hold to add to or remove from favourites").replace("%s", String.valueOf(item.label)));
+        mIcon.setContentDescription(SlimText.get(getContext(), "%s. Touch and hold to add to or remove from favorites").replace("%s", String.valueOf(item.label)));
         mName.setText(item.label);
     }
 
@@ -397,6 +401,18 @@ final class SlimCardView extends LinearLayout {
      */
     private void addSplitOption() {
         final ImageView b = option(SlimRes.SPLIT, SlimText.get(getContext(), "Split screen. Tap, or drag onto another app"));
+        // TalkBack, Switch Access and the keyboard click; a finger's tap arrives here through performClick().
+        b.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    hideOptions(true);
+                    mHost.split(SlimCardView.this);
+                } catch (Throwable t) {
+                    mHost.fail(t);
+                }
+            }
+        });
         b.setOnTouchListener(new OnTouchListener() {
             private float mStartY;
 
@@ -415,9 +431,12 @@ final class SlimCardView extends LinearLayout {
                         case MotionEvent.ACTION_UP: {
                             float dy = ev.getRawY() - mStartY;
                             settle();
-                            hideOptions(true);
-                            if (SlimLogic.splitDragIsTap(dy, getHeight())) mHost.split(SlimCardView.this);
-                            else mHost.splitDrop(SlimCardView.this, ev.getRawY());
+                            if (SlimLogic.splitDragIsTap(dy, getHeight())) {
+                                v.performClick();
+                            } else {
+                                hideOptions(true);
+                                mHost.splitDrop(SlimCardView.this, ev.getRawY());
+                            }
                             return true;
                         }
                         case MotionEvent.ACTION_CANCEL:
@@ -521,6 +540,29 @@ final class SlimCardView extends LinearLayout {
                 releaseTracker();
                 animate().translationX(0).alpha(1f).setDuration(150).setListener(null).start();
             }
+            return true;
+        } catch (Throwable t) {
+            mHost.fail(t);
+            return false;
+        }
+    }
+
+    // --- the swipe for TalkBack and Switch Access ----------------------------------------------------------------------
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        if (mLeaving) return;
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_DISMISS);
+        info.setDismissable(true);
+    }
+
+    @Override
+    public boolean performAccessibilityAction(int action, Bundle arguments) {
+        if (action != AccessibilityNodeInfo.ACTION_DISMISS) return super.performAccessibilityAction(action, arguments);
+        if (mLeaving) return false;
+        try {
+            leave(getWidth());    // the same way out as a swipe: Host.dismissed() owns the removal
             return true;
         } catch (Throwable t) {
             mHost.fail(t);

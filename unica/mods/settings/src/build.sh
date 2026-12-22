@@ -3,7 +3,7 @@
 # javac (JDK 17) against stubs/ (exact signatures of the One UI 9 SecSettings build) + the SDK android.jar, then d8 and
 # baksmali. Only classes of the SHIP packages are emitted (com/samsung/android/settings/display/gpudriver/,
 # com/samsung/android/settings/extended/integrity/,
-# com/samsung/android/settings/extended/kernel/); the stubs are never shipped. A stub must never live in a SHIP
+# com/samsung/android/settings/extended/kernel/, and the updater's InstallPower); the stubs are never shipped. A stub must never live in a SHIP
 # package (it would overwrite the real class there).
 #   AOSP=~/git/android ./build.sh
 set -e
@@ -14,11 +14,13 @@ ANDROID_JAR=${ANDROID_JAR:-$AOSP/prebuilts/sdk/36/public/android.jar}
 D8=${D8:-$AOSP/out/host/linux-x86/bin/d8}
 APKTOOL=${APKTOOL:-$(dirname "$0")/../../../../out/tools/bin/apktool.jar}
 OUT=../SecSettings.apk/smali_classes3
-SHIP="com/samsung/android/settings/display/gpudriver com/samsung/android/settings/extended/integrity com/samsung/android/settings/extended/kernel"
+# the in-ROM updater's battery rule, one source for both apps
+POWER=../../../../target/a52sxq/patches/ota_updater/src/com/android/systemupdater/InstallPower.java
+SHIP="com/samsung/android/settings/display/gpudriver com/samsung/android/settings/extended/integrity com/samsung/android/settings/extended/kernel com/android/systemupdater"
 for f in "$JDK/bin/javac" "$ANDROID_JAR" "$D8" "$APKTOOL"; do [ -e "$f" ] || { echo "missing: $f" >&2; exit 1; }; done
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 "$JDK/bin/javac" --release 11 -nowarn -encoding UTF-8 -cp "$ANDROID_JAR" \
-    -d "$T/classes" $(find stubs com -name "*.java")
+    -d "$T/classes" $(find stubs com -name "*.java") "$POWER"
 mkdir -p "$T/ship"
 for p in $SHIP; do
     [ -z "$(find stubs -path "stubs/$p/*" -name "*.java")" ] || { echo "stub in shipped package $p" >&2; exit 1; }

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 328
+    .line 336
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session$1;->this$1:Lcom/android/systemui/k4/K4Watch$Session;
 
     invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -45,7 +45,7 @@
 .method public onChange(Z)V
     .registers 2
 
-    .line 330
+    .line 338
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session$1;->this$1:Lcom/android/systemui/k4/K4Watch$Session;
 
     invoke-virtual {p1}, Lcom/android/systemui/k4/K4Watch$Session;->ready()Z
@@ -62,7 +62,7 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/k4/K4Watch$Session;->modes()V
 
-    .line 331
+    .line 339
     :cond_12
     return-void
 .end method

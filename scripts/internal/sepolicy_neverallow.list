@@ -1,0 +1,32 @@
+# Our allow rules that break a platform neverallow and are kept, one per line: "<rule as compiled> ; <reason>".
+# Checked by check_sepolicy.sh. Fix or narrow a rule before adding it here.
+(allow abyss_net netd_service (service_manager (find))) ; recovery network helper asks netd to set the network up
+(allow init init_exec (file (read getattr map execute open execute_no_trans))) ; prophide: init_props runs as init and may re-execute itself (needs a phone run)
+(allow init init_exec (file (read getattr map execute open entrypoint execute_no_trans))) ; prophide: init_props runs as init and may re-execute itself (needs a phone run)
+(allow vbmeta_props init (process (transition))) ; prophide: init_props must run in the init domain to write read-only properties
+(allow gpudrv vendor_file (file (read open getattr mounton))) ; selected GPU driver: bind mount over the vendor Vulkan feature file
+(allow gpudrv vendor_firmware_file (file (read open getattr setattr unlink rename relabelto mounton))) ; selected GPU driver: its SQE firmware carries the vendor label and is bind mounted
+(allow hal_wifi_supplicant_server abyssd (unix_dgram_socket (sendto))) ; Abyss Wi-Fi: replies on the wpa_supplicant control socket
+(allow abyssd hal_wifi_supplicant_server (unix_dgram_socket (sendto))) ; Abyss Wi-Fi: drives wpa_supplicant over its control socket
+(allow gpudrv same_process_hal_file (dir (read write open getattr setattr search add_name remove_name rmdir rename reparent relabelto mounton))) ; selected GPU driver: its libraries carry the loader label and are bind mounted over /vendor
+(allow gpudrv same_process_hal_file (file (read open getattr setattr unlink rename relabelto mounton))) ; selected GPU driver: its libraries carry the loader label and are bind mounted over /vendor
+(allow gpudrv vendor_configs_file (file (read open getattr mounton))) ; selected GPU driver: bind mount over a vendor config file
+(allow gpudrv vendor_firmware_file (dir (read write open getattr setattr search add_name remove_name rmdir rename reparent relabelto))) ; selected GPU driver: its SQE firmware carries the vendor label and is bind mounted
+(allow priv_app cache_recovery_file (file (ioctl read write create getattr setattr lock append link unlink rename open))) ; SystemUpdater publishes openrecoveryscript with Files.createLink (link)
+(allow kernel_check proc_kallsyms (file (read getattr open))) ; feature detection looks up symbols, nothing else names them
+(allow gpudrv self (capability (chown dac_read_search fowner sys_admin))) ; sys_admin mounts the driver; dac_read_search reads system_app mode 0600 files in incoming/
+(allow kbhealth self (capability (dac_read_search))) ; reads root-manager keybox files whatever their owner bits (needs a phone run)
+(allow mp_leveldb_cleanup self (capability (dac_override))) ; unlinks stale files in app-uid owned MediaProvider directories
+(allow kernel_check sysfs (file (read getattr open))) ; probed /sys nodes carry the generic sysfs label
+(allow kernel_check proc (file (read getattr open))) ; probed /proc nodes carry the generic proc label
+(allow k4_reset_reason proc (file (read getattr open))) ; /proc/reset_reason (Samsung 5.4) has the generic proc label
+# Stock rules that violate only because of a type we put into an attribute: "<rule> @<id of the neverallow>", printed by the check.
+(allow crosvm_domain vfio_device (chr_file (ioctl read write getattr lock append map open watch watch_reads))) @5843a688b56b ; 30.0 mapping puts vfio_device under device_30_0; no virtual machines on this phone
+(allow domain vendor_configs_file_30_0 (file (map))) @fcb93ae13efe ; 30.0 mapping puts vendor_apex_metadata_file under vendor_configs_file_30_0: read only, no virtual machines on this phone
+(allow domain vendor_configs_file_30_0 (file (map))) @770f1d65a70e ; 30.0 mapping puts vendor_apex_metadata_file under vendor_configs_file_30_0: read only, no virtual machines on this phone
+(allow domain vendor_configs_file_30_0 (file (read getattr map open))) @fcb93ae13efe ; 30.0 mapping puts vendor_apex_metadata_file under vendor_configs_file_30_0: read only, no virtual machines on this phone
+(allow domain vendor_configs_file_30_0 (file (read getattr map open))) @770f1d65a70e ; 30.0 mapping puts vendor_apex_metadata_file under vendor_configs_file_30_0: read only, no virtual machines on this phone
+(allow fs_type self (filesystem (associate))) @e4285e8ce494 ; 30.0 mapping puts bootanim_oem_file under oemfs_30_0, a file system type in the vendor policy: association with itself only
+(allow hal_proca_default oemfs_30_0 (file (ioctl read getattr lock map open watch watch_reads))) @ee7bd24d1949 ; 30.0 mapping puts bootanim_oem_file under oemfs_30_0: read only
+(allow hal_proca_default oemfs_30_0 (file (ioctl read getattr lock map open watch watch_reads))) @0db38ca5e6b8 ; 30.0 mapping puts bootanim_oem_file under oemfs_30_0: read only
+(allow update_engine vendor_boot_ota_file (file (ioctl read getattr lock map open watch watch_reads))) @f3869f6c28bf ; 30.0 mapping puts vendor_boot_ota_file under vendor_file_30_0: read only

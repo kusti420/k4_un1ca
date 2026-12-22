@@ -58,7 +58,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     static final float OVERLAP = 6.5f;
     /** Glyph in a circle (CIRCLE_ICON) and in a wide tile (WIDE_ICON). */
     static final float ICON = 20f;
-    static final float WIDE_HEIGHT = 52f;
+    static final float WIDE_HEIGHT = ShoalFit.WIDE;
     static final float WIDE_RADIUS = 22f;
     static final float WIDE_PADDING = 14f;
     static final float WIDE_ICON_TARGET = 36f;
@@ -68,7 +68,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     static final float WIDE_SUBTITLE_SIZE = 12f;        // sp, Normal, 80 % of the content colour
     static final float WIDE_SUBTITLE_LINE_HEIGHT = 14f; // sp
     /** Vertical space between the wide tiles and the honeycomb (and below the brightness slider). */
-    static final float SECTION_GAP = 12f;
+    static final float SECTION_GAP = ShoalFit.SECTION_GAP;
     /** Junction tile: a JUNCTION circle in a scoop JUNCTION_MOAT wider all round, glyph JUNCTION_ICON. */
     static final float JUNCTION = 40f;
     static final float JUNCTION_MOAT = 3f;
@@ -128,10 +128,6 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
      * the split slide for any gesture that goes down in a slidable rect.
      */
     private static final String PAGER_AREA_PREFIX = "ShoalPager";
-    /** IchthysOS PaginatedGridLayout Dimensions.ShoalFooterHeight: the dots + edit row under the pages. */
-    static final float FOOTER_HEIGHT = 36f;
-    /** The edit button in the footer (compact, as the Shoal EditModeButton). */
-    private static final float FOOTER_EDIT = 32f;
 
     // == CHROME ==
     /** Every Shoal colour role (ShoalTheme: IchthysOS ichthys_* tokens on One UI's palette, ShoalContrast guards). */
@@ -149,7 +145,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     boolean night;
     /** QuickSettingsScene.kt:437-541: the fixed header, the scrolling tiles, then the dock and the footer actions. */
     private final LinearLayout column;
-    private final View footerActions;
+    private final ShoalHeader.Footer footerActions;
     private final ShoalHeader header;
     /** ShoalMediaDock.kt:159 TopGap. */
     private static final float DOCK_TOP_GAP = 8f;
@@ -171,7 +167,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
      * Brightness block to the tiles: qs_brightness_margin_top 8 (its bottom padding, QuickSettingsContent.kt:94-97) +
      * QuickSettingsContent.kt:177 spacedBy overlay_qs_layout_vertical_padding 4 (shade_dimens.xml:56).
      */
-    private static final float BRIGHTNESS_TO_TILES = 8f + 4f;
+    private static final float BRIGHTNESS_TO_TILES = ShoalFit.TILES_GAP;
     // == /CHROME ==
 
     private final QSHost host;
@@ -184,10 +180,9 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private final ShoalBrightnessSlider brightness;
     /**
      * The tiles: one ShoalGrid per page (ShoalPages.split), side by side in the pager. Page 0 holds the pills. With
-     * one page the edit cell is that page's last circle; with more, the footer shows the dots and a small edit button.
+     * one page the edit cell is that page's last circle; with more, the footer row has the dots and an edit button.
      */
     private final ShoalPager pager;
-    private final FrameLayout footer;
     private final ShoalPageDots dots;
     private final ShoalEditButton editCell, footerEdit;
     /** Settings.System qs_footer_show_edit as last read (ShoalEditor.available), at every rebuild. */
@@ -267,30 +262,22 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         blp.bottomMargin = px(BRIGHTNESS_TO_TILES);
         sheet.addView(brightness, blp);
         brightness.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
-        // the tiles: the pager (pages of ShoalGrid), then the footer row (page dots, edit) while there are pages
+        // the tiles: the pager (pages of ShoalGrid), with page dots and Edit in the footer row while there are pages
         pager = new ShoalPager(context);
         sheet.addView(pager, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         pager.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
-        footer = new FrameLayout(context);
         dots = new ShoalPageDots(context);
         dots.setOnClickListener(v -> pager.setPage((pager.currentPage() + 1) % Math.max(1, pager.pageCount()), true));
         dots.pageTo = p -> pager.setPage(p, true);
-        footer.addView(dots, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
-                FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
         editorAvailable = ShoalEditor.available(context);
         editCell = new ShoalEditButton(context, this);
         footerEdit = new ShoalEditButton(context, this);
         // == GRID ==
-        footerEdit.compact = true;          // EditModeButton(compact = true) in the pager row
+        footerEdit.compact = true;          // EditModeButton(compact = true) in the footer row
         footerEdit.restyle();
         // == /GRID ==
-        footer.addView(footerEdit, new FrameLayout.LayoutParams(px(FOOTER_EDIT), px(FOOTER_EDIT),
-                Gravity.END | Gravity.CENTER_VERTICAL));
         footerEdit.setVisibility(editorAvailable ? VISIBLE : GONE);
-        // PaginatedGridLayout.kt:166-226: the FooterBar follows the pager directly, no spacing
-        sheet.addView(footer, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(FOOTER_HEIGHT)));
-        footer.setVisibility(GONE);
         pager.setListener((position, page) -> {
             dots.setPosition(position);
             syncNotesIndicator();       // == NOTES ==
@@ -318,8 +305,6 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         notesIndicator = ni;
         if (notesHost != null) {
             column.addView(notesHost, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-            column.addView(notesIndicator, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                    ShoalNotesHost.Indicator.heightPx(density)));
             notesHost.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
         } else {
             column.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -335,11 +320,20 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         mlp.leftMargin = mlp.rightMargin = inSheet;
         column.addView(mediaDock, mlp);
         // --- end media dock
-        // the footer actions (ShoalHeader.createFooter: FooterActions.kt Settings, Power), null = failed: none
-        footerActions = ShoalHeader.createFooter(context, this, inSheet);
-        if (footerActions != null) {
-            column.addView(footerActions, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        // the footer row (ShoalHeader.Footer): Edit, the page dots or the notes indicator, Settings and Power. It is fixed
+        // chrome: inside the scroll a page taller than the room cut the Edit circle, and a row of its own cost the tiles
+        // room that is needed while music plays.
+        footerActions = ShoalHeader.createFooter(context, this, inSheet, footerEdit, dots, notesIndicator);
+        column.addView(footerActions, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        // the sizes of the scrolling part follow the room it has (ShoalFit); a layout pass may not ask for another one
+        column.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol || b - t != ob - ot) post(() -> guarded(this::syncFit));
+        });
+        for (View v : new View[] {header, footerActions}) {
+            if (v != null) v.addOnLayoutChangeListener((w, l, t, r, b, ol, ot, or, ob) -> {
+                if (b - t != ob - ot) post(() -> guarded(this::syncFit));
+            });
         }
         column.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
         sheet.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
@@ -410,7 +404,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         // == /COLORS ==
         brightness.restyle();
         if (header != null) header.restyle();
-        if (footerActions instanceof ShoalHeader.Footer) ((ShoalHeader.Footer) footerActions).restyle();
+        footerActions.restyle();
         if (dots != null) {
             dots.setColors(theme.dotActive, theme.dotInactive);
             editCell.restyle();
@@ -776,7 +770,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         tiles.clear();
         for (int i = 0; i < pager.getChildCount(); i++) ((ViewGroup) pager.getChildAt(i)).removeAllViews();
         pager.removeAllViews();
-        footer.setVisibility(GONE);
+        settleFit();
         adapter.collapsibleAreas.remove(AREA_KEY);
         clearTileAreas();
         areaSet = false;
@@ -845,6 +839,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
         @Override public void run() {
             if (!started) return;
+            guarded(ShoalPanelView.this::bindUser);
             onTilesChanged();
             ShoalCollapsedRow row = ShoalCollapsed.rowForMotion();
             if (row != null && ShoalQs.livePanel == ShoalPanelView.this) row.onTilesChanged();
@@ -1020,17 +1015,151 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     // == GRID ==
     /**
+     * The one owner of the page controls in the footer row. One page has the Edit cell in its grid, so the row then
+     * holds only the notes indicator; on the notes page the Edit button fades out with the tiles.
+     */
+    private void syncPageControls() {
+        int pages = pager.getChildCount();
+        boolean notes = notesOn();
+        float away = notes ? notesHost.fraction() : 0f;
+        dots.setVisibility(pages > 1 && !notes ? VISIBLE : GONE);
+        if (notesIndicator != null) notesIndicator.setVisibility(notes ? VISIBLE : GONE);
+        footerEdit.setVisibility(pages <= 1 || !editorAvailable ? GONE : away >= 1f ? INVISIBLE : VISIBLE);
+        footerEdit.setAlpha(1f - away);
+    }
+
+    // == FIT ==
+    /**
+     * The heights of everything between the header and the footer row (ShoalFit). syncFit is the only one to choose the
+     * step and applyFit the only one to hand it out. It is chosen again on events: the room or the header changed, the
+     * tiles were laid out on pages, the slider was placed, the dock took or gave back its place. With the panel open
+     * the sizes move as long as the dock does; before it shows they are simply set.
+     */
+    private int fitStep = ShoalFit.NORMAL;
+    private ShoalFit fit;
+    private android.animation.ValueAnimator fitAnim;
+    /** A finger is on the panel: nothing may move under it, so a new step waits until it is up. */
+    private boolean fingerDown, fitWaits;
+
+    void syncFit() {
+        int height = column.getHeight() - column.getPaddingTop() - column.getPaddingBottom()
+                - (header != null ? header.getHeight() : 0) - footerActions.getHeight();
+        int width = scroll.getWidth() - sheet.getPaddingLeft() - sheet.getPaddingRight();
+        if (height <= 0 || width <= 0 || footerActions.getHeight() <= 0) return;     // the layout listeners come back
+        if (fingerDown) {
+            fitWaits = true;
+            return;
+        }
+        ShoalFit.Room room = new ShoalFit.Room();
+        room.height = height;
+        room.sliderShown = brightness.getVisibility() != GONE;
+        room.sliderLabel = px(ShoalBrightnessSlider.ROW_HEIGHT);
+        room.sliderEdge = sliderEdge();
+        room.dockShown = mediaDock.takesRoom();
+        room.dockGap = px(DOCK_TOP_GAP);
+        room.pages = new int[pager.getChildCount()][];
+        for (int i = 0; i < room.pages.length; i++) room.pages[i] = ((ShoalGrid) pager.getChildAt(i)).fitPage(width);
+        room.textFitsSmallTile = ShoalTileView.textFits(getContext(), ShoalFit.of(ShoalFit.SMALL_TILES, density).wide);
+        int step = ShoalFit.choose(room, density);
+        if (step == fitStep && fit != null) return;
+        Log.i(ShoalQs.TAG, "fit: step=" + step + " room=" + height + " dock=" + room.dockShown);
+        fitStep = step;
+        ShoalFit from = fit, to = ShoalFit.of(step, density);
+        cancelFit();
+        if (from == null || !onScreen()) {
+            applyFit(to);
+            return;
+        }
+        android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(ShoalMediaDock.APPEAR_MS);
+        a.setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f));
+        a.addUpdateListener(v -> guarded(() -> {
+            if (fitAnim == v) applyFit(ShoalFit.between(from, to, (Float) v.getAnimatedValue()));
+        }));
+        fitAnim = a;
+        a.start();
+    }
+
+    /** Anything of the panel shows: a change of size is a movement then. */
+    boolean onScreen() {
+        return listening && isShown() && contentAlphaNow() > 0f;
+    }
+
+    private void cancelFit() {
+        android.animation.ValueAnimator a = fitAnim;
+        fitAnim = null;
+        if (a != null) a.cancel();
+    }
+
+    /** Stopped on the way to a step: be there, since syncFit takes the chosen step for the one that shows. */
+    private void settleFit() {
+        if (fitAnim == null) return;
+        cancelFit();
+        applyFit(ShoalFit.of(fitStep, density));
+    }
+
+    private void applyFit(ShoalFit f) {
+        fit = f;
+        brightness.setFit(f.labelGap, f.slider);
+        applySliderMargins();
+        for (int i = 0; i < pager.getChildCount(); i++) ((ShoalGrid) pager.getChildAt(i)).setFit(f);
+        mediaDock.setFull(f.dock);
+    }
+
+    /** The slider's gap on its far side from the tiles: under the header, or above the bottom of the scrolling part. */
+    private int sliderEdge() {
+        return px(header != null || sliderBelow() ? HEADER_TO_BRIGHTNESS : BRIGHTNESS_TO_TILES);
+    }
+
+    private boolean sliderBelow() {
+        return sheet.indexOfChild(brightness) > sheet.indexOfChild(pager);
+    }
+
+    private void applySliderMargins() {
+        ViewGroup.LayoutParams lp = brightness.getLayoutParams();
+        if (!(lp instanceof LinearLayout.LayoutParams)) return;
+        LinearLayout.LayoutParams l = (LinearLayout.LayoutParams) lp;
+        int tiles = fit != null ? fit.tilesGap : px(BRIGHTNESS_TO_TILES), edge = sliderEdge();
+        int top = sliderBelow() ? tiles : edge, bottom = sliderBelow() ? edge : tiles;
+        if (l.topMargin == top && l.bottomMargin == bottom) return;
+        l.topMargin = top;
+        l.bottomMargin = bottom;
+        brightness.setLayoutParams(l);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        int action = e.getActionMasked();
+        if (action == android.view.MotionEvent.ACTION_DOWN) fingerDown = true;
+        try {
+            return super.dispatchTouchEvent(e);
+        } finally {
+            if (action == android.view.MotionEvent.ACTION_UP || action == android.view.MotionEvent.ACTION_CANCEL) fingerUp();
+        }
+    }
+
+    private void fingerUp() {
+        fingerDown = false;
+        if (!fitWaits) return;
+        fitWaits = false;
+        post(() -> guarded(this::syncFit));
+    }
+    // == /FIT ==
+
+    /**
      * Puts the tile views on pages (ShoalJunctions.arrange: up to 10 big tiles, the junction tiles of their junctions
      * and 17 circles a page), one ShoalGrid per page, reusing the page grids. With a single page the edit button is the
      * honeycomb's next free cell (IchthysOS PaginatedGridLayout.kt:129-141 editInGrid, ShoalTileGrid.kt:238-263); with
-     * more the footer shows the page dots and the compact edit button. Returns the page count.
+     * more the footer row has the page dots and an edit button. Returns the page count.
      */
     private int layoutPages(ArrayList<ShoalTileView> views, java.util.List<ShoalJunctions.Page> arrangement) {
         int pages = arrangement.size();
         for (int i = 0; i < pager.getChildCount(); i++) ((ViewGroup) pager.getChildAt(i)).removeAllViews();
         while (pager.getChildCount() > pages) pager.removeViewAt(pager.getChildCount() - 1);
         while (pager.getChildCount() < pages) {
-            pager.addView(new ShoalGrid(getContext()), new ViewGroup.LayoutParams(
+            ShoalGrid added = new ShoalGrid(getContext());
+            if (fit != null) added.setFit(fit);
+            pager.addView(added, new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         for (int p = 0; p < pages; p++) {
@@ -1043,24 +1172,24 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         }
         // == EDITOR == both Edit entries follow qs_footer_show_edit (EditModeButton.kt:97-99, :390)
         editorAvailable = ShoalEditor.available(getContext());
-        footerEdit.setVisibility(editorAvailable ? VISIBLE : GONE);
         // == /EDITOR ==
         if (pages == 1 && editorAvailable) ((ShoalGrid) pager.getChildAt(0)).addView(editCell);
         // == /GRID ==
         dots.setCount(pages);
-        footer.setVisibility(pages > 1 ? VISIBLE : GONE);
+        syncPageControls();
         // == NOTES ==
-        dots.setVisibility(notesOn() ? GONE : VISIBLE);
         syncNotesIndicator();
         // == /NOTES ==
         pager.setPage(pager.currentPage(), false);          // clamped to the new count
         if (pages <= 1) clearPagerAreas();
+        syncFit();
         return pages;
     }
 
     private void setListening(boolean on) {
         if (listening == on) return;
         listening = on;
+        if (!on) fingerUp();            // a closed panel gets no more events for the touch that closed it
         // == EDITOR == the Edit button's first-run tooltip (ShoalEditTooltip)
         try {
             if (editorAvailable) ShoalEditTooltip.panelListening(this, on, editCell, footerEdit);
@@ -1227,10 +1356,8 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         float footerY = (1f - Math.min(ShoalMotion.travel(e), ShoalMotion.travel(s))) * px(18f);
         mediaDock.setAlpha(content);
         mediaDock.setTranslationY(footerY);
-        if (footerActions != null) {
-            footerActions.setAlpha(content);
-            footerActions.setTranslationY(footerY);
-        }
+        footerActions.setAlpha(content);
+        footerActions.setTranslationY(footerY);
         // == EDITOR ==
         if (editor != null) editor.setAlpha(content);
         // == /EDITOR ==
@@ -1314,8 +1441,6 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
             float y = scroll.getTranslationY();
             if (notesPage.getAlpha() != content) notesPage.setAlpha(content);
             if (notesPage.getTranslationY() != y) notesPage.setTranslationY(y);
-            if (notesIndicator.getAlpha() != content) notesIndicator.setAlpha(content);
-            if (notesIndicator.getTranslationY() != y) notesIndicator.setTranslationY(y);
         }
         if (notesHost != null) {
             if (!open && notesHost.fraction() > 0f) notesHost.showNotes(false, false);
@@ -1380,7 +1505,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         float content = contentAlphaNow();
         if (header != null) header.setAlpha(headerAlphaNow() * k);
         mediaDock.setAlpha(content * k);
-        if (footerActions != null) footerActions.setAlpha(content * k);
+        footerActions.setAlpha(content * k);
     }
 
     /** The content's alpha as last applied (the brightness slider takes no touches below 0.5). */
@@ -1404,7 +1529,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private final ShoalNotesPage notesPage;
     private final ShoalNotesHost.Indicator notesIndicator;
     private boolean appliedOpen;
-    private android.database.ContentObserver notesPrefObserver;
+    private ShoalUser.Watch notesPrefWatch;
     private boolean notesPref = true;
 
     /** crDroid "Notes page" (Settings.System qs_notes_page, default on; IchthysOS reads it live). */
@@ -1414,34 +1539,27 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     private void readNotesPref() {
         try {
-            notesPref = android.provider.Settings.System.getInt(getContext().getContentResolver(),
-                    ShoalNotesPage.PREF_PAGE, 1) != 0;
+            notesPref = ShoalUser.systemInt(getContext(), ShoalNotesPage.PREF_PAGE, 1) != 0;
         } catch (Throwable t) {
             notesPref = true;
         }
         if (notesHost == null) return;
         if (!notesPref && notesHost.fraction() > 0f) notesHost.showNotes(false, false);
-        notesIndicator.setVisibility(notesPref ? VISIBLE : GONE);
-        dots.setVisibility(notesPref ? GONE : VISIBLE);
+        syncPageControls();
         if (notesPage != null) notesPage.setListening(listening && notesPref);
         syncNotesIndicator();
     }
 
     private void watchNotesPref(boolean on) {
         try {
-            if (on && notesPrefObserver == null) {
-                notesPrefObserver = new android.database.ContentObserver(main) {
-                    @Override
-                    public void onChange(boolean self) {
-                        guarded(ShoalPanelView.this::readNotesPref);
-                    }
-                };
-                getContext().getContentResolver().registerContentObserver(
-                        android.provider.Settings.System.getUriFor(ShoalNotesPage.PREF_PAGE), false, notesPrefObserver);
+            if (on && notesPrefWatch == null) {
+                notesPrefWatch = new ShoalUser.Watch(getContext(), main, () -> guarded(this::readNotesPref),
+                        ShoalUser.NONE, new String[]{ShoalNotesPage.PREF_PAGE});
+                notesPrefWatch.bind();
                 readNotesPref();
-            } else if (!on && notesPrefObserver != null) {
-                getContext().getContentResolver().unregisterContentObserver(notesPrefObserver);
-                notesPrefObserver = null;
+            } else if (!on && notesPrefWatch != null) {
+                notesPrefWatch.close();
+                notesPrefWatch = null;
             }
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "notes: page switch", t);
@@ -1457,6 +1575,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private void onNotesFraction(float f) {
         guarded(() -> {
             if (header != null) header.setNotesFraction(f);
+            syncPageControls();
             syncNotesIndicator();
             notesShowing(appliedE > 0f);
             syncCollapsible();
@@ -1498,33 +1617,46 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     static final String SLIDER_SHOW = "qs_show_brightness_slider";
     /** 0 top (default), 1 bottom (QuickSettingsContent.kt:65-72). */
     static final String SLIDER_POSITION = "qs_brightness_slider_position";
-    private android.database.ContentObserver sliderPlaceObserver;
+    private ShoalUser.Watch sliderPlaceWatch;
 
     private void watchSliderPlace(boolean on) {
-        android.content.ContentResolver cr = getContext().getContentResolver();
         try {
-            if (on && sliderPlaceObserver == null) {
-                sliderPlaceObserver = new android.database.ContentObserver(main) {
-                    @Override
-                    public void onChange(boolean self) {
-                        guarded(ShoalPanelView.this::placeSlider);
-                        guarded(ShoalPanelView.this::restyleAll);
-                    }
-                };
-                cr.registerContentObserver(android.provider.Settings.Secure.getUriFor(SLIDER_SHOW), false,
-                        sliderPlaceObserver);
-                cr.registerContentObserver(android.provider.Settings.Secure.getUriFor(SLIDER_POSITION), false,
-                        sliderPlaceObserver);
+            if (on && sliderPlaceWatch == null) {
                 // the accent switch (ShoalTheme.ACCENT_KEY) applies live too
-                cr.registerContentObserver(android.provider.Settings.Secure.getUriFor(ShoalTheme.ACCENT_KEY), false,
-                        sliderPlaceObserver);
+                sliderPlaceWatch = new ShoalUser.Watch(getContext(), main, () -> {
+                    guarded(this::placeSlider);
+                    guarded(this::restyleAll);
+                    guarded(this::syncEditButton);
+                }, new String[]{SLIDER_SHOW, SLIDER_POSITION, ShoalTheme.ACCENT_KEY},
+                        new String[]{ShoalEditor.SHOW_EDIT});
+                sliderPlaceWatch.bind();
                 placeSlider();
-            } else if (!on && sliderPlaceObserver != null) {
-                cr.unregisterContentObserver(sliderPlaceObserver);
-                sliderPlaceObserver = null;
+            } else if (!on && sliderPlaceWatch != null) {
+                sliderPlaceWatch.close();
+                sliderPlaceWatch = null;
             }
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "slider place observer", t);
+        }
+    }
+
+    /** qs_footer_show_edit applies live, too: the Edit cell is part of the page layout. */
+    private void syncEditButton() {
+        if (editorAvailable != ShoalEditor.available(getContext())) rebuildTiles();
+    }
+
+    /** After a user switch: the settings and their observers move to the new foreground user. */
+    private void bindUser() {
+        if (sliderPlaceWatch != null) {
+            if (sliderPlaceWatch.bind()) {
+                guarded(this::placeSlider);
+                guarded(this::restyleAll);
+            }
+            if (!sliderPlaceWatch.bound()) retryTiles();
+        }
+        if (notesPrefWatch != null) {
+            if (notesPrefWatch.bind()) guarded(this::readNotesPref);
+            if (!notesPrefWatch.bound()) retryTiles();
         }
     }
 
@@ -1534,11 +1666,10 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
      * as "when expanded" (see the report: the collapsed shade's slider is not ported).
      */
     private void placeSlider() {
-        android.content.ContentResolver cr = getContext().getContentResolver();
         int show = 1, pos = 0;
         try {
-            show = android.provider.Settings.Secure.getInt(cr, SLIDER_SHOW, 1);
-            pos = android.provider.Settings.Secure.getInt(cr, SLIDER_POSITION, 0);
+            show = ShoalUser.secureInt(getContext(), SLIDER_SHOW, 1);
+            pos = ShoalUser.secureInt(getContext(), SLIDER_POSITION, 0);
         } catch (Throwable ignored) {
         }
         boolean visible = show != 0 && brightness.available();
@@ -1549,14 +1680,10 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         if (at >= 0 && at != want) {
             ViewGroup.LayoutParams lp = brightness.getLayoutParams();
             sheet.removeView(brightness);
-            if (lp instanceof LinearLayout.LayoutParams) {
-                LinearLayout.LayoutParams l = (LinearLayout.LayoutParams) lp;
-                // at the bottom: the tiles' gap above it, the footer row's below
-                l.topMargin = px(pos == 1 ? BRIGHTNESS_TO_TILES : (header != null ? HEADER_TO_BRIGHTNESS : BRIGHTNESS_TO_TILES));
-                l.bottomMargin = px(pos == 1 ? HEADER_TO_BRIGHTNESS : BRIGHTNESS_TO_TILES);
-            }
             sheet.addView(brightness, pos == 1 ? sheet.getChildCount() : 0, lp);
+            applySliderMargins();
         }
+        syncFit();
         syncCollapsible();
     }
 
@@ -1919,7 +2046,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
             }
         } catch (Throwable ignored) {
         }
-        return px(FOOTER_HEIGHT);
+        return footerActions.getHeight();
     }
 
     // == FLASHLIGHT ==

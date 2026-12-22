@@ -108,6 +108,7 @@ public final class HomeClock {
             active = (m.h & 3) == 1 && !m.j;
             on = active && propOn();
             sMediator = new WeakReference<>(m);
+            sLauncherHidden = false;
             sBundle = null;
             sBundleRead = false;
             sRestored = false;
@@ -206,19 +207,33 @@ public final class HomeClock {
     private static WeakReference<View> sEnforced = new WeakReference<>(null);
 
     /**
-     * The Home editor shows only the wallpaper, the subject and the clock: home_preview (p8.a.f, the launcher's home
-     * screenshot with icons, widgets, folders, dock, search bar and page dots, a non-clickable ImageView above
-     * lock_preview) stays invisible. INVISIBLE keeps its layout and passes touches on; enforced every frame because
-     * Samsung fades it back in when it reloads the screenshot.
+     * While the clock is on, the Home editor shows only the wallpaper, the subject and the clock: home_preview (p8.a.f,
+     * the launcher's home screenshot with icons, widgets, folders, dock, search bar and page dots, a non-clickable
+     * ImageView above lock_preview) stays invisible. INVISIBLE keeps its layout and passes touches on; enforced every
+     * frame because Samsung fades it back in when it reloads the screenshot. With the clock off the preview is Samsung's:
+     * only what was hidden here is shown again.
      */
     static void hideLauncher(p8.a m) {
         View home = m.f;
-        if (active && home != null && home.getVisibility() != View.INVISIBLE) {
-            home.animate().cancel();
-            home.setVisibility(View.INVISIBLE);
-            Log.i(TAG, "launcher preview hidden");
+        if (!active || home == null) {
+            return;
+        }
+        if (on) {
+            if (home.getVisibility() != View.INVISIBLE) {
+                home.animate().cancel();
+                home.setVisibility(View.INVISIBLE);
+                sLauncherHidden = true;
+                Log.i(TAG, "launcher preview hidden");
+            }
+        } else if (sLauncherHidden) {
+            sLauncherHidden = false;
+            home.setAlpha(1f);
+            home.setVisibility(View.VISIBLE);
+            Log.i(TAG, "launcher preview shown again");
         }
     }
+
+    private static boolean sLauncherHidden;
 
     static void hide(View v) {
         if (v != null && v.getVisibility() != View.GONE) {

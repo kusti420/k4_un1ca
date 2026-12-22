@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 281
+    .line 282
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView$1;->this$1:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 5
 
-    .line 284
+    .line 285
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView$1;->this$1:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->this$0:Lcom/android/systemui/recents/slim/SlimSidebar;
@@ -81,12 +81,12 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->smoothScrollTo(II)V
 
-    .line 285
+    .line 286
     :cond_22
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView$1;->this$1:Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;->-$$Nest$fputmSnap(Lcom/android/systemui/recents/slim/SlimSidebar$SnapScrollView;Z)V
 
-    .line 286
+    .line 287
     return-void
 .end method

@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Абнаўлення K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Гэта нестабільнае і можа выклікаць праблемы!</string>
     <string name="sec_ext_vulkan_title">Апрацоўка праз Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Зарадзіце акумулятар не менш чым да %d%% або падключыце зарадную прыладу і паспрабуйце зноў. Нічога не зменена.</string>
 </resources>

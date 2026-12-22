@@ -16,3 +16,8 @@ javac -nowarn -source 11 -target 11 -cp "$JAR" -d "$TMP/fakes" $(find "$HERE/fak
 javac -nowarn -source 11 -target 11 -cp "$TMP/fakes:$TMP/cls:$JAR" -d "$TMP/test" $(find "$HERE/com" -name '*.java')
 java -Decho="$([ "${1:-}" = -v ] && echo true || echo false)" -cp "$TMP/fakes:$TMP/test:$TMP/cls:$JAR" com.samsung.android.wallpaper.live.homeclock.HostTest
 python3 "$HERE/resolution.py"
+# the plain clock's colour, with drawing fakes of its own in front of android.jar
+mkdir -p "$TMP/gfx"
+javac -nowarn -source 11 -target 11 -cp "$TMP/fakes:$JAR" -d "$TMP/gfx" $(find "$HERE/gfx" -name '*.java' ! -name ColorTest.java)
+javac -nowarn -source 11 -target 11 -cp "$TMP/gfx:$TMP/fakes:$TMP/cls:$JAR" -d "$TMP/gfx" "$HERE/gfx/ColorTest.java"
+java -Decho=true -cp "$TMP/gfx:$TMP/fakes:$TMP/cls:$JAR" ColorTest

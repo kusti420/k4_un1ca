@@ -3,6 +3,10 @@
 .source "ClockNode.java"
 
 
+# static fields
+.field static final DARK_TEXT:I = -0xdadadb
+
+
 # instance fields
 .field private final accent:Z
 
@@ -21,7 +25,7 @@
 .method constructor <init>(Landroid/content/Context;IIFLandroid/graphics/Bitmap;Li3/c;Lh3/a;Z)V
     .registers 16
 
-    .line 34
+    .line 38
     const-string v3, "DepthClockNode"
 
     move-object v1, p0
@@ -36,7 +40,7 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;-><init>(Landroid/content/Context;Ljava/lang/String;Li3/c;Lh3/a;Z)V
 
-    .line 25
+    .line 29
     new-instance p1, Landroid/graphics/Paint;
 
     const/16 p6, 0x81
@@ -45,7 +49,7 @@
 
     iput-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
-    .line 35
+    .line 39
     iget-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     sget-object p6, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -60,28 +64,28 @@
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 36
+    .line 40
     iget-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     sget-object p6, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 37
+    .line 41
     iget-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     const-string p6, "tnum"
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
 
-    .line 38
+    .line 42
     iget-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     const/high16 p6, 0x42c80000    # 100.0f
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 39
+    .line 43
     if-gt p2, p3, :cond_3c
 
     const p1, 0x3f570a3d    # 0.84f
@@ -96,7 +100,7 @@
 
     mul-float/2addr p1, p2
 
-    .line 40
+    .line 44
     iget-object p7, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     mul-float v0, p1, p6
@@ -113,12 +117,12 @@
 
     invoke-virtual {p7, v0}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 41
+    .line 45
     new-instance p7, Landroid/graphics/Rect;
 
     invoke-direct {p7}, Landroid/graphics/Rect;-><init>()V
 
-    .line 42
+    .line 46
     iget-object v0, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     const-string v2, "0123456789"
@@ -127,14 +131,14 @@
 
     invoke-virtual {v0, v2, p8, v3, p7}, Landroid/graphics/Paint;->getTextBounds(Ljava/lang/String;IILandroid/graphics/Rect;)V
 
-    .line 43
+    .line 47
     iget p7, p7, Landroid/graphics/Rect;->top:I
 
     neg-int p7, p7
 
     int-to-float p7, p7
 
-    .line 45
+    .line 49
     const-string v0, "persist.sys.home_depth_clock_y"
 
     invoke-static {v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->prop(Ljava/lang/String;)Ljava/lang/String;
@@ -145,7 +149,7 @@
 
     move-result v0
 
-    .line 46
+    .line 50
     invoke-static {v0}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v2
@@ -154,7 +158,7 @@
 
     if-nez v2, :cond_86
 
-    .line 47
+    .line 51
     int-to-float p3, p3
 
     mul-float/2addr v0, p3
@@ -177,7 +181,7 @@
 
     goto :goto_b1
 
-    .line 49
+    .line 53
     :cond_86
     const/4 p6, 0x0
 
@@ -204,7 +208,7 @@
 
     add-float/2addr p6, v0
 
-    .line 50
+    .line 54
     :goto_99
     int-to-float p3, p3
 
@@ -214,7 +218,7 @@
 
     add-float/2addr v0, p7
 
-    .line 51
+    .line 55
     const v2, 0x3ee66666    # 0.45f
 
     mul-float/2addr p3, v2
@@ -223,7 +227,7 @@
 
     move-result p3
 
-    .line 52
+    .line 56
     invoke-static {v0, p6}, Ljava/lang/Math;->max(FF)F
 
     move-result p6
@@ -234,57 +238,84 @@
 
     iput p3, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->baseline:F
 
-    .line 54
+    .line 58
     :goto_b1
     div-float/2addr p2, v3
 
     iput p2, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->centerX:F
 
-    .line 56
+    .line 60
     const-string p2, "persist.sys.home_depth_clock_color"
 
     invoke-static {p2}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->prop(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 57
+    .line 61
     const/4 p3, -0x1
 
     invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p3
 
-    .line 58
+    .line 62
     nop
 
-    .line 59
-    const-string p6, "accent"
+    .line 63
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
-    invoke-virtual {p6, p2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
+    move-result p6
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_cb
+    if-nez p6, :cond_d2
 
-    .line 60
+    const-string p6, "auto"
+
+    invoke-virtual {p6, p2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p6
+
+    if-eqz p6, :cond_d0
+
+    goto :goto_d2
+
+    :cond_d0
+    move p6, p8
+
+    goto :goto_d3
+
+    :cond_d2
+    :goto_d2
+    move p6, v2
+
+    .line 64
+    :goto_d3
+    const-string v4, "accent"
+
+    invoke-virtual {v4, p2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_dd
+
+    .line 65
     move p2, v2
 
-    goto :goto_df
+    goto :goto_f1
 
-    .line 61
-    :cond_cb
+    .line 66
+    :cond_dd
     const-string v0, "#"
 
     invoke-virtual {p2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_de
+    if-eqz v0, :cond_f0
 
-    .line 63
-    :try_start_d3
+    .line 68
+    :try_start_e5
     invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
     move-result p2
@@ -292,32 +323,32 @@
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p3
-    :try_end_db
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_d3 .. :try_end_db} :catch_dd
+    :try_end_ed
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_e5 .. :try_end_ed} :catch_ef
 
-    .line 65
+    .line 70
     move p2, p8
 
-    goto :goto_df
-
-    .line 64
-    :catch_dd
-    move-exception v0
-
-    .line 67
-    :cond_de
-    move p2, p8
-
-    :goto_df
-    iput-boolean p2, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->accent:Z
-
-    .line 68
-    iput-object p3, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->fixedColor:Ljava/lang/Integer;
+    goto :goto_f1
 
     .line 69
-    if-eqz p2, :cond_103
+    :catch_ef
+    move-exception v0
 
-    if-eqz p5, :cond_103
+    .line 72
+    :cond_f0
+    move p2, p8
+
+    :goto_f1
+    iput-boolean p2, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->accent:Z
+
+    .line 73
+    if-nez p6, :cond_f7
+
+    if-eqz p2, :cond_115
+
+    :cond_f7
+    if-eqz p5, :cond_115
 
     iget p2, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->centerX:F
 
@@ -351,14 +382,32 @@
 
     cmpl-float p1, p1, p2
 
-    if-lez p1, :cond_103
+    if-lez p1, :cond_115
 
     move p8, v2
 
-    :cond_103
+    :cond_115
     iput-boolean p8, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->lightBackground:Z
 
-    .line 71
+    .line 75
+    if-eqz p6, :cond_124
+
+    iget-boolean p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->lightBackground:Z
+
+    if-eqz p1, :cond_124
+
+    .line 76
+    const p1, -0xdadadb
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p3
+
+    .line 78
+    :cond_124
+    iput-object p3, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->fixedColor:Ljava/lang/Integer;
+
+    .line 79
     iget-object p1, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSize()F
@@ -367,41 +416,41 @@
 
     iget p2, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->baseline:F
 
-    .line 72
+    .line 80
     iget-boolean p5, v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->accent:Z
 
-    if-eqz p5, :cond_112
+    if-eqz p5, :cond_133
 
-    goto :goto_11a
+    goto :goto_13b
 
-    :cond_112
+    :cond_133
     invoke-virtual {p3}, Ljava/lang/Integer;->intValue()I
 
     move-result p3
 
     invoke-static {p3}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    move-result-object p6
+    move-result-object v4
 
-    .line 73
-    :goto_11a
-    if-eqz v6, :cond_11f
+    .line 81
+    :goto_13b
+    if-eqz v6, :cond_140
 
     const-string p3, ", gated"
 
-    goto :goto_121
+    goto :goto_142
 
-    :cond_11f
+    :cond_140
     const-string p3, ""
 
-    :goto_121
+    :goto_142
     new-instance p5, Ljava/lang/StringBuilder;
 
     invoke-direct {p5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p8, "layout: textSize="
+    const-string p6, "layout: textSize="
 
-    invoke-virtual {p5, p8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p5, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p5
 
@@ -445,7 +494,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p1, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
@@ -457,19 +506,19 @@
 
     move-result-object p1
 
-    .line 71
+    .line 79
     const-string p2, "SecHomeClock"
 
     invoke-static {p2, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 74
+    .line 82
     return-void
 .end method
 
 .method private static parse(Ljava/lang/String;)F
     .registers 3
 
-    .line 98
+    .line 106
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -478,10 +527,10 @@
 
     if-eqz v0, :cond_9
 
-    .line 99
+    .line 107
     return v1
 
-    .line 102
+    .line 110
     :cond_9
     :try_start_9
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
@@ -490,7 +539,7 @@
     :try_end_d
     .catch Ljava/lang/NumberFormatException; {:try_start_9 .. :try_end_d} :catch_1a
 
-    .line 103
+    .line 111
     const/4 v0, 0x0
 
     cmpl-float v0, p0, v0
@@ -508,11 +557,11 @@
     :cond_19
     return v1
 
-    .line 104
+    .line 112
     :catch_1a
     move-exception p0
 
-    .line 105
+    .line 113
     return v1
 .end method
 
@@ -521,33 +570,33 @@
 .method public a(Landroid/graphics/Canvas;)V
     .registers 8
 
-    .line 78
+    .line 86
     invoke-virtual {p0}, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->showing()Z
 
     move-result v0
 
     if-nez v0, :cond_b
 
-    .line 79
+    .line 87
     const-string p1, ""
 
     iput-object p1, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->lastDrawn:Ljava/lang/String;
 
-    .line 80
+    .line 88
     return-void
 
-    .line 82
+    .line 90
     :cond_b
     invoke-virtual {p0}, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->text()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 83
+    .line 91
     iget-boolean v1, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->accent:Z
 
     if-eqz v1, :cond_25
 
-    .line 84
+    .line 92
     iget-object v1, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->a:Landroid/content/Context;
 
     iget-boolean v2, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->lightBackground:Z
@@ -568,7 +617,7 @@
 
     goto :goto_2b
 
-    .line 85
+    .line 93
     :cond_25
     iget-object v1, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->fixedColor:Ljava/lang/Integer;
 
@@ -576,30 +625,30 @@
 
     move-result v1
 
-    .line 86
+    .line 94
     :goto_2b
     iget-object v2, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 87
+    .line 95
     invoke-virtual {p0}, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->zoom()F
 
     move-result v1
 
-    .line 88
+    .line 96
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v2
 
-    .line 89
+    .line 97
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpl-float v3, v1, v3
 
     if-eqz v3, :cond_4f
 
-    .line 90
+    .line 98
     invoke-virtual {p1}, Landroid/graphics/Canvas;->getWidth()I
 
     move-result v3
@@ -620,7 +669,7 @@
 
     invoke-virtual {p1, v1, v1, v3, v5}, Landroid/graphics/Canvas;->scale(FFFF)V
 
-    .line 92
+    .line 100
     :cond_4f
     iget v1, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->centerX:F
 
@@ -630,12 +679,12 @@
 
     invoke-virtual {p1, v0, v1, v3, v4}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 93
+    .line 101
     invoke-virtual {p1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 94
+    .line 102
     iput-object v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;->lastDrawn:Ljava/lang/String;
 
-    .line 95
+    .line 103
     return-void
 .end method

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 841
+    .line 835
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -49,12 +49,21 @@
     return-void
 .end method
 
+.method static synthetic lambda$run$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+    .registers 1
+
+    .line 842
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$mbindUser(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+
+    return-void
+.end method
+
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 3
 
-    .line 843
+    .line 837
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fgetwatchingTileUser(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Z
@@ -67,7 +76,7 @@
 
     invoke-virtual {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->onMain(Ljava/lang/Runnable;)V
 
-    .line 844
+    .line 838
     :cond_d
     return-void
 .end method
@@ -75,7 +84,7 @@
 .method public run()V
     .registers 4
 
-    .line 847
+    .line 841
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fgetstarted(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Z
@@ -86,30 +95,39 @@
 
     return-void
 
-    .line 848
+    .line 842
     :cond_9
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
+
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+
+    invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$smguarded(Ljava/lang/Runnable;)V
+
+    .line 843
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->onTilesChanged()V
 
-    .line 849
+    .line 844
     invoke-static {}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsed;->rowForMotion()Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsedRow;
 
     move-result-object v0
 
-    .line 850
-    if-eqz v0, :cond_1d
+    .line 845
+    if-eqz v0, :cond_27
 
     sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalQs;->livePanel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    if-ne v1, v2, :cond_1d
+    if-ne v1, v2, :cond_27
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsedRow;->onTilesChanged()V
 
-    .line 852
-    :cond_1d
+    .line 847
+    :cond_27
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fgetmain(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Landroid/os/Handler;
@@ -126,7 +144,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_36
+    if-nez v0, :cond_40
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$TileBoundary;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
@@ -134,7 +152,7 @@
 
     invoke-static {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fputretryDelay(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;I)V
 
-    .line 853
-    :cond_36
+    .line 848
+    :cond_40
     return-void
 .end method

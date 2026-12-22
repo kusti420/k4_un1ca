@@ -12,6 +12,9 @@ enterprise = source[source.index("    private static String field("):
 modes = source[source.index('            WifiConfiguration sae = g.byType.get("sae");'):
                source.index('            if (g.byType.containsKey("wep")')]
 
+ordering = source[source.index("        List<Integer> ids ="):
+                  source.index("        JSONArray nets =")]
+
 fixture = """
 package org.ichthys.abyss;
 import java.util.*;
@@ -36,6 +39,13 @@ class Replay {
     static class WifiConfiguration {
         final BitSet allowedKeyManagement = new BitSet(), allowedProtocols = new BitSet(),
                 allowedPairwiseCiphers = new BitSet(), allowedGroupCiphers = new BitSet();
+        int networkId;
+        boolean allowAutojoin = true;
+        static class NetworkSelectionStatus {
+            static final int DISABLED_TRANSITION_DISABLE_INDICATION = 5;
+            int getNetworkSelectionDisableReason() { return 0; }
+        }
+        NetworkSelectionStatus getNetworkSelectionStatus() { return new NetworkSelectionStatus(); }
         boolean requirePmf;
         String[] wepKeys;
         final Params p = new Params();
@@ -82,6 +92,12 @@ class Replay {
         public int getMinimumTlsVersion() { return 2; }
     }
 """ + security + enterprise + """
+    static List<Integer> candidates(List<WifiConfiguration> configs, int currentId) {
+""" + ordering + """
+        List<Integer> result = new ArrayList<>();
+        for (var group : ordered) result.add(group.first.networkId);
+        return result;
+    }
     static JSONObject export(WifiSecurity.Merge<WifiConfiguration> g) throws JSONException {
         JSONObject n = new JSONObject();
 """ + modes + """
@@ -146,6 +162,32 @@ class Replay {
         check(groups.get(0).off.equals(List.of("sae")) && groups.get(0).on.equals(List.of("psk"))
                 && export(groups.get(0)) != null, "transition-disabled SAE");
         check(export(groups.get(1)).isEmpty(), "unrelated WPA2");
+        WifiConfiguration sae = new WifiConfiguration(WifiSecurity.SAE, 0, 0);
+        WifiConfiguration other = new WifiConfiguration(WifiSecurity.PSK, 0, 0);
+        psk.networkId = sae.networkId = 7;
+        other.networkId = 9;
+        for (int current : List.of(-1, 7, 9)) {
+            for (int mask = 0; mask < 8; mask++) {
+                psk.allowAutojoin = (mask & 1) != 0;
+                sae.allowAutojoin = (mask & 2) != 0;
+                other.allowAutojoin = (mask & 4) != 0;
+                // The current network is handed over, first, even with Auto reconnect off.
+                // Copies of one profile share its id, so either copy makes all of 7 manual-only.
+                boolean keep7 = current == 7 || psk.allowAutojoin && sae.allowAutojoin;
+                boolean keep9 = current == 9 || other.allowAutojoin;
+                for (var pair : List.of(List.of(other, psk, sae), List.of(other, sae, psk),
+                        List.of(psk, sae, other))) {
+                    List<Integer> expected = new ArrayList<>();
+                    if (keep9) expected.add(9);
+                    if (keep7) expected.add(pair.get(0) == other ? expected.size() : 0, 7);
+                    int now = expected.indexOf(current);
+                    if (now > 0) expected.add(0, expected.remove(now));
+                    check(candidates(pair, current).equals(expected),
+                            "autojoin current=" + current + " mask=" + mask + " got="
+                                    + candidates(pair, current) + " want=" + expected);
+                }
+            }
+        }
         if (!failed.isEmpty()) throw new AssertionError(failed.toString());
         System.out.println("Wi-Fi handoff checks passed: " + checks);
     }

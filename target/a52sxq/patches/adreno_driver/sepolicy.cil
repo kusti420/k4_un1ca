@@ -17,6 +17,8 @@
 (allow gpudrv system_file (file (read getattr map execute open execute_no_trans)))
 (allow gpudrv system_file (dir (read getattr open search)))
 (allow gpudrv system_file (lnk_file (read getattr)))
+; neverallow exception (reviewed): Settings (system_app, umask 077) writes incoming/ as uid system mode 0600, the
+; selector runs as root and needs dac_read_search to import it
 (allow gpudrv self (capability (chown dac_read_search fowner sys_admin)))
 (allow gpudrv kmsg_device (chr_file (getattr write open)))
 (allow gpudrv system_data_root_file (dir (getattr search)))
@@ -28,6 +30,8 @@
 (allow gpudrv gpudrv_incoming_file (dir (read write open getattr search remove_name rmdir)))
 (allow gpudrv gpudrv_incoming_file (file (read open getattr unlink)))
 (allow gpudrv gpudrv_incoming_file (lnk_file (getattr unlink)))
+; neverallow exceptions (reviewed): the selected driver is bind mounted over /vendor libraries, firmware and the Vulkan
+; feature file (mounton), and its store copy must carry the vendor labels the loaders expect (relabelto)
 (allow gpudrv same_process_hal_file (dir (read write open getattr setattr search add_name remove_name rmdir rename reparent relabelto mounton)))
 (allow gpudrv same_process_hal_file (file (read open getattr setattr unlink rename relabelto mounton)))
 (allow gpudrv vendor_firmware_file (dir (read write open getattr setattr search add_name remove_name rmdir rename reparent relabelto)))
@@ -43,11 +47,9 @@
 (allow gpudrv init (unix_stream_socket (connectto)))
 (allow gpudrv gpudrv_prop (property_service (set)))
 (allow gpudrv gpudrv_prop (file (read getattr map open)))
-(allow gpudrv default_prop (file (read getattr map open)))
 (allow gpudrv system_prop (file (read getattr map open)))
 (allow gpudrv safemode_prop (file (read getattr map open)))
 (allow gpudrv boot_status_prop (file (read getattr map open)))
-(allow gpudrv last_boot_reason_prop (file (read getattr map open)))
 (allow gpudrv gpudrv_reset_prop (property_service (set)))
 (allow gpudrv gpudrv_reset_prop (file (read getattr map open)))
 (allow shell gpudrv_reset_prop (property_service (set)))
@@ -61,3 +63,5 @@
 (allow system_app gpudrv_incoming_file (dir (create read write open getattr setattr search add_name remove_name rmdir rename reparent)))
 (allow system_app gpudrv_incoming_file (file (create read write append open getattr setattr unlink rename)))
 (allow shell gpudrv_prop (file (read getattr map open)))
+; a /system process, so a platform domain: without this every platform property / file it uses breaks a neverallow
+; (coredomain: added to the platform's own statement in customize.sh)

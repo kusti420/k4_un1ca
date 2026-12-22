@@ -213,7 +213,7 @@ final class ShoalTheme {
             qs[i] = v;
         }
         try {
-            useAccent = Settings.Secure.getInt(c.getContentResolver(), ACCENT_KEY, 1) != 0;
+            useAccent = ShoalUser.secureInt(c, ACCENT_KEY, 1) != 0;
             seed = readAccent(c);
             seedFill = role(c, android.R.color.system_primary_container_dark, android.R.color.system_primary_container_light);
             seedTint = role(c, android.R.color.system_secondary_container_dark,
@@ -225,7 +225,7 @@ final class ShoalTheme {
         reducedShade = 0;
         if (useAccent) {
             try {
-                if (Settings.System.getInt(c.getContentResolver(), "accessibility_reduce_transparency", 0) != 0) {
+                if (ShoalUser.systemInt(c, "accessibility_reduce_transparency", 0) != 0) {
                     int id = c.getResources().getIdentifier("open_theme_qp_bg_color", "color", pkg);
                     if (id != 0) reducedShade = c.getColor(id) | 0xFF000000;
                 }
@@ -570,7 +570,7 @@ final class ShoalTheme {
      */
     static int readAccent(Context c) {
         try {
-            String json = Settings.Secure.getString(c.getContentResolver(), THEME_OVERLAYS);
+            String json = ShoalUser.secureString(c, THEME_OVERLAYS);
             if (json != null && !json.isEmpty()) {
                 Integer seed = ShoalColor.parseHex(new org.json.JSONObject(json).optString(SYSTEM_PALETTE, ""));
                 if (seed != null) return seed;

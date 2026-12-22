@@ -233,6 +233,25 @@ assert not re.search(r'<public type="(?!drawable")\w+" name="%s" ' % ICON, pub),
 write_if_changed(root + "/res/drawable/%s.xml" % ICON, icon)
 print("  - res/drawable/%s.xml" % ICON)
 
+# ---- confirm line, in the languages the Abyss app ships -----------------------------------------------------
+CONFIRM = {"": "Tap again to enter Abyss",
+           "-ar": "انقر مرة أخرى للدخول إلى Abyss",
+           "-de": "Zum Starten von Abyss erneut tippen",
+           "-es": "Vuelve a tocar para entrar en Abyss",
+           "-fr": "Touchez à nouveau pour entrer dans Abyss",
+           "-ja": "もう一度タップしてAbyssを起動",
+           "-ru": "Нажмите ещё раз, чтобы войти в Abyss",
+           "-tr": "Abyss\\'e girmek için tekrar dokunun"}
+for q, text in CONFIRM.items():
+    f = root + "/res/values%s/strings.xml" % q
+    s = open(f, encoding="utf-8").read()
+    row = '    <string name="k4_abyss_power_menu_confirm">%s</string>\n' % text
+    if 'name="k4_abyss_power_menu_confirm"' not in s:
+        assert s.count("</resources>") == 1, f
+        s = s.replace("</resources>", row + "</resources>")
+        open(f, "w", encoding="utf-8").write(s)
+    assert s.count(row) == 1, "k4_abyss_power_menu_confirm differs in " + f
+
 # ---- SystemUI holds the entry app's signature permission -------------------------------------------------------
 mf = root + "/AndroidManifest.xml"
 x = open(mf).read()

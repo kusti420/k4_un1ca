@@ -16,6 +16,7 @@
     <string name="enter">الدخول إلى Abyss</string>
     <string name="going">جارٍ إطفاء الشاشة…</string>
     <string name="not_installed">وضع Abyss متوقف. شغّله أولًا من الضبط ثم إعدادات K4_UN1CA ثم Abyss.</string>
+    <string name="open_k4_settings">فتح إعدادات K4_UN1CA</string>
     <string name="busy">وضع Abyss مشغول (%1$s). حاول مجددًا بعد قليل.</string>
     <string name="failed">تعذّر بدء تشغيل Abyss.</string>
     <string name="not_owner">يمكن لمالك الهاتف فقط تشغيل Abyss. لا يمكن للمستخدمين الآخرين أو الضيوف تشغيله.</string>

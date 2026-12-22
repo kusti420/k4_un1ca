@@ -6,7 +6,7 @@
 # assembles such code without complaint. See verify_dex.py for how class loaders and the stock baseline are built.
 #
 # dex2oat is not built by build_dependencies.sh: set DEX2OAT, or it is looked up in PATH and in an AOSP out dir
-# (~/git/android/out/host/linux-x86/bin/dex2oat64 or dex2oatd64). Without it the check is skipped with a warning.
+# (~/git/android/out/host/linux-x86/bin/dex2oat64 or dex2oatd64). Without it the build fails.
 # DEX_VERIFY=false skips the check. Results and unpacked APEX jars are cached in DEX_VERIFY_CACHE
 # (default: out/dex_verify).
 
@@ -41,8 +41,8 @@ if [ -z "$DEX2OAT" ] && command -v qemu-aarch64 &> /dev/null; then
     DEX2OAT="$SRC_DIR/scripts/internal/art_dex2oat64"
 fi
 if [ -z "$DEX2OAT" ] || [ ! -x "$DEX2OAT" ]; then
-    LOGW "dex2oat not found (set DEX2OAT), the rebuilt dex files are not verified"
-    exit 0
+    LOGE "dex2oat not found (set DEX2OAT, or DEX_VERIFY=false to build with unverified dex files)"
+    exit 1
 fi
 
 SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"

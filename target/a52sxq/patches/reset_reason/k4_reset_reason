@@ -14,7 +14,7 @@
 #   sys.k4.reset_unexpected=1|0|unknown (1 = kernel panic, watchdog, PMIC reset, key reset, thermal, modem crash;
 #                                     unknown = a 6.12 record that says reboot/power-on/none: 6.12 does not arm the
 #                                     IMEM crash magic as 5.4 does, so the bootloader may call a hang a normal reboot)
-#   persist.sys.k4.reset_history=<epoch>:<reason>,...   newest first, up to 10 entries in 91 bytes, survives the next reset
+#   persist.sys.bootreset_history=<epoch>:<reason>,...   newest first, up to 10 entries in 91 bytes, survives the next reset
 # and one logcat line (tag K4Reset).
 # Testing: RR_ROOT=<dir> prefixes /proc and /dev paths; --boot then prints the properties instead of setting them.
 
@@ -57,6 +57,27 @@ elif [ -n "$DEV" ] && [ "$(num x8 $OFF 8)" = "$MAGIC" ]; then
         [ "$(num u4 $RR_OFF 4)" = 0 ] || REASON="$REASON-uncleared"
     fi
 fi
+# The bootloader's own account of the last abnormal reset: the "Ramdump Auto Summary" ring at 16 KiB of the debug
+# partition (5.4 sec_debug_partition_type.h: SEC_DEBUG_RESET_HISTORY_OFFSET, 10 slots of 4 KiB, written by XBL, only
+# read by 5.4's sec_debug_user_reset.c). The reset header's u32 at offset 4 is the write count (RWC); the newest
+# entry is slot (RWC-1)%10 and names it "General Info (RWC=n)". 5.4 shows the same fields as TZ_RR for WPON
+# (sec_hw_param.c:1374). sys.k4.reset_cause=rwc=<n> new=<1|0> <upload cause>|<OEM_RESET_REASON, = if the same>|<GCC flags>
+# (new=0: no abnormal reset was recorded since the last boot that ran this, so the entry is an old one).
+CAUSE=unavailable; RWC=""
+if [ -n "$DEV" ] && [ "$(num x4 0 4)" = 41114729 ]; then
+    RWC="$(num u4 4 4)"
+    if [ -n "$RWC" ] && [ "$RWC" -gt 0 ] 2>/dev/null; then
+        S="$(dd if="$DEV" bs=4096 skip=$((4 + (RWC - 1) % 10)) count=1 2>/dev/null | strings -n 4 | head -n 80)"
+        if echo "$S" | grep -q "General Info (RWC=$RWC)"; then
+            UC="$(echo "$S" | sed -n -e 's/^@ Upload Cause = *0x[0-9a-f]* \/ *//p' -e t -e 's/^@ Upload Cause = *//p' | head -n 1)"
+            OEM="$(echo "$S" | sed -n 's/^OEM_RESET_REASON: \[\(.*\)\].*/\1/p' | head -n 1)"
+            GCC="$(echo "$S" | sed -n 's/^ *GCC_RESET_STATUS.*= //p' | head -n 1 | tr -d ' ' | sed 's/|$//')"
+            [ -n "$OEM" ] && [ "$OEM" = "$UC" ] && OEM="="   # TZ fatal errors repeat the upload cause; keep 91 bytes for GCC
+            NEW=1; [ "$RWC" = "${RR_LAST_RWC:-$(getprop persist.sys.bootreset_rwc 2>/dev/null)}" ] && NEW=0
+            CAUSE="$(echo "rwc=$RWC new=$NEW ${UC:-none}|${OEM:-none}|${GCC:-none}" | tr -cd 'A-Za-z0-9_=|:.() -' | cut -c1-91)"
+        fi
+    fi
+fi
 case "$REASON" in
     KPON*|DPON*|WPON*|SPON*|MPON*|PPON*|TPON*|CPON*) UNEXP=1 ;;
     *) UNEXP=0 ;;
@@ -75,14 +96,18 @@ RAW="src=$SRC rr=${RR:-na} pon=${PON:-na} fault=${FAULT:-na}"
 if [ "$BOOT" = 1 ]; then
     if [ -n "$R" ]; then
         echo "sys.k4.reset_reason=$REASON"; echo "sys.k4.reset_raw=$RAW"; echo "sys.k4.reset_unexpected=$UNEXP"
-        echo "persist.sys.k4.reset_history=$(hist "${RR_HISTORY:-}")"
+        echo "persist.sys.bootreset_history=$(hist "${RR_HISTORY:-}")"
+        echo "sys.k4.reset_cause=$CAUSE"
     else
-        setprop persist.sys.k4.reset_history "$(hist "$(getprop persist.sys.k4.reset_history)")"
+        setprop persist.sys.bootreset_history "$(hist "$(getprop persist.sys.bootreset_history)")"
         setprop sys.k4.reset_raw "$RAW"
         setprop sys.k4.reset_unexpected "$UNEXP"
+        setprop sys.k4.reset_cause "$CAUSE"
+        [ -n "$RWC" ] && setprop persist.sys.bootreset_rwc "$RWC"
         setprop sys.k4.reset_reason "$REASON"
         log -t K4Reset -p "$([ $UNEXP = 1 ] && echo w || echo i)" "last reset $REASON ($RAW)"
     fi
 else
     echo "last reset: $REASON (unexpected=$UNEXP) $RAW"
+    echo "bootloader summary: $CAUSE"
 fi

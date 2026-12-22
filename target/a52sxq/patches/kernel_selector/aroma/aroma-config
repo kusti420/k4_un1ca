@@ -2,8 +2,10 @@
 # Kernel selector: the ROM zip's install-time kernel page (AROMA-Next V26.12-RC5, theme materialize_teal_dark).
 # update-binary (this directory) writes /tmp/k4-aroma-menu.prop first: version=, s.<id>=1 (preselected) | 0 | 3 (not
 # offered: hidden), id.<n>=<id> for the n-th shown entry. The answer goes to /tmp/k4-kernel-choice; leaving the page
-# without an answer leaves the choice to the volume-key menu (twrp/keep-kernel.sh menu_choose).
+# without an answer (page could not run) leaves the choice to the volume-key menu (twrp/keep-kernel.sh menu_choose).
+# /tmp/k4-aroma-state says whether this script began and reached its end: "started" after a clean exit is the user's Quit.
 ###
+write("/tmp/k4-aroma-state", "started\n");
 ini_set("rom_name",    "One UI 9 for Galaxy A52s 5G");
 ini_set("rom_version", file_getprop("/tmp/k4-aroma-menu.prop", "version"));
 ini_set("rom_author",  "K4");
@@ -37,4 +39,5 @@ selectbox(
 
 write("/tmp/k4-kernel-choice",
       file_getprop("/tmp/k4-aroma-menu.prop", "id." + prop("kernel.prop", "selected.1")) + "\n");
+write("/tmp/k4-aroma-state", "done\n");
 exit("");

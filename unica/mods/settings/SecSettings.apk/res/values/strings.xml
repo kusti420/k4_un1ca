@@ -195,4 +195,5 @@
     <string name="sec_ext_kernel_reverted_summary">%2$s was replaced by %1$s, the kernel of this ROM build: a flash in TWRP does that (a ROM update keeps the selected kernel). Use Change kernel… to install %2$s again.</string>
     <string name="sec_ext_kernel_not_kept_summary">The update to K4_UN1CA %3$s could not install %2$s again (reason: %4$s), so the phone runs %1$s, the kernel of this ROM build. Use Change kernel… to install %2$s again. TWRP log: /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s is not built into K4_UN1CA %3$s, so the update left %1$s, the kernel of this ROM build.</string>
+    <string name="sec_ext_kernel_err_battery">Charge your battery to at least %d%% or connect the charger, then try again. Nothing was changed.</string>
 </resources>

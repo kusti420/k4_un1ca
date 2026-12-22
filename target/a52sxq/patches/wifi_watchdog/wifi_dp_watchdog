@@ -18,7 +18,7 @@
 #      "repeated NUD failures" lockout of the network)
 #   2. if still dead 20 s later: one more restart
 #   3. if still dead: give up for 10 minutes (log), then start over.
-# Opt-out: setprop persist.sys.wifi_dp_watchdog 0 (adb shell). Status: sys.wifi_dp_watchdog, kernel log "wifi_dp_watchdog:".
+# Opt-out: setprop persist.sys.wifi_dp_watchdog 0 (adb shell). Status: sys.wifi_dp_watchdog, logcat tag wifi_dp_watchdog.
 # Cost: the loop never holds a wake lock (sleep is a plain timer, it does not wake the SoC from suspend). While Wi-Fi is
 # not the default route (off, cellular, hotspot only) it only looks once a minute; the status property is written on a
 # change only (a setprop every tick woke every property waiter in the system for nothing). A tick is a handful of
@@ -42,8 +42,10 @@ TICK=10
 GRACE=30      # seconds after the wlan0 default route appears
 COOLDOWN=600  # seconds to stay quiet after both actions failed
 
+# logcat, not /dev/kmsg: the service runs u:r:shell, which may not write kmsg_device (every line was lost there).
+# liblog never blocks the writer, and a failed line must not change anything the watchdog does.
 log() {
-    echo "wifi_dp_watchdog: $*" > /dev/kmsg 2> /dev/null
+    command log -t wifi_dp_watchdog "$*" > /dev/null 2>&1 || :
 }
 
 # The policy must remember an opt-out even if publishing it fails.

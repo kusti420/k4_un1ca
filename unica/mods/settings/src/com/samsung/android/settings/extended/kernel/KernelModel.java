@@ -69,7 +69,7 @@ final class KernelModel {
     static final long DATA_RESERVE = 16L << 20;
     /**
      * With a lock screen credential TWRP 3.7.1 stops at its decrypt page before it runs the script. The switch asks
-     * it to skip that page (skipDecryptCommand()), which this TWRP does for "--update_package=@...": proven on a
+     * it to skip that page (recoveryArguments()), which this TWRP does for "--update_package=@...": proven on a
      * pattern-locked phone in both directions, so the confirm dialog no longer says that recovery may ask for the
      * credential (lockNotice()). false brings that sentence back.
      */
@@ -84,6 +84,7 @@ final class KernelModel {
     static final String ERR_SPACE = "space";
     static final String ERR_IO = "io";
     static final String ERR_TETHERING = "tethering";
+    static final String ERR_BATTERY = "battery";
 
     /** Status kinds (banner). */
     static final int NONE = 0;
@@ -117,6 +118,9 @@ final class KernelModel {
 
         /** the active Tethering module's versionCode, or -1 if it cannot be told */
         long tetheringVersion();
+
+        /** the in-ROM updater's battery rule (InstallPower.ok): enough charge, or on the charger */
+        boolean installPowerOk();
 
         /** bytes this app can still write under dir (File.getUsableSpace) */
         long usableSpace(File dir);
@@ -630,13 +634,20 @@ final class KernelModel {
     }
 
     /**
-     * The recovery arguments (bootloader control block) for a phone with a lock screen credential. TWRP 3.7.1 turns
-     * "--update_package=X" into "install X" and, when X starts with "@" (a block map: the package of an encrypted
-     * /data, readable without decrypting it), skips its decrypt page and runs the recovery scripts right away. The
-     * name is not a block map and nothing is there: that install fails, and the script in /cache runs next.
+     * The recovery arguments (bootloader control block) of a switch, next to the TWRP script. K4 recovery does not run
+     * that script (only K4 builds that carry twrp_script.h do) and takes its job from here: "--update_pa" is the unique
+     * prefix getopt_long reads as update_package, while TWRP 3.7.1 matches the whole option name and does not see it.
+     * The job lives only in the bootloader message, which whichever recovery starts clears: no file of it can stay
+     * behind (Android's cleanup after a boot keeps /cache/recovery/command).
+     *
+     * secure (a lock screen credential): TWRP also gets "--update_package=X" with X starting with "@" (a block map:
+     * the package of an encrypted /data, readable without decrypting it), which makes it skip its decrypt page and run
+     * the scripts right away. Nothing is there: that install fails and the script runs next. It comes first because K4
+     * recovery takes the last one.
      */
-    static String skipDecryptCommand() {
-        return "--update_package=@" + CACHE_DIR + "/k4-kernel-switch\n";
+    static String recoveryArguments(File zip, boolean secure) {
+        return (secure ? "--update_package=@" + CACHE_DIR + "/k4-kernel-switch\n" : "")
+                + "--update_pa=" + zip.getAbsolutePath() + "\n";
     }
 
     /** The restore zip is there and is this build's (a ROM update changes the default package). */
@@ -670,12 +681,19 @@ final class KernelModel {
         }
     }
 
+    /** False also when nothing can tell: the same answer as the updater gives without a BatteryManager. */
+    boolean powerOk() {
+        return mEnv != null && mEnv.installPowerOk();
+    }
+
     private String prepareLocked(String id, boolean secure, Progress progress) {
         Entry e = choice(id);
         if (e == null || defaultEntry() == null) return ERR_UNKNOWN;
+        if (!powerOk()) return ERR_BATTERY;
         mBlockedVersion = tetheringBlock(e);
         if (mBlockedVersion != null && !mBlockedVersion.equals(mTetheringAccepted)) return ERR_TETHERING;
-        if (!Files.notExists(orsFile().toPath(), LinkOption.NOFOLLOW_LINKS)) return ERR_IO;
+        if (!Files.notExists(orsFile().toPath(), LinkOption.NOFOLLOW_LINKS)
+                || !Files.notExists(new File(mCacheDir, "command").toPath(), LinkOption.NOFOLLOW_LINKS)) return ERR_IO;
         Plan plan = plan(e, secure);
         if (plan.shortOf != null) {
             mShort = plan.shortOf;
@@ -714,6 +732,8 @@ final class KernelModel {
             done[0] += c.size;
         }
         if (!plan.zip.isFile()) return unstage(plan, ERR_IO);
+        // hashing and copying took time: nothing is published on a battery that has fallen below the rule meanwhile
+        if (!powerOk()) return unstage(plan, ERR_BATTERY);
         PUBLICATION.lock();
         try {
             return publish(plan, e);

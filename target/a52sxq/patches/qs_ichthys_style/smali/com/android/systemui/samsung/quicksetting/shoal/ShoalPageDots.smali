@@ -110,10 +110,49 @@
 
 
 # virtual methods
+.method naturalWidth()I
+    .registers 3
+
+    .line 87
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
+
+    if-gtz v0, :cond_6
+
+    const/4 v0, 0x0
+
+    goto :goto_18
+
+    :cond_6
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    int-to-float v0, v0
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    mul-float/2addr v0, v1
+
+    const/high16 v1, 0x41900000    # 18.0f
+
+    add-float/2addr v0, v1
+
+    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->density:F
+
+    mul-float/2addr v0, v1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    :goto_18
+    return v0
+.end method
+
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 18
 
-    .line 109
+    .line 113
     move-object/from16 v0, p0
 
     iget v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
@@ -124,7 +163,7 @@
 
     return-void
 
-    .line 110
+    .line 114
     :cond_8
     iget v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->density:F
 
@@ -142,7 +181,7 @@
 
     mul-float/2addr v5, v3
 
-    .line 111
+    .line 115
     iget v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
 
     sub-int/2addr v3, v2
@@ -157,7 +196,7 @@
 
     add-float/2addr v3, v5
 
-    .line 112
+    .line 116
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getLayoutDirection()I
 
     move-result v6
@@ -173,7 +212,7 @@
     :cond_27
     move v6, v7
 
-    .line 113
+    .line 117
     :goto_28
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getWidth()I
 
@@ -187,7 +226,7 @@
 
     div-float/2addr v8, v3
 
-    .line 114
+    .line 118
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getHeight()I
 
     move-result v9
@@ -198,7 +237,7 @@
 
     div-float/2addr v9, v3
 
-    .line 115
+    .line 119
     iget v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->position:F
 
     iget v11, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
@@ -217,7 +256,7 @@
 
     move-result v10
 
-    .line 116
+    .line 120
     nop
 
     :goto_48
@@ -225,7 +264,7 @@
 
     if-ge v7, v12, :cond_88
 
-    .line 117
+    .line 121
     if-eqz v6, :cond_53
 
     iget v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
@@ -239,7 +278,7 @@
     :cond_53
     move v12, v7
 
-    .line 118
+    .line 122
     :goto_54
     int-to-float v12, v12
 
@@ -257,12 +296,12 @@
 
     move-result v12
 
-    .line 119
+    .line 123
     mul-float v13, v5, v12
 
     add-float/2addr v13, v1
 
-    .line 120
+    .line 124
     iget-object v14, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->r:Landroid/graphics/RectF;
 
     add-float v15, v8, v13
@@ -271,7 +310,7 @@
 
     invoke-virtual {v14, v8, v9, v15, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 121
+    .line 125
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->r:Landroid/graphics/RectF;
 
     div-float v14, v1, v3
@@ -294,19 +333,19 @@
 
     invoke-virtual {v15, v2, v14, v14, v12}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 122
+    .line 126
     add-float/2addr v13, v4
 
     add-float/2addr v8, v13
 
-    .line 116
+    .line 120
     add-int/lit8 v7, v7, 0x1
 
     const/4 v2, 0x1
 
     goto :goto_48
 
-    .line 124
+    .line 128
     :cond_88
     return-void
 .end method
@@ -420,40 +459,12 @@
 .method protected onMeasure(II)V
     .registers 6
 
-    .line 101
-    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
-
-    if-gtz v0, :cond_6
-
-    const/4 v0, 0x0
-
-    goto :goto_18
-
-    :cond_6
-    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
-
-    add-int/lit8 v0, v0, -0x1
-
-    int-to-float v0, v0
-
-    const/high16 v1, 0x41400000    # 12.0f
-
-    mul-float/2addr v0, v1
-
-    const/high16 v1, 0x41900000    # 18.0f
-
-    add-float/2addr v0, v1
-
-    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->density:F
-
-    mul-float/2addr v0, v1
-
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    .line 105
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->naturalWidth()I
 
     move-result v0
 
-    .line 102
-    :goto_18
+    .line 106
     const/high16 v1, 0x40c00000    # 6.0f
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->density:F
@@ -464,7 +475,7 @@
 
     move-result v1
 
-    .line 103
+    .line 107
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getPaddingLeft()I
 
     move-result v2
@@ -481,7 +492,7 @@
 
     move-result p1
 
-    .line 104
+    .line 108
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->getPaddingTop()I
 
     move-result v0
@@ -498,10 +509,10 @@
 
     move-result p2
 
-    .line 103
+    .line 107
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->setMeasuredDimension(II)V
 
-    .line 105
+    .line 109
     return-void
 .end method
 
@@ -621,31 +632,31 @@
 .method setCount(I)V
     .registers 3
 
-    .line 87
+    .line 91
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
 
     if-ne v0, p1, :cond_5
 
     return-void
 
-    .line 88
+    .line 92
     :cond_5
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->count:I
 
-    .line 89
+    .line 93
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->requestLayout()V
 
-    .line 90
+    .line 94
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->invalidate()V
 
-    .line 91
+    .line 95
     return-void
 .end method
 
 .method setPosition(F)V
     .registers 3
 
-    .line 94
+    .line 98
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->position:F
 
     cmpl-float v0, v0, p1
@@ -654,13 +665,13 @@
 
     return-void
 
-    .line 95
+    .line 99
     :cond_7
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->position:F
 
-    .line 96
+    .line 100
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->invalidate()V
 
-    .line 97
+    .line 101
     return-void
 .end method

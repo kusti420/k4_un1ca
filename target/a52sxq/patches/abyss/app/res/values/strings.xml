@@ -22,6 +22,7 @@
     <!-- sys.abyss.state has no value: Abyss is turned off (the master switch, default off). Shown by the control
          center instead of its pages, and by the power menu countdown. The name is the IchthysOS one. -->
     <string name="not_installed">Abyss is turned off. Turn on Abyss in Settings first: Settings › K4_UN1CA Settings › Abyss.</string>
+    <string name="open_k4_settings">Open K4_UN1CA Settings</string>
     <string name="busy">Abyss is busy (%1$s). Try again in a moment.</string>
     <string name="failed">Could not start Abyss.</string>
     <string name="not_owner">Only the phone\'s owner can start Abyss, not other users or guests.</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ota_alert_available">Mise à jour système disponible</string>
+    <string name="ota_alert_version">Version %1$s (%2$d Mo)</string>
+    <string name="ota_alert_channel">Mises à jour système</string>
+    <string name="ota_alert_preparing">Préparation du téléchargement</string>
+    <string name="ota_alert_retry">Téléchargement interrompu. Nouvelle tentative dans 30 secondes</string>
+    <string name="ota_alert_stopped">Téléchargement de la mise à jour arrêté</string>
+    <string name="ota_alert_ready">Mise à jour %1$s prête</string>
+    <string name="ota_alert_install">Appuyez pour installer et redémarrer</string>
+    <string name="ota_alert_verifying">Vérification de la mise à jour</string>
+    <string name="ota_alert_downloading">Téléchargement de la mise à jour</string>
+    <string name="ota_alert_progress">%1$d %% (%2$d / %3$d Mo)</string>
+    <string name="ota_alert_space">Libérez %1$d Mo. Requis : %2$d Mo, disponible : %3$d Mo.</string>
+</resources>

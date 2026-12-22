@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Aggiornamenti K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Potrebbe causare problemi!</string>
     <string name="sec_ext_vulkan_title">Abilita renderer Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Carica la batteria almeno al %d%% o collega il caricabatterie, poi riprova. Non è stato modificato nulla.</string>
 </resources>

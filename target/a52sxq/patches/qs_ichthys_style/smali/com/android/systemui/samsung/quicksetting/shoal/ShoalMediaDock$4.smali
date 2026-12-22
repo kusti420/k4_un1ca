@@ -3,7 +3,7 @@
 .source "ShoalMediaDock.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/media/session/MediaSessionManager$OnActiveSessionsChangedListener;
 
 
 # annotations
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 491
+    .line 495
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -41,40 +41,62 @@
     return-void
 .end method
 
+.method static synthetic lambda$onActiveSessionsChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
+    .registers 1
 
-# virtual methods
-.method synthetic lambda$run$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaDock$4()V
-    .registers 3
-
-    .line 493
-    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;Z)V
+    .line 499
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
 .end method
 
-.method public run()V
-    .registers 2
 
-    .line 493
-    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+# virtual methods
+.method public onActiveSessionsChanged(Ljava/util/List;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Landroid/media/session/MediaController;",
+            ">;)V"
+        }
+    .end annotation
 
-    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetpendingRetry(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Ljava/lang/Runnable;
+    .line 497
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
-    move-result-object v0
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsessionsListener(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/media/session/MediaSessionManager$OnActiveSessionsChangedListener;
 
-    if-ne v0, p0, :cond_10
+    move-result-object p1
+
+    if-ne p0, p1, :cond_1c
+
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
+
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetlistening(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_11
+
+    goto :goto_1c
+
+    .line 499
+    :cond_11
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4$$ExternalSyntheticLambda0;
 
-    invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;)V
+    invoke-direct {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 494
-    :cond_10
+    .line 500
+    return-void
+
+    .line 497
+    :cond_1c
+    :goto_1c
     return-void
 .end method

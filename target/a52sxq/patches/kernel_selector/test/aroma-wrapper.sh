@@ -19,19 +19,23 @@ mkdir -p "$z/$A/k4" "$z/kernels" "$r/bin"
 cp "$k/twrp/keep-kernel.sh" "$z/kernels/keep-kernel.sh"
 printf 'boot=/boot\nvendor_boot=/vendor_boot\nversion=9.3.999-test\n' > "$z/kernels/aroma.prop"
 # fake AROMA: records its arguments and the page plan; $FAKE_AROMA = pick:<n> (the n-th shown entry, as aroma-config
-# writes it) | 77 (no display) | crash (exit 139 after writing a bogus answer) | hang (until the timeout) | quit (no answer)
+# writes it) | 77 (no display) | crash (exit 139 after writing a bogus answer) | hang (until the timeout) | quit (the script
+# began, no answer, exit 0: what the real binary does on Quit) | nothing (no script ran, exit 0) | noanswer (the script
+# reached its end without an answer)
 cat > "$z/$A/k4/aroma_installer-arm64" << 'SH'
 #!/bin/sh
 R=$K4_AROMA_TEST_ROOT
 printf '%s\n' "$@" > "$R/aroma.args"
 cp "$R/tmp/k4-aroma-menu.prop" "$R/aroma.menu" 2>/dev/null
 case $FAKE_AROMA in
-pick:*) sed -n "s/^id\.${FAKE_AROMA#pick:}=//p" "$R/tmp/k4-aroma-menu.prop" > "$R/tmp/k4-kernel-choice"; exit 0;;
+pick:*) echo started > "$R/tmp/k4-aroma-state"; echo done > "$R/tmp/k4-aroma-state"; sed -n "s/^id\.${FAKE_AROMA#pick:}=//p" "$R/tmp/k4-aroma-menu.prop" > "$R/tmp/k4-kernel-choice"; exit 0;;
 77) exit 77;;
 crash) echo bogus > "$R/tmp/k4-kernel-choice"; exit 139;;
 hang) exec sleep 60;;
 stop-*) exec python3 -I "$R/mute.py";;
-quit) exit 0;;
+quit) echo started > "$R/tmp/k4-aroma-state"; exit 0;;
+nothing) exit 0;;
+noanswer) echo done > "$R/tmp/k4-aroma-state"; exit 0;;
 esac
 SH
 # fake real updater: records its arguments and the choice it sees, then runs preflight (whose menu takes the choice)
@@ -90,13 +94,22 @@ setup() {
 }
 # run [updater rc]: the recovery's call: update-binary <api> <fd> <zip>
 run() {
-	FAKE_UPDATER_RC=${1:-0} sh "$k/aroma/update-binary" 3 1 "$r/rom.zip" > "$r/wrapper.out" 2>&1
+	FAKE_UPDATER_RC=${1:-0} sh "$k/aroma/update-binary" 3 1 "$r/rom.zip" > "$r/wrapper.stdout" 2> "$r/wrapper.out"
 	RC=$?
 	ARGS=$(cat "$r/updater.args" 2>/dev/null | tr "\n" " ")
 	GOT=$(cat "$r/updater.choice" 2>/dev/null)
 	CH=$(cat "$r/chosen" 2>/dev/null)
 	PLAN_OPTS=$(sed -n 's/^options=//p' "$r/tmp/k4-kernel-menu.plan" 2>/dev/null)
 	MENU=$(grep '^s\.' "$r/aroma.menu" 2>/dev/null | tr '\n' ' ')
+}
+
+# fd 1 is the mock recovery UI pipe. Only stderr can carry these receipts.
+receipt() {
+	if [ -s "$r/wrapper.stdout" ] || [ "$(cat "$r/wrapper.out")" != "$1" ]; then
+		echo "FAIL: expected only stderr <$1>"
+		cat "$r/wrapper.stdout" "$r/wrapper.out"
+		FAIL=$((FAIL + 1))
+	fi
 }
 
 # Retry after an interrupted run in the same recovery. A skipped page must
@@ -119,7 +132,7 @@ for retry in unattended missing badprop; do
 		(cd "$z" && zip -q "$r/rom.zip" kernels/aroma.prop) || exit 1
 		mv "$r/saved" "$z/kernels/aroma.prop";;
 	esac
-	FAKE_AROMA=quit run
+	FAKE_AROMA=nothing run
 	eq "$retry: updater ran" "$ARGS" "3 1 $r/rom.zip "
 	eq "$retry: stale choice discarded" "$GOT" ""
 	eq "$retry: kept custom" "$(cat "$r/tmp/k4-kernel-mode.prop")" mode=own
@@ -135,6 +148,7 @@ eq "cannot clear previous answer: updater never started" "$ARGS" ""
 
 # fresh install: all shipped, 6.12-susfs preselected; the page's pick reaches the updater and preflight
 setup 5.4.302-test fresh; FAKE_AROMA=pick:2 run
+receipt "K4 AROMA page rc=0 choice=6.12"
 eq "fresh: wrapper rc" "$RC" 0
 eq "fresh: updater args" "$ARGS" "3 1 $r/rom.zip "
 eq "fresh: plan" "$PLAN_OPTS" "6.12-susfs 6.12 5.4"
@@ -153,13 +167,32 @@ eq "rootfree shipped: page" "$MENU" "s.6.12-susfs=0 s.6.12=0 s.5.4=1 s.5.4-rootf
 eq "rootfree shipped: plan" "$PLAN_OPTS" "6.12-susfs 6.12 5.4 5.4-rootfree"
 eq "rootfree shipped: pick 4" "$GOT" "5.4-rootfree"
 # installed kernel preselected (6.12 release, no state)
-setup 6.12.58-test open; FAKE_AROMA=quit run
+setup 6.12.58-test open; FAKE_AROMA=nothing run
 case $MENU in *"=1 "*) PASS=$((PASS + 1));; *) FAIL=$((FAIL + 1)); echo "FAIL: installed 6.12: no preselection <$MENU>";; esac
-eq "quit: no choice handed over" "$GOT" ""
-eq "quit: key menu answered (timeout = preselected)" "$([ -n "$CH" ] && echo yes)" yes
+receipt "K4 AROMA page rc=0 choice=none"
+eq "no answer: no choice handed over" "$GOT" ""
+eq "no answer: key menu answered (timeout = preselected)" "$([ -n "$CH" ] && echo yes)" yes
+# Quit is the user saying no: the real updater never runs
+setup 6.12.58-test open; : > "$r/chosen"; FAKE_AROMA=quit run
+eq "quit: updater never started" "$ARGS" ""
+eq "quit: nothing chosen or installed" "$CH" ""
+eq "quit: the flash fails" "$RC" 1
+grep -q "Installation cancelled. Nothing was changed." "$r/wrapper.stdout" && PASS=$((PASS + 1)) || { FAIL=$((FAIL + 1)); echo "FAIL: quit: no message"; }
+# a script that reached its end without an answer is not a Quit
+setup 6.12.58-test open; FAKE_AROMA=noanswer run
+eq "finished without answer: the updater runs" "$([ -n "$ARGS" ] && echo yes)" yes
+# the page marks its start and its end in the file the wrapper reads
+head=$(grep -n 'k4-aroma-state", "started' "$k/aroma/aroma-config" | cut -d: -f1)
+tail=$(grep -n 'k4-aroma-state", "done' "$k/aroma/aroma-config" | cut -d: -f1)
+first=$(grep -n '^viewbox(' "$k/aroma/aroma-config" | cut -d: -f1)
+answer=$(grep -n 'write("/tmp/k4-kernel-choice"' "$k/aroma/aroma-config" | cut -d: -f1)
+eq "page marks: started before the first page, done after the answer" \
+	"$([ "${head:-999}" -lt "${first:-0}" ] && [ "${tail:-0}" -gt "${answer:-999}" ] && echo yes)" yes
 # no display: exit 77, the key menu asks, the updater still runs with the same args
 : > "$r/waits" || exit 1
 setup 5.4.302-test fresh; FAKE_AROMA=77 run 0
+receipt "K4 AROMA page rc=77 choice=none
+Touch installer: no display in this recovery, using the volume-key menu."
 eq "77: key menu observed" "$(grep -Fxm1 getevent "$r/waits")" getevent
 eq "77: wrapper rc" "$RC" 0
 eq "77: updater args" "$ARGS" "3 1 $r/rom.zip "
@@ -168,6 +201,7 @@ eq "77: key menu default" "$CH" "6.12-susfs"
 grep -q "no display" "$r/wrapper.out" && PASS=$((PASS + 1)) || { FAIL=$((FAIL + 1)); echo "FAIL: 77: no message"; }
 # a crash with a bogus answer: the answer is dropped
 setup 5.4.302-test fresh; FAKE_AROMA=crash run 0
+receipt "K4 AROMA page rc=139 choice=none"
 eq "crash: bogus answer dropped" "$GOT" ""
 eq "crash: key menu default" "$CH" "6.12-susfs"
 # Real AROMA suspends every ancestor through recovery. Only stop processes
@@ -198,18 +232,44 @@ while True:
 PYTHON
 for mode in stop-term stop-kill stop-crash; do
     setup 5.4.302-test fresh
-    FAKE_AROMA=$mode K4_AROMA_TIMEOUT=1 python3 -I - "$k/aroma/update-binary" "$r" <<'PYTHON' || exit 1
-import os, signal, subprocess, sys
+    FAKE_AROMA=$mode K4_AROMA_TIMEOUT=1 python3 -I - "$k/aroma/update-binary" "$r" <<'PYTHON' || FAIL=$((FAIL + 1))
+import os, signal, subprocess, sys, time
 from pathlib import Path
 
 root = Path(sys.argv[2])
-for name in ("term", "muted", "chosen"):
+for name in ("term", "muted", "chosen", "updater.args"):
     (root/name).unlink(missing_ok=True)
 p = subprocess.Popen(["sh", sys.argv[1], "3", "1", root/"rom.zip"], start_new_session=True,
-                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+def await_event(name, seconds):
+    deadline = time.monotonic() + seconds
+    while not (root/name).exists():
+        if p.poll() is not None:
+            assert (root/name).exists(), (name, p.returncode, "wrapper exited before event")
+            return
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"{os.environ['FAKE_AROMA']}: waiting for {name} after {seconds}s")
+        try:
+            p.wait(timeout=0.05)
+        except subprocess.TimeoutExpired:
+            pass
+
 try:
-    output, _ = p.communicate(timeout=17 if os.environ["FAKE_AROMA"] == "stop-kill" else 6)
+    # Only the interval from stopped parents to the resumed updater measures
+    # the watchdog. Bound ZIP setup and kernel preflight independently.
+    await_event("muted", 30)
+    await_event("updater.args", 17 if os.environ["FAKE_AROMA"] == "stop-kill" else 6)
+    output, err = p.communicate(timeout=30)
     assert p.returncode == 0 and not output, output
+    mode = os.environ["FAKE_AROMA"]
+    rc = {"stop-kill": 137, "stop-term": 0, "stop-crash": 139}[mode]
+    expected = []
+    if mode != "stop-crash":
+        expected.append("K4 AROMA timer timeout=1s signal=TERM sent=yes")
+    if mode == "stop-kill":
+        expected.append("K4 AROMA timer timeout=1s signal=KILL sent=yes")
+    expected.append(f"K4 AROMA page rc={rc} choice=none")
+    assert err.decode().splitlines() == expected, (mode, err, expected)
     assert (root/"muted").exists()
     assert (root/"term").exists() == (os.environ["FAKE_AROMA"] != "stop-crash")
     assert (root/"chosen").read_text().strip() == "6.12-susfs"
@@ -227,11 +287,14 @@ PYTHON
 done
 # a page nobody answers: the timeout ends it
 setup 5.4.302-test fresh; FAKE_AROMA=hang run 0
+receipt "K4 AROMA timer timeout=5s signal=TERM sent=yes
+K4 AROMA page rc=143 choice=none"
 eq "hang: rc" "$RC" 0
 eq "hang: key menu default" "$CH" "6.12-susfs"
 # a root-free kernel in place: preflight would not ask, so the page stays out
 setup 5.4.302-test open 'selected=5.4-rootfree
 ' 1; rm -f "$r/aroma.args"; FAKE_AROMA=pick:1 run 0
+receipt ""
 eq "rootfree installed: plan empty" "$PLAN_OPTS" ""
 eq "rootfree installed: page not shown" "$([ -f "$r/aroma.args" ] && echo shown)" ""
 eq "rootfree installed: updater still runs" "$ARGS" "3 1 $r/rom.zip "

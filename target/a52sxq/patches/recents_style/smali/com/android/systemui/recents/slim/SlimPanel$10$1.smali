@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 810
+    .line 812
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$10$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$10;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 7
 
-    .line 812
+    .line 814
     invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
 
     move-result v0
@@ -61,7 +61,7 @@
 
     move-result-object v0
 
-    .line 813
+    .line 815
     iget v1, v0, Landroid/graphics/Insets;->left:I
 
     iget v2, v0, Landroid/graphics/Insets;->top:I
@@ -72,6 +72,6 @@
 
     invoke-virtual {p1, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 814
+    .line 816
     return-object p2
 .end method

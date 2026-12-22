@@ -174,4 +174,72 @@
         <item>V@0849.0 (Sept. 2025, Standard)</item>
         <item>V@0863.1 (Dez. 2025)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">Bildschirmauflösung, Auflösung, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Musikmodus nur mit Tasten, Android ist dabei ausgeschaltet. Aus: Abyss hinterlässt keine Spuren im System, bis du es einschaltest.</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">Abyss starten, Bluetooth, Internet, Module</string>
+    <string name="sec_ext_abyss_title">Abyss-Kontrollzentrum</string>
+    <string name="sec_ext_category_experimental">Experimentell</string>
+    <string name="sec_ext_category_graphics">Grafik</string>
+    <string name="sec_ext_category_home_clock">Uhr auf Startbildschirm</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_performance">Akku und Speicher</string>
+    <string name="sec_ext_charging_in_use_summary">Das Laden nicht verlangsamen, wenn das Telefon bei der Nutzung warm wird. Lädt schneller, aber das Telefon wird wärmer. Der Temperaturschutz des Akkus bleibt aktiv.</string>
+    <string name="sec_ext_charging_in_use_title">Volles Laden bei Nutzung</string>
+    <string name="sec_ext_drawer_icon_summary">Ein Symbol für die K4_UN1CA-Einstellungen zum Apps-Bildschirm hinzufügen</string>
+    <string name="sec_ext_drawer_icon_title">In Apps anzeigen</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatisch</item>
+        <item>Weiß</item>
+        <item>Themenfarbe</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">Uhrenfarbe</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatisch (hinter dem Motiv)</item>
+        <item>Oben</item>
+        <item>Mitte</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">Position der Uhr</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Ändern unter Hintergrundbild und Stil &gt; Galerie: Bild auswählen, dann Als Hintergrund festlegen &gt; Startbildschirm</string>
+    <string name="sec_ext_home_depth_clock_style_title">Uhrenstil</string>
+    <string name="sec_ext_home_depth_clock_summary">Große Uhr hinter der Person oder dem Objekt auf einem Hintergrundbild, das mit dem Hintergrundbild-Editor der Galerie erstellt wurde. Wird nur auf dem Startbildschirm angezeigt, auch wenn das Hintergrundbild für beide Bildschirme festgelegt ist.</string>
+    <string name="sec_ext_home_depth_clock_title">Tiefenuhr auf Startbildschirm</string>
+    <string name="sec_ext_kbhealth_checking">Wird geprüft…</string>
+    <string name="sec_ext_kbhealth_expired">Abgelaufen am %1$s</string>
+    <string name="sec_ext_kbhealth_none">Keine Keybox gefunden</string>
+    <string name="sec_ext_kbhealth_none_rom">Kein Keybox-Modul gefunden. Die ROM-Keybox oben wird verwendet.</string>
+    <string name="sec_ext_kbhealth_pif_double">Zwei Play-Integrity-Ebenen aktiv: Schalte diesen Schalter oder das PIF-Modul aus</string>
+    <string name="sec_ext_kbhealth_pif_locked">Aus: Das Modul %1$s übernimmt Play Integrity</string>
+    <string name="sec_ext_kbhealth_revoked">WIDERRUFEN (Schlüssel kompromittiert)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">WIDERRUFEN (Softwarefehler)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Von Google WIDERRUFEN</string>
+    <string name="sec_ext_kbhealth_software">Software-Keybox: Geräteintegrität kann nicht bestanden werden</string>
+    <string name="sec_ext_kbhealth_source">Von %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Von Google gesperrt</string>
+    <string name="sec_ext_kbhealth_title">Keybox-Status</string>
+    <string name="sec_ext_kbhealth_unavailable">Status nicht verfügbar. Zum erneuten Prüfen tippen.</string>
+    <string name="sec_ext_kbhealth_unchecked">Läuft am %1$s ab. Ein Widerruf konnte nicht geprüft werden (offline?)</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox gefunden, kann aber nicht gelesen werden</string>
+    <string name="sec_ext_kbhealth_valid">Gültig bis %1$s</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Zwei Play-Integrity-Ebenen aktiv: Schalte den Schalter „Play Integrity Fix“ oder das PIF-Modul aus</string>
+    <string name="sec_ext_kbhealth_warn_vending">Der Play Store steht nicht in der Zielliste deines Keybox-Moduls</string>
+    <string name="sec_ext_kbhealth_warning_title">Achtung</string>
+    <string name="sec_ext_play_profile_dialog_msg">Die Daten des Play Store (Einstellungen, Suchverlauf) werden gelöscht. Deine Apps und dein Google-Konto bleiben erhalten. Starte danach das Telefon neu und öffne dann den Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_negative">Abbrechen</string>
+    <string name="sec_ext_play_profile_dialog_positive">Löschen</string>
+    <string name="sec_ext_play_profile_dialog_title">Play-Geräteprofil erneuern?</string>
+    <string name="sec_ext_play_profile_done">Play Store-Daten gelöscht. Neu starten und dann den Play Store öffnen.</string>
+    <string name="sec_ext_play_profile_failed">Play Store-Daten konnten nicht gelöscht werden</string>
+    <string name="sec_ext_play_profile_summary">Play Store-Daten löschen, damit er dieses Gerät erneut registriert</string>
+    <string name="sec_ext_play_profile_title">Play-Geräteprofil erneuern</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Die vorherige Auflösung wird in %1$d s wiederhergestellt.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Diese Auflösung beibehalten?</string>
+    <string name="sec_ext_screen_resolution_custom">Benutzerdefiniert</string>
+    <string name="sec_ext_screen_resolution_keep">Beibehalten</string>
+    <string name="sec_ext_screen_resolution_native">Natives FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Zurücksetzen</string>
+    <string name="sec_ext_screen_resolution_title">Bildschirmauflösung</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Der Bildschirmzoom ist bei 540p nicht verfügbar. Wechsle die Bildschirmauflösung auf HD+ oder Nativ, um ihn zu ändern.</string>
+    <string name="sec_ext_zram_zstd_summary">Mehr Apps passen in den Arbeitsspeicher, aber der Prozessor wird stärker belastet. Wird nach einem Neustart wirksam.</string>
+    <string name="sec_ext_zram_zstd_title">Stärkere RAM-Komprimierung (zstd)</string>
 </resources>

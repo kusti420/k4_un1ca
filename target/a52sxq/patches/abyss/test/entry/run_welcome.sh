@@ -20,7 +20,7 @@ import json, re, sys, xml.etree.ElementTree as ET
 from pathlib import Path
 res, stub = map(Path, sys.argv[1:])
 rows = []
-for lang in ("en", "ar", "de", "es", "ja", "ru", "tr"):
+for lang in ("en", "ar", "de", "es", "fr", "ja", "ru", "tr"):
     path = res / ("values" if lang == "en" else "values-" + lang) / "strings_return.xml"
     strings = {item.attrib["name"]: item.text for item in ET.parse(path).findall("string")}
     placeholders = {key: sorted(re.findall(r"%[0-9]+[$][ds]", val)) for key, val in strings.items()}

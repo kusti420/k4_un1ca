@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 1694
+    .line 1711
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$21;->val$item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$21;->val$owner:I
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 4
 
-    .line 1697
+    .line 1714
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$21;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmApp(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/content/Context;
@@ -77,6 +77,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimTasks;->start(Landroid/content/Context;Lcom/android/systemui/recents/slim/SlimTasks$Item;I)V
 
-    .line 1698
+    .line 1715
     return-void
 .end method

@@ -121,8 +121,8 @@ final class SlimSidebar extends FrameLayout {
         LinearLayout list = new LinearLayout(getContext());
         list.setOrientation(LinearLayout.VERTICAL);
         list.setGravity(Gravity.CENTER);
-        int desired = mIconSize + mPadding * 2 + (mHideLabels ? 0 : mTextSize * 2);
-        mItemHeight = SlimLogic.sidebarItemHeight(windowHeight, desired);
+        int height = mIconSize + mPadding * 2 + (mHideLabels ? 0 : mTextSize * 2);
+        mItemHeight = SlimLogic.sidebarItemHeight(windowHeight, height);
         for (Object o : entries) {
             final Entry e = (Entry) o;
             TextView tv = new TextView(getContext());
@@ -165,7 +165,8 @@ final class SlimSidebar extends FrameLayout {
                     return false;
                 }
             });
-            list.addView(tv, new LinearLayout.LayoutParams(desired, mItemHeight));
+            // as wide as the window (widthPx): a long name ends in its ellipsis inside it
+            list.addView(tv, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, mItemHeight));
         }
         mScroll = new SnapScrollView(getContext());
         mScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -186,7 +187,7 @@ final class SlimSidebar extends FrameLayout {
         boolean cancel = mQueued == e;
         mQueued = cancel ? null : e;
         if (mToast != null) mToast.cancel();
-        String text = cancel ? SlimText.get(getContext(), "Cancelled app launch")
+        String text = cancel ? SlimText.get(getContext(), "Canceled app launch")
                 : SlimText.get(getContext(), "Launch %s after closing recents")
                 .replace("%s", String.valueOf(e.label));
         mToast = Toast.makeText(getContext(), text, Toast.LENGTH_SHORT);

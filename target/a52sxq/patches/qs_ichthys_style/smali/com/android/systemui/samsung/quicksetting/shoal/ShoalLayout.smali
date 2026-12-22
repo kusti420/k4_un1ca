@@ -55,10 +55,10 @@
 .method static alphaBox([IIII)[F
     .registers 13
 
-    .line 317
+    .line 325
     nop
 
-    .line 318
+    .line 326
     const/4 v0, -0x1
 
     const/4 v1, 0x0
@@ -74,16 +74,16 @@
     :goto_7
     if-ge v3, p2, :cond_26
 
-    .line 319
+    .line 327
     mul-int v6, v3, p1
 
-    .line 320
+    .line 328
     move v7, v1
 
     :goto_c
     if-ge v7, p1, :cond_23
 
-    .line 321
+    .line 329
     add-int v8, v6, v7
 
     aget v8, p0, v8
@@ -92,40 +92,40 @@
 
     if-le v8, p3, :cond_20
 
-    .line 322
+    .line 330
     if-ge v7, v4, :cond_19
 
     move v4, v7
 
-    .line 323
+    .line 331
     :cond_19
     if-le v7, v0, :cond_1c
 
     move v0, v7
 
-    .line 324
+    .line 332
     :cond_1c
     if-ge v3, v5, :cond_1f
 
     move v5, v3
 
-    .line 325
+    .line 333
     :cond_1f
     move v2, v3
 
-    .line 320
+    .line 328
     :cond_20
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_c
 
-    .line 318
+    .line 326
     :cond_23
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_7
 
-    .line 329
+    .line 337
     :cond_26
     if-gez v0, :cond_2a
 
@@ -133,7 +133,7 @@
 
     return-object p0
 
-    .line 330
+    .line 338
     :cond_2a
     int-to-float p0, v4
 
@@ -293,10 +293,35 @@
     return p0
 .end method
 
+.method static footerMiddle(IIII)I
+    .registers 4
+
+    .line 269
+    mul-int/lit8 p2, p2, 0x2
+
+    add-int/2addr p1, p2
+
+    mul-int/lit8 p3, p3, 0x4
+
+    add-int/2addr p1, p3
+
+    mul-int/lit8 p1, p1, 0x2
+
+    sub-int/2addr p0, p1
+
+    const/4 p1, 0x0
+
+    invoke-static {p1, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    return p0
+.end method
+
 .method static glyphPlacement([FFFFFFFF)Z
     .registers 12
 
-    .line 303
+    .line 311
     sub-float v0, p3, p1
 
     sub-float v1, p4, p2
@@ -305,7 +330,7 @@
 
     move-result v0
 
-    .line 304
+    .line 312
     const/4 v1, 0x0
 
     cmpl-float v2, v0, v1
@@ -320,11 +345,11 @@
 
     goto :goto_27
 
-    .line 305
+    .line 313
     :cond_13
     div-float/2addr p7, v0
 
-    .line 306
+    .line 314
     add-float/2addr p1, p3
 
     mul-float/2addr p1, p7
@@ -337,7 +362,7 @@
 
     aput p5, p0, v3
 
-    .line 307
+    .line 315
     add-float/2addr p2, p4
 
     mul-float/2addr p2, p7
@@ -350,15 +375,15 @@
 
     aput p6, p0, p1
 
-    .line 308
+    .line 316
     const/4 p2, 0x2
 
     aput p7, p0, p2
 
-    .line 309
+    .line 317
     return p1
 
-    .line 304
+    .line 312
     :cond_27
     :goto_27
     return v3
@@ -367,25 +392,25 @@
 .method static headerLines(FFFF)[F
     .registers 7
 
-    .line 352
+    .line 360
     const v0, 0x3fa8f5c2    # 1.3199999f
 
     mul-float/2addr v0, p1
 
-    .line 353
+    .line 361
     const v1, 0x3f9c28f6    # 1.22f
 
     mul-float/2addr v1, p2
 
-    .line 354
+    .line 362
     add-float/2addr v1, v0
 
-    .line 355
+    .line 363
     invoke-static {v1, p3}, Ljava/lang/Math;->max(FF)F
 
     move-result p3
 
-    .line 356
+    .line 364
     sub-float v1, p3, v1
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -394,7 +419,7 @@
 
     add-float/2addr p0, v1
 
-    .line 357
+    .line 365
     const v1, 0x3f828f5c    # 1.02f
 
     mul-float/2addr p1, v1
@@ -789,7 +814,7 @@
 .method static insetOverlap(II)I
     .registers 3
 
-    .line 273
+    .line 281
     const/4 v0, 0x0
 
     invoke-static {v0, p1}, Ljava/lang/Math;->max(II)I
@@ -805,7 +830,7 @@
     return p0
 .end method
 
-.method static junctionCentre(IIII)[F
+.method static junctionCentre(IIIII)[F
     .registers 6
 
     .line 241
@@ -816,25 +841,29 @@
     .line 242
     int-to-float p1, p1
 
-    int-to-float v0, p3
+    int-to-float p3, p3
 
-    const/high16 v1, 0x40000000    # 2.0f
+    const/high16 v0, 0x40000000    # 2.0f
 
-    div-float/2addr v0, v1
+    div-float/2addr p3, v0
 
-    add-float/2addr p1, v0
+    add-float/2addr p1, p3
 
-    add-int/lit8 v1, p0, 0x1
+    add-int/lit8 p3, p0, 0x1
 
-    mul-int/2addr v1, p2
+    mul-int/2addr p3, p2
 
-    mul-int/2addr p0, p3
+    mul-int/2addr p0, p4
 
-    add-int/2addr v1, p0
+    add-int/2addr p3, p0
 
-    int-to-float p0, v1
+    int-to-float p0, p3
 
-    add-float/2addr p0, v0
+    int-to-float p2, p4
+
+    div-float/2addr p2, v0
+
+    add-float/2addr p0, p2
 
     const/4 p2, 0x2
 
@@ -854,7 +883,7 @@
 .method static materialCanvas(FF)Z
     .registers 3
 
-    .line 292
+    .line 300
     const/high16 v0, 0x41800000    # 16.0f
 
     cmpl-float v0, p0, v0
@@ -965,8 +994,8 @@
     return-object p0
 .end method
 
-.method static scoopCentres(IIIZ)[F
-    .registers 5
+.method static scoopCentres(IIIIZ)[F
+    .registers 6
 
     .line 260
     int-to-float p2, p2
@@ -975,42 +1004,46 @@
 
     div-float/2addr p2, v0
 
+    int-to-float p3, p3
+
+    div-float/2addr p3, v0
+
     .line 261
-    if-eqz p3, :cond_9
+    if-eqz p4, :cond_b
 
     int-to-float p0, p0
 
     add-float/2addr p0, p2
 
-    goto :goto_a
+    goto :goto_c
 
-    :cond_9
+    :cond_b
     neg-float p0, p2
 
-    :goto_a
-    neg-float p3, p2
+    :goto_c
+    neg-float p2, p3
 
     int-to-float p1, p1
 
-    add-float/2addr p1, p2
+    add-float/2addr p1, p3
 
-    const/4 p2, 0x3
+    const/4 p3, 0x3
 
-    new-array p2, p2, [F
+    new-array p3, p3, [F
 
-    const/4 v0, 0x0
+    const/4 p4, 0x0
 
-    aput p0, p2, v0
+    aput p0, p3, p4
 
     const/4 p0, 0x1
 
-    aput p3, p2, p0
+    aput p2, p3, p0
 
     const/4 p0, 0x2
 
-    aput p1, p2, p0
+    aput p1, p3, p0
 
-    return-object p2
+    return-object p3
 .end method
 
 .method static scooped(I[I)Z

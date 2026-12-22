@@ -3,6 +3,7 @@ package com.samsung.android.settings.extended.ui;
 import android.content.Context;
 import android.os.SemSystemProperties;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.TogglePreferenceController;
 
 import java.io.BufferedReader;
@@ -35,6 +36,7 @@ public class ZramAlgorithmController extends TogglePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4; // DISABLED_FOR_USER
         return supported(readNode()) ? 0 : 5;   // AVAILABLE : DISABLED_DEPENDENT_SETTING (shown, greyed out)
     }
 
@@ -45,6 +47,7 @@ public class ZramAlgorithmController extends TogglePreferenceController {
 
     @Override
     public boolean setChecked(boolean checked) {
+        if (!OwnerOnly.isOwner(mContext)) return false;
         if (checked && !supported(readNode())) return false;
         SemSystemProperties.set(PROP, checked ? ZSTD : OFF);
         return true;

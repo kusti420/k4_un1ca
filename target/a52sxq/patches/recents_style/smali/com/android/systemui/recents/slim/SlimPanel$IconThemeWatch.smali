@@ -34,20 +34,20 @@
         }
     .end annotation
 
-    .line 281
+    .line 282
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
-    .line 282
+    .line 283
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
 
     move-result-object p1
 
     invoke-direct {p0, p1}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
 
-    .line 283
+    .line 284
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->resolver:Landroid/content/ContentResolver;
 
-    .line 284
+    .line 285
     return-void
 .end method
 
@@ -56,7 +56,7 @@
 .method synthetic lambda$register$0$com-android-systemui-recents-slim-SlimPanel$IconThemeWatch()V
     .registers 3
 
-    .line 293
+    .line 294
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmIconTheme(Lcom/android/systemui/recents/slim/SlimPanel;)Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
@@ -71,7 +71,7 @@
 
     invoke-static {v0, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmIconTheme(Lcom/android/systemui/recents/slim/SlimPanel;Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;)V
 
-    .line 294
+    .line 295
     :cond_e
     return-void
 .end method
@@ -79,7 +79,7 @@
 .method public onChange(Z)V
     .registers 3
 
-    .line 308
+    .line 309
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmIconTheme(Lcom/android/systemui/recents/slim/SlimPanel;)Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;
@@ -94,7 +94,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mforgetLabels(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/lang/String;)V
 
-    .line 309
+    .line 310
     :cond_e
     return-void
 .end method
@@ -102,7 +102,7 @@
 .method register()V
     .registers 4
 
-    .line 288
+    .line 289
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->resolver:Landroid/content/ContentResolver;
 
@@ -118,21 +118,21 @@
     :try_end_c
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_c} :catch_d
 
-    .line 295
+    .line 296
     goto :goto_23
 
-    .line 290
+    .line 291
     :catch_d
     move-exception v0
 
-    .line 291
+    .line 292
     const-string v1, "SlimRecents"
 
     const-string v2, "Cannot observe icon theme"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 292
+    .line 293
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -145,7 +145,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 296
+    .line 297
     :goto_23
     return-void
 .end method
@@ -153,7 +153,7 @@
 .method unregister()V
     .registers 4
 
-    .line 300
+    .line 301
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$IconThemeWatch;->resolver:Landroid/content/ContentResolver;
 
@@ -161,21 +161,21 @@
     :try_end_5
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 303
+    .line 304
     goto :goto_e
 
-    .line 301
+    .line 302
     :catch_6
     move-exception v0
 
-    .line 302
+    .line 303
     const-string v1, "SlimRecents"
 
     const-string v2, "Cannot release icon theme observer"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 304
+    .line 305
     :goto_e
     return-void
 .end method

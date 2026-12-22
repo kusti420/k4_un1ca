@@ -22,7 +22,6 @@ import android.text.format.Formatter;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.animation.PathInterpolator;
 import android.widget.Button;
@@ -85,6 +84,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (!Ota.systemUser()) {
+            finish();
+            return;
+        }
         getWindow().setDecorFitsSystemWindows(false);
         setContentView(res("layout", "base_activity_template"));
         toolbar = v("tool_bar");
@@ -204,7 +207,7 @@ public class MainActivity extends Activity {
             renderProgress(s);
         } else if (checking && meta == null) {
             renderInfo(Info.CHECKING);
-        } else if (meta != null && meta.newerThanRunning()) {
+        } else if (meta != null && meta.offerable()) {
             if (Ota.readyFor(this, meta)) renderReady();
             else renderAvailable(s);
         } else {
@@ -313,13 +316,14 @@ public class MainActivity extends Activity {
         resetSpeed();
         long part = Ota.reusableBytes(this, meta);
         boolean paused = part > 0 && part < meta.size;
-        boolean failed = s.error != null && !s.error.startsWith("Download paused");
+        Ota.Reason why = s.error;
+        boolean failed = why != null && why.failed;
         title.setText(str(failed ? "STR_FOTA_DOWNLOAD_FAIL_TITLE"
                 : paused ? "STR_DOWNLOAD_PAUSED" : "STR_FOTA_DOWNLOAD_CONFIRM_TITLE_PHONE"));
-        String warn = s.error != null ? s.error : null;
+        String warn = why != null ? why.text(this) : null;
         if (warn == null && getSystemService(ConnectivityManager.class).isActiveNetworkMetered())
             warn = str("STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING_AND_WIFI_RECOMMENDATION");
-        setBody(warn);
+        setBody(offerBody(warn));
         subContent("available", false);
         if (paused) {
             progressContainer.setVisibility(View.VISIBLE);
@@ -338,10 +342,17 @@ public class MainActivity extends Activity {
         showInfoMode(false);
         resetSpeed();
         title.setText(str("STR_FOTA_INSTALL_CONFIRM_TITLE"));
-        setBody(str("STR_FOTA_INSTALL_RESTART_PHONE"));
+        setBody(offerBody(str("STR_FOTA_INSTALL_RESTART_PHONE")));
         subContent("ready", true);
         progressContainer.setVisibility(View.GONE);
         buttons(str("STR_BTN_LATER"), this::finish, str("STR_BTN_INSTALL"), this::confirmInstall, true, false);
+    }
+
+    /** An offer screen says first that installing this very build failed last time (Ota.cleanup records that). */
+    private CharSequence offerBody(CharSequence text) {
+        if (!("fail:" + meta.version).equals(Ota.prefs(this).getString("result", null))) return text;
+        String failed = str("ota_last_update_failed", meta.version);
+        return text == null ? failed : failed + "\n\n" + text;
     }
 
     /** What's new, Update information and Caution; rebuilt only when the screen or the offered build changes. */
@@ -408,12 +419,10 @@ public class MainActivity extends Activity {
 
     /**
      * buttons_content (two buttons, equal width) or one_button_content (one centred button). A null label hides that
-     * button. busy = the high-emphasis button is dimmed with a spinner on it (progress_button_content).
+     * button; {@link ButtonRow} lays them out. busy = the high-emphasis button is dimmed with a spinner on it (progress_button_content).
      */
     private void buttons(String mLabel, Runnable mAction, String hLabel, Runnable hAction, boolean enabled, boolean busyNow) {
         progressMode = 0;
-        boolean two = mLabel != null && hLabel != null;
-        int minW = getResources().getDimensionPixelSize(res("dimen", "button_single_min_width"));
         medium.setVisibility(mLabel != null ? View.VISIBLE : View.GONE);
         highFrame.setVisibility(hLabel != null ? View.VISIBLE : View.GONE);
         if (mLabel != null) {
@@ -421,13 +430,8 @@ public class MainActivity extends Activity {
             medium.setOnClickListener(x -> mAction.run());
             medium.setEnabled(true);
             medium.setAlpha(1f);
-            layoutButton(medium, two, minW);
-            ((LinearLayout.LayoutParams) medium.getLayoutParams())
-                    .setMarginEnd(two ? getResources().getDimensionPixelSize(res("dimen", "spacing_horizontal_small")) : 0);
         }
         if (hLabel != null) {
-            layoutButton(highFrame, two, minW);
-            high.setMinWidth(two ? 0 : minW);
             high.setText(busyNow ? "" : hLabel);
             high.setContentDescription(hLabel);
             high.setOnClickListener(x -> hAction.run());
@@ -435,14 +439,6 @@ public class MainActivity extends Activity {
             high.setAlpha(busyNow || !enabled ? 0.4f : 1f);
             busy.setVisibility(busyNow ? View.VISIBLE : View.GONE);
         }
-    }
-
-    private static void layoutButton(View view, boolean two, int minW) {
-        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) view.getLayoutParams();
-        lp.width = two ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT;
-        lp.weight = two ? 1 : 0;
-        view.setMinimumWidth(two ? 0 : minW);
-        view.setLayoutParams(lp);
     }
 
     private void pickHero() {
@@ -504,7 +500,7 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 wait.dismiss();
                 new AlertDialog.Builder(this).setTitle(str("ota_install_start_fail"))
-                        .setMessage(String.valueOf(e.getMessage()))
+                        .setMessage(Ota.installFailure(e).text(this))
                         .setPositiveButton(str("STR_BTN_OK"), null).show();
             }
         }, 400);
@@ -518,7 +514,7 @@ public class MainActivity extends Activity {
 
     private void showLowBattery() {
         new AlertDialog.Builder(this).setTitle(str("STR_COMMON_LOW_BATTERY"))
-                .setMessage(str("STR_FOTA_CHARGE_YOUR_BATTERY", 30))
+                .setMessage(str("STR_FOTA_CHARGE_YOUR_BATTERY", InstallPower.MIN_PERCENT))
                 .setPositiveButton(str("STR_BTN_OK"), null).show();
     }
 

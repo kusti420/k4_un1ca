@@ -26,6 +26,8 @@
 
 .field uploaded:Ljava/lang/String;
 
+.field variant:Ljava/lang/String;
+
 .field version:Ljava/lang/String;
 
 
@@ -64,6 +66,16 @@
 
     iput-object p0, v1, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
+    const-string p0, "variant"
+
+    const-string v2, ""
+
+    invoke-virtual {v0, p0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    iput-object p0, v1, Lcom/android/systemupdater/Ota$Meta;->variant:Ljava/lang/String;
+
     const-string p0, "file"
 
     invoke-virtual {v0, p0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -76,9 +88,9 @@
 
     invoke-virtual {v0, p0}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
 
-    move-result-wide v2
+    move-result-wide v3
 
-    iput-wide v2, v1, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iput-wide v3, v1, Lcom/android/systemupdater/Ota$Meta;->size:J
 
     const-string p0, "sha256"
 
@@ -93,8 +105,6 @@
     iput-object p0, v1, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
     const-string p0, "uploaded"
-
-    const-string v2, ""
 
     invoke-virtual {v0, p0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -116,7 +126,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_67
+    if-eqz p0, :cond_6f
 
     iget-object p0, v1, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
@@ -126,7 +136,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_67
+    if-eqz p0, :cond_6f
 
     iget-wide v2, v1, Lcom/android/systemupdater/Ota$Meta;->size:J
 
@@ -134,7 +144,7 @@
 
     cmp-long p0, v2, v4
 
-    if-lez p0, :cond_67
+    if-lez p0, :cond_6f
 
     iget-object p0, v1, Lcom/android/systemupdater/Ota$Meta;->file:Ljava/lang/String;
 
@@ -144,11 +154,11 @@
 
     move-result p0
 
-    if-nez p0, :cond_67
+    if-nez p0, :cond_6f
 
     return-object v1
 
-    :cond_67
+    :cond_6f
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
     const-string v0, "bad ota.json"
@@ -192,8 +202,14 @@
     return-object p0
 .end method
 
-.method newerThanRunning()Z
+.method offerable()Z
     .registers 2
+
+    invoke-virtual {p0}, Lcom/android/systemupdater/Ota$Meta;->sameVariant()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
 
     iget-object p0, p0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
@@ -205,13 +221,13 @@
 
     move-result p0
 
-    if-lez p0, :cond_e
+    if-lez p0, :cond_14
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_e
+    :cond_14
     const/4 p0, 0x0
 
     return p0
@@ -249,6 +265,20 @@
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     return-void
+.end method
+
+.method sameVariant()Z
+    .registers 2
+
+    iget-object p0, p0, Lcom/android/systemupdater/Ota$Meta;->variant:Ljava/lang/String;
+
+    sget-object v0, Lcom/android/systemupdater/Ota;->VARIANT:Ljava/lang/String;
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method url()Ljava/lang/String;

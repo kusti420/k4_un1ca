@@ -15,7 +15,7 @@ from pathlib import Path
 
 LABELS = {'broken', 'white', 'd6a3t'}
 FILES = {'summary.txt', 'boot.txt', 'state.txt', 'events.txt', 'rules.txt',
-         'systemui.txt', 'incident.txt', 'events_previous.txt'}
+         'systemui.txt', 'incident.txt', 'events_previous.txt', 'radio.txt'}
 LIMIT = 20_000_000
 
 

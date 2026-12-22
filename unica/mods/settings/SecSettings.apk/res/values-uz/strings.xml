@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">Tizim sozlamalari</string>
+    <string name="sec_ext_kernel_err_battery">Batareyani kamida %d%% gacha quvvatlang yoki quvvatlagichni ulang, soʻng qayta urining. Hech narsa oʻzgartirilmadi.</string>
 </resources>

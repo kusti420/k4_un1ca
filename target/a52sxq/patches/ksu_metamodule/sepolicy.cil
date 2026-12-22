@@ -22,3 +22,5 @@
 (allow shell metamod_prop (property_service (set)))
 (allow shell metamod_prop (file (read getattr map open)))
 (allow shell metamod_status_prop (file (read getattr map open)))
+; a /system process, so a platform domain: without this every platform property / file it uses breaks a neverallow
+; (coredomain: added to the platform's own statement in customize.sh)

@@ -16,3 +16,5 @@
 (allow apex_dm_relabel kmsg_device (chr_file (getattr write open)))
 (allow apex_dm_relabel block_device (dir (read open)))
 (allow apex_dm_relabel apex_dm_device (lnk_file (read getattr)))
+; a /system process, so a platform domain: without this every platform property / file it uses breaks a neverallow
+; (coredomain: added to the platform's own statement in customize.sh)

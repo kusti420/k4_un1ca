@@ -1365,7 +1365,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             }));
             listButton = new GlyphButton(c, ShoalNotesGlyphs.LIST, ShoalPanelLabels.text("Checklist item"), true);
             listButton.setOnClickListener(v -> ShoalMediaDock.guarded(this::toggleItem));
-            tintButton = new GlyphButton(c, ShoalNotesGlyphs.TINT, ShoalPanelLabels.text("Colour"), true);
+            tintButton = new GlyphButton(c, ShoalNotesGlyphs.TINT, ShoalPanelLabels.text("Color"), true);
             tintButton.setOnClickListener(v -> ShoalMediaDock.guarded(() -> {
                 tintOpen = true;
                 sync();
@@ -1398,7 +1398,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
 
             tintRow = new LinearLayout(c);
             tintRow.setGravity(Gravity.CENTER_VERTICAL);
-            tintRow.setContentDescription(ShoalPanelLabels.text("Colour"));
+            tintRow.setContentDescription(ShoalPanelLabels.text("Color"));
             addView(tintRow, new LayoutParams(LayoutParams.MATCH_PARENT, px(38)));
 
             field.setOnFocusChangeListener((v, has) -> ShoalMediaDock.guarded(() -> {
@@ -1648,7 +1648,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                         }
                     }
                 };
-                dot.setContentDescription(i == 0 ? ShoalPanelLabels.text("No colour") : ShoalPanelLabels.format("Colour %1$s", i));
+                dot.setContentDescription(i == 0 ? ShoalPanelLabels.text("No color") : ShoalPanelLabels.format("Color %1$s", i));
                 dot.setOnClickListener(v -> ShoalMediaDock.guarded(() -> {
                     drafts.active.tint = idx;
                     tintOpen = false;

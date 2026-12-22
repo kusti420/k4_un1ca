@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 904
+    .line 918
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$11;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 8
 
-    .line 908
+    .line 922
     :try_start_0
     invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
 
@@ -62,7 +62,7 @@
 
     move-result-object p1
 
-    .line 909
+    .line 923
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$11;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmContent(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/widget/LinearLayout;
@@ -117,20 +117,20 @@
     :try_end_3a
     .catchall {:try_start_0 .. :try_end_3a} :catchall_3b
 
-    .line 912
+    .line 926
     :cond_3a
     goto :goto_41
 
-    .line 910
+    .line 924
     :catchall_3b
     move-exception p1
 
-    .line 911
+    .line 925
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$11;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 913
+    .line 927
     :goto_41
     return-object p2
 .end method

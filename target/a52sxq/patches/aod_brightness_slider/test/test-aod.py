@@ -15,11 +15,13 @@ with tempfile.TemporaryDirectory() as tmp:
     have=module.read_text()
     fixed="currentMode()I" in have
     generated=t/"generated.smali"
-    run(sys.executable,mod/"gen_controller.py",repo/"target/a52sxq/patches/hfr/AdaptiveDelayPreferenceController.smali",generated,stdout=subprocess.DEVNULL)
+    run(sys.executable,mod/"gen_controller.py",mod.parent/"hfr/AdaptiveDelayPreferenceController.smali",generated,stdout=subprocess.DEVNULL)
     if fixed:assert generated.read_bytes()==module.read_bytes()
     # Link only the checked dependencies. The customization script only tests their presence.
     for ref in set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;",have)):
         if ref.endswith("/AodBrightnessPreferenceController;"):continue
+        # Ours, not in the staged APK: unica/mods/settings adds it later (post_mods.d/owner_only_check.py).
+        if ref=="Lcom/samsung/android/settings/extended/OwnerOnly;":continue
         rel=ref[1:-1]+".smali"
         actual,=stage.glob("smali*/"+rel)
         link=decoder/rel;link.parent.mkdir(parents=True,exist_ok=True);link.symlink_to(actual)

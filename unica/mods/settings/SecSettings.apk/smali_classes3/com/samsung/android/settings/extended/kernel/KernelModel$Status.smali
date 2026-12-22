@@ -28,7 +28,7 @@
 .method constructor <init>(ILjava/lang/String;)V
     .registers 4
 
-    .line 236
+    .line 240
     const-string v0, ""
 
     invoke-direct {p0, p1, p2, v0, v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
@@ -39,19 +39,19 @@
 .method constructor <init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .registers 5
 
-    .line 239
+    .line 243
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 240
+    .line 244
     iput p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->kind:I
 
-    .line 241
+    .line 245
     iput-object p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
 
-    .line 242
+    .line 246
     iput-object p3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->why:Ljava/lang/String;
 
-    .line 243
+    .line 247
     iput-object p4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->rom:Ljava/lang/String;
 
     return-void

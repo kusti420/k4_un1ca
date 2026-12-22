@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">Mises à jour K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">Ceci est instable et pourrait causer des problèmes !</string>
     <string name="sec_ext_vulkan_title">Activer le moteur de rendu Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">Chargez la batterie à au moins %d %% ou branchez le chargeur, puis réessayez. Rien n\'a été modifié.</string>
 </resources>

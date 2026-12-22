@@ -9,11 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Lorg/ichthys/abyss/EntryActivity;
 
-.field public final synthetic f$1:Landroid/content/Context;
+.field public final synthetic f$1:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lorg/ichthys/abyss/EntryActivity;Landroid/content/Context;)V
+.method public synthetic constructor <init>(Lorg/ichthys/abyss/EntryActivity;I)V
     .registers 3
 
     .line 0
@@ -21,7 +21,7 @@
 
     iput-object p1, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$0:Lorg/ichthys/abyss/EntryActivity;
 
-    iput-object p2, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$1:Landroid/content/Context;
+    iput p2, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$1:I
 
     return-void
 .end method
@@ -34,9 +34,9 @@
     .line 0
     iget-object v0, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$0:Lorg/ichthys/abyss/EntryActivity;
 
-    iget-object p0, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$1:Landroid/content/Context;
+    iget p0, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda7;->f$1:I
 
-    invoke-static {v0, p0}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$LxGouZD2ZCREqeAIxxry9ZTu0TI(Lorg/ichthys/abyss/EntryActivity;Landroid/content/Context;)V
+    invoke-static {v0, p0}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$zVoY2uqhxOfjuBZqRBrIanXwGaQ(Lorg/ichthys/abyss/EntryActivity;I)V
 
     return-void
 .end method

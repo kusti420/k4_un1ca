@@ -50,7 +50,7 @@ class Probe {
     public static void main(String[] args) {
         Probe instance = new Probe();
         int changes = 0;
-        for (String tag : "en-US tr-TR ja-JP ar-EG de-AT es-MX ru-RU fr-FR en-GB".split(" ")) {
+        for (String tag : "en-US tr-TR ja-JP ar-EG de-AT es-MX ru-RU fr-FR it-IT en-GB".split(" ")) {
             Locale.setDefault(Locale.forLanguageTag(tag));
             instance.refreshLabels();
             instance.refreshLabels();
@@ -69,13 +69,14 @@ with tempfile.TemporaryDirectory() as tmp:
     labels = shared + spoken + controls + ['unknown']
     rows = subprocess.check_output(['java', '-cp', tmp, pkg+'.Probe', *labels], text=True).splitlines()
     n = len(labels)
-    assert len(rows) == 9*n
-    for i, status in enumerate(['Scheduled', 'Planlı', '予定', 'مجدول', 'Geplant', 'Programado', 'По расписанию', 'Scheduled', 'Scheduled']):
+    assert len(rows) == 10*n
+    for i, status in enumerate(['Scheduled', 'Planlı', '予定', 'مجدول', 'Geplant', 'Programado', 'По расписанию', 'Programmé', 'Scheduled', 'Scheduled']):
         values = rows[i*n:(i+1)*n]
         assert values[1] == status and values[-1] == 'unknown'
-        if i in (0, 7, 8):
+        if i in (0, 8, 9):
             assert values == labels
         else:
-            assert all(a.strip() and a != b for a,b in zip(values[:-1], labels))
+            # French says "auto" for "auto"; every other label is translated.
+            assert all(a.strip() and (a != b or (i, b) == (7, 'auto')) for a,b in zip(values[:-1], labels))
             assert len(set(values)) == n
-print('PASS slider and dialog wiring, 20 labels and unknown key across 9 locale changes')
+print('PASS slider and dialog wiring, 20 labels and unknown key across 10 locale changes')

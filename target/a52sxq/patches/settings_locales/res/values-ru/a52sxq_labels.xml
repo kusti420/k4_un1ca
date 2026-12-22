@@ -174,4 +174,72 @@
         <item>V@0849.0 (сент. 2025, по умолчанию)</item>
         <item>V@0863.1 (дек. 2025)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">Разрешение экрана, разрешение, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Музыкальный режим с управлением только кнопками при выключенном Android. Выкл.: Abyss не оставляет следов в системе, пока вы его не включите.</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">Вход в Abyss, Bluetooth, интернет, модули</string>
+    <string name="sec_ext_abyss_title">Центр управления Abyss</string>
+    <string name="sec_ext_category_experimental">Экспериментальные</string>
+    <string name="sec_ext_category_graphics">Графика</string>
+    <string name="sec_ext_category_home_clock">Часы на главном экране</string>
+    <string name="sec_ext_category_kernel">Ядро</string>
+    <string name="sec_ext_category_performance">Батарея и память</string>
+    <string name="sec_ext_charging_in_use_summary">Не замедлять зарядку, когда телефон нагревается во время использования. Зарядка идет быстрее, но телефон нагревается сильнее. Защита батареи от перегрева остается включенной.</string>
+    <string name="sec_ext_charging_in_use_title">Полная зарядка при работе</string>
+    <string name="sec_ext_drawer_icon_summary">Добавить значок настроек K4_UN1CA на экран приложений</string>
+    <string name="sec_ext_drawer_icon_title">Значок на экране приложений</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Автоматически</item>
+        <item>Белый</item>
+        <item>Цвет темы</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">Цвет часов</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Авто (за объектом)</item>
+        <item>Сверху</item>
+        <item>По центру</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">Положение часов</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Изменить: Обои и стиль &gt; Галерея: выберите изображение, затем Установить как обои &gt; Главный экран</string>
+    <string name="sec_ext_home_depth_clock_style_title">Стиль часов</string>
+    <string name="sec_ext_home_depth_clock_summary">Крупные часы позади человека или объекта на обоях, созданных в редакторе обоев Галереи. Отображаются только на главном экране, даже если обои установлены для обоих экранов.</string>
+    <string name="sec_ext_home_depth_clock_title">Часы с эффектом глубины</string>
+    <string name="sec_ext_kbhealth_checking">Проверка…</string>
+    <string name="sec_ext_kbhealth_expired">Срок истек %1$s</string>
+    <string name="sec_ext_kbhealth_none">Keybox не найдена</string>
+    <string name="sec_ext_kbhealth_none_rom">Модуль Keybox не найден. Используется Keybox из ROM, указанная выше.</string>
+    <string name="sec_ext_kbhealth_pif_double">Активны два уровня Play Integrity: отключите этот переключатель или модуль PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Выкл.: за Play Integrity отвечает модуль %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ОТОЗВАНА (ключ скомпрометирован)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ОТОЗВАНА (ошибка в ПО)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ОТОЗВАНА компанией Google</string>
+    <string name="sec_ext_kbhealth_software">Программная Keybox: проверка целостности устройства невозможна</string>
+    <string name="sec_ext_kbhealth_source">Источник: %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Приостановлена компанией Google</string>
+    <string name="sec_ext_kbhealth_title">Состояние Keybox</string>
+    <string name="sec_ext_kbhealth_unavailable">Состояние недоступно. Нажмите, чтобы проверить снова.</string>
+    <string name="sec_ext_kbhealth_unchecked">Действительна до %1$s. Не удалось проверить, отозвана ли она (нет сети?)</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox найдена, но ее не удается прочитать</string>
+    <string name="sec_ext_kbhealth_valid">Действительна до %1$s</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Активны два уровня Play Integrity: отключите переключатель Play Integrity Fix или модуль PIF</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Маркета нет в списке целевых приложений вашего модуля Keybox</string>
+    <string name="sec_ext_kbhealth_warning_title">Внимание</string>
+    <string name="sec_ext_play_profile_dialog_msg">Данные Play Маркета (настройки, история поиска) будут удалены. Приложения и аккаунт Google сохранятся. После этого перезагрузите телефон и откройте Play Маркет.</string>
+    <string name="sec_ext_play_profile_dialog_negative">Отмена</string>
+    <string name="sec_ext_play_profile_dialog_positive">Очистить</string>
+    <string name="sec_ext_play_profile_dialog_title">Обновить профиль устройства в Play?</string>
+    <string name="sec_ext_play_profile_done">Данные Play Маркета удалены. Перезагрузите телефон и откройте Play Маркет.</string>
+    <string name="sec_ext_play_profile_failed">Не удалось очистить данные Play Маркета</string>
+    <string name="sec_ext_play_profile_summary">Очистить данные Play Маркета, чтобы он заново зарегистрировал это устройство</string>
+    <string name="sec_ext_play_profile_title">Обновить профиль в Play</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Прежнее разрешение будет восстановлено через %1$d с.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Сохранить это разрешение?</string>
+    <string name="sec_ext_screen_resolution_custom">Другое</string>
+    <string name="sec_ext_screen_resolution_keep">Сохранить</string>
+    <string name="sec_ext_screen_resolution_native">Исходное FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Вернуть</string>
+    <string name="sec_ext_screen_resolution_title">Разрешение экрана</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Масштабирование экрана недоступно при 540p. Чтобы изменить его, выберите разрешение HD+ или исходное.</string>
+    <string name="sec_ext_zram_zstd_summary">В памяти помещается больше приложений, но нагрузка на процессор выше. Изменения вступят в силу после перезагрузки.</string>
+    <string name="sec_ext_zram_zstd_title">Сильное сжатие ОЗУ (zstd)</string>
 </resources>

@@ -1,6 +1,5 @@
 package com.android.systemui.samsung.quicksetting.shoal;
 
-import android.content.ContentResolver;
 import android.content.Context;
 import android.database.ContentObserver;
 import android.hardware.display.DisplayManager;
@@ -63,7 +62,6 @@ final class ShoalBrightnessController {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Handler bg;
-    private final ContentResolver resolver;
     private final DisplayManager dm;
     private final int displayId;
     private final Method setTemporaryBrightness, setBrightness, getBrightnessInfo;
@@ -78,7 +76,7 @@ final class ShoalBrightnessController {
     // background thread only
     private volatile boolean haveRange;
     private volatile float minLinear, maxLinear;
-    private ContentObserver observer;
+    private final ShoalUser.Watch settings;     // bound and closed on the background thread
     private DisplayManager.DisplayListener displayListener;
 
     private Gesture gesture;                 // main thread, detached when committed or cleared
@@ -86,7 +84,6 @@ final class ShoalBrightnessController {
 
     ShoalBrightnessController(Context context, int displayId) {
         this.displayId = displayId;
-        resolver = context.getContentResolver();
         DisplayManager d = null;
         Method temp = null, perm = null, info = null;
         Field b = null, lo = null, hi = null, ov = null;
@@ -119,6 +116,7 @@ final class ShoalBrightnessController {
         fOverride = ov;
         available = ok;
         bg = background();
+        settings = new ShoalUser.Watch(context, bg, this::refreshWhileListening, ShoalUser.NONE, SETTINGS);
     }
 
     void setListener(Listener l) {
@@ -140,6 +138,7 @@ final class ShoalBrightnessController {
     /** Main thread. Discard in-flight reads, including results already queued on main. */
     void refreshForUser() {
         cancelReads();
+        if (listening && !settings.current()) bg.post(this::register);     // the observer moves to the new user
         refresh();
     }
 
@@ -190,21 +189,7 @@ final class ShoalBrightnessController {
     }
 
     private void register() {
-        try {
-            if (observer == null) {
-                observer = new ContentObserver(bg) {
-                    @Override
-                    public void onChange(boolean selfChange) {
-                        if (this == observer) refreshWhileListening();
-                    }
-                };
-                for (String key : SETTINGS) {
-                    resolver.registerContentObserver(Settings.System.getUriFor(key), false, observer);
-                }
-            }
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "brightness: settings observer", t);
-        }
+        settings.bind();
         try {
             if (displayListener == null) {
                 displayListener = new DisplayManager.DisplayListener() {
@@ -228,12 +213,7 @@ final class ShoalBrightnessController {
     }
 
     private void unregister() {
-        try {
-            if (observer != null) resolver.unregisterContentObserver(observer);
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "brightness: settings observer off", t);
-        }
-        observer = null;
+        settings.close();
         try {
             if (displayListener != null) dm.unregisterDisplayListener(displayListener);
         } catch (Throwable t) {

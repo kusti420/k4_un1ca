@@ -51,4 +51,10 @@
     <string name="ota_mobile_data_body">更新のサイズは%sです。現在、従量制課金接続を使用しています。</string>
     <string name="ota_last_update_failed">前回の更新（%s）はインストールされませんでした。</string>
     <string name="ota_last_update_ok">%sに更新しました。</string>
+    <string name="ota_fail_damaged">ダウンロードしたファイルが破損しています。もう一度ダウンロードしてください。</string>
+    <string name="ota_fail_replaced">サーバー上の更新が変更されました。もう一度ダウンロードしてください。</string>
+    <string name="ota_fail_metered">このネットワークではダウンロードできませんでした。Wi-Fiに接続するか、モバイルデータを使用するにはもう一度お試しください。</string>
+    <string name="ota_fail_queued">別の更新処理がこの端末で待機しています。完了してからもう一度お試しください。</string>
+    <string name="ota_fail_other">問題が発生しました。しばらくしてからもう一度お試しください。</string>
+    <string name="ota_pause_time_limit">制限時間に達したため、システムがダウンロードを一時停止しました。今すぐ再開できます。</string>
 </resources>

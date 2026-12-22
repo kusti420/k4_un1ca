@@ -106,7 +106,9 @@ def main(dirs, cache_path=None):
             finally:
                 Path(tmp.name).unlink(missing_ok=True)
     print("checked %d invokes, %d with a wrong register count" % (checked, bad), file=sys.stderr)
-    return 1 if bad else 0
+    if not checked:
+        print("no invoke found in %s: nothing was checked" % " ".join(map(str, dirs)), file=sys.stderr)
+    return 1 if bad or not checked else 0
 
 
 if __name__ == "__main__":

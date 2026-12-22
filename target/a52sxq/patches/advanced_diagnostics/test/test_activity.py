@@ -9,13 +9,16 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'com.samsung.android.settings.extended.ui'
 STUBS = {
-'android.R': 'public class R {public static class string {public static int cancel;}}',
+'android.R': 'public class R {public static class string {public static int cancel;} public static class attr {public static int progressBarStyleHorizontal;}}',
 'android.app.Activity': '''
 public class Activity {
  public void onCreate(android.os.Bundle b){} public void onSaveInstanceState(android.os.Bundle b){}
  public void onResume(){} public void onPause(){} public void setTitle(String s){}
  public android.view.View content;
- public void setContentView(Object v){content=(android.view.View)v;} public boolean isDestroyed(){return false;}
+ public void setContentView(Object v){content=(android.view.View)v;} public boolean destroyed; public boolean isDestroyed(){return destroyed;}
+ public void onDestroy(){destroyed=true;} public void finish(){finished=true;} public boolean finished, up;
+ public boolean onNavigateUp(){return false;} public Activity getActionBar(){return this;}
+ public void setDisplayHomeAsUpEnabled(boolean v){up=v;}
  public boolean isFinishing(){return false;} public Object getApplicationContext(){return this;}
  public Activity getResources(){return this;} public Activity getDisplayMetrics(){return this;}
  public static java.util.Locale locale=java.util.Locale.ENGLISH;
@@ -137,7 +140,8 @@ public class Handler {
 public class View {
  public interface Inset {WindowInsets apply(View v, WindowInsets i);}
  public interface Click {void run(View v);}
- public static int ACCESSIBILITY_LIVE_REGION_NONE;
+ public static int ACCESSIBILITY_LIVE_REGION_NONE, VISIBLE=0, GONE=8;
+ public int visibility; public void setVisibility(int v){visibility=v;}
  public boolean enabled=true;
  public void setEnabled(boolean v){enabled=v;} public void setOnApplyWindowInsetsListener(Inset l){}
  public void setPadding(int a,int b,int c,int d){}
@@ -151,6 +155,9 @@ public class View {
  public void setText(String s){text=s;} public void setTextSize(int n){} public void setTypeface(Object t){}
 }''',
 'android.widget.Button':'public class Button extends TextView {public Button(Object c){super(c);}}',
+'android.widget.ProgressBar':'''public class ProgressBar extends android.view.View {
+ public boolean moving; public ProgressBar(Object c,Object a,int style){} public void setIndeterminate(boolean v){moving=v;}
+}''',
 'android.widget.ScrollView':'public class ScrollView extends android.view.View {public ScrollView(Object c){}}',
 'android.widget.LinearLayout':'''public class LinearLayout extends android.view.View {
  public static int VERTICAL; public LinearLayout(Object c){} public void setOrientation(int n){}
@@ -255,8 +262,8 @@ public class Exercise {
     expect(!K4Boot.active&&!K4Report.active&&K4Report.starts==0,"no implicit recording");
     expect(page.content instanceof ScrollView&&page.content.children.size()==1,"scrollable consent");
     android.view.View list=page.content.children.get(0);
-    expect(list.children.size()==8,"all eight controls and disclosures attached");
-    for(android.view.View v:list.children)System.out.println(((TextView)v).text);
+    expect(list.children.size()==9,"all controls, disclosures and the progress bar attached");
+    for(android.view.View v:list.children)if(v instanceof TextView)System.out.println(((TextView)v).text);
     K4Report.samples=true;
     page.onPause();page.onResume();Handler.step();
     System.out.println(((TextView)field("status")).text);
@@ -326,7 +333,13 @@ public class Exercise {
     share.click.run(share);
     expect(K4Report.exports==0&&page.shares==0,"wait for consent");
     K4Report.partial=true;
-    AlertDialog.current.click(null,0);Handler.step();
+    ProgressBar working=(ProgressBar)field("working");
+    expect(page.up&&page.onNavigateUp()&&page.finished,"back arrow");
+    expect(working.moving&&working.visibility==android.view.View.GONE,"idle: no progress");
+    AlertDialog.current.click(null,0);
+    expect(working.visibility==android.view.View.VISIBLE&&share.text.contains("Creating"),"progress while the report is built");
+    Handler.step();
+    expect(working.visibility==android.view.View.GONE&&share.text.contains("Share"),"progress ends");
     expect(K4Report.exports==1&&page.shares==0,"partial awaits consent");
     AlertDialog.current.click(null,0);
     expect(page.shares==1,"chooser");
@@ -387,6 +400,23 @@ public class Exercise {
     K4Boot.failStop=false;
     sw.tap();Handler.step();
     expect(!K4Boot.active&&!sw.isChecked()&&!status.text.contains("retry stopping"),"boot stop retry");
+    // rotated while the report is built: the new page shows it and says that nothing was shared
+    for(boolean front:new boolean[]{true,false}){
+       Toast.last=null;
+       int before=page.shares;
+       K4DiagnosticsActivity old=page;
+       ((Button)field("share")).click.run(null);AlertDialog.current.click(null,0);
+       old.onPause();
+       page=new K4DiagnosticsActivity();page.onCreate(new android.os.Bundle());page.onResume();old.onDestroy();
+       expect(((ProgressBar)field("working")).visibility==android.view.View.VISIBLE,"new page shows the running export");
+       if(!front)page.onPause();
+       Handler.step();
+       expect(((ProgressBar)field("working")).visibility==android.view.View.GONE,"new page: export ended");
+       if(!front){expect(Toast.last==null,"no message in the background");page.onResume();}
+       expect(Toast.last!=null&&Toast.last.contains("interrupted")&&old.shares==before&&page.shares==0,"report lost silently");
+       Handler.step();
+       expect(((Button)field("share")).enabled,"new page can share");
+    }
  }
 }'''
 
@@ -437,7 +467,7 @@ def run(root=ROOT):
         def consent(tag):
             return subprocess.check_output([*cmd, tag], timeout=15, text=True).splitlines()
         english = consent('en-US')
-        if english != consent('fr-FR') or not {'Record diagnostics','Share anyway','Choose app'} <= set(english):
+        if english != consent('it-IT') or not {'Record diagnostics','Share anyway','Choose app'} <= set(english):
             raise AssertionError("English fallback or consent actions missing")
         if "Diagnostic report" not in english or "full Android bug report" not in " ".join(english):
             raise AssertionError("missing restart prompt")
@@ -448,6 +478,7 @@ def run(root=ROOT):
             'ja-JP': ('診断データを記録', 'アプリを選択', 'このまま共有'),
             'ru-RU': ('Записывать данные диагностики', 'Выбрать приложение', 'Всё равно поделиться'),
             'tr-TR': ('Tanılama verilerini kaydet', 'Uygulama seç', 'Yine de paylaş'),
+            'fr-CA': ('Enregistrer les données de diagnostic', 'Choisir une application', 'Partager quand même'),
         }
         for tag, labels in languages.items():
             shown = consent(tag)

@@ -116,6 +116,13 @@ if [ ! -f "$SRC_DIR/target/a52sxq/patches/launch_tuning/disable" ]; then
     source "$SRC_DIR/target/a52sxq/patches/launch_tuning/settings.sh"
 fi
 
+# The IchthysOS quick panel's rows get a page of their own (target/a52sxq/patches/quick_panel_page): after
+# qs_ichthys_style/settings.sh has added them, before the layout. One switch turns both off: qs_ichthys_style/disable
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/qs_ichthys_style/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/quick_panel_page/settings.sh"
+fi
+
 # Groups the rows of the K4_UN1CA UI settings page: after every settings.sh above
 # shellcheck source=/dev/null
 source "$SRC_DIR/target/a52sxq/settings_layout.sh"
@@ -181,6 +188,10 @@ if [ -f "$PPC" ] && [ -f "$PCIL" ]; then
     LOG "- Property contexts: every type is a property_type member"
 fi
 unset PPC PCIL PT_LINE t
+
+# Target patch controllers call unica/mods' OwnerOnly, which their own earlier member checks cannot see yet
+python3 "$SRC_DIR/target/a52sxq/post_mods.d/owner_only_check.py" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" \
+    || ABORT "post_mods: a Settings controller calls OwnerOnly, which is not in SecSettings"
 
 # floating_feature.xml sanity (last step of the build): 9.3.108 shipped a 7-line file after SET_FLOATING_FEATURE_CONFIG
 # matched a key as a prefix of another and `sed c\` rewrote every line; SystemUI's BasicRune.<clinit> then threw

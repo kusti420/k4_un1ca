@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 481
+    .line 542
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$Calls;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-direct {p0}, Landroid/telephony/TelephonyCallback;-><init>()V
@@ -46,7 +46,7 @@
 .method public onCallStateChanged(I)V
     .registers 8
 
-    .line 483
+    .line 544
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$Calls;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     const-string v1, "unknown"
@@ -63,7 +63,7 @@
 
     goto :goto_17
 
-    .line 484
+    .line 545
     :cond_c
     if-ne p1, v4, :cond_11
 
@@ -71,7 +71,7 @@
 
     goto :goto_17
 
-    .line 485
+    .line 546
     :cond_11
     if-ne p1, v2, :cond_16
 
@@ -82,11 +82,11 @@
     :cond_16
     move-object v5, v1
 
-    .line 483
+    .line 544
     :goto_17
     invoke-virtual {v0, v5}, Lcom/android/systemui/k4/K4Network$Session;->phase(Ljava/lang/String;)V
 
-    .line 486
+    .line 547
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$Calls;->this$1:Lcom/android/systemui/k4/K4Network$Session;
 
     if-nez p1, :cond_20
@@ -95,7 +95,7 @@
 
     goto :goto_28
 
-    .line 487
+    .line 548
     :cond_20
     if-eq p1, v2, :cond_26
 
@@ -103,7 +103,7 @@
 
     goto :goto_26
 
-    .line 488
+    .line 549
     :cond_25
     goto :goto_28
 
@@ -111,12 +111,12 @@
     :goto_26
     const-string v1, "active"
 
-    .line 486
+    .line 547
     :goto_28
     const-string p1, "call"
 
     invoke-virtual {v0, p1, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 489
+    .line 550
     return-void
 .end method

@@ -20,6 +20,7 @@ if ! grep -q -x -F "(type apex_dm_relabel)" "$CIL"; then
     [ "$(grep -c "^(typeattributeset domain (" "$CIL")" = 1 ] || ABORT "apex_dm_relabel: no single domain attribute set in plat_sepolicy.cil"
     sed -i "s/^(typeattributeset domain (/(typeattributeset domain (apex_dm_relabel /" "$CIL"
     grep -q "^(typeattributeset domain (apex_dm_relabel " "$CIL" || ABORT "apex_dm_relabel: failed to add apex_dm_relabel to domain"
+    SEPOLICY_ADD_TO_ATTRIBUTE "$CIL" coredomain apex_dm_relabel
     [ -z "$(tail -c 1 "$CIL")" ] || echo >> "$CIL"
     cat "$SRC/sepolicy.cil" >> "$CIL"
 fi

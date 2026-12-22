@@ -26,16 +26,16 @@
 .method constructor <init>(Ljava/lang/String;JJ)V
     .registers 6
 
-    .line 258
+    .line 262
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 259
+    .line 263
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;->where:Ljava/lang/String;
 
-    .line 260
+    .line 264
     iput-wide p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;->free:J
 
-    .line 261
+    .line 265
     iput-wide p4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;->need:J
 
     return-void
@@ -46,7 +46,7 @@
 .method freeMb()J
     .registers 3
 
-    .line 265
+    .line 269
     iget-wide v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;->free:J
 
     const/16 p0, 0x14
@@ -59,7 +59,7 @@
 .method needMb()J
     .registers 5
 
-    .line 269
+    .line 273
     iget-wide v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;->need:J
 
     const-wide/32 v2, 0xfffff

@@ -16,6 +16,10 @@
 # the framework drives the panel with (RefreshRateController.mBrightness, manual and auto alike) is in that zone,
 # the Adaptive mode vote itself (PRIORITY_REFRESH_RATE_MODE, 14, above every app request) becomes the single rate
 # [max, max] and the idle vote stays off. Unknown brightness (-1) or no threshold keeps stock Adaptive.
+# Caps win over the hold (Samsung max-rate token, the user's peak_refresh_rate, the low refresh rate token, power
+# saving, skin thermal): inside DisplayModeDirector's arbitration the held rate is the highest panel rate every such
+# cap allows, so a 60 Hz cap gives a constant 60. A render-rate-only cap leaves the panel at 120. dumpsys still
+# shows the stored mode vote as [120,120]; the active mode is what counts.
 # When Adaptive drops to 60 Hz is NOT decided by these two timers but by a system_server vote (SecAdaptiveTouchVote,
 # below): any frame resets the idle timer, and frames without layer votes would otherwise pick 120 Hz again. That
 # delay is user-selectable (Settings > Display > "Adaptive smoothness delay", ADAPTIVE_IDLE_CHOICES_MS, default
@@ -336,6 +340,26 @@ for need in (".field public static final mBrightness:Ljava/util/concurrent/atomi
     assert need in s, need
 assert re.search(r"iget (v\d+), p0, Lcom/samsung/android/hardware/display/RefreshRateConfig\$BrightnessThreshold;->mLowBrightnessThreshold:I\n\n"
                  r"    if-le \1, p1, :cond_\w+\n\n    const/4 p0, 0x1\n", s), "getBrightnessZone: zone 1 = below the low threshold"
+# The hold yields to the caps inside the arbitration: hand it the votes snapshot, the panel's modes and the director's
+# own (still unused) VoteSummary right after that summary is built.
+dmdf = os.path.join(os.path.dirname(rrc), "DisplayModeDirector.smali")
+d = open(dmdf).read()
+g = re.search(r"^\.method public final getDesiredDisplayModeSpecs\(I\)L.*?^\.end method\n", d, re.M | re.S)
+assert g, "getDesiredDisplayModeSpecs(I)"
+g = g.group()
+votes = re.findall(r"VotesStorage;->getVotes\(I\)Landroid/util/SparseArray;\n\n    move-result-object (v\d+)\n", g)
+modes = re.findall(r"check-cast (v\d+), \[Landroid/view/Display\$Mode;\n", g)
+ctor = list(re.finditer(r"    invoke-direct \{(v\d+)(?:, v\d+){4}\}, Lcom/android/server/display/mode/VoteSummary;-><init>\(ZZZZ\)V\n", g))
+assert len(votes) == 1 and len(modes) == 1 and ctor, ("capHold anchors", votes, modes, len(ctor))
+default = re.findall(r"check-cast (v\d+), Landroid/view/Display\$Mode;\n", g)
+assert default, "default mode register"
+regs = [votes[0], default[0], modes[0], ctor[0].group(1)]
+assert all(int(r[1:]) < 16 for r in regs), regs
+call = ("\n    invoke-static {%s}, %s->capHold(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;"
+        "Lcom/android/server/display/mode/VoteSummary;)V\n" % (", ".join(regs), K4))
+new = g[:ctor[0].end()] + call + g[ctor[0].end():]
+assert d.count(g) == 1
+open(dmdf, "w").write(d.replace(g, new))
 open(rrc, "w").write(s)
 
 # 2. PowerManagerService.userActivityNoUpdateLocked(PowerGroup, ...): every time it sends the INTERACTION power boost
@@ -406,6 +430,8 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 .field public static final TOUCH:%(K4)s
 
 .field public static volatile sIdleVote:Lcom/android/server/display/mode/Vote;
+
+.field public static volatile sHeldVote:Lcom/android/server/display/mode/Vote;
 
 .field public static volatile sHold:Z
 
@@ -714,6 +740,11 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     if-eqz v0, :write
 
+    # one instance for the whole boot: capHold() recognises the hold in a votes snapshot by identity
+    sget-object p1, %(K4)s->sHeldVote:Lcom/android/server/display/mode/Vote;
+
+    if-nez p1, :write
+
     iget-object v0, p0, %(RRC)s->mConfig:%(CFG)s
 
     invoke-virtual {v0}, %(HS)s
@@ -730,6 +761,8 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     move-result-object p1
 
+    sput-object p1, %(K4)s->sHeldVote:Lcom/android/server/display/mode/Vote;
+
     :write
     sget-object v0, %(RRC)s->mVotesStorage:Lcom/android/server/display/mode/VotesStorage;
 
@@ -743,6 +776,163 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     :done
     return-void
+.end method
+
+# DisplayModeDirector.getDesiredDisplayModeSpecs(), on its private snapshot of the votes, before any arbitration:
+# the hold is ONE rate, the highest panel rate every active cap allows. Nothing is stored or tracked; a cap vote
+# that comes or goes already makes the director arbitrate again. Caps are asked one by one through VoteSummary
+# itself, so a cap on the render rate only (skin thermal) leaves 120 allowed and the panel does not move.
+.method public static capHold(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;)V
+    .locals 4
+
+    sget-object v0, %(K4)s->sHeldVote:Lcom/android/server/display/mode/Vote;
+
+    if-eqz v0, :done
+
+    const/16 v1, 0xe
+
+    invoke-virtual {p0, v1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-ne v0, v1, :done
+
+    const/high16 v0, 0x7f800000    # Float.POSITIVE_INFINITY
+
+    # Samsung max-rate token
+    const/4 v1, 0x1
+
+    invoke-static {p0, p1, p2, p3, v1}, %(K4)s->capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    # the user's peak_refresh_rate
+    const/16 v1, 0xd
+
+    invoke-static {p0, p1, p2, p3, v1}, %(K4)s->capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    # low refresh rate token, power saving's allowed modes
+    const/16 v1, 0x18
+
+    invoke-static {p0, p1, p2, p3, v1}, %(K4)s->capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    # power saving with the motion limit
+    const/16 v1, 0x19
+
+    invoke-static {p0, p1, p2, p3, v1}, %(K4)s->capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    # skin thermal
+    const/16 v1, 0x1b
+
+    invoke-static {p0, p1, p2, p3, v1}, %(K4)s->capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    const/high16 v1, 0x7f800000    # Float.POSITIVE_INFINITY
+
+    cmpl-float v1, v0, v1
+
+    if-eqz v1, :done
+
+    invoke-static {v0, v0}, Lcom/android/server/display/mode/Vote;->forPhysicalRefreshRates(FF)Lcom/android/server/display/mode/CombinedVote;
+
+    move-result-object v0
+
+    const/16 v1, 0xe
+
+    invoke-virtual {p0, v1, v0}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
+
+    :done
+    return-void
+.end method
+
+# min(best, the fastest panel mode that the vote at this priority allows on its own); best unchanged without a vote
+# there, or when it allows no panel mode at all (a cap below 60: unknown here, left as it is)
+.method public static capRate(Landroid/util/SparseArray;Landroid/view/Display$Mode;[Landroid/view/Display$Mode;Lcom/android/server/display/mode/VoteSummary;I)F
+    .locals 3
+
+    invoke-virtual {p0, p4}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :none
+
+    invoke-virtual {p3, p4, p4, p0}, Lcom/android/server/display/mode/VoteSummary;->applyVotes(IILandroid/util/SparseArray;)V
+
+    invoke-virtual {p3, p1, p2}, Lcom/android/server/display/mode/VoteSummary;->adjustSize(Landroid/view/Display$Mode;[Landroid/view/Display$Mode;)V
+
+    invoke-virtual {p3, p2}, Lcom/android/server/display/mode/VoteSummary;->filterModes([Landroid/view/Display$Mode;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    :next
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :end
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/Display$Mode;
+
+    invoke-virtual {v2}, Landroid/view/Display$Mode;->getRefreshRate()F
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    goto :next
+
+    :end
+    const/4 v2, 0x0
+
+    cmpl-float v2, v1, v2
+
+    if-eqz v2, :none
+
+    return v1
+
+    :none
+    const/high16 v0, 0x7f800000    # Float.POSITIVE_INFINITY
+
+    return v0
 .end method
 
 # Display thread. Slot 8 (PRIORITY_FIXED_REFRESH_RATE): the idle vote while idle, sTouchVote while touched (null
@@ -1470,7 +1660,11 @@ assert parent == "Lcom/android/settings/core/BasePreferenceController;" and load
 # 1. Everything the generated class touches in this apk must exist with exactly that signature (it was compiled
 #    against stubs), looked up through the superclass chain like the runtime does
 checked = 0
+# added later by unica/mods (checked at the end of post_mods.sh); exactly this member and its class are skipped
+LATER = "Lcom/samsung/android/settings/extended/OwnerOnly;"
 for owner, member in sorted(set(re.findall(r"(L(?:androidx|com/android/settings|com/android/settingslib|com/samsung|com/k4)/[^;]+;)->([^\s]+)", h))):
+    if (owner, member) == (LATER, "isOwner(Landroid/content/Context;)Z"):
+        continue
     kind = "field" if ":" in member else "method"
     if owner == OURS and declares(None, kind, member, h):
         continue                                    # the class's own fields and methods
@@ -1481,7 +1675,7 @@ for owner, member in sorted(set(re.findall(r"(L(?:androidx|com/android/settings|
     assert found or (left and kind == "method"), "%s->%s not found in this SecSettings" % (owner, member)
     checked += 1
 assert checked >= 15, checked
-for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h)) - {OURS}):
+for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h)) - {OURS, LATER}):
     assert load(cls), "%s is not in this SecSettings" % cls
 assert declares("Lcom/samsung/android/settings/cube/Controllable$ControllableType;", "field",
                 "NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;"), "ControllableType.NO_INTERACTION"

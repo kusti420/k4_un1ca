@@ -26,6 +26,24 @@
 .method public final onMenuItemClick(Landroid/view/MenuItem;)Z
     .locals 2
 
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ExtendedSettingsFragment$1;->this$0:Lcom/samsung/android/settings/extended/ExtendedSettingsFragment;
+
+    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :sec_ext_owner
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :sec_ext_owner
+
     iget-object p0, p0, Lcom/samsung/android/settings/extended/ExtendedSettingsFragment$1;->this$0:Lcom/samsung/android/settings/extended/ExtendedSettingsFragment;
 
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;

@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">تحديثات K4_UN1CA</string>
     <string name="sec_ext_vulkan_summary">هذا غير مستقر وقد يسبب مشاكل!</string>
     <string name="sec_ext_vulkan_title">تمكين عرض Vulkan</string>
+    <string name="sec_ext_kernel_err_battery">اشحن البطارية إلى %d%% على الأقل أو وصّل الشاحن، ثم حاول مرة أخرى. لم يتغير شيء.</string>
 </resources>

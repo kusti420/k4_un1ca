@@ -30,7 +30,7 @@
     .line 0
     iget-object p0, p0, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda1;->f$0:Lorg/ichthys/abyss/EntryActivity;
 
-    invoke-static {p0}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$vxEWe5tHhc-qMab5N72bbpu6SzU(Lorg/ichthys/abyss/EntryActivity;)V
+    invoke-static {p0}, Lorg/ichthys/abyss/EntryActivity;->$r8$lambda$117GVGXYmlydk62GvjrSnt2XQZg(Lorg/ichthys/abyss/EntryActivity;)V
 
     return-void
 .end method

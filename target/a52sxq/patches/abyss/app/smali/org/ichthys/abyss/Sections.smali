@@ -112,11 +112,11 @@
 
     const/16 v9, 0x78
 
-    const v10, 0x7f0400b5
+    const v10, 0x7f0400b6
 
     const-string v4, "persist.abyss.screen_timeout_s"
 
-    const v6, 0x7f0400cd
+    const v6, 0x7f0400ce
 
     const/16 v7, 0xf
 
@@ -364,7 +364,7 @@
 
     const-string v5, "audio"
 
-    const v6, 0x7f0400bd
+    const v6, 0x7f0400be
 
     invoke-direct {v2, v5, v6, v3, v4}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -382,7 +382,7 @@
 
     const-string v5, "internet"
 
-    const v6, 0x7f0400c3
+    const v6, 0x7f0400c4
 
     invoke-direct {v2, v5, v6, v3, v4}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -402,7 +402,7 @@
 
     const-string v6, "navigation"
 
-    const v7, 0x7f0400c5
+    const v7, 0x7f0400c6
 
     invoke-direct {v2, v6, v7, v4, v5}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -422,7 +422,7 @@
 
     const-string v7, "screen"
 
-    const v8, 0x7f0400c8
+    const v8, 0x7f0400c9
 
     invoke-direct {v2, v7, v8, v5, v6}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -442,7 +442,7 @@
 
     const-string v7, "advanced"
 
-    const v8, 0x7f0400b9
+    const v8, 0x7f0400ba
 
     invoke-direct {v2, v7, v8, v5, v6}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -484,7 +484,7 @@
 
     const-string v5, "before"
 
-    const v6, 0x7f0400be
+    const v6, 0x7f0400bf
 
     invoke-direct {v1, v5, v6, v2, v4}, Lorg/ichthys/abyss/Sections$Section;-><init>(Ljava/lang/String;ILjava/util/function/Function;Ljava/util/function/Consumer;)V
 
@@ -506,7 +506,7 @@
 .method static advanced(Lorg/ichthys/abyss/Page;)V
     .registers 9
 
-    const v0, 0x7f0400c2
+    const v0, 0x7f0400c3
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -558,7 +558,7 @@
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/CapturesRows;->build(Ljava/lang/CharSequence;)V
 
-    const v0, 0x7f0400c1
+    const v0, 0x7f0400c2
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -568,11 +568,11 @@
 
     const v7, 0x7f04004c
 
-    const v3, 0x7f0400ca
+    const v3, 0x7f0400cb
 
     const-string v4, "v1.1"
 
-    const v5, 0x7f0400b8
+    const v5, 0x7f0400b9
 
     move-object v1, p0
 
@@ -582,7 +582,7 @@
 
     const v7, 0x7f04004b
 
-    const v3, 0x7f0400bc
+    const v3, 0x7f0400bd
 
     const-string v4, "v1.2"
 
@@ -631,7 +631,7 @@
     :cond_1a
     if-nez v3, :cond_24
 
-    const v0, 0x7f0400ba
+    const v0, 0x7f0400bb
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -660,7 +660,7 @@
 .method static apps(Lorg/ichthys/abyss/Page;)V
     .registers 3
 
-    const v0, 0x7f0400bb
+    const v0, 0x7f0400bc
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -700,7 +700,7 @@
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/BluetoothRows;->build(Lorg/ichthys/abyss/Page$Group;)V
 
-    const v0, 0x7f0400c0
+    const v0, 0x7f0400c1
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -734,15 +734,15 @@
 
     invoke-virtual/range {v1 .. v6}, Lorg/ichthys/abyss/Page$Group;->toggle(IILjava/lang/String;ZZ)Landroid/widget/LinearLayout;
 
-    const v0, 0x7f0400cc
+    const v0, 0x7f0400cd
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
     move-result-object p0
 
-    const v0, 0x7f0400e5
+    const v0, 0x7f0400e6
 
-    const v1, 0x7f0400e4
+    const v1, 0x7f0400e5
 
     invoke-virtual {p0, v0, v1}, Lorg/ichthys/abyss/Page$Group;->info(II)Landroid/widget/LinearLayout;
 
@@ -867,13 +867,13 @@
 
     iget-object v2, p0, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
 
-    const v3, 0x7f0400dd
+    const v3, 0x7f0400de
 
     invoke-virtual {v2, v3}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
 
     move-result-object v2
 
-    const v3, 0x7f0400de
+    const v3, 0x7f0400df
 
     invoke-virtual {v1, v3, v2}, Lorg/ichthys/abyss/Page$Group;->paragraph(ILjava/lang/CharSequence;)Landroid/widget/TextView;
 
@@ -1590,7 +1590,7 @@
 .method static synthetic lambda$static$1(Landroid/content/Context;)Ljava/lang/CharSequence;
     .registers 2
 
-    const v0, 0x7f0400bf
+    const v0, 0x7f0400c0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -1785,7 +1785,7 @@
 .method static navigation(Lorg/ichthys/abyss/Page;)V
     .registers 4
 
-    const v0, 0x7f0400c4
+    const v0, 0x7f0400c5
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1831,7 +1831,7 @@
 .method static quick(Lorg/ichthys/abyss/Page;)V
     .registers 4
 
-    const v0, 0x7f0400c7
+    const v0, 0x7f0400c8
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1863,7 +1863,7 @@
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->intro(Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    const v0, 0x7f0400c9
+    const v0, 0x7f0400ca
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1871,15 +1871,15 @@
 
     invoke-static {v0}, Lorg/ichthys/abyss/Sections;->brightness(Lorg/ichthys/abyss/Page$Group;)V
 
-    const v1, 0x7f0400b6
+    const v1, 0x7f0400b7
 
     sget-object v2, Lorg/ichthys/abyss/Sections;->SCREEN_TIMEOUT:Lorg/ichthys/abyss/Page$Choice;
 
-    const v3, 0x7f0400b7
+    const v3, 0x7f0400b8
 
     invoke-virtual {v0, v3, v1, v2}, Lorg/ichthys/abyss/Page$Group;->choice(IILorg/ichthys/abyss/Page$Choice;)Landroid/widget/LinearLayout;
 
-    const v0, 0x7f0400c6
+    const v0, 0x7f0400c7
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1889,9 +1889,9 @@
 
     const/4 v6, 0x1
 
-    const v2, 0x7f0400e2
+    const v2, 0x7f0400e3
 
-    const v3, 0x7f0400e1
+    const v3, 0x7f0400e2
 
     const-string v4, "persist.abyss.suspend"
 
@@ -1961,12 +1961,12 @@
 
     if-eqz v2, :cond_23
 
-    const v2, 0x7f0400e0
+    const v2, 0x7f0400e1
 
     goto :goto_26
 
     :cond_23
-    const v2, 0x7f0400df
+    const v2, 0x7f0400e0
 
     :goto_26
     invoke-virtual {p0, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -1977,7 +1977,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f0400b4
+    const v1, 0x7f0400b5
 
     invoke-virtual {p0, v1, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1989,7 +1989,7 @@
 .method static system(Lorg/ichthys/abyss/Page;)V
     .registers 9
 
-    const v0, 0x7f0400cb
+    const v0, 0x7f0400cc
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 

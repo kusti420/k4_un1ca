@@ -67,6 +67,7 @@
                 layout="@layout/information_content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_marginTop="?android:attr/actionBarSize"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -80,7 +81,7 @@
                 android:id="@+id/progress_container"
                 layout="@layout/progress_bar_content" />
 
-            <LinearLayout
+            <com.android.systemupdater.ButtonRow
                 android:id="@+id/button_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -118,7 +119,7 @@
                         android:indeterminateTint="@color/high_emphasis_button_textcolor"
                         android:visibility="gone" />
                 </FrameLayout>
-            </LinearLayout>
+            </com.android.systemupdater.ButtonRow>
         </LinearLayout>
     </LinearLayout>
 

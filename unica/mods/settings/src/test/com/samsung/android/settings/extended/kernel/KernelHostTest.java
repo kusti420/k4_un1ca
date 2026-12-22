@@ -33,9 +33,11 @@ public final class KernelHostTest {
         keeping();
         space();
         lock();
+        queuedCommand();
         marker();
         sameRelease();
         tethering();
+        battery();
         script();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
@@ -66,6 +68,8 @@ public final class KernelHostTest {
         long size612;
         final Map<String, String> props = new HashMap<>();
         long tethering = 371021120L;
+        /** how many more battery checks pass: all of them unless a test lets the battery run down */
+        int powerChecks = Integer.MAX_VALUE;
         final File known;
         /** the 6.12-susfs entry (same release as 6.12): -1 not listed, 0 listed and disabled, 1 enabled */
         int susfs = -1;
@@ -180,6 +184,11 @@ public final class KernelHostTest {
                 @Override
                 public long tetheringVersion() {
                     return tethering;
+                }
+
+                @Override
+                public boolean installPowerOk() {
+                    return powerChecks-- > 0;
                 }
 
                 @Override
@@ -704,6 +713,32 @@ public final class KernelHostTest {
     static final long MB = 1L << 20;
 
     /** Free space is checked before anything is written; where the install zip goes; what the error names. */
+    static void battery() throws Exception {
+        section = "battery: under the updater's rule nothing is written";
+        Fx fx = new Fx(true);
+        fx.powerChecks = 0;
+        KernelModel m = fx.model(R54, "boot1");
+        eq("refused", m.prepare("6.12", false, null), KernelModel.ERR_BATTERY);
+        eq("no script", fx.ors().exists(), false);
+        eq("nothing staged", fx.staged("6.12").exists(), false);
+        eq("no restore zip", fx.restore().exists(), false);
+        eq("nothing pending", m.readState().get("pending"), null);
+
+        section = "battery: fell below the rule while the zips were copied";
+        fx = new Fx(true);
+        fx.powerChecks = 1;
+        m = fx.model(R54, "boot1");
+        eq("refused", m.prepare("6.12", false, null), KernelModel.ERR_BATTERY);
+        eq("no script", fx.ors().exists(), false);
+        eq("staged zip removed", fx.staged("6.12").exists(), false);
+        eq("nothing pending", m.readState().get("pending"), null);
+
+        section = "battery: the reinstall of the running kernel and the way back are gated too";
+        fx = new Fx(true);
+        fx.powerChecks = 0;
+        eq("reinstall", fx.model(R54, "boot1").prepare("5.4", false, null), KernelModel.ERR_BATTERY);
+    }
+
     static void space() throws Exception {
         section = "space: plan (6.12 from 5.4, no lock screen credential)";
         Fx fx = new Fx(true);
@@ -817,6 +852,11 @@ public final class KernelHostTest {
             }
 
             @Override
+            public boolean installPowerOk() {
+                return true;
+            }
+
+            @Override
             public long usableSpace(File dir) {
                 // ... and full by the time the script is written
                 return dir.equals(g.cache) && calls++ > 0 ? 0 : 1L << 40;
@@ -844,11 +884,33 @@ public final class KernelHostTest {
         // TWRP skips its decrypt page for the recovery argument below: proven on a phone, nothing to warn about
         eq("credential: nothing to say either (the switch is unattended)", KernelModel.lockNotice(true), false);
         eq("proven", KernelModel.UNATTENDED_WITH_LOCK_PROVEN, true);
-        String c = KernelModel.skipDecryptCommand();
-        eq("recovery argument: an update package given as a block map (@), one line", c,
-                "--update_package=@/cache/recovery/k4-kernel-switch\n");
-        eq("the name is not the staged zip (it is not a block map; the script installs the zip)",
-                c.contains(".zip"), false);
+        File zip = new File("/cache/recovery/k4-kernel-5.4.zip");
+        for (boolean secure : new boolean[] {false, true}) {
+            String who = secure ? "locked: " : "no credential: ";
+            // TWRP 3.7.1 startupArgs: an argument containing "--update_package" becomes "install <value>"; "@" skips
+            // the decrypt page. K4 recovery: getopt_long, a unique prefix is the option, the last one wins.
+            List<String> twrp = new java.util.ArrayList<>();
+            String k4 = null;
+            for (String a : KernelModel.recoveryArguments(zip, secure).split("\n")) {
+                int eq = a.indexOf('=');
+                if (a.contains("--update_package")) twrp.add(a.substring(eq + 1));
+                if ("--update_package".startsWith(a.substring(0, eq))) k4 = a.substring(eq + 1);
+            }
+            eq(who + "TWRP installs nothing from the arguments (the script installs, once)", twrp, secure
+                    ? Arrays.asList("@/cache/recovery/k4-kernel-switch") : Arrays.asList());
+            eq(who + "K4 recovery installs the staged zip", k4, zip.getPath());
+        }
+    }
+
+    /** A command file another writer queued is not overridden. */
+    static void queuedCommand() throws Exception {
+        section = "both recoveries: a queued command file";
+        Fx fx = new Fx(true);
+        File command = new File(fx.cache, "command");
+        write(command, "--wipe_cache\n");
+        eq("blocks a switch", fx.model(R54, "bootA").prepare("6.12", false, null), KernelModel.ERR_IO);
+        eq("untouched", command.isFile(), true);
+        eq("no script beside it", fx.ors().exists(), false);
     }
 
     static void marker() throws Exception {

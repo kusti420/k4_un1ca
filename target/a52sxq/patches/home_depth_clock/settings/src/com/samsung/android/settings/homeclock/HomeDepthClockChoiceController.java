@@ -24,6 +24,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.samsung.android.settings.extended.OwnerOnly;
 import com.android.settings.core.BasePreferenceController;
 import com.samsung.android.settings.cube.ControlResult;
 import com.samsung.android.settings.cube.ControlValue;
@@ -91,6 +92,7 @@ public class HomeDepthClockChoiceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4; // DISABLED_FOR_USER
         if ("style".equals(kind())) {
             return editorClock() ? 0 : 2; // AVAILABLE : CONDITIONALLY_UNAVAILABLE
         }
@@ -126,6 +128,9 @@ public class HomeDepthClockChoiceController extends BasePreferenceController
         if (preference == null || !TextUtils.equals(preference.getKey(), getPreferenceKey())) {
             return false;
         }
+        if (!OwnerOnly.isOwner(mContext)) {
+            return true;
+        }
         if ("style".equals(kind())) {
             try {
                 mContext.startActivity(new Intent(WALLPAPER_SETTING).setPackage("com.samsung.android.app.dressroom")
@@ -155,7 +160,7 @@ public class HomeDepthClockChoiceController extends BasePreferenceController
     @Override
     public void onClick(DialogInterface dialog, int which) {
         String[] values = array("_values");
-        boolean saved = which >= 0 && which < values.length
+        boolean saved = OwnerOnly.isOwner(mContext) && which >= 0 && which < values.length
                 && HomeDepthClockSwitchController.set(mContext, prop(), values[which]);
         if (dialog != null) {
             dialog.dismiss();

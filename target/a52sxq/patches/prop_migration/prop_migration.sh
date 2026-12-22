@@ -33,6 +33,7 @@ new_name() {
         "${A}adaptive_idle_ms" | "${A}aod_brightness" | "${A}home_depth_clock" | "${A}home_depth_clock_"* | \
             "${A}lock_bfu_snapshot" | "${A}remaster_dn_kpx" | "${A}samsung_wakeup" | "${A}wakeup_dsp_bits" | \
             "${A}slowmo_"*) echo "persist.sys.${1#${A}}" ;;
+        "${A}reset_history" | "${A}reset_rwc") echo "persist.sys.boot${1#${A}}" ;;
         "${A}qs_style") echo "persist.sys.qs_panel_style" ;;
         "${A}qs_shoal_top") echo "persist.sys.qs_panel_top" ;;
         "${A}qs_shoal_wide") echo "persist.sys.qs_panel_wide" ;;

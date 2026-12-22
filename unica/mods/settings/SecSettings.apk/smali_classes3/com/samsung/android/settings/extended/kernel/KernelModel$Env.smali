@@ -15,6 +15,9 @@
 
 
 # virtual methods
+.method public abstract installPowerOk()Z
+.end method
+
 .method public abstract prop(Ljava/lang/String;)Ljava/lang/String;
 .end method
 

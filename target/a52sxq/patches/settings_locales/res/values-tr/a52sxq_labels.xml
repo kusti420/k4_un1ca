@@ -174,4 +174,72 @@
         <item>V@0849.0 (Eyl 2025, varsayılan)</item>
         <item>V@0863.1 (Ara 2025)</item>
     </string-array>
+    <string name="keywords_sec_ext_screen_resolution">Ekran çözünürlüğü, Çözünürlük, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Android kapalıyken yalnızca tuşlarla kullanılan müzik modu. Kapalı: siz açana kadar Abyss sistemde hiçbir iz bırakmaz.</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_summary">Abyss\'a giriş, Bluetooth, internet, modüller</string>
+    <string name="sec_ext_abyss_title">Abyss kontrol merkezi</string>
+    <string name="sec_ext_category_experimental">Deneysel</string>
+    <string name="sec_ext_category_graphics">Grafik</string>
+    <string name="sec_ext_category_home_clock">Ana ekran saati</string>
+    <string name="sec_ext_category_kernel">Çekirdek</string>
+    <string name="sec_ext_category_performance">Pil ve bellek</string>
+    <string name="sec_ext_charging_in_use_summary">Telefon kullanım sırasında ısındığında şarjı yavaşlatma. Daha hızlı şarj eder ancak telefon daha çok ısınır. Pil sıcaklık koruması açık kalır.</string>
+    <string name="sec_ext_charging_in_use_title">Kullanırken tam hızlı şarj</string>
+    <string name="sec_ext_drawer_icon_summary">Uygulamalar ekranına K4_UN1CA Ayarları simgesi ekle</string>
+    <string name="sec_ext_drawer_icon_title">Uygulamalarda göster</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Otomatik</item>
+        <item>Beyaz</item>
+        <item>Tema rengi</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">Saat rengi</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Otomatik (öznenin arkasında)</item>
+        <item>Üst</item>
+        <item>Orta</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">Saat konumu</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Değiştirmek için Duvar kağıdı ve stil &gt; Galeri: resmi seçin, ardından Duvar kağıdı olarak ayarla &gt; Ana ekran</string>
+    <string name="sec_ext_home_depth_clock_style_title">Saat stili</string>
+    <string name="sec_ext_home_depth_clock_summary">Galeri duvar kağıdı düzenleyicisiyle hazırlanan duvar kağıdındaki kişi veya nesnenin arkasında büyük saat. Duvar kağıdı her iki ekran için ayarlansa bile yalnızca Ana ekranda gösterilir.</string>
+    <string name="sec_ext_home_depth_clock_title">Ana ekranda derinlik saati</string>
+    <string name="sec_ext_kbhealth_checking">Kontrol ediliyor…</string>
+    <string name="sec_ext_kbhealth_expired">Süresi doldu: %1$s</string>
+    <string name="sec_ext_kbhealth_none">Keybox bulunamadı</string>
+    <string name="sec_ext_kbhealth_none_rom">Keybox modülü bulunamadı. Yukarıdaki ROM keybox\'ı kullanılıyor.</string>
+    <string name="sec_ext_kbhealth_pif_double">İki Play Integrity katmanı etkin: bu düğmeyi veya PIF modülünü kapatın</string>
+    <string name="sec_ext_kbhealth_pif_locked">Kapalı: Play Integrity işlemini %1$s modülü yürütüyor</string>
+    <string name="sec_ext_kbhealth_revoked">İPTAL EDİLDİ (anahtar ele geçirilmiş)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">İPTAL EDİLDİ (yazılım açığı)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google tarafından İPTAL EDİLDİ</string>
+    <string name="sec_ext_kbhealth_software">Yazılım keybox\'ı: cihaz bütünlüğü kontrolünü geçemez</string>
+    <string name="sec_ext_kbhealth_source">Kaynak: %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Google tarafından askıya alındı</string>
+    <string name="sec_ext_kbhealth_title">Keybox durumu</string>
+    <string name="sec_ext_kbhealth_unavailable">Durum alınamıyor. Yeniden kontrol etmek için dokunun.</string>
+    <string name="sec_ext_kbhealth_unchecked">%1$s tarihinde sona eriyor. İptal edilip edilmediği kontrol edilemedi (çevrimdışı mı?)</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox bulundu ancak okunamıyor</string>
+    <string name="sec_ext_kbhealth_valid">%1$s tarihine kadar geçerli</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">İki Play Integrity katmanı etkin: Play Integrity Fix düğmesini veya PIF modülünü kapatın</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store, keybox modülünüzün hedef listesinde değil</string>
+    <string name="sec_ext_kbhealth_warning_title">Dikkat</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play Store verileri (ayarlar, arama geçmişi) silinecek. Uygulamalarınız ve Google hesabınız kalır. Ardından telefonu yeniden başlatın ve Play Store\'u açın.</string>
+    <string name="sec_ext_play_profile_dialog_negative">İptal</string>
+    <string name="sec_ext_play_profile_dialog_positive">Sil</string>
+    <string name="sec_ext_play_profile_dialog_title">Play cihaz profili yenilensin mi?</string>
+    <string name="sec_ext_play_profile_done">Play Store verileri silindi. Yeniden başlatın ve Play Store\'u açın.</string>
+    <string name="sec_ext_play_profile_failed">Play Store verileri silinemedi</string>
+    <string name="sec_ext_play_profile_summary">Bu cihazı yeniden kaydetmesi için Play Store verilerini sil</string>
+    <string name="sec_ext_play_profile_title">Play cihaz profilini yenile</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Önceki çözünürlük %1$d sn içinde geri yüklenecek.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Bu çözünürlük korunsun mu?</string>
+    <string name="sec_ext_screen_resolution_custom">Özel</string>
+    <string name="sec_ext_screen_resolution_keep">Koru</string>
+    <string name="sec_ext_screen_resolution_native">Doğal FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Geri al</string>
+    <string name="sec_ext_screen_resolution_title">Ekran çözünürlüğü</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Ekranı yakınlaştırma 540p\'de kullanılamaz. Değiştirmek için ekran çözünürlüğünü HD+ veya Doğal olarak ayarlayın.</string>
+    <string name="sec_ext_zram_zstd_summary">Bellekte daha fazla uygulama kalır ancak işlemci daha çok kullanılır. Yeniden başlattıktan sonra etkili olur.</string>
+    <string name="sec_ext_zram_zstd_title">Güçlü RAM sıkıştırma (zstd)</string>
 </resources>

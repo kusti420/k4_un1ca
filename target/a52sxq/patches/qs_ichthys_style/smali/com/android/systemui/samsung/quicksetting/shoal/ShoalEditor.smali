@@ -87,30 +87,26 @@
     const/4 v0, 0x1
 
     :try_start_1
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object p0
-
     const-string v1, "qs_footer_show_edit"
 
-    invoke-static {p0, v1, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+    invoke-static {p0, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser;->systemInt(Landroid/content/Context;Ljava/lang/String;I)I
 
     move-result p0
-    :try_end_b
-    .catchall {:try_start_1 .. :try_end_b} :catchall_10
+    :try_end_7
+    .catchall {:try_start_1 .. :try_end_7} :catchall_c
 
-    if-eqz p0, :cond_e
+    if-eqz p0, :cond_a
 
-    goto :goto_f
+    goto :goto_b
 
-    :cond_e
+    :cond_a
     const/4 v0, 0x0
 
-    :goto_f
+    :goto_b
     return v0
 
     .line 88
-    :catchall_10
+    :catchall_c
     move-exception p0
 
     .line 89

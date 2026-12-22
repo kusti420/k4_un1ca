@@ -396,6 +396,38 @@
     return p0
 .end method
 
+.method static stepLabel(ILjava/util/Locale;)Ljava/lang/String;
+    .registers 6
+
+    .line 108
+    invoke-static {p1}, Ljava/text/NumberFormat;->getInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
+
+    move-result-object p1
+
+    .line 109
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Ljava/text/NumberFormat;->setGroupingUsed(Z)V
+
+    .line 110
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Ljava/text/NumberFormat;->setMaximumFractionDigits(I)V
+
+    .line 111
+    int-to-double v0, p0
+
+    const-wide/high16 v2, 0x4024000000000000L    # 10.0
+
+    div-double/2addr v0, v2
+
+    invoke-virtual {p1, v0, v1}, Ljava/text/NumberFormat;->format(D)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public static toggleMute(FFFF)[F
     .registers 8
 

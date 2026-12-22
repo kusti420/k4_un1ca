@@ -95,7 +95,6 @@ MFRC_APPEND_LINE "$SEPOL/vendor_file_contexts" "/vendor/bin/hw/mppfrcserver		u:o
 MFRC_APPEND_LINE "$SEPOL/vendor_sepolicy.cil" "(allow hal_mpp_default hal_mpp_default (binder (call transfer)))"
 MFRC_APPEND_LINE "$SEPOL/vendor_sepolicy.cil" "(allow hal_mpp_default vendor_qdsp_device (chr_file (ioctl read getattr lock map open)))"
 MFRC_APPEND_LINE "$SEPOL/vendor_sepolicy.cil" "(allow hal_mpp_default vendor_adsprpc_prop (file (read getattr map open)))"
-MFRC_APPEND_LINE "$SEPOL/vendor_sepolicy.cil" "(allow hal_mpp_default system_prop_30_0 (file (read getattr map open)))"
 LOG "- hal_mpp_default: second store instance secvfrc, unsigned PD on the cDSP"
 
 # The system MPP client asks servicemanager for ".../default"; point it at our front, which forwards everything

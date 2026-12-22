@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 2132
+    .line 2149
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$content:Landroid/view/View;
 
     iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$warning:Landroid/view/View;
@@ -61,7 +61,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 2137
+    .line 2154
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$content:Landroid/view/View;
 
@@ -75,7 +75,7 @@
 
     return-void
 
-    .line 2138
+    .line 2155
     :cond_b
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$warning:Landroid/view/View;
 
@@ -83,19 +83,19 @@
 
     if-eqz p1, :cond_1d
 
-    .line 2139
+    .line 2156
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$warning:Landroid/view/View;
 
     const/16 v1, 0x8
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2140
+    .line 2157
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$warning:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 2142
+    .line 2159
     :cond_1d
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -111,7 +111,7 @@
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mupdateEmpty(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 2143
+    .line 2160
     :cond_2c
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->val$list:Landroid/view/View;
 
@@ -123,20 +123,20 @@
     :try_end_35
     .catchall {:try_start_0 .. :try_end_35} :catchall_36
 
-    .line 2146
+    .line 2163
     :cond_35
     goto :goto_3c
 
-    .line 2144
+    .line 2161
     :catchall_36
     move-exception p1
 
-    .line 2145
+    .line 2162
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$24;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 2147
+    .line 2164
     :goto_3c
     return-void
 .end method

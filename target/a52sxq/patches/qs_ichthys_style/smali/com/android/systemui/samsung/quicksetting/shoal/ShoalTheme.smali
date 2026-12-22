@@ -1207,24 +1207,20 @@
 
     .line 573
     :try_start_0
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    const-string v0, "theme_customization_overlay_packages"
 
-    move-result-object v0
-
-    const-string v1, "theme_customization_overlay_packages"
-
-    invoke-static {v0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser;->secureString(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     .line 574
-    if-eqz v0, :cond_2a
+    if-eqz v0, :cond_26
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_2a
+    if-nez v1, :cond_26
 
     .line 575
     new-instance v1, Lorg/json/JSONObject;
@@ -1244,22 +1240,22 @@
     move-result-object v0
 
     .line 576
-    if-eqz v0, :cond_2a
+    if-eqz v0, :cond_26
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result p0
-    :try_end_29
-    .catchall {:try_start_0 .. :try_end_29} :catchall_2b
+    :try_end_25
+    .catchall {:try_start_0 .. :try_end_25} :catchall_27
 
     return p0
 
     .line 580
-    :cond_2a
-    goto :goto_33
+    :cond_26
+    goto :goto_2f
 
     .line 578
-    :catchall_2b
+    :catchall_27
     move-exception v0
 
     .line 579
@@ -1270,20 +1266,20 @@
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 582
-    :goto_33
+    :goto_2f
     const v0, 0x106003d
 
-    :try_start_36
+    :try_start_32
     invoke-virtual {p0, v0}, Landroid/content/Context;->getColor(I)I
 
     move-result p0
-    :try_end_3a
-    .catchall {:try_start_36 .. :try_end_3a} :catchall_3b
+    :try_end_36
+    .catchall {:try_start_32 .. :try_end_36} :catchall_37
 
     return p0
 
     .line 583
-    :catchall_3b
+    :catchall_37
     move-exception p0
 
     .line 584
@@ -2772,24 +2768,20 @@
     .line 216
     :cond_bc
     :try_start_bc
-    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    const-string v1, "k4_shoal_accent"
 
-    move-result-object v1
-
-    const-string v5, "k4_shoal_accent"
-
-    invoke-static {v1, v5, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+    invoke-static {p1, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser;->secureInt(Landroid/content/Context;Ljava/lang/String;I)I
 
     move-result v1
 
-    if-eqz v1, :cond_c9
+    if-eqz v1, :cond_c5
 
-    goto :goto_ca
+    goto :goto_c6
 
-    :cond_c9
+    :cond_c5
     move v2, v3
 
-    :goto_ca
+    :goto_c6
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->useAccent:Z
 
     .line 217
@@ -2820,14 +2812,14 @@
     move-result v1
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->seedTint:I
-    :try_end_ea
-    .catchall {:try_start_bc .. :try_end_ea} :catchall_eb
+    :try_end_e6
+    .catchall {:try_start_bc .. :try_end_e6} :catchall_e7
 
     .line 224
-    goto :goto_f3
+    goto :goto_ef
 
     .line 221
-    :catchall_eb
+    :catchall_e7
     move-exception v1
 
     .line 222
@@ -2839,27 +2831,23 @@
     iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->useAccent:Z
 
     .line 225
-    :goto_f3
+    :goto_ef
     iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->reducedShade:I
 
     .line 226
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->useAccent:Z
 
-    if-eqz v1, :cond_121
+    if-eqz v1, :cond_119
 
     .line 228
-    :try_start_f9
-    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    :try_start_f5
+    const-string v1, "accessibility_reduce_transparency"
 
-    move-result-object v1
-
-    const-string v2, "accessibility_reduce_transparency"
-
-    invoke-static {v1, v2, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+    invoke-static {p1, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser;->systemInt(Landroid/content/Context;Ljava/lang/String;I)I
 
     move-result v1
 
-    if-eqz v1, :cond_11a
+    if-eqz v1, :cond_112
 
     .line 229
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -2873,7 +2861,7 @@
     move-result v0
 
     .line 230
-    if-eqz v0, :cond_11a
+    if-eqz v0, :cond_112
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
 
@@ -2884,15 +2872,15 @@
     or-int/2addr p1, v0
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->reducedShade:I
-    :try_end_11a
-    .catch Ljava/lang/RuntimeException; {:try_start_f9 .. :try_end_11a} :catch_11b
+    :try_end_112
+    .catch Ljava/lang/RuntimeException; {:try_start_f5 .. :try_end_112} :catch_113
 
     .line 234
-    :cond_11a
-    goto :goto_121
+    :cond_112
+    goto :goto_119
 
     .line 232
-    :catch_11b
+    :catch_113
     move-exception p1
 
     .line 233
@@ -2901,8 +2889,8 @@
     invoke-static {v7, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 236
-    :cond_121
-    :goto_121
+    :cond_119
+    :goto_119
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->derive()V
 
     .line 237

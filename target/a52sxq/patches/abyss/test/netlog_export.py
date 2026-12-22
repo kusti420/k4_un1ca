@@ -52,7 +52,7 @@ src = src[:src.rindex("}")] + """
             export(c, "cancel");
             throw new AssertionError("export survived erase");
         } catch (IOException expected) {
-            assert expected.getMessage().equals("Export cancelled");
+            assert expected.getMessage().matches("Export cancell?ed");
         }
         assert !last.exists() && !log.exists();
     }

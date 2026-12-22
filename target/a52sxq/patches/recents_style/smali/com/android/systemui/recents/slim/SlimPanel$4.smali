@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 313
+    .line 314
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$4;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -45,19 +45,19 @@
 .method public onChange(Z)V
     .registers 3
 
-    .line 316
+    .line 317
     const/4 v0, 0x0
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel$4;->onChange(ZLandroid/net/Uri;)V
 
-    .line 317
+    .line 318
     return-void
 .end method
 
 .method public onChange(ZLandroid/net/Uri;)V
     .registers 5
 
-    .line 322
+    .line 323
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$4;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -65,7 +65,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmSettingsStale(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 323
+    .line 324
     const/4 p1, 0x0
 
     if-eqz p2, :cond_e
@@ -79,7 +79,7 @@
     :cond_e
     move-object p2, p1
 
-    .line 324
+    .line 325
     :goto_f
     if-eqz p2, :cond_19
 
@@ -96,7 +96,7 @@
 
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mrefreshFavorites(Lcom/android/systemui/recents/slim/SlimPanel;)Z
 
-    .line 325
+    .line 326
     :cond_1e
     if-eqz p2, :cond_28
 
@@ -113,7 +113,7 @@
 
     invoke-static {v1, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mforgetLabels(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/lang/String;)V
 
-    .line 326
+    .line 327
     :cond_2d
     const-string p1, "slim_recents_blacklist_values"
 
@@ -133,7 +133,7 @@
 
     const-string p1, "recent_panel_expanded_mode"
 
-    .line 327
+    .line 328
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
@@ -145,7 +145,7 @@
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$minvalidateTaskSettings(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 328
+    .line 329
     :cond_4a
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$4;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -163,7 +163,7 @@
 
     goto :goto_66
 
-    .line 329
+    .line 330
     :cond_59
     const-string p1, "SlimRecents"
 
@@ -171,31 +171,31 @@
 
     invoke-static {p1, p2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 330
+    .line 331
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$4;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
     :try_end_65
     .catchall {:try_start_0 .. :try_end_65} :catchall_67
 
-    .line 333
+    .line 334
     goto :goto_6d
 
-    .line 328
+    .line 329
     :cond_66
     :goto_66
     return-void
 
-    .line 331
+    .line 332
     :catchall_67
     move-exception p1
 
-    .line 332
+    .line 333
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$4;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 334
+    .line 335
     :goto_6d
     return-void
 .end method

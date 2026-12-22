@@ -1,0 +1,4 @@
+id=a52sxq_mapcon_operator
+name=Galaxy A52s 5G: match the Almadar Wi-Fi calling policy
+author=kusti420
+description=Remove one trailing space from the donor MAPCON operator key so the EpdgService lookup matches its IMS and IWLAN profiles. Preserve every network preference.

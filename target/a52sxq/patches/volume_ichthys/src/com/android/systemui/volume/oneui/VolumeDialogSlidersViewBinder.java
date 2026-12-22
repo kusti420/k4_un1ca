@@ -42,6 +42,8 @@ final class VolumeDialogSlidersViewBinder {
     /** Samsung's blur radius "256" on a captured bitmap; ~36 dp of cross-window blur reads the same. */
     private static final float ONEUI_BLUR_RADIUS_DP = 36f;
     private static final int ONEUI_BLUR_FOREGROUND = 0x1E000000;
+    /** Light theme: the glyphs are dark, so the pill needs a light ground of its own over a dark app or wallpaper. */
+    static final int ONEUI_BLUR_FOREGROUND_LIGHT = 0xADBFBFBF;
     private static final int ONEUI_TRACK_NO_BLUR_LIGHT = 0xCCBFBFBF;
     private static final int ONEUI_TRACK_NO_BLUR_DARK = 0xCC3D3D3D;
     /** One UI's BlurEffect.setRealTimeBlur radius (the fallback only). */
@@ -161,7 +163,7 @@ final class VolumeDialogSlidersViewBinder {
         boolean blurBehind = blurSupported || samsungBlur;
         GradientDrawable tint = new GradientDrawable();
         tint.setCornerRadius(radius);
-        tint.setColor(blurBehind ? ONEUI_BLUR_FOREGROUND : night ? ONEUI_TRACK_NO_BLUR_DARK : ONEUI_TRACK_NO_BLUR_LIGHT);
+        tint.setColor(blurBehind ? (night ? ONEUI_BLUR_FOREGROUND : ONEUI_BLUR_FOREGROUND_LIGHT) : night ? ONEUI_TRACK_NO_BLUR_DARK : ONEUI_TRACK_NO_BLUR_LIGHT);
         Drawable blur = Hidden.createBackgroundBlurDrawable(host, radius,
                 blurSupported ? (int) (ONEUI_BLUR_RADIUS_DP * density) : 0);
         host.setBackground(blur != null ? new LayerDrawable(new Drawable[] {blur, tint}) : tint);

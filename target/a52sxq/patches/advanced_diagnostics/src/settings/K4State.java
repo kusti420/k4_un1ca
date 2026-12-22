@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.os.PowerManager;
 import android.os.SemSystemProperties;
 import android.os.SystemClock;
@@ -220,13 +221,13 @@ public final class K4State {
     }
 
     private static void exits(Context c, StringBuilder out, String host, String key) {
-        String result=NA, limit=NA;
+        String result=NA, helpers=NA, limit=NA;
         try {
             List<ApplicationExitInfo> records = c.getSystemService(ActivityManager.class)
-                    .getHistoricalProcessExitReasons(host,0,32);
-            StringBuilder events=new StringBuilder();
-            for (int i=0;i<Math.min(records.size(),32);i++) {
-                ApplicationExitInfo r=records.get(i);
+                    .getHistoricalProcessExitReasons(host,0,0);
+            StringBuilder events=new StringBuilder(), others=new StringBuilder();
+            int main=0, helper=0;
+            for (ApplicationExitInfo r:records) {
                 String kind;
                 switch (r.getReason()) {
                     case ApplicationExitInfo.REASON_CRASH: kind="crash"; break;
@@ -235,13 +236,22 @@ public final class K4State {
                     case ApplicationExitInfo.REASON_LOW_MEMORY: kind="low_memory"; break;
                     default: continue;
                 }
-                if (events.length()>0) events.append(',');
-                events.append(kind).append('@').append(time(r.getTimestamp()));
+                String name=K4Exits.helper(r,host);
+                if ((name==null ? main++ : helper++)>=32) continue;
+                StringBuilder list=name==null ? events : others;
+                if (list.length()>0) list.append(',');
+                if (name!=null) list.append(name).append(':');
+                list.append(kind).append('@').append(time(r.getTimestamp()));
             }
-            limit=records.size()>=32 ? "at_limit" : "below_limit";
             result=events.length()==0 ? "none_returned" : events.toString();
+            helpers=others.length()==0 ? "none_returned" : others.toString();
+            // Android keeps a fixed number of exits per app, helpers included.
+            Resources system=Resources.getSystem();
+            int id=system.getIdentifier("config_app_exit_info_history_list_size","integer","android");
+            if (id!=0) limit=records.size()>=system.getInteger(id) ? "at_limit" : "below_limit";
         } catch (RuntimeException ignored) {}
         put(out,key,result);
+        put(out,key.replace("_exits","_helper_exits"),helpers);
         put(out,key+"_window",limit);
     }
 

@@ -7,7 +7,8 @@
 # menu-plan answers (/tmp/k4-kernel-menu.plan). The page's answer goes to /tmp/k4-kernel-choice, which the
 # updater-script's preflight (menu_choose) validates and uses instead of the volume-key menu. Anything that goes
 # wrong here (no arm64, no display: AROMA exit 77, a crash, a timeout, no plan, nothing chosen) only skips the page:
-# preflight's volume-key menu then asks as before. A missing updater or an uncleared prior answer stops the install.
+# preflight's volume-key menu then asks as before. The user's Quit is not such a case: it ends the flash, nothing
+# written. A missing updater or an uncleared prior answer stops the install.
 # Log: /tmp/k4-aroma.log. Test hooks (test/aroma-wrapper.sh): K4_AROMA_TESTMODE=1 roots /tmp at K4_AROMA_TEST_ROOT,
 # skips the architecture check and passes K4_KEEP_TESTMODE through to keep-kernel.sh.
 A=META-INF/com/google/android
@@ -19,6 +20,9 @@ LOG=$R/tmp/k4-aroma.log
 PLAN=$R/tmp/k4-kernel-menu.plan
 MENUPROP=$R/tmp/k4-aroma-menu.prop
 HOOK=$R/tmp/k4-kernel-choice
+STATE=$R/tmp/k4-aroma-state
+# gui's exit status for "the user left the page with Quit"
+QUIT=42
 # the page order; keep-kernel.sh menu_choose lists its options in this order (preferred, other prebuilts, ROM, root-free)
 ORDER="6.12-susfs 6.12 5.4 5.4-rootfree"
 WAIT=${K4_AROMA_TIMEOUT:-120}
@@ -36,6 +40,14 @@ proc_info() {
 	set -- ${line##*) }
 	[ "$#" -ge 20 ] || return 1
 	state=$1 parent=$2 started=${20}
+}
+
+# Only the watchdog knows whether it signalled the page. A TERM handler
+# may exit successfully, so the page status alone cannot tell us this.
+timer_signal() {
+	local sent=no
+	if kill "-$1" "$2" 2>/dev/null; then sent=yes; fi
+	echo "K4 AROMA timer timeout=${WAIT}s signal=$1 sent=$sent" >&2
 }
 
 # AROMA stops its ancestors, including any enclosing timeout. Run alongside
@@ -58,10 +70,10 @@ watch_page() {
 	: > "$D/ready" || return 1
 	while proc_info "$page" && [ "$started" = "$birth" ] && [ "$state" != Z ]; do
 		if [ "$ticks" -ge "$((WAIT + 10))" ]; then
-			kill -KILL "$page" 2>/dev/null
+			timer_signal KILL "$page"
 			break
 		elif [ "$ticks" -eq "$WAIT" ]; then
-			kill -TERM "$page" 2>/dev/null
+			timer_signal TERM "$page"
 		fi
 		sleep 1
 		ticks=$((ticks + 1))
@@ -139,8 +151,12 @@ gui() {
 	*) rm -f "$HOOK"; ch="";;
 	esac
 	log "aroma: rc=$rc choice=${ch:-none}"
+	echo "K4 AROMA page rc=$rc choice=${ch:-none}" >&2
 	if [ -n "$ch" ]; then
 		printf '%s\n' "$ch" > "$HOOK"
+	elif [ "$rc" = 0 ] && [ "$(sed -n 1p "$STATE" 2>/dev/null)" = started ]; then
+		# AROMA ran its script, the script never reached its end, AROMA exited cleanly: Quit, confirmed
+		return "$QUIT"
 	elif [ "$rc" = 77 ]; then
 		# log only (owner 2026-12-20: no explanations on the installer screen); the key menu itself follows
 		log "Touch installer: no display in this recovery, using the volume-key menu."
@@ -151,7 +167,7 @@ gui() {
 
 # Recovery /tmp survives retries. Invalidate the previous page answer before
 # any optional GUI path, including unattended installs and missing payloads.
-rm -f "$HOOK" || exit 1
+rm -f "$HOOK" "$STATE" || exit 1
 rm -rf "$D" "$LOG"
 mkdir -p "$D" || exit 1
 real=$D/update-binary-k4
@@ -161,5 +177,13 @@ if [ ! -f "$real" ]; then
 	exit 1
 fi
 chmod 755 "$real" || exit 1
-( gui "$@" ) || log "page: failed (ignored)"
+( gui "$@" )
+case $? in
+0) ;;
+"$QUIT")
+	log "page: quit by the user, nothing installed"
+	ui_print "Installation cancelled. Nothing was changed." "$2"
+	exit 1;;
+*) log "page: failed (ignored)";;
+esac
 exec "$real" "$@"

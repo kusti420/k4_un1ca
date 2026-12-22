@@ -85,14 +85,14 @@
 
     sput-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->CLOCKS:Ljava/util/Map;
 
-    .line 156
+    .line 180
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
-    .line 231
+    .line 255
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -145,13 +145,13 @@
 
     and-int/2addr v2, v3
 
-    if-ne v2, v3, :cond_ce
+    if-ne v2, v3, :cond_da
 
     invoke-static {}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->enabled()Z
 
     move-result v2
 
-    if-eqz v2, :cond_ce
+    if-eqz v2, :cond_da
 
     invoke-static {}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->sharedEnabled()Z
 
@@ -159,7 +159,7 @@
 
     if-nez v2, :cond_26
 
-    goto/16 :goto_ce
+    goto/16 :goto_da
 
     .line 106
     :cond_26
@@ -210,7 +210,7 @@
 
     move-result v5
     :try_end_47
-    .catchall {:try_start_2 .. :try_end_47} :catchall_cf
+    .catchall {:try_start_2 .. :try_end_47} :catchall_db
 
     const-string v6, "shared home+lock wallpaper (which="
 
@@ -286,7 +286,16 @@
 
     move-result-object v0
 
-    .line 123
+    .line 124
+    iget v2, p0, Lh3/a;->g:I
+
+    iget v7, p0, Lh3/a;->h:I
+
+    invoke-static {v12, v2, v7}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->surfaceBitmap(Li3/c;II)Landroid/graphics/Bitmap;
+
+    move-result-object v11
+
+    .line 125
     iget-object v7, p0, Lh3/a;->a:Landroid/content/Context;
 
     iget v8, p0, Lh3/a;->g:I
@@ -297,8 +306,6 @@
 
     move-result v10
 
-    const/4 v11, 0x0
-
     const/4 v14, 0x1
 
     move-object v13, p0
@@ -307,16 +314,23 @@
 
     move-result-object p0
 
-    .line 124
-    invoke-virtual {v3, v4, p0}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-
-    .line 125
-    invoke-static {v13, p0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->setClock(Lh3/a;Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;)V
-
     .line 126
-    invoke-static {v13, v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->built(Lh3/a;Ljava/lang/String;)V
+    if-eqz v11, :cond_a2
 
     .line 127
+    invoke-virtual {v11}, Landroid/graphics/Bitmap;->recycle()V
+
+    .line 129
+    :cond_a2
+    invoke-virtual {v3, v4, p0}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    .line 130
+    invoke-static {v13, p0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->setClock(Lh3/a;Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;)V
+
+    .line 131
+    invoke-static {v13, v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->built(Lh3/a;Ljava/lang/String;)V
+
+    .line 132
     iget p0, v13, Lh3/a;->c:I
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
@@ -360,45 +374,45 @@
     move-result-object p0
 
     invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_cd
-    .catchall {:try_start_4b .. :try_end_cd} :catchall_cf
+    :try_end_d9
+    .catchall {:try_start_4b .. :try_end_d9} :catchall_db
 
-    .line 130
-    goto :goto_d6
+    .line 135
+    goto :goto_e2
 
     .line 104
-    :cond_ce
-    :goto_ce
+    :cond_da
+    :goto_da
     return-void
 
-    .line 128
-    :catchall_cf
+    .line 133
+    :catchall_db
     move-exception v0
 
     move-object p0, v0
 
-    .line 129
+    .line 134
     const-string v0, "afterBuild"
 
     invoke-static {v1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 131
-    :goto_d6
+    .line 136
+    :goto_e2
     return-void
 .end method
 
 .method static built(Lh3/a;Ljava/lang/String;)V
     .registers 4
 
-    .line 179
+    .line 203
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 180
+    .line 204
     if-nez p1, :cond_b
 
-    .line 181
+    .line 205
     :try_start_5
     sget-object p1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
@@ -406,20 +420,20 @@
 
     goto :goto_10
 
-    .line 183
+    .line 207
     :cond_b
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
     invoke-interface {v1, p0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 185
+    .line 209
     :goto_10
     monitor-exit v0
 
-    .line 186
+    .line 210
     return-void
 
-    .line 185
+    .line 209
     :catchall_12
     move-exception p0
 
@@ -433,12 +447,12 @@
 .method static builtFrom(Lh3/a;)Ljava/lang/String;
     .registers 3
 
-    .line 189
+    .line 213
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 190
+    .line 214
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->BUILT:Ljava/util/Map;
 
@@ -452,7 +466,7 @@
 
     return-object p0
 
-    .line 191
+    .line 215
     :catchall_d
     move-exception p0
 
@@ -466,12 +480,12 @@
 .method static clockOf(Lf3/a;)Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;
     .registers 3
 
-    .line 209
+    .line 233
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->CLOCKS:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 210
+    .line 234
     :try_start_3
     iget-object v1, p0, Lf3/a;->g:Lh3/a;
 
@@ -497,7 +511,7 @@
 
     return-object p0
 
-    .line 211
+    .line 235
     :catchall_15
     move-exception p0
 
@@ -511,10 +525,10 @@
 .method static dimOf(Lf3/a;)F
     .registers 2
 
-    .line 257
+    .line 281
     iget-object p0, p0, Lf3/a;->j:Li3/e;
 
-    .line 258
+    .line 282
     if-eqz p0, :cond_17
 
     iget-boolean v0, p0, Li3/e;->c:Z
@@ -591,12 +605,12 @@
 .method static engineOf(Lh3/a;)Lf3/a;
     .registers 5
 
-    .line 215
+    .line 239
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 216
+    .line 240
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -621,32 +635,32 @@
 
     check-cast v2, Lf3/a;
 
-    .line 217
+    .line 241
     if-eqz v2, :cond_21
 
     iget-object v3, v2, Lf3/a;->g:Lh3/a;
 
     if-ne v3, p0, :cond_21
 
-    .line 218
+    .line 242
     monitor-exit v0
 
     return-object v2
 
-    .line 220
+    .line 244
     :cond_21
     goto :goto_d
 
-    .line 221
+    .line 245
     :cond_22
     monitor-exit v0
 
-    .line 222
+    .line 246
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 221
+    .line 245
     :catchall_25
     move-exception p0
 
@@ -660,37 +674,37 @@
 .method static fingerprint(Landroid/content/Context;)Ljava/lang/String;
     .registers 9
 
-    .line 165
+    .line 189
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
-    .line 166
+    .line 190
     const-string v0, "sec_ext_home_clock_item"
 
-    .line 167
+    .line 191
     invoke-static {p0, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     const-string v0, "sec_ext_home_clock_item_rect"
 
-    .line 168
+    .line 192
     invoke-static {p0, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     const-string v0, "sec_ext_home_clock_bundle"
 
-    .line 169
+    .line 193
     invoke-static {p0, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     const-string p0, "persist.sys.home_depth_clock"
 
-    .line 170
+    .line 194
     invoke-static {p0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->prop(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -717,7 +731,7 @@
 
     move-result-object p0
 
-    .line 166
+    .line 190
     invoke-static {p0}, Lcom/samsung/android/wallpaper/live/homeclock/ReloadPolicy;->fingerprint([Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -726,20 +740,20 @@
 
     return-object p0
 
-    .line 171
+    .line 195
     :catchall_37
     move-exception v0
 
     move-object p0, v0
 
-    .line 172
+    .line 196
     const-string v0, "SecHomeClock"
 
     const-string v1, "clock settings fingerprint"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 173
+    .line 197
     const/4 p0, 0x0
 
     return-object p0
@@ -767,7 +781,7 @@
 .method static makeClock(Landroid/content/Context;IIFLandroid/graphics/Bitmap;Li3/c;Lh3/a;Z)Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;
     .registers 18
 
-    .line 140
+    .line 164
     new-instance v1, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;
 
     move-object v2, p0
@@ -788,25 +802,25 @@
 
     invoke-direct/range {v1 .. v9}, Lcom/samsung/android/wallpaper/live/homeclock/ClockNode;-><init>(Landroid/content/Context;IIFLandroid/graphics/Bitmap;Li3/c;Lh3/a;Z)V
 
-    .line 141
+    .line 165
     invoke-static {p0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockItem;->read(Landroid/content/Context;)Lcom/samsung/android/wallpaper/live/homeclock/HomeClockItem;
 
     move-result-object v3
 
-    .line 142
+    .line 166
     const-string p3, "SecHomeClock"
 
     if-nez v3, :cond_1d
 
-    .line 143
+    .line 167
     const-string p0, "no saved home clock item: plain clock"
 
     invoke-static {p3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 144
+    .line 168
     return-object v1
 
-    .line 147
+    .line 171
     :cond_1d
     move-object v0, p0
 
@@ -833,7 +847,7 @@
 
     return-object p0
 
-    .line 148
+    .line 172
     :catchall_2c
     move-exception v0
 
@@ -841,7 +855,7 @@
 
     move-object p0, v0
 
-    .line 149
+    .line 173
     instance-of p1, p0, Ljava/lang/reflect/InvocationTargetException;
 
     if-eqz p1, :cond_3d
@@ -856,7 +870,7 @@
 
     move-result-object p0
 
-    .line 150
+    .line 174
     :cond_3d
     invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
@@ -888,14 +902,14 @@
 
     invoke-static {p3, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 151
+    .line 175
     return-object v1
 .end method
 
 .method public static onCreate(Lf3/a;)V
     .registers 4
 
-    .line 282
+    .line 306
     :try_start_0
     invoke-virtual {p0}, Lf3/a;->getWhich()I
 
@@ -907,10 +921,10 @@
 
     if-nez v0, :cond_b
 
-    .line 283
+    .line 307
     return-void
 
-    .line 285
+    .line 309
     :cond_b
     iget-object v0, p0, Lf3/a;->g:Lh3/a;
 
@@ -920,20 +934,20 @@
 
     if-eqz v0, :cond_62
 
-    .line 291
+    .line 315
     :try_start_11
     invoke-virtual {p0}, Lf3/a;->d()Z
     :try_end_14
     .catchall {:try_start_11 .. :try_end_14} :catchall_15
 
-    .line 294
+    .line 318
     goto :goto_1d
 
-    .line 292
+    .line 316
     :catchall_15
     move-exception v0
 
-    .line 293
+    .line 317
     :try_start_16
     const-string v1, "SecHomeClock"
 
@@ -943,7 +957,7 @@
     :try_end_1d
     .catchall {:try_start_16 .. :try_end_1d} :catchall_77
 
-    .line 296
+    .line 320
     :goto_1d
     :try_start_1d
     iget-object v0, p0, Lf3/a;->h:Li3/k;
@@ -972,7 +986,7 @@
 
     if-eqz v0, :cond_52
 
-    .line 297
+    .line 321
     iget-object v0, p0, Lf3/a;->h:Li3/k;
 
     iget-object v0, v0, Li3/k;->c:Ljava/util/ArrayList;
@@ -983,14 +997,14 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 298
+    .line 322
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
     monitor-enter v0
     :try_end_46
     .catchall {:try_start_1d .. :try_end_46} :catchall_5a
 
-    .line 299
+    .line 323
     :try_start_46
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
@@ -998,7 +1012,7 @@
 
     invoke-interface {v1, p0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 300
+    .line 324
     monitor-exit v0
 
     goto :goto_59
@@ -1013,7 +1027,7 @@
     :try_start_51
     throw v1
 
-    .line 302
+    .line 326
     :cond_52
     const-string v0, "SecHomeClock"
 
@@ -1023,15 +1037,15 @@
     :try_end_59
     .catchall {:try_start_51 .. :try_end_59} :catchall_5a
 
-    .line 306
+    .line 330
     :goto_59
     goto :goto_62
 
-    .line 304
+    .line 328
     :catchall_5a
     move-exception v0
 
-    .line 305
+    .line 329
     :try_start_5b
     const-string v1, "SecHomeClock"
 
@@ -1039,41 +1053,41 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 308
+    .line 332
     :cond_62
     :goto_62
     new-instance v0, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;
 
     invoke-direct {v0, p0}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;-><init>(Lf3/a;)V
 
-    .line 309
+    .line 333
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
     monitor-enter v1
     :try_end_6a
     .catchall {:try_start_5b .. :try_end_6a} :catchall_77
 
-    .line 310
+    .line 334
     :try_start_6a
     sget-object v2, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
     invoke-interface {v2, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 311
+    .line 335
     monitor-exit v1
     :try_end_70
     .catchall {:try_start_6a .. :try_end_70} :catchall_74
 
-    .line 312
+    .line 336
     :try_start_70
     invoke-virtual {v0}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->start()V
     :try_end_73
     .catchall {:try_start_70 .. :try_end_73} :catchall_77
 
-    .line 315
+    .line 339
     goto :goto_7f
 
-    .line 311
+    .line 335
     :catchall_74
     move-exception p0
 
@@ -1087,18 +1101,18 @@
     :try_end_77
     .catchall {:try_start_76 .. :try_end_77} :catchall_77
 
-    .line 313
+    .line 337
     :catchall_77
     move-exception p0
 
-    .line 314
+    .line 338
     const-string v0, "SecHomeClock"
 
     const-string v1, "onCreate"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 316
+    .line 340
     :goto_7f
     return-void
 .end method
@@ -1106,7 +1120,7 @@
 .method public static onDestroy(Lf3/a;)V
     .registers 4
 
-    .line 335
+    .line 359
     :try_start_0
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -1114,7 +1128,7 @@
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_2d
 
-    .line 336
+    .line 360
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -1124,12 +1138,12 @@
 
     check-cast v1, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;
 
-    .line 337
+    .line 361
     monitor-exit v0
     :try_end_c
     .catchall {:try_start_3 .. :try_end_c} :catchall_2a
 
-    .line 338
+    .line 362
     :try_start_c
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
@@ -1137,47 +1151,47 @@
     :try_end_f
     .catchall {:try_start_c .. :try_end_f} :catchall_2d
 
-    .line 339
+    .line 363
     :try_start_f
     sget-object v2, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
     invoke-interface {v2, p0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 340
+    .line 364
     monitor-exit v0
     :try_end_15
     .catchall {:try_start_f .. :try_end_15} :catchall_27
 
-    .line 341
+    .line 365
     if-eqz v1, :cond_1a
 
-    .line 342
+    .line 366
     :try_start_17
     invoke-virtual {v1}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->stop()V
 
-    .line 347
+    .line 371
     :cond_1a
     iget-object p0, p0, Lf3/a;->g:Lh3/a;
 
-    .line 348
+    .line 372
     if-eqz p0, :cond_26
 
     instance-of v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
 
     if-nez v0, :cond_26
 
-    .line 349
+    .line 373
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->setClock(Lh3/a;Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;)V
     :try_end_26
     .catchall {:try_start_17 .. :try_end_26} :catchall_2d
 
-    .line 353
+    .line 377
     :cond_26
     goto :goto_35
 
-    .line 340
+    .line 364
     :catchall_27
     move-exception p0
 
@@ -1191,7 +1205,7 @@
     :try_end_2a
     .catchall {:try_start_29 .. :try_end_2a} :catchall_2d
 
-    .line 337
+    .line 361
     :catchall_2a
     move-exception p0
 
@@ -1205,18 +1219,18 @@
     :try_end_2d
     .catchall {:try_start_2c .. :try_end_2d} :catchall_2d
 
-    .line 351
+    .line 375
     :catchall_2d
     move-exception p0
 
-    .line 352
+    .line 376
     const-string v0, "SecHomeClock"
 
     const-string v1, "onDestroy"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 354
+    .line 378
     :goto_35
     return-void
 .end method
@@ -1224,7 +1238,7 @@
 .method public static onVisibility(Lf3/a;Z)V
     .registers 4
 
-    .line 321
+    .line 345
     :try_start_0
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -1232,7 +1246,7 @@
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_15
 
-    .line 322
+    .line 346
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -1242,25 +1256,25 @@
 
     check-cast p0, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;
 
-    .line 323
+    .line 347
     monitor-exit v0
     :try_end_c
     .catchall {:try_start_3 .. :try_end_c} :catchall_12
 
-    .line 324
+    .line 348
     if-eqz p0, :cond_11
 
-    .line 325
+    .line 349
     :try_start_e
     invoke-virtual {p0, p1}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->setVisible(Z)V
     :try_end_11
     .catchall {:try_start_e .. :try_end_11} :catchall_15
 
-    .line 329
+    .line 353
     :cond_11
     goto :goto_1d
 
-    .line 323
+    .line 347
     :catchall_12
     move-exception p0
 
@@ -1274,18 +1288,18 @@
     :try_end_15
     .catchall {:try_start_14 .. :try_end_15} :catchall_15
 
-    .line 327
+    .line 351
     :catchall_15
     move-exception p0
 
-    .line 328
+    .line 352
     const-string p1, "SecHomeClock"
 
     const-string v0, "onVisibility"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 330
+    .line 354
     :goto_1d
     return-void
 .end method
@@ -1293,12 +1307,12 @@
 .method static postDimInstalled(Lh3/a;)Z
     .registers 4
 
-    .line 263
+    .line 287
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 264
+    .line 288
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->POST_DIM:Ljava/util/Map;
 
@@ -1323,34 +1337,34 @@
 
     check-cast v2, Lf3/a;
 
-    .line 265
+    .line 289
     if-eqz v2, :cond_22
 
     iget-object v2, v2, Lf3/a;->g:Lh3/a;
 
     if-ne v2, p0, :cond_22
 
-    .line 266
+    .line 290
     monitor-exit v0
 
     const/4 p0, 0x1
 
     return p0
 
-    .line 268
+    .line 292
     :cond_22
     goto :goto_d
 
-    .line 269
+    .line 293
     :cond_23
     monitor-exit v0
 
-    .line 270
+    .line 294
     const/4 p0, 0x0
 
     return p0
 
-    .line 269
+    .line 293
     :catchall_26
     move-exception p0
 
@@ -1474,7 +1488,7 @@
 .method static redrawStale(Ljava/lang/String;)V
     .registers 5
 
-    .line 275
+    .line 299
     invoke-static {}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->states()[Lcom/samsung/android/wallpaper/live/homeclock/EngineState;
 
     move-result-object v0
@@ -1488,15 +1502,15 @@
 
     aget-object v3, v0, v2
 
-    .line 276
+    .line 300
     invoke-virtual {v3, p0}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->redrawIfStale(Ljava/lang/String;)V
 
-    .line 275
+    .line 299
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_6
 
-    .line 278
+    .line 302
     :cond_10
     return-void
 .end method
@@ -1504,12 +1518,12 @@
 .method static setClock(Lh3/a;Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;)V
     .registers 4
 
-    .line 196
+    .line 220
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->CLOCKS:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 197
+    .line 221
     if-nez p1, :cond_c
 
     :try_start_5
@@ -1531,42 +1545,42 @@
     :goto_12
     check-cast p0, Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;
 
-    .line 198
+    .line 222
     monitor-exit v0
     :try_end_15
     .catchall {:try_start_5 .. :try_end_15} :catchall_26
 
-    .line 199
+    .line 223
     if-eqz p0, :cond_25
 
     if-eq p0, p1, :cond_25
 
-    .line 201
+    .line 225
     :try_start_19
     invoke-virtual {p0}, Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;->release()V
     :try_end_1c
     .catchall {:try_start_19 .. :try_end_1c} :catchall_1d
 
-    .line 204
+    .line 228
     goto :goto_25
 
-    .line 202
+    .line 226
     :catchall_1d
     move-exception p0
 
-    .line 203
+    .line 227
     const-string p1, "SecHomeClock"
 
     const-string v0, "release"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 206
+    .line 230
     :cond_25
     :goto_25
     return-void
 
-    .line 198
+    .line 222
     :catchall_26
     move-exception p0
 
@@ -1619,12 +1633,12 @@
 .method static states()[Lcom/samsung/android/wallpaper/live/homeclock/EngineState;
     .registers 3
 
-    .line 226
+    .line 250
     sget-object v0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
     monitor-enter v0
 
-    .line 227
+    .line 251
     :try_start_3
     sget-object v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->ENGINES:Ljava/util/Map;
 
@@ -1646,7 +1660,7 @@
 
     return-object v1
 
-    .line 228
+    .line 252
     :catchall_14
     move-exception v1
 
@@ -1655,4 +1669,102 @@
     .catchall {:try_start_3 .. :try_end_16} :catchall_14
 
     throw v1
+.end method
+
+.method private static surfaceBitmap(Li3/c;II)Landroid/graphics/Bitmap;
+    .registers 6
+
+    .line 141
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_42
+
+    :try_start_3
+    iget-object v1, p0, Li3/c;->c:Landroid/graphics/drawable/Drawable;
+
+    instance-of v1, v1, Landroid/graphics/drawable/BitmapDrawable;
+
+    if-eqz v1, :cond_42
+
+    if-lez p1, :cond_42
+
+    if-gtz p2, :cond_e
+
+    goto :goto_42
+
+    .line 144
+    :cond_e
+    iget-object v1, p0, Li3/c;->c:Landroid/graphics/drawable/Drawable;
+
+    check-cast v1, Landroid/graphics/drawable/BitmapDrawable;
+
+    invoke-virtual {v1}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    .line 145
+    if-eqz v1, :cond_38
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v2
+
+    if-nez v2, :cond_38
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
+
+    move-result-object v1
+
+    sget-object v2, Landroid/graphics/Bitmap$Config;->HARDWARE:Landroid/graphics/Bitmap$Config;
+
+    if-ne v1, v2, :cond_27
+
+    goto :goto_38
+
+    .line 148
+    :cond_27
+    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {p1, p2, v1}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object p1
+
+    .line 149
+    iget-object p0, p0, Li3/c;->c:Landroid/graphics/drawable/Drawable;
+
+    new-instance p2, Landroid/graphics/Canvas;
+
+    invoke-direct {p2, p1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    invoke-virtual {p0, p2}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
+    :try_end_37
+    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_37} :catch_39
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_3 .. :try_end_37} :catch_39
+
+    .line 150
+    return-object p1
+
+    .line 146
+    :cond_38
+    :goto_38
+    return-object v0
+
+    .line 151
+    :catch_39
+    move-exception p0
+
+    .line 152
+    const-string p1, "SecHomeClock"
+
+    const-string p2, "background not readable, clock colour without it"
+
+    invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 153
+    return-object v0
+
+    .line 142
+    :cond_42
+    :goto_42
+    return-object v0
 .end method

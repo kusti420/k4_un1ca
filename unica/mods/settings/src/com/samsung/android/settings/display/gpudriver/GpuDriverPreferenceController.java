@@ -2,7 +2,6 @@ package com.samsung.android.settings.display.gpudriver;
 
 import android.content.Context;
 import android.content.res.Resources;
-import android.graphics.Color;
 import android.os.SemSystemProperties;
 import android.widget.Toast;
 
@@ -17,6 +16,8 @@ import com.android.settingslib.widget.BannerMessagePreference;
 import java.io.File;
 import java.util.List;
 
+import com.samsung.android.settings.extended.OwnerOnly;
+import com.samsung.android.settings.extended.integrity.SummaryColors;
 import com.samsung.android.settings.extended.utils.Utils;
 
 /**
@@ -39,7 +40,6 @@ public class GpuDriverPreferenceController extends BasePreferenceController
     private static final String KEY_BANNER = "sec_ext_gpu_driver_restart";
     private static final String KEY_ADD = "sec_ext_gpu_driver_add";
     private static final String KEY_REMOVE = "sec_ext_gpu_driver_remove";
-    private static final int COLOR_PENDING = Color.rgb(0xF5, 0x7C, 0x00);
 
     /** SemSystemProperties for GpuDriverModel. */
     static final class SystemProps implements GpuDriverModel.Props {
@@ -69,6 +69,7 @@ public class GpuDriverPreferenceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4 /* DISABLED_FOR_USER */;
         return mModel.available() ? 0 /* AVAILABLE */ : 3 /* UNSUPPORTED_ON_DEVICE */;
     }
 
@@ -101,6 +102,7 @@ public class GpuDriverPreferenceController extends BasePreferenceController
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
+        if (!OwnerOnly.isOwner(mContext)) return false;
         String value = String.valueOf(newValue);
         mModel.reload();
         if (!mModel.select(value)) {
@@ -113,6 +115,7 @@ public class GpuDriverPreferenceController extends BasePreferenceController
     }
 
     private void onBannerButton() {
+        if (!OwnerOnly.isOwner(mContext)) return;
         switch (mBannerKind) {
             case 2:  // "change undone" notice acknowledged
                 mModel.acknowledgeFailed();
@@ -160,12 +163,13 @@ public class GpuDriverPreferenceController extends BasePreferenceController
         mPref.setValue(selected);
         if (pending) {
             mPref.setSummary(string("sec_ext_gpu_driver_selected_pending", label(selected)));
-            mPref.seslSetSummaryColor(COLOR_PENDING);
+            mPref.seslSetSummaryColor(SummaryColors.pending(mContext));
         } else if (!ext.isEmpty()) {
             mPref.setSummary(string("sec_ext_gpu_driver_external_summary", label(selected), root()));
         } else {
             mPref.setSummary(string("sec_ext_gpu_driver_selected_active", label(selected)));
         }
+        if (!pending) mPref.seslSetSummaryColor(SummaryColors.normal(mContext));
         if (mActive != null) mActive.setSummary(label(active));
         if (mRemove != null) mRemove.setVisible(mModel.hasUserEntries());
 

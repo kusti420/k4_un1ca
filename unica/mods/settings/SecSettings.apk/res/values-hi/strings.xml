@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA अपडेट</string>
     <string name="sec_ext_vulkan_summary">यह अस्थिर है और इससे समस्याएं उत्पन्न हो सकती हैं!</string>
     <string name="sec_ext_vulkan_title">वल्कन रेंडरर सक्षम करें</string>
+    <string name="sec_ext_kernel_err_battery">बैटरी को कम से कम %d%% तक चार्ज करें या चार्जर लगाएँ, फिर दोबारा कोशिश करें। कुछ भी नहीं बदला गया।</string>
 </resources>

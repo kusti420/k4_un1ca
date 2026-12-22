@@ -172,10 +172,10 @@
 .method private collect(Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;Ljava/lang/Runnable;)V
     .registers 15
 
-    .line 323
+    .line 327
     iget v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->loadGeneration:I
 
-    .line 324
+    .line 328
     const/4 v0, 0x1
 
     new-array v3, v0, [Z
@@ -184,13 +184,13 @@
 
     aput-boolean v10, v3, v10
 
-    .line 325
+    .line 329
     nop
 
-    .line 326
+    .line 330
     new-array v5, v0, [Lcom/android/systemui/plugins/qs/QSTile$Callback;
 
-    .line 327
+    .line 331
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda1;
 
     move-object v6, p0
@@ -205,42 +205,42 @@
 
     invoke-direct/range {v1 .. v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;[ZLcom/android/systemui/plugins/qs/QSTile;[Lcom/android/systemui/plugins/qs/QSTile$Callback;Ljava/lang/Object;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;Ljava/lang/Runnable;)V
 
-    .line 350
+    .line 354
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda2;
 
     invoke-direct {p1, p0, v4, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;Lcom/android/systemui/plugins/qs/QSTile;Ljava/lang/Runnable;)V
 
     aput-object p1, v5, v10
 
-    .line 357
+    .line 361
     iget-object p1, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->collecting:Ljava/util/LinkedHashMap;
 
     invoke-virtual {p1, v4, v1}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 359
+    .line 363
     :try_start_21
     aget-object p1, v5, v10
 
     invoke-interface {v4, p1}, Lcom/android/systemui/plugins/qs/QSTile;->addCallback(Lcom/android/systemui/plugins/qs/QSTile$Callback;)V
 
-    .line 360
+    .line 364
     invoke-interface {v4, p0, v0}, Lcom/android/systemui/plugins/qs/QSTile;->setListening(Ljava/lang/Object;Z)V
 
-    .line 361
+    .line 365
     invoke-interface {v4}, Lcom/android/systemui/plugins/qs/QSTile;->refreshState()V
     :try_end_2c
     .catchall {:try_start_21 .. :try_end_2c} :catchall_2d
 
-    .line 364
+    .line 368
     goto :goto_49
 
-    .line 362
+    .line 366
     :catchall_2d
     move-exception v0
 
     move-object p1, v0
 
-    .line 363
+    .line 367
     iget-object p2, v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->spec:Ljava/lang/String;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -265,7 +265,7 @@
 
     invoke-static {p3, p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 365
+    .line 369
     :goto_49
     iget-object p1, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->main:Landroid/os/Handler;
 
@@ -273,12 +273,12 @@
 
     invoke-virtual {p1, v1, p2, p3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 366
+    .line 370
     return-void
 .end method
 
 .method private fill(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/plugins/qs/QSTile$State;)Z
-    .registers 7
+    .registers 8
 
     .line 166
     nop
@@ -343,13 +343,60 @@
 
     .line 174
     :cond_27
-    nop
+    iget-object v2, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->spec:Ljava/lang/String;
+
+    invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNightGlyph;->is(Ljava/lang/String;)Z
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    if-eqz v2, :cond_49
+
+    .line 175
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNightGlyph;
+
+    iget p3, p3, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
+
+    const/4 v2, 0x2
+
+    if-ne p3, v2, :cond_39
+
+    move p3, v3
+
+    goto :goto_3a
+
+    :cond_39
+    move p3, v1
+
+    :goto_3a
+    invoke-direct {v0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNightGlyph;-><init>(Z)V
+
+    iput-object v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->icon:Landroid/graphics/drawable/Drawable;
 
     .line 176
-    :try_start_28
+    if-eqz p2, :cond_48
+
+    invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
+
+    move-result p1
+
+    if-lez p1, :cond_48
+
+    move v1, v3
+
+    :cond_48
+    return v1
+
+    .line 178
+    :cond_49
+    nop
+
+    .line 180
+    :try_start_4a
     iget-object v2, p3, Lcom/android/systemui/plugins/qs/QSTile$State;->iconSupplier:Ljava/util/function/Supplier;
 
-    if-eqz v2, :cond_35
+    if-eqz v2, :cond_57
 
     iget-object v2, p3, Lcom/android/systemui/plugins/qs/QSTile$State;->iconSupplier:Ljava/util/function/Supplier;
 
@@ -358,31 +405,31 @@
     move-result-object v2
 
     check-cast v2, Lcom/android/systemui/plugins/qs/QSTile$Icon;
-    :try_end_34
-    .catchall {:try_start_28 .. :try_end_34} :catchall_36
+    :try_end_56
+    .catchall {:try_start_4a .. :try_end_56} :catchall_58
 
     move-object v0, v2
 
-    .line 178
-    :cond_35
-    goto :goto_37
+    .line 182
+    :cond_57
+    goto :goto_59
 
-    .line 177
-    :catchall_36
+    .line 181
+    :catchall_58
     move-exception v2
 
-    .line 179
-    :goto_37
-    if-nez v0, :cond_3b
+    .line 183
+    :goto_59
+    if-nez v0, :cond_5d
 
     iget-object v0, p3, Lcom/android/systemui/plugins/qs/QSTile$State;->icon:Lcom/android/systemui/plugins/qs/QSTile$Icon;
 
-    .line 180
-    :cond_3b
-    if-eqz v0, :cond_7b
+    .line 184
+    :cond_5d
+    if-eqz v0, :cond_9d
 
-    .line 182
-    :try_start_3d
+    .line 186
+    :try_start_5f
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->context:Landroid/content/Context;
 
     invoke-virtual {v0, p3}, Lcom/android/systemui/plugins/qs/QSTile$Icon;->getDrawable(Landroid/content/Context;)Landroid/graphics/drawable/Drawable;
@@ -399,41 +446,41 @@
 
     move-result-object p3
 
-    .line 183
-    if-eqz p3, :cond_5f
+    .line 187
+    if-eqz p3, :cond_81
 
-    .line 184
+    .line 188
     invoke-virtual {p3}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
 
     move-result-object p3
 
     iput-object p3, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 185
-    if-eqz p2, :cond_5e
+    .line 189
+    if-eqz p2, :cond_80
 
     invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
 
     move-result p1
-    :try_end_5b
-    .catchall {:try_start_3d .. :try_end_5b} :catchall_60
+    :try_end_7d
+    .catchall {:try_start_5f .. :try_end_7d} :catchall_82
 
-    if-lez p1, :cond_5e
+    if-lez p1, :cond_80
 
-    const/4 v1, 0x1
+    move v1, v3
 
-    :cond_5e
+    :cond_80
     return v1
 
-    .line 189
-    :cond_5f
-    goto :goto_7b
+    .line 193
+    :cond_81
+    goto :goto_9d
 
-    .line 187
-    :catchall_60
+    .line 191
+    :catchall_82
     move-exception p2
 
-    .line 188
+    .line 192
     iget-object p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->spec:Ljava/lang/String;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -458,16 +505,16 @@
 
     invoke-static {p3, p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 191
-    :cond_7b
-    :goto_7b
+    .line 195
+    :cond_9d
+    :goto_9d
     return v1
 .end method
 
 .method static synthetic lambda$collect$2(Lcom/android/systemui/plugins/qs/QSTile;Ljava/lang/Runnable;)V
     .registers 2
 
-    .line 352
+    .line 356
     :try_start_0
     invoke-interface {p0}, Lcom/android/systemui/plugins/qs/QSTile;->isTileReady()Z
 
@@ -479,18 +526,18 @@
     :try_end_9
     .catchall {:try_start_0 .. :try_end_9} :catchall_a
 
-    .line 355
+    .line 359
     :cond_9
     goto :goto_e
 
-    .line 353
+    .line 357
     :catchall_a
     move-exception p0
 
-    .line 354
+    .line 358
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 356
+    .line 360
     :goto_e
     return-void
 .end method
@@ -508,7 +555,7 @@
         }
     .end annotation
 
-    .line 290
+    .line 294
     const-string v0, "ShoalQs"
 
     :try_start_2
@@ -520,10 +567,10 @@
     :try_end_8
     .catchall {:try_start_2 .. :try_end_8} :catchall_86
 
-    .line 294
+    .line 298
     nop
 
-    .line 295
+    .line 299
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -542,7 +589,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 296
+    .line 300
     invoke-interface {p1, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v3
@@ -559,7 +606,7 @@
 
     goto :goto_d
 
-    .line 299
+    .line 303
     :cond_28
     :try_start_28
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
@@ -580,7 +627,7 @@
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
-    .line 300
+    .line 304
     invoke-interface {v3, v2}, Lcom/android/systemui/qs/QSHost;->shouldBeHiddenByKnox(Ljava/lang/String;)Z
 
     move-result v3
@@ -589,7 +636,7 @@
 
     goto :goto_69
 
-    .line 303
+    .line 307
     :cond_41
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -597,12 +644,12 @@
 
     move-result-object v3
 
-    .line 304
+    .line 308
     if-nez v3, :cond_4a
 
     goto :goto_d
 
-    .line 305
+    .line 309
     :cond_4a
     invoke-interface {v3}, Lcom/android/systemui/plugins/qs/QSTile;->isAvailable()Z
 
@@ -610,51 +657,51 @@
 
     if-nez v4, :cond_54
 
-    .line 306
+    .line 310
     invoke-interface {v3}, Lcom/android/systemui/plugins/qs/QSTile;->destroy()V
     :try_end_53
     .catchall {:try_start_28 .. :try_end_53} :catchall_6a
 
-    .line 307
+    .line 311
     goto :goto_d
 
-    .line 312
+    .line 316
     :cond_54
     nop
 
-    .line 313
+    .line 317
     new-instance v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;
 
     invoke-direct {v4, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;-><init>(Ljava/lang/String;)V
 
-    .line 314
+    .line 318
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileRules;->stockCategory(Ljava/lang/String;)I
 
     move-result v5
 
     iput v5, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->category:I
 
-    .line 315
+    .line 319
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->known:Ljava/util/LinkedHashMap;
 
     invoke-virtual {v5, v2, v4}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 316
+    .line 320
     invoke-direct {p0, v3, v4, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->collect(Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;Ljava/lang/Runnable;)V
 
-    .line 317
+    .line 321
     goto :goto_d
 
-    .line 301
+    .line 305
     :cond_69
     :goto_69
     goto :goto_d
 
-    .line 309
+    .line 313
     :catchall_6a
     move-exception v3
 
-    .line 310
+    .line 314
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -675,26 +722,26 @@
 
     invoke-static {v0, v2, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 311
+    .line 315
     goto :goto_d
 
-    .line 318
+    .line 322
     :cond_82
     invoke-interface {p2}, Ljava/lang/Runnable;->run()V
 
-    .line 319
+    .line 323
     return-void
 
-    .line 291
+    .line 295
     :catchall_86
     move-exception p1
 
-    .line 292
+    .line 296
     const-string p2, "editor tiles: stock list"
 
     invoke-static {v0, p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 293
+    .line 297
     return-void
 .end method
 
@@ -714,7 +761,7 @@
         }
     .end annotation
 
-    .line 225
+    .line 229
     const-string v1, "ShoalQs"
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->context:Landroid/content/Context;
@@ -723,7 +770,7 @@
 
     move-result-object v2
 
-    .line 226
+    .line 230
     new-instance v0, Landroid/content/Intent;
 
     const-string v3, "android.service.quicksettings.action.QS_TILE"
@@ -736,10 +783,10 @@
 
     move-result-object v3
 
-    .line 227
+    .line 231
     nop
 
-    .line 229
+    .line 233
     const/4 v4, 0x0
 
     const/4 v5, 0x1
@@ -762,23 +809,23 @@
     :cond_22
     move v0, v4
 
-    .line 231
+    .line 235
     :goto_23
     move v6, v0
 
     goto :goto_27
 
-    .line 230
+    .line 234
     :catchall_25
     move-exception v0
 
     move v6, v5
 
-    .line 232
+    .line 236
     :goto_27
     nop
 
-    .line 233
+    .line 237
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
@@ -798,17 +845,17 @@
 
     check-cast v0, Landroid/content/pm/ResolveInfo;
 
-    .line 234
+    .line 238
     iget-object v8, v0, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
 
-    .line 235
+    .line 239
     if-nez v8, :cond_40
 
     move-object/from16 v8, p2
 
     goto :goto_2d
 
-    .line 236
+    .line 240
     :cond_40
     new-instance v0, Landroid/content/ComponentName;
 
@@ -818,13 +865,13 @@
 
     invoke-direct {v0, v9, v10}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 237
+    .line 241
     iget-object v9, v8, Landroid/content/pm/ServiceInfo;->metaData:Landroid/os/Bundle;
 
-    .line 238
+    .line 242
     if-eqz v9, :cond_6f
 
-    .line 239
+    .line 243
     const-string v10, "android.service.quicksettings.SEM_DEFAULT_TILE_USER_POLICY"
 
     const-string v11, ""
@@ -849,7 +896,7 @@
 
     goto :goto_2d
 
-    .line 240
+    .line 244
     :cond_64
     const-string v10, "android.service.quicksettings.SEM_DEFAULT_TILE_DEXMODE_ONLY"
 
@@ -863,7 +910,7 @@
 
     goto :goto_2d
 
-    .line 242
+    .line 246
     :cond_6f
     invoke-virtual {v0}, Landroid/content/ComponentName;->flattenToShortString()Ljava/lang/String;
 
@@ -893,7 +940,7 @@
 
     move-result-object v10
 
-    .line 244
+    .line 248
     :try_start_8c
     iget-object v11, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -907,7 +954,7 @@
 
     goto :goto_2d
 
-    .line 245
+    .line 249
     :cond_97
     iget-object v11, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -921,7 +968,7 @@
 
     goto :goto_2d
 
-    .line 246
+    .line 250
     :cond_a2
     const-string v11, "com.sec.unifiedwfc.ux.quicksettings.WFCQSTileService"
 
@@ -941,7 +988,7 @@
 
     goto/16 :goto_2d
 
-    .line 247
+    .line 251
     :cond_b4
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -957,22 +1004,22 @@
 
     goto/16 :goto_2d
 
-    .line 252
+    .line 256
     :cond_c0
     nop
 
-    .line 253
+    .line 257
     new-instance v11, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;
 
     invoke-direct {v11, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;-><init>(Ljava/lang/String;)V
 
-    .line 255
+    .line 259
     :try_start_c6
     invoke-virtual {v8, v2}, Landroid/content/pm/ServiceInfo;->loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 256
+    .line 260
     if-eqz v0, :cond_d8
 
     invoke-interface {v0}, Ljava/lang/CharSequence;->length()I
@@ -987,7 +1034,7 @@
 
     iput-object v0, v11, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->label:Ljava/lang/CharSequence;
 
-    .line 257
+    .line 261
     :cond_d8
     invoke-virtual {v8, v2}, Landroid/content/pm/ServiceInfo;->loadIcon(Landroid/content/pm/PackageManager;)Landroid/graphics/drawable/Drawable;
 
@@ -997,14 +1044,14 @@
     :try_end_de
     .catchall {:try_start_c6 .. :try_end_de} :catchall_df
 
-    .line 260
+    .line 264
     goto :goto_f6
 
-    .line 258
+    .line 262
     :catchall_df
     move-exception v0
 
-    .line 259
+    .line 263
     new-instance v12, Ljava/lang/StringBuilder;
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
@@ -1025,7 +1072,7 @@
 
     invoke-static {v1, v12, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 262
+    .line 266
     :goto_f6
     if-eqz v9, :cond_ff
 
@@ -1045,13 +1092,13 @@
 
     move-result v0
 
-    .line 263
+    .line 267
     if-gez v0, :cond_117
 
-    .line 264
+    .line 268
     iget-object v0, v8, Landroid/content/pm/ServiceInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
 
-    .line 265
+    .line 269
     if-eqz v0, :cond_111
 
     iget v0, v0, Landroid/content/pm/ApplicationInfo;->flags:I
@@ -1067,7 +1114,7 @@
     :cond_111
     move v0, v4
 
-    .line 266
+    .line 270
     :goto_112
     if-eqz v0, :cond_116
 
@@ -1078,12 +1125,12 @@
     :cond_116
     const/4 v0, 0x6
 
-    .line 268
+    .line 272
     :cond_117
     :goto_117
     iput v0, v11, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->category:I
 
-    .line 269
+    .line 273
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
@@ -1092,22 +1139,22 @@
 
     invoke-interface {v8, v10, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 270
+    .line 274
     invoke-interface {p1, v10, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 271
+    .line 275
     goto/16 :goto_2d
 
-    .line 248
+    .line 252
     :catchall_127
     move-exception v0
 
     move-object/from16 v8, p2
 
-    .line 249
+    .line 253
     nop
 
-    .line 250
+    .line 254
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -1128,12 +1175,12 @@
 
     invoke-static {v1, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 251
+    .line 255
     move v7, v4
 
     goto/16 :goto_2d
 
-    .line 272
+    .line 276
     :cond_144
     return v7
 .end method
@@ -1151,12 +1198,12 @@
         }
     .end annotation
 
-    .line 276
+    .line 280
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 277
+    .line 281
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1171,12 +1218,12 @@
 
     move-result v1
 
-    .line 279
+    .line 283
     if-nez v1, :cond_16
 
     return-object v0
 
-    .line 280
+    .line 284
     :cond_16
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1201,12 +1248,12 @@
 
     aget-object v3, p0, v2
 
-    .line 281
+    .line 285
     invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 282
+    .line 286
     invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
     move-result v4
@@ -1229,13 +1276,13 @@
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 280
+    .line 284
     :cond_45
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_26
 
-    .line 284
+    .line 288
     :cond_48
     return-object v0
 .end method
@@ -1556,7 +1603,7 @@
 .method synthetic lambda$collect$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditTiles([ZLcom/android/systemui/plugins/qs/QSTile;[Lcom/android/systemui/plugins/qs/QSTile$Callback;Ljava/lang/Object;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;Ljava/lang/Runnable;)V
     .registers 11
 
-    .line 328
+    .line 332
     const-string v0, "ShoalQs"
 
     const/4 v1, 0x0
@@ -1567,27 +1614,27 @@
 
     return-void
 
-    .line 329
+    .line 333
     :cond_8
     const/4 v2, 0x1
 
     aput-boolean v2, p1, v1
 
-    .line 330
+    .line 334
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->collecting:Ljava/util/LinkedHashMap;
 
     invoke-virtual {p1, p2}, Ljava/util/LinkedHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 332
+    .line 336
     :try_start_10
     aget-object p1, p3, v1
 
     invoke-interface {p2, p1}, Lcom/android/systemui/plugins/qs/QSTile;->removeCallback(Lcom/android/systemui/plugins/qs/QSTile$Callback;)V
 
-    .line 333
+    .line 337
     invoke-interface {p2, p4, v1}, Lcom/android/systemui/plugins/qs/QSTile;->setListening(Ljava/lang/Object;Z)V
 
-    .line 336
+    .line 340
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->released:Z
 
     if-nez p1, :cond_3d
@@ -1610,12 +1657,12 @@
 
     if-nez p1, :cond_3d
 
-    .line 337
+    .line 341
     invoke-interface {p2}, Lcom/android/systemui/plugins/qs/QSTile;->getState()Lcom/android/systemui/plugins/qs/QSTile$State;
 
     move-result-object p1
 
-    .line 338
+    .line 342
     if-eqz p1, :cond_39
 
     invoke-virtual {p1}, Lcom/android/systemui/plugins/qs/QSTile$State;->copy()Lcom/android/systemui/plugins/qs/QSTile$State;
@@ -1632,15 +1679,15 @@
     :try_end_3d
     .catchall {:try_start_10 .. :try_end_3d} :catchall_3e
 
-    .line 342
+    .line 346
     :cond_3d
     goto :goto_57
 
-    .line 340
+    .line 344
     :catchall_3e
     move-exception p1
 
-    .line 341
+    .line 345
     iget-object p3, p6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->spec:Ljava/lang/String;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -1663,21 +1710,21 @@
 
     invoke-static {v0, p3, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 344
+    .line 348
     :goto_57
     :try_start_57
     invoke-interface {p2}, Lcom/android/systemui/plugins/qs/QSTile;->destroy()V
     :try_end_5a
     .catchall {:try_start_57 .. :try_end_5a} :catchall_5b
 
-    .line 347
+    .line 351
     goto :goto_74
 
-    .line 345
+    .line 349
     :catchall_5b
     move-exception p1
 
-    .line 346
+    .line 350
     iget-object p2, p6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->spec:Ljava/lang/String;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -1700,7 +1747,7 @@
 
     invoke-static {v0, p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 348
+    .line 352
     :goto_74
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->released:Z
 
@@ -1708,7 +1755,7 @@
 
     invoke-interface {p7}, Ljava/lang/Runnable;->run()V
 
-    .line 349
+    .line 353
     :cond_7b
     return-void
 .end method
@@ -1716,7 +1763,7 @@
 .method synthetic lambda$collect$1$com-android-systemui-samsung-quicksetting-shoal-ShoalEditTiles(Lcom/android/systemui/plugins/qs/QSTile;Ljava/lang/Runnable;Lcom/android/systemui/plugins/qs/QSTile$State;)V
     .registers 5
 
-    .line 350
+    .line 354
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->main:Landroid/os/Handler;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda0;
@@ -1731,20 +1778,20 @@
 .method synthetic lambda$load$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditTiles(ILjava/lang/Runnable;)V
     .registers 11
 
-    .line 202
+    .line 206
     new-instance v5, Ljava/util/LinkedHashMap;
 
     invoke-direct {v5}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 203
+    .line 207
     new-instance v4, Ljava/util/HashMap;
 
     invoke-direct {v4}, Ljava/util/HashMap;-><init>()V
 
-    .line 204
+    .line 208
     nop
 
-    .line 206
+    .line 210
     :try_start_b
     invoke-direct {p0, v5, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->queryCustom(Ljava/util/Map;Ljava/util/Map;)Z
 
@@ -1752,16 +1799,16 @@
     :try_end_f
     .catchall {:try_start_b .. :try_end_f} :catchall_11
 
-    .line 209
+    .line 213
     move v3, v0
 
     goto :goto_1b
 
-    .line 207
+    .line 211
     :catchall_11
     move-exception v0
 
-    .line 208
+    .line 212
     const-string v1, "ShoalQs"
 
     const-string v2, "editor tiles: custom query"
@@ -1772,11 +1819,11 @@
 
     move v3, v0
 
-    .line 210
+    .line 214
     :goto_1b
     nop
 
-    .line 211
+    .line 215
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->main:Landroid/os/Handler;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda4;
@@ -1791,14 +1838,14 @@
 
     invoke-virtual {v7, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 221
+    .line 225
     return-void
 .end method
 
 .method synthetic lambda$load$1$com-android-systemui-samsung-quicksetting-shoal-ShoalEditTiles(IZLjava/util/HashMap;Ljava/util/LinkedHashMap;Ljava/lang/Runnable;)V
     .registers 7
 
-    .line 212
+    .line 216
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->released:Z
 
     if-nez v0, :cond_48
@@ -1809,7 +1856,7 @@
 
     goto :goto_48
 
-    .line 214
+    .line 218
     :cond_9
     if-eqz p2, :cond_10
 
@@ -1817,20 +1864,20 @@
 
     invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
 
-    .line 215
+    .line 219
     :cond_10
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->customCategory:Ljava/util/HashMap;
 
     invoke-virtual {p1, p3}, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V
 
-    .line 216
+    .line 220
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->host:Lcom/android/systemui/qs/QSHost;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileStore;->specs(Lcom/android/systemui/qs/QSHost;)Ljava/util/List;
 
     move-result-object p1
 
-    .line 217
+    .line 221
     invoke-virtual {p4}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
 
     move-result-object p2
@@ -1871,17 +1918,17 @@
 
     goto :goto_23
 
-    .line 218
+    .line 222
     :cond_41
     invoke-interface {p5}, Ljava/lang/Runnable;->run()V
 
-    .line 219
+    .line 223
     invoke-direct {p0, p1, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->loadStock(Ljava/util/List;Ljava/lang/Runnable;)V
 
-    .line 220
+    .line 224
     return-void
 
-    .line 212
+    .line 216
     :cond_48
     :goto_48
     return-void
@@ -1890,14 +1937,14 @@
 .method load(Ljava/lang/Runnable;)V
     .registers 5
 
-    .line 200
+    .line 204
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->loadGeneration:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->loadGeneration:I
 
-    .line 201
+    .line 205
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$$ExternalSyntheticLambda3;
@@ -1908,17 +1955,17 @@
 
     invoke-direct {v1, v2, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 221
+    .line 225
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
-    .line 222
+    .line 226
     return-void
 .end method
 
 .method relabel()V
     .registers 4
 
-    .line 374
+    .line 378
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->known:Ljava/util/LinkedHashMap;
 
     invoke-virtual {v0}, Ljava/util/LinkedHashMap;->entrySet()Ljava/util/Set;
@@ -1929,7 +1976,7 @@
 
     move-result-object v0
 
-    .line 375
+    .line 379
     :goto_a
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1937,7 +1984,7 @@
 
     if-eqz v1, :cond_28
 
-    .line 376
+    .line 380
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
@@ -1950,7 +1997,7 @@
 
     check-cast v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;
 
-    .line 377
+    .line 381
     iget-boolean v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->current:Z
 
     if-eqz v2, :cond_24
@@ -1961,15 +2008,15 @@
 
     goto :goto_27
 
-    .line 378
+    .line 382
     :cond_24
     invoke-interface {v0}, Ljava/util/Iterator;->remove()V
 
-    .line 379
+    .line 383
     :goto_27
     goto :goto_a
 
-    .line 380
+    .line 384
     :cond_28
     return-void
 .end method
@@ -1977,12 +2024,12 @@
 .method release()V
     .registers 3
 
-    .line 384
+    .line 388
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->released:Z
 
-    .line 385
+    .line 389
     new-instance v0, Ljava/util/ArrayList;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->collecting:Ljava/util/LinkedHashMap;
@@ -2014,12 +2061,12 @@
 
     goto :goto_12
 
-    .line 386
+    .line 390
     :cond_22
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->collecting:Ljava/util/LinkedHashMap;
 
     invoke-virtual {v0}, Ljava/util/LinkedHashMap;->clear()V
 
-    .line 387
+    .line 391
     return-void
 .end method

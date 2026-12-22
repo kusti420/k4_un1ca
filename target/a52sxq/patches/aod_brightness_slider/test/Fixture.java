@@ -100,3 +100,6 @@ public class Fixture {
         System.out.printf("%s: %d stored cases; exact SystemUI level, summary, chooser row, read/cancel preservation; all five explicit writes passed%n",fixed?"candidate":"original",cases.length);
     }
 }
+
+// The caller is the owner; who else may change the row is unica/mods/settings/test/owner_guard.py.
+class OwnerOnly { static boolean isOwner(Context context){return true;} }

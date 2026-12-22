@@ -171,6 +171,10 @@ final class ShoalEditTiles {
         if ((label == null || label.length() == 0) && s != null) label = s.label;
         if (label != null && label.length() > 0) t.label = ShoalIcons.oneLine(label);
         if (s == null) return false;
+        if (ShoalNightGlyph.is(t.spec)) {
+            t.icon = new ShoalNightGlyph(s.state == 2);          // Tile.STATE_ACTIVE
+            return label != null && label.length() > 0;
+        }
         QSTile.Icon ic = null;
         try {
             if (s.iconSupplier != null) ic = (QSTile.Icon) s.iconSupplier.get();

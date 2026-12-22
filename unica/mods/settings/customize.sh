@@ -229,7 +229,7 @@ LOG_STEP_IN "- Adding UN1CA Settings"
 # - Add missing/non-xml files in place
 # - Patch existing files
 #   - Use the first line of the file to tell sed how to apply the rest of the content
-#   - Exception made for files under *res/values* where the "resources" tag gets nuked
+#   - Files under *res/values* go through merge_values.py, which keeps every byte of our lines
 while IFS= read -r f; do
     f="${f//$MODPATH\/SecSettings.apk\//}"
 
@@ -241,12 +241,12 @@ while IFS= read -r f; do
     else
         LOG "- Patching \"$f\" in /system/system/priv-app/SecSettings.apk"
         if [[ "$f" == *"res/values"* ]]; then
-            PATCH_INST="/<\/resources>/i"
-            CONTENT="$(sed -e "/?xml/d" -e "/resources>/d" "$MODPATH/SecSettings.apk/$f")"
-        else
-            PATCH_INST="$(head -n 1 "$MODPATH/SecSettings.apk/$f")"
-            CONTENT="$(tail -n +2 "$MODPATH/SecSettings.apk/$f")"
+            python3 "$MODPATH/merge_values.py" "$MODPATH/SecSettings.apk/$f" \
+                "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f" || ABORT "SecSettings: cannot merge $f"
+            continue
         fi
+        PATCH_INST="$(head -n 1 "$MODPATH/SecSettings.apk/$f")"
+        CONTENT="$(tail -n +2 "$MODPATH/SecSettings.apk/$f")"
         CONTENT="$(sed -e "s/\"/\\\\\"/g" -e "s/\\$/\\\\$/g" -e "s/ /\\\ /g" -e "s/\\\\n/\\\\\\\\\n/g" <<< "$CONTENT")"
         CONTENT="$(sed -E ':a;N;$!ba;s/\r{0,1}\n/\\n/g' <<< "$CONTENT")"
         EVAL "sed -i \"$PATCH_INST $CONTENT\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f\""

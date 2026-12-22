@@ -45,6 +45,32 @@ public final class LogicTest {
         return out;
     }
 
+    static void labels() {
+        java.util.Locale en = java.util.Locale.ENGLISH, de = java.util.Locale.GERMANY;
+        check("whole step", "7".equals(OneUiSliderMath.stepLabel(70, en)));
+        check("half step", "7.5".equals(OneUiSliderMath.stepLabel(75, en)));
+        check("German half step", "7,5".equals(OneUiSliderMath.stepLabel(75, de)));
+        check("Arabic digits", "\u0667\u066b\u0665".equals(OneUiSliderMath.stepLabel(75, java.util.Locale.forLanguageTag("ar-EG"))));
+        check("100 steps", "100".equals(OneUiSliderMath.stepLabel(1000, de)));
+    }
+
+    static double lum(double grey) {
+        double v = grey / 255;
+        return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+    }
+
+    /** Light theme: number, dots and icon are readable over anything, and the level stays visible on it. */
+    static void contrast() {
+        int tint = VolumeDialogSlidersViewBinder.ONEUI_BLUR_FOREGROUND_LIGHT;
+        double a = (tint >>> 24) / 255.0, glyph = lum(OneUiVolumeSlider.Specs.LIGHT.glyph & 255);
+        for (int behind : new int[] {0, 64, 128, 255}) {
+            double track = behind * (1 - a) + (tint & 255) * a;
+            check("glyph over " + behind, (lum(track) + .05) / (glyph + .05) >= 3);
+            double fa = (OneUiVolumeSlider.Specs.LIGHT.fill >>> 24) / 255.0;
+            check("level over " + behind, 255 * fa + track * (1 - fa) - track >= 40);
+        }
+    }
+
     public static void main(String[] args) {
         expandState();
         sliders();
@@ -54,6 +80,8 @@ public final class LogicTest {
         units();
         icons();
         springs();
+        labels();
+        contrast();
         System.out.println("LogicTest: " + pass + " passed, " + fail + " failed");
         if (fail != 0) System.exit(1);
     }

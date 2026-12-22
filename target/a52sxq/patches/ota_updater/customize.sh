@@ -117,6 +117,8 @@ for t in platform_app platform_app_36 priv_app ota_package_file cache_recovery_f
     grep -q -x -F "(type $t)" "$CIL" || ABORT "ota_updater: type $t not in plat_sepolicy.cil"
 done
 [ -z "$(tail -c 1 "$CIL")" ] || echo >> "$CIL"
+# file link on cache_recovery_file breaks "neverallow priv_app_all file_type:file link" for priv_app: kept (reviewed),
+# Ota.java publishes openrecoveryscript with Files.createLink
 for d in platform_app platform_app_36 priv_app; do
     for RULE in \
         "(allow $d ota_package_file (dir (ioctl read write getattr lock open watch watch_reads add_name remove_name search)))" \

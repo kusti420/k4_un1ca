@@ -2,9 +2,13 @@ AROMA touch front end of the ROM zip's kernel menu (update-binary + aroma-config
 
 aroma_installer-arm64
   AROMA-Next-Installer V26.12-RC5 source (https://github.com/Miustone/AROMA-Next-Installer, commit
-  bcc3f92d5247ed9376c11123e650ea853c6f7d72) plus aroma/zip64.patch, rebuilt locally 2026-12-13.
-  sha256 b152721fddc9085a9d1339a867b7ce25c1b6c126f96fd6609ef1e2392bc03fef (pinned in SHA256SUMS, checked by
+  bcc3f92d5247ed9376c11123e650ea853c6f7d72) plus aroma/zip64.patch and aroma/answer-source.patch,
+  rebuilt locally 2026-12-20.
+  sha256 ee0b495a6a5bc378c368e9ba4f18042ace3d30fbbe78ef71282f188e357934bc (pinned in SHA256SUMS, checked by
   target/a52sxq/installer/customize.sh at every ROM zip build).
+  answer-source.patch records page advancement, option changes and volume-key selections on stderr.
+  Run python3 ../test/dispatch-source.py /path/to/patched/aroma to replay dispatch and button input.
+  Previous zip64-only build (2026-12-13) sha256 b152721fddc9085a9d1339a867b7ce25c1b6c126f96fd6609ef1e2392bc03fef.
   zip64.patch (libs/minzip/Zip.c, Zip.h): the archive is no longer mmapped; the EOCD tail and the central directory
   are read with pread64 into a private buffer, the Zip64 end record/locator and the 0x0001 extra field (64-bit
   sizes and local header offsets) are honoured, and all offsets are 64-bit. Classic zips parse as before.
@@ -12,7 +16,7 @@ aroma_installer-arm64
   Build: ~/Android/Sdk/ndk/27.2.12479018/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk
   NDK_APPLICATION_MK=Application.mk APP_ABI=arm64-v8a (the upstream CI command, NDK r27c, arm64 only);
   output libs/arm64-v8a/aroma_installer. Upstream's release asset was 3d6e8f42...0375 (V26.12-RC5); an unpatched
-  local rebuild has the same size but a different hash; `strings` of the shipped RC5 asset and the patched build
+  local rebuild has the same size but a different hash; `strings` of the shipped RC5 asset and the previous zip64-only build
   differ only in the build date (2026.12.06 vs 2026.12.13, from Android.mk) and the minzip changes.
   ELF 64-bit aarch64, statically linked, NDK r27c; no dependence on the recovery's libc.
   Source: the same repository at bcc3f92d5247ed9376c11123e650ea853c6f7d72 (also the HEAD of

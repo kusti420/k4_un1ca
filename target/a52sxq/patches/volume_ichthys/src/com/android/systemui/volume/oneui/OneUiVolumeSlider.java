@@ -137,6 +137,7 @@ final class OneUiVolumeSlider extends View {
     private final Paint.FontMetricsInt stepMetrics = new Paint.FontMetricsInt();
     private String stepText;
     private int textStep;
+    private java.util.Locale textLocale;
     private final Path clip = new Path();
     private final RectF rect = new RectF();
     private Path[][] glyphPaths;
@@ -402,9 +403,11 @@ final class OneUiVolumeSlider extends View {
 
     /** IchthysOS: the numeric volume step, centred near the top of the pill (Text, align TopCenter, padding top). */
     private void drawStepNumber(Canvas canvas, int w, int step, int color, float topInsetDp) {
-        if (stepText == null || textStep != step) {
-            stepText = step % 10 == 0 ? Integer.toString(step / 10) : Float.toString(step / 10f);
+        java.util.Locale locale = getResources().getConfiguration().getLocales().get(0);
+        if (stepText == null || textStep != step || !locale.equals(textLocale)) {
+            stepText = OneUiSliderMath.stepLabel(step, locale);
             textStep = step;
+            textLocale = locale;
         }
         String text = stepText;
         textPaint.setColor(color);

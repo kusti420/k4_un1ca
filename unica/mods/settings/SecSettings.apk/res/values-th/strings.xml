@@ -24,4 +24,5 @@
     <string name="sec_ext_system_settings_title">การตั้งค่าระบบ</string>
     <string name="sec_ext_ui_settings_title">การตั้งค่า UI</string>
     <string name="sec_ext_updates_title">อัพเดท K4_UN1CA</string>
+    <string name="sec_ext_kernel_err_battery">ชาร์จแบตเตอรี่ให้ได้อย่างน้อย %d%% หรือเสียบที่ชาร์จ แล้วลองอีกครั้ง ไม่มีการเปลี่ยนแปลงใด ๆ</string>
 </resources>

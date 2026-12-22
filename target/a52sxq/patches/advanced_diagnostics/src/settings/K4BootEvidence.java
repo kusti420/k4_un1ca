@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/** Only fixed labels leave the log parser. No raw lines, tags, or exception messages. */
+/** The log parsers give only fixed labels. console() emits only what its crash and reset patterns define, bounded. */
 final class K4BootEvidence {
     private static final String VERSION = "[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,6}(-degoogled)?";
     private static final Pattern RELEASE = Pattern.compile(VERSION);
@@ -66,6 +66,212 @@ final class K4BootEvidence {
         if (v == null || v.isEmpty()) return "unavailable";
         return v.matches("src=(proc|ap_health|none) rr=([0-9]{1,10}|na) pon=([0-9a-f]{16}|na) fault=([0-9a-f]{16}|na)")
                 ? v.replace(' ', ',') : "invalid";
+    }
+
+    /** sys.k4.reset_cause, the bootloader's summary of the last abnormal reset. */
+    static String cause(String v) {
+        if (v == null || !v.matches("rwc=[0-9]{1,10} new=[01] [A-Za-z0-9_=|:./ -]{1,91}")) return "unknown";
+        // The text is the bootloader's: withhold anything shaped like a number someone owns or an address.
+        int summary = v.indexOf(' ', v.indexOf(" new=") + 1) + 1;
+        if (PERSONAL.matcher(v.substring(summary)).find())
+            return v.substring(0, summary).replace(' ', '_') + "withheld";
+        return v.replace(' ', '_').replace('|', ',').replace('/', ':');
+    }
+
+    /** Seven or more digits (phone, IMSI, ICCID, cell id, IPv4), a MAC or an IPv6 address. */
+    private static final Pattern PERSONAL = Pattern.compile("([0-9][ .:-]?){7}"
+            + "|([0-9A-Fa-f]{2}[:.-]){5}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2}");
+
+    // Testers post reports publicly, so nothing is copied from the console unless a crash or reset pattern below
+    // defines it. A rule emits its own words and captured fields; the rest of the line never leaves. Captures are
+    // limited to numbers, kernel symbols, module names and fixed word lists: no free text, comm or path.
+    private static final class Rule {
+        final Pattern pattern;
+        final String out;
+        final boolean headline;
+
+        Rule(boolean headline, String regex, String out) {
+            this.headline = headline;
+            this.pattern = Pattern.compile(regex);
+            this.out = out;
+        }
+    }
+
+    private static Rule head(String regex, String out) {
+        return new Rule(true, regex, out);
+    }
+
+    private static Rule rule(String regex, String out) {
+        return new Rule(false, regex, out);
+    }
+
+    private static final String SYM = "([A-Za-z_][A-Za-z0-9_.]{0,79}\\+0x[0-9a-f]{1,6}/0x[0-9a-f]{1,6})";
+    private static final String MOD = "(?: \\[([a-z0-9_]{1,40})(?: [0-9a-f]{40})?\\])?";
+    private static final String SUB = "(wpss|mss|modem|adsp|cdsp|slpi|venus|ipa_fws)";
+    private static final String FILE = "(?:[^ ]*/)?([a-z0-9_-]{1,40}\\.[ch]:[0-9]{1,6})";
+    private static final String PANIC = "(Oops(?:: Fatal exception(?: in interrupt)?| - BUG: Fatal exception)?"
+            + "|Fatal exception(?: in interrupt)?|hung_task: blocked tasks|softlockup: hung tasks|Hard LOCKUP"
+            + "|RCU Stall|Attempted to kill init|Attempted to kill the idle task|sysrq triggered crash"
+            + "|Asynchronous SError Interrupt|panic_on_warn set|Out of memory)";
+    private static final String DFC = "(rmnet_dfc: (?:added|removed|dropped|stopped|resumed) mux=[0-9]{1,3}"
+            + " bearer=[0-9]{1,3} t=[0-9]{1,12} stopped=-?[0-9]{1,12} grant=[0-9]{1,10} tx_off=[0-9]"
+            + " rat=-?[0-9]{1,3} off=[0-9]{1,10} on=[0-9]{1,10} held=[0-9]{1,10} held_all=[0-9]{1,10}"
+            + " wd=[0-9]{1,10})$";
+
+    private static final Rule[] RULES = {
+        head("^Kernel panic - not syncing: " + PANIC, "Kernel panic - not syncing: $1"),
+        head("^Kernel panic - not syncing: subsys-restart: Resetting the SoC - " + SUB + " crashed",
+                "Kernel panic - not syncing: subsys-restart $1 crashed"),
+        head("^Kernel panic - not syncing", "Kernel panic - not syncing: -"),
+        head("^Unable to handle kernel (NULL pointer dereference|paging request|read from unreadable memory"
+                + "|write to read-only memory|execute from non-executable memory|access to user memory outside uaccess routines)"
+                + " at virtual address ([0-9a-f]{16})", "Unable to handle kernel $1 at virtual address $2"),
+        head("^Internal error: (Oops(?: - [A-Za-z]{1,20})?|synchronous external abort|SP/PC alignment exception)"
+                + ": ([0-9a-f]{1,16}) \\[#([0-9]{1,3})\\]", "Internal error: $1: $2 [#$3]"),
+        head("^kernel BUG at " + FILE, "kernel BUG at $1"),
+        head("^BUG: (KASAN|KFENCE): ([a-z]+(?:[ -][a-z]+){0,4}) in " + SYM, "BUG: $1: $2 in $3"),
+        head("^BUG: (scheduling while atomic|spinlock lockup suspected|spinlock recursion|sleeping function called"
+                + " from invalid context|workqueue lockup|Bad page state|Bad page map|list corruption)", "BUG: $1"),
+        head("^(?:watchdog: )?BUG: (soft|hard) lockup - CPU#([0-9]{1,2}) stuck for ([0-9]{1,5})s",
+                "BUG: $1 lockup - CPU#$2 stuck for $3s"),
+        head("^WARNING: CPU: ([0-9]{1,2}) PID: [0-9]{1,7} at " + FILE + " " + SYM + MOD,
+                "WARNING: CPU: $1 at $2 $3 [$4]"),
+        head("^(Watchdog (?:bark|bite))", "$1"),
+        head("^INFO: task .*:[0-9]{1,7} blocked for more than ([0-9]{1,6}) seconds",
+                "INFO: task - blocked for more than $1 seconds"),
+        head("^rcu: INFO: (rcu_[a-z]+) (self-detected stall|detected stalls|detected expedited stalls)", "rcu: $1 $2"),
+        head("^SError Interrupt on CPU([0-9]{1,2}), code 0x([0-9a-f]{1,16})", "SError Interrupt on CPU$1, code 0x$2"),
+        head("^UBSAN: (array-index-out-of-bounds|shift-out-of-bounds|signed-integer-overflow|misaligned-access"
+                + "|null-ptr-deref|object-size-mismatch|load of invalid value|Undefined behaviour)(?: in " + FILE + ")?",
+                "UBSAN: $1 $2"),
+        head("^UBSAN: ", "UBSAN: -"),
+        head("^CFI failure at " + SYM + " \\(target: " + SYM, "CFI failure at $1 target $2"),
+        head("^remoteproc remoteproc[0-9]{1,2}: (crash detected|handling crash #[0-9]{1,3}) in [a-z0-9:]{0,12}"
+                + "(?:remoteproc-)?" + SUB + "(?:@[0-9a-f]{1,8})?(?:: type (fatal error|watchdog|mmufault))?",
+                "remoteproc: $1 in $2 $3"),
+        head("^(?:qcom_q6v5_pas|qcom_q6v5|subsys-pil-tz) [a-z0-9:,._-]{0,30}?(?:remoteproc-)?" + SUB
+                + "(?:@[0-9a-f]{1,8})?: (fatal error received|watchdog received|rproc crash)"
+                + "(?:: " + FILE + ")?", "remoteproc: $1 $2 $3"),
+        rule("^subsys-restart: (?:subsystem_restart_dev\\(\\): )?.{0,20}?" + SUB + " crash", "subsys-restart: $1 crash"),
+        rule("^(Mem abort info:|Data abort info:|Call trace:|---\\[ end trace)", "$1"),
+        rule("^ESR = 0x([0-9a-f]{1,16})$", "ESR = 0x$1"),
+        rule("^EC = 0x([0-9a-f]{1,2}): (DABT|IABT) \\((current|lower) EL\\)", "EC = 0x$1: $2 $3 EL"),
+        rule("^FSC = 0x([0-9a-f]{1,2}): (level [0-3] (?:translation|permission|access flag) fault)", "FSC = 0x$1: $2"),
+        head("^(pc|lr) : " + SYM + MOD, "$1 : $2 [$3]"),
+        rule("^" + SYM + MOD + "$", "$1 [$2]"),
+        rule("^CPU: ([0-9]{1,2}) (?:UID: [0-9]{1,7} )?PID: ([0-9]{1,7}) Comm: .*?"
+                + "(?: ([0-9]\\.[0-9]{1,3}\\.[0-9]{1,3}-[0-9a-z]{1,8}(?:-g[0-9a-f]{7,16})?)(?: #[0-9]+.*)?)?$",
+                "CPU: $1 PID: $2 Comm: - $3"),
+        rule("^Workqueue: .* ([a-z_][a-z0-9_]{2,60})(?: \\[([a-z0-9_]{1,40})\\])?$", "Workqueue: - $1 [$2]"),
+        head("(?:^|: )(Watchdog (?:bark|bite))", "$1"),
+        head("^(POFF|OFF|ON|PON|FAULT[0-9]?|WARM RESET|S3 RESET) ?: ?([A-Z][A-Z0-9_]{1,30})(?:\\[[A-Z]\\])?", "$1 : $2"),
+        rule("^PM: PON by ([A-Z0-9_]{2,20})$", "PM: PON by $1"),
+        rule("^\\(sec_debug_update_restart_reason\\) .{0,20}?pon reason = 0x([0-9a-f]{1,4})", "pon reason = 0x$1"),
+        rule("^\\(sec_debug_update_restart_reason\\) reboot cmd : (shell|recovery|bootloader|download|userrequested)\\b",
+                "reboot cmd : $1"),
+        rule("^reboot: (Restarting system|Power down|System halted)", "reboot: $1"),
+        head("(?i)^thermal thermal_zone([0-9]{1,3}): .{0,30}?critical temperature reached ?\\(?([0-9]{1,7})",
+                "thermal zone $1 critical temperature $2"),
+        head("(?i)^(?:[a-z_-]{1,20}: )?thermal shutdown", "thermal shutdown"),
+        head("^(UVLO) on (PM[0-9A-Z]{3,8})$", "$1 on $2"),
+        head("(?i)^(?:[a-z0-9_-]{1,30}: )?(under-?voltage)", "$1"),
+        rule("^ufshcd-qcom [0-9a-f]{1,8}\\.ufsh?c: (saved_err=0x[0-9a-f]{1,8}, saved_uic_err=0x[0-9a-f]{1,8})", "ufs $1"),
+        rule("^ufshcd-qcom [0-9a-f]{1,8}\\.ufsh?c: (ufshcd_[a-z_]{3,50}): .{0,60}?(?:err|failed)[a-z =]{0,12}(-[0-9]{1,5})",
+                "ufs $1 error $2"),
+        rule("^(mmc[0-9]): (?:error (-[0-9]{1,5})|(Timeout waiting for hardware (?:cmd )?interrupt))", "$1: error $2$3"),
+        rule("I/O error, dev (sd[a-z][0-9]{0,3}|mmcblk[0-9]{1,2}(?:p[0-9]{1,3})?), sector ([0-9]{1,12})",
+                "I/O error, dev $1, sector $2"),
+        head("^" + DFC, "$1"),
+        head("^rmnet_dfc: (flow add failed mux=[0-9]{1,3} bearer=[0-9]{1,3} rc=-?[0-9]{1,5})$", "rmnet_dfc: $1"),
+    };
+
+    private static final Pattern PREFIX = Pattern.compile("^(?:<[0-9]{1,3}>)?\\s*(?:\\[\\s*([0-9]{1,8}\\.[0-9]{6})\\])?"
+            + "\\s*(?:\\[[^\\]]{0,60}\\]\\s*)?(?:\\{[0-9]{1,12}\\}\\s*|[A-Z] -\\s+[0-9]{1,10} - )?");
+    private static final Pattern REGISTERS = Pattern.compile(
+            "^(?:(?:x[0-9]{1,2} ?|sp ): [0-9a-f]{16} ?){1,4}$");
+    private static final Pattern REGISTER = Pattern.compile("(x[0-9]{1,2}|sp) ?: ([0-9a-f]{16})");
+    private static final Pattern MODULES = Pattern.compile("^(?:Modules linked in:)?(?: ?[a-z0-9_]{1,40}\\([A-Z]{1,6}\\))+");
+    private static final Pattern MODULE = Pattern.compile("[a-z0-9_]{1,40}\\([A-Z]{1,6}\\)");
+
+    // A register can hold eight bytes of any text or address. Only kernel pointers and small numbers are shown.
+    private static String register(String value) {
+        return value.startsWith("ffffff") || value.startsWith("000000000000") ? value : "-";
+    }
+
+    /** The message the rules allow from one console line, or null. */
+    private static String allowed(String message, boolean[] headline) {
+        if (REGISTERS.matcher(message).matches()) {
+            StringBuilder out = new StringBuilder();
+            java.util.regex.Matcher m = REGISTER.matcher(message);
+            while (m.find()) out.append(out.length() > 0 ? " " : "").append(m.group(1)).append(": ").append(register(m.group(2)));
+            return out.toString();
+        }
+        if (message.startsWith("Modules linked in:") || MODULES.matcher(message).matches()) {
+            StringBuilder out = new StringBuilder("modules:");
+            java.util.regex.Matcher m = MODULE.matcher(message);
+            while (m.find() && out.length() < 140) out.append(' ').append(m.group());
+            return out.toString();
+        }
+        for (Rule rule : RULES) {
+            java.util.regex.Matcher m = rule.pattern.matcher(message);
+            if (!m.find()) continue;
+            headline[0] = rule.headline;
+            StringBuilder out = new StringBuilder();
+            for (int n = 0; n < rule.out.length(); n++) {
+                char c = rule.out.charAt(n);
+                if (c == '$' && n + 1 < rule.out.length() && Character.isDigit(rule.out.charAt(n + 1))) {
+                    String group = m.group(rule.out.charAt(++n) - '0');
+                    if (group != null) out.append(group);
+                } else {
+                    out.append(c);
+                }
+            }
+            return out.toString().replace(" []", "").trim();
+        }
+        return null;
+    }
+
+    /**
+     * The first line is the number of console lines left out; then the allowed ones, oldest first, in the
+     * characters K4Report accepts. At most budget characters; crash headlines are chosen before the rest.
+     */
+    static String console(String text, int budget) {
+        int footer = text.lastIndexOf("\nBoot info:\nLast boot reason:");
+        String[] lines = (footer < 0 ? text : text.substring(0, footer)).split("\n");
+        String[] kept = new String[lines.length];
+        boolean[] important = new boolean[lines.length];
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        int total = 0;
+        for (int n = lines.length - 1; n >= 0; n--) {
+            String line = lines[n].trim();
+            if (line.isEmpty()) continue;
+            total++;
+            if (line.length() > 2000) line = line.substring(0, 2000);
+            java.util.regex.Matcher prefix = PREFIX.matcher(line);
+            String time = prefix.find() ? prefix.group(1) : null;
+            boolean[] headline = {false};
+            String out = allowed(line.substring(prefix.end()).trim(), headline);
+            if (out == null || (time == null && !seen.add(out))) continue;
+            if (time != null) out = time + " " + out;
+            out = out.replace(' ', '_').replace('/', ':').replace('+', '@').replaceAll("[^a-zA-Z0-9._,:@=-]", "-");
+            kept[n] = out.length() > 220 ? out.substring(0, 220) : out;
+            important[n] = headline[0];
+        }
+        boolean[] take = new boolean[lines.length];
+        int used = 0, count = 0;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int n = lines.length - 1; n >= 0 && count < 160; n--) {
+                if (kept[n] == null || important[n] != (pass == 0)) continue;
+                // 22 characters of key and newline per line
+                if (used + kept[n].length() + 22 > budget) continue;
+                used += kept[n].length() + 22;
+                take[n] = true;
+                count++;
+            }
+        }
+        StringBuilder out = new StringBuilder().append(total - count);
+        for (int n = 0; n < lines.length; n++) if (take[n]) out.append('\n').append(kept[n]);
+        return out.toString();
     }
 
     static boolean unexpected(String reason) {

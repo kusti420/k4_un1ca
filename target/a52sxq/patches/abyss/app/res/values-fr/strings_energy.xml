@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Chargement des sessions…</string>
+    <string name="zzzz_energy_title">Batterie utilisée par Abyss</string>
+    <string name="zzzz_energy_partial">Partiel</string>
+    <string name="zzzz_energy_skipped">Certaines données de session sont illisibles.</string>
+    <string name="zzzz_energy_empty">Aucune session Abyss à afficher.</string>
+    <string name="zzzz_energy_choose">Choisir une session</string>
+    <string name="zzzz_energy_interrupted">Session interrompue · données partielles</string>
+    <string name="zzzz_energy_estimated">Estimé d\'après le niveau de batterie</string>
+    <string name="zzzz_energy_measured">Mesuré par le compteur de charge</string>
+    <string name="zzzz_energy_charging">En charge\u0020\u0020·\u0020\u0020%1$s. Les périodes de charge sont exclues des mAh seulement. Les durées d\'activité les incluent.</string>
+    <string name="zzzz_energy_no_discharge">Aucune décharge enregistrée. Une session courte peut être sous la précision de la jauge.</string>
+    <string name="zzzz_energy_share">Utilisation estimée de la batterie</string>
+    <string name="zzzz_energy_screen">Écran</string>
+    <string name="zzzz_energy_cpu">CPU</string>
+    <string name="zzzz_energy_mobile">Réseau mobile</string>
+    <string name="zzzz_energy_other">Autre ou inconnu</string>
+    <string name="zzzz_energy_radio_note">Les estimations radio utilisent le dernier type de réseau observé.</string>
+    <string name="zzzz_energy_no_split">Pas de chiffres séparés 4G et 5G pour cette session.</string>
+    <string name="zzzz_energy_audio">Audio</string>
+    <string name="zzzz_energy_standby">Veille et autres</string>
+    <string name="zzzz_energy_times">Les durées d\'activité peuvent se chevaucher. Le temps CPU s\'additionne sur tous les cœurs. La veille inclut la décharge non attribuée.</string>
+    <string name="zzzz_energy_unavailable">Indisponible</string>
+    <string name="zzzzzz_energy_period">Période choisie</string>
+    <string name="zzzzzz_energy_prorated">L\'utilisation à cheval sur deux périodes est estimée selon le temps.</string>
+    <string name="zzzzzz_energy_zdesign">Pourcentage estimé d\'après la capacité de la batterie.</string>
+    <string name="zzzzzz_energy_zlimit">Les pourcentages sont ramenés à une charge complète.</string>
+    <string name="zzzzzz_energy_zmixed">Utilise le compteur de charge et le niveau de batterie.</string>
+    <string name="zzzzzz_energy_zpartial">Des mesures manquent. Seule la décharge enregistrée est affichée.</string>
+</resources>

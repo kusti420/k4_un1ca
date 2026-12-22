@@ -5,14 +5,14 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <Preference android:title="@string/sec_ext_rom_version_title" android:key="sec_ext_rom_version" android:summary="@string/summary_placeholder" settings:controller="com.samsung.android.settings.extended.ROMVersionPreferenceController" />
     <Preference android:title="@string/sec_ext_device_name_title" android:key="sec_ext_device_name" android:summary="@string/summary_placeholder" settings:controller="com.samsung.android.settings.extended.DeviceNamePreferenceController" />
-    <Preference android:title="@string/sec_ext_software_update_title" android:key="sec_ext_software_update" android:summary="@string/sec_ext_software_update_summary">
+    <Preference android:title="@string/sec_ext_software_update_title" android:key="sec_ext_software_update" settings:controller="com.samsung.android.settings.extended.OwnerOnlyPreferenceController" android:summary="@string/sec_ext_software_update_summary">
         <intent android:targetPackage="com.android.systemupdater" android:targetClass="com.android.systemupdater.MainActivity" />
     </Preference>
     <SecSwitchPreference android:title="@string/sec_ext_drawer_icon_title" android:key="sec_ext_drawer_icon" android:summary="@string/sec_ext_drawer_icon_summary" settings:controller="com.samsung.android.settings.extended.ui.DrawerIconPreferenceController" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference android:key="sec_ext_inset_pages" settings:controller="com.samsung.android.settings.extended.system.SystemSettingsPreferenceController" />
     <com.samsung.android.settings.extended.preference.IconPreference android:icon="@drawable/ic_sec_ext_settings_ui" android:title="@string/sec_ext_ui_settings_title" android:key="sec_ext_ui_settings" android:fragment="com.samsung.android.settings.extended.ui.UISettingsFragment" settings:controller="com.samsung.android.settings.extended.ui.UISettingsPreferenceController" />
     <com.samsung.android.settings.extended.preference.IconPreference android:icon="@drawable/ic_sec_ext_settings_system" android:title="@string/sec_ext_system_settings_title" android:key="sec_ext_system_settings" android:fragment="com.samsung.android.settings.extended.system.SystemSettingsFragment" settings:controller="com.samsung.android.settings.extended.system.SystemSettingsPreferenceController" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference android:key="sec_ext_inset_owner" settings:controller="com.samsung.android.settings.extended.OwnerOnlyPreferenceController" />
     <com.samsung.android.settings.extended.preference.IconPreference android:icon="@drawable/ic_sec_ext_settings_spoof" android:title="@string/sec_ext_spoof_settings_title" android:key="sec_ext_spoof_settings" android:fragment="com.samsung.android.settings.extended.spoof.SpoofSettingsFragment" settings:controller="com.samsung.android.settings.extended.spoof.SpoofSettingsPreferenceController" />
     <com.samsung.android.settings.extended.preference.IconPreference android:icon="@drawable/ic_sec_ext_settings_extra" android:title="@string/sec_ext_extra_settings_title" android:key="sec_ext_extra_settings" android:fragment="com.samsung.android.settings.extended.extra.ExtraSettingsFragment" settings:controller="com.samsung.android.settings.extended.extra.ExtraSettingsPreferenceController" />
 </PreferenceScreen>

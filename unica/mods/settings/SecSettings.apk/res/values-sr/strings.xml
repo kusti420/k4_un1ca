@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA ажурирања</string>
     <string name="sec_ext_vulkan_summary">Ово је нестабилно и може да изазове проблеме!</string>
     <string name="sec_ext_vulkan_title">Укључи Vulkan рендерер</string>
+    <string name="sec_ext_kernel_err_battery">Напуните батерију најмање до %d%% или прикључите пуњач, па покушајте поново. Ништа није промењено.</string>
 </resources>

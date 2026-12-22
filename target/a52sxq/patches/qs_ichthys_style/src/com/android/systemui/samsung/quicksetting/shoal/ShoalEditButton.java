@@ -19,18 +19,18 @@ import android.view.View;
  * <li>In the honeycomb (single page; ShoalTileGrid.kt:238-263 LocalShoalTrailingCircle): it is given the whole cell and
  * draws a 44 dp circle centred in it, filled with the accent at alpha 0.14 inside a dashed accent ring (1.5 dp
  * stroke, 4 dp dash, 3 dp gap), the Edit glyph 20 dp in the accent.</li>
- * <li>{@link #compact} (the pager row, several pages): a 32 dp circle in Track with a 1 dp Hairline border, the glyph
- * 16 dp in the accent.</li>
+ * <li>{@link #compact} (the footer row, several pages): a 44 dp circle in Track with a 1 dp Hairline border, the glyph
+ * 20 dp in the accent.</li>
  * </ul>
  * A tap opens the editor (EditModeButtonViewModel.onButtonClick; here ShoalEditor.open).
  */
 final class ShoalEditButton extends View {
     /** EditModeButton.kt:172 the in-grid circle. */
     static final float SIZE = 44f;
-    /** EditModeButton.kt:172 the pager-row circle. */
-    static final float COMPACT_SIZE = 32f;
+    /** The footer-row circle: as Settings and Power beside it (EditModeButton.kt:172 has 32 dp in a pager row). */
+    static final float COMPACT_SIZE = 44f;
     /** EditModeButton.kt:233 glyph sizes. */
-    static final float ICON = 20f, COMPACT_ICON = 16f;
+    static final float ICON = 20f, COMPACT_ICON = 20f;
     /** EditModeButton.kt:192 accent.copy(alpha = 0.14f). */
     static final float FILL_ALPHA = 0.14f;
     /** EditModeButton.kt:202, :212-213 ring stroke and dashes. */

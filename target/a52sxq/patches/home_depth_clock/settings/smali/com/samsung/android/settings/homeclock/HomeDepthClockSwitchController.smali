@@ -22,7 +22,7 @@
     return-void
 .end method
 
-.method static reload(Landroid/content/Context;)V
+.method private static reload(Landroid/content/Context;)V
     .locals 2
 
     :try_start_0
@@ -69,20 +69,29 @@
 
     const-string v1, "Write mismatch for "
 
-    const/4 v2, 0x0
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
 
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-nez v2, :cond_0
+
+    return v3
+
+    :cond_0
     :try_start_0
     invoke-static {p1, p2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-static {p1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {p2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p2, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-nez p2, :cond_0
+    if-nez p2, :cond_1
 
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -98,9 +107,9 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    return v2
+    return v3
 
-    :cond_0
+    :cond_1
     invoke-static {p0}, Lcom/samsung/android/settings/homeclock/HomeDepthClockSwitchController;->reload(Landroid/content/Context;)V
 
     const/4 p0, 0x1
@@ -124,7 +133,7 @@
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    return v2
+    return v3
 .end method
 
 
@@ -132,6 +141,19 @@
 .method public getAvailabilityStatus()I
     .locals 2
 
+    iget-object v0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockSwitchController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x4
+
+    return p0
+
+    :cond_0
     :try_start_0
     iget-object p0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockSwitchController;->mContext:Landroid/content/Context;
 
@@ -213,15 +235,28 @@
 .method public setChecked(Z)Z
     .locals 1
 
+    iget-object v0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockSwitchController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_0
     iget-object p0, p0, Lcom/samsung/android/settings/homeclock/HomeDepthClockSwitchController;->mContext:Landroid/content/Context;
 
-    if-eqz p1, :cond_0
+    if-eqz p1, :cond_1
 
     const-string p1, "1"
 
     goto :goto_0
 
-    :cond_0
+    :cond_1
     const-string p1, "0"
 
     :goto_0

@@ -96,6 +96,9 @@ public final class ArtLifecycle {
     public static boolean isEmpty(CharSequence c){return c==null||c.length()==0;}
     public static ViewGroup.LayoutParams getLayoutParams(View v){return attached?lp:null;}
     public static boolean isAttachedToWindow(View v){return attached;}
+    static boolean closedPanel;
+    public static boolean isShown(View v){return !closedPanel;}
+    public static float getAlpha(View v){return 1f;}
     public static boolean isLaidOut(View v){return attached;}
     public static void setVisibility(View v,int n){visibility.put(v,n);}
     public static int getVisibility(View v){return visibility.getOrDefault(v,View.VISIBLE);}
@@ -128,6 +131,7 @@ public final class ArtLifecycle {
         ShoalMediaDock d=alloc(ShoalMediaDock.class);put(d,"msm",alloc(MediaSessionManager.class));
         put(d,"main",alloc(Handler.class));put(d,"watched",new ArrayList<>());put(d,"dismissed",new HashSet<>());
         ShoalPanelView panel=alloc(ShoalPanelView.class);blankField(panel,"theme");put(d,"panel",panel);
+        put(panel,"listening",true);blankField(panel,"scroll");
         blankField(d,"ground");blankField(d,"art");
         put(d,"title",alloc(TextView.class));put(d,"artist",alloc(TextView.class));
         for(String name:List.of("prev","next","playPause","extra")){Object b=blankField(d,name);put(b,"panel",panel);blankField(b,"bg");}
@@ -188,7 +192,10 @@ public final class ArtLifecycle {
         check(d.shownController()==rebound,"same session rebound during dismissal");
         finish((Animator)get(d,"slide"));
         check(d.shownController()==null && cover(d)==null,"accessibility dismiss releases artwork");
-        playback=PlaybackState.STATE_PLAYING;
+        // not on screen yet: the dock goes at once, and lets go of the cover all the same
+        playback=PlaybackState.STATE_PLAYING;active=List.of(track(size,0xff225588));refresh(d);finish((Animator)get(d,"appear"));
+        closedPanel=true;active=List.of();refresh(d);closedPanel=false;
+        check(get(d,"appear")==null&&cover(d)==null&&getVisibility(d)==View.GONE,"immediate hide releases artwork");
         d.setListening(false);d.onDetachedFromWindow();check(!((boolean)get(d,"listening")),"detach idempotent");
         Reference.reachabilityFence(d);
     }

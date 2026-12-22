@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Journal de débogage réseau</string>
+    <string name="zzz_net_mark">Signaler un problème</string>
+    <string name="zzz_net_about">Pour signaler des problèmes de données mobiles ou de Wi-Fi.\n\nUne fois activé, le téléphone conserve en continu les journaux radio et système, le nombre de paquets de chaque réseau chaque seconde et les moments où les données ont cessé d\'arriver. Écran allumé, il teste aussi la connexion toutes les 3 secondes. Le journal reste sur le téléphone et occupe jusqu\'à environ 100 Mo. Vous choisissez de le partager ou de le supprimer.\n\nQuand un problème survient, touchez aussitôt la tuile « %1$s » des Raccourcis ou le bouton ci-dessous. Revenez ensuite ici pour partager le journal.\n\nLe fichier partagé masque les IMEI, les numéros de SIM et de téléphone, les noms Wi-Fi, les adresses MAC et les adresses IP publiques détectés. Certains détails peuvent rester visibles, dont des noms d\'applications et les sites contactés par le téléphone. Ne partagez le fichier qu\'avec le responsable de la ROM.</string>
+    <string name="zzz_net_toggle">Enregistrer le journal réseau</string>
+    <string name="zzz_net_mark_now">Signaler un problème maintenant</string>
+    <string name="zzz_net_turn_on">Activez d\'abord l\'enregistrement</string>
+    <string name="zzz_net_marked">Signalé</string>
+    <string name="zzz_net_share">Partager le journal</string>
+    <string name="zzz_net_delete_log">Supprimer le journal</string>
+    <string name="zzz_net_confirm">Supprimer tout ce qui a été enregistré ?</string>
+    <string name="zzz_net_delete">Supprimer</string>
+    <string name="zzz_net_recording">Enregistrement en cours.</string>
+    <string name="zzz_net_off">Désactivé.</string>
+    <string name="zzz_net_status">%1$s  Stocké : %2$s\nBlocages détectés : %3$d   Repères : %4$d   Instantanés : %5$d</string>
+    <string name="zzz_net_empty">Rien d\'enregistré</string>
+    <string name="zzz_net_preparing">Préparation du journal…</string>
+    <string name="zzz_net_chooser">Partager le journal réseau (%1$s)</string>
+    <string name="zzz_net_failed">Échec de l\'export : %1$s</string>
+    <string name="zzz_net_notification">Journal réseau en cours d\'enregistrement</string>
+    <string name="zzz_net_actions">Touchez pour signaler un problème, partager le journal ou arrêter</string>
+    <string name="zzz_net_tile_marked">Problème signalé dans le journal réseau</string>
+    <string name="zzzzzz_net_mark_failed">Impossible d\'enregistrer le repère</string>
+</resources>

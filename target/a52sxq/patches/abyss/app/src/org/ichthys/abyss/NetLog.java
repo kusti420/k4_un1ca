@@ -355,7 +355,7 @@ final class NetLog {
                     // Clear removes the staging file, so an interrupted share cannot reappear.
                     File zip = new File(out, tmp.getName().replace(".tmp", ".zip"));
                     File[] prior = out.listFiles((d, n) -> n.endsWith(".zip"));
-                    if (prior == null || zip.exists() || !tmp.renameTo(zip)) throw new IOException("Export cancelled");
+                    if (prior == null || zip.exists() || !tmp.renameTo(zip)) throw new IOException("Export canceled");
                     Arrays.sort(prior, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
                     long cutoff = System.currentTimeMillis() - 86400000L;
                     for (int i = 0; i < prior.length; i++) {

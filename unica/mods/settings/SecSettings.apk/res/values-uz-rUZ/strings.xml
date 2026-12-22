@@ -57,4 +57,5 @@
     <string name="sec_ext_updates_title">K4_UN1CA Yangilanishlari</string>
     <string name="sec_ext_vulkan_summary">Bu stabil emas va buzilishlarga olib kelishi mumkin!</string>
     <string name="sec_ext_vulkan_title">Vulkan renderini yoqish</string>
+    <string name="sec_ext_kernel_err_battery">Batareyani kamida %d%% gacha quvvatlang yoki quvvatlagichni ulang, soʻng qayta urining. Hech narsa oʻzgartirilmadi.</string>
 </resources>

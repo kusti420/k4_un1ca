@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/ViewTreeObserver$OnPreDrawListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onPreDraw()Z
+.method public final run()V
     .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda32;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$10$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()Z
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$eq09nKS6rv8Zax40DuzHZmtpAB4(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    move-result v0
-
-    return v0
+    return-void
 .end method

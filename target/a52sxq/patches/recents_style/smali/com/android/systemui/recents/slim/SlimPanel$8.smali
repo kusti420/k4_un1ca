@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 651
+    .line 652
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$8;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,11 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 654
+    .line 655
     const-string v0, "recentapps"
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimSystem;->closeSystemDialogs(Ljava/lang/String;)V
 
-    .line 655
+    .line 656
     return-void
 .end method

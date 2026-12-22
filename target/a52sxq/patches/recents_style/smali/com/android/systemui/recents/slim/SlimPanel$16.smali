@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 1242
+    .line 1259
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$16;->val$rq:Lcom/android/systemui/recents/slim/SlimTasks$Request;
 
     iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$16;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 1247
+    .line 1264
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16;->val$rq:Lcom/android/systemui/recents/slim/SlimTasks$Request;
 
@@ -91,7 +91,7 @@
 
     move-result-object v0
 
-    .line 1248
+    .line 1265
     :goto_18
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$16;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
@@ -109,31 +109,31 @@
     :try_end_27
     .catchall {:try_start_0 .. :try_end_27} :catchall_28
 
-    .line 1252
+    .line 1269
     :cond_27
     goto :goto_35
 
-    .line 1249
+    .line 1266
     :catchall_28
     move-exception v0
 
-    .line 1250
+    .line 1267
     const-string v1, "SlimRecents"
 
     const-string v2, "loading the task list"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1251
+    .line 1268
     new-instance v0, Lcom/android/systemui/recents/slim/SlimTasks$Result;
 
     invoke-direct {v0}, Lcom/android/systemui/recents/slim/SlimTasks$Result;-><init>()V
 
-    .line 1253
+    .line 1270
     :goto_35
     nop
 
-    .line 1254
+    .line 1271
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$16;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -148,6 +148,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1270
+    .line 1287
     return-void
 .end method

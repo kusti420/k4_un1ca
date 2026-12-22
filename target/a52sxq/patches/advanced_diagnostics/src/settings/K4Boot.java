@@ -15,9 +15,12 @@ import android.os.SemSystemProperties;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Log;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 /** Owner only. The disabled manifest component is the opt-in flag. */
 public final class K4Boot extends BroadcastReceiver {
@@ -27,7 +30,8 @@ public final class K4Boot extends BroadcastReceiver {
     // apply.py turns this on for owner products (K4_DIAGNOSTICS_OWNER or LAB): the manifest then
     // enables the receiver, and an untouched component counts as on. Stop and Clear still disable it.
     static final boolean OWNER_DEFAULT = Boolean.parseBoolean("owner_default_off");
-    // Previous boot's kernel console, readable by the system uid on this ROM.
+    private static final int CONSOLE = 12000;
+    // Direct console read. The shipped policy refuses it to system_app; savedConsole() is the usual source.
     static String[] consoles = {"/sys/fs/pstore/console-ramoops-0", "/sys/fs/pstore/console-ramoops"};
 
     private static SharedPreferences prefs(Context c) {
@@ -107,14 +111,18 @@ public final class K4Boot extends BroadcastReceiver {
         String events = K4BootEvidence.history(stamp + why + "," + p.getString("events", ""), false);
         String versions = K4BootEvidence.history(stamp + version + "," + p.getString("versions", ""), true);
         String notice = K4BootEvidence.unexpected(why) ? remind(c) : "not_needed";
-        String wlan = previousWlan();
+        Console console = savedConsole(c);
+        String wlan = previousWlan(console);
+        String tail = console == null ? "" : K4BootEvidence.console(console.text, CONSOLE);
         String raw = K4BootEvidence.raw(property("sys.k4.reset_raw"));
         // Rotate alongside the twelve history entries, never on report export.
         SharedPreferences.Editor editor = p.edit();
         for (int n = 11; n > 0; n--) {
             editor.putString("device_" + n, storedFacts(p, n - 1));
         }
+        // Bound to this boot by "boot" below; DropBox drops its copy after a few days of uptime.
         editor.putString("device_0", captureFacts(c))
+                .putString("console", tail).putString("console_tag", console == null ? "" : console.tag)
                 .putInt("boot", boot).putString("boot_release", version).putString("events", events)
                 .putString("versions", versions).putString("notice", notice)
                 .putString("prev_wlan", wlan).putString("prev_reset_raw", raw).apply();
@@ -164,6 +172,7 @@ public final class K4Boot extends BroadcastReceiver {
             case "ar": return new String[]{"عمليات إعادة التشغيل غير المتوقعة", "إعادة تشغيل غير متوقعة", "هل تريد حفظ تقرير تشخيصي؟"};
             case "de": return new String[]{"Unerwartete Neustarts", "Unerwarteter Neustart", "Diagnosebericht speichern?"};
             case "es": return new String[]{"Reinicios inesperados", "Reinicio inesperado", "¿Guardar un informe de diagnóstico?"};
+            case "fr": return new String[]{"Redémarrages inattendus", "Redémarrage inattendu", "Enregistrer un rapport de diagnostic ?"};
             case "ja": return new String[]{"予期しない再起動", "予期しない再起動", "診断レポートを保存しますか？"};
             case "ru": return new String[]{"Неожиданные перезагрузки", "Неожиданная перезагрузка", "Сохранить диагностический отчёт?"};
             case "tr": return new String[]{"Beklenmeyen yeniden başlatmalar", "Beklenmeyen yeniden başlatma", "Tanılama raporu kaydedilsin mi?"};
@@ -201,7 +210,7 @@ public final class K4Boot extends BroadcastReceiver {
         }
     }
 
-    private static String previousWlan() {
+    private static String previousWlan(Console console) {
         for (String path : consoles) {
             try (InputStream input = new FileInputStream(path)) {
                 return K4BootEvidence.wlan(input);
@@ -209,7 +218,73 @@ public final class K4Boot extends BroadcastReceiver {
                 // try the next name
             }
         }
+        if (console != null) {
+            try {
+                return K4BootEvidence.wlan(new ByteArrayInputStream(console.text.getBytes(StandardCharsets.UTF_8)));
+            } catch (IOException | RuntimeException e) {
+                Log.w(TAG, "Saved console unreadable");
+            }
+        }
         return "unavailable";
+    }
+
+    private static final class Console {
+        final String tag, text;
+
+        Console(String tag, String text) {
+            this.tag = tag;
+            this.text = text;
+        }
+    }
+
+    /**
+     * The kernel console of the boot before this one. pstore and last_kmsg are closed to system_app, but system_server
+     * copies their end to DropBox as SYSTEM_LAST_KMSG_<date>_<reason>, right after this boot's SYSTEM_BOOT. DropBox
+     * stamps increase in the order of writing, so only an entry just after the newest SYSTEM_BOOT of this boot counts:
+     * an older one belongs to an earlier reset. Null means unknown.
+     */
+    private static Console savedConsole(Context c) {
+        try {
+            DropBoxManager box = c.getSystemService(DropBoxManager.class);
+            long started = -1, after = bootTime() - 2000;
+            for (int n = 0; n < 16; n++) {
+                try (DropBoxManager.Entry entry = box.getNextEntry("SYSTEM_BOOT", after)) {
+                    if (entry == null) break;
+                    started = after = entry.getTimeMillis();
+                }
+            }
+            if (started < 0) return null;
+            after = started;
+            for (int n = 0; n < 64; n++) {
+                try (DropBoxManager.Entry entry = box.getNextEntry(null, after)) {
+                    if (entry == null || entry.getTimeMillis() > started + 60000) break;
+                    after = entry.getTimeMillis();
+                    String tag = entry.getTag();
+                    if (!tag.startsWith("SYSTEM_LAST_KMSG")) continue;
+                    try (InputStream stream = entry.getInputStream()) {
+                        String text = stream == null ? "" : whole(stream);
+                        if (!text.isEmpty()) {
+                            tag = tag.replaceAll("\\s", "");
+                            return new Console(tag.matches("[A-Za-z0-9_]{1,80}") ? tag : "unknown", text);
+                        }
+                    }
+                }
+            }
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "Saved console unavailable");
+        }
+        return null;
+    }
+
+    private static String whole(InputStream stream) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] block = new byte[8192];
+        for (int n; (n = stream.read(block)) >= 0;) {
+            // system_server keeps at most 192 KiB; anything far larger is not its entry.
+            if (out.size() + n > 1024 * 1024) return "";
+            out.write(block, 0, n);
+        }
+        return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
     private static String file(String path) {
@@ -220,18 +295,18 @@ public final class K4Boot extends BroadcastReceiver {
         }
     }
 
-    private static String lastLog(Context c) {
+    private static String signatures(Console console) {
+        try {
+            return K4BootEvidence.read(new ByteArrayInputStream(console.text.getBytes(StandardCharsets.UTF_8)));
+        } catch (IOException | RuntimeException e) {
+            return "unavailable";
+        }
+    }
+
+    private static String lastLog(Console console) {
         String result = file("/sys/fs/pstore/pmsg-ramoops-0");
         if (!"unavailable".equals(result) && !"empty".equals(result)) return result + "\nlast_log_source=pmsg";
-        try (DropBoxManager.Entry entry = c.getSystemService(DropBoxManager.class)
-                .getNextEntry("SYSTEM_LAST_KMSG", bootTime() - 1)) {
-            if (entry == null) return result;
-            try (InputStream stream = entry.getInputStream()) {
-                return (stream == null ? "empty" : K4BootEvidence.read(stream)) + "\nlast_log_source=system_last_kmsg";
-            }
-        } catch (IOException | RuntimeException e) {
-            return result;
-        }
+        return console == null ? result : signatures(console) + "\nlast_log_source=system_last_kmsg";
     }
 
     /** Called only by the explicit report worker. Never inspect a boot outside capture. */
@@ -242,24 +317,63 @@ public final class K4Boot extends BroadcastReceiver {
         boolean captured = boot >= 0 && p.getInt("boot", -1) == boot;
         String status = !on ? "off" : captured ? "unavailable" : "not_captured";
         String pstore = status, last = status;
+        // Exporting is the owner's request. After Stop only the boot already captured is still read; after Clear nothing.
+        boolean stopped = c.getPackageManager().getComponentEnabledSetting(new ComponentName(c, K4Boot.class))
+                == PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+        Console console = (stopped && !captured) || android.os.Process.myUid() != 1000 ? null : savedConsole(c);
         // Stop preserves evidence for sharing. Clear removes the matching boot marker.
         if (captured) {
             pstore = file("/sys/fs/pstore/console-ramoops-0");
             if ("unavailable".equals(pstore)) pstore = file("/sys/fs/pstore/console-ramoops");
-            last = lastLog(c);
+            if ("unavailable".equals(pstore) && console != null) {
+                pstore = signatures(console) + "\npstore_source=system_last_kmsg";
+            }
+            last = lastLog(console);
         }
+        String wlan = captured ? safe(p.getString("prev_wlan", "")) : "not_captured";
+        // The capture can run before system_server has saved the console.
+        if (console != null && "unavailable".equals(wlan)) wlan = previousWlan(console);
         String notice = p.getString("notice", "");
         if (!captured || !notice.matches("not_needed|blocked|posted|unavailable")) notice = "not_captured";
-        return "boot_capture=" + (on ? "on" : "off")
+        String out = "boot_capture=" + (on ? "on" : "off")
                 + "\nboot_reason=" + (captured ? reason() : "unknown")
                 + "\nreset_raw=" + (captured ? K4BootEvidence.raw(property("sys.k4.reset_raw")) : "unknown")
                 + "\nboot_history=" + K4BootEvidence.history(p.getString("events", ""), false)
                 + "\nboot_releases=" + K4BootEvidence.history(p.getString("versions", ""), true)
                 + "\nboot_notice=" + notice + "\npstore=" + pstore + "\nlast_log=" + last
-                + "\nprevious_boot_wlan=" + (captured ? safe(p.getString("prev_wlan", "")) : "not_captured")
+                + "\nprevious_boot_wlan=" + wlan
                 + "\nprevious_boot_reset_raw=" + (captured ? safe(p.getString("prev_reset_raw", "")) : "not_captured")
                 + "\n" + factsBlock(p, 0, captured ? "current" : "last_recorded")
-                + factsBlock(p, 1, "previous_recorded");
+                + factsBlock(p, 1, "previous_recorded")
+                + "reset_cause=" + K4BootEvidence.cause(property("sys.k4.reset_cause")) + "\n";
+        // K4Report refuses a boot section over 32768 characters: the console takes only what is left.
+        int room = Math.min(CONSOLE, 32000 - out.length());
+        String tail = captured ? p.getString("console", "") : "";
+        String tag = captured ? p.getString("console_tag", "") : "";
+        if (tail.isEmpty() && console != null) {
+            tail = K4BootEvidence.console(console.text, room);
+            tag = console.tag;
+        }
+        return out + consoleBlock(tag, tail, room, stopped);
+    }
+
+    private static String consoleBlock(String tag, String tail, int room, boolean stopped) {
+        StringBuilder lines = new StringBuilder();
+        // console() puts the number of lines it left out first.
+        String[] stored = tail.split("\n");
+        String omitted = stored[0].matches("[0-9]{1,7}") ? stored[0] : "unknown";
+        int first = stored.length, used = 0;
+        while (first > 1 && stored[first - 1].matches("[a-zA-Z0-9._,:@=-]+")
+                && used + stored[first - 1].length() + 22 <= room) used += stored[--first].length() + 22;
+        for (int n = first; n < stored.length; n++) {
+            lines.append("previous_console_").append(n - first + 1).append('=').append(stored[n]).append('\n');
+        }
+        String state = !"unknown".equals(omitted) ? "captured" : stopped ? "off" : "unknown";
+        return "last_kmsg_entry=" + (tag.matches("[A-Za-z0-9_]{1,80}") ? tag : "unknown")
+                + "\nprevious_console=" + state
+                + ("unknown".equals(omitted) ? "" : "\nconsole_lines_omitted=" + omitted)
+                + (lines.length() > 0 ? "\nprevious_console_encoding=space:_,slash::,plus:@,other:-" : "")
+                + "\n" + lines;
     }
 
     private static String safe(String v) {

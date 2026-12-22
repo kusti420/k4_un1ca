@@ -62,13 +62,13 @@
         }
     .end annotation
 
-    .line 151
+    .line 155
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 152
+    .line 156
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
 
-    .line 153
+    .line 157
     const-string v0, "label"
 
     invoke-interface {p2, v0, p1}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -79,7 +79,7 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->label:Ljava/lang/String;
 
-    .line 154
+    .line 158
     const-string p1, "default"
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -94,7 +94,7 @@
 
     iput-boolean p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->isDefault:Z
 
-    .line 155
+    .line 159
     const-string p1, "experimental"
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -107,7 +107,7 @@
 
     iput-boolean p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->experimental:Z
 
-    .line 156
+    .line 160
     const-string p1, "preferred"
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -120,7 +120,7 @@
 
     iput-boolean p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->preferred:Z
 
-    .line 157
+    .line 161
     const-string p1, "notes"
 
     const-string v1, ""
@@ -135,7 +135,7 @@
 
     const/4 p1, 0x0
 
-    .line 160
+    .line 164
     :try_start_42
     const-string v2, "uname"
 
@@ -147,7 +147,7 @@
 
     if-eqz v2, :cond_56
 
-    .line 161
+    .line 165
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -160,12 +160,12 @@
     :try_end_56
     .catch Ljava/util/regex/PatternSyntaxException; {:try_start_42 .. :try_end_56} :catch_56
 
-    .line 164
+    .line 168
     :catch_56
     :cond_56
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->uname:Ljava/util/regex/Pattern;
 
-    .line 165
+    .line 169
     const-string p1, "marker"
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -180,19 +180,19 @@
 
     const/4 v2, 0x0
 
-    .line 166
+    .line 170
     aget-object v3, p1, v2
 
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->markerKey:Ljava/lang/String;
 
     const/4 v3, 0x1
 
-    .line 167
+    .line 171
     aget-object p1, p1, v3
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->markerValue:Ljava/lang/String;
 
-    .line 168
+    .line 172
     const-string p1, "marker_absent"
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -205,17 +205,17 @@
 
     move-result-object p1
 
-    .line 169
+    .line 173
     aget-object v4, p1, v2
 
     iput-object v4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->absentKey:Ljava/lang/String;
 
-    .line 170
+    .line 174
     aget-object p1, p1, v3
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->absentValue:Ljava/lang/String;
 
-    .line 171
+    .line 175
     const-string p1, "backups"
 
     invoke-interface {p2, p1, v1}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -224,7 +224,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 172
+    .line 176
     invoke-static {}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->-$$Nest$sfgetDIRNAME()Ljava/util/regex/Pattern;
 
     move-result-object v4
@@ -247,7 +247,7 @@
     :goto_9a
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->backups:Ljava/lang/String;
 
-    .line 173
+    .line 177
     const-string p1, "package"
 
     invoke-interface {p2, p1, v1}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -258,7 +258,7 @@
 
     const-wide/16 v4, 0x0
 
-    .line 176
+    .line 180
     :try_start_a6
     const-string v6, "size"
 
@@ -281,7 +281,7 @@
     :catch_b5
     move-wide v6, v4
 
-    .line 180
+    .line 184
     :goto_b6
     const-string v8, "sha256"
 
@@ -291,16 +291,16 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 181
+    .line 185
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->pkg:Ljava/lang/String;
 
-    .line 182
+    .line 186
     iput-wide v6, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->size:J
 
-    .line 183
+    .line 187
     iput-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->sha256:Ljava/lang/String;
 
-    .line 185
+    .line 189
     const-string v8, "enabled"
 
     invoke-interface {p2, v8}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -335,7 +335,7 @@
 
     move-result-object p1
 
-    .line 186
+    .line 190
     invoke-virtual {p1, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object p1
@@ -361,7 +361,7 @@
 
     if-nez p0, :cond_8
 
-    .line 191
+    .line 195
     filled-new-array {v0, v0}, [Ljava/lang/String;
 
     move-result-object p0
@@ -371,14 +371,14 @@
     :cond_8
     const/16 v1, 0x3d
 
-    .line 192
+    .line 196
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
 
     move-result v1
 
     if-lez v1, :cond_3b
 
-    .line 193
+    .line 197
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -409,7 +409,7 @@
 
     goto :goto_3b
 
-    .line 194
+    .line 198
     :cond_2c
     invoke-virtual {p0, v3, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -427,7 +427,7 @@
 
     return-object p0
 
-    .line 193
+    .line 197
     :cond_3b
     :goto_3b
     filled-new-array {v0, v0}, [Ljava/lang/String;
@@ -442,7 +442,7 @@
 .method markerSet(Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;)Z
     .registers 3
 
-    .line 203
+    .line 207
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->markerKey:Ljava/lang/String;
 
     if-eqz v0, :cond_14
@@ -474,7 +474,7 @@
 .method matches(Ljava/lang/String;)Z
     .registers 2
 
-    .line 198
+    .line 202
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->uname:Ljava/util/regex/Pattern;
 
     if-eqz p0, :cond_12
@@ -504,7 +504,7 @@
 .method ruledOut(Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;)Z
     .registers 3
 
-    .line 208
+    .line 212
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->absentKey:Ljava/lang/String;
 
     if-eqz v0, :cond_14

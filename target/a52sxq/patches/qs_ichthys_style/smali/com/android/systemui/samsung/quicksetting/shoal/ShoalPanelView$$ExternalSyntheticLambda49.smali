@@ -9,19 +9,15 @@
 # instance fields
 .field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-.field public final synthetic f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
-
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
-    .registers 3
+.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+    .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda49;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
-
-    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda49;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     return-void
 .end method
@@ -29,14 +25,12 @@
 
 # virtual methods
 .method public final run()V
-    .registers 3
+    .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda49;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda49;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
-
-    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$showEditor$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$1Ae0HZ5kwbPTIeD21kbSenPSHpY(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     return-void
 .end method

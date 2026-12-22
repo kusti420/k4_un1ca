@@ -55,7 +55,7 @@
         }
     .end annotation
 
-    .line 1811
+    .line 1828
     iput-boolean p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$killed:Z
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$id:I
@@ -76,7 +76,7 @@
 .method public run()V
     .registers 4
 
-    .line 1815
+    .line 1832
     :try_start_0
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$killed:Z
 
@@ -84,7 +84,7 @@
 
     return-void
 
-    .line 1816
+    .line 1833
     :cond_5
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$id:I
 
@@ -96,21 +96,21 @@
 
     move-result-object v0
 
-    .line 1817
+    .line 1834
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mforgetTasks(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/Set;)V
 
-    .line 1818
+    .line 1835
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mfinishRemoval(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/Set;)V
 
-    .line 1819
+    .line 1836
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -123,7 +123,7 @@
 
     return-void
 
-    .line 1820
+    .line 1837
     :cond_28
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$generation:I
 
@@ -137,17 +137,17 @@
 
     if-eq v0, v1, :cond_3c
 
-    .line 1821
+    .line 1838
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mload(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 1822
+    .line 1839
     return-void
 
-    .line 1824
+    .line 1841
     :cond_3c
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
@@ -165,12 +165,12 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1825
+    .line 1842
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->val$id:I
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimThumbs;->remove(I)V
 
-    .line 1826
+    .line 1843
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -183,21 +183,21 @@
     :try_end_5c
     .catchall {:try_start_0 .. :try_end_5c} :catchall_5d
 
-    .line 1829
+    .line 1846
     goto :goto_65
 
-    .line 1827
+    .line 1844
     :catchall_5d
     move-exception v0
 
-    .line 1828
+    .line 1845
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$23$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$23;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$23;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1830
+    .line 1847
     :goto_65
     return-void
 .end method

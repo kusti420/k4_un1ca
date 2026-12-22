@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">Cilësimet e sistemit</string>
+    <string name="sec_ext_kernel_err_battery">Karikoni baterinë të paktën në %d%% ose lidhni karikuesin, pastaj provoni përsëri. Asgjë nuk u ndryshua.</string>
 </resources>

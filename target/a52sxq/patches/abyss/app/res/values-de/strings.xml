@@ -16,6 +16,7 @@
     <string name="enter">Abyss starten</string>
     <string name="going">Bildschirm wird ausgeschaltet…</string>
     <string name="not_installed">Abyss ist ausgeschaltet. Aktiviere es zuerst unter Einstellungen › K4_UN1CA-Einstellungen › Abyss.</string>
+    <string name="open_k4_settings">K4_UN1CA-Einstellungen öffnen</string>
     <string name="busy">Abyss ist beschäftigt (%1$s). Versuche es gleich noch einmal.</string>
     <string name="failed">Abyss konnte nicht gestartet werden.</string>
     <string name="not_owner">Nur der Besitzer des Geräts kann Abyss starten. Andere Nutzer und Gäste haben keinen Zugriff.</string>

@@ -1,6 +1,8 @@
 """Run the Android watchdog on a host with a simulated clock, wlan0 and Android tools."""
 import argparse
 import os
+import sys
+import re
 from pathlib import Path
 import signal
 import subprocess
@@ -14,6 +16,9 @@ t=${t%%.*}
 roam_gw=192.0.2.9
 if [ "$SCENARIO" = roam_twice ] && [ "$t" -ge 130 ]; then roam_gw=192.0.2.8; fi
 case "$op" in
+    log)
+        [ "$1" = -t ] && printf '%s: %s\n' "$2" "$3" >> "$W/logcat"
+        [ -z "$LOG_FAILS" ] || exit 1 ;;
     getprop)
         if [ "$1" = 'persist.sys.k''4.wifiwatch' ]; then echo; exit 0; fi
         if [ "$1" = sys.shutdown.requested ]; then
@@ -634,11 +639,11 @@ def simulate(watchdog, scenario, stop):
         mock = root / "android-tool"
         mock.write_text(MOCK)
         mock.chmod(0o700)
-        for name in ("ip", "ifconfig", "getprop", "cmd", "dumpsys", "svc", "ping", "settings", "setprop", "sleep"):
+        for name in ("ip", "ifconfig", "getprop", "cmd", "dumpsys", "svc", "ping", "settings", "setprop", "sleep", "log"):
             (root / name).symlink_to(mock)
         source = watchdog.read_text()
         for real, fake in (("/proc/uptime", "uptime"), ("/proc/net/dev", "netdev"), ("/dev/kmsg", "kmsg")):
-            assert real in source
+            assert real in source or fake == "kmsg"
             source = source.replace(real, str(root / fake))
         net = root / "net"
         if scenario != "no_ap_no_parent":
@@ -768,6 +773,35 @@ def check_credit(watchdog):
             failures.append((case, events, calls))
     assert not failures, failures
     print("PASS: failed probes and unconfirmed neighbors retain retry budget")
+
+
+def check_logging(watchdog):
+    """The service's lines must reach a log its SELinux domain may write, and logging must change nothing."""
+    rc = (Path(__file__).resolve().parents[1] / "customize.sh").read_text()
+    domain = re.search(r"service wifi_dp_watchdog .*?seclabel u:r:(\w+):s0", rc, re.S).group(1)
+    with tempfile.TemporaryDirectory() as temp:
+        device, logcat = Path(temp) / "kmsg", Path(temp) / "logcat"
+        device.write_text("sentinel\n")
+        function = re.search(r"^log\(\) \{\n.*?^\}\n", watchdog.read_text(), re.S | re.M).group(0)
+        logger = Path(temp) / "log"
+        logger.write_text(f'#!/bin/sh\necho "$*" >> "{logcat}"\n')
+        logger.chmod(0o700)
+        script = function.replace("/dev/kmsg", str(device)) + "log probe\n"
+        env = dict(os.environ, PATH=temp + os.pathsep + os.environ["PATH"])
+        subprocess.run(["sh", "-c", script], env=env, check=True, timeout=10)
+        text = device.read_text()
+        if text != "sentinel\n":
+            mode = "append" if text.startswith("sentinel\n") else "write"
+            policy = Path(__file__).with_name("kmsg_policy.py")
+            subprocess.run([sys.executable, str(policy), domain, mode], check=True)
+        else:
+            assert logcat.read_text() == "-t wifi_dp_watchdog probe\n", "the line reached no log"
+    healthy = simulate(watchdog, "hotspot", 200)
+    os.environ["LOG_FAILS"] = "1"
+    try:
+        assert simulate(watchdog, "hotspot", 200) == healthy, "a failing logger changed what the watchdog does"
+    finally:
+        del os.environ["LOG_FAILS"]
 
 
 def main():
@@ -944,6 +978,7 @@ def main():
         events, calls = simulate(args.watchdog, case, 60)
         expected = [] if case in ("dual_switch", "dual_error") else ["50 wifi disable","53 wifi enable"]
         assert calls == expected, (case, events, calls)
+    check_logging(args.watchdog)
     check_credit(args.watchdog)
     gap, calls = simulate(args.watchdog, "probe_gap", 245)
     assert actions(gap) == [one, two] and len(calls) == 4, (gap, calls)

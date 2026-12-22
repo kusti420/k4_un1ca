@@ -393,5 +393,27 @@ done
 CASE=clear_text
 eq "no retired token" "$(grep -c -i -E 'k4|unica|miracle|monsterrom|kusti' "$H/prop_migration.sh")" 0
 
+# 8. migration, then the reset script, over three boots: every reason stays in the history
+CASE=reset_history
+RR="$H/../reset_reason/k4_reset_reason"
+: > "$T/props"; : > "$T/calls"
+boot() { # boot <reason>: prop_migration runs first, as init orders them
+    PM_T="$T" PM_RESETPROP="$T/rp" PM_KMSG="$T/kmsg" PM_ABYSS_DIR="$T/abyss" sh "$H/prop_migration.sh"
+    mkdir -p "$T/rr/proc"; echo "$1" > "$T/rr/proc/reset_reason"
+    name=$(RR_ROOT="$T/rr" sh "$RR" --boot | sed -n 's/^\(persist\.[a-z0-9_.]*reset_history\)=.*/\1/p')
+    old=$(sed -n "s/^$name=//p" "$T/props")
+    val=$(RR_ROOT="$T/rr" RR_HISTORY="$old" sh "$RR" --boot | sed -n "s/^$name=//p")
+    grep -v "^$name=" "$T/props" > "$T/props.n"; echo "$name=$val" >> "$T/props.n"; mv "$T/props.n" "$T/props"
+}
+boot KPON; boot DPON; boot RPON
+eq "three boots, three reasons" "$(sed -n 's/^.*reset_history=//p' "$T/props" | tr ',' '\n' | sed 's/^[0-9]*://' | tr '\n' ' ')" "RPON DPON KPON "
+# a value left by the previous build is carried over
+echo "persist.sys.k""4.reset_history=1766000000:KPON" > "$T/props"; boot RPON
+eq "old history carried over" "$(sed -n 's/^.*reset_history=//p' "$T/props" | tr ',' '\n' | sed 's/^[0-9]*://' | tr '\n' ' ')" "RPON KPON "
+
+# 9. no patch may use a name this script deletes
+CASE=sweep
+python3 -B "$H/test/sweep.py"; eq "no retired name in shipped sources" "$?" 0
+
 echo "prop_migration: $pass passed, $failn failed"
 [ "$failn" = 0 ]

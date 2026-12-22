@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 960
+    .line 977
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$12;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onLongClick(Landroid/view/View;)Z
     .registers 4
 
-    .line 966
+    .line 983
     const/4 p1, 0x0
 
     :try_start_1
@@ -75,15 +75,15 @@
     :cond_14
     return p1
 
-    .line 967
+    .line 984
     :catchall_15
     move-exception v0
 
-    .line 968
+    .line 985
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$12;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 969
+    .line 986
     return p1
 .end method

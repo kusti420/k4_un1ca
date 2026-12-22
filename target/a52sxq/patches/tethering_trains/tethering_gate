@@ -22,7 +22,15 @@ LIVE="${TGATE_LIVE:-/apex/com.android.tethering/etc/bpf/mainline/netd.o}"
 OURS_DIR="${TGATE_OURS_DIR:-/system/etc/bpf}"
 UPDATED="${TGATE_UPDATED:-/apex/apex-updated-list.xml}"
 KNOWN="${TGATE_KNOWN:-/system/etc/bpf/a52_netd.known}"
-log() { echo "tethering_gate: $*" 2> /dev/null >> "${TGATE_KMSG:-/dev/kmsg}"; }
+# kmsg is opened for write, not append (apex_dm_relabel has no append permission on kmsg_device); a test log file
+# is appended to, so that it keeps every line
+log() {
+    if [ "${TGATE_KMSG:-/dev/kmsg}" = /dev/kmsg ]; then
+        echo "tethering_gate: $*" 2> /dev/null > /dev/kmsg
+    else
+        echo "tethering_gate: $*" 2> /dev/null >> "$TGATE_KMSG"
+    fi
+}
 sp() { if [ -n "${TGATE_PROPFILE:-}" ]; then echo "$1=$2" >> "$TGATE_PROPFILE"; else setprop "$1" "$2"; fi; }
 TETH="$(grep -o '<apex-info[^>]*[[:space:]]moduleName="com[.]android[.]tethering"[^>]*>' "$UPDATED" 2> /dev/null | head -n 1)"
 [ -n "$TETH" ] || { log "Tethering not updated in this boot"; exit 0; }

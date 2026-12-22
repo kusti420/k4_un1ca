@@ -1385,94 +1385,6 @@
     return-object p0
 
     :pswitch_c2
-    const v0, 0x7f040133
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_cc
-    const v0, 0x7f04013d
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_d6
-    const v0, 0x7f040139
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_e0
-    const v0, 0x7f040135
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_ea
-    const v0, 0x7f04013e
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_f4
-    const v0, 0x7f040138
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_fe
-    const v0, 0x7f040131
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_108
-    const v0, 0x7f04013c
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_112
     const v0, 0x7f040134
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
@@ -1483,8 +1395,8 @@
 
     return-object p0
 
-    :pswitch_11c
-    const v0, 0x7f040132
+    :pswitch_cc
+    const v0, 0x7f04013e
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1494,29 +1406,7 @@
 
     return-object p0
 
-    :pswitch_126
-    const v0, 0x7f040137
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_130
-    const v0, 0x7f040136
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_13a
+    :pswitch_d6
     const v0, 0x7f04013a
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
@@ -1527,8 +1417,118 @@
 
     return-object p0
 
-    :pswitch_144
+    :pswitch_e0
+    const v0, 0x7f040136
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_ea
+    const v0, 0x7f04013f
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_f4
+    const v0, 0x7f040139
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_fe
+    const v0, 0x7f040132
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_108
+    const v0, 0x7f04013d
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_112
+    const v0, 0x7f040135
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_11c
+    const v0, 0x7f040133
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_126
+    const v0, 0x7f040138
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_130
+    const v0, 0x7f040137
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_13a
     const v0, 0x7f04013b
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_144
+    const v0, 0x7f04013c
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 

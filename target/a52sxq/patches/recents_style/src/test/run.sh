@@ -30,6 +30,11 @@ grep -Fq -- 'Recents settings unavailable. Try again.' "$PANEL"
 for call in 'watchProfileLocks()V' 'bindSettings()V' 'keepOpenTasks()Ljava/util/List;'; do
     grep -Fq -- "SlimPanel;->$call" "$PANEL" || { echo "Stale SlimPanel.smali missing $call" >&2; exit 1; }
 done
+# The real card and sidebar views on small Android stand-ins: TalkBack dismiss, split click, sidebar item width.
+javac -nowarn -source 11 -target 11 -d "$TMP/views" $(find "$HERE/fake" -name '*.java') \
+    "$HERE/../$PKG/SlimCardView.java" "$HERE/../$PKG/SlimSidebar.java" "$HERE/../$PKG/SlimLogic.java" \
+    "$HERE/../$PKG/SlimText.java" "$HERE/$PKG/ViewTest.java"
+java -cp "$TMP/views" com.android.systemui.recents.slim.ViewTest
 python3 "$HERE/replay/launch.py"
 python3 "$HERE/replay/favorite.py"
 python3 "$HERE/replay/sidebar.py"
@@ -39,4 +44,5 @@ for call in 'currentUser()I' 'startForUser('; do
     grep -Fq -- "SlimTasks;->$call" "$SIDEBAR" || { echo "Stale SlimSidebar.smali missing $call" >&2; exit 1; }
 done
 python3 "$HERE/replay/text.py"
+python3 -B "$HERE/replay/panel_text.py"
 python3 -B "$HERE/replay/pinch.py"

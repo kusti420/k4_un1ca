@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 162
+    .line 161
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->val$session:I
 
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->val$attempt:I
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 165
+    .line 164
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->val$session:I
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
@@ -89,13 +89,13 @@
 
     goto :goto_3b
 
-    .line 168
+    .line 167
     :cond_16
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
     monitor-enter v0
 
-    .line 169
+    .line 168
     :try_start_19
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;
 
@@ -127,14 +127,14 @@
 
     invoke-static {v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;->-$$Nest$mqueueRead(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessController;I)V
 
-    .line 170
+    .line 169
     :cond_36
     monitor-exit v0
 
-    .line 171
+    .line 170
     return-void
 
-    .line 170
+    .line 169
     :catchall_38
     move-exception v1
 
@@ -144,7 +144,7 @@
 
     throw v1
 
-    .line 165
+    .line 164
     :cond_3b
     :goto_3b
     return-void

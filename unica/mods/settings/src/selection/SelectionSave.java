@@ -54,6 +54,7 @@ public final class SelectionSave {
     public static synchronized boolean update(Context c, String key, String item, boolean enabled) {
         if (c == null || key == null || key.isEmpty()
                 || (item != null && (item.isEmpty() || item.indexOf(',') >= 0))) return false;
+        if (!OwnerOnly.isOwner(c)) return false;
         Map<Integer, String> before = new LinkedHashMap<>();
         ArrayList<Integer> attempted = new ArrayList<>();
         ContentResolver r;

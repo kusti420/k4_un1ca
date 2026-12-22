@@ -237,9 +237,9 @@ final class ShoalLayout {
      * ShoalTileGrid.kt:306-308: centre of junction {@code junction} relative to the wide block's top-left: half a gutter
      * beyond the first column's end edge and the bottom edge of the row above it (ShoalJunctions.rowAbove). {x, y}.
      */
-    static float[] junctionCentre(int junction, int tileWidth, int rowHeight, int gap) {
+    static float[] junctionCentre(int junction, int tileWidth, int rowHeight, int gap, int rowGap) {
         int row = ShoalJunctions.rowAbove(junction);
-        return new float[] {tileWidth + gap / 2f, (row + 1) * rowHeight + row * gap + gap / 2f};
+        return new float[] {tileWidth + gap / 2f, (row + 1) * rowHeight + row * rowGap + rowGap / 2f};
     }
 
     /** ShoalTileGrid.kt:208-209: whether the junction on the boundary below {@code row} is one of {@code occupied}. */
@@ -254,11 +254,19 @@ final class ShoalLayout {
      * ShoalTileGrid.kt:349-362: centres of the scoops cut out of a wide tile {@code tileWidth} wide, in the tile's own
      * coordinates: {x, yAbove, yBelow}. {@code innerOnRight}: the junctions are on the tile's right edge (the first
      * tile of a row in left-to-right). yBelow is measured from the full tile height, not the current one.
-     * {@code gap} is WIDE_GAP rounded to px; halfGap is gap / 2f as there.
+     * {@code gap} is WIDE_GAP rounded to px; halfGap is gap / 2f as there. {@code rowGap} is the gap between rows.
      */
-    static float[] scoopCentres(int tileWidth, int fullHeight, int gap, boolean innerOnRight) {
-        float half = gap / 2f;
-        return new float[] {innerOnRight ? tileWidth + half : -half, -half, fullHeight + half};
+    static float[] scoopCentres(int tileWidth, int fullHeight, int gap, int rowGap, boolean innerOnRight) {
+        float half = gap / 2f, rowHalf = rowGap / 2f;
+        return new float[] {innerOnRight ? tileWidth + half : -half, -rowHalf, fullHeight + rowHalf};
+    }
+
+    /**
+     * The footer row's middle, centred on the panel: what is left between Settings + Power at one end and as much at the
+     * other, one button gap clear of them.
+     */
+    static int footerMiddle(int width, int side, int button, int pad) {
+        return Math.max(0, width - 2 * (side + 2 * button + 4 * pad));
     }
 
     // == GEOMETRY ==

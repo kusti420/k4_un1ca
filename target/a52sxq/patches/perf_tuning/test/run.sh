@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Host test of perf_tuning's userfaultfd GC switch: bash test/run.sh. customize.sh is run (build helpers stubbed) on a
+# copy of the built init.rc (PT_INITRC, or work_dir under this tree or the main checkout; a minimal one otherwise),
+# then boots are simulated on the result: kernel -> value of the persist property when odsign starts.
+set -u
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+TREE="$(cd "$HERE/../../../.." && pwd)"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass=0; failn=0
+ok() { pass=$((pass + 1)); }
+bad() { failn=$((failn + 1)); echo "FAIL $*"; }
+check() { local what="$1"; shift; if "$@"; then ok; else bad "$what"; fi; }
+
+REL=out/target/a52sxq/work_dir/system/system/etc/init/hw/init.rc
+MAIN="$(git -C "$TREE" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+REAL="${PT_INITRC:-}"
+for f in "$TREE/$REL" "${MAIN%/.git}/$REL"; do
+    [ -z "$REAL" ] && [ -f "$f" ] && REAL="$f"
+done
+if [ -n "$REAL" ]; then
+    echo "init.rc: $REAL"
+    # a work dir built with the change already: take the two added lines out again
+    sed -e '/a52sxq perf_tuning: userfaultfd GC/d' -e '/setprop .*enable_uffd_gc_2 /d' "$REAL" > "$T/stock.rc"
+else
+    echo "init.rc: minimal fixture (no work dir)"
+    printf '%s\n' 'on early-init' '    start ueventd' '' 'on post-fs-data' '    load_persist_props' \
+        '    exec_start art_boot' '    softdog disable' '    start odsign' '    wait_for_prop odsign.key.done 1' '' \
+        'on boot' '    start core' > "$T/stock.rc"
+fi
+
+# $1 = work dir name, $2 = init.rc to start from
+setup() {
+    local w="$T/$1" d
+    mkdir -p "$w/system/system/etc/init/hw" "$w/vendor/etc/hyper" "$w/vendor/etc/k6x/hyper"
+    cp "$2" "$w/system/system/etc/init/hw/init.rc"
+    : > "$w/system/system/build.prop"
+    for d in hyper:silver k6x/hyper:gold; do
+        {
+            for h in LOW_HEAT_MODE_HINT APP_START_LOW_HEAT; do
+                printf '"Hint": "%s",\n"ResoureList": [\n  {\n    "Resource" : "CPUMaxFreq",\n    "Value" : "90#"\n  }\n]\n}\n' "$h"
+            done
+            # the two files differ in the two DDR lines only, "gold" on the 6.x side
+            for n in 1 2; do echo "bus_dcvs/DDR/soc:qcom,memlat:ddr:${d#*:}-compute/$n"; done
+        } > "$w/vendor/etc/${d%:*}/config_vendor.json"
+    done
+}
+run_module() (
+    WORK_DIR="$T/$1"
+    MODPATH="$HERE"; SRC_DIR="$TREE"
+    ABORT() { echo "ABORT: $*"; exit 1; }
+    LOG() { :; }
+    SET_PROP() { printf '%s=%s\n' "$2" "$3" >> "$WORK_DIR/system/system/build.prop"; }
+    SET_METADATA() { echo "$*" >> "$WORK_DIR/metadata"; }
+    EVAL() { eval "$1"; }
+    # the hyper cap is edited once per work dir: put the stock value back for a second run
+    sed -i 's/"2035200"/"90#"/' "$WORK_DIR"/vendor/etc/hyper/config_vendor.json "$WORK_DIR"/vendor/etc/k6x/hyper/config_vendor.json
+    source "$HERE/customize.sh"
+)
+
+cat > "$T/boot.py" << 'PY'
+import re, sys
+# init in miniature: early-init actions, then post-fs-data up to "start odsign". argv: work dir, k612vb, stored value
+work, k612, stored = sys.argv[1], sys.argv[2], sys.argv[3]
+etc = work + "/system/system/etc/init/"
+actions = []
+for f in ("hw/init.rc", "a52sxq_uffd_gc.rc"):
+    try:
+        text = open(etc + f).read()
+    except FileNotFoundError:
+        continue
+    cur = None
+    for line in text.split("\n"):
+        if line.startswith(("on ", "service ", "import ")):
+            cur = None
+            if line.startswith("on "):
+                cur = (line[3:].strip(), [])
+                actions.append(cur)
+        elif cur and line.strip() and not line.strip().startswith("#"):
+            cur[1].append(line.split())
+props = {}
+if k612:
+    props["ro.boot.a52sxq.k612vb"] = k612
+KEY = "persist.device_config.runtime_native_boot.enable_uffd_gc_2"
+def expand(v):
+    return re.sub(r"\$\{([^}:]+)(?::-([^}]*))?\}", lambda m: props.get(m[1]) or m[2] or "", v)
+def fire(stage):
+    for trig, cmds in actions:
+        parts = [p.strip() for p in trig.split("&&")]
+        if parts[0] != stage or any(props.get(p[9:].split("=")[0], "") != p.split("=", 1)[1] for p in parts[1:]):
+            continue
+        for c in cmds:
+            if c[0] == "setprop" and len(c) == 3:
+                props[c[1]] = expand(c[2])
+            elif c == ["load_persist_props"] and stored != "-":
+                props[KEY] = stored
+            elif c == ["start", "odsign"]:
+                print(props.get(KEY, "unset"))
+                sys.exit(0)
+fire("early-init")
+fire("post-fs-data")
+sys.exit("odsign never started")
+PY
+is() { local got; got="$(python3 "$T/boot.py" "$T/w" "$2" "$3" 2>&1)"; if [ "$got" = "$4" ]; then ok; else bad "$1: got '$got' want '$4'"; fi; }
+
+setup w "$T/stock.rc"
+check "module runs" run_module w
+RC="$T/w/system/system/etc/init/hw/init.rc"
+is "6.12, nothing stored" 1 - true
+is "6.12, after 5.4" 1 false true
+is "5.4, nothing stored" "" - false
+is "5.4, after 6.12" "" true false
+is "unknown kernel" 2 - false
+is "unknown kernel, stale true" 2 true false
+n() { grep -n -E "^[[:space:]]*$1" "$RC" | cut -d: -f1 | head -1; }
+SET_AT="$(n 'setprop persist\.device_config\.runtime_native_boot\.enable_uffd_gc_2 ')"
+check "directly before start odsign" [ "$((${SET_AT:-0} + 1))" = "$(n 'start odsign$')" ]
+check "after load_persist_props" [ "${SET_AT:-0}" -gt "$(n 'load_persist_props$')" ]
+check "after art_boot" [ "${SET_AT:-0}" -gt "$(n 'exec_start art_boot$')" ]
+check "init.rc: only the comment and the setprop added" [ "$(diff "$T/stock.rc" "$RC" | grep -c '^[<>]')" = 2 ]
+check "ro prop stays false" grep -q -x "ro.dalvik.vm.enable_uffd_gc=false" "$T/w/system/system/build.prop"
+check "rc labelled" grep -q "a52sxq_uffd_gc.rc 0 0 644 u:object_r:system_file:s0" "$T/w/metadata"
+check "ro.a52s.uffd_gc hidden from apps" grep -q -E "^ro\.a52s\.uffd_gc +u:object_r:ui_config_prop:s0 exact string$" "$HERE/../ui_props/sepolicy/property_contexts"
+
+cp "$RC" "$T/once.rc"
+check "second run succeeds" run_module w
+check "second run changes nothing" cmp -s "$T/once.rc" "$RC"
+
+# the build must stop when the anchor is not there exactly once
+abort_case() {
+    setup "$1" "$T/$1.rc"
+    local out rc
+    out="$(run_module "$1" 2>&1)"; rc=$?
+    if [ "$rc" != 0 ] && [[ "$out" == *"ABORT: perf_tuning: cannot set the userfaultfd"* ]]; then ok; else bad "$1: no abort"; fi
+    check "$1: init.rc untouched" cmp -s "$T/$1.rc" "$T/$1/system/system/etc/init/hw/init.rc"
+}
+sed '/^ *start odsign$/d' "$T/stock.rc" > "$T/missing.rc"; abort_case missing
+sed 's/^\( *\)start odsign$/&\n&/' "$T/stock.rc" > "$T/twice.rc"; abort_case twice
+sed '/^ *load_persist_props$/d' "$T/stock.rc" > "$T/noload.rc"; abort_case noload
+
+echo "$pass passed, $failn failed"
+[ "$failn" = 0 ]

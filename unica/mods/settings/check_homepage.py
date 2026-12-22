@@ -26,7 +26,7 @@ for key in ("top_level_extended", "top_level_k4_update"):
 
 update = matches[0]
 intent = update.find("intent")
-if (update.get(settings + "controller") != "" or intent is None
+if (update.get(settings + "controller") != "com.samsung.android.settings.extended.OwnerOnlyPreferenceController" or intent is None
         or intent.get(android + "targetPackage") != "com.android.systemupdater"
         or intent.get(android + "targetClass") != "com.android.systemupdater.MainActivity"):
     sys.exit("Software update must remain an intent-only homepage row")

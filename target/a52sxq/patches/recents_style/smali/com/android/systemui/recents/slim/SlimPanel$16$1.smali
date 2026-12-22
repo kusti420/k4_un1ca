@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 1254
+    .line 1271
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
     iput-object p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->val$result:Lcom/android/systemui/recents/slim/SlimTasks$Result;
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 1258
+    .line 1275
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
@@ -72,14 +72,14 @@
 
     iput-object v1, v0, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->result:Lcom/android/systemui/recents/slim/SlimTasks$Result;
 
-    .line 1259
+    .line 1276
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->done:Z
 
-    .line 1260
+    .line 1277
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->val$p:Lcom/android/systemui/recents/slim/SlimPanel$Pending;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->consumer:Ljava/lang/Runnable;
@@ -94,7 +94,7 @@
 
     goto :goto_4d
 
-    .line 1261
+    .line 1278
     :cond_19
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$16;
 
@@ -126,7 +126,7 @@
 
     if-eqz v0, :cond_4d
 
-    .line 1262
+    .line 1279
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$16;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$16;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -137,7 +137,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmLastLabelVersion(Lcom/android/systemui/recents/slim/SlimPanel;J)V
 
-    .line 1263
+    .line 1280
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$16;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimPanel$16;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -150,23 +150,23 @@
     :try_end_4d
     .catchall {:try_start_0 .. :try_end_4d} :catchall_4e
 
-    .line 1267
+    .line 1284
     :cond_4d
     :goto_4d
     goto :goto_56
 
-    .line 1265
+    .line 1282
     :catchall_4e
     move-exception v0
 
-    .line 1266
+    .line 1283
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$16$1;->this$1:Lcom/android/systemui/recents/slim/SlimPanel$16;
 
     iget-object v1, v1, Lcom/android/systemui/recents/slim/SlimPanel$16;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1268
+    .line 1285
     :goto_56
     return-void
 .end method

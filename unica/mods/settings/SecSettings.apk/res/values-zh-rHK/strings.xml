@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_system_settings_title">系統設定</string>
+    <string name="sec_ext_kernel_err_battery">請將電池充電至最少 %d%% 或連接充電器，然後再試一次。沒有作出任何更改。</string>
 </resources>

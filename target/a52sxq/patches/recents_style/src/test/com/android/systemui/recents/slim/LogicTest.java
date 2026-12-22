@@ -21,6 +21,13 @@ public final class LogicTest {
     }
 
     public static void main(String[] args) {
+        // the card header: whole lines only, at least one, never more than two
+        eq(SlimLogic.titleLines(162, 20, 56), 2, "two lines fit");
+        eq(SlimLogic.titleLines(162, 20, 72), 1, "a second line that would be cut is not allowed");
+        eq(SlimLogic.titleLines(162, 20, 200), 1, "one line always");
+        eq(SlimLogic.titleLines(162, 20, 20), 2, "small text stays at two lines");
+        eq(SlimLogic.titleLines(162, 20, 0), 1, "unknown line height");
+
         // the switch: only the exact value turns the panel on
         check(SlimLogic.enabled("slim"), "slim");
         check(SlimLogic.enabled(" slim\n"), "slim with whitespace");

@@ -380,7 +380,7 @@ has "installer log" "$(cat "$T/log")" "The updater-script keeps the kernel selec
 MG="$T/zipdir/META-INF/com/google/android"
 eq "aroma: real updater kept as update-binary-k4" "$(cat "$MG/update-binary-k4")" "updater"
 cmp -s "$MG/update-binary" "$KSEL/aroma/update-binary" && [ -x "$MG/update-binary" ] && ok || bad "aroma: update-binary is not the front end"
-cmp -s "$MG/k4/aroma_installer-arm64" "$KSEL/aroma/aroma_installer-arm64" && ok || bad "aroma: binary missing"
+cmp -s "$MG/k4/aroma_installer-arm64" "$KSEL/aroma/aroma_installer-arm64" && bash "$KSEL/test/answer-source.sh" && ok || bad "aroma: binary or input receipts missing"
 [ -f "$MG/aroma-config" ] && [ -f "$MG/aroma/themes/materialize_teal_dark/theme.prop" ] && ok || bad "aroma: config/theme missing"
 eq "aroma: plan inputs" "$(sed -n 's/^version=//p' "$T/zipdir/kernels/aroma.prop")" "9.3.999-test+"
 grep -q '^boot=/' "$T/zipdir/kernels/aroma.prop" && grep -q '^vendor_boot=/' "$T/zipdir/kernels/aroma.prop" && ok || bad "aroma: devices missing"

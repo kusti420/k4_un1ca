@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1573
+    .line 1590
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$20;->val$card:Lcom/android/systemui/recents/slim/SlimCardView;
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$20;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
@@ -49,7 +49,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 1577
+    .line 1594
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$20;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -69,7 +69,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 1578
+    .line 1595
     :cond_13
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$20;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -77,19 +77,19 @@
     :try_end_18
     .catchall {:try_start_0 .. :try_end_18} :catchall_19
 
-    .line 1581
+    .line 1598
     goto :goto_1f
 
-    .line 1579
+    .line 1596
     :catchall_19
     move-exception p1
 
-    .line 1580
+    .line 1597
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$20;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1582
+    .line 1599
     :goto_1f
     return-void
 .end method

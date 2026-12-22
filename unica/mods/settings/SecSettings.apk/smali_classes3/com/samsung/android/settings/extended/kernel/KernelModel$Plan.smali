@@ -52,25 +52,25 @@
         }
     .end annotation
 
-    .line 284
+    .line 288
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 285
+    .line 289
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zip:Ljava/io/File;
 
-    .line 286
+    .line 290
     iput-boolean p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zipInCache:Z
 
-    .line 287
+    .line 291
     iput-object p3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->copies:Ljava/util/List;
 
-    .line 288
+    .line 292
     iput-wide p4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->cacheNeed:J
 
-    .line 289
+    .line 293
     iput-wide p6, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->dataNeed:J
 
-    .line 290
+    .line 294
     iput-object p8, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->shortOf:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     return-void

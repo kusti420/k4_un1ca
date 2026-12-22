@@ -30,6 +30,11 @@ public class DownloadTimeoutTest {
     static volatile String jobSha;
 
     static void require(boolean value, String message) { if (!value) throw new AssertionError(message); }
+    /** The reason the screen would resolve: a resource key, with its arguments if any. */
+    static String reason() {
+        Object why = DownloadService.state.error;
+        return why == null ? null : why.toString();
+    }
     static void await(CountDownLatch latch) {
         try { require(latch.await(4, TimeUnit.SECONDS), "fixture timed out"); }
         catch (InterruptedException e) { throw new AssertionError(e); }
@@ -335,6 +340,58 @@ public class DownloadTimeoutTest {
         NotificationManager.channel = null;
     }
 
+    /** What the user reads on the screen, in the dialog and in the notification after each way a download stops. */
+    static void screen(String name) throws Exception {
+        if (name.equals("screen-install")) {
+            MainActivity page = new MainActivity();
+            Ota.Meta m = new Ota.Meta();
+            m.version = "9.3.198";
+            m.variant = "";
+            m.sha256 = expected;
+            m.size = payload.length;
+            page.install(m); // nothing downloaded: the install must be refused
+            fireRetry();
+            require(AlertDialog.message != null && AlertDialog.message.matches("ota_fail_[a-z]+"),
+                    "install dialog shows: " + AlertDialog.message);
+            return;
+        }
+        test = name.equals("screen-network") ? "private-socket" : name.equals("screen-io") ? "private-io" : name;
+        boolean pause = name.equals("screen-pause") || name.equals("screen-timeout");
+        DownloadService service = new DownloadService();
+        service.onStartCommand(accepted(), 0, 1);
+        if (name.equals("screen-pause")) service.onStartCommand(new Intent().setAction("cancel"), 0, 2);
+        else if (name.equals("screen-timeout")) service.onTimeout(1, 1);
+        else {
+            until(() -> released == 1);
+            drain();
+            if (name.equals("screen-network")) {
+                fireRetry();
+                until(() -> released == 2);
+                drain();
+            }
+        }
+        require(!DownloadService.state.running, "still running");
+        MainActivity page = new MainActivity();
+        page.meta = new Ota.Meta();
+        page.meta.version = "9.3.198";
+        page.meta.sha256 = expected;
+        page.meta.size = payload.length;
+        screenMetered = true;
+        page.drawAvailable(DownloadService.state);
+        String shown = page.body.text, heading = page.title.text;
+        boolean failedTitle = heading.startsWith("STR_FOTA_DOWNLOAD_FAIL_TITLE");
+        if (name.equals("screen-pause")) {
+            require(shown != null && shown.startsWith("STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING"), "after pause: " + shown);
+        } else {
+            String key = name.equals("screen-network") ? "STR_DM_CONNECT_FAIL" : name.equals("screen-damaged")
+                    ? "ota_fail_damaged" : name.equals("screen-timeout") ? "ota_pause_time_limit" : "ota_fail_other";
+            require(key.equals(shown), "screen shows: " + shown);
+        }
+        require(failedTitle != pause, "title " + heading);
+        if (pause) require(!NotificationManager.failed, "pause announced as failure");
+        else require(shown.equals(NotificationManager.failure.text), "notification: " + NotificationManager.failure.text);
+    }
+
     static void failurePrivacy(boolean socket) throws Exception {
         test = socket ? "private-socket" : "private-io";
         int start = released;
@@ -351,8 +408,9 @@ public class DownloadTimeoutTest {
         Notification notice = NotificationManager.failure;
         require(NotificationManager.failed && notice != null && !DownloadService.state.running
                 && delayed == null && "ota_alert_stopped".equals(notice.title), "missing failure alert");
-        require((socket ? SOCKET_DETAIL : IO_DETAIL).equals(DownloadService.state.error), "lost in-app details");
-        require(socket ? "STR_DM_CONNECT_FAIL".equals(notice.text) : notice.text == null,
+        require(Log.messages.contains(socket ? SOCKET_DETAIL : IO_DETAIL), "raw detail not logged");
+        require((socket ? "STR_DM_CONNECT_FAIL" : "ota_fail_other").equals(reason()), "reason " + reason());
+        require((socket ? "STR_DM_CONNECT_FAIL" : "ota_fail_other").equals(notice.text),
                 "unexpected failure notification body: " + notice.text);
     }
 
@@ -366,7 +424,7 @@ public class DownloadTimeoutTest {
     }
 
     static Intent requested;
-    static volatile boolean unmetered, boundZip;
+    static volatile boolean unmetered, boundZip, screenMetered;
     static boolean firstOffer;
     static void metering(String name) throws Exception {
         MainActivity page = new MainActivity();
@@ -427,7 +485,8 @@ public class DownloadTimeoutTest {
             page.meta = b;
             Context.prefs.values.put("verified_sha", b.sha256);
             fireRetry();
-            require(AlertDialog.message.contains("not downloaded and verified"), "install switched offers");
+            require("ota_fail_other".equals(AlertDialog.message)
+                    && Log.messages.contains("update not downloaded and verified"), "install switched offers");
             return;
         }
         if (name.equals("offer-stale")) {
@@ -523,7 +582,7 @@ public class DownloadTimeoutTest {
         page.render();
         require("progress".equals(page.screen), "lost progress");
         drain();
-        require(DownloadService.state.error != null && !DownloadService.state.running, "not failed");
+        require(reason() != null && !DownloadService.state.running, "not failed");
         require((available ? "download" : "ERROR").equals(page.screen), "unverified " + page.screen);
 
         // A later successful check can still confirm the installed release.
@@ -538,6 +597,116 @@ public class DownloadTimeoutTest {
         until(() -> !ui.isEmpty());
         ui.remove().run();
         require("ERROR".equals(page.screen), "failed check retained latest");
+    }
+
+    /** Every path to an update, with the variant of the running and of the offered build from the environment. */
+    static void variant() throws Exception {
+        boolean offered = Boolean.parseBoolean(System.getenv("EXPECT_OFFER"));
+        resume.countDown(); // job- fixtures gate the digest; nothing here needs to interleave
+        checkUpdate();
+        require(NotificationManager.posts == (offered ? 1 : 0), "daily check announced " + NotificationManager.posts);
+        MainActivity page = new MainActivity();
+        page.check();
+        until(() -> !ui.isEmpty());
+        ui.remove().run();
+        require((offered ? "download" : "LATEST").equals(page.screen), "manual check showed " + page.screen);
+
+        // A download finished before this updater knew about variants.
+        Files.write(Ota.ZIP.toPath(), payload);
+        Context.prefs.values.put("verified_sha", expected);
+        page.render();
+        require((offered ? "install" : "LATEST").equals(page.screen), "finished download showed " + page.screen);
+        require(Ota.readyFor(page, page.meta) == offered, "wrong ready state");
+        if (!offered) {
+            try {
+                Ota.installAndReboot(page, page.meta);
+                throw new AssertionError("installed another variant");
+            } catch (IllegalStateException refused) {
+                require(refused.getMessage().contains("not downloaded and verified"), refused.getMessage());
+            }
+            require(!Ota.ORS.exists(), "queued another variant");
+        }
+
+        // A download accepted earlier and only now reaching the service.
+        Files.delete(Ota.ZIP.toPath());
+        Context.prefs.values.remove("verified_sha");
+        DownloadService.listener = page::render;
+        new DownloadService().onStartCommand(accepted(), 0, 1);
+        until(() -> released == 1);
+        drain();
+        require(zipRequests == (offered ? 1 : 0), "ZIP requests " + zipRequests);
+        require(reason() == null && !NotificationManager.failed,
+                "error shown: " + reason());
+        require((offered ? "install" : "LATEST").equals(page.screen), "queued download showed " + page.screen);
+    }
+
+    /** Each way into the updater, as the system user or (SECOND_USER) as another account. */
+    static void user() throws Exception {
+        resume.countDown(); // job- fixtures gate the digest
+        boolean system = System.getenv("SECOND_USER") == null;
+        List<String> wrong = new ArrayList<>();
+
+        MainActivity page = new MainActivity();
+        page.onCreate(null);
+        if (page.shown != system || page.finished == system) wrong.add("activity");
+
+        Context.scheduler.pending = new JobInfo(CheckJobService.JOB); // left by an older version
+        new BootReceiver().onReceive(new Context(), new Intent().setAction(Intent.ACTION_BOOT_COMPLETED));
+        for (Thread t : Thread.getAllStackTraces().keySet()) if (t.getName().equals("ota-boot")) t.join(4000);
+        if ((Context.scheduler.pending != null) != system) wrong.add("boot schedule");
+
+        Context.scheduler.pending = new JobInfo(CheckJobService.JOB);
+        int finished = JobService.finishes;
+        boolean started = new CheckJobService().onStartJob(new JobParameters());
+        if (started) until(() -> { drain(); return JobService.finishes > finished; });
+        if (started != system || (Context.scheduler.pending != null) != system) wrong.add("job");
+
+        Ota.Meta offer = Ota.Meta.parse("new");
+        boolean queried = true;
+        try { Ota.query(new Ota.Transfer()); } catch (IOException refused) { queried = false; }
+        if (queried != system || metadataOpened != system) wrong.add("check");
+
+        requested = null;
+        DownloadService.start(new Context(), offer, false);
+        if ((requested != null) != system) wrong.add("start");
+
+        DownloadService service = new DownloadService();
+        service.onStartCommand(new Intent().putExtra("accepted", offer.identity()), 0, 1); // redelivered
+        if (system) {
+            until(() -> released == 1);
+            drain();
+        }
+        if (zipRequests != (system ? 1 : 0) || DownloadService.state.running || service.stops != 1
+                || service.foreground) wrong.add("service");
+
+        if (!system) {
+            Files.write(Ota.ZIP.toPath(), payload);
+            Context.prefs.values.put("verified_sha", expected);
+            try {
+                Ota.installAndReboot(page, offer);
+                wrong.add("install");
+            } catch (IllegalStateException refused) {
+                if (!refused.getMessage().equals("not the system user")) wrong.add("install: " + refused.getMessage());
+            } catch (Exception | AssertionError reached) {
+                wrong.add("install: " + reached);
+            }
+            if (Ota.ORS.exists()) wrong.add("queued");
+        }
+        require(wrong.isEmpty(), (system ? "system user: " : "second user: ") + wrong);
+    }
+
+    /** A download of the right size or a partial one that only its own account may open. */
+    static void unreadable(File file, byte[] left, String receipt) throws Exception {
+        resume.countDown(); // job- fixtures gate the digest
+        Files.write(file.toPath(), left);
+        Context.prefs.values.put(receipt, expected);
+        require(file.setReadable(false, false) && file.setWritable(false, false) && !file.canRead(), "fixture");
+        DownloadService service = new DownloadService();
+        service.onStartCommand(accepted(), 0, 1);
+        until(() -> released == 1);
+        drain();
+        require(reason() == null, "owner blocked: " + reason());
+        require(zipRequests == 1 && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "not replaced");
     }
 
     static void queueInstall(Path receipt) throws Exception {
@@ -555,7 +724,7 @@ public class DownloadTimeoutTest {
         new Random(7).nextBytes(payload);
         StringBuilder hex = new StringBuilder();
         for (byte b : MessageDigest.getInstance("SHA-256").digest(payload)) hex.append(String.format("%02x", b));
-        expected = name.equals("hash-mismatch") ? "0".repeat(64) : hex.toString();
+        expected = name.equals("hash-mismatch") || name.equals("screen-damaged") ? "0".repeat(64) : hex.toString();
         if (name.equals("hash-timeout") || name.startsWith("job-") || name.startsWith("replay-")) {
             Provider provider = new Provider("fixture", "1", "gated digest") {};
             provider.put("MessageDigest.SHA-256", SlowDigest.class.getName());
@@ -567,6 +736,11 @@ public class DownloadTimeoutTest {
         Files.createDirectory(Ota.DIR.toPath());
         byte[] previous = "previous verified zip".getBytes();
         Files.write(Ota.ZIP.toPath(), previous);
+        if (name.startsWith("screen-")) { screen(name); return; }
+        if (name.equals("job-variant")) { variant(); return; }
+        if (name.equals("job-user")) { user(); return; }
+        if (name.equals("job-unreadable-zip")) { unreadable(Ota.ZIP, new byte[payload.length], "verified_sha"); return; }
+        if (name.equals("job-unreadable-part")) { unreadable(Ota.PART, new byte[prefix], "part_sha"); return; }
         if (name.startsWith("reopen-")) { reopen(name); return; }
         if (name.startsWith("meter-")) { metering(name); return; }
         if (name.startsWith("offer-")) { offer(name); return; }
@@ -763,8 +937,8 @@ public class DownloadTimeoutTest {
                 require(expected.equals(Context.prefs.getString("notified_sha", "")), "lost late digest");
             if (name.equals("metadata-timeout"))
                 require(!Context.prefs.values.containsKey("notified_sha"), "guessed digest");
-            String reason = DownloadService.state.error;
-            require(reason != null && reason.contains(timeout ? "system time limit" : "paused"), "pause reason");
+            String reason = reason();
+            require(java.util.Objects.equals(reason, timeout ? "ota_pause_time_limit" : null), "pause reason " + reason);
             if (name.startsWith("range-stop-")) {
                 resume.countDown();
                 until(() -> released == 1);
@@ -772,7 +946,7 @@ public class DownloadTimeoutTest {
                 require(("bytes=" + prefix + "-").equals(lastRange), "wrong resume request");
                 require(Arrays.equals(Arrays.copyOf(payload,prefix), Files.readAllBytes(Ota.PART.toPath())), "lost prefix");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost ZIP");
-                require(reason.equals(DownloadService.state.error) && !ready, "late publication");
+                require(java.util.Objects.equals(reason, reason()) && !ready, "late publication");
                 require(!zipOpened, "opened ZIP after cancellation");
                 return;
             }
@@ -785,7 +959,7 @@ public class DownloadTimeoutTest {
                 require(!lateRead, "read after cancellation");
                 require("newer result".equals(Context.prefs.values.get("meta")), "late metadata overwrite");
                 require("123".equals(Context.prefs.values.get("checked")), "late check timestamp");
-                require(reason.equals(DownloadService.state.error) && !ready && !Ota.PART.exists(), "late download");
+                require(java.util.Objects.equals(reason, reason()) && !ready && !Ota.PART.exists(), "late download");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost ZIP");
                 return;
             }
@@ -803,7 +977,7 @@ public class DownloadTimeoutTest {
                 until(() -> released == 1);
                 drain();
                 if (name.startsWith("replay-read-")) require(replayReads == 1, "second read after cancellation");
-                require(!ready && notifications == 0 && reason.equals(DownloadService.state.error), "late completion");
+                require(!ready && notifications == 0 && java.util.Objects.equals(reason, reason()), "late completion");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost ZIP");
                 require(!Files.exists(Ota.DIR.toPath().resolve("update.zip.replay")), "staging leak");
                 require(Arrays.equals(new byte[prefix], Files.readAllBytes(Ota.PART.toPath())), "late replay rename");
@@ -816,7 +990,7 @@ public class DownloadTimeoutTest {
             if (timeout) {
                 if (name.equals("metadata-timeout")) require(!metadataOpened, "opened metadata stream after timeout");
                 require(first.stops == 1 && !ready && notifications == 0 && staleProgress == 0, "stale notification or cleanup");
-                require(reason.equals(DownloadService.state.error), "worker overwrote timeout");
+                require(java.util.Objects.equals(reason, reason()), "worker overwrote timeout");
                 require(!Context.prefs.values.containsKey("verified_sha"), "published canceled hash");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "replaced previous zip");
                 if (!name.equals("metadata-timeout")) require(Ota.PART.length() == payload.length, "lost partial");
@@ -858,15 +1032,16 @@ public class DownloadTimeoutTest {
                 drain();
                 require(responses == 2 && delayed == null && !DownloadService.state.running
                         && NotificationManager.failed, "missing final failure or unbounded retry");
-                require("Server answered 503.".equals(NotificationManager.failure.text), "missing server status");
+                require("STR_DM_CONNECT_FAIL".equals(NotificationManager.failure.text)
+                        && Log.messages.contains("Server answered 503."), "missing server status");
                 failurePrivacy(true);
                 failurePrivacy(false);
             }
             return;
         }
         if (name.equals("removed-build") || name.equals("eof-response")) {
-            String message = name.equals("removed-build") ? "replaced" : "Connection lost";
-            require(!ready && notifications == 0 && DownloadService.state.error.contains(message), "wrong error " + DownloadService.state.error);
+            String message = name.equals("removed-build") ? "ota_fail_replaced" : "STR_DM_CONNECT_FAIL";
+            require(!ready && notifications == 0 && reason().contains(message), "wrong error " + reason());
             require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost previous ZIP");
             if (name.equals("eof-response")) {
                 require(Ota.PART.length() == prefix, "lost partial on EOF");
@@ -878,7 +1053,7 @@ public class DownloadTimeoutTest {
         }
         if (name.equals("removed-build")) {
             require(!DownloadService.state.running && Service.stoppedForeground, "service did not stop");
-            require(DownloadService.state.error.equals(NotificationManager.failure.text), "lost replacement advice");
+            require(reason().equals(NotificationManager.failure.text), "lost replacement advice");
             return;
         }
         if (name.equals("complete-part")) require(zipRequests == 0, "redownloaded complete part");
@@ -891,7 +1066,7 @@ public class DownloadTimeoutTest {
             boolean suffix = name.equals("disk-prefix");
             require(responses == (suffix ? 1 : 0) && zipOpened == suffix, "unexpected ZIP request");
             if (suffix) require(("bytes=" + prefix + "-").equals(lastRange), "wrong suffix");
-            require(DownloadService.state.error.contains("Checksum") && !Ota.PART.exists(), "damaged partial retained");
+            require(reason().equals("ota_fail_damaged") && !Ota.PART.exists(), "damaged partial retained");
             require(!ready && notifications == 0 && !Context.prefs.values.containsKey("verified_sha"), "premature ready");
             require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost old ZIP");
             first.onDestroy();
@@ -902,8 +1077,10 @@ public class DownloadTimeoutTest {
             require(responses == (suffix ? 2 : 1) && zipOpened && lastRange == null, "retry did not start fresh");
         }
         if (name.startsWith("http-")) {
-            String message = name.equals("http-404") ? "build was replaced" : "Server answered " + name.substring(5);
-            require(DownloadService.state.error.contains(message), "wrong error");
+            boolean gone = name.equals("http-404");
+            require((gone ? "ota_fail_replaced" : "STR_DM_CONNECT_FAIL").equals(reason())
+                    && Log.messages.contains(gone ? "The build was replaced on the server. Check again."
+                            : "Server answered " + name.substring(5) + "."), "wrong error " + reason());
             require(!zipOpened && !ready && notifications == 0 && responses == 1, "read or published error body");
             require(("bytes=" + prefix + "-").equals(lastRange), "wrong first range");
             require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost old ZIP");
@@ -921,7 +1098,7 @@ public class DownloadTimeoutTest {
             require(responses == 2 && zipOpened && ("bytes=" + prefix + "-").equals(lastRange), "failed suffix retry");
         }
         if (name.equals("rotate-build")) {
-            require(DownloadService.state.error.contains("Connection lost") && !ready && notifications == 0, "missing interruption");
+            require(reason().equals("STR_DM_CONNECT_FAIL") && !ready && notifications == 0, "missing interruption");
             require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "old ZIP changed");
             require(Arrays.equals(Arrays.copyOf(payload,prefix+17), Files.readAllBytes(Ota.PART.toPath())), "wrong prefix");
             require(expected.equals(Context.prefs.values.get("part_sha")), "wrong initial digest");
@@ -942,7 +1119,7 @@ public class DownloadTimeoutTest {
             for (int attempt = 1; attempt <= 2; attempt++) {
                 int bytes = attempt == 1 ? prefix + 17 : prefix * 2 + 48;
                 require(responses == attempt && !ready && notifications == 0, "premature notification");
-                require(DownloadService.state.error.contains("Connection lost"), "missing retry message");
+                require(reason().equals("STR_DM_CONNECT_FAIL"), "missing retry message");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost old ZIP");
                 require(Arrays.equals(Arrays.copyOf(payload, bytes), Files.readAllBytes(Ota.PART.toPath())), "wrong prefix");
                 current.onDestroy();
@@ -959,10 +1136,10 @@ public class DownloadTimeoutTest {
         if (name.equals("normal")) require(first.stopId == 2 && acquired == 1, "duplicate start");
         if (name.startsWith("short")) {
             require(("bytes="+prefix+"-").equals(lastRange), "missing resume range");
-            require(DownloadService.state.error.contains("Incomplete server response"), "short response read");
+            require(reason().equals("STR_DM_CONNECT_FAIL"), "short response read");
         }
         if (invalid) {
-            require(!ready && notifications==0 && DownloadService.state.error!=null, "bad range accepted");
+            require(!ready && notifications==0 && reason()!=null, "bad range accepted");
             require(Arrays.equals(previous,Files.readAllBytes(Ota.ZIP.toPath())), "lost previous ZIP");
             require(Ota.PART.exists() && Arrays.equals(Arrays.copyOf(payload,prefix),Files.readAllBytes(Ota.PART.toPath())), "lost valid prefix");
             return;
@@ -975,7 +1152,7 @@ public class DownloadTimeoutTest {
             require(pending.equals(Context.prefs.getString("installing", "")), "changed pending install");
             require(oldSha.equals(Context.prefs.getString("verified_sha", ""))
                     && "9.3.197".equals(Context.prefs.getString("verified_version", "")), "lost verification");
-            require(!ready && DownloadService.state.error != null, "reported queued replacement ready");
+            require(!ready && reason() != null, "reported queued replacement ready");
             if (name.equals("roomy-queued")) {
                 require(Arrays.equals(payload, Files.readAllBytes(Ota.PART.toPath())), "lost resumable ZIP");
                 Files.delete(Ota.ORS.toPath());
@@ -995,7 +1172,7 @@ public class DownloadTimeoutTest {
             String advice = name.equals("space-fresh") ? "ota_alert_space:[257, 517, 260]"
                     : name.equals("space-resume") ? "ota_alert_space:[1, 517, 515]"
                     : "ota_alert_space:[1, 517, 516]";
-            require(!zipOpened && advice.equals(DownloadService.state.error), "wrong storage advice: " + DownloadService.state.error);
+            require(!zipOpened && advice.equals(reason()), "wrong storage advice: " + reason());
             require(advice.equals(NotificationManager.failure.text), "wrong notification advice");
             if (name.equals("space-resume")) require(Ota.PART.length() == prefix, "lost partial");
             if (!name.equals("tight-queued")) return;
@@ -1027,14 +1204,14 @@ public class DownloadTimeoutTest {
         require(NotificationManager.cancels == (matched ? 1 : 0), "availability cancellation count");
         require(NotificationManager.available == (!matched || name.equals("deny-cancel")), "stale availability alert");
         if (name.equals("hash-mismatch")) {
-            require(!ready && !Ota.PART.exists() && DownloadService.state.error.contains("Checksum"), "bad digest accepted");
+            require(!ready && !Ota.PART.exists() && reason().equals("ota_fail_damaged"), "bad digest accepted");
             require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost old ZIP on mismatch");
         } else {
             int denied = name.equals("deny-both") ? 3 : (name.equals("deny-ready") || name.equals("older-denied")) ? 2 : name.equals("deny-progress") ? 1 : 0;
             require(NotificationManager.denied == denied, "unexpected notification denial mask");
             boolean visible = (denied & 2) == 0 && !name.equals("replacement-alert") && !name.equals("older-rollback-alert");
             require(ready == visible && notifications == (visible ? 1 : 0), "ready notification");
-            require(!Ota.PART.exists() && DownloadService.state.error == null, "completion");
+            require(!Ota.PART.exists() && reason() == null, "completion");
             require(Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "wrong ZIP bytes");
             require(expected.equals(Context.prefs.values.get("verified_sha")), "wrong verified hash");
         }
@@ -1082,6 +1259,7 @@ public class DownloadTimeoutTest {
     static class JobScheduler {
         JobInfo pending;
         JobInfo getPendingJob(int id) { return pending != null && pending.id == id ? pending : null; }
+        void cancel(int id) { if (getPendingJob(id) != null) pending = null; }
         int schedule(JobInfo job) { pending = job; return 1; }
     }
     static abstract class JobService extends Service {
@@ -1100,7 +1278,15 @@ public class DownloadTimeoutTest {
     static class MainActivity extends Context {
         // download_timeout.py inserts the production UI decision and action methods here.
         // PRODUCTION_ACTIVITY
-        boolean checking;
+        final Widget title = new Widget(), body = new Widget(), progressContainer = new Widget(),
+                bar = new Widget(), remain = new Widget(), percent = new Widget();
+        String shownButton;
+        void showInfoMode(boolean info) {}
+        void resetSpeed() {}
+        void subContent(String screen, boolean install) {}
+        String sizes(long done, long total) { return done + "/" + total; }
+        void buttons(String m, Runnable ma, String h, Runnable ha, boolean enabled, boolean busy) { shownButton = h; }
+        boolean checking, shown;
         String screen;
         final Handler main = new Handler(null);
         enum Info { CHECKING, ERROR, LATEST }
@@ -1111,6 +1297,14 @@ public class DownloadTimeoutTest {
         void runOnUiThread(Runnable r) { ui.add(r); }
         String str(String key, Object... args) { return key + Arrays.toString(args); }
         int res(String type, String key) { return 1; }
+    }
+    static class View { static final int VISIBLE = 0, GONE = 8; }
+    static class Widget {
+        String text;
+        void setText(CharSequence t) { text = t == null ? null : t.toString(); }
+        void setVisibility(int v) { if (v == View.GONE) text = null; }
+        void setIndeterminate(boolean b) {}
+        void setProgress(int p) {}
     }
     static class BatteryManager {
         static int BATTERY_PROPERTY_CAPACITY;
@@ -1216,7 +1410,7 @@ public class DownloadTimeoutTest {
         boolean missing;
         int getIdentifier(String name, String type, String pkg) {
             if ("string".equals(type) && "com.android.systemupdater".equals(pkg)) {
-                require(name.startsWith("ota_alert_") || name.equals("STR_DM_CONNECT_FAIL"), "wrong alert key");
+                require(name.matches("(ota_alert|ota_fail|ota_pause)_.*") || name.equals("STR_DM_CONNECT_FAIL"), "wrong alert key");
                 names.add(name);
                 return names.size();
             }
@@ -1228,7 +1422,8 @@ public class DownloadTimeoutTest {
         }
     }
     static class UserHandle { static String getUserHandleForUid(int uid) {return "owner";} }
-    static class AndroidProcess { static String myUserHandle() {return "owner";} }
+    static class AndroidProcess { static String myUserHandle() {return System.getenv("SECOND_USER") == null ? "owner" : "guest";} }
+    static class Bundle {}
     static class FixtureDirectory extends File {
         FixtureDirectory(String path) {super(path);}
         public long getUsableSpace() {
@@ -1263,7 +1458,7 @@ public class DownloadTimeoutTest {
             }
             return new NetworkCapabilities(n);
         }
-        boolean isActiveNetworkMetered() { return test.equals("retry-metered")
+        boolean isActiveNetworkMetered() { return screenMetered || test.equals("retry-metered")
                     || ((test.startsWith("offer-") || test.startsWith("meter-")) && !unmetered); }
     }
     static class Context {
@@ -1291,6 +1486,9 @@ public class DownloadTimeoutTest {
             return type.cast(type == PowerManager.class ? new PowerManager() : new NotificationManager());
         }
         void startForegroundService(Intent i) { requested = i; } void startService(Intent i) {}
+        boolean finished;
+        protected void onCreate(Bundle state) {}
+        void finish() { finished = true; }
     }
     static class Service extends Context {
         static int START_FLAG_REDELIVERY = 1, START_REDELIVER_INTENT = 3, START_NOT_STICKY, STOP_FOREGROUND_REMOVE;
@@ -1308,7 +1506,10 @@ public class DownloadTimeoutTest {
     static abstract class BroadcastReceiver {
         abstract void onReceive(Context c, Intent i);
         static class PendingResult { void finish() {} }
-        PendingResult goAsync() { throw new AssertionError("locale entered boot work"); }
+        PendingResult goAsync() {
+            if (!test.equals("job-user")) throw new AssertionError("locale entered boot work");
+            return new PendingResult();
+        }
     }
     static class Intent {
         static final String ACTION_BOOT_COMPLETED = "boot", ACTION_LOCALE_CHANGED = "locale";
@@ -1336,7 +1537,10 @@ public class DownloadTimeoutTest {
         }
     }
     static class Build { static String DISPLAY="a52sxq_OneUI9.3.197.20261201"; }
-    static class Log { static void w(String name,String s,Throwable e) {} }
+    static class Log {
+        static final java.util.List<String> messages = new java.util.concurrent.CopyOnWriteArrayList<>();
+        static void w(String name,String s,Throwable e) { if (e != null) messages.add(String.valueOf(e.getMessage())); }
+    }
     static class Settings {
         static class Global {
             static String BOOT_COUNT;
@@ -1398,6 +1602,9 @@ public class DownloadTimeoutTest {
             if (json.equals("offerA") && test.equals("offer-size")) return payload.length - 1;
             return payload.length;
         }
-        String optString(String k,String d) {return d;}
+        String optString(String k,String d) {
+            String variant = System.getenv("OFFER_VARIANT");
+            return k.equals("variant") && variant != null ? variant : d;
+        }
     }
 }

@@ -2,7 +2,7 @@
 <PreferenceScreen android:title="@string/sec_ext_spoof_settings_title" settings:hierarchicalParentFragment="com.samsung.android.settings.extended.ExtendedSettingsFragment" settings:topLevelPreferenceKey="sec_ext_spoof_settings"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <SecPreference android:title="@string/sec_ext_kbhealth_title" android:key="sec_ext_kbhealth" android:summary="@string/sec_ext_kbhealth_checking" settings:controller="com.samsung.android.settings.extended.integrity.KeyboxHealthPreferenceController" />
-    <SecPreference android:title="@string/sec_ext_kbhealth_warning_title" android:key="sec_ext_kbhealth_warning" android:selectable="false" />
+    <SecPreference android:title="@string/sec_ext_kbhealth_warning_title" android:key="sec_ext_kbhealth_warning" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreferenceScreen android:title="@string/sec_ext_hma_title" android:key="sec_ext_hma" android:fragment="com.samsung.android.settings.extended.hma.HideMyApplistFragment" settings:controller="com.samsung.android.settings.extended.hma.HideMyApplistPreferenceController" />
     <SecSwitchPreferenceScreen android:title="@string/sec_ext_hide_dev_title" android:key="sec_ext_hide_dev" android:fragment="com.samsung.android.settings.extended.spoof.HideDeveloperStatusFragment" settings:controller="com.samsung.android.settings.extended.spoof.HideDeveloperStatusPreferenceController" />

@@ -54,15 +54,15 @@
         }
     .end annotation
 
-    .line 1376
+    .line 1393
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1377
+    .line 1394
     iput-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->mFor:Ljava/util/List;
 
-    .line 1378
+    .line 1395
     return-void
 .end method
 
@@ -71,7 +71,7 @@
 .method public run()V
     .registers 5
 
-    .line 1383
+    .line 1400
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -101,13 +101,13 @@
 
     goto :goto_80
 
-    .line 1384
+    .line 1401
     :cond_1b
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1385
+    .line 1402
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmItems(Lcom/android/systemui/recents/slim/SlimPanel;)Ljava/util/List;
@@ -130,7 +130,7 @@
 
     move-result v1
 
-    .line 1386
+    .line 1403
     :goto_36
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -166,7 +166,7 @@
 
     goto :goto_36
 
-    .line 1387
+    .line 1404
     :cond_59
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -178,7 +178,7 @@
 
     invoke-static {v1, v0, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mrequestThumbnails(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/List;I)V
 
-    .line 1388
+    .line 1405
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmBuilt(Lcom/android/systemui/recents/slim/SlimPanel;)I
@@ -207,25 +207,25 @@
     :try_end_7f
     .catchall {:try_start_0 .. :try_end_7f} :catchall_81
 
-    .line 1391
+    .line 1408
     :cond_7f
     goto :goto_87
 
-    .line 1383
+    .line 1400
     :cond_80
     :goto_80
     return-void
 
-    .line 1389
+    .line 1406
     :catchall_81
     move-exception v0
 
-    .line 1390
+    .line 1407
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$BuildMore;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1392
+    .line 1409
     :goto_87
     return-void
 .end method

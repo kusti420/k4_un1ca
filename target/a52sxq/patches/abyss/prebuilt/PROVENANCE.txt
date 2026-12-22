@@ -68,3 +68,11 @@ Daemon SHA-256 ba33a178d93a563218e561b7d9ebc38add8db0e15d15b326794bd29605abd9a8.
 From ~/agents/hub/review/234/abyss/native run bash pair.sh 78d7157f69120fb40a75784ce01196ebeaafcea5 NEW_PREFIX.
 Rust 1.95.0, NDK 27.2.12479018 API 35, locked offline, staged .233
 libraries, standalone Binder substitution as above.
+
+USB DAC pull fix (abyssd only), on ROM branch fix/abyss-usb238.
+Native fix/usb-pull238@3f2198a494f50d27aa0e2e4ec71ab1a9aa5d5d44.
+Daemon SHA-256 65bf403f769f40accba717e900b49f3973341c1b0c3b16b8d3eefb01f4ad10fb.
+Recipe: ~/agents/abyss-usb238-scratch/recipe (copy of hub/review/234/abyss/native; only the stage path, its
+rom_commit daa4fd63 and the runtime APEX pin changed). It first rebuilt 78d7157 to the shipped ba33a178... exactly.
+ABYSS_REPO=~/agents/worktrees/abyss-usb238 RUN_TESTS=1 bash build.sh 3f2198a NEW_PREFIX, then again with
+RUN_TESTS= ; both outputs identical. Rust 1.95.0, NDK 27.2.12479018 API 35, locked offline.

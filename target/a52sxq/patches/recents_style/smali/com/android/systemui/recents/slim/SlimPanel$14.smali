@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 1085
+    .line 1102
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$14;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 3
 
-    .line 1089
+    .line 1106
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$14;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -54,19 +54,19 @@
     :try_end_5
     .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    .line 1092
+    .line 1109
     goto :goto_c
 
-    .line 1090
+    .line 1107
     :catchall_6
     move-exception v0
 
-    .line 1091
+    .line 1108
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$14;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 1093
+    .line 1110
     :goto_c
     return-void
 .end method

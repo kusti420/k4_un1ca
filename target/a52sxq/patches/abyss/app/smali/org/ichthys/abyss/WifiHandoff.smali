@@ -646,42 +646,63 @@
 
     invoke-direct {v13}, Ljava/util/ArrayList;-><init>()V
 
+    new-instance v14, Ljava/util/HashSet;
+
+    invoke-direct {v14}, Ljava/util/HashSet;-><init>()V
+
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v14
-
-    :goto_d9
-    invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v15
-
-    if-eqz v15, :cond_111
-
-    invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v15
 
-    check-cast v15, Landroid/net/wifi/WifiConfiguration;
+    :goto_de
+    invoke-interface {v15}, Ljava/util/Iterator;->hasNext()Z
 
-    iget v3, v15, Landroid/net/wifi/WifiConfiguration;->networkId:I
+    move-result v16
 
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    if-eqz v16, :cond_12a
 
-    move-result-object v3
+    invoke-interface {v15}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    move-result-object v16
 
-    invoke-static {v15}, Lorg/ichthys/abyss/WifiHandoff;->securityType(Landroid/net/wifi/WifiConfiguration;)I
+    move-object/from16 v3, v16
 
-    move-result v3
+    check-cast v3, Landroid/net/wifi/WifiConfiguration;
 
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move/from16 v20, v9
 
-    move-result-object v3
+    iget-boolean v9, v3, Landroid/net/wifi/WifiConfiguration;->allowAutojoin:Z
 
-    invoke-interface {v12, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    if-nez v9, :cond_fb
 
-    invoke-virtual {v15}, Landroid/net/wifi/WifiConfiguration;->getNetworkSelectionStatus()Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;
+    iget v9, v3, Landroid/net/wifi/WifiConfiguration;->networkId:I
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    invoke-virtual {v14, v9}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    :cond_fb
+    iget v9, v3, Landroid/net/wifi/WifiConfiguration;->networkId:I
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    invoke-interface {v0, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-static {v3}, Lorg/ichthys/abyss/WifiHandoff;->securityType(Landroid/net/wifi/WifiConfiguration;)I
+
+    move-result v9
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    invoke-interface {v12, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v3}, Landroid/net/wifi/WifiConfiguration;->getNetworkSelectionStatus()Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;
 
     move-result-object v3
 
@@ -689,29 +710,33 @@
 
     move-result v3
 
-    const/16 v15, 0xd
+    const/16 v9, 0xd
 
-    if-eq v3, v15, :cond_107
+    if-eq v3, v9, :cond_11e
 
-    move v3, v9
+    move/from16 v3, v20
 
-    goto :goto_108
+    goto :goto_11f
 
-    :cond_107
+    :cond_11e
     move v3, v10
 
-    :goto_108
+    :goto_11f
     invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v3
 
     invoke-interface {v13, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
+    move/from16 v9, v20
+
     const/4 v3, 0x0
 
-    goto :goto_d9
+    goto :goto_de
 
-    :cond_111
+    :cond_12a
+    move/from16 v20, v9
+
     invoke-static {v4, v0, v12, v13}, Lorg/ichthys/abyss/WifiSecurity;->merge(Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ljava/util/List;
 
     move-result-object v0
@@ -724,92 +749,109 @@
 
     move-result-object v0
 
-    :goto_11e
+    :cond_139
+    :goto_139
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v12
+    move-result v9
 
-    if-eqz v12, :cond_13a
+    if-eqz v9, :cond_165
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
+    move-result-object v9
+
+    check-cast v9, Lorg/ichthys/abyss/WifiSecurity$Merge;
+
+    iget-object v12, v9, Lorg/ichthys/abyss/WifiSecurity$Merge;->first:Ljava/lang/Object;
+
+    check-cast v12, Landroid/net/wifi/WifiConfiguration;
+
+    iget v12, v12, Landroid/net/wifi/WifiConfiguration;->networkId:I
+
+    if-ne v12, v11, :cond_151
+
+    invoke-interface {v3, v10, v9}, Ljava/util/List;->add(ILjava/lang/Object;)V
+
+    goto :goto_139
+
+    :cond_151
+    iget-object v12, v9, Lorg/ichthys/abyss/WifiSecurity$Merge;->first:Ljava/lang/Object;
+
+    check-cast v12, Landroid/net/wifi/WifiConfiguration;
+
+    iget v12, v12, Landroid/net/wifi/WifiConfiguration;->networkId:I
+
+    invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
     move-result-object v12
 
-    check-cast v12, Lorg/ichthys/abyss/WifiSecurity$Merge;
+    invoke-virtual {v14, v12}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
-    iget-object v13, v12, Lorg/ichthys/abyss/WifiSecurity$Merge;->first:Ljava/lang/Object;
+    move-result v12
 
-    check-cast v13, Landroid/net/wifi/WifiConfiguration;
+    if-nez v12, :cond_139
 
-    iget v13, v13, Landroid/net/wifi/WifiConfiguration;->networkId:I
+    invoke-interface {v3, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    if-ne v13, v11, :cond_136
+    goto :goto_139
 
-    invoke-interface {v3, v10, v12}, Ljava/util/List;->add(ILjava/lang/Object;)V
+    :cond_165
+    new-instance v9, Lorg/json/JSONArray;
 
-    goto :goto_11e
-
-    :cond_136
-    invoke-interface {v3, v12}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_11e
-
-    :cond_13a
-    new-instance v12, Lorg/json/JSONArray;
-
-    invoke-direct {v12}, Lorg/json/JSONArray;-><init>()V
+    invoke-direct {v9}, Lorg/json/JSONArray;-><init>()V
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    move v13, v10
+    move v12, v10
 
     const/16 v19, 0x0
 
-    :goto_146
+    :goto_171
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3a0
+    if-eqz v0, :cond_3ca
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
-    move-object v14, v0
+    move-object v13, v0
 
-    check-cast v14, Lorg/ichthys/abyss/WifiSecurity$Merge;
+    check-cast v13, Lorg/ichthys/abyss/WifiSecurity$Merge;
 
-    invoke-virtual {v12}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {v9}, Lorg/json/JSONArray;->length()I
 
     move-result v0
 
-    const/16 v15, 0x20
+    const/16 v14, 0x20
 
-    if-lt v0, v15, :cond_15d
+    if-lt v0, v14, :cond_188
 
-    goto/16 :goto_3a0
+    goto/16 :goto_3ca
 
-    :cond_15d
-    iget-object v0, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->first:Ljava/lang/Object;
+    :cond_188
+    iget-object v0, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->first:Ljava/lang/Object;
 
-    move-object v10, v0
+    move-object v15, v0
 
-    check-cast v10, Landroid/net/wifi/WifiConfiguration;
+    check-cast v15, Landroid/net/wifi/WifiConfiguration;
 
-    iget-object v0, v10, Landroid/net/wifi/WifiConfiguration;->SSID:Ljava/lang/String;
+    iget-object v0, v15, Landroid/net/wifi/WifiConfiguration;->SSID:Ljava/lang/String;
 
     invoke-static {v0}, Lorg/ichthys/abyss/WifiHandoff;->ssidBytes(Ljava/lang/String;)[B
 
     move-result-object v0
 
-    invoke-static {v14, v0}, Lorg/ichthys/abyss/WifiHandoff;->networkHeader(Lorg/ichthys/abyss/WifiSecurity$Merge;[B)Lorg/json/JSONObject;
+    invoke-static {v13, v0}, Lorg/ichthys/abyss/WifiHandoff;->networkHeader(Lorg/ichthys/abyss/WifiSecurity$Merge;[B)Lorg/json/JSONObject;
 
-    move-result-object v15
+    move-result-object v10
 
-    if-nez v15, :cond_175
+    if-nez v10, :cond_1a0
 
     const-string v0, "wifi hand-over: skipped network with invalid SSID or unreadable SAE restrictions"
 
@@ -817,20 +859,18 @@
 
     const/4 v10, 0x0
 
-    goto :goto_146
+    goto :goto_171
 
-    :cond_175
-    move/from16 v21, v9
+    :cond_1a0
+    const-string v14, "ssid_hex"
 
-    const-string v9, "ssid_hex"
-
-    invoke-virtual {v15, v9}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v10, v14}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v8
 
     move-object/from16 v23, v3
 
-    iget-object v3, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
+    iget-object v3, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
 
     move/from16 v24, v11
 
@@ -842,7 +882,7 @@
 
     move/from16 v25, v3
 
-    iget-object v3, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    iget-object v3, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     invoke-interface {v3, v11}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -850,87 +890,87 @@
 
     check-cast v3, Landroid/net/wifi/WifiConfiguration;
 
-    if-eqz v3, :cond_19c
+    if-eqz v3, :cond_1c5
 
     iget-object v11, v3, Landroid/net/wifi/WifiConfiguration;->preSharedKey:Ljava/lang/String;
 
-    if-eqz v11, :cond_19c
+    if-eqz v11, :cond_1c5
 
     iget-object v3, v3, Landroid/net/wifi/WifiConfiguration;->preSharedKey:Ljava/lang/String;
 
-    goto :goto_19e
+    goto :goto_1c7
 
-    :cond_19c
-    iget-object v3, v10, Landroid/net/wifi/WifiConfiguration;->preSharedKey:Ljava/lang/String;
+    :cond_1c5
+    iget-object v3, v15, Landroid/net/wifi/WifiConfiguration;->preSharedKey:Ljava/lang/String;
 
-    :goto_19e
+    :goto_1c7
     const-string v11, "pmk"
 
-    if-eqz v3, :cond_1ff
+    if-eqz v3, :cond_228
 
-    move-object/from16 v26, v12
+    move-object/from16 v26, v14
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
-    move-result v12
+    move-result v14
 
     move-object/from16 v27, v2
 
     const/4 v2, 0x2
 
-    if-le v12, v2, :cond_203
+    if-le v14, v2, :cond_22c
 
-    const-string v12, "\""
+    const-string v14, "\""
 
-    invoke-virtual {v3, v12}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-virtual {v3, v14}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v22
 
-    if-eqz v22, :cond_203
+    if-eqz v22, :cond_22c
 
-    invoke-virtual {v3, v12}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-virtual {v3, v14}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result v12
+    move-result v14
 
-    if-eqz v12, :cond_203
+    if-eqz v14, :cond_22c
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
-    move-result v12
+    move-result v14
 
-    add-int/lit8 v12, v12, -0x1
+    add-int/lit8 v14, v14, -0x1
 
-    move/from16 v2, v21
+    move/from16 v2, v20
 
-    invoke-virtual {v3, v2, v12}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {v3, v2, v14}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v3
 
     const-string v2, "passphrase"
 
-    invoke-virtual {v15, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    if-eqz v25, :cond_216
+    if-eqz v25, :cond_23f
 
     const/16 v2, 0x8
 
-    if-ge v13, v2, :cond_216
+    if-ge v12, v2, :cond_23f
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
-    move-result v12
+    move-result v14
 
-    if-lt v12, v2, :cond_216
+    if-lt v14, v2, :cond_23f
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    const/16 v12, 0x3f
+    const/16 v14, 0x3f
 
-    if-gt v2, v12, :cond_216
+    if-gt v2, v14, :cond_23f
 
-    :try_start_1e0
+    :try_start_209
     sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
@@ -939,9 +979,9 @@
 
     const/16 v3, 0x1000
 
-    const/16 v12, 0x20
+    const/16 v14, 0x20
 
-    invoke-static {v2, v0, v3, v12}, Lorg/ichthys/abyss/WifiHandoff;->pbkdf2Sha1([B[BII)[B
+    invoke-static {v2, v0, v3, v14}, Lorg/ichthys/abyss/WifiHandoff;->pbkdf2Sha1([B[BII)[B
 
     move-result-object v0
 
@@ -949,31 +989,31 @@
 
     move-result-object v0
 
-    invoke-virtual {v15, v11, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_1f5
-    .catch Ljava/security/GeneralSecurityException; {:try_start_1e0 .. :try_end_1f5} :catch_1f8
-    .catch Ljava/lang/RuntimeException; {:try_start_1e0 .. :try_end_1f5} :catch_1f8
+    invoke-virtual {v10, v11, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_21e
+    .catch Ljava/security/GeneralSecurityException; {:try_start_209 .. :try_end_21e} :catch_221
+    .catch Ljava/lang/RuntimeException; {:try_start_209 .. :try_end_21e} :catch_221
 
-    add-int/lit8 v13, v13, 0x1
+    add-int/lit8 v12, v12, 0x1
 
-    goto :goto_216
+    goto :goto_23f
 
-    :catch_1f8
+    :catch_221
     move-exception v0
 
     const-string v2, "wifi hand-over: PMK"
 
     invoke-static {v5, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    goto :goto_216
+    goto :goto_23f
 
-    :cond_1ff
+    :cond_228
     move-object/from16 v27, v2
 
-    move-object/from16 v26, v12
+    move-object/from16 v26, v14
 
-    :cond_203
-    if-eqz v3, :cond_216
+    :cond_22c
+    if-eqz v3, :cond_23f
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
@@ -981,7 +1021,7 @@
 
     const/16 v2, 0x40
 
-    if-ne v0, v2, :cond_216
+    if-ne v0, v2, :cond_23f
 
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -989,13 +1029,13 @@
 
     move-result-object v0
 
-    invoke-virtual {v15, v11, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v11, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :cond_216
-    :goto_216
-    move v0, v13
+    :cond_23f
+    :goto_23f
+    move v0, v12
 
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    iget-object v2, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     const-string v3, "eap_suiteb"
 
@@ -1005,9 +1045,9 @@
 
     check-cast v2, Landroid/net/wifi/WifiConfiguration;
 
-    if-nez v2, :cond_22d
+    if-nez v2, :cond_256
 
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    iget-object v2, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     const-string v11, "eap_wpa3"
 
@@ -1017,12 +1057,12 @@
 
     check-cast v2, Landroid/net/wifi/WifiConfiguration;
 
-    :cond_22d
+    :cond_256
     const-string v11, "eap"
 
-    if-nez v2, :cond_239
+    if-nez v2, :cond_262
 
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    iget-object v2, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     invoke-interface {v2, v11}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1030,12 +1070,12 @@
 
     check-cast v2, Landroid/net/wifi/WifiConfiguration;
 
-    :cond_239
-    if-eqz v2, :cond_270
+    :cond_262
+    if-eqz v2, :cond_299
 
     iget-object v12, v2, Landroid/net/wifi/WifiConfiguration;->enterpriseConfig:Landroid/net/wifi/WifiEnterpriseConfig;
 
-    if-eqz v12, :cond_270
+    if-eqz v12, :cond_299
 
     iget-object v12, v2, Landroid/net/wifi/WifiConfiguration;->enterpriseConfig:Landroid/net/wifi/WifiEnterpriseConfig;
 
@@ -1043,7 +1083,7 @@
 
     move-result-object v12
 
-    invoke-virtual {v15, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     new-instance v11, Lorg/json/JSONArray;
 
@@ -1051,19 +1091,19 @@
 
     iget-object v12, v2, Landroid/net/wifi/WifiConfiguration;->allowedKeyManagement:Ljava/util/BitSet;
 
-    const/16 v13, 0xf
+    const/16 v14, 0xf
 
-    invoke-virtual {v12, v13}, Ljava/util/BitSet;->get(I)Z
+    invoke-virtual {v12, v14}, Ljava/util/BitSet;->get(I)Z
 
     move-result v12
 
-    if-eqz v12, :cond_25c
+    if-eqz v12, :cond_285
 
     const-string v12, "sha256"
 
     invoke-virtual {v11, v12}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    :cond_25c
+    :cond_285
     iget-object v2, v2, Landroid/net/wifi/WifiConfiguration;->allowedKeyManagement:Ljava/util/BitSet;
 
     const/16 v12, 0x10
@@ -1072,19 +1112,19 @@
 
     move-result v2
 
-    if-eqz v2, :cond_26b
+    if-eqz v2, :cond_294
 
     const-string v2, "sha384"
 
     invoke-virtual {v11, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    :cond_26b
+    :cond_294
     const-string v2, "fils"
 
-    invoke-virtual {v15, v2, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v2, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :cond_270
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    :cond_299
+    iget-object v2, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1092,7 +1132,7 @@
 
     check-cast v2, Landroid/net/wifi/WifiConfiguration;
 
-    if-eqz v2, :cond_2a1
+    if-eqz v2, :cond_2ca
 
     new-instance v3, Lorg/json/JSONArray;
 
@@ -1106,13 +1146,13 @@
 
     move-result v11
 
-    if-eqz v11, :cond_28d
+    if-eqz v11, :cond_2b6
 
     const-string v11, "rsa"
 
     invoke-virtual {v3, v11}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    :cond_28d
+    :cond_2b6
     iget-object v2, v2, Landroid/net/wifi/WifiConfiguration;->allowedSuiteBCiphers:Ljava/util/BitSet;
 
     const/4 v11, 0x0
@@ -1121,26 +1161,26 @@
 
     move-result v2
 
-    if-eqz v2, :cond_29b
+    if-eqz v2, :cond_2c4
 
     const-string v2, "ecdsa"
 
     invoke-virtual {v3, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    :cond_29b
+    :cond_2c4
     const-string v2, "suiteb"
 
-    invoke-virtual {v15, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    goto :goto_2a3
+    goto :goto_2cc
 
-    :cond_2a1
+    :cond_2ca
     const/4 v11, 0x0
 
     const/4 v12, 0x1
 
-    :goto_2a3
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
+    :goto_2cc
+    iget-object v2, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->byType:Ljava/util/Map;
 
     const-string v3, "dpp"
 
@@ -1148,27 +1188,27 @@
 
     move-result v2
 
-    if-eqz v2, :cond_2df
+    if-eqz v2, :cond_308
 
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
 
-    new-instance v13, Ljava/lang/String;
+    new-instance v14, Ljava/lang/String;
 
-    invoke-virtual {v10}, Landroid/net/wifi/WifiConfiguration;->getDppConnector()[B
+    invoke-virtual {v15}, Landroid/net/wifi/WifiConfiguration;->getDppConnector()[B
 
     move-result-object v11
 
     sget-object v12, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
-    invoke-direct {v13, v11, v12}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+    invoke-direct {v14, v11, v12}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
     const-string v11, "connector"
 
-    invoke-virtual {v2, v11, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v2, v11, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    invoke-virtual {v10}, Landroid/net/wifi/WifiConfiguration;->getDppCSignKey()[B
+    invoke-virtual {v15}, Landroid/net/wifi/WifiConfiguration;->getDppCSignKey()[B
 
     move-result-object v11
 
@@ -1180,7 +1220,7 @@
 
     invoke-virtual {v2, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    invoke-virtual {v10}, Landroid/net/wifi/WifiConfiguration;->getDppNetAccessKey()[B
+    invoke-virtual {v15}, Landroid/net/wifi/WifiConfiguration;->getDppNetAccessKey()[B
 
     move-result-object v11
 
@@ -1192,72 +1232,76 @@
 
     invoke-virtual {v2, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    invoke-virtual {v15, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v3, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :cond_2df
-    invoke-static {v10, v15}, Lorg/ichthys/abyss/WifiHandoff;->addStaticIp(Landroid/net/wifi/WifiConfiguration;Lorg/json/JSONObject;)Z
-
-    move-result v13
-
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
-
-    const-string v3, "open"
-
-    invoke-interface {v2, v3}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    :cond_308
+    invoke-static {v15, v10}, Lorg/ichthys/abyss/WifiHandoff;->addStaticIp(Landroid/net/wifi/WifiConfiguration;Lorg/json/JSONObject;)Z
 
     move-result v2
 
-    if-nez v2, :cond_2fa
+    iget-object v3, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
 
-    iget-object v2, v14, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
+    const-string v11, "open"
 
-    const-string v3, "owe"
+    invoke-interface {v3, v11}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
-    invoke-interface {v2, v3}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    move-result v3
 
-    move-result v2
+    if-nez v3, :cond_323
 
-    if-eqz v2, :cond_2f8
+    iget-object v3, v13, Lorg/ichthys/abyss/WifiSecurity$Merge;->on:Ljava/util/List;
 
-    goto :goto_2fa
+    const-string v11, "owe"
 
-    :cond_2f8
+    invoke-interface {v3, v11}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_321
+
+    goto :goto_323
+
+    :cond_321
     const/4 v12, 0x0
 
-    goto :goto_2fb
+    goto :goto_324
 
-    :cond_2fa
-    :goto_2fa
+    :cond_323
+    :goto_323
     const/4 v12, 0x1
 
-    :goto_2fb
-    invoke-virtual {v10}, Landroid/net/wifi/WifiConfiguration;->getNetworkSelectionStatus()Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;
+    :goto_324
+    invoke-virtual {v15}, Landroid/net/wifi/WifiConfiguration;->getNetworkSelectionStatus()Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;
 
-    move-result-object v2
+    move-result-object v3
 
-    iget v11, v10, Landroid/net/wifi/WifiConfiguration;->macRandomizationSetting:I
+    iget v11, v15, Landroid/net/wifi/WifiConfiguration;->macRandomizationSetting:I
 
-    invoke-virtual {v2}, Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;->hasEverConnected()Z
+    invoke-virtual {v3}, Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;->hasEverConnected()Z
 
     move-result v14
 
-    invoke-static {v2}, Lorg/ichthys/abyss/WifiHandoff;->neverCaptive(Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;)Z
+    invoke-static {v3}, Lorg/ichthys/abyss/WifiHandoff;->neverCaptive(Landroid/net/wifi/WifiConfiguration$NetworkSelectionStatus;)Z
 
-    move-result v2
+    move-result v3
 
     const/16 v16, 0x1
 
+    move-object v13, v15
+
+    move v15, v3
+
+    move-object v3, v13
+
+    move v13, v2
+
     move-object/from16 v20, v5
 
-    move-object v5, v15
+    move/from16 v2, v24
 
-    move-object/from16 v3, v26
+    move-object/from16 v5, v26
 
     const/16 v21, 0x1
-
-    move v15, v2
-
-    move/from16 v2, v24
 
     const/16 v24, 0x0
 
@@ -1267,7 +1311,7 @@
 
     const-string v12, "mac_policy"
 
-    invoke-virtual {v5, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     const-string v12, "factory"
 
@@ -1277,9 +1321,9 @@
 
     const-string v12, "mac"
 
-    if-nez v11, :cond_335
+    if-nez v11, :cond_360
 
-    invoke-virtual {v10}, Landroid/net/wifi/WifiConfiguration;->getRandomizedMacAddress()Landroid/net/MacAddress;
+    invoke-virtual {v3}, Landroid/net/wifi/WifiConfiguration;->getRandomizedMacAddress()Landroid/net/MacAddress;
 
     move-result-object v11
 
@@ -1287,14 +1331,14 @@
 
     move-result-object v11
 
-    invoke-virtual {v5, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v12, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :cond_335
+    :cond_360
     const-string v11, "last_connected_ms"
 
-    iget-wide v13, v10, Landroid/net/wifi/WifiConfiguration;->lastConnected:J
+    iget-wide v13, v3, Landroid/net/wifi/WifiConfiguration;->lastConnected:J
 
-    invoke-virtual {v5, v11, v13, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+    invoke-virtual {v10, v11, v13, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
     invoke-interface {v6, v8}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1306,83 +1350,81 @@
 
     const-string v14, "bssid"
 
-    if-eqz v11, :cond_359
+    if-eqz v11, :cond_384
 
     iget-object v15, v11, Landroid/net/wifi/ScanResult;->BSSID:Ljava/lang/String;
 
-    invoke-virtual {v5, v14, v15}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v10, v14, v15}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     iget v15, v11, Landroid/net/wifi/ScanResult;->frequency:I
 
-    invoke-virtual {v5, v13, v15}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+    invoke-virtual {v10, v13, v15}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
     const-string v15, "rssi"
 
     iget v11, v11, Landroid/net/wifi/ScanResult;->level:I
 
-    invoke-virtual {v5, v15, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+    invoke-virtual {v10, v15, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    :cond_359
-    invoke-virtual {v3, v5}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    :cond_384
+    invoke-virtual {v9, v10}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    iget v5, v10, Landroid/net/wifi/WifiConfiguration;->networkId:I
+    iget v3, v3, Landroid/net/wifi/WifiConfiguration;->networkId:I
 
-    if-ne v5, v2, :cond_390
+    if-ne v3, v2, :cond_3bb
 
-    if-eqz v18, :cond_390
+    if-eqz v18, :cond_3bb
 
-    new-instance v5, Lorg/json/JSONObject;
+    new-instance v3, Lorg/json/JSONObject;
 
-    invoke-direct {v5}, Lorg/json/JSONObject;-><init>()V
+    invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
 
-    invoke-virtual {v5, v9, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getBSSID()Ljava/lang/String;
-
-    move-result-object v8
-
-    if-eqz v8, :cond_377
+    invoke-virtual {v3, v5, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getBSSID()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v5
 
-    invoke-virtual {v5, v14, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    if-eqz v5, :cond_3a2
 
-    :cond_377
+    invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getBSSID()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v3, v14, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_3a2
     invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getFrequency()I
 
-    move-result v8
+    move-result v5
 
-    invoke-virtual {v5, v13, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
-
-    invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getMacAddress()Ljava/lang/String;
-
-    move-result-object v8
-
-    if-eqz v8, :cond_38b
+    invoke-virtual {v3, v13, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
     invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getMacAddress()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v5
 
-    invoke-virtual {v5, v12, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    if-eqz v5, :cond_3b6
 
-    :cond_38b
-    invoke-static {v1, v5}, Lorg/ichthys/abyss/WifiHandoff;->addLink(Landroid/content/Context;Lorg/json/JSONObject;)V
+    invoke-virtual/range {v18 .. v18}, Landroid/net/wifi/WifiInfo;->getMacAddress()Ljava/lang/String;
 
-    move-object/from16 v19, v5
+    move-result-object v5
 
-    :cond_390
-    move v13, v0
+    invoke-virtual {v3, v12, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    :cond_3b6
+    invoke-static {v1, v3}, Lorg/ichthys/abyss/WifiHandoff;->addLink(Landroid/content/Context;Lorg/json/JSONObject;)V
+
+    move-object/from16 v19, v3
+
+    :cond_3bb
+    move v12, v0
 
     move v11, v2
 
-    move-object v12, v3
-
     move-object/from16 v5, v20
 
-    move/from16 v9, v21
+    move/from16 v20, v21
 
     move-object/from16 v3, v23
 
@@ -1392,17 +1434,15 @@
 
     const/4 v8, 0x2
 
-    goto/16 :goto_146
+    goto/16 :goto_171
 
-    :cond_3a0
-    :goto_3a0
+    :cond_3ca
+    :goto_3ca
     move-object/from16 v27, v2
-
-    move-object v3, v12
 
     const-string v0, "networks"
 
-    invoke-virtual {v7, v0, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-virtual {v7, v0, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     const-string v0, "passpoint_profiles"
 
@@ -1414,14 +1454,14 @@
 
     invoke-virtual {v7, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    if-eqz v19, :cond_3b6
+    if-eqz v19, :cond_3df
 
-    goto :goto_3b8
+    goto :goto_3e1
 
-    :cond_3b6
+    :cond_3df
     sget-object v19, Lorg/json/JSONObject;->NULL:Ljava/lang/Object;
 
-    :goto_3b8
+    :goto_3e1
     move-object/from16 v0, v19
 
     const-string v1, "current"

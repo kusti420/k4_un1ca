@@ -71,7 +71,7 @@
         }
     .end annotation
 
-    .line 1603
+    .line 1620
     iput p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$owner:I
 
     iput p3, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$generation:I
@@ -94,7 +94,7 @@
 .method private accept(Lcom/android/systemui/recents/slim/SlimPanel$Pending;)V
     .registers 8
 
-    .line 1623
+    .line 1640
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$owner:I
@@ -139,7 +139,7 @@
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
-    .line 1624
+    .line 1641
     invoke-static {v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mhiddenApps(Lcom/android/systemui/recents/slim/SlimPanel;)Ljava/util/Set;
 
     move-result-object v1
@@ -152,13 +152,13 @@
 
     goto/16 :goto_b9
 
-    .line 1627
+    .line 1644
     :cond_38
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 1628
+    .line 1645
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$survivors:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -188,13 +188,13 @@
 
     goto :goto_43
 
-    .line 1629
+    .line 1646
     :cond_59
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1630
+    .line 1647
     iget-object v2, p1, Lcom/android/systemui/recents/slim/SlimPanel$Pending;->result:Lcom/android/systemui/recents/slim/SlimTasks$Result;
 
     iget-object v2, v2, Lcom/android/systemui/recents/slim/SlimTasks$Result;->items:Ljava/util/List;
@@ -216,7 +216,7 @@
 
     check-cast v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
-    .line 1631
+    .line 1648
     iget v4, v3, Lcom/android/systemui/recents/slim/SlimTasks$Item;->persistentId:I
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -243,15 +243,15 @@
 
     if-eqz v4, :cond_8f
 
-    .line 1632
+    .line 1649
     :cond_8c
     invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1634
+    .line 1651
     :cond_8f
     goto :goto_66
 
-    .line 1635
+    .line 1652
     :cond_90
     invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
 
@@ -273,7 +273,7 @@
 
     goto :goto_b8
 
-    .line 1636
+    .line 1653
     :cond_a3
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -281,12 +281,12 @@
 
     invoke-static {v0, v2, v3}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmLastLabelVersion(Lcom/android/systemui/recents/slim/SlimPanel;J)V
 
-    .line 1637
+    .line 1654
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1, v1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmLast(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/List;)V
 
-    .line 1638
+    .line 1655
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$generation:I
@@ -295,15 +295,15 @@
 
     invoke-static {p1, v1, v0, v2}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mpopulate(Lcom/android/systemui/recents/slim/SlimPanel;Ljava/util/List;IZ)V
 
-    .line 1639
+    .line 1656
     return-void
 
-    .line 1635
+    .line 1652
     :cond_b8
     :goto_b8
     return-void
 
-    .line 1624
+    .line 1641
     :cond_b9
     :goto_b9
     return-void
@@ -312,7 +312,7 @@
 .method private request()V
     .registers 5
 
-    .line 1611
+    .line 1628
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -362,13 +362,13 @@
 
     goto :goto_4b
 
-    .line 1613
+    .line 1630
     :cond_2f
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mrefreshFavorites(Lcom/android/systemui/recents/slim/SlimPanel;)Z
 
-    .line 1614
+    .line 1631
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->val$owner:I
 
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimTasks;->currentUser()I
@@ -379,7 +379,7 @@
 
     return-void
 
-    .line 1615
+    .line 1632
     :cond_3d
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -387,7 +387,7 @@
 
     move-result-object v0
 
-    .line 1616
+    .line 1633
     new-instance v1, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh$$ExternalSyntheticLambda0;
 
     invoke-direct {v1, p0, v0}, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;Lcom/android/systemui/recents/slim/SlimPanel$Pending;)V
@@ -396,26 +396,26 @@
     :try_end_4a
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_4a} :catch_4c
 
-    .line 1619
+    .line 1636
     goto :goto_54
 
-    .line 1612
+    .line 1629
     :cond_4b
     :goto_4b
     return-void
 
-    .line 1617
+    .line 1634
     :catch_4c
     move-exception v0
 
-    .line 1618
+    .line 1635
     const-string v1, "SlimRecents"
 
     const-string v2, "Cannot refresh protected tasks"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1620
+    .line 1637
     :goto_54
     return-void
 .end method
@@ -425,7 +425,7 @@
 .method synthetic lambda$request$0$com-android-systemui-recents-slim-SlimPanel$1Refresh(Lcom/android/systemui/recents/slim/SlimPanel$Pending;)V
     .registers 2
 
-    .line 1616
+    .line 1633
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->accept(Lcom/android/systemui/recents/slim/SlimPanel$Pending;)V
 
     return-void
@@ -434,7 +434,7 @@
 .method public run()V
     .registers 3
 
-    .line 1606
+    .line 1623
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$1Refresh;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -447,6 +447,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1607
+    .line 1624
     return-void
 .end method

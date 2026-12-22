@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 137
+    .line 138
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$2;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Landroid/app/TaskStackListener;-><init>()V
@@ -43,7 +43,7 @@
 .method synthetic lambda$onTaskProfileLocked$0$com-android-systemui-recents-slim-SlimPanel$2(I)V
     .registers 3
 
-    .line 140
+    .line 141
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$2;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {v0, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mprofileLocked(Lcom/android/systemui/recents/slim/SlimPanel;I)V
@@ -54,7 +54,7 @@
 .method public onTaskProfileLocked(Landroid/app/ActivityManager$RunningTaskInfo;I)V
     .registers 4
 
-    .line 140
+    .line 141
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$2;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -67,6 +67,6 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 141
+    .line 142
     return-void
 .end method

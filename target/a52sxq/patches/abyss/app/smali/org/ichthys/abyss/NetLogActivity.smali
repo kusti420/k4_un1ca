@@ -162,7 +162,7 @@
 
     if-nez v0, :cond_11
 
-    const v0, 0x7f04011a
+    const v0, 0x7f04011b
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -195,7 +195,7 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const v1, 0x7f040109
+    const v1, 0x7f04010a
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
 
@@ -205,7 +205,7 @@
 
     invoke-direct {v1, p0}, Lorg/ichthys/abyss/NetLogActivity$$ExternalSyntheticLambda0;-><init>(Lorg/ichthys/abyss/NetLogActivity;)V
 
-    const p0, 0x7f04010a
+    const p0, 0x7f04010b
 
     invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -340,7 +340,7 @@
 
     move-result-object p2
 
-    const v0, 0x7f040108
+    const v0, 0x7f040109
 
     invoke-virtual {p0, v0, p2}, Lorg/ichthys/abyss/NetLogActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -358,7 +358,7 @@
 .method private synthetic lambda$share$2(Ljava/lang/Exception;)V
     .registers 3
 
-    const v0, 0x7f04010d
+    const v0, 0x7f04010e
 
     filled-new-array {p1}, [Ljava/lang/Object;
 
@@ -404,12 +404,12 @@
 
     if-eqz v4, :cond_22
 
-    const v4, 0x7f040114
+    const v4, 0x7f040115
 
     goto :goto_25
 
     :cond_22
-    const v4, 0x7f040112
+    const v4, 0x7f040113
 
     :goto_25
     invoke-virtual {p0, v4}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
@@ -462,7 +462,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f040116
+    const v1, 0x7f040117
 
     invoke-virtual {p0, v1, v0}, Lorg/ichthys/abyss/NetLogActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -490,7 +490,7 @@
 
     if-nez v0, :cond_19
 
-    const v0, 0x7f04010c
+    const v0, 0x7f04010d
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -501,7 +501,7 @@
     return-void
 
     :cond_19
-    const v0, 0x7f040113
+    const v0, 0x7f040114
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -603,7 +603,7 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    const p1, 0x7f040118
+    const p1, 0x7f040119
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/NetLogActivity;->setTitle(I)V
 
@@ -641,7 +641,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const v3, 0x7f04010e
+    const v3, 0x7f04010f
 
     invoke-virtual {p0, v3}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -651,7 +651,7 @@
 
     move-result-object v3
 
-    const v4, 0x7f040106
+    const v4, 0x7f040107
 
     invoke-virtual {p0, v4, v3}, Lorg/ichthys/abyss/NetLogActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -667,7 +667,7 @@
 
     iput-object v2, p0, Lorg/ichthys/abyss/NetLogActivity;->toggle:Landroid/widget/Switch;
 
-    const v3, 0x7f040119
+    const v3, 0x7f04011a
 
     invoke-virtual {v2, v3}, Landroid/widget/Switch;->setText(I)V
 
@@ -723,7 +723,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const p1, 0x7f04010f
+    const p1, 0x7f040110
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -739,7 +739,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const p1, 0x7f040115
+    const p1, 0x7f040116
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 
@@ -755,7 +755,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const p1, 0x7f04010b
+    const p1, 0x7f04010c
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/NetLogActivity;->getString(I)Ljava/lang/String;
 

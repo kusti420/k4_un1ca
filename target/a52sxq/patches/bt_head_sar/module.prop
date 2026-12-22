@@ -1,0 +1,4 @@
+id=a52sxq_bt_head_sar
+name=Galaxy A52s 5G lower Bluetooth power at the ear
+author=kusti420
+description=Stock A528B lowers the Bluetooth transmit power while the earpiece is in use: its Bluetooth app listens to AudioService's receiver_sar broadcast and sends the vendor HCI command 0xFC2D {0x26, 1}, else {0x26, 0}. The S26 Ultra Bluetooth app is built without that listener, so nothing reacted. AudioDeviceBroker now also hands its earpiece state to BtHeadSar, which tells the Bluetooth app through BluetoothAdapter.setBtSarBackOff (present in the shipped APEX, unchanged) on its own thread: on every change while Bluetooth is on, and once each time Bluetooth comes on, also after its process restarted.

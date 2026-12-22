@@ -181,6 +181,8 @@ GPU_RC_TEXT="$(
     # Safe mode uses stock. Leave an untested selection pending for the
     # next normal boot, including when the persistent flag is absent.
     echo '    setprop sys.gpudrv.safemode ${persist.sys.safemode:-0}'
+    # Only init and a few platform domains may read the boot reason: hand it to gpudrv boot
+    echo '    setprop sys.gpudrv.why ${persist.sys.boot.reason:-none}'
     # Remember a requested reset even if the selector times out or cannot
     # persist the stock driver before early-boot evaluates the old choice.
     echo '    setprop sys.gpudrv.resetboot ${persist.sys.gpudrv.reset:-0}'
@@ -322,7 +324,7 @@ if ! grep -q -x -F "(type gpudrv)" "$PLAT_CIL"; then
     grep -q -x -F "(type vendor_firmware_file)" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil" || \
         ABORT "adreno_driver: type vendor_firmware_file not in vendor_sepolicy.cil, review sepolicy.cil"
     # secilc rejects a second typeattributeset for an attribute, so extend the existing ones
-    for a in "domain gpudrv" "file_type gpudrv_data_file gpudrv_incoming_file" \
+    for a in "domain gpudrv" "coredomain gpudrv" "file_type gpudrv_data_file gpudrv_incoming_file" \
         "data_file_type gpudrv_data_file gpudrv_incoming_file" "core_data_file_type gpudrv_data_file gpudrv_incoming_file" \
         "property_type gpudrv_prop gpudrv_reset_prop" "system_property_type gpudrv_prop gpudrv_reset_prop"; do
         n="${a%% *}"

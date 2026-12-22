@@ -117,7 +117,9 @@ class SlimPanel {
         Context getBounds(){return this;}
         int height(){return 1080;}
         void addView(View v,int p){}
+        <T> T getSystemService(Class<T> type){return type.cast(new android.app.KeyguardManager());}
     }
+    static class Root {}
     static class View {
         interface OnApplyWindowInsetsListener {WindowInsets onApplyWindowInsets(View v,WindowInsets i);}
         void setPadding(int l,int t,int r,int b){}
@@ -131,7 +133,7 @@ class SlimPanel {
         }
     }
     static class Insets {int left,right,top,bottom;}
-    static class Log {static void d(String tag,String msg){}}
+    static class Log {static void d(String tag,String msg){} static void w(String tag,String msg,Throwable t){throw new AssertionError(t);}}
     static class SlimIcons {
         static int revision;
         static String load(Context c,String pack,long version) {
@@ -158,6 +160,9 @@ class SlimPanel {
     int mSidebarUse=1,mSettingsUser=10,mSidebarScale=100,mGeneration=1,mSidebarNoLabels,mSidebarText,
         FOREGROUND,mSidebarBg,mSidebarSimultaneous=1,scrim;
     boolean mShowing=true,mSidebarAttached,mLeft;
+    Root mRoot=new Root();
+    final Context mApp=new Context();
+    java.lang.reflect.Method mDeviceLocked;
     String mSidebarContent="app",mIconPack="pack",TAG="Slim";
     SlimPanel mTheme=this;
     SlimSidebar mSidebar;
@@ -172,11 +177,79 @@ class SlimPanel {
         SlimTasks.user=10;
         SlimTasks.labels=new SlimLabelCache<>();
         SlimIcons.revision=1;
-        SlimPanel p=new SlimPanel();
+        SlimPanel p=fresh();
         p.addSidebar();
         p.mMain.next();
         p.mLoader.next();
         return p;
+    }
+    static SlimPanel fresh(){
+        SlimPanel p=new SlimPanel();
+        android.app.KeyguardManager.LOCKED.clear();
+        try { p.mDeviceLocked=android.app.KeyguardManager.class.getMethod("isDeviceLocked",int.class); }
+        catch(NoSuchMethodException e){throw new AssertionError(e);}
+        return p;
+    }
+    static void close(SlimPanel p){p.mShowing=false;p.mSidebar=null;p.mSidebarAttached=false;p.mGeneration++;}
+    /** Everything posted so far runs, the delayed attach included. */
+    static void drain(SlimPanel p){
+        while(!p.mMain.isEmpty()||!p.mLoader.isEmpty()){
+            if(!p.mMain.isEmpty())p.mMain.next(); else p.mLoader.next();
+        }
+    }
+    static boolean bound(SlimPanel p){return p.mSidebar!=null&&p.mSidebar.bound.equals(List.of("pack-1"));}
+    static SlimPanel waiting(int simultaneous){
+        SlimTasks.user=10;
+        SlimTasks.labels=new SlimLabelCache<>();
+        SlimIcons.revision=1;
+        SlimPanel p=fresh();
+        p.mSidebarSimultaneous=simultaneous;
+        p.addSidebar();
+        return p;
+    }
+    static void lifetime(){
+        // A list reload bumps the list generation. The sidebar of this open still comes and fills.
+        for(int simultaneous=0;simultaneous<2;simultaneous++){
+            SlimPanel p=waiting(simultaneous);
+            p.mGeneration++;
+            drain(p);
+            check(bound(p),"a list reload before the attach keeps the sidebar, simultaneous="+simultaneous);
+        }
+        SlimPanel p=open();
+        p.mGeneration++;
+        drain(p);
+        check(bound(p),"a list reload while the sidebar loads keeps its result");
+        p=waiting(0);
+        close(p);
+        drain(p);
+        check(p.mSidebar==null,"a closed panel gets no sidebar");
+        p=waiting(0);
+        close(p);
+        p.mShowing=true;
+        p.mRoot=new Root();
+        drain(p);
+        check(p.mSidebar==null,"a reopened panel does not take the old open's request");
+        p=waiting(0);
+        SlimTasks.user=0;
+        drain(p);
+        check(p.mSidebar==null,"a switched user gets no sidebar");
+        p=waiting(0);
+        android.app.KeyguardManager.LOCKED.add(10);
+        drain(p);
+        check(p.mSidebar==null,"a locked user gets no sidebar");
+        p=open();
+        SlimSidebar shown=p.mSidebar;
+        android.app.KeyguardManager.LOCKED.add(10);
+        drain(p);
+        check(shown.bound.isEmpty(),"a result for a locked user is rejected");
+        p=open();
+        android.app.KeyguardManager.LOCKED.add(11);
+        drain(p);
+        check(bound(p),"another profile's lock does not empty the sidebar");
+        p=open();
+        p.mDeviceLocked=null;
+        drain(p);
+        check(bound(p),"no lock check on this build: as before");
     }
     static void invalidate(SlimPanel p){
         SlimIcons.revision++;
@@ -205,12 +278,13 @@ class SlimPanel {
             SlimSidebar original=p.mSidebar;
             if(stale)invalidate(p);
             if(kind==0)SlimTasks.user=0;
-            if(kind==1)p.mGeneration++;
+            if(kind==1)close(p);
             if(kind==2)p.mSidebar=new SlimSidebar();
             p.mMain.next();
-            check(original.bound.isEmpty() && p.mSidebar.bound.isEmpty() && p.mLoader.isEmpty(),
+            check(original.bound.isEmpty() && (p.mSidebar==null || p.mSidebar.bound.isEmpty()) && p.mLoader.isEmpty(),
                     "obsolete owner, generation or view must not retry or bind");
         }
+        lifetime();
         p=open();
         p.mIconPack="new";
         p.mMain.next();
@@ -223,6 +297,7 @@ class SlimPanel {
 """
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp, "SlimPanel.java")
+    keyguard = Path(__file__).resolve().parents[1] / 'fake/android/app/KeyguardManager.java'
     path.write_text(harness.replace('FORGET', forget).replace('ATTACH', add))
-    subprocess.run(['javac', '-d', tmp, path, src / 'SlimLabelCache.java'], check=True)
+    subprocess.run(['javac', '-d', tmp, path, keyguard, src / 'SlimLabelCache.java'], check=True)
     subprocess.run(['java', '-cp', tmp, 'com.android.systemui.recents.slim.SlimPanel'], check=True)

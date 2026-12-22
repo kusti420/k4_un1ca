@@ -3,10 +3,12 @@
 # Compiles the split SELinux policy of the work dir the way init does at boot (secilc on plat + mapping + system_ext
 # + product + vendor + odm CIL), so a patch that adds a rule naming a missing type, duplicating a declaration or
 # breaking the syntax fails the build here instead of bootlooping the phone. init compiles with -N (neverallows are not
-# enforced), so this does too.
+# enforced), so a second compile checks them: a violating allow rule of ours fails the build unless it is listed with a
+# reason in sepolicy_neverallow.list. A third compile leaves out the types we put into attributes: a stock rule that
+# violates only with them is ours too. What stock violates by itself is only counted.
 #
 # secilc is not built by build_dependencies.sh: set SECILC, or it is looked up in PATH and in an AOSP out dir
-# (~/git/android/out/host/linux-x86/bin/secilc). Without it the check is skipped with a warning.
+# (~/git/android/out/host/linux-x86/bin/secilc). Without it the build fails, unless ALLOW_NO_SECILC=true.
 
 # shellcheck disable=SC1091
 
@@ -26,6 +28,8 @@ if [ -z "$SECILC" ] && [ -x "$HOME/.local/share/oneui9-tools/secilc" ]; then
     SECILC="$HOME/.local/share/oneui9-tools/secilc"
 fi
 if [ -z "$SECILC" ] || [ ! -x "$SECILC" ]; then
+    [[ "${ALLOW_NO_SECILC:-false}" == "true" ]] || \
+        { LOGE "secilc not found (set SECILC, or ALLOW_NO_SECILC=true to build with an unchecked SELinux policy)"; exit 1; }
     LOGW "secilc not found (set SECILC), the SELinux policy is not checked"
     exit 0
 fi
@@ -61,11 +65,28 @@ done
 
 OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
+# -vvv: without it secilc prints only the first few rules of each violated neverallow
+"$SECILC" -v -v -v -m -M true -G -c 30 "${ARGS[@]}" -o "$OUT/never" -f /dev/null > "$OUT/never.log" 2>&1 &
+NEVER_PID=$!
+NEVER="$SRC_DIR/scripts/internal/sepolicy_neverallow.py"
+mkdir "$OUT/base"
+python3 -I "$NEVER" baseline "$OUT/base" "${FW_DIR:?}" "${ARGS[@]}" || { LOGE "Cannot leave our types out of the policy"; exit 1; }
+"$SECILC" -v -v -v -m -M true -G -c 30 "$OUT/base/"*.cil -o "$OUT/base/never" -f /dev/null > "$OUT/base/never.log" 2>&1 &
+BASE_PID=$!
 if ! "$SECILC" -m -M true -G -N -c 30 "${ARGS[@]}" -o "$OUT/policy" -f /dev/null > "$OUT/log" 2>&1; then
+    # already failing: only reap the second compile before the temp dir goes, its result does not matter
+    wait "$NEVER_PID" "$BASE_PID" || true
     LOGE "The SELinux policy does not compile (init would fail at boot):"
     tail -n 20 "$OUT/log" >&2
     exit 1
 fi
 LOG "- SELinux policy compiles (${#ARGS[@]} CIL files, vendor $VER, $(stat -c %s "$OUT/policy") bytes)"
+
+wait "$BASE_PID" || true # its log says why it failed, sepolicy_neverallow.py reads it
+if ! wait "$NEVER_PID"; then
+    python3 -I "$NEVER" check "$OUT/never.log" "$SRC_DIR/scripts/internal/sepolicy_neverallow.list" "$FW_DIR" \
+        "$OUT/base/never.log" "$OUT/base/never" \
+        || { LOGE "New neverallow violations (fix the rule, or review it into sepolicy_neverallow.list)"; exit 1; }
+fi
 
 exit 0

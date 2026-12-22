@@ -83,6 +83,10 @@ final class ShoalPageDots extends View {
         invalidate();
     }
 
+    int naturalWidth() {
+        return count <= 0 ? 0 : Math.round(((count - 1) * (DOT + SPACE) + ACTIVE_WIDTH) * density);
+    }
+
     void setCount(int n) {
         if (count == n) return;
         count = n;
@@ -98,7 +102,7 @@ final class ShoalPageDots extends View {
 
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
-        int w = count <= 0 ? 0 : Math.round(((count - 1) * (DOT + SPACE) + ACTIVE_WIDTH) * density);
+        int w = naturalWidth();
         int h = Math.round(DOT * density);
         setMeasuredDimension(resolveSize(w + getPaddingLeft() + getPaddingRight(), widthSpec),
                 resolveSize(h + getPaddingTop() + getPaddingBottom(), heightSpec));

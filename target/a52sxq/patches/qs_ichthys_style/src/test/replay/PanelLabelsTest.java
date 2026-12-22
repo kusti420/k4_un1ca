@@ -26,15 +26,18 @@ public final class PanelLabelsTest {
         Matcher names = Pattern.compile("\"([^\"]+)\"").matcher(categories);
         while (names.find()) keys.add(names.group(1));
         if (keys.size() < 93) throw new AssertionError(keys);
-        for (String tag : new String[] {"en-US", "tr-TR", "ja-JP", "ar-EG", "de-AT", "es-MX", "ru-RU", "fi", "en"}) {
+        for (String tag : new String[] {"en-US", "tr-TR", "ja-JP", "ar-EG", "de-AT", "es-MX", "ru-RU", "fr-FR", "fi", "it-IT", "en"}) {
             Locale.setDefault(Locale.forLanguageTag(tag));
-            boolean fallback = tag.startsWith("en") || tag.equals("fi");
+            boolean fallback = tag.startsWith("en") || tag.equals("fi") || tag.equals("it-IT");
+            // Spanish says "Color" and "Color %1$s" as English does.
             if (ShoalPanelLabels.text("Open player").equals(ShoalPanelLabels.text("Close player")))
                 throw new AssertionError("Indistinguishable media actions in " + tag);
             for (String key : keys) {
                 String value = ShoalPanelLabels.text(key);
                 if (value.isBlank() || (fallback && !key.equals(value)) ||
-                        (!fallback && key.equals(value) && !key.equals("Tab"))) throw new AssertionError(tag+" "+key);
+                        (!fallback && key.equals(value) && !key.equals("Tab")
+                        && !(tag.startsWith("es") && (key.equals("Color") || key.equals("Color %1$s")))
+                        && !(tag.startsWith("fr") && key.equals("Notes")))) throw new AssertionError(tag+" "+key);
                 Object first = key.contains("%1$d") ? 31 : "5% $12";
                 Object second = key.contains("%2$d") ? 47 : "27";
                 String formatted = ShoalPanelLabels.format(key, first, second);

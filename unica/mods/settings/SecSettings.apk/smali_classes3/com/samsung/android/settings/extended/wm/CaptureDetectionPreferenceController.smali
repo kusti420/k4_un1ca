@@ -17,24 +17,13 @@
 .method public getAvailabilityStatus()I
     .locals 1
 
-    # Services read user 0. Check the UI context and the Settings.System write target.
     iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    invoke-virtual {p0}, Landroid/content/Context;->getUserId()I
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-nez v0, :disabled
-
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/content/ContentResolver;->getUserId()I
-
-    move-result v0
-
-    if-nez v0, :disabled
+    if-eqz v0, :disabled
 
     const/4 v0, 0x0
 

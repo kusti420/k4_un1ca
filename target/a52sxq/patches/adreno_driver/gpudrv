@@ -720,7 +720,7 @@ boot() {
     # group system may append: settle runs as user system (gpudrv_settle service). SELinux still limits writers of
     # gpudrv_data_file to init and gpudrv (system_app may only read it), so this opens nothing to other system apps.
     chmod 660 "$LOGF" 2> /dev/null
-    why="$(gp persist.sys.boot.reason)"
+    why="$(gp sys.gpudrv.why)"; [ "$why" = none ] && why=
     log "start (stock $STOCK, previous boot ended: ${why:-no clean shutdown})"
     [ -n "$migrated_msg" ] && log "$migrated_msg"
 

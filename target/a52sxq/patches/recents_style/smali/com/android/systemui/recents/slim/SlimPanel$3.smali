@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 219
+    .line 220
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -49,7 +49,7 @@
 .method private warmAfterUnlock()V
     .registers 4
 
-    .line 252
+    .line 253
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -84,7 +84,7 @@
 
     const-string v1, ""
 
-    .line 253
+    .line 254
     invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -95,29 +95,29 @@
 
     if-eqz v0, :cond_2f
 
-    .line 254
+    .line 255
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimPanel;->warmUp()V
     :try_end_2f
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_2f} :catch_30
 
-    .line 258
+    .line 259
     :cond_2f
     goto :goto_38
 
-    .line 256
+    .line 257
     :catch_30
     move-exception v0
 
-    .line 257
+    .line 258
     const-string v1, "SlimRecents"
 
     const-string v2, "post-unlock task warm-up"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 259
+    .line 260
     :goto_38
     return-void
 .end method
@@ -127,7 +127,7 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 5
 
-    .line 223
+    .line 224
     :try_start_0
     const-string p1, "android.intent.action.MANAGED_PROFILE_UNLOCKED"
 
@@ -141,14 +141,14 @@
 
     if-eqz p1, :cond_13
 
-    .line 224
+    .line 225
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mprofileUnlocked(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
     goto/16 :goto_c1
 
-    .line 225
+    .line 226
     :cond_13
     const-string p1, "android.intent.action.USER_UNLOCKED"
 
@@ -164,12 +164,12 @@
 
     if-eqz p1, :cond_44
 
-    .line 226
+    .line 227
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mprofileUnlocked(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 227
+    .line 228
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmWarmAfterUnlock(Lcom/android/systemui/recents/slim/SlimPanel;)Z
@@ -178,12 +178,12 @@
 
     if-eqz p1, :cond_c1
 
-    .line 228
+    .line 229
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fputmWarmAfterUnlock(Lcom/android/systemui/recents/slim/SlimPanel;Z)V
 
-    .line 229
+    .line 230
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$fgetmMain(Lcom/android/systemui/recents/slim/SlimPanel;)Landroid/os/Handler;
@@ -200,7 +200,7 @@
 
     goto/16 :goto_c1
 
-    .line 231
+    .line 232
     :cond_44
     const-string p1, "android.intent.action.USER_SWITCHED"
 
@@ -216,7 +216,7 @@
 
     const-string p1, "android.intent.action.PROFILE_AVAILABLE"
 
-    .line 232
+    .line 233
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v1
@@ -229,7 +229,7 @@
 
     const-string p1, "android.intent.action.PROFILE_UNAVAILABLE"
 
-    .line 233
+    .line 234
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v1
@@ -242,7 +242,7 @@
 
     const-string p1, "android.intent.action.PROFILE_ADDED"
 
-    .line 234
+    .line 235
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v1
@@ -255,7 +255,7 @@
 
     const-string p1, "android.intent.action.PROFILE_REMOVED"
 
-    .line 235
+    .line 236
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v1
@@ -268,7 +268,7 @@
 
     goto :goto_b2
 
-    .line 239
+    .line 240
     :cond_81
     const-string p1, "android.intent.action.LOCALE_CHANGED"
 
@@ -282,7 +282,7 @@
 
     if-eqz p1, :cond_94
 
-    .line 240
+    .line 241
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     const/4 p2, 0x0
@@ -291,7 +291,7 @@
 
     goto :goto_c1
 
-    .line 241
+    .line 242
     :cond_94
     const-string p1, "android.intent.action.SCREEN_OFF"
 
@@ -305,14 +305,14 @@
 
     if-eqz p1, :cond_a6
 
-    .line 242
+    .line 243
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/recents/slim/SlimPanel;->hide(Z)V
 
     goto :goto_c1
 
-    .line 244
+    .line 245
     :cond_a6
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
@@ -326,40 +326,40 @@
 
     goto :goto_c1
 
-    .line 236
+    .line 237
     :cond_b2
     :goto_b2
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mprofileChanged(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 237
+    .line 238
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mbindSettings(Lcom/android/systemui/recents/slim/SlimPanel;)V
 
-    .line 238
+    .line 239
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimPanel;->-$$Nest$mwatchIconTheme(Lcom/android/systemui/recents/slim/SlimPanel;)V
     :try_end_c1
     .catchall {:try_start_0 .. :try_end_c1} :catchall_c2
 
-    .line 248
+    .line 249
     :cond_c1
     :goto_c1
     goto :goto_c8
 
-    .line 246
+    .line 247
     :catchall_c2
     move-exception p1
 
-    .line 247
+    .line 248
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimPanel$3;->this$0:Lcom/android/systemui/recents/slim/SlimPanel;
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/recents/slim/SlimPanel;->fail(Ljava/lang/Throwable;)V
 
-    .line 249
+    .line 250
     :goto_c8
     return-void
 .end method

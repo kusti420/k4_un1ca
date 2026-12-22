@@ -16,6 +16,7 @@
     <string name="enter">Abyss を起動</string>
     <string name="going">画面を消しています…</string>
     <string name="not_installed">Abyss はオフです。まず設定 › K4_UN1CA 設定 › Abyss でオンにしてください。</string>
+    <string name="open_k4_settings">K4_UN1CA 設定を開く</string>
     <string name="busy">Abyss は処理中です（%1$s）。しばらくしてからもう一度お試しください。</string>
     <string name="failed">Abyss を起動できませんでした。</string>
     <string name="not_owner">Abyss を起動できるのは端末の所有者だけです。他のユーザーやゲストは起動できません。</string>

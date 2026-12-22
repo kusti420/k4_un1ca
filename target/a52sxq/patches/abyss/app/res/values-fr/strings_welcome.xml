@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_title">De retour d\'Abyss</string>
+    <string name="wb_when">%1$s à %2$s · %3$s dans Abyss</string>
+    <string name="wb_battery">Batterie de %1$d %% à %2$d %% · %3$s mAh utilisés (mesurés)</string>
+    <string name="wb_battery_nomah">Batterie de %1$d %% à %2$d %%</string>
+    <string name="wb_charging">dont %s sur le chargeur</string>
+    <string name="wb_estimate">Estimation au départ : ≈ %1$s (%2$s–%3$s)</string>
+    <string name="wb_estimate_mode">Estimation au départ : ≈ %1$s (%2$s–%3$s), %4$s</string>
+    <string name="wb_pace_in">Rythme réel : ≈ %s, dans la fourchette ✓</string>
+    <string name="wb_pace_out">Rythme réel : ≈ %s, hors de la fourchette</string>
+    <string name="wb_pace_none">Trop court pour comparer à l\'estimation.</string>
+    <string name="wb_pace_mixed">Pas de comparaison : l\'estimation vaut pour la musique écran éteint sur une seule sortie, et la session était surtout autre chose.</string>
+    <string name="wb_calls">Les appels et SMS envoyés pendant Abyss n\'ont jamais atteint ce téléphone : Android ne peut pas les lister. Votre opérateur peut vous signaler les appels manqués par SMS.</string>
+    <string name="wb_crash">Abyss ne s\'est pas terminé normalement : il s\'est arrêté seul, ou le téléphone a redémarré. Votre position dans la musique est gardée (enregistrée toutes les 15 s).</string>
+    <string name="wb_music_only">La prochaine fois, Abyss démarre avec la musique seule (sans applis), car il s\'est arrêté de façon inattendue deux fois de suite.</string>
+    <string name="wb_end">Fin à %1$s : %2$s.</string>
+    <string name="wb_end_user">vous avez choisi Back to Android</string>
+    <string name="wb_end_guard_hold">vous avez maintenu la touche Marche/Arrêt 10 s</string>
+    <string name="wb_end_guard_hangup">Abyss s\'était arrêté, le service de sécurité a relancé Android</string>
+    <string name="wb_end_crash">Abyss s\'est arrêté seul et Android est revenu de lui-même</string>
+    <string name="wb_end_error">Abyss a rencontré une erreur et a relancé Android</string>
+    <string name="wb_end_audio">le système audio redémarrait sans cesse, Abyss a relancé Android</string>
+    <string name="wb_end_unknown">Android a été relancé depuis l\'extérieur d\'Abyss</string>
+    <string name="wb_log_title">Dernières lignes du journal Abyss :</string>
+    <string name="wb_ok">OK</string>
+    <string name="enter_music_only">La prochaine fois, musique seule : Abyss s\'est arrêté de façon inattendue deux fois de suite, les applis restent désactivées pour une session.</string>
+</resources>

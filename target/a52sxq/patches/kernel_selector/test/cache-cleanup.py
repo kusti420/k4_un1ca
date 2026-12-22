@@ -26,13 +26,16 @@ SRC_DIR=$1
 TARGET_CODENAME=a52sxq
 LOG() { :; }
 BUILD_INFO=super_partition_size=10643046400
+WORK_DIR=$1/work
+mkdir -p "$WORK_DIR/system/system"
+echo ro.build.version.rom_variant=degoogled > "$WORK_DIR/system/system/build.prop"
 source <(sed -n '/^# De-Googled variant/,/^unset DATA_CHECK_EDIFY/p' "$2")
 """, 'test', work, src / 'target/a52sxq/installer/customize.sh'], check=True)
     block = entry.read_text().split('# cleanup\n')[1]
     assert 'package_extract' not in block
     assert block.count('if is_mounted("/data") && run_program(') == 2
     # Observe the optional cleanup branch without executing package removals.
-    block = '\n'.join('  ui_print("PACKAGE_CLEANUP");' if 'for p in ' in line else line
+    block = '\n'.join('  ui_print("PACKAGE_CLEANUP");' if '"apply"' in line else line
                       for line in block.splitlines())
     assert 'rm -rf' not in block and 'PACKAGE_CLEANUP' in block
 unsafe = {

@@ -51,4 +51,10 @@ Bu birkaç dakika sürebilir."</string>
     <string name="ota_mobile_data_body">Güncellemenin boyutu %s. Tarifeli bir bağlantı kullanıyorsunuz.</string>
     <string name="ota_last_update_failed">Son güncelleme (%s) yüklenmedi.</string>
     <string name="ota_last_update_ok">Telefonunuz %s sürümüne güncellendi.</string>
+    <string name="ota_fail_damaged">İndirilen dosya hasarlı. Tekrar indirmeyi deneyin.</string>
+    <string name="ota_fail_replaced">Sunucudaki güncelleme değişti. Tekrar indirmeyi deneyin.</string>
+    <string name="ota_fail_metered">Bu ağ üzerinden indirilemedi. Wi-Fi ağına bağlanın veya mobil veri kullanmak için tekrar deneyin.</string>
+    <string name="ota_fail_queued">Bu telefonda başka bir güncelleme işlemi bekliyor. İşlem bittikten sonra tekrar deneyin.</string>
+    <string name="ota_fail_other">Bir sorun oluştu. Daha sonra tekrar deneyin.</string>
+    <string name="ota_pause_time_limit">Sistem, süre sınırına ulaşıldığı için indirmeyi duraklattı. Şimdi sürdürebilirsiniz.</string>
 </resources>

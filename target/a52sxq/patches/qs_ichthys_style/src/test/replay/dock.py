@@ -29,6 +29,8 @@ class DockReplay {
     final ViewGroup.LayoutParams lp = new ViewGroup.LayoutParams();
     ViewGroup.LayoutParams getLayoutParams(){return lp;}
     void setLayoutParams(ViewGroup.LayoutParams p){}
+    static class Panel { boolean open=true; void onMain(Runnable r){r.run();} void syncFit(){} boolean onScreen(){return open;} }
+    final Panel panel=new Panel();
     boolean isAttachedToWindow(){return true;}
     boolean isLaidOut(){return true;}
     int getHeight(){return lp.height;}
@@ -155,6 +157,23 @@ class DockReplay {
         slide.frame(1);
         check(translation==0 && !dismissed.contains(second),"playing spring");
     }
+    void sizes(){
+        panel.open=false;
+        pick();
+        check(appear==null && lp.height==60 && visibility==VISIBLE,"in place before the panel shows");
+        setFull(48);
+        check(lp.height==48,"smaller step");
+        panel.open=true;
+        show(false);
+        appear.frame(.5f);
+        check(lp.height==24,"leaves from its present height");
+        show(true);
+        appear.frame(.5f);
+        setFull(60);
+        check(lp.height==30,"a new step while it grows");
+        appear.frame(1);
+        check(lp.height==60 && visibility==VISIBLE,"arrives at the new step");
+    }
     void interruptedDismiss(){
         reserve=true;
         pick();
@@ -190,6 +209,7 @@ class DockReplay {
         new DockReplay().replay();
         new DockReplay().interruptedDismiss();
         new DockReplay().unreserved();
+        new DockReplay().sizes();
         if(failures!=0) throw new AssertionError(failures);
         System.out.println("Dock B6-B8 transition replay passed");
     }
@@ -216,8 +236,22 @@ class ShoalMediaDock {
      static void w(String a,String b){throw new AssertionError(b);}
      static void w(String a,String b,Throwable c){throw new AssertionError(c);}
  }
- static class Settings {static class Secure {static String getUriFor(String k){return k;}}}
- boolean listening; ContentObserver settingsObserver; BroadcastReceiver userSwitch;
+ // ShoalUser.Watch for one user: a new observer per bind, stale notifications dropped (user-settings.py covers switches)
+ static class ShoalUser {
+  static final String[] NONE={};
+  static class Watch {
+   final ShoalMediaDock cr; final Runnable changed; final String[] keys; ContentObserver observer;
+   Watch(ShoalMediaDock base,Object h,Runnable changed,String[] secure,String[] system){cr=base;this.changed=changed;keys=secure;}
+   boolean bind(){
+    if(observer!=null)return false;
+    observer=new ContentObserver(null){void onChange(boolean self){if(this==observer)changed.run();}};
+    for(String k:keys)cr.registerContentObserver(k,false,observer);
+    return true;
+   }
+   void close(){if(observer!=null)cr.unregisterContentObserver(observer);observer=null;}
+  }
+ }
+ boolean listening; ShoalUser.Watch settings; BroadcastReceiver userSwitch;
  MediaSessionManager msm; Object main;
  String SETTING_RESERVE,SETTING_CUSTOM;
  int reg,unreg,rec,unrec,refresh;
@@ -244,7 +278,7 @@ class ShoalMediaDock {
  public static void main(String[] args) {
      ShoalMediaDock m=new ShoalMediaDock();
      m.setListening(true);
-     ContentObserver old=m.settingsObserver;
+     ContentObserver old=m.settings.observer;
      BroadcastReceiver prior=m.userSwitch;
      boolean snapshot=m.current==2;
      m.setListening(false);
@@ -260,7 +294,7 @@ class ShoalMediaDock {
      boolean reopened=m.reads==reads && m.refresh==refreshes && m.picks==picks;
      picks=m.picks; refreshes=m.refresh;
      m.backend=7;
-     m.settingsObserver.onChange(false);
+     m.settings.observer.onChange(false);
      m.userSwitch.onReceive(null,null);
      check(m.current==7 && m.picks==picks+1 && m.refresh==refreshes+1,"active observer or switch lost");
      m.setListening(false);

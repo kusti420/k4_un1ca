@@ -59,7 +59,7 @@ class Probe {
             throw new AssertionError(tag + " queued: " + queued.message);
         fling(e);
         if (!queued.cancelled || !mToast.shown || mQueued != null || mToast.message.contains(e.label)
-                || fallback != mToast.message.equals("Cancelled app launch"))
+                || fallback != mToast.message.equals("Canceled app launch"))
             throw new AssertionError(tag + " cancelled: " + mToast.message);
     }
     String hint;
@@ -75,7 +75,7 @@ class Probe {
     public static void main(String[] args) {
         for (String tag : new String[]{"de-DE","ja-JP","tr-TR","ru-RU","es-MX","ar-EG","en-GB","fr-FR"}) {
             mCtx.locale = Locale.forLanguageTag(tag);
-            boolean fallback = tag.startsWith("en") || tag.startsWith("fr");
+            boolean fallback = tag.startsWith("en");
             String pin = PIN_EXPR;
             if (tag.equals("de-DE") && !pin.equals("Diese App anheften"))
                 throw new AssertionError(tag + " pin: " + pin);
@@ -84,7 +84,7 @@ class Probe {
             checkMemory(true);
             for (String label : args) {
                 String value = TRANSLATE;
-                if (value.isBlank() || fallback != label.equals(value) ||
+                if (value.isBlank() || fallback != label.equals(value) && !(tag.equals("fr-FR") && label.equals("Options")) ||
                         value.split("%s", -1).length != label.split("%s", -1).length)
                     throw new AssertionError(tag + ": " + label + " -> " + value);
             }

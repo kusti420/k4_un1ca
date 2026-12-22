@@ -24,6 +24,7 @@ if ! grep -q -x -F "(type kernel_check)" "$CIL"; then
     [ "$(grep -c "^(typeattributeset domain (" "$CIL")" = 1 ] || ABORT "kernel_feature_check: no single domain attribute set in plat_sepolicy.cil"
     sed -i "s/^(typeattributeset domain (/(typeattributeset domain (kernel_check /" "$CIL"
     grep -q "^(typeattributeset domain (kernel_check " "$CIL" || ABORT "kernel_feature_check: failed to add kernel_check to domain"
+    SEPOLICY_ADD_TO_ATTRIBUTE "$CIL" coredomain kernel_check
     # its own property type for sys.kernel_check.* (it used to set any system_prop): a platform-private system property
     # (init's property area + dumpstate via property_type; shell reads it in sepolicy.cil). It is also an INTERNAL type
     # (system_internal_property_type, like abyss_config_prop): no ordinary app may read sys.kernel_check.id (the exact

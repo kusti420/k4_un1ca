@@ -21,6 +21,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
+import android.text.TextUtils;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -796,11 +797,12 @@ final class SlimPanel implements SlimCardView.Host, SlimSidebar.Host {
         final Context userContext = mSettingsContext;
         if (userContext == null) return;
         final float scale = mSidebarScale / 100f;
-        final int generation = mGeneration;
+        // This open's window, not the list generation: a list reload keeps the sidebar.
+        final Root window = mRoot;
         Runnable attach = new Runnable() {
             @Override public void run() {
                 try {
-                    if (generation != mGeneration || !mShowing || SlimTasks.currentUser() != owner) return;
+                    if (window != mRoot || !mShowing || SlimTasks.currentUser() != owner || userLocked(owner)) return;
                     final SlimSidebar sidebar = new SlimSidebar(mCtx, SlimPanel.this, owner, scale, mSidebarNoLabels == 1,
                             SlimLogic.autoColor(mSidebarText) ? FOREGROUND : mSidebarText,
                             SlimLogic.autoColor(mSidebarBg) ? mTheme.scrim : mSidebarBg);
@@ -826,8 +828,9 @@ final class SlimPanel implements SlimCardView.Host, SlimSidebar.Host {
                             mMain.post(new Runnable() {
                                 @Override public void run() {
                                     try {
-                                        if (generation != mGeneration || mSidebar != sidebar
-                                                || SlimTasks.currentUser() != owner) return;
+                                        // closing the panel clears mSidebar
+                                        if (mSidebar != sidebar || SlimTasks.currentUser() != owner
+                                                || userLocked(owner)) return;
                                         long current = labelVersion();
                                         if (labelStamp != current) {
                                             pack = mIconPack;
@@ -851,6 +854,17 @@ final class SlimPanel implements SlimCardView.Host, SlimSidebar.Host {
         // when recent_app_sidebar_open_simultaneously, else once the panel's slide is over.
         if (mSidebarSimultaneous == 1) mMain.post(attach);
         else mMain.postDelayed(attach, SlimLogic.SLIDE_IN_MS);
+    }
+
+    /** A locked user's apps are not filled in. Without the platform's lock check: as before. */
+    private boolean userLocked(int user) {
+        try {
+            return mDeviceLocked != null && Boolean.TRUE.equals(mDeviceLocked.invoke(
+                    mApp.getSystemService(android.app.KeyguardManager.class), user));
+        } catch (Throwable t) {
+            Log.w(TAG, "Cannot check the user lock", t);
+            return false;
+        }
     }
 
     private void removeSidebar(boolean animate, boolean launchQueued) {
@@ -938,9 +952,12 @@ final class SlimPanel implements SlimCardView.Host, SlimSidebar.Host {
             mMemText = new TextView(mCtx);
             int textColor = mMemTextColor;
             mMemText.setTextColor(SlimLogic.autoColor(textColor) ? 0xFFFFFFFF : textColor);    // no size: the theme's
-            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+            mMemText.setMaxLines(2);
+            mMemText.setEllipsize(TextUtils.TruncateAt.END);
+            mMemText.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT);
-            tl.setMarginStart(dp(25)); tl.setMarginEnd(dp(5)); tl.topMargin = dp(5);
+            tl.setMarginStart(dp(25)); tl.setMarginEnd(dp(25)); tl.topMargin = dp(5);    // the bar's margins
             bar.addView(mMemText, tl);
             mMemBar = new ProgressBar(mCtx, null, android.R.attr.progressBarStyleHorizontal);
             int barColor = mMemBarColor;

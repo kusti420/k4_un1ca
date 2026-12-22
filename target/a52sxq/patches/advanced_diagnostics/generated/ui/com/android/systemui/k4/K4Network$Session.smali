@@ -49,6 +49,8 @@
     .end annotation
 .end field
 
+.field darkCause:Ljava/lang/String;
+
 .field darkWifi:Ljava/lang/String;
 
 .field dataMasked:Z
@@ -58,6 +60,8 @@
 .field dataPolicy:I
 
 .field interactive:Z
+
+.field lastCause:Ljava/lang/String;
 
 .field final latest:Ljava/util/HashMap;
     .annotation system Ldalvik/annotation/Signature;
@@ -86,6 +90,8 @@
 
 .field simDirty:Z
 
+.field final sims:Lcom/android/systemui/k4/K4Sims;
+
 .field singleSub:I
 
 .field final synthetic this$0:Lcom/android/systemui/k4/K4Network;
@@ -107,48 +113,48 @@
         }
     .end annotation
 
-    .line 103
+    .line 137
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 104
+    .line 138
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
-    .line 105
+    .line 139
     new-instance p1, Ljava/util/HashMap;
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
-    .line 106
+    .line 140
     new-instance p1, Ljava/util/HashMap;
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
-    .line 118
+    .line 152
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/android/systemui/k4/K4Network$Session;->policySub:I
 
     iput p1, p0, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
-    .line 247
+    .line 283
     new-instance p1, Lcom/android/systemui/k4/K4Network$Session$1;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/k4/K4Network$Session$1;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->receiver:Landroid/content/BroadcastReceiver;
 
-    .line 469
-    new-instance p1, Lcom/android/systemui/k4/K4Audio;
+    .line 450
+    new-instance p1, Lcom/android/systemui/k4/K4Sims;
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
@@ -160,11 +166,28 @@
 
     invoke-direct {v1, p0}, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
 
+    invoke-direct {p1, v0, v1}, Lcom/android/systemui/k4/K4Sims;-><init>(Landroid/content/Context;Lcom/android/systemui/k4/K4Sims$Change;)V
+
+    iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->sims:Lcom/android/systemui/k4/K4Sims;
+
+    .line 530
+    new-instance p1, Lcom/android/systemui/k4/K4Audio;
+
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
+
+    invoke-static {v0}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda8;
+
+    invoke-direct {v1, p0}, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
+
     invoke-direct {p1, v0, v1}, Lcom/android/systemui/k4/K4Audio;-><init>(Landroid/content/Context;Lcom/android/systemui/k4/K4Network$Sink;)V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->audio:Lcom/android/systemui/k4/K4Audio;
 
-    .line 103
+    .line 137
     return-void
 .end method
 
@@ -179,7 +202,7 @@
 .method static synthetic lambda$observe$0(Landroid/telephony/SubscriptionManager;Landroid/telephony/SubscriptionManager$OnSubscriptionsChangedListener;)V
     .registers 2
 
-    .line 528
+    .line 589
     invoke-virtual {p0, p1}, Landroid/telephony/SubscriptionManager;->removeOnSubscriptionsChangedListener(Landroid/telephony/SubscriptionManager$OnSubscriptionsChangedListener;)V
 
     return-void
@@ -188,7 +211,7 @@
 .method static synthetic lambda$observe$1(Landroid/telephony/TelephonyManager;Lcom/android/systemui/k4/K4Network$Session$Calls;)V
     .registers 2
 
-    .line 538
+    .line 599
     invoke-virtual {p0, p1}, Landroid/telephony/TelephonyManager;->unregisterTelephonyCallback(Landroid/telephony/TelephonyCallback;)V
 
     return-void
@@ -197,7 +220,7 @@
 .method static synthetic lambda$observe$3(Landroid/os/PowerManager;Landroid/os/PowerManager$OnThermalStatusChangedListener;)V
     .registers 2
 
-    .line 545
+    .line 606
     invoke-virtual {p0, p1}, Landroid/os/PowerManager;->removeThermalStatusListener(Landroid/os/PowerManager$OnThermalStatusChangedListener;)V
 
     return-void
@@ -206,7 +229,7 @@
 .method static synthetic lambda$watch$0(Landroid/net/ConnectivityManager;Lcom/android/systemui/k4/K4Network$Session$Transport;)V
     .registers 2
 
-    .line 305
+    .line 341
     invoke-virtual {p0, p1}, Landroid/net/ConnectivityManager;->unregisterNetworkCallback(Landroid/net/ConnectivityManager$NetworkCallback;)V
 
     return-void
@@ -215,64 +238,86 @@
 
 # virtual methods
 .method bindPolicy(Landroid/telephony/TelephonyManager;I)V
-    .registers 4
+    .registers 6
 
-    .line 443
-    if-ltz p2, :cond_46
+    .line 492
+    const-string v0, "K4Network"
 
-    const v0, 0x7fffffff
+    if-ltz p2, :cond_73
 
-    if-eq p2, v0, :cond_46
+    const v1, 0x7fffffff
 
-    iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
+    if-eq p2, v1, :cond_73
 
-    if-nez v0, :cond_46
+    iget-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
 
-    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
+    if-nez v1, :cond_73
 
-    if-eqz v0, :cond_16
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
+    if-eqz v1, :cond_18
 
-    iget v0, v0, Lcom/android/systemui/k4/K4Network$DataPolicy;->sub:I
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    if-ne v0, p2, :cond_16
+    iget v1, v1, Lcom/android/systemui/k4/K4Network$DataPolicy;->sub:I
 
-    goto :goto_46
+    if-ne v1, p2, :cond_18
 
-    .line 445
-    :cond_16
+    goto :goto_73
+
+    .line 494
+    :cond_18
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->retirePolicy()V
 
-    .line 446
-    iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
+    .line 496
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
 
-    if-eqz v0, :cond_1e
+    if-eqz v1, :cond_2d
+
+    const-string v1, "ok"
+
+    iget-object v2, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2d
+
+    const-string v1, ""
+
+    iput-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
+
+    .line 497
+    :cond_2d
+    iget-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
+
+    if-eqz v1, :cond_32
 
     return-void
 
-    .line 448
-    :cond_1e
-    :try_start_1e
+    .line 499
+    :cond_32
+    :try_start_32
     invoke-virtual {p1, p2}, Landroid/telephony/TelephonyManager;->createForSubscriptionId(I)Landroid/telephony/TelephonyManager;
 
     move-result-object p1
 
-    .line 449
-    if-nez p1, :cond_25
+    .line 500
+    if-nez p1, :cond_39
 
     return-void
 
-    .line 450
-    :cond_25
-    new-instance v0, Lcom/android/systemui/k4/K4Network$DataPolicy;
+    .line 501
+    :cond_39
+    new-instance v1, Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    invoke-direct {v0, p1, p2, p0}, Lcom/android/systemui/k4/K4Network$DataPolicy;-><init>(Landroid/telephony/TelephonyManager;ILcom/android/systemui/k4/K4Network$Session;)V
+    invoke-direct {v1, p1, p2, p0}, Lcom/android/systemui/k4/K4Network$DataPolicy;-><init>(Landroid/telephony/TelephonyManager;ILcom/android/systemui/k4/K4Network$Session;)V
 
-    .line 451
-    iput-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
+    .line 502
+    iput-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    .line 452
+    .line 503
     iget-object p2, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {p2}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -283,41 +328,147 @@
 
     move-result-object p2
 
-    invoke-virtual {p1, p2, v0}, Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V
-    :try_end_39
-    .catch Ljava/lang/RuntimeException; {:try_start_1e .. :try_end_39} :catch_3a
+    invoke-virtual {p1, p2, v1}, Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V
+    :try_end_4d
+    .catch Ljava/lang/RuntimeException; {:try_start_32 .. :try_end_4d} :catch_69
 
-    .line 456
-    goto :goto_45
+    .line 506
+    :try_start_4d
+    new-instance p2, Lcom/android/systemui/k4/K4Network$DataCause;
 
-    .line 453
-    :catch_3a
+    invoke-direct {p2, v1}, Lcom/android/systemui/k4/K4Network$DataCause;-><init>(Lcom/android/systemui/k4/K4Network$DataPolicy;)V
+
+    .line 507
+    iget-object v2, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
+
+    invoke-static {v2}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v2, p2}, Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V
+
+    .line 508
+    iput-object p2, v1, Lcom/android/systemui/k4/K4Network$DataPolicy;->cause:Lcom/android/systemui/k4/K4Network$DataCause;
+    :try_end_61
+    .catch Ljava/lang/RuntimeException; {:try_start_4d .. :try_end_61} :catch_62
+
+    .line 511
+    goto :goto_68
+
+    .line 509
+    :catch_62
     move-exception p1
 
-    .line 454
+    .line 510
+    :try_start_63
+    const-string p1, "Data cause unavailable"
+
+    invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_68
+    .catch Ljava/lang/RuntimeException; {:try_start_63 .. :try_end_68} :catch_69
+
+    .line 515
+    :goto_68
+    goto :goto_72
+
+    .line 512
+    :catch_69
+    move-exception p1
+
+    .line 513
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->retirePolicy()V
 
-    .line 455
-    const-string p1, "K4Network"
+    .line 514
+    const-string p1, "Data policy unavailable"
 
-    const-string p2, "Data policy unavailable"
+    invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-static {p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 457
-    :goto_45
+    .line 516
+    :goto_72
     return-void
 
-    .line 444
-    :cond_46
-    :goto_46
+    .line 493
+    :cond_73
+    :goto_73
+    return-void
+.end method
+
+.method cause(Ljava/lang/String;)V
+    .registers 4
+
+    .line 473
+    invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_30
+
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
+
+    const-string v1, "ok"
+
+    if-nez v0, :cond_1b
+
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1b
+
+    goto :goto_30
+
+    .line 474
+    :cond_1b
+    iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->lastCause:Ljava/lang/String;
+
+    .line 475
+    iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
+
+    if-eqz v0, :cond_27
+
+    const-string v0, "data_cause"
+
+    invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_2f
+
+    .line 476
+    :cond_27
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2f
+
+    iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->darkCause:Ljava/lang/String;
+
+    .line 477
+    :cond_2f
+    :goto_2f
+    return-void
+
+    .line 473
+    :cond_30
+    :goto_30
     return-void
 .end method
 
 .method change(Ljava/lang/String;Ljava/lang/String;)V
     .registers 9
 
-    .line 157
+    .line 191
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
@@ -338,18 +489,18 @@
 
     goto :goto_80
 
-    .line 158
+    .line 192
     :cond_13
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
     if-eqz v0, :cond_1b
 
-    .line 159
+    .line 193
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_7f
 
-    .line 162
+    .line 196
     :cond_1b
     const-string v0, "airplane"
 
@@ -363,15 +514,15 @@
 
     if-eqz v0, :cond_2b
 
-    .line 163
+    .line 197
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->airplaneChanged:Z
 
-    .line 164
+    .line 198
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiPending:Z
 
-    .line 166
+    .line 200
     :cond_2b
     const-string v0, "call"
 
@@ -383,7 +534,7 @@
 
     if-eqz v3, :cond_5e
 
-    .line 167
+    .line 201
     const-string v3, "active"
 
     invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -394,10 +545,10 @@
 
     if-eqz v3, :cond_56
 
-    .line 168
+    .line 202
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
-    .line 169
+    .line 203
     iget-object p2, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
     invoke-virtual {p2, v0}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
@@ -408,7 +559,7 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->callGap:Z
 
-    .line 170
+    .line 204
     :cond_4b
     iget-object p2, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -422,7 +573,7 @@
 
     goto :goto_5e
 
-    .line 171
+    .line 205
     :cond_56
     invoke-virtual {v5, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -432,7 +583,7 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->callGap:Z
 
-    .line 174
+    .line 208
     :cond_5e
     :goto_5e
     invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -451,7 +602,7 @@
 
     iget-object p2, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
-    .line 175
+    .line 209
     invoke-virtual {p2, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p2
@@ -466,15 +617,15 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->callGap:Z
 
-    .line 176
+    .line 210
     :cond_7c
     invoke-virtual {p0, p1}, Lcom/android/systemui/k4/K4Network$Session;->count(Ljava/lang/String;)V
 
-    .line 178
+    .line 212
     :goto_7f
     return-void
 
-    .line 157
+    .line 191
     :cond_80
     :goto_80
     return-void
@@ -483,22 +634,27 @@
 .method close()V
     .registers 4
 
-    .line 550
+    .line 611
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->retirePolicy()V
 
-    .line 551
+    .line 612
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->sims:Lcom/android/systemui/k4/K4Sims;
+
+    invoke-virtual {v0}, Lcom/android/systemui/k4/K4Sims;->close()V
+
+    .line 613
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_9
+    :goto_e
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_22
+    if-eqz v1, :cond_27
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -506,55 +662,55 @@
 
     check-cast v1, Ljava/lang/Runnable;
 
-    .line 552
-    :try_start_15
+    .line 614
+    :try_start_1a
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
-    :try_end_18
-    .catch Ljava/lang/RuntimeException; {:try_start_15 .. :try_end_18} :catch_19
-    .catch Ljava/lang/LinkageError; {:try_start_15 .. :try_end_18} :catch_19
+    :try_end_1d
+    .catch Ljava/lang/RuntimeException; {:try_start_1a .. :try_end_1d} :catch_1e
+    .catch Ljava/lang/LinkageError; {:try_start_1a .. :try_end_1d} :catch_1e
 
-    .line 555
-    goto :goto_21
+    .line 617
+    goto :goto_26
 
-    .line 553
-    :catch_19
+    .line 615
+    :catch_1e
     move-exception v1
 
-    .line 554
+    .line 616
     const-string v1, "K4Network"
 
     const-string v2, "Listener cleanup failed"
 
     invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 556
-    :goto_21
-    goto :goto_9
+    .line 618
+    :goto_26
+    goto :goto_e
 
-    .line 557
-    :cond_22
+    .line 619
+    :cond_27
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 558
+    .line 620
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
     invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
 
-    .line 559
+    .line 621
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
     invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
 
-    .line 560
+    .line 622
     return-void
 .end method
 
 .method count(Ljava/lang/String;)V
     .registers 4
 
-    .line 181
+    .line 215
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
     const/4 v1, 0x0
@@ -573,7 +729,7 @@
 
     move-result v0
 
-    .line 182
+    .line 216
     const v1, 0x7fffffff
 
     if-ge v0, v1, :cond_21
@@ -588,7 +744,7 @@
 
     invoke-virtual {v1, p1, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 183
+    .line 217
     :cond_21
     return-void
 .end method
@@ -596,7 +752,7 @@
 .method defaultData()I
     .registers 2
 
-    .line 423
+    .line 462
     :try_start_0
     invoke-static {}, Landroid/telephony/SubscriptionManager;->getDefaultDataSubscriptionId()I
 
@@ -606,7 +762,7 @@
 
     return v0
 
-    .line 424
+    .line 463
     :catch_5
     move-exception v0
 
@@ -618,12 +774,12 @@
 .method finishLoss(Z)V
     .registers 3
 
-    .line 124
+    .line 158
     const/4 v0, 0x0
 
     if-eqz p1, :cond_f
 
-    .line 125
+    .line 159
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiPending:Z
 
     if-eqz p1, :cond_c
@@ -632,13 +788,13 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/k4/K4Network$Session;->count(Ljava/lang/String;)V
 
-    .line 126
+    .line 160
     :cond_c
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiPending:Z
 
     goto :goto_1a
 
-    .line 128
+    .line 162
     :cond_f
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
@@ -648,11 +804,11 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/k4/K4Network$Session;->count(Ljava/lang/String;)V
 
-    .line 129
+    .line 163
     :cond_18
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
-    .line 131
+    .line 165
     :goto_1a
     return-void
 .end method
@@ -660,7 +816,7 @@
 .method firmware()V
     .registers 3
 
-    .line 233
+    .line 269
     :try_start_0
     const-string v0, "sys.wifi_fw_recovery"
 
@@ -671,7 +827,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_6} :catch_7
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_6} :catch_7
 
-    .line 234
+    .line 270
     goto :goto_9
 
     :catch_7
@@ -679,7 +835,7 @@
 
     const/4 v0, 0x0
 
-    .line 235
+    .line 271
     :goto_9
     const-string v1, "wifi_fw"
 
@@ -689,14 +845,14 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 236
+    .line 272
     return-void
 .end method
 
 .method synthetic lambda$new$0$com-android-systemui-k4-K4Network$Session(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 470
+    .line 531
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
@@ -711,7 +867,7 @@
 
     invoke-interface {v0, p1, p2}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 471
+    .line 532
     :cond_f
     return-void
 .end method
@@ -719,7 +875,7 @@
 .method synthetic lambda$observe$2$com-android-systemui-k4-K4Network$Session(I)V
     .registers 3
 
-    .line 543
+    .line 604
     if-ltz p1, :cond_a
 
     const/4 v0, 0x6
@@ -746,7 +902,7 @@
 .method synthetic lambda$open$0$com-android-systemui-k4-K4Network$Session()V
     .registers 3
 
-    .line 500
+    .line 561
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -763,7 +919,7 @@
 .method live()Z
     .registers 2
 
-    .line 133
+    .line 167
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Network;)Lcom/android/systemui/k4/K4Network$Session;
@@ -786,7 +942,7 @@
 .method missingSim()V
     .registers 4
 
-    .line 414
+    .line 453
     iget v0, p0, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
     const-string v1, "unknown"
@@ -797,61 +953,61 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 415
+    .line 454
     :cond_b
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
-    .line 416
+    .line 455
     const-string v0, "data"
 
     const/4 v2, 0x0
 
     invoke-virtual {p0, v0, v2}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 417
+    .line 456
     const-string v0, "sim0"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 418
+    .line 457
     const-string v0, "sim1"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 419
+    .line 458
     const-string v0, "sim"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 420
+    .line 459
     return-void
 .end method
 
 .method networks()V
     .registers 11
 
-    .line 311
+    .line 347
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 312
+    .line 348
     const-string v1, "wifi_network"
 
     const/4 v2, 0x1
 
     invoke-virtual {p0, v0, v1, v2}, Lcom/android/systemui/k4/K4Network$Session;->watch(Ljava/util/ArrayList;Ljava/lang/String;I)V
 
-    .line 313
+    .line 349
     const-string v1, "data"
 
     const/4 v2, 0x0
 
     invoke-virtual {p0, v0, v1, v2}, Lcom/android/systemui/k4/K4Network$Session;->watch(Ljava/util/ArrayList;Ljava/lang/String;I)V
 
-    .line 314
+    .line 350
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
@@ -860,7 +1016,7 @@
 
     return-void
 
-    .line 318
+    .line 354
     :cond_18
     :try_start_18
     iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
@@ -877,7 +1033,7 @@
 
     check-cast v1, Landroid/net/ConnectivityManager;
 
-    .line 319
+    .line 355
     invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getAllNetworks()[Landroid/net/Network;
 
     move-result-object v3
@@ -889,12 +1045,12 @@
 
     aget-object v5, v3, v2
 
-    .line 320
+    .line 356
     invoke-virtual {v1, v5}, Landroid/net/ConnectivityManager;->getNetworkCapabilities(Landroid/net/Network;)Landroid/net/NetworkCapabilities;
 
     move-result-object v6
 
-    .line 321
+    .line 357
     if-eqz v6, :cond_73
 
     const/16 v7, 0xc
@@ -905,7 +1061,7 @@
 
     if-eqz v7, :cond_73
 
-    .line 322
+    .line 358
     const/16 v7, 0xf
 
     invoke-virtual {v6, v7}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
@@ -914,7 +1070,7 @@
 
     if-eqz v7, :cond_73
 
-    .line 323
+    .line 359
     const/16 v7, 0xd
 
     invoke-virtual {v6, v7}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
@@ -923,7 +1079,7 @@
 
     if-eqz v7, :cond_73
 
-    .line 324
+    .line 360
     const/16 v7, 0xe
 
     invoke-virtual {v6, v7}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
@@ -932,7 +1088,7 @@
 
     if-eqz v7, :cond_73
 
-    .line 325
+    .line 361
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
@@ -965,13 +1121,13 @@
 
     goto :goto_59
 
-    .line 319
+    .line 355
     :cond_73
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_2b
 
-    .line 328
+    .line 364
     :cond_76
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -990,7 +1146,7 @@
 
     check-cast v2, Lcom/android/systemui/k4/K4Network$Session$Transport;
 
-    .line 329
+    .line 365
     iget-object v3, v2, Lcom/android/systemui/k4/K4Network$Session$Transport;->key:Ljava/lang/String;
 
     iget-object v2, v2, Lcom/android/systemui/k4/K4Network$Session$Transport;->seen:Ljava/util/HashSet;
@@ -1015,15 +1171,15 @@
 
     goto :goto_7a
 
-    .line 335
+    .line 371
     :cond_99
     goto :goto_b8
 
-    .line 330
+    .line 366
     :catch_9a
     move-exception v1
 
-    .line 331
+    .line 367
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -1041,22 +1197,22 @@
 
     check-cast v1, Lcom/android/systemui/k4/K4Network$Session$Transport;
 
-    .line 332
+    .line 368
     iget-object v2, v1, Lcom/android/systemui/k4/K4Network$Session$Transport;->seen:Ljava/util/HashSet;
 
     invoke-virtual {v2}, Ljava/util/HashSet;->clear()V
 
-    .line 333
+    .line 369
     iget-object v1, v1, Lcom/android/systemui/k4/K4Network$Session$Transport;->key:Ljava/lang/String;
 
     const-string v2, "unknown"
 
     invoke-virtual {p0, v1, v2}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 334
+    .line 370
     goto :goto_9f
 
-    .line 336
+    .line 372
     :cond_b8
     :goto_b8
     return-void
@@ -1065,7 +1221,7 @@
 .method observe()V
     .registers 7
 
-    .line 509
+    .line 570
     const-string v0, "airplane"
 
     const-string v1, "unknown"
@@ -1078,7 +1234,7 @@
 
     if-eqz v2, :cond_1c
 
-    .line 510
+    .line 571
     invoke-static {}, Lcom/android/systemui/k4/K4Network;->-$$Nest$sfgetpendingRemoval()Lcom/android/systemui/k4/K4Network$DataPolicy;
 
     move-result-object v2
@@ -1095,11 +1251,11 @@
 
     goto :goto_1c
 
-    .line 511
+    .line 572
     :cond_1a
     iput-boolean v3, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
 
-    .line 514
+    .line 575
     :cond_1c
     :goto_1c
     :try_start_1c
@@ -1121,7 +1277,7 @@
 
     move-result v2
 
-    .line 515
+    .line 576
     if-ne v2, v3, :cond_32
 
     const-string v2, "on"
@@ -1143,7 +1299,7 @@
     :try_end_3b
     .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_3b} :catch_3c
 
-    .line 516
+    .line 577
     goto :goto_40
 
     :catch_3c
@@ -1151,7 +1307,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 518
+    .line 579
     :goto_40
     :try_start_40
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
@@ -1176,7 +1332,7 @@
     :try_end_55
     .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_55} :catch_56
 
-    .line 519
+    .line 580
     goto :goto_5c
 
     :catch_56
@@ -1186,11 +1342,11 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 520
+    .line 581
     :goto_5c
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->networks()V
 
-    .line 522
+    .line 583
     :try_start_5f
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
@@ -1206,12 +1362,12 @@
 
     check-cast v0, Landroid/telephony/SubscriptionManager;
 
-    .line 523
+    .line 584
     new-instance v2, Lcom/android/systemui/k4/K4Network$Session$2;
 
     invoke-direct {v2, p0}, Lcom/android/systemui/k4/K4Network$Session$2;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
 
-    .line 527
+    .line 588
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v3}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -1224,7 +1380,7 @@
 
     invoke-virtual {v0, v3, v2}, Landroid/telephony/SubscriptionManager;->addOnSubscriptionsChangedListener(Ljava/util/concurrent/Executor;Landroid/telephony/SubscriptionManager$OnSubscriptionsChangedListener;)V
 
-    .line 528
+    .line 589
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v4, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda1;
@@ -1233,12 +1389,12 @@
 
     invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 529
+    .line 590
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->sim()V
     :try_end_8c
     .catch Ljava/lang/RuntimeException; {:try_start_5f .. :try_end_8c} :catch_8d
 
-    .line 530
+    .line 591
     goto :goto_91
 
     :catch_8d
@@ -1246,7 +1402,7 @@
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->missingSim()V
 
-    .line 532
+    .line 593
     :goto_91
     :try_start_91
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
@@ -1263,7 +1419,7 @@
 
     check-cast v0, Landroid/telephony/TelephonyManager;
 
-    .line 533
+    .line 594
     iget-object v2, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->audio:Lcom/android/systemui/k4/K4Audio;
@@ -1278,7 +1434,7 @@
     :try_end_ae
     .catch Ljava/lang/RuntimeException; {:try_start_91 .. :try_end_ae} :catch_d8
 
-    .line 534
+    .line 595
     :try_start_ae
     iget-object v2, p0, Lcom/android/systemui/k4/K4Network$Session;->audio:Lcom/android/systemui/k4/K4Audio;
 
@@ -1287,7 +1443,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_ae .. :try_end_b3} :catch_b4
     .catch Ljava/lang/LinkageError; {:try_start_ae .. :try_end_b3} :catch_b4
 
-    .line 535
+    .line 596
     :goto_b3
     goto :goto_bb
 
@@ -1301,13 +1457,13 @@
 
     goto :goto_b3
 
-    .line 536
+    .line 597
     :goto_bb
     new-instance v2, Lcom/android/systemui/k4/K4Network$Session$Calls;
 
     invoke-direct {v2, p0}, Lcom/android/systemui/k4/K4Network$Session$Calls;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
 
-    .line 537
+    .line 598
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v3}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -1320,7 +1476,7 @@
 
     invoke-virtual {v0, v3, v2}, Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V
 
-    .line 538
+    .line 599
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v4, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;
@@ -1331,7 +1487,7 @@
     :try_end_d7
     .catch Ljava/lang/RuntimeException; {:try_start_b5 .. :try_end_d7} :catch_d8
 
-    .line 539
+    .line 600
     goto :goto_e1
 
     :catch_d8
@@ -1343,7 +1499,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 541
+    .line 602
     :goto_e1
     :try_start_e1
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
@@ -1360,12 +1516,12 @@
 
     check-cast v0, Landroid/os/PowerManager;
 
-    .line 542
+    .line 603
     new-instance v2, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda4;
 
     invoke-direct {v2, p0}, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/k4/K4Network$Session;)V
 
-    .line 544
+    .line 605
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v3}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -1378,7 +1534,7 @@
 
     invoke-virtual {v0, v3, v2}, Landroid/os/PowerManager;->addThermalStatusListener(Ljava/util/concurrent/Executor;Landroid/os/PowerManager$OnThermalStatusChangedListener;)V
 
-    .line 545
+    .line 606
     iget-object v3, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v4, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda5;
@@ -1389,7 +1545,7 @@
     :try_end_10b
     .catch Ljava/lang/RuntimeException; {:try_start_e1 .. :try_end_10b} :catch_10c
 
-    .line 546
+    .line 607
     goto :goto_112
 
     :catch_10c
@@ -1399,7 +1555,7 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 547
+    .line 608
     :goto_112
     return-void
 .end method
@@ -1407,7 +1563,7 @@
 .method open()V
     .registers 5
 
-    .line 494
+    .line 555
     :try_start_0
     new-instance v0, Landroid/content/IntentFilter;
 
@@ -1415,27 +1571,27 @@
 
     invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 495
+    .line 556
     const-string v1, "android.intent.action.SCREEN_ON"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 496
+    .line 557
     const-string v1, "android.intent.action.AIRPLANE_MODE"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 497
+    .line 558
     const-string v1, "android.intent.action.BATTERY_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 498
+    .line 559
     const-string v1, "android.net.wifi.WIFI_STATE_CHANGED"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 499
+    .line 560
     iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v1}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -1448,7 +1604,7 @@
 
     invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 500
+    .line 561
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v1, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda0;
@@ -1457,7 +1613,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 501
+    .line 562
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Network;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Network;)Landroid/content/Context;
@@ -1480,24 +1636,24 @@
     :try_end_46
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_46} :catch_47
 
-    .line 505
+    .line 566
     goto :goto_52
 
-    .line 502
+    .line 563
     :catch_47
     move-exception v0
 
-    .line 503
+    .line 564
     const-string v0, "screen"
 
     const-string v1, "unknown"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 504
+    .line 565
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->close()V
 
-    .line 506
+    .line 567
     :goto_52
     return-void
 .end method
@@ -1505,7 +1661,7 @@
 .method phase(Ljava/lang/String;)V
     .registers 3
 
-    .line 474
+    .line 535
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
@@ -1522,16 +1678,16 @@
 
     goto :goto_25
 
-    .line 475
+    .line 536
     :cond_f
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->phase:Ljava/lang/String;
 
-    .line 476
+    .line 537
     const-string v0, "call_phase"
 
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 477
+    .line 538
     :try_start_16
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->audio:Lcom/android/systemui/k4/K4Audio;
 
@@ -1540,7 +1696,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_16 .. :try_end_1b} :catch_1c
     .catch Ljava/lang/LinkageError; {:try_start_16 .. :try_end_1b} :catch_1c
 
-    .line 478
+    .line 539
     goto :goto_24
 
     :catch_1c
@@ -1552,11 +1708,11 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 479
+    .line 540
     :goto_24
     return-void
 
-    .line 474
+    .line 535
     :cond_25
     :goto_25
     return-void
@@ -1565,26 +1721,26 @@
 .method policyChanged(Lcom/android/systemui/k4/K4Network$DataPolicy;Z)V
     .registers 4
 
-    .line 461
+    .line 520
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3e
+    if-eqz v0, :cond_47
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
     if-eq v0, p1, :cond_b
 
-    goto :goto_3e
+    goto :goto_47
 
-    .line 462
+    .line 521
     :cond_b
     iget p1, p1, Lcom/android/systemui/k4/K4Network$DataPolicy;->sub:I
 
     iput p1, p0, Lcom/android/systemui/k4/K4Network$Session;->policySub:I
 
-    .line 463
+    .line 522
     if-eqz p2, :cond_13
 
     const/4 p1, 0x1
@@ -1597,22 +1753,31 @@
     :goto_14
     iput p1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPolicy:I
 
-    .line 464
-    if-nez p2, :cond_1b
+    .line 524
+    const-string p1, "data_on"
+
+    invoke-static {p2}, Lcom/android/systemui/k4/K4Network;->-$$Nest$smflag(Z)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, p1, v0}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 525
+    if-nez p2, :cond_24
 
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
-    .line 465
-    :cond_1b
+    .line 526
+    :cond_24
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
     const-string v0, "data"
 
-    if-eqz p1, :cond_35
+    if-eqz p1, :cond_3e
 
-    if-nez p2, :cond_35
+    if-nez p2, :cond_3e
 
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -1626,52 +1791,52 @@
 
     move-result p1
 
-    if-eqz p1, :cond_35
+    if-eqz p1, :cond_3e
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->sim()V
 
-    goto :goto_3d
+    goto :goto_46
 
-    .line 466
-    :cond_35
+    .line 527
+    :cond_3e
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
-    if-eqz p1, :cond_3d
+    if-eqz p1, :cond_46
 
     const/4 p1, 0x0
 
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 467
-    :cond_3d
-    :goto_3d
+    .line 528
+    :cond_46
+    :goto_46
     return-void
 
-    .line 461
-    :cond_3e
-    :goto_3e
+    .line 520
+    :cond_47
+    :goto_47
     return-void
 .end method
 
 .method presence(I)Ljava/lang/String;
     .registers 2
 
-    .line 339
+    .line 375
     packed-switch p1, :pswitch_data_c
 
-    .line 349
+    .line 385
     :pswitch_3
     const-string p1, "unknown"
 
     return-object p1
 
-    .line 348
+    .line 384
     :pswitch_6
     const-string p1, "present"
 
     return-object p1
 
-    .line 340
+    .line 376
     :pswitch_9
     const-string p1, "absent"
 
@@ -1694,28 +1859,28 @@
 .method retirePolicy()V
     .registers 4
 
-    .line 431
+    .line 480
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    .line 432
+    .line 481
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Network$Session;->policy:Lcom/android/systemui/k4/K4Network$DataPolicy;
 
-    .line 433
+    .line 482
     const/4 v1, 0x0
 
     iput v1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPolicy:I
 
-    .line 434
+    .line 483
     const/4 v2, -0x1
 
     iput v2, p0, Lcom/android/systemui/k4/K4Network$Session;->policySub:I
 
-    .line 435
+    .line 484
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPending:Z
 
-    .line 436
+    .line 485
     if-eqz v0, :cond_1b
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$DataPolicy;->remove()Z
@@ -1724,15 +1889,15 @@
 
     if-nez v1, :cond_1b
 
-    .line 437
+    .line 486
     invoke-static {v0}, Lcom/android/systemui/k4/K4Network;->-$$Nest$sfputpendingRemoval(Lcom/android/systemui/k4/K4Network$DataPolicy;)V
 
-    .line 438
+    .line 487
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->policyCleanupFailed:Z
 
-    .line 440
+    .line 489
     :cond_1b
     return-void
 .end method
@@ -1740,12 +1905,12 @@
 .method screen(Z)V
     .registers 14
 
-    .line 186
+    .line 220
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
 
-    if-eqz v0, :cond_185
+    if-eqz v0, :cond_192
 
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->screenKnown:Z
 
@@ -1755,9 +1920,9 @@
 
     if-ne v0, p1, :cond_10
 
-    goto/16 :goto_185
+    goto/16 :goto_192
 
-    .line 187
+    .line 221
     :cond_10
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->screenKnown:Z
 
@@ -1776,14 +1941,14 @@
     :cond_1a
     move v0, v2
 
-    .line 188
+    .line 222
     :goto_1b
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->screenKnown:Z
 
-    .line 189
+    .line 223
     iput-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
-    .line 190
+    .line 224
     const-string v3, "screen"
 
     invoke-static {p1}, Lcom/android/systemui/k4/K4Network;->-$$Nest$smflag(Z)Ljava/lang/String;
@@ -1792,8 +1957,8 @@
 
     invoke-virtual {p0, v3, v4}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 191
-    if-eqz p1, :cond_184
+    .line 225
+    if-eqz p1, :cond_191
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
@@ -1801,9 +1966,9 @@
 
     if-nez p1, :cond_32
 
-    goto/16 :goto_184
+    goto/16 :goto_191
 
-    .line 192
+    .line 226
     :cond_32
     if-eqz v0, :cond_3b
 
@@ -1813,7 +1978,7 @@
 
     invoke-virtual {p0, p1, v3}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 193
+    .line 227
     :cond_3b
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
@@ -1823,12 +1988,12 @@
 
     move-result p1
 
-    .line 194
+    .line 228
     const-string v4, "unknown"
 
     if-eqz p1, :cond_67
 
-    .line 195
+    .line 229
     iget-boolean v5, p0, Lcom/android/systemui/k4/K4Network$Session;->airplaneChanged:Z
 
     const-string v6, "call_window"
@@ -1850,7 +2015,7 @@
 
     goto :goto_64
 
-    .line 196
+    .line 230
     :cond_5a
     iget-object v5, p0, Lcom/android/systemui/k4/K4Network$Session;->darkWifi:Ljava/lang/String;
 
@@ -1862,31 +2027,46 @@
 
     goto :goto_67
 
-    .line 195
+    .line 229
     :cond_64
     :goto_64
     invoke-virtual {p0, v6, v4}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 198
+    .line 232
     :cond_67
     :goto_67
+    iget-object v5, p0, Lcom/android/systemui/k4/K4Network$Session;->darkCause:Ljava/lang/String;
+
+    if-eqz v5, :cond_72
+
+    const-string v5, "data_cause"
+
+    iget-object v6, p0, Lcom/android/systemui/k4/K4Network$Session;->darkCause:Ljava/lang/String;
+
+    invoke-virtual {p0, v5, v6}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 233
+    :cond_72
     const/4 v5, 0x0
 
+    iput-object v5, p0, Lcom/android/systemui/k4/K4Network$Session;->darkCause:Ljava/lang/String;
+
+    .line 234
     iput-object v5, p0, Lcom/android/systemui/k4/K4Network$Session;->darkWifi:Ljava/lang/String;
 
-    .line 199
+    .line 235
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->callGap:Z
 
-    .line 200
+    .line 236
     iget-boolean v6, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiPending:Z
 
-    .line 201
+    .line 237
     invoke-virtual {p0, v1}, Lcom/android/systemui/k4/K4Network$Session;->finishLoss(Z)V
 
-    .line 202
+    .line 238
     invoke-virtual {p0, v2}, Lcom/android/systemui/k4/K4Network$Session;->finishLoss(Z)V
 
-    .line 203
+    .line 239
     iget-object v7, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
     invoke-virtual {v7}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
@@ -1897,12 +2077,12 @@
 
     move-result-object v7
 
-    :goto_7e
+    :goto_8b
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_ce
+    if-eqz v8, :cond_db
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1910,14 +2090,14 @@
 
     check-cast v8, Ljava/util/Map$Entry;
 
-    .line 204
+    .line 240
     invoke-interface {v8}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v9
 
     check-cast v9, Ljava/lang/String;
 
-    .line 205
+    .line 241
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -1952,12 +2132,12 @@
 
     invoke-virtual {p0, v10, v8}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 206
+    .line 242
     invoke-virtual {v3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-nez v8, :cond_cd
+    if-nez v8, :cond_da
 
     iget-object v8, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -1965,7 +2145,7 @@
 
     move-result v8
 
-    if-eqz v8, :cond_cd
+    if-eqz v8, :cond_da
 
     iget-object v8, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -1977,28 +2157,28 @@
 
     invoke-virtual {p0, v9, v8}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 207
-    :cond_cd
-    goto :goto_7e
+    .line 243
+    :cond_da
+    goto :goto_8b
 
-    .line 208
-    :cond_ce
+    .line 244
+    :cond_db
     iget-object v7, p0, Lcom/android/systemui/k4/K4Network$Session;->counts:Ljava/util/HashMap;
 
     invoke-virtual {v7}, Ljava/util/HashMap;->clear()V
 
-    .line 209
+    .line 245
     iget-boolean v7, p0, Lcom/android/systemui/k4/K4Network$Session;->simDirty:Z
 
     const-string v8, "disconnected"
 
-    if-nez v7, :cond_f0
+    if-nez v7, :cond_fd
 
     iget v7, p0, Lcom/android/systemui/k4/K4Network$Session;->dataPolicy:I
 
     const-string v9, "data"
 
-    if-gez v7, :cond_ec
+    if-gez v7, :cond_f9
 
     iget-object v7, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -2010,24 +2190,24 @@
 
     move-result v7
 
-    if-eqz v7, :cond_ec
+    if-eqz v7, :cond_f9
 
-    goto :goto_f0
+    goto :goto_fd
 
-    .line 210
-    :cond_ec
+    .line 246
+    :cond_f9
     invoke-virtual {p0, v9, v5}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_f3
+    goto :goto_100
 
-    .line 209
-    :cond_f0
-    :goto_f0
+    .line 245
+    :cond_fd
+    :goto_fd
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->sim()V
 
-    .line 212
-    :goto_f3
-    if-eqz p1, :cond_100
+    .line 248
+    :goto_100
+    if-eqz p1, :cond_10d
 
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -2039,21 +2219,21 @@
 
     invoke-virtual {p0, v3, p1}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 213
-    :cond_100
-    if-eqz v0, :cond_105
+    .line 249
+    :cond_10d
+    if-eqz v0, :cond_112
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->firmware()V
 
-    .line 214
-    :cond_105
-    if-eqz v0, :cond_15d
+    .line 250
+    :cond_112
+    if-eqz v0, :cond_16a
 
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->observing:Z
 
-    if-eqz p1, :cond_15d
+    if-eqz p1, :cond_16a
 
-    .line 215
+    .line 251
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
     const-string v0, "wifi"
@@ -2068,15 +2248,15 @@
 
     move-result p1
 
-    if-eqz p1, :cond_131
+    if-eqz p1, :cond_13e
 
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiStopping:Z
 
-    if-nez p1, :cond_131
+    if-nez p1, :cond_13e
 
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
-    .line 216
+    .line 252
     const-string v0, "airplane"
 
     invoke-virtual {p1, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2089,23 +2269,23 @@
 
     move-result p1
 
-    if-eqz p1, :cond_131
+    if-eqz p1, :cond_13e
 
     move p1, v1
 
-    goto :goto_132
+    goto :goto_13f
 
-    :cond_131
+    :cond_13e
     move p1, v2
 
-    .line 217
-    :goto_132
-    if-nez p1, :cond_135
+    .line 253
+    :goto_13f
+    if-nez p1, :cond_142
 
-    goto :goto_158
+    goto :goto_165
 
-    .line 218
-    :cond_135
+    .line 254
+    :cond_142
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
     const-string v0, "wifi_network"
@@ -2120,15 +2300,15 @@
 
     move-result p1
 
-    if-eqz p1, :cond_148
+    if-eqz p1, :cond_155
 
     const-string v4, "ok"
 
-    goto :goto_158
+    goto :goto_165
 
-    .line 219
-    :cond_148
-    if-eqz v6, :cond_158
+    .line 255
+    :cond_155
+    if-eqz v6, :cond_165
 
     iget-object p1, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
 
@@ -2140,86 +2320,86 @@
 
     move-result p1
 
-    if-eqz p1, :cond_158
+    if-eqz p1, :cond_165
 
     const-string v4, "bad"
 
-    .line 217
-    :cond_158
-    :goto_158
+    .line 253
+    :cond_165
+    :goto_165
     const-string p1, "standby_wifi"
 
     invoke-virtual {p0, p1, v4}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 221
-    :cond_15d
+    .line 257
+    :cond_16a
     iput-boolean v2, p0, Lcom/android/systemui/k4/K4Network$Session;->airplaneChanged:Z
 
-    .line 222
+    .line 258
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Network$Session;->observing:Z
 
-    if-nez p1, :cond_183
+    if-nez p1, :cond_190
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result p1
 
-    if-eqz p1, :cond_183
+    if-eqz p1, :cond_190
 
-    .line 223
+    .line 259
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->observing:Z
 
-    .line 224
-    :try_start_16b
+    .line 260
+    :try_start_178
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->observe()V
-    :try_end_16e
-    .catchall {:try_start_16b .. :try_end_16e} :catchall_178
+    :try_end_17b
+    .catchall {:try_start_178 .. :try_end_17b} :catchall_185
 
-    .line 225
+    .line 261
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result p1
 
-    if-nez p1, :cond_183
+    if-nez p1, :cond_190
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->close()V
 
-    goto :goto_183
+    goto :goto_190
 
-    :catchall_178
+    :catchall_185
     move-exception p1
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
 
-    if-nez v0, :cond_182
+    if-nez v0, :cond_18f
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->close()V
 
-    :cond_182
+    :cond_18f
     throw p1
 
-    .line 227
-    :cond_183
-    :goto_183
+    .line 263
+    :cond_190
+    :goto_190
     return-void
 
-    .line 191
-    :cond_184
-    :goto_184
+    .line 225
+    :cond_191
+    :goto_191
     return-void
 
-    .line 186
-    :cond_185
-    :goto_185
+    .line 220
+    :cond_192
+    :goto_192
     return-void
 .end method
 
 .method send(Ljava/lang/String;Ljava/lang/String;)V
     .registers 8
 
-    .line 136
+    .line 170
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
 
     move-result v0
@@ -2228,7 +2408,7 @@
 
     return-void
 
-    .line 140
+    .line 174
     :cond_7
     const-string v0, "data"
 
@@ -2238,7 +2418,7 @@
 
     if-eqz v0, :cond_4e
 
-    .line 141
+    .line 175
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -2252,7 +2432,7 @@
     :cond_15
     move v2, v1
 
-    .line 142
+    .line 176
     :goto_16
     if-eqz v2, :cond_20
 
@@ -2264,7 +2444,7 @@
 
     check-cast p2, Ljava/lang/String;
 
-    .line 143
+    .line 177
     :cond_20
     iget-boolean v3, p0, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
@@ -2274,7 +2454,7 @@
 
     goto :goto_4d
 
-    .line 144
+    .line 178
     :cond_27
     iget v3, p0, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
@@ -2303,7 +2483,7 @@
     :cond_3e
     move v0, v1
 
-    .line 145
+    .line 179
     :goto_3f
     if-eqz v2, :cond_46
 
@@ -2313,23 +2493,23 @@
 
     return-void
 
-    .line 146
+    .line 180
     :cond_46
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Network$Session;->dataMasked:Z
 
-    .line 147
+    .line 181
     if-eqz v0, :cond_4e
 
     const-string p2, "unknown"
 
     goto :goto_4e
 
-    .line 143
+    .line 177
     :cond_4d
     :goto_4d
     return-void
 
-    .line 149
+    .line 183
     :cond_4e
     :goto_4e
     :try_start_4e
@@ -2343,21 +2523,21 @@
     :try_end_57
     .catch Ljava/lang/RuntimeException; {:try_start_4e .. :try_end_57} :catch_58
 
-    .line 153
+    .line 187
     goto :goto_60
 
-    .line 150
+    .line 184
     :catch_58
     move-exception p1
 
-    .line 152
+    .line 186
     const-string p1, "K4Network"
 
     const-string p2, "Event delivery failed"
 
     invoke-static {p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 154
+    .line 188
     :goto_60
     return-void
 .end method
@@ -2365,7 +2545,7 @@
 .method sim()V
     .registers 17
 
-    .line 367
+    .line 403
     move-object/from16 v1, p0
 
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Network$Session;->live()Z
@@ -2376,7 +2556,7 @@
 
     return-void
 
-    .line 368
+    .line 404
     :cond_9
     iget-boolean v0, v1, Lcom/android/systemui/k4/K4Network$Session;->interactive:Z
 
@@ -2386,16 +2566,16 @@
 
     if-nez v0, :cond_16
 
-    .line 369
+    .line 405
     iput-boolean v3, v1, Lcom/android/systemui/k4/K4Network$Session;->simDirty:Z
 
-    .line 370
+    .line 406
     invoke-virtual {v1, v2}, Lcom/android/systemui/k4/K4Network$Session;->count(Ljava/lang/String;)V
 
-    .line 371
+    .line 407
     return-void
 
-    .line 373
+    .line 409
     :cond_16
     iget-boolean v0, v1, Lcom/android/systemui/k4/K4Network$Session;->simDirty:Z
 
@@ -2430,11 +2610,11 @@
     :cond_31
     move v5, v4
 
-    .line 374
+    .line 410
     :goto_32
     iput-boolean v4, v1, Lcom/android/systemui/k4/K4Network$Session;->simDirty:Z
 
-    .line 376
+    .line 412
     :try_start_34
     iget-object v0, v1, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
@@ -2452,14 +2632,14 @@
 
     check-cast v6, Landroid/telephony/TelephonyManager;
 
-    .line 377
+    .line 413
     invoke-virtual {v6}, Landroid/telephony/TelephonyManager;->getActiveModemCount()I
 
     move-result v7
     :try_end_47
-    .catch Ljava/lang/RuntimeException; {:try_start_34 .. :try_end_47} :catch_10c
+    .catch Ljava/lang/RuntimeException; {:try_start_34 .. :try_end_47} :catch_111
 
-    .line 378
+    .line 414
     const-string v8, "unknown"
 
     if-lez v7, :cond_51
@@ -2476,7 +2656,7 @@
     :cond_51
     move-object v9, v8
 
-    .line 379
+    .line 415
     :goto_52
     if-le v7, v3, :cond_5a
 
@@ -2491,7 +2671,7 @@
     :cond_5a
     move-object v10, v8
 
-    .line 382
+    .line 418
     :goto_5b
     if-eq v7, v3, :cond_60
 
@@ -2508,12 +2688,12 @@
 
     if-eq v7, v3, :cond_6e
 
-    .line 383
+    .line 419
     invoke-virtual {v8, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
     :try_end_6c
-    .catch Ljava/lang/RuntimeException; {:try_start_4b .. :try_end_6c} :catch_10c
+    .catch Ljava/lang/RuntimeException; {:try_start_4b .. :try_end_6c} :catch_111
 
     if-nez v0, :cond_70
 
@@ -2525,7 +2705,7 @@
     :cond_70
     move v11, v4
 
-    .line 384
+    .line 420
     :goto_71
     const-string v12, "absent"
 
@@ -2547,7 +2727,7 @@
 
     if-eqz v0, :cond_8d
 
-    .line 385
+    .line 421
     if-eq v7, v3, :cond_8b
 
     invoke-virtual {v12, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2569,7 +2749,7 @@
 
     goto :goto_96
 
-    .line 386
+    .line 422
     :cond_8d
     invoke-virtual {v13, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2584,19 +2764,19 @@
     :cond_95
     move v15, v14
 
-    .line 387
+    .line 423
     :goto_96
     iget v3, v1, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
-    .line 388
+    .line 424
     iput v14, v1, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
     :try_end_9a
-    .catch Ljava/lang/RuntimeException; {:try_start_7a .. :try_end_9a} :catch_10c
+    .catch Ljava/lang/RuntimeException; {:try_start_7a .. :try_end_9a} :catch_111
 
-    .line 389
+    .line 425
     if-ltz v15, :cond_a5
 
-    .line 390
+    .line 426
     :try_start_9c
     invoke-static {v15}, Landroid/telephony/SubscriptionManager;->getSubscriptionId(I)I
 
@@ -2608,21 +2788,21 @@
 
     goto :goto_a4
 
-    .line 391
+    .line 427
     :catch_a3
     move-exception v0
 
     :goto_a4
     nop
 
-    .line 393
+    .line 429
     :cond_a5
     :try_start_a5
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Network$Session;->defaultData()I
 
     move-result v0
 
-    .line 394
+    .line 430
     if-ltz v3, :cond_b6
 
     iget v14, v1, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
@@ -2633,11 +2813,11 @@
 
     if-eq v0, v3, :cond_b6
 
-    .line 395
+    .line 431
     :cond_b3
     invoke-virtual {v1, v2, v8}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 396
+    .line 432
     :cond_b6
     if-eqz v11, :cond_ba
 
@@ -2661,16 +2841,16 @@
 
     if-eq v0, v2, :cond_cf
 
-    .line 398
+    .line 434
     :cond_ca
     iput v4, v1, Lcom/android/systemui/k4/K4Network$Session;->dataPolicy:I
 
-    .line 399
+    .line 435
     const/4 v2, -0x1
 
     iput v2, v1, Lcom/android/systemui/k4/K4Network$Session;->policySub:I
 
-    .line 403
+    .line 439
     :cond_cf
     if-gez v0, :cond_d4
 
@@ -2678,18 +2858,18 @@
 
     iput v2, v1, Lcom/android/systemui/k4/K4Network$Session;->singleSub:I
 
-    .line 404
+    .line 440
     :cond_d4
     const-string v2, "sim0"
 
     invoke-virtual {v1, v2, v9, v5}, Lcom/android/systemui/k4/K4Network$Session;->simState(Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 405
+    .line 441
     const-string v2, "sim1"
 
     invoke-virtual {v1, v2, v10, v5}, Lcom/android/systemui/k4/K4Network$Session;->simState(Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 406
+    .line 442
     const-string v2, "sim"
 
     invoke-virtual {v13, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2706,7 +2886,7 @@
 
     goto :goto_fe
 
-    .line 407
+    .line 443
     :cond_ed
     invoke-virtual {v12, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2729,7 +2909,7 @@
 
     goto :goto_ff
 
-    .line 406
+    .line 442
     :cond_fe
     :goto_fe
     move-object v8, v13
@@ -2738,35 +2918,40 @@
     :goto_ff
     invoke-virtual {v1, v2, v8, v5}, Lcom/android/systemui/k4/K4Network$Session;->simState(Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 408
+    .line 444
     invoke-virtual {v1, v6, v0}, Lcom/android/systemui/k4/K4Network$Session;->bindPolicy(Landroid/telephony/TelephonyManager;I)V
 
-    .line 409
+    .line 445
+    iget-object v0, v1, Lcom/android/systemui/k4/K4Network$Session;->sims:Lcom/android/systemui/k4/K4Sims;
+
+    invoke-virtual {v0, v6, v7}, Lcom/android/systemui/k4/K4Sims;->bind(Landroid/telephony/TelephonyManager;I)V
+
+    .line 446
     const-string v0, "data"
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v0, v2}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_10b
-    .catch Ljava/lang/RuntimeException; {:try_start_a5 .. :try_end_10b} :catch_10c
+    :try_end_110
+    .catch Ljava/lang/RuntimeException; {:try_start_a5 .. :try_end_110} :catch_111
 
-    .line 410
-    goto :goto_110
+    .line 447
+    goto :goto_115
 
-    :catch_10c
+    :catch_111
     move-exception v0
 
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Network$Session;->missingSim()V
 
-    .line 411
-    :goto_110
+    .line 448
+    :goto_115
     return-void
 .end method
 
 .method simState(Ljava/lang/String;Ljava/lang/String;Z)V
     .registers 5
 
-    .line 361
+    .line 397
     if-eqz p3, :cond_36
 
     iget-object p3, p0, Lcom/android/systemui/k4/K4Network$Session;->latest:Ljava/util/HashMap;
@@ -2791,7 +2976,7 @@
 
     if-eqz p3, :cond_36
 
-    .line 362
+    .line 398
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2820,18 +3005,18 @@
 
     invoke-virtual {p0, p3, v0}, Lcom/android/systemui/k4/K4Network$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 363
+    .line 399
     :cond_36
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 364
+    .line 400
     return-void
 .end method
 
 .method slot(Landroid/telephony/TelephonyManager;I)Ljava/lang/String;
     .registers 3
 
-    .line 354
+    .line 390
     :try_start_0
     invoke-virtual {p1, p2}, Landroid/telephony/TelephonyManager;->getSimState(I)I
 
@@ -2845,7 +3030,7 @@
 
     return-object p1
 
-    .line 355
+    .line 391
     :catch_9
     move-exception p1
 
@@ -2867,7 +3052,7 @@
         }
     .end annotation
 
-    .line 300
+    .line 336
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session;->this$0:Lcom/android/systemui/k4/K4Network;
 
@@ -2883,7 +3068,7 @@
 
     check-cast v0, Landroid/net/ConnectivityManager;
 
-    .line 301
+    .line 337
     new-instance v1, Landroid/net/NetworkRequest$Builder;
 
     invoke-direct {v1}, Landroid/net/NetworkRequest$Builder;-><init>()V
@@ -2892,7 +3077,7 @@
 
     move-result-object v1
 
-    .line 302
+    .line 338
     const/16 v2, 0xc
 
     invoke-virtual {v1, v2}, Landroid/net/NetworkRequest$Builder;->addCapability(I)Landroid/net/NetworkRequest$Builder;
@@ -2903,12 +3088,12 @@
 
     move-result-object v1
 
-    .line 303
+    .line 339
     new-instance v2, Lcom/android/systemui/k4/K4Network$Session$Transport;
 
     invoke-direct {v2, p0, p2, p3}, Lcom/android/systemui/k4/K4Network$Session$Transport;-><init>(Lcom/android/systemui/k4/K4Network$Session;Ljava/lang/String;I)V
 
-    .line 304
+    .line 340
     new-instance p3, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -2919,7 +3104,7 @@
 
     invoke-virtual {v0, v1, v2, p3}, Landroid/net/ConnectivityManager;->registerNetworkCallback(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;Landroid/os/Handler;)V
 
-    .line 305
+    .line 341
     iget-object p3, p0, Lcom/android/systemui/k4/K4Network$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v1, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda6;
@@ -2928,12 +3113,12 @@
 
     invoke-virtual {p3, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 306
+    .line 342
     invoke-virtual {p1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
     :try_end_3f
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3f} :catch_40
 
-    .line 307
+    .line 343
     goto :goto_46
 
     :catch_40
@@ -2943,7 +3128,7 @@
 
     invoke-virtual {p0, p2, p1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 308
+    .line 344
     :goto_46
     return-void
 .end method
@@ -2951,10 +3136,10 @@
 .method wifi(I)V
     .registers 6
 
-    .line 239
+    .line 275
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Network$Session;->firmware()V
 
-    .line 240
+    .line 276
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -2973,14 +3158,14 @@
     :goto_b
     iput-boolean v3, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiStopping:Z
 
-    .line 241
+    .line 277
     iget-boolean v3, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiStopping:Z
 
     if-eqz v3, :cond_13
 
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Network$Session;->wifiPending:Z
 
-    .line 242
+    .line 278
     :cond_13
     const-string v1, "wifi"
 
@@ -2992,7 +3177,7 @@
 
     goto :goto_2d
 
-    .line 243
+    .line 279
     :cond_1d
     if-ne p1, v0, :cond_25
 
@@ -3002,7 +3187,7 @@
 
     goto :goto_2d
 
-    .line 244
+    .line 280
     :cond_25
     const/4 v0, 0x4
 
@@ -3012,7 +3197,7 @@
 
     invoke-virtual {p0, v1, p1}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 245
+    .line 281
     :cond_2d
     :goto_2d
     return-void
