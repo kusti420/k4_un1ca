@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../smali/com/k4/devicecare/*.smali from the Java sources here (javac + d8 + baksmali).
+# Regenerates ../smali/com/samsung/android/sm/battery/ui/setting/*.smali from the Java sources here (javac + d8 + baksmali).
 # The stubs (stubs/) mirror the obfuscated Device Care (SmartManager_v5) and SDHMS classes the code links against;
 # they are not shipped.
 set -euo pipefail

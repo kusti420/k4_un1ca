@@ -17,7 +17,7 @@ index 220788e3..09cc6e44 100644
  
 +    iget-object v0, p0, Lcom/android/server/wm/ActivityTaskManagerService;->mContext:Landroid/content/Context;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/PlayIntegrityHooks;->shouldBypassTaskPermission(Landroid/content/Context;)Z
++    invoke-static {v0}, Lcom/samsung/android/core/compat/PlayIntegrityHooks;->shouldBypassTaskPermission(Landroid/content/Context;)Z
 +
 +    move-result v0
 +
@@ -71,7 +71,7 @@ index 220788e3..09cc6e44 100644
  
 +    iget-object v0, p0, Lcom/android/server/wm/ActivityTaskManagerService;->mContext:Landroid/content/Context;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/PlayIntegrityHooks;->shouldBypassTaskPermission(Landroid/content/Context;)Z
++    invoke-static {v0}, Lcom/samsung/android/core/compat/PlayIntegrityHooks;->shouldBypassTaskPermission(Landroid/content/Context;)Z
 +
 +    move-result v0
 +

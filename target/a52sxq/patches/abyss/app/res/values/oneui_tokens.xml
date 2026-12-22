@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI port: stand-ins for the IchthysOS framework tokens the pages read
+     (com.android.internal.R.string.ichthys_font_display / ichthys_font_text, dimen
+     ichthys_radius). An empty font family = the system font the user chose in One UI. -->
+<resources>
+    <string name="abyss_font_display" translatable="false"></string>
+    <string name="abyss_font_text" translatable="false"></string>
+    <dimen name="abyss_radius">22dp</dimen>
+</resources>

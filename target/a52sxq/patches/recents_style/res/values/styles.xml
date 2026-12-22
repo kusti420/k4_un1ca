@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- frameworks/opt/slimrecent/res/values/styles.xml Animation.SlimRecentScreenOrig.Left / .Right and
+     Animation.SlimRecentScreen: the panel and sidebar windows' WindowManager.LayoutParams.windowAnimations, so the
+     window manager slides / scales the window (off SystemUI's main thread) as on IchthysOS. customize.sh splices these
+     <style> entries into SystemUI's res/values/styles.xml; SlimRes looks them up by name. -->
+<resources>
+    <style name="slim_recents_window_left" parent="">
+        <item name="android:windowEnterAnimation">@anim/slim_recents_window_enter_left</item>
+        <item name="android:windowExitAnimation">@anim/slim_recents_window_exit_left</item>
+    </style>
+    <style name="slim_recents_window_right" parent="">
+        <item name="android:windowEnterAnimation">@anim/slim_recents_window_enter_right</item>
+        <item name="android:windowExitAnimation">@anim/slim_recents_window_exit_right</item>
+    </style>
+    <style name="slim_recents_window_scale" parent="">
+        <item name="android:windowEnterAnimation">@anim/slim_recents_window_scale_enter</item>
+        <item name="android:windowExitAnimation">@anim/slim_recents_window_scale_exit</item>
+    </style>
+</resources>

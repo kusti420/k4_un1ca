@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_title">Abyss’ten döndünüz</string>
+    <string name="wb_when">%1$s – %2$s · Abyss’te geçen süre: %3$s</string>
+    <string name="wb_battery">Pil düzeyi %1$d %% → %2$d %% · Ölçülen tüketim: %3$s mAh</string>
+    <string name="wb_battery_nomah">Pil düzeyi %1$d %% → %2$d %%</string>
+    <string name="wb_charging">Şarja bağlı geçen süre: %s</string>
+    <string name="wb_estimate">Başlangıçtaki tahmin: ≈ %1$s (%2$s–%3$s)</string>
+    <string name="wb_estimate_mode">Başlangıçtaki tahmin: ≈ %1$s (%2$s–%3$s), %4$s</string>
+    <string name="wb_pace_in">Gerçek tüketime göre: ≈ %s, tahmin aralığında ✓</string>
+    <string name="wb_pace_out">Gerçek tüketime göre: ≈ %s, tahmin aralığının dışında</string>
+    <string name="wb_pace_none">Oturum tahminle karşılaştırılamayacak kadar kısa sürdü.</string>
+    <string name="wb_pace_mixed">Karşılaştırma yapılamadı. Tahmin, ekran kapalıyken tek bir ses çıkışından müzik dinlemeye dayanır. Oturumun çoğunda koşullar farklıydı.</string>
+    <string name="wb_calls">Abyss’i kullanırken gelen aramalar ve SMS’ler bu telefona ulaşmadığından Android bunları gösteremez. Operatörünüz cevapsız aramaları SMS ile bildirebilir.</string>
+    <string name="wb_crash">Abyss beklenmedik şekilde kapandı veya telefon yeniden başladı. Müzikte kaldığınız yer korundu. Bu bilgi 15 saniyede bir kaydedilir.</string>
+    <string name="wb_music_only">Abyss art arda iki kez beklenmedik şekilde kapandığı için bir sonraki açılışta uygulamalar kapalı olacak ve yalnızca müzik dinleyebileceksiniz.</string>
+    <string name="wb_end">Bitiş saati: %1$s. Neden: %2$s.</string>
+    <string name="wb_end_user">“Back to Android” seçeneğini seçtiniz</string>
+    <string name="wb_end_guard_hold">Güç tuşunu 10 saniye basılı tuttunuz</string>
+    <string name="wb_end_guard_hangup">Abyss yanıt vermediği için güvenlik hizmeti Android’i yeniden başlattı</string>
+    <string name="wb_end_crash">Abyss kendiliğinden kapandı ve Android otomatik olarak yeniden başladı</string>
+    <string name="wb_end_error">Abyss bir hatayla karşılaştı ve Android’i yeniden başlattı</string>
+    <string name="wb_end_audio">Ses sistemi sürekli yeniden başladığı için Abyss Android’i yeniden başlattı</string>
+    <string name="wb_end_unknown">Android, Abyss dışından yeniden başlatıldı</string>
+    <string name="wb_log_title">Abyss günlüğünün son satırları:</string>
+    <string name="wb_ok">Tamam</string>
+    <string name="enter_music_only">Bir sonraki oturumda yalnızca müzik dinleyebilirsiniz. Abyss art arda iki kez beklenmedik şekilde kapandığı için uygulamalar bir oturum boyunca kapalı kalacak.</string>
+</resources>

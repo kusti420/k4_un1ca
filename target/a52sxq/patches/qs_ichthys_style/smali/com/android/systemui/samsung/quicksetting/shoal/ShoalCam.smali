@@ -1,0 +1,280 @@
+.class final Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam;
+.super Ljava/lang/Object;
+.source "ShoalCam.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam$HctSolver;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam$Frame;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam$CamUtils;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam$Cam;
+    }
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 12
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method static blue(I)I
+    .registers 1
+
+    .line 23
+    and-int/lit16 p0, p0, 0xff
+
+    return p0
+.end method
+
+.method private static constrain(III)I
+    .registers 3
+
+    .line 32
+    if-ge p0, p1, :cond_4
+
+    move p0, p1
+
+    goto :goto_7
+
+    :cond_4
+    if-le p0, p2, :cond_7
+
+    move p0, p2
+
+    :cond_7
+    :goto_7
+    return p0
+.end method
+
+.method static green(I)I
+    .registers 1
+
+    .line 19
+    shr-int/lit8 p0, p0, 0x8
+
+    and-int/lit16 p0, p0, 0xff
+
+    return p0
+.end method
+
+.method static lerp(FFF)F
+    .registers 3
+
+    .line 28
+    sub-float/2addr p1, p0
+
+    mul-float/2addr p1, p2
+
+    add-float/2addr p0, p1
+
+    return p0
+.end method
+
+.method static red(I)I
+    .registers 1
+
+    .line 15
+    shr-int/lit8 p0, p0, 0x10
+
+    and-int/lit16 p0, p0, 0xff
+
+    return p0
+.end method
+
+.method static xyzToColor(DDD)I
+    .registers 23
+
+    .line 37
+    const-wide v0, 0x4009ecbfb15b573fL    # 3.2406
+
+    mul-double v0, v0, p0
+
+    const-wide v2, -0x400767a0f9096bbaL    # -1.5372
+
+    mul-double v2, v2, p2
+
+    add-double/2addr v0, v2
+
+    const-wide v2, -0x402016f0068db8bbL    # -0.4986
+
+    mul-double v2, v2, p4
+
+    add-double/2addr v0, v2
+
+    const-wide/high16 v2, 0x4059000000000000L    # 100.0
+
+    div-double/2addr v0, v2
+
+    .line 38
+    const-wide v4, -0x4010fec56d5cfaadL    # -0.9689
+
+    mul-double v4, v4, p0
+
+    const-wide v6, 0x3ffe0346dc5d6388L    # 1.8758
+
+    mul-double v6, v6, p2
+
+    add-double/2addr v4, v6
+
+    const-wide v6, 0x3fa53f7ced916873L    # 0.0415
+
+    mul-double v6, v6, p4
+
+    add-double/2addr v4, v6
+
+    div-double/2addr v4, v2
+
+    .line 39
+    const-wide v6, 0x3fac84b5dcc63f14L    # 0.0557
+
+    mul-double v6, v6, p0
+
+    const-wide v8, -0x4035e353f7ced917L    # -0.204
+
+    mul-double v8, v8, p2
+
+    add-double/2addr v6, v8
+
+    const-wide v8, 0x3ff0e978d4fdf3b6L    # 1.057
+
+    mul-double v8, v8, p4
+
+    add-double/2addr v6, v8
+
+    div-double/2addr v6, v2
+
+    .line 41
+    const-wide v2, 0x3f69a5c37387b719L    # 0.0031308
+
+    cmpl-double v8, v0, v2
+
+    const-wide v9, 0x3fac28f5c28f5c29L    # 0.055
+
+    const-wide v11, 0x3fdaaaaaaaaaaaabL    # 0.4166666666666667
+
+    const-wide v13, 0x3ff0e147ae147ae1L    # 1.055
+
+    const-wide v15, 0x4029d70a3d70a3d7L    # 12.92
+
+    if-lez v8, :cond_6e
+
+    invoke-static {v0, v1, v11, v12}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v0
+
+    mul-double/2addr v0, v13
+
+    sub-double/2addr v0, v9
+
+    goto :goto_6f
+
+    :cond_6e
+    mul-double/2addr v0, v15
+
+    .line 42
+    :goto_6f
+    cmpl-double v8, v4, v2
+
+    if-lez v8, :cond_7a
+
+    invoke-static {v4, v5, v11, v12}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v4
+
+    mul-double/2addr v4, v13
+
+    sub-double/2addr v4, v9
+
+    goto :goto_7b
+
+    :cond_7a
+    mul-double/2addr v4, v15
+
+    .line 43
+    :goto_7b
+    cmpl-double v2, v6, v2
+
+    if-lez v2, :cond_86
+
+    invoke-static {v6, v7, v11, v12}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v2
+
+    mul-double/2addr v2, v13
+
+    sub-double/2addr v2, v9
+
+    goto :goto_88
+
+    :cond_86
+    mul-double v2, v6, v15
+
+    .line 45
+    :goto_88
+    const-wide v6, 0x406fe00000000000L    # 255.0
+
+    mul-double/2addr v0, v6
+
+    .line 46
+    invoke-static {v0, v1}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v0
+
+    long-to-int v0, v0
+
+    const/4 v1, 0x0
+
+    const/16 v8, 0xff
+
+    invoke-static {v0, v1, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam;->constrain(III)I
+
+    move-result v0
+
+    shl-int/lit8 v0, v0, 0x10
+
+    const/high16 v9, -0x1000000
+
+    or-int/2addr v0, v9
+
+    mul-double/2addr v4, v6
+
+    .line 47
+    invoke-static {v4, v5}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v4
+
+    long-to-int v4, v4
+
+    invoke-static {v4, v1, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam;->constrain(III)I
+
+    move-result v4
+
+    shl-int/lit8 v4, v4, 0x8
+
+    or-int/2addr v0, v4
+
+    mul-double/2addr v2, v6
+
+    .line 48
+    invoke-static {v2, v3}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v2
+
+    long-to-int v2, v2
+
+    invoke-static {v2, v1, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCam;->constrain(III)I
+
+    move-result v1
+
+    or-int/2addr v0, v1
+
+    .line 45
+    return v0
+.end method

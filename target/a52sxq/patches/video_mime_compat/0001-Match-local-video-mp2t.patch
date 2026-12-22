@@ -1,0 +1,164 @@
+Subject: [PATCH] Match video/mp2t on the local Samsung MoviePlayer filter
+
+diff --git a/smali_classes2/com/android/server/pm/resolution/ComponentResolver.smali b/smali_classes2/com/android/server/pm/resolution/ComponentResolver.smali
+--- a/smali_classes2/com/android/server/pm/resolution/ComponentResolver.smali
++++ b/smali_classes2/com/android/server/pm/resolution/ComponentResolver.smali
+@@ -145,6 +145,149 @@
+ .end method
+ 
+ 
++.method private static addLocalTransportStreamType(Lcom/android/server/pm/pkg/AndroidPackage;)V
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Landroid/content/IntentFilter$MalformedMimeTypeException;
++        }
++    .end annotation
++
++    const-string v0, "com.samsung.android.video"
++
++    invoke-interface {p0}, Lcom/android/server/pm/pkg/AndroidPackage;->getPackageName()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_d
++
++    return-void
++
++    :cond_d
++    invoke-interface {p0}, Lcom/android/server/pm/pkg/AndroidPackage;->getActivities()Ljava/util/List;
++
++    move-result-object p0
++
++    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object p0
++
++    :goto_15
++    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_78
++
++    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/internal/pm/pkg/component/ParsedActivity;
++
++    const-string v1, "com.samsung.android.video.player.activity.MoviePlayer"
++
++    invoke-interface {v0}, Lcom/android/internal/pm/pkg/component/ParsedActivity;->getName()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_2e
++
++    goto :goto_15
++
++    :cond_2e
++    invoke-interface {v0}, Lcom/android/internal/pm/pkg/component/ParsedActivity;->getIntents()Ljava/util/List;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :goto_36
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_77
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Lcom/android/internal/pm/pkg/component/ParsedIntentInfo;
++
++    invoke-interface {v1}, Lcom/android/internal/pm/pkg/component/ParsedIntentInfo;->getIntentFilter()Landroid/content/IntentFilter;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/content/IntentFilter;->countActions()I
++
++    move-result v2
++
++    const/4 v3, 0x1
++
++    if-ne v2, v3, :cond_76
++
++    const-string v2, "android.intent.action.VIEW"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->hasAction(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_76
++
++    const-string v2, "android.intent.category.DEFAULT"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->hasCategory(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_76
++
++    invoke-virtual {v1}, Landroid/content/IntentFilter;->countDataSchemes()I
++
++    move-result v2
++
++    if-nez v2, :cond_76
++
++    const-string/jumbo v2, "video/mp2ts"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->hasExactDataType(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_76
++
++    const-string/jumbo v2, "video/mp2t"
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->hasDataType(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_76
++
++    invoke-virtual {v1, v2}, Landroid/content/IntentFilter;->addDataType(Ljava/lang/String;)V
++
++    :cond_76
++    goto :goto_36
++
++    :cond_77
++    goto :goto_15
++
++    :cond_78
++    return-void
++.end method
++
++
+ # virtual methods
+ .method public final addAllComponents(Lcom/android/server/pm/pkg/AndroidPackage;Ljava/lang/String;Lcom/android/server/pm/Computer;)V
+     .locals 12
+@@ -161,6 +304,8 @@
+ 
+     :try_start_0
+     invoke-static {}, Lcom/android/server/pm/PackageManagerService;->traceAfterPmsLock()V
++
++    invoke-static {p1}, Lcom/android/server/pm/resolution/ComponentResolver;->addLocalTransportStreamType(Lcom/android/server/pm/pkg/AndroidPackage;)V
+ 
+     invoke-interface {p1}, Lcom/android/server/pm/pkg/AndroidPackage;->getActivities()Ljava/util/List;
+ 

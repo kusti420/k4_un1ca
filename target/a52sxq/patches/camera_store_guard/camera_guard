@@ -1,0 +1,44 @@
+#!/system/bin/sh
+# Drop a /data (Galaxy Store / sideloaded) update of the Samsung apps whose /system copy carries ROM changes that
+# other parts of the ROM rely on (see module.prop). One "package /system path" pair per line.
+# Keep pm's status even for split APKs. Only its first line names the base.
+active_path() {
+    paths="$(pm path "$PKG" 2> /dev/null)" || return 1
+    printf '%s\n' "${paths%%'
+'*}"
+}
+
+guard() {
+    PKG="$1"; SYS="$2"
+    [ -f "$SYS" ] || return 0
+    p="$(active_path)" || p=
+    case "$p" in
+        "package:$SYS") return 0 ;;
+        package:/data/app/*/base.apk|package:/mnt/expand/*/app/*/base.apk) p="${p#package:}" ;;
+        *)
+            # A missing path alone cannot distinguish user removal from a service error.
+            if listed="$(pm list packages --user 0 "$PKG" 2> /dev/null)" && [ -z "$listed" ]; then
+                log -p i -t camera_guard "$PKG absent for user 0"
+            else
+                log -p e -t camera_guard "could not resolve $PKG, leaving it unchanged"
+            fi
+            return 0 ;;
+    esac
+    # Samsung's uninstallSystemUpdates returns 1 on Success and 0 on failure.
+    # Check what actually became active, including on releases with normal exit codes.
+    pm uninstall-system-updates "$PKG" > /dev/null 2>&1 || :
+    active="$(active_path)" || active=
+    if [ "$active" = "package:$SYS" ]; then
+        log -p w -t camera_guard "removed the update of $PKG at $p (the ROM's own copy is required)"
+    elif [ -z "$active" ]; then
+        log -p e -t camera_guard "could not verify removal of $PKG at $p"
+    else
+        log -p e -t camera_guard "could not remove the update of $PKG at $p"
+    fi
+}
+# r9qxxx camera: the S26 Ultra camera from the Store does not work here
+guard com.sec.android.app.camera /system/priv-app/SamsungCamera/SamsungCamera.apk
+# Device Care: charging_in_use_toggle row + devicecare_sleep_lists (lost with Store 13.8.95.3, report 10605)
+guard com.samsung.android.lool /system/priv-app/SmartManager_v5/SmartManager_v5.apk
+# Photo Remaster: unica/patches/saiv skips a library this phone lacks; the stock build crashes in Gallery > Remaster
+guard com.samsung.android.photoremasterservice /system/priv-app/PhotoRemasterService/PhotoRemasterService.apk

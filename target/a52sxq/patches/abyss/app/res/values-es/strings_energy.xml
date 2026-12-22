@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Cargando sesiones…</string>
+    <string name="zzzz_energy_title">Uso de batería de Abyss</string>
+    <string name="zzzz_energy_partial">Parcial</string>
+    <string name="zzzz_energy_skipped">No se pudieron leer algunos datos de las sesiones.</string>
+    <string name="zzzz_energy_empty">No hay sesiones de Abyss que mostrar.</string>
+    <string name="zzzz_energy_choose">Elige una sesión</string>
+    <string name="zzzz_energy_interrupted">Sesión interrumpida · Datos parciales</string>
+    <string name="zzzz_energy_estimated">Estimación a partir del nivel de batería</string>
+    <string name="zzzz_energy_measured">Medición del contador de carga</string>
+    <string name="zzzz_energy_charging">Tiempo de carga\u0020\u0020·\u0020\u0020%1$s. Los intervalos de carga solo se excluyen del cálculo de mAh. Los tiempos de actividad los incluyen.</string>
+    <string name="zzzz_energy_no_discharge">No se registró descarga. En sesiones breves, el consumo puede ser demasiado bajo para detectarlo.</string>
+    <string name="zzzz_energy_share">Uso estimado de la batería</string>
+    <string name="zzzz_energy_screen">Pantalla</string>
+    <string name="zzzz_energy_cpu">CPU</string>
+    <string name="zzzz_energy_mobile">Red móvil</string>
+    <string name="zzzz_energy_other">Otro o desconocido</string>
+    <string name="zzzz_energy_radio_note">Las estimaciones de red se basan en el último tipo de red observado.</string>
+    <string name="zzzz_energy_no_split">No hay datos separados de 4G y 5G para esta sesión.</string>
+    <string name="zzzz_energy_audio">Audio</string>
+    <string name="zzzz_energy_standby">En espera y otros</string>
+    <string name="zzzz_energy_times">Los tiempos de actividad pueden solaparse. El tiempo de CPU suma el de todos los núcleos. El consumo sin asignar se incluye en el modo de espera.</string>
+    <string name="zzzz_energy_unavailable">No disponible</string>
+    <string name="zzzzzz_energy_period">Periodo seleccionado</string>
+    <string name="zzzzzz_energy_prorated">Si una sesión abarca varios periodos, el uso se estima según el tiempo.</string>
+    <string name="zzzzzz_energy_zdesign">Porcentaje estimado según la capacidad de la batería.</string>
+    <string name="zzzzzz_energy_zlimit">Los porcentajes se ajustan al equivalente de una carga completa.</string>
+    <string name="zzzzzz_energy_zmixed">Se usan el contador de carga y el nivel de batería.</string>
+    <string name="zzzzzz_energy_zpartial">Faltan algunas lecturas. Solo se muestra la descarga registrada.</string>
+</resources>

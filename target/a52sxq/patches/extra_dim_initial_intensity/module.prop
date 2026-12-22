@@ -1,0 +1,4 @@
+id=a52sxq_extra_dim_initial_intensity
+name=Galaxy A52s 5G: Show the effective default Extra dim intensity
+author=kusti420
+description=Position the Extra dim intensity slider at its actual default until a user explicitly adjusts it.

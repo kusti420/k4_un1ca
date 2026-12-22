@@ -16,7 +16,7 @@ else
         ABORT "usb_webcam: the vendor already has uvc USB configurations, review this patch against it"
     fi
 
-    LOG "- Replacing the CAF uvc block of init.qcom.usb.sh with a trigger for k4_usb_webcam.rc"
+    LOG "- Replacing the CAF uvc block of init.qcom.usb.sh with a trigger for usb_webcam.rc"
     # The block starts at the exact "if [ -d .../uvc.0 ]; then" line and ends at the first line that is just "fi"
     START='if [ -d /config/usb_gadget/g1/functions/uvc.0 ]; then'
     [ "$(grep -c -x -F "$START" "$USB_SH")" = "1" ] || ABORT "usb_webcam: uvc block not found (once) in ${USB_SH//$WORK_DIR/}"
@@ -34,9 +34,9 @@ else
         ABORT "usb_webcam: old uvc descriptors are still in ${USB_SH//$WORK_DIR/}"
     fi
 
-    LOG "- Adding the UVC descriptors and the uvc / uvc,adb USB configurations (/vendor/etc/init/k4_usb_webcam.rc)"
-    EVAL "cp -f \"$SRC/k4_usb_webcam.rc\" \"$WORK_DIR/vendor/etc/init/k4_usb_webcam.rc\"" || ABORT "usb_webcam: rc copy failed"
-    SET_METADATA "vendor" "etc/init/k4_usb_webcam.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+    LOG "- Adding the UVC descriptors and the uvc / uvc,adb USB configurations (/vendor/etc/init/usb_webcam.rc)"
+    EVAL "cp -f \"$SRC/usb_webcam.rc\" \"$WORK_DIR/vendor/etc/init/usb_webcam.rc\"" || ABORT "usb_webcam: rc copy failed"
+    SET_METADATA "vendor" "etc/init/usb_webcam.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
 
     # The UVC gadget node gets the first free /dev/videoN: video0/1 are cam-req-mgr/cam_sync, video32/33 msm_vidc,
     # so it is video2 (video3.. only while an old node is still held). The vendor rule "/dev/video* 0660 system
@@ -59,11 +59,11 @@ else
     [ -f "$UEV" ] || UEV="$WORK_DIR/vendor/ueventd.rc"
     [ -f "$UEV" ] || ABORT "usb_webcam: vendor ueventd.rc not found"
     grep -q "^/dev/video\*  *0660  *system  *camera" "$UEV" || ABORT "usb_webcam: no /dev/video* system camera rule in ${UEV//$WORK_DIR/}, review the gadget node rule"
-    if ! grep -q "^# k4 usb_webcam" "$UEV"; then
+    if ! grep -q "^# usb_webcam" "$UEV"; then
         LOG "- Creating the UVC gadget node /dev/video2-9 with group system (${UEV//$WORK_DIR/})"
         {
             echo
-            echo "# k4 usb_webcam: UVC gadget node, group system so DeviceAsWebcam can open it before ueventd's chown"
+            echo "# usb_webcam: UVC gadget node, group system so DeviceAsWebcam can open it before ueventd's chown"
             for N in 2 3 4 5 6 7 8 9; do echo "/dev/video$N               0660   system     system"; done
         } >> "$UEV"
         unset N

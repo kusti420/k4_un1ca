@@ -6,9 +6,9 @@ Subject: [PATCH] Introduce SamsungPropsHooks
 UN1CA: this patch is not complete! Please check unica/mods/settings/customize.sh for more info.
 ---
  .../android/os/SemSystemProperties.smali      |  11 +-
- .../io/mesalabs/unica/SamsungPropsHooks.smali | 586 ++++++++++++++++++
+ .../com/samsung/android/core/compat/SamsungPropsHooks.smali | 646 ++++++++++++++++++
  2 files changed, 596 insertions(+), 1 deletion(-)
- create mode 100644 smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali
+ create mode 100644 smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali
 
 diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
 index d40468a0..626ff234 100644
@@ -21,7 +21,7 @@ index d40468a0..626ff234 100644
 -    .locals 0
 +    .locals 1
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
@@ -33,13 +33,13 @@ index d40468a0..626ff234 100644
      invoke-static {p0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
  
      move-result-object p0
-diff --git a/smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali
+diff --git a/smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali b/smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali
 new file mode 100644
 index 00000000..45c67f38
 --- /dev/null
-+++ b/smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali
-@@ -0,0 +1,610 @@
-+.class public final Lio/mesalabs/unica/SamsungPropsHooks;
++++ b/smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali
+@@ -0,0 +1,646 @@
++.class public final Lcom/samsung/android/core/compat/SamsungPropsHooks;
 +.super Ljava/lang/Object;
 +.source "SamsungPropsHooks.java"
 +
@@ -67,6 +67,8 @@ index 00000000..45c67f38
 +
 +.field private static final blacklist TAG:Ljava/lang/String; = "SamsungPropsHooks"
 +
++.field private static volatile blacklist sContext:Landroid/content/Context;
++
 +.field private static volatile blacklist sIsUserApp:Z
 +
 +.field private static volatile blacklist sPackageName:Ljava/lang/String;
@@ -89,6 +91,40 @@ index 00000000..45c67f38
 +    return-void
 +.end method
 +
++.method private static blacklist isGphotosSpoofOn()Z
++    .locals 3
++
++    # Settings.Global "ichthys_gphotos_props" (default on): SettingsProvider hides ichthys_* keys from ordinary apps, but
++    # Google Photos is a preinstalled (FLAG_SYSTEM) app, the only one that gets here, so it reads the real value. It
++    # replaces the system property of earlier builds, which every app could read.
++    const/4 v0, 0x1
++
++    :try_start_0
++    sget-object v1, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sContext:Landroid/content/Context;
++
++    if-eqz v1, :cond_end
++
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v2, "ichthys_gphotos_props"
++
++    invoke-static {v1, v2, v0}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    if-nez v1, :cond_end
++
++    const/4 v0, 0x0
++
++    :cond_end
++    :catch_0
++    return v0
++.end method
++
 +.method public static blacklist init(Landroid/content/Context;)V
 +    .locals 5
 +
@@ -105,7 +141,9 @@ index 00000000..45c67f38
 +    goto/16 :goto_3
 +
 +    :cond_0
-+    sput-object v0, Lio/mesalabs/unica/SamsungPropsHooks;->sPackageName:Ljava/lang/String;
++    sput-object v0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sPackageName:Ljava/lang/String;
++
++    sput-object p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sContext:Landroid/content/Context;
 +
 +    const/4 v1, 0x1
 +
@@ -134,7 +172,7 @@ index 00000000..45c67f38
 +    move p0, v2
 +
 +    :goto_0
-+    sput-boolean p0, Lio/mesalabs/unica/SamsungPropsHooks;->sIsUserApp:Z
++    sput-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
 +    :try_end_0
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 +
@@ -165,9 +203,9 @@ index 00000000..45c67f38
 +
 +    move-result-object p0
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
 +
-+    sput-boolean v2, Lio/mesalabs/unica/SamsungPropsHooks;->sIsUserApp:Z
++    sput-boolean v2, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
 +
 +    :goto_1
 +    const-string p0, "com.samsung.android.aremoji"
@@ -221,7 +259,7 @@ index 00000000..45c67f38
 +
 +    const-string p0, "SM-A526B"
 +
-+    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto/16 :goto_3
 +
@@ -236,7 +274,7 @@ index 00000000..45c67f38
 +
 +    const-string p0, "SM-S938B"
 +
-+    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto/16 :goto_3
 +
@@ -249,9 +287,7 @@ index 00000000..45c67f38
 +
 +    if-eqz p0, :cond_5
 +
-+    const-string p0, "persist.sys.unica.gphotos"
-+
-+    invoke-static {p0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->isGphotosSpoofOn()Z
 +
 +    move-result p0
 +
@@ -261,33 +297,33 @@ index 00000000..45c67f38
 +
 +    const-string v0, "google"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const-string p0, "MANUFACTURER"
 +
 +    const-string v0, "Google"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const-string p0, "DEVICE"
 +
 +    const-string v0, "marlin"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const-string p0, "PRODUCT"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const-string p0, "Pixel XL"
 +
-+    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const-string p0, "FINGERPRINT"
 +
 +    const-string v0, "google/marlin/marlin:10/QP1A.191005.007.A3/5972272:user/release-keys"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto :goto_3
 +
@@ -304,7 +340,7 @@ index 00000000..45c67f38
 +
 +    const-string v0, "userdebug"
 +
-+    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {p0, v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto :goto_3
 +
@@ -317,7 +353,7 @@ index 00000000..45c67f38
 +
 +    if-eqz p0, :cond_7
 +
-+    sput-boolean v1, Lio/mesalabs/unica/SamsungPropsHooks;->sSpoofModelProp:Z
++    sput-boolean v1, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sSpoofModelProp:Z
 +
 +    goto :goto_3
 +
@@ -332,7 +368,7 @@ index 00000000..45c67f38
 +
 +    if-eqz p0, :cond_9
 +
-+    sget-boolean p0, Lio/mesalabs/unica/SamsungPropsHooks;->sIsUserApp:Z
++    sget-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
 +
 +    if-eqz p0, :cond_9
 +
@@ -360,7 +396,7 @@ index 00000000..45c67f38
 +
 +    move-result-object p0
 +
-+    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto :goto_3
 +
@@ -374,7 +410,7 @@ index 00000000..45c67f38
 +
 +    move-result-object p0
 +
-+    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    const/16 p0, 0x23
 +
@@ -384,7 +420,7 @@ index 00000000..45c67f38
 +
 +    const-string v0, "SEM_FIRST_SDK_INT"
 +
-+    invoke-static {v0, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setVersionField(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v0, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setVersionField(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    :cond_9
 +    :goto_3
@@ -402,7 +438,7 @@ index 00000000..45c67f38
 +
 +    if-eqz v0, :cond_0
 +
-+    sget-boolean v0, Lio/mesalabs/unica/SamsungPropsHooks;->sSpoofModelProp:Z
++    sget-boolean v0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sSpoofModelProp:Z
 +
 +    if-eqz v0, :cond_0
 +
@@ -456,7 +492,7 @@ index 00000000..45c67f38
 +
 +    move-result-object p0
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
 +
 +    :cond_1
 +    return-object v0
@@ -495,7 +531,7 @@ index 00000000..45c67f38
 +
 +    move-result-object v0
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
 +
 +    :try_start_0
 +    const-class v0, Landroid/os/Build;
@@ -601,7 +637,7 @@ index 00000000..45c67f38
 +
 +    move-result-object v0
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {v0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
 +
 +    :try_start_0
 +    const-class v0, Landroid/os/Build$VERSION;

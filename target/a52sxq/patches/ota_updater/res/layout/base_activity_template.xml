@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FotaAgent layout/base_activity_template.xml rebuilt with framework views: hero image on top of a scrolling page
+     (main_content_minor + sub contents), information_content in the same slot for the check / up-to-date screens,
+     progress bar and buttons pinned to the bottom (margins_added_progress_button_content), a transparent toolbar over
+     the image with the edge gradation behind it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/included_window_inset"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ScrollView
+                android:id="@+id/scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbarStyle="outsideOverlay"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/toolbar_image_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/software_update_image_square_minor" />
+
+                    <LinearLayout
+                        android:id="@+id/main_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_main_title"
+                            style="@style/Widget.TextView.Main.Title.Minor" />
+
+                        <TextView
+                            android:id="@+id/tv_main_body"
+                            style="@style/Widget.TextView.Main.Body.Warn" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/sub_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <include
+                android:id="@+id/information_container"
+                layout="@layout/information_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/progress_button_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/progress_container"
+                layout="@layout/progress_bar_content" />
+
+            <LinearLayout
+                android:id="@+id/button_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_vertical_huge"
+                android:paddingTop="@dimen/spacing_vertical_extra_small"
+                android:paddingBottom="@dimen/button_bottom_padding"
+                android:splitMotionEvents="false">
+
+                <Button
+                    android:id="@+id/bt_mediumEmphasis"
+                    style="@style/Widget.Button.MediumEmphasis"
+                    android:layout_marginEnd="@dimen/spacing_horizontal_small" />
+
+                <FrameLayout
+                    android:id="@+id/bt_highEmphasis_frame"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <Button
+                        android:id="@+id/bt_highEmphasis"
+                        style="@style/Widget.Button.HighEmphasis"
+                        android:layout_width="match_parent" />
+
+                    <ProgressBar
+                        android:id="@+id/progress_circle"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:indeterminateTint="@color/high_emphasis_button_textcolor"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/gradation_view"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/gradation_height"
+        android:background="@drawable/edge_gradation_for_image" />
+
+    <Toolbar
+        android:id="@+id/tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?android:attr/actionBarSize"
+        android:background="@android:color/transparent" />
+</FrameLayout>

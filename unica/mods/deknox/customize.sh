@@ -44,6 +44,63 @@ PYEOF
 [ $? -ne 0 ] && { LOG "\033[0;31m! ERROR: HdmManager getHdmVersion() fix failed\033[0m"; return 1; }
 unset _HDM_SMALI
 
+# Alert center "AI privacy alerts" switch: setChecked() calls the KmxService provider
+# (content://com.samsung.android.kmxservice.ai.privacy) without a try/catch. KmxService is
+# deleted below (Knox Matrix), so toggling it crashed Settings with "Unknown authority".
+# Hide the switch when the provider is absent and guard the call.
+_PAS_SMALI="$(find "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" -path '*/smali*/com/samsung/android/settings/privacy/alertcenter/SecurityDashboardPrivacyAlertsSwitchController.smali' | head -1)"
+LOG "- Guarding the AI privacy alerts switch (KmxService provider) in SecSettings"
+python3 - "$_PAS_SMALI" << 'PYEOF'
+import sys, re
+path = sys.argv[1]
+s = open(path).read()
+C = 'Lcom/samsung/android/settings/privacy/alertcenter/SecurityDashboardPrivacyAlertsSwitchController;'
+m = re.search(r'\.method public getAvailabilityStatus\(\)I\n.*?\.end method', s, re.S)
+if not m or 'FeatureUtils;->alertCenterSupport:Z' not in m.group(0):
+    sys.exit('getAvailabilityStatus anchor not found')
+avail = f'''.method public getAvailabilityStatus()I
+    .locals 2
+
+    sget-boolean v0, Lcom/samsung/android/settings/privacy/alertcenter/FeatureUtils;->alertCenterSupport:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, {C}->mContext:Landroid/content/Context;
+
+    invoke-virtual {{v0}}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    const-string v1, "com.samsung.android.kmxservice.ai.privacy"
+
+    const/4 p0, 0x0
+
+    invoke-virtual {{v0, v1, p0}}, Landroid/content/pm/PackageManager;->resolveContentProvider(Ljava/lang/String;I)Landroid/content/pm/ProviderInfo;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x3
+
+    return p0
+.end method'''
+s = s[:m.start()] + avail + s[m.end():]
+call = ('    invoke-virtual {v0, v1, v4, v2, v3}, Landroid/content/ContentResolver;->call'
+        '(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;\n')
+if s.count(call) != 1:
+    sys.exit('setChecked provider call anchor not found')
+s = s.replace(call, '    :try_start_k4pa\n' + call + '    :try_end_k4pa\n'
+              '    .catch Ljava/lang/IllegalArgumentException; {:try_start_k4pa .. :try_end_k4pa} :catch_k4pa\n\n'
+              '    :catch_k4pa\n')
+open(path, 'w').write(s)
+PYEOF
+[ $? -ne 0 ] && { LOG "\033[0;31m! ERROR: AI privacy alerts switch fix failed\033[0m"; return 1; }
+unset _PAS_SMALI
+
 # Nuke Knox DualDAR and HDM version in SecSettingsIntelligence
 DECODE_APK "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk" || return 1
 _SSI_DIR="$APKTOOL_DIR/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
@@ -274,7 +331,10 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/KmxService"
 
 # Other Knox APKs
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KPECore"
-DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxCore"
+# KnoxCore (com.samsung.android.knox.containercore) is kept: it hosts the Secure Folder
+# move handlers (rcpcomponents.move.FileOperationsHandler + KnoxContentMgrDbProvider).
+# Without it Gallery/My Files "Move to Secure Folder" fails with "Unable to move".
+# DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxCore"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxERAgent"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxFrameBufferProvider"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KnoxNetworkFilter"

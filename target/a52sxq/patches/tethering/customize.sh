@@ -49,16 +49,16 @@
 # libservice-connectivity.so/libnetd_updatable.so may expect maps or programs that only its own netd.o defines, or
 # its objects may need loader/kernel features 5.4 lacks -> netd/system_server abort or bpfloader failure -> bootloop
 # (both have reboot_on_failure). Covered: Tethering 371021120 and 372038420 by a52_netd.o (map union above),
-# 373041100 by a52_netd.373041100.o. A train nobody has seen is reverted by tethering_trains' k4-tethering-gate in one
+# 373041100 by a52_netd.373041100.o, 373511120 by a52_netd.373511120.o. A train nobody has seen is reverted by tethering_trains' tethering_gate in one
 # clean reboot (versionCode not in /system/etc/bpf/a52_netd.known) - it still fails, so after every new Tethering
-# train: copy its five objects from /cache/k4_mainline/failed_staged_tethering_<obj>.o (play_system_updates; Android
+# train: copy its five objects from /cache/mainline_diag/failed_staged_tethering_<obj>.o (play_system_updates; Android
 # 17 keeps updated APEXes as pinned images that cannot be copied as files) to tethering_trains/known/
 # <versionCode>_train_<obj>.o, rerun regen.py --train-progs with every known train's netd.o, rebuild; the
 # tethering_trains patch aborts the build while the netd objects do not cover every known train. Reading the live
 # APEX netd.o instead is not done on purpose: the 5.4 stats max_api relaxation is name-specific (a newer netd.o may
 # rename the variants or add its own 5.4 ones, which would then collide on the same pin path) and the 5.10-only
 # ringbuf maps need their min_kver lowered. After a train has been applied check
-# `logcat -b all | grep -iE "netbpfload|LibBpfLoader|bpf map|ringbuf"`, `dmesg | grep a52sxq:` and k4-mainline-diag.
+# `logcat -b all | grep -iE "netbpfload|LibBpfLoader|bpf map|ringbuf"`, `dmesg | grep a52sxq:` and mainline_diag.
 # Recovery if a Tethering train breaks boot. A fresh update boot is reverted automatically (netd is `updatable`, so
 # its crash loop makes apexd revert; a boot that never completes is reverted by apexd's boot timeout; a bpfloader
 # reboot loop by the vold checkpoint). The unprotected case is a ROM flashed under an already active train that the
@@ -126,14 +126,41 @@ if ! $TETH_RESIGN; then
 fi
 unset NETD_O
 
-LOG "- Pointing bpfloader/mdnsd_netbpfload at /system/bin/netbpfload_a52b"
+LOG "- Pointing bpfloader/mdnsd_netbpfload at /system/bin/netbpfload_a52b (5.4), bpfloader_apex at the APEX's own loader (6.x)"
 # netbpfload parses the first line ("# YYYY Q A B C # ...") of this file in a static initializer and abort()s
 # without it: keep the stock header.
+# Two kernels (target/a52sxq/patches/kernel_6x_mode): the 6.12 kernel-only package puts androidboot.a52sxq.k612vb=1 on
+# the vendor command line (-> ro.boot.a52sxq.k612vb=1). Without it (the ROM's own 5.4 kernel) everything below runs
+# exactly as before: our loader, our netd.o. With it, Google's stock path: the live Tethering APEX's own netbpfload
+# (kernel >= 5.15 gate passes, ringbuf/BTF native) with the APEX's own netd.o; /system/etc/bpf/a52_netd*.o are not
+# read (the platform bpfloader only loads its fixed list). init has no "!=": both actions name the marker, "=" with
+# an empty value matches only while the property is unset (CheckPropertyTriggers, AOSP atrace.rc uses the same form),
+# so exactly one of them runs. bpfloader_apex is a new service name because "service bpfloader" must stay
+# non-updatable (that is what keeps the APEX's override of it out on 5.4); same settings as the APEX's netbpfload.35rc.
 NB_RC="$WORK_DIR/system/system/etc/init/netbpfload.rc"
 NB_HDR="$(head -n 1 "$NB_RC")"
 [[ "$NB_HDR" == "# "*" #"* ]] || ABORT "Unexpected netbpfload.rc header: $NB_HDR"
 { echo "$NB_HDR"; echo; cat << 'EOF'
-on load-bpf-programs
+on load-bpf-programs && property:ro.boot.a52sxq.k612vb=1
+    write /proc/sys/kernel/kptr_restrict 1
+    exec_start bpfloader_apex
+    wait_for_prop bpf.progs_loaded 1
+    write /proc/sys/kernel/kptr_restrict 2
+    exec_start netd1shot
+    start netd
+
+# 6.x kernels only (above): Google's own loader from the live Tethering APEX, as on a stock 6.x device.
+service bpfloader_apex /apex/com.android.tethering/bin/netbpfload
+    disabled # started on demand via trigger
+    capabilities CHOWN SYS_ADMIN NET_ADMIN SYSLOG
+    group root graphics network_stack net_admin net_bw_acct net_bw_stats net_raw system
+    user root
+    file /dev/kmsg w
+    rlimit memlock 1073741824 1073741824
+    oneshot
+    reboot_on_failure reboot,bpfloader-failed
+
+on load-bpf-programs && property:ro.boot.a52sxq.k612vb=
     write /proc/sys/kernel/kptr_restrict 1
     exec_start bpfloader
     wait_for_prop bpf.progs_loaded 1
@@ -162,6 +189,14 @@ service mdnsd_netbpfload /system/bin/netbpfload_a52b
     reboot_on_failure reboot,netbpfload-failed
 EOF
 } > "$NB_RC"
+# exactly one gated loader action per kernel line. The APEX's bin/netbpfload is labelled bpfloader_exec in its payload
+# (checked 2026-11-22 on the 371021120 payload; init's typetransition init bpfloader_exec -> bpfloader is plat policy);
+# the APEX itself is pinned by the sha256 checks above, so the label cannot change without this patch noticing.
+[ "$(grep -c "^on load-bpf-programs && property:ro.boot.a52sxq.k612vb=$" "$NB_RC")" = 1 ] && \
+    [ "$(grep -c "^on load-bpf-programs && property:ro.boot.a52sxq.k612vb=1$" "$NB_RC")" = 1 ] && \
+    [ "$(grep -c "^on load-bpf-programs" "$NB_RC")" = 2 ] || ABORT "tethering: netbpfload.rc does not have exactly the two kernel-line loader actions"
+grep -q -x -F "(typetransition init bpfloader_exec process bpfloader)" "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil" || \
+    ABORT "tethering: plat policy no longer moves init's bpfloader_exec children into bpfloader (6.x loader would not start)"
 unset NB_RC NB_HDR
 
 if $TETH_RESIGN; then

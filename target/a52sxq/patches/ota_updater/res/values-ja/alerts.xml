@@ -1,0 +1,14 @@
+<resources>
+    <string name="ota_alert_available">システムアップデートがあります</string>
+    <string name="ota_alert_version">バージョン %1$s（%2$d MB）</string>
+    <string name="ota_alert_channel">システムアップデート</string>
+    <string name="ota_alert_preparing">ダウンロードを準備中</string>
+    <string name="ota_alert_retry">ダウンロードが中断されました。30秒後に再試行します</string>
+    <string name="ota_alert_stopped">アップデートのダウンロードが停止しました</string>
+    <string name="ota_alert_ready">アップデート %1$s の準備ができました</string>
+    <string name="ota_alert_install">タップしてインストールし、再起動します</string>
+    <string name="ota_alert_verifying">アップデートを検証中</string>
+    <string name="ota_alert_downloading">アップデートをダウンロード中</string>
+    <string name="ota_alert_progress">%1$d%%（%2$d / %3$d MB）</string>
+    <string name="ota_alert_space">あと%1$d MBの空き容量が必要です。必要な容量：%2$d MB、空き容量：%3$d MB。</string>
+</resources>

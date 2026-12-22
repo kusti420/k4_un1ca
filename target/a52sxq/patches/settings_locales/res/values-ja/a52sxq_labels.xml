@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">AODの明るさ</string>
+    <string name="settings_aod_brightness_legacy_highest">最高（旧設定）</string>
+    <string name="sec_ext_hdr_brightness_title">HDR表示時に画面を明るくする</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR動画や写真の表示中に画面を明るくします。通常の明るさを保つにはオフにしてください。</string>
+    <string name="sec_ext_adaptive_delay_title">滑らかさの自動調整の待ち時間</string>
+    <string name="sec_ext_adaptive_delay_summary">最後のタッチから%1$s後に60 Hzに切り替えます</string>
+    <string name="sec_ext_adaptive_delay_summary_off">「動きの滑らかさ」が「最適化」のときのみ使用します</string>
+    <string name="sec_ext_pure_black_title">ダークモードの背景を漆黒にする</string>
+    <string name="sec_ext_pure_black_summary">Androidのダークテーマに対応するアプリで、濃いグレーの代わりに黒を使います。One UIのカードやパネルは変わりません。</string>
+    <string name="sec_ext_oneui6_volume_title">One UIの音量調整バー（IchthysOS）</string>
+    <string name="sec_ext_oneui6_volume_summary">両端を丸めた細いバーに現在の音量を数値で表示します。</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOSクイックパネル（試験機能）</string>
+    <string name="sec_ext_shoal_qs_summary">クイック設定ボタンをIchthysOSのレイアウトで表示します。オンにすると、Good LockのQuickStarのボタングリッドとボタン画像、One UIのクイックパネルのレイアウト設定は適用されません。変更時にステータスバーが再起動します。</string>
+    <string name="sec_ext_shoal_accent_title">アクセントカラー</string>
+    <string name="sec_ext_shoal_accent_summary">IchthysOSと同様に、オンのボタン、ドット、時計の秒表示、スライダーにテーマカラーを使います。</string>
+    <string name="sec_ext_shoal_clock_title">折りたたみ時の時計</string>
+    <string name="sec_ext_shoal_clock_summary">パネルを折りたたんだ状態でも秒表示付きのIchthysOSの時計を表示します。変更時にステータスバーが再起動します。</string>
+    <string name="sec_ext_shoal_tile_haptic_title">ボタン操作時の振動</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">ボタンのオンとオフを切り替えたときや長押ししたときに振動します。</string>
+    <string name="sec_ext_shoal_slider_title">明るさ調整バー</string>
+    <string name="sec_ext_shoal_slider_summary">クイックパネルに明るさ調整バーを表示します。</string>
+    <string name="sec_ext_shoal_slider_bottom_title">ボタンの下に明るさ調整バーを表示</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">明るさ調整バーをボタンの下に移動します。</string>
+    <string name="sec_ext_shoal_slider_haptic_title">明るさ調整時の振動</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">明るさ調整バーをドラッグすると振動します。</string>
+    <string name="sec_ext_shoal_auto_pills_title">明るさの自動調整ボタン</string>
+    <string name="sec_ext_shoal_auto_pills_summary">調整バーの横に最低輝度と明るさの自動調整のボタンを表示します。</string>
+    <string name="sec_ext_shoal_floor_title">自動調整時の最低輝度</string>
+    <string name="sec_ext_shoal_floor_summary">自動調整時も調整バーで設定した最低輝度を下回りません。</string>
+    <string name="sec_ext_shoal_weather_title">ヘッダーに天気を表示</string>
+    <string name="sec_ext_shoal_weather_summary">One UIの天気アプリから現在の天気と気温、今日の最高気温と最低気温を表示します。</string>
+    <string name="sec_ext_shoal_dock_reserve_title">メディアプレーヤーの場所を確保</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">再生していないときも固定メディアプレーヤーのスペースを残します。</string>
+    <string name="sec_ext_shoal_dock_custom_title">4つ目のメディアボタン</string>
+    <string name="sec_ext_shoal_dock_custom_summary">アプリの最初のカスタム操作を固定メディアプレーヤーに追加します。</string>
+    <string name="sec_ext_shoal_show_edit_title">編集ボタン</string>
+    <string name="sec_ext_shoal_show_edit_summary">クイック設定ボタンの編集画面を開くボタンを表示します。</string>
+    <string name="sec_ext_shoal_notes_title">メモページ</string>
+    <string name="sec_ext_shoal_notes_summary">クイック設定ボタンの左側にメモページを表示します。</string>
+    <string name="sec_ext_slim_recents_title">Slim履歴パネル（試験機能）</string>
+    <string name="sec_ext_slim_recents_summary">履歴ボタンを押すと、One UIの履歴画面の代わりにIchthysOSと同じサイドパネルが開きます。スワイプ操作では引き続きOne UIの履歴画面が開きます。</string>
+    <string name="sec_ext_slim_recents_main_title">Slim履歴パネルを使用</string>
+    <string name="sec_ext_slim_recents_panel_category">パネル</string>
+    <string name="sec_ext_slim_recents_gravity_title">パネルの位置</string>
+    <string name="sec_ext_slim_recents_scale_title">パネルのサイズ</string>
+    <string name="sec_ext_slim_recents_expanded_title">カードのサムネイル</string>
+    <string name="sec_ext_slim_recents_max_apps_title">アプリの最大数</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">カードの角の丸み</string>
+    <string name="sec_ext_slim_recents_animation_title">開閉アニメーション</string>
+    <string name="sec_ext_slim_recents_blacklist_title">非表示のアプリ</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">アイコンパック</string>
+    <string name="sec_ext_slim_recents_membar_category">メモリバー</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAMバーを表示</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">パネルの上部にメモリ使用量を表示します。</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">長押しですべて閉じる</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">メモリバーを長押しすると、お気に入り以外のすべての履歴アプリを閉じます。</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAMバーの色</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAMの文字色</string>
+    <string name="sec_ext_slim_recents_sidebar_category">アプリサイドバー</string>
+    <string name="sec_ext_slim_recents_sidebar_title">アプリサイドバーを表示</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">パネルを開くと画面の反対側に選択したアプリが並びます。アプリを横に払うと、履歴を閉じるときに起動します。</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">サイドバーのアプリ</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">サイドバーのサイズ</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">アプリ名を非表示</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">パネルと一緒に開く</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">サイドバーの背景色</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">サイドバーの文字色</string>
+    <string name="sec_ext_slim_recents_tips_title">ヒント</string>
+    <string name="sec_ext_slim_recents_tips_summary">履歴ボタンをもう一度押すと前のアプリに戻ります。カードを長押しするとアプリ情報の表示、分割画面、強制停止を選べます。アイコンを長押しするとお気に入りに追加できます。リスト上で2本の指をつまむとすべてのアプリを閉じます。セキュリティ設定で「ウィンドウを固定」がオンの場合、ピンアイコンで現在のアプリを固定できます。</string>
+    <string name="sec_ext_gpu_driver_add_checking">ドライバーを確認中…</string>
+    <string name="sec_ext_kernel_list_title">カーネル</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>自動</item>
+        <item>自動（明るめ）</item>
+        <item>最低</item>
+        <item>低</item>
+        <item>中</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1秒</item>
+        <item>1.5秒</item>
+        <item>2秒</item>
+        <item>2.5秒</item>
+        <item>3秒</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">使用中のGPUドライバー</string>
+    <string name="sec_ext_gpu_driver_title">GPUドライバー</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s（使用中）</string>
+    <string name="sec_ext_gpu_driver_rootfree">今回はルート権限なしで起動したため、メーカーのドライバーを使用しています。選択内容はルート権限で起動するときのために保存されます。</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$sを選択しました。再起動すると使用できます。</string>
+    <string name="sec_ext_gpu_driver_restart_title">再起動が必要です</string>
+    <string name="sec_ext_gpu_driver_restart_summary">再起動後に%1$sが使用されます。それまでは%2$sが有効です。</string>
+    <string name="sec_ext_gpu_driver_restart_button">今すぐ再起動</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPUドライバーの変更を元に戻しました</string>
+    <string name="sec_ext_gpu_driver_failed_summary">%1$sで起動を完了できなかったため、%2$sに戻りました。</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s（使用中、%2$sがマウント）</string>
+    <string name="sec_ext_gpu_driver_locked">%2$sが%1$sをマウントするため、ここでの選択にかかわらずこのドライバーが使用されます。別のドライバーを使うには、%2$sでモジュール%3$sを無効にして再起動してください。</string>
+    <string name="sec_ext_gpu_driver_root_unknown">ルート管理アプリ</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s（/vendor 内）</string>
+    <string name="sec_ext_gpu_driver_label_module">モジュール%1$sのドライバー</string>
+    <string name="sec_ext_gpu_driver_label_added">追加したドライバー</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPUドライバーを使用できません</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$sが見つからないか破損しているため、%2$sを使用しています。</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPUドライバーはインストールされていません</string>
+    <string name="sec_ext_gpu_driver_add_title">ドライバーを追加…</string>
+    <string name="sec_ext_gpu_driver_add_summary">ZIPファイルからAdrenoドライバーをインストールします（ドライバーモジュールまたはライブラリのみ）。</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$sを追加しました</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">GPUドライバーとして使用しますか？次回の再起動時にインストールされます。このドライバーで起動できない場合は、その次の再起動で%1$sに戻ります。</string>
+    <string name="sec_ext_gpu_driver_add_use">使用する</string>
+    <string name="sec_ext_gpu_driver_add_later">後で</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">ドライバーを追加できませんでした</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">このファイルにはAdrenoドライバーが含まれていません（libGLESv2_adreno.so がありません）。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">このドライバーには32ビットライブラリ（lib/）しかありません。この端末には64ビットライブラリ（lib64/）が必要です。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">ドライバーに必要なファイルがありません：%1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$sは64ビットARMライブラリではありません。</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">次のファイルはAdrenoドライバーのライブラリではありません：%1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$sにAdrenoのバージョン情報（V@…）がありません。</string>
+    <string name="sec_ext_gpu_driver_err_too_large">ドライバーのサイズが大きすぎます（%1$s MBを超えています）。</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">ZIPファイルではありません。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$sはすでにリストにあります。</string>
+    <string name="sec_ext_gpu_driver_err_space">空き容量が不足しています。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">ファイルの読み込みまたはコピーができませんでした。%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">ドライバーを削除…</string>
+    <string name="sec_ext_gpu_driver_remove_title">ドライバーを削除</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$sは%2$sのモジュール%3$sに含まれています。削除するには、%2$sでそのモジュールをアンインストールまたは無効にして再起動してください。代わりにこのリストで非表示にしますか？</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$sがモジュール%3$sから%1$sをマウントするため、ここでの選択にかかわらず使用されます。削除するには、%2$sでそのモジュールをアンインストールまたは無効にして再起動してください。</string>
+    <string name="sec_ext_gpu_driver_remove_hide">非表示</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$sを削除しますか？次回の再起動時にファイルが削除されます。</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$sを削除しますか？</string>
+    <string name="sec_ext_gpu_driver_remove_delete">削除</string>
+    <string name="sec_ext_gpu_driver_cancel">キャンセル</string>
+    <string name="sec_ext_kernel_active_title">使用中のカーネル</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">内蔵カーネルではありません\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">内蔵されていないカーネル</string>
+    <string name="sec_ext_kernel_title">カーネルを変更…</string>
+    <string name="sec_ext_kernel_summary">内蔵：%1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s（実行中）</string>
+    <string name="sec_ext_kernel_switch_title">%1$sに切り替えますか？</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$sを再インストールしますか？</string>
+    <string name="sec_ext_kernel_msg_experimental">試験用カーネルです。端末が起動しない場合や一部の機能が動作しない場合があります。</string>
+    <string name="sec_ext_kernel_msg_how">端末がTWRPで再起動し、カーネルのインストール後に自動で再起動します（約1分）。その間は端末を操作しないでください。</string>
+    <string name="sec_ext_kernel_msg_default">このROMのビルドに含まれるカーネル（boot、vendor_boot、dtbo）を、ROMのインストール時と同じ状態に書き戻します。</string>
+    <string name="sec_ext_kernel_msg_rollback">端末が起動しない場合は、電源を切り、USBケーブルを接続した状態で音量大キーと電源キーを長押ししてTWRPを開きます。「Install」をタップして%1$sを書き込んでください。別のカーネルが選択されている間はその場所に保存されます。</string>
+    <string name="sec_ext_kernel_msg_ota">ROMを更新しても%2$sは維持されます。新しいビルドをインストールした後、そのビルドに含まれる%2$sのパッケージをインストールします。失敗すると%1$sで起動し、この画面に通知が表示されます。</string>
+    <string name="sec_ext_kernel_install">再起動してインストール</string>
+    <string name="sec_ext_kernel_cancel">キャンセル</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">カーネルを準備中…</string>
+    <string name="sec_ext_kernel_err_title">カーネルは変更されていません</string>
+    <string name="sec_ext_kernel_err_damaged">内蔵の%1$sパッケージが破損しています（チェックサムが一致しません）。変更はありません。</string>
+    <string name="sec_ext_kernel_err_space">カーネルパッケージ用の空き容量が不足しています。変更はありません。</string>
+    <string name="sec_ext_kernel_err_space_at">%1$sの空き容量が不足しています（空き%2$d MB、必要%3$d MB）。変更はありません。</string>
+    <string name="sec_ext_kernel_msg_lock">画面ロックが設定されています。カーネルのインストール前にリカバリー画面でPIN、パターン、パスワードを求められた場合は、そこで入力して続行してください。</string>
+    <string name="sec_ext_kernel_err_io">インストールファイルを準備できませんでした。変更はありません。</string>
+    <string name="sec_ext_kernel_err_reboot">TWRPで再起動できませんでした。変更はありません。</string>
+    <string name="sec_ext_kernel_warn_tethering">この ROM は %1$s で Tethering バージョン %2$s を検証していません。%1$s ではアクセスポイントと USB テザリングが動作しない可能性があります。その他には影響がなく、[設定] &gt; [カーネル] でいつでも戻せます。</string>
+    <string name="sec_ext_kernel_switch_anyway">それでも切り替える</string>
+    <string name="sec_ext_kernel_err_tethering">このROMでは、%1$sがテザリングのバージョン%2$sに対応するか確認できません。現在のカーネル（%3$s）を維持してください。TWRPで%1$sを手動で書き込むとこの確認が省略され、再起動を繰り返すおそれがあります。対応するROMビルドをお待ちください。</string>
+    <string name="sec_ext_kernel_done_title">カーネルをインストールしました</string>
+    <string name="sec_ext_kernel_done_summary">%1$sを実行中です（Linux %2$s）。</string>
+    <string name="sec_ext_kernel_failed_title">カーネルの切り替えが完了しませんでした</string>
+    <string name="sec_ext_kernel_failed_summary">%1$sをインストールまたは起動できませんでした。使用中：%2$s（Linux %3$s）。TWRPログ：/cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">%1$sに戻りました</string>
+    <string name="sec_ext_kernel_reverted_summary">TWRPで書き込んだため、%2$sはこのROMビルドのカーネル%1$sに置き換わりました（ROM更新時は選択したカーネルが維持されます）。%2$sを再インストールするには「カーネルを変更…」を選択してください。</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$sへの更新時に%2$sを再インストールできなかったため（理由：%4$s）、このROMビルドのカーネル%1$sを使用しています。%2$sを再インストールするには「カーネルを変更…」を選択してください。TWRPログ：/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$sはK4_UN1CA %3$sに含まれていないため、更新後はこのROMビルドのカーネル%1$sが使用されます。</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (純正, 2021)</item>
+        <item>V@0530.55.1 (純正, 2025)</item>
+        <item>V@0849.0 (2025年9月、デフォルト)</item>
+        <item>V@0863.1 (2025年12月)</item>
+    </string-array>
+</resources>

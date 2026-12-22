@@ -200,7 +200,13 @@ GET_FLOATING_FEATURE_CONFIG()
         return 1
     fi
 
-    grep -o -P "(?<=<$CONFIG>)[^<]+" "$FILE" 2> /dev/null || true
+    # Missing optional features have an empty value. A grep error is a failed read.
+    local status=0
+    grep -o -P "(?<=<$CONFIG>)[^<]+" "$FILE" || status=$?
+    if [ "$status" -gt 1 ]; then
+        return "$status"
+    fi
+    return 0
 }
 
 # HEX_PATCH "<file>" "<old pattern>" "<new pattern>"
@@ -237,8 +243,18 @@ HEX_PATCH()
     fi
 
     LOG "- Patching \"$FROM\" to \"$TO\" in ${FILE//$WORK_DIR/}"
-    xxd -p -c 0 "$FILE" | sed "s/$FROM/$TO/" | xxd -r -p > "$FILE.tmp"
-    mv "$FILE.tmp" "$FILE"
+    # Conditional callers disable errexit inside this function. Never publish
+    # a failed conversion or a truncated image, even if the decoder exits zero.
+    local TMP
+    TMP="$(mktemp -- "$FILE.XXXXXXXX")" || return 1
+    if ! (set -o pipefail; xxd -p -c 0 "$FILE" | sed "s/$FROM/$TO/" | xxd -r -p > "$TMP") ||
+            ! test "$(stat -c %s -- "$FILE")" -eq "$(stat -c %s -- "$TMP")" ||
+            ! chmod --reference="$FILE" -- "$TMP" ||
+            ! mv -fT -- "$TMP" "$FILE"; then
+        rm -f -- "$TMP"
+        LOGE "Failed to patch ${FILE//$WORK_DIR/}"
+        return 1
+    fi
 
     return 0
 }

@@ -1,0 +1,67 @@
+--- a/smali_classes3/com/samsung/android/settings/accessibility/vision/controllers/ExtraDimIntensityPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/accessibility/vision/controllers/ExtraDimIntensityPreferenceController.smali
+@@ -304,25 +304,48 @@
+ .end method
+ 
+ .method public getSliderPosition()I
+-    .locals 2
++    .locals 5
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/settings/accessibility/vision/controllers/ExtraDimIntensityPreferenceController;->getContext()Landroid/content/Context;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object p0
+-
+-    const-string v0, "reduce_bright_colors_level"
+-
++    move-result-object v0
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    move-result-object v1
++    const-string v2, "reduce_bright_colors_level"
++    const/4 v3, -0x1
++    invoke-static {v1, v2, v3}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    move-result v1
++    if-ne v1, v3, :limit
++
++    # ColorDisplayService uses the resource strength directly until a slider value is stored.
++    # An explicit slider value instead maps 0..100 into the configured strength range.
++    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++    move-result-object v0
++    const v2, 0x10e0163    # android:integer/config_reduceBrightColorsStrengthMin
++    invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getInteger(I)I
++    move-result v2
++    const v3, 0x10e0162    # android:integer/config_reduceBrightColorsStrengthMax
++    invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getInteger(I)I
++    move-result v3
++    sub-int/2addr v3, v2
+     const/4 v1, 0x0
+-
+-    invoke-static {p0, v0, v1}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+-
+-    move-result p0
+-
+-    return p0
++    if-lez v3, :limit
++    const v4, 0x10e0161    # android:integer/config_reduceBrightColorsStrengthDefault
++    invoke-virtual {v0, v4}, Landroid/content/res/Resources;->getInteger(I)I
++    move-result v1
++    sub-int/2addr v1, v2
++    if-lez v1, :limit
++    # Round up because the framework truncates the mapped strength.
++    mul-int/lit8 v1, v1, 0x64
++    add-int/2addr v1, v3
++    add-int/lit8 v1, v1, -0x1
++    div-int/2addr v1, v3
++
++    :limit
++    const/4 v2, 0x0
++    const/16 v3, 0x64
++    invoke-static {v1, v2, v3}, Landroid/util/MathUtils;->constrain(III)I
++    move-result v1
++    return v1
+ .end method
+ 
+ .method public bridge synthetic getStatusText()Ljava/lang/String;

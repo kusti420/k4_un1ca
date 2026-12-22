@@ -1,0 +1,16 @@
+<resources>
+    <string name="zzzzz_refusal_duplicate">パッケージに「%1$s」が2つあります。</string>
+    <string name="zzzzz_refusal_count">ファイル数が上限（%1$s 個）を超えています。</string>
+    <string name="zzzzz_refusal_size">パッケージのサイズが上限（4 MiB）を超えています。</string>
+    <string name="zzzzz_refusal_unsigned">SIGNATURE がないため、パッケージは未署名です。</string>
+    <string name="zzzzz_refusal_header">SIGNATURE は Abyss アプリの署名（#abyss-tree v1）ではありません。</string>
+    <string name="zzzzz_refusal_line">SIGNATURE の %1$s 行目の形式が正しくありません。</string>
+    <string name="zzzzz_refusal_order">SIGNATURE のファイルの順序が正しくありません。</string>
+    <string name="zzzzz_refusal_missing">署名済みの「%1$s」がパッケージ内にありません。</string>
+    <string name="zzzzz_refusal_changed">「%1$s」は署名後に変更されています。</string>
+    <string name="zzzzz_refusal_unlisted">パッケージ内の「%1$s」は未署名です。</string>
+    <string name="zzzzz_refusal_limits">パッケージが大きすぎます（上限は %1$s ファイル、4 MiB）。</string>
+    <string name="zzzzz_refusal_signature">署名が無効です（%1$s）。</string>
+    <string name="zzzzz_refusal_path">ファイル名「%1$s」は使用できません。</string>
+    <string name="zzzzz_refusal_file">「%1$s」のサイズが上限（1 MiB）を超えています。</string>
+</resources>

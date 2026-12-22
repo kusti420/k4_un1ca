@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">セッションを読み込み中…</string>
+    <string name="zzzz_energy_title">Abyss のバッテリー使用量</string>
+    <string name="zzzz_energy_partial">一部のみ</string>
+    <string name="zzzz_energy_skipped">一部のセッションデータを読み込めませんでした。</string>
+    <string name="zzzz_energy_empty">表示できる Abyss のセッションはありません。</string>
+    <string name="zzzz_energy_choose">セッションを選択</string>
+    <string name="zzzz_energy_interrupted">セッションが中断されたため、一部のデータのみ表示しています</string>
+    <string name="zzzz_energy_estimated">バッテリー残量から推定</string>
+    <string name="zzzz_energy_measured">充電量カウンターで測定</string>
+    <string name="zzzz_energy_charging">充電時間\u0020\u0020·\u0020\u0020%1$s。充電中の時間は消費量（mAh）の計算からのみ除外されます。動作時間には含まれます。</string>
+    <string name="zzzz_energy_no_discharge">放電は記録されませんでした。短いセッションでは消費量が測定限界を下回ることがあります。</string>
+    <string name="zzzz_energy_share">推定バッテリー使用量</string>
+    <string name="zzzz_energy_screen">画面</string>
+    <string name="zzzz_energy_cpu">CPU</string>
+    <string name="zzzz_energy_mobile">モバイルネットワーク</string>
+    <string name="zzzz_energy_other">その他または不明</string>
+    <string name="zzzz_energy_radio_note">モバイル通信の推定値は最後に確認したネットワークの種類に基づきます。</string>
+    <string name="zzzz_energy_no_split">このセッションでは 4G と 5G の個別の数値を表示できません。</string>
+    <string name="zzzz_energy_audio">オーディオ</string>
+    <string name="zzzz_energy_standby">待機中およびその他</string>
+    <string name="zzzz_energy_times">各項目の動作時間は重複する場合があります。CPU 時間は全コアの合計です。分類できない消費量は待機中に含まれます。</string>
+    <string name="zzzz_energy_unavailable">利用不可</string>
+    <string name="zzzzzz_energy_period">選択した期間</string>
+    <string name="zzzzzz_energy_prorated">期間をまたぐ使用量は時間に応じて推定されます。</string>
+    <string name="zzzzzz_energy_zdesign">バッテリー容量から推定した割合です。</string>
+    <string name="zzzzzz_energy_zlimit">合計が満充電1回分に収まるように割合を調整しています。</string>
+    <string name="zzzzzz_energy_zmixed">充電量カウンターとバッテリー残量を使用しています。</string>
+    <string name="zzzzzz_energy_zpartial">一部の測定値がないため、記録された放電量のみ表示します。</string>
+</resources>

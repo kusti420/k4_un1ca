@@ -1209,7 +1209,7 @@ index 4c1959640..6682c0da4 100644
 +
 +    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v0, p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v0
 +
@@ -1241,7 +1241,7 @@ index 4c1959640..6682c0da4 100644
 +
 +    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    invoke-static {v0, p5}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v0, p5}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v0
 +
@@ -1561,7 +1561,7 @@ index 4c1959640..6682c0da4 100644
 +
 +    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v0, p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v0
 +
@@ -1695,7 +1695,7 @@ index 4c1959640..6682c0da4 100644
 +    return-object p3
 +
 +    :cond_0
-+    invoke-static {p2}, Lio/mesalabs/unica/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
++    invoke-static {p2}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
 +
 +    move-result-object p0
 +
@@ -1734,7 +1734,7 @@ index 4c1959640..6682c0da4 100644
 +    return-object p0
 +
 +    :cond_0
-+    invoke-static {p2}, Lio/mesalabs/unica/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
++    invoke-static {p2}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
 +
 +    move-result-object p0
 +
@@ -2015,7 +2015,7 @@ index 4c1959640..6682c0da4 100644
 +
 +    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    invoke-static {p0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {p0, p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result p0
 +
@@ -2294,7 +2294,7 @@ index 62a077004..4ca29b5fb 100644
 +
 +    iget-object v12, v4, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 +
-+    invoke-static {v5, v12}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v5, v12}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v5
  

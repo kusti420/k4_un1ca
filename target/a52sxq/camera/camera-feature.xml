@@ -16,6 +16,7 @@
     <local name="SHOOTING_MODE_SLOW_MOTION" back="SLOW_MOTION" front="SLOW_MOTION" enable="true" more="true" order="12" preview-size="1280x720" capture-size="1280x720"/>
     <local name="SHOOTING_MODE_HYPER_LAPSE" back="HYPER_LAPSE" front="HYPER_LAPSE" enable="true" more="true" order="13" preview-size="1920x1080" capture-size="1920x1080" info="7"/>
     <local name="SHOOTING_MODE_SINGLE_TAKE_VIDEO" back="SINGLE_TAKE_VIDEO" front="SINGLE_TAKE_VIDEO" enable="true" more="true" order="14" preview-size="1440x1080" capture-size="3264x2448" front-capture-size="2944x2208" info="1"/>
+    <local name="SHOOTING_MODE_DUAL_RECORDING_V2" back="DUAL_RECORDING_V2" front="DUAL_RECORDING_V2" enable="true" more="true" order="15" preview-size="1280x720"/>
     <local name="SHOOTING_MODE_QR" back="QR" enable="true" more="false" order="100" preview-size="2400x1080"/>
 
     <!-- Capture resolution - BACK -->
@@ -66,12 +67,12 @@
     <local name="BACK_CAMERA_RECORDING_DEFAULT_RESOLUTION" value="1920x1080"/>
     <local name="BACK_CAMERA_RECORDING_MIN_RESOLUTION" value="640x480"/>
     <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1440" value="false" hdr="true" hdr10="false" preview-size="1920x1440" snapshot-support="true" snapshot-size="4624x3468" vdis="true" super-vdis="true" effect="true" object-tracking="false" external-storage-support="true"/>
-    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160" value="true" hdr="false" hdr10="false" preview-size="1920x1080" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="false" effect="false" object-tracking="false" external-storage-support="true"/>
-    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080" value="true" hdr="true" hdr10="false" preview-size="1920x1080" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="true" effect="true" object-tracking="false" external-storage-support="true"/>
+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160" value="true" hdr="false" hdr10="false" preview-size="1920x1080" uw-snapshot-size="3840x2160" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="false" effect="false" object-tracking="false" external-storage-support="true"/>
+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080" value="true" hdr="true" hdr10="false" preview-size="1920x1080" uw-snapshot-size="1920x1080" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="true" effect="true" object-tracking="false" external-storage-support="true"/>
     <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_60FPS" value="true" hdr="false" hdr10="false" preview-size="1920x1080" snapshot-support="true" snapshot-size="4624x2604" vdis="false" super-vdis="false" effect="false" object-tracking="false" external-storage-support="true" seamless-zoom-support="false" uw-support="false"/>
-    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1280X720" value="true" hdr="true" hdr10="false" preview-size="1280x720" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>
-    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1440X1440" value="true" hdr="true" hdr10="false" preview-size="1088x1088" snapshot-support="true" snapshot-size="3456x3456" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>
-    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_2400X1080" value="true" hdr="true" hdr10="false" preview-size="2400x1080" snapshot-support="true" snapshot-size="4624x2084" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>    
+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1280X720" value="true" hdr="true" hdr10="false" preview-size="1280x720" uw-snapshot-size="1280x720" snapshot-support="true" snapshot-size="4624x2604" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>
+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1440X1440" value="true" hdr="true" hdr10="false" preview-size="1088x1088" uw-snapshot-size="1088x1088" snapshot-support="true" snapshot-size="3456x3456" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>
+    <local name="BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_2400X1080" value="true" hdr="true" hdr10="false" preview-size="2400x1080" uw-snapshot-size="2400x1080" snapshot-support="true" snapshot-size="4624x2084" vdis="true" super-vdis="false" effect="true" object-tracking="false" external-storage-support="true"/>
 
     <!-- Recording resolution - FRONT -->
     <local name="FRONT_CAMERA_RECORDING_DEFAULT_RESOLUTION" value="1920x1080"/>
@@ -109,11 +110,15 @@
     <local name="SUPPORT_SMART_SCAN_MANUAL_CROP" value="true" />
 	<local name="SUPPORT_SMART_SCAN_EXTRACT_TEXT" value="true"/>
     <local name="SUPPORT_ADDITIONAL_SCENE_DOCUMENT_SCAN" value="true" />
-    <!-- k4: Shot suggestions off. Its vendor engine (libshotsuggestion, in the camera provider) loads two GPU models
+    <!-- Shot suggestions off. Its vendor engine (libshotsuggestion, in the camera provider) loads two GPU models
          (~3 s + ~1.2 s, same on the stock V@0530 and V@0849 drivers) on every camera open and again on every
          portrait/landscape turn; a shot taken during a reload waits for it (2.6 s capture stall, 2026-11-09 tester
          log) and its HDR merge failed (ARC_HDR_Process fail(24), plain frame saved). -->
     <local name="SUPPORT_COMPOSITION_GUIDE" value="false" />
+    <!-- Lock screen camera: without this the r9q camera opens Gallery quick view with plain startActivity(), so
+         Gallery (One UI 9: isCameraQuickViewOnLockScreen needs a non-null, signed calling package) refuses
+         setShowWhenLocked and asks to unlock before showing the photo. S26U and the other targets set it. -->
+    <local name="SUPPORT_QUICK_VIEW_SCALE_VI" value="true" />
     <local name="SUPPORT_MACRO_NUDGE" value="true" />
 
     <!-- Video features -->
@@ -130,6 +135,7 @@
     <local name="SUPPORT_OBJECT_TRACKING_AF" value="false" />
 
     <!-- Pro/Pro video features -->
+    <local name="SUPPORT_BACK_WIDE_PRO" value="true"/>
     <local name="SUPPORT_MULTI_AF" value="false"/>
     <local name="SUPPORT_EXPAND_SHUTTER_SPEED" value="true"/>
     <local name="CAMERA_SUPPORT_PICTURE_FORMAT" value="false"/>
@@ -214,7 +220,7 @@
     <!-- camera assistant features -->
     <local name="SUPPORT_CAMERA_ASSISTANT" value="true"/>
 
-    <!-- k4 2026-10-16 (s26u_features TRACKER S15): S26U keys that the shipped r9qxxx SamsungCamera 16.0 implements
+    <!-- 2026-10-16 (s26u_features TRACKER S15): S26U keys that the shipped r9qxxx SamsungCamera 16.0 implements
          app-side only (Pro histogram from preview YUV, early shutter feedback, Video mode zoom slider, selfie tone UI) -->
     <local name="SUPPORT_HISTOGRAM" value="true"/>
     <local name="SUPPORT_QUICK_SHUTTER" value="true"/>

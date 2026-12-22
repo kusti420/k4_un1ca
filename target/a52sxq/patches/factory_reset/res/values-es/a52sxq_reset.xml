@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">¿Qué sistema de recuperación tienes instalado?</string>
+    <string name="k4_reset_unknown">No lo sé</string>
+    <string name="k4_reset_stop">Se ha detenido el restablecimiento. Comprueba qué sistema de recuperación tienes instalado y lee las instrucciones anteriores.</string>
+    <string name="k4_reset_help">Desde Ajustes solo puedes restablecer este teléfono con el sistema de recuperación de Samsung o K4. Si tienes dudas, cancela. Guarda una copia de tus archivos fuera del teléfono y comprueba la contraseña de tu cuenta de Google. Para borrar de forma permanente las aplicaciones, los ajustes y los archivos del almacenamiento interno, abre manualmente el sistema de recuperación.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → escribe yes y confirma. Swipe to Factory Reset conserva los archivos del almacenamiento interno.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → escribe yes y confirma. Reinicia el dispositivo para volver a entrar en OrangeFox.</string>
+</resources>

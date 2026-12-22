@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../smali/com/k4/lockscreen/*.smali from the Java source here (javac + d8 + baksmali).
+# Regenerates ../smali/com/samsung/android/lock/snapshot/*.smali from the Java source here (javac + d8 + baksmali).
 # stubs/ only declares the hidden framework methods the helper calls (ActivityThread.currentApplication,
 # SystemProperties.getInt); they are not shipped - the helper lives in framework.jar itself.
 set -euo pipefail

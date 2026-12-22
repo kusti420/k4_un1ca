@@ -1,0 +1,601 @@
+# Abyss on One UI 9 (K4_UN1CA, a52sxq, stock A52s Android 14 vendor). Port of IchthysOS
+# device/samsung/sm7325-common/abyss/abyss.rc (protocol and contract for abyssd: INTEGRATION.md
+# next to that file). Installed as /system_ext/etc/init/abyss.rc by
+# target/a52sxq/patches/abyss/customize.sh, and only when the SELinux domains exist.
+#
+# Android's framework is switched off, abyssd drives screen (DRM), keys (evdev) and audio
+# (tinyalsa) on its own.
+#
+#   sys.abyss.request  enter | leave | ""            entry app (enter), abyssd (leave), abyss-guard
+#                                                       (leave: power key held 10 s), this file
+#   sys.abyss.state    off | entering | active | leaving   ONLY this file (init) writes it
+#                      unset or "" = Abyss is turned off (persist.abyss.enabled is not 1): see
+#                      "DORMANT BY DEFAULT" below
+#   sys.abyss.hal      restarted                        this file, each time the audio HAL is
+#                                                       brought back while Abyss is active
+#   sys.abyss.brightness  <uint> | ""               abyssd (level); this file writes it to the
+#                                                       panel while active, resets it on leave
+#   sys.abyss.bt       on | off                         abyssd, this file (off on enter and leave);
+#                                                       on = start abyss-btd while active
+#   sys.abyss.wifi     on | off                         abyssd, this file (off on enter and leave);
+#                                                       on = start abyss-net + wpa_supplicant
+#   sys.abyss.mobile   on | off                         abyssd, this file (off on arm, enter, leave);
+#                                                       on = start abyss-net while active
+#   sys.abyss.modem    rild | abyss                     abyssd (abyss = it drives the modem over
+#                                                       QMI), this file (rild on arm, enter,
+#                                                       leave); abyss = stop ril-daemon while active
+#
+# Explicit stop/start never runs a service's `onrestart` lines and never counts as a crash of a
+# `critical` service (init: SVC_DISABLED path in Service::Reap); only a crash does. The state of
+# a stopped service is "stopped", never "restarting", so none of the stock
+# `on property:init.svc.zygote=restarting` actions fire here: the ones that matter are repeated
+# by hand below (marked ONEUI).
+#
+# ---------------------------------------------------------------------------------------
+# Service mapping IchthysOS -> One UI (rc file the One UI name was found in), and why.
+#
+#   zygote                       same (system/etc/init/hw/init.zygote64.rc; ro.zygote=zygote64).
+#                                `critical ... target=zygote-fatal` only counts crashes.
+#   zygote_secondary             DROPPED: no such service (64-bit only zygote).
+#   (zygote_next)                NOT TOUCHED (system/etc/init/zygote_next.rc): disabled unless
+#                                persist.zygote.zygote_next.start_on_boot=true, no framework inside.
+#   cameraserver                 same (cameraserver.rc)
+#   media.swcodec                same (com.android.media.swcodec APEX, etc/mediaswcodec.rc)
+#   mediaextractor mediametrics  same (mediaextractor.rc, mediametrics.rc)
+#   media                        same (mediaserver.rc)
+#   media.transcoding            same (com.android.media APEX, disabled lazy AIDL): stop only
+#   audioserver                  same (audioserver.rc, class core). Its
+#                                `on property:init.svc.audioserver=stopped` action stops + starts
+#                                vendor.audio-hal like AOSP (the 6 other names in that list do not
+#                                exist on this vendor: init logs "service not found", harmless).
+#   surfaceflinger               same (surfaceflinger.rc)
+#   vendor.qti.hardware.display.composer   same (vendor/etc/init/vendor.qti.hardware.display.
+#                                composer-service.rc): holds DRM master on /dev/dri/card0.
+#   vendor.sec_nfc_hal_service   -> nfc_hal_service (sec.android.hardware.nfc@1.2-service.rc)
+#   vendor.fingerprint-default   -> vendor.fps_hal (vendor.samsung.hardware.biometrics.fingerprint@3.0-service.rc)
+#   vendor.camera.provider       -> sec-camera-provider-4-0 (vendor.samsung.hardware.camera.provider@4.0-service_64.rc)
+#   gnss_service loc_launcher    same (android.hardware.gnss@2.1-service-qti.rc, init.qcom.rc)
+#   vendor.sensors-hal-multihal  -> vendor.sensors-hal-2-0-multihal (android.hardware.sensors@2.0-service-multihal.rc)
+#   factory_ssc vendor.sensors   same (init.samsung.rc, vendor.sensors.sscrpcd.rc)
+#   perf-hal-2-2                 same (vendor.qti.hardware.perf@2.2-service.rc)
+#   vendor.power-hal-aidl        -> vendor.samsung.power-default (power-default-sec.rc)
+#   statsd                       same (com.android.os.statsd APEX, etc/init.rc)
+#   traced_probes traced incidentd storaged credstore gpu   same (perfetto.rc, incidentd.rc,
+#                                storaged.rc, credstore.rc, gpuservice.rc)
+#   vendor.drm-clearkey-service  -> vendor.drm-clearkey-hal-1-3 (android.hardware.drm@1.3-service.clearkey.rc)
+#   vendor.drm-widevine-hal-1-3  same (android.hardware.drm@1.3-service.widevine.rc)
+#   vendor.cas-hal-1-2           same (android.hardware.cas@1.2-service-lazy.rc; lazy: stop only)
+#   vendor.livedisplay-hal-samsung-qcom   DROPPED: LineageOS HAL, not on One UI
+#   display-color-hal-1-0        same (vendor.display.color@1.0-service.rc)
+#   vendor-qti-media-c2-hal-1-0  same (vendor.qti.media.c2@1.0-service.rc)
+#   (new) samsung-software-media-c2-hal-1-0   Samsung's software codec HAL, same treatment
+#   netd                         same (netd.rc): kept in Abyss (abyss-net uses it), stop + start
+#                                on leave. `start` works on the `disabled` + `updatable` service.
+#   ril-daemon                   same (vendor/etc/init/vendor.samsung.rilchip.qcom.rc)
+#   multiclient-daemon          Samsung bridge client (system/etc/init/multiclientd.rc)
+#   vendor.sehradiomanager       DROPPED: LineageOS service. Stock rild has no such companion.
+#   wpa_supplicant               same name (android.hardware.wifi.supplicant-service.rc), Samsung
+#                                build: HIDL, starts as root and drops to wifi, same
+#                                `-g@android:wpa_wlan0` + `socket wpa_wlan0 dgram 660 wifi wifi`.
+#   vendor.audio-hal             same (android.hardware.audio.service.rc + init.qcom.rc override,
+#                                `onrestart restart audioserver`): the audio guard below applies.
+#   (Bluetooth HAL)              vendor.bluetooth-1-0-qti (android.hardware.bluetooth@1.0-service-qti.rc,
+#                                class hal, HIDL through hwservicemanager; binary byte-identical
+#                                to the one IchthysOS ships). Never stopped.
+#
+# ONEUI additions (none of them exist on IchthysOS):
+#   /dev/freezer/*               Samsung's cgroup v1 freezers. A frozen task does not die from
+#                                SIGKILL until it is thawed; stock thaws them when the zygote
+#                                restarts (bootchecker.rc). Done here right after `stop zygote`.
+#   perfmond (`critical`), perfsdkserver   Samsung perf daemons for system_server. Stock restarts
+#                                both with the zygote (init.zygote64.rc onrestart, perfsdkserver.rc).
+#                                Stopped for the session: a stopped `critical` service cannot
+#                                crash 4 times and take the phone to the bootloader.
+#   vendor.trustedui-1-0, tlc_payment_serv, tlc_blockchain_serv   stock stops them when the
+#                                zygote restarts; trustedui starts again by its own
+#                                `on property:init.svc.zygote=running` action.
+#   vendor.samsung.hardware.hyper-default, sec-thermal-1-0, emservice   stock restarts them
+#                                with the zygote. They keep running in Abyss (thermal = safety)
+#                                and are restarted on leave before the zygote.
+#   bootchecker                  Leave reset accounting to stock init.svc.zygote=restarting.
+#                                A planned stop/start must not simulate another platform reset.
+#   softdog                      stock already handles it: init.sysfw.rc
+#                                `on property:init.svc.zygote=stopped` -> `softdog disable` (and
+#                                restarts `resetreason`, which records "zygote stopped" in
+#                                Samsung's reset history: one entry per Abyss session).
+#
+# Kept running (not stopped by class, as on IchthysOS): servicemanager, hwservicemanager
+# (`critical`; abyss-btd reaches the Bluetooth HAL through it), vndservicemanager, keystore2,
+# lmkd, vold, logd, system_suspend, netd, wificond, cnss-daemon, the Wi-Fi HALs, the audio HAL
+# and DSP daemons, thermal-engine, health HAL, adbd, rild and Samsung's RIL daemons (SMD-daemon,
+# DR-daemon, BCS-daemon, at_distributor, imsd), display allocator, light / vibrator / sysinput
+# HALs, vendor.media.omx.
+
+# DORMANT BY DEFAULT. Nothing in this file runs until the user turns Abyss on (Settings >
+# K4_UN1CA Settings > Abyss sets persist.abyss.enabled=1; abyss_config_prop: settable by
+# system_app, readable by system_app, platform apps (the power menu) and adb shell, never by
+# other apps). While the property is unset (the default) or not "1": no /data/misc/abyss, no
+# sys.abyss.* property, /sys/power/wakeup_count keeps its stock mode, and no action below can
+# fire: ENTER needs sys.abyss.state=off and everything else needs "active", and only the ARM
+# action gives the state a value. (The three actions without a state condition, bt=off, wifi=off
+# and wifi=off + mobile=off, fire only when those properties are written, which only ENTER,
+# LEAVE and abyssd do.) Init cannot match an unset property, so "disabled" is simply "no
+# trigger matches". Checked by test/run.sh, which runs this file's actions with init's rules.
+#
+# ARM. Runs (a) at boot when the stored value is 1: load_persist_props (init.rc post-fs-data,
+# and prop_migration.sh right after it, which sets 1 once for phones that used Abyss before the
+# switch existed) queues this action behind the post-fs-data / early-boot / boot actions, so
+# /data/misc exists and init.rc's chown of wakeup_count is done, long before
+# sys.boot_completed; (b) live when the switch is turned on, no reboot.
+# Init runs an action to its end before the next one, so this never sees "entering"/"leaving".
+# It also runs when 1 is written again (init fires a trigger on every write, same value or not):
+# then every line is a no-op, see the ${...:-default} lines.
+on property:persist.abyss.enabled=1
+    # conf/ is written by the main OS, out/ by abyssd (one writer per file). setgid so files
+    # abyssd creates (uid root) land in group system; abyssd uses umask 007.
+    mkdir /data/misc/abyss 02770 system system
+    mkdir /data/misc/abyss/conf 02770 system system
+    mkdir /data/misc/abyss/out 02770 system system
+    mkdir /data/misc/abyss/handoff 02770 system system
+    mkdir /data/misc/abyss/store 02770 system system
+    # Kernel default is 0644 and init.rc only chowns it to system (system/etc/init/hw/init.rc
+    # "chown system system /sys/power/wakeup_count"; init.sec-charger.rc makes it 0660 only in
+    # charger mode), so abyssd (uid root, group system, no CAP_DAC_OVERRIDE) could not write it.
+    # 0644 again in the DISARM action.
+    chmod 0660 /sys/power/wakeup_count
+    # A request written while Abyss was off (nothing consumed it) must not start Abyss the
+    # moment the state becomes "off". Safe while active too: a "leave" written before this
+    # action ran has its own queued event, and init matches that event's value, not this one.
+    setprop sys.abyss.request ""
+    # Unset or empty (never armed, or disarmed) becomes the idle value. A value that is there
+    # stays: writing 1 again while Abyss is active must not turn "active" into "off" (the
+    # leave path and the crash guard need "active"; the phone would stay in Abyss).
+    setprop sys.abyss.mobile ${sys.abyss.mobile:-off}
+    setprop sys.abyss.modem ${sys.abyss.modem:-rild}
+    # Last: from here on the ENTER action can fire.
+    setprop sys.abyss.state ${sys.abyss.state:-off}
+
+# DISARM: the switch is turned off (persist.abyss.enabled=0). Only from the idle state. If 0 is
+# written while Abyss is active (only root or abyssd could: Settings is not running then),
+# nothing happens until the user has left Abyss: the LEAVE action ends with state=off, which
+# fires this action then. So turning Abyss off never strands the phone in Abyss.
+# A property cannot be deleted, only emptied: until the next reboot `getprop` still lists the
+# sys.abyss.* names, with empty values (an empty state matches no trigger, like an unset one).
+# After a reboot they are gone. What stays on purpose:
+#   - /data/misc/abyss: installed modules (store/), their settings (conf/), captures and the
+#     last-played state (out/). User data; init has no recursive delete anyway. 02770
+#     system:system, abyss_data_file: no app can look inside. Turning Abyss on again finds it.
+#   - persist.abyss.*: the user's Abyss settings and persist.abyss.enabled=0 itself (it also
+#     tells prop_migration.sh that the user decided, so an update never turns Abyss on again).
+on property:persist.abyss.enabled=0 && property:sys.abyss.state=off
+    setprop sys.abyss.state ""
+    setprop sys.abyss.request ""
+    setprop sys.abyss.mobile ""
+    setprop sys.abyss.modem ""
+    # Stock: system:system 0644 (kernel default mode, init.rc chown).
+    chmod 0644 /sys/power/wakeup_count
+
+service abyssd /system_ext/bin/abyssd
+    class abyss
+    user root
+    # wakelock: /sys/power/wake_lock is radio:wakelock 0660 (init.rc).
+    # system: /sys/power/state, /sys/power/wakeup_count, /data/misc/abyss, /dev/socket/abyss_net,
+    #         /dev/input/event* (system:input on One UI), /dev/snd/* (system:audio).
+    # wifi: /dev/socket/wpa_wlan0 (wifi:wifi 0660, the supplicant's global control socket).
+    # inet: AID_INET, the group Android's network sockets are created with.
+    group root input audio graphics system media_rw sdcard_rw wakelock wifi inet
+    # BLOCK_SUSPEND: kernel wake_lock writes + EPOLLWAKEUP. WAKE_ALARM: CLOCK_*_ALARM timerfds.
+    # SYS_NICE: real-time audio thread. NET_RAW: the DHCP client's AF_PACKET socket and
+    # SO_BINDTODEVICE on the DNS/HTTP sockets. Deliberately NOT SYS_ADMIN (the first opener of
+    # /dev/dri/card0 becomes DRM master on its own once the composer is gone), DAC_OVERRIDE /
+    # DAC_READ_SEARCH, NET_ADMIN.
+    capabilities BLOCK_SUSPEND WAKE_ALARM SYS_NICE NET_RAW
+    seclabel u:r:abyssd:s0
+    # SIGTERM first, SIGKILL after 200 ms: abyssd restores touch/panel state on SIGTERM.
+    gentle_kill
+    stdio_to_kmsg
+    disabled
+    oneshot
+
+# abyss-guard (IchthysOS device/samsung/sm7325-common/abyss/guard): the escape hatch. Holding the
+# power key 10 s sets sys.abyss.request=leave whatever abyssd is doing (frozen, hung, dead); the
+# leave action below then stops abyssd (SIGKILL 200 ms after SIGTERM also ends a stopped or hung
+# process). A separate, tiny process: it reads the power key from evdev (shared, not grabbed),
+# takes a timed wakelock named abyss_guard for a hold, and holds the listening end of
+# /dev/socket/abyss_guard. abyssd connects once and keeps the connection (abyssd/src/guard_link.rs;
+# an older abyssd simply never connects): no heartbeat, abyssd's death is a hang-up, and if Abyss is
+# still active 3 s after one (the crash guard below should have acted) the guard asks for the leave
+# itself. Started on enter right after abyssd, stopped first on leave: nothing of it exists while
+# Abyss is dormant or idle. Not oneshot: if it dies while Abyss is active, init starts it again.
+service abyss-guard /system_ext/bin/abyss-guard
+    user system
+    # input: /dev/input/event* (root:input 0660). wakelock: /sys/power/wake_lock + wake_unlock.
+    group input wakelock
+    # BLOCK_SUSPEND: the wake_lock write and EPOLLWAKEUP on the key nodes. Nothing else.
+    capabilities BLOCK_SUSPEND
+    # abyssd (uid root, group system) connects; labelled abyss_guard_socket (sepolicy/file_contexts).
+    socket abyss_guard stream 0660 system system
+    seclabel u:r:abyss_guard:s0
+    disabled
+
+# Bluetooth helper: AOSP's Bluetooth stack without Java (IchthysOS packages/modules/Bluetooth/
+# abyss), statically linked. On IchthysOS it lives in the com.android.bt APEX; One UI's APEX must
+# stay byte-identical, so here it is /system_ext/bin/abyss-btd (linker section "system":
+# libstatssocket.so comes from the statsd APEX through /system/etc/linker.config.pb requireLibs).
+# It still reads /apex/com.android.bt/etc/bluetooth/{bt_stack.conf,interop_database.conf,
+# bt_did.conf,le_audio/*} (compiled-in paths): those are Samsung's files in Samsung's APEX.
+# abyssd talks to it over /dev/socket/abyss_bt (SOCK_SEQPACKET). Off by default: started only by
+# sys.abyss.bt=on while Abyss is active, stopped by sys.abyss.bt=off and on every leave BEFORE the
+# zygote starts (the QTI HCI HAL serves one client at a time).
+service abyss-btd /system_ext/bin/abyss-btd
+    user bluetooth
+    # bluetooth: /data/misc/bluedroid (02770 bluetooth:bluetooth, bt_config.conf 0660; init.rc)
+    # and /data/misc/bluetooth. net_bt_admin, net_bt: the stack's AID-based checks. system:
+    # socket group, shared with abyssd. wakelock: /sys/power/wake_lock (radio:wakelock 0660).
+    group bluetooth net_bt_admin net_bt system wakelock
+    capabilities BLOCK_SUSPEND WAKE_ALARM NET_ADMIN SYS_NICE
+    socket abyss_bt seqpacket 0660 bluetooth system
+    seclabel u:r:abyss_btd:s0
+    # SIGTERM first (the helper disconnects and releases the HCI HAL), SIGKILL after 200 ms.
+    gentle_kill
+    disabled
+    oneshot
+
+on property:sys.abyss.bt=on && property:sys.abyss.state=active
+    start abyss-btd
+
+on property:sys.abyss.bt=off
+    stop abyss-btd
+    # abyss-btd's stack takes its "bluetooth_timer" wakelock through /sys/power/wake_lock. A
+    # sysfs wakelock has no owner: the SIGKILL 200 ms after SIGTERM leaves it held and nothing
+    # in Android releases it. The process is gone here (`stop` waits). EINVAL (logged by init)
+    # when the lock was never taken.
+    write /sys/power/wake_unlock bluetooth_timer
+
+# Wi-Fi leases. Two services:
+# - wpa_supplicant: the vendor's own (see the mapping above). abyssd adds wlan0 over the global
+#   control socket and removes it again before `off`.
+# - abyss-net: abyssd --net-helper as uid system, the only process that talks to netd (netd's
+#   permission check hangs for any uid but system while system_server is stopped). On SIGTERM
+#   it destroys the Abyss network and takes wlan0 down.
+service abyss-net /system_ext/bin/abyssd --net-helper
+    user system
+    group system inet
+    seclabel u:r:abyss_net:s0
+    socket abyss_net seqpacket 0660 system system
+    # SIGTERM first (clean-up: 4 binder calls to netd), SIGKILL after 200 ms.
+    gentle_kill
+    disabled
+    oneshot
+
+on property:sys.abyss.wifi=on && property:sys.abyss.state=active
+    start abyss-net
+    start wpa_supplicant
+
+on property:sys.abyss.wifi=off
+    stop wpa_supplicant
+
+# abyss-net also serves mobile data: it stops only when neither Wi-Fi nor mobile data needs it.
+on property:sys.abyss.wifi=off && property:sys.abyss.mobile=off
+    stop abyss-net
+
+on property:sys.abyss.mobile=on && property:sys.abyss.state=active
+    start abyss-net
+
+# Mobile data: abyssd drives the modem itself with QMI over QRTR; Android's RIL must not at the
+# same time. ONEUI: only ril-daemon (no vendor.sehradiomanager). Samsung's system-side RIL
+# daemons (SMD-daemon, DR-daemon, BCS-daemon, at_distributor, imsd) are clients of rild and keep
+# running. NOT PROVEN on One UI: see the patch's module.prop.
+on property:sys.abyss.modem=abyss && property:sys.abyss.state=active
+    stop ril-daemon
+
+# The bridge client exits on RIL death, then automatically restarts and polls ISehBridge.
+# Stop it only once RIL is down, including a late client restart. If the RIL stop fails,
+# leave its client intact: starting an already running RIL produces no slot-ready event.
+# On actual RIL return stock multiclientd.rc starts the client for the configured slots.
+on property:init.svc.ril-daemon=stopped && property:init.svc.multiclient-daemon=running && property:sys.abyss.modem=abyss && property:sys.abyss.state=active
+    stop multiclient-daemon
+
+# Stock cass is disabled until post-fs-data, then init respawns it even on
+# exit 0. Without RIL it polls once a second and exits every 14 s. Pause only
+# a live or restarting client, including late restarts by the suspend shim.
+on property:init.svc.ril-daemon=stopped && property:init.svc.cass=running && property:sys.abyss.modem=abyss && property:sys.abyss.state=active
+    setprop sys.abyss.restore_cass 1
+    stop cass
+
+on property:init.svc.ril-daemon=stopped && property:init.svc.cass=restarting && property:sys.abyss.modem=abyss && property:sys.abyss.state=active
+    setprop sys.abyss.restore_cass 1
+    stop cass
+
+# LEAVE starts RIL before init can process the queued modem=rild event.
+# Unlike multiclient, cass has no stock slot-ready trigger to bring it back.
+on property:sys.abyss.modem=rild && property:sys.abyss.restore_cass=1 && property:sys.abyss.state=leaving
+    start cass
+    setprop sys.abyss.restore_cass ""
+
+# ---------------------------------------------------------------------------------------
+# ENTER (the entry app sets sys.abyss.request=enter)
+on property:sys.abyss.request=enter && property:sys.abyss.state=off && property:sys.boot_completed=1
+    setprop sys.abyss.state entering
+    # A reason left over from a request that was dropped is not this session's.
+    setprop sys.abyss.leave_why ""
+    # A leave of the previous session that never reached stage 3 (see LEAVE): nothing to finish now,
+    # this enter stops the biometric HALs anyway.
+    setprop sys.abyss.leave_stage ""
+    # Save Android's backlight level while the composer still owns it. Restored on leave. `copy`
+    # refuses group-writable sources (init ReadFile) and vendor init.samsung.display.rc makes
+    # brightness 0664 system:system, so drop g+w just for the read. rm first: if the copy fails,
+    # leave must not restore an old session's value.
+    rm /data/misc/abyss/brightness.saved
+    chmod 0644 /sys/class/backlight/panel0-backlight/brightness
+    copy /sys/class/backlight/panel0-backlight/brightness /data/misc/abyss/brightness.saved
+    chmod 0664 /sys/class/backlight/panel0-backlight/brightness
+    # Framework first, so nothing in system_server reacts to the rest going away.
+    # (init.sysfw.rc reacts to init.svc.zygote=stopped: softdog disable + restart resetreason.)
+    stop zygote
+    # ONEUI: thaw Samsung's v1 freezers so frozen apps can die (bootchecker.rc does this on a
+    # zygote restart).
+    write /dev/freezer/olaf/freezer.state THAWED
+    write /dev/freezer/frozen/freezer.state THAWED
+    write /dev/freezer/abnormal/freezer.state THAWED
+    # ONEUI: what stock stops when the zygote goes away.
+    stop perfsdkserver
+    stop perfmond
+    stop vendor.trustedui-1-0
+    stop tlc_payment_serv
+    stop tlc_blockchain_serv
+    stop cameraserver
+    stop media.swcodec
+    stop mediaextractor
+    stop mediametrics
+    stop media
+    # Lazy AIDL service; comes back on demand, never started here.
+    stop media.transcoding
+    # abyssd plays through tinyalsa, so audioserver must let go of the PCMs. audioserver.rc then
+    # stops + starts vendor.audio-hal: the HAL keeps running, freshly restarted, a few hundred ms
+    # AFTER this action. abyssd waits for that before it touches the mixer.
+    stop audioserver
+    stop surfaceflinger
+    # Holds DRM master on /dev/dri/card0 (class hal animation).
+    stop vendor.qti.hardware.display.composer
+    # Daemons nothing in Abyss uses (see the mapping above). All started again on leave, BEFORE
+    # the zygote.
+    stop nfc_hal_service
+    stop vendor.fps_hal
+    # Face unlock HAL too (it was left running): not needed in Abyss, and it is started late on
+    # leave with the fingerprint HAL (stage 3 of LEAVE).
+    stop vendor.face_hal
+    stop sec-camera-provider-4-0
+    stop gnss_service
+    stop loc_launcher
+    stop vendor.sensors-hal-2-0-multihal
+    stop factory_ssc
+    stop vendor.sensors
+    stop perf-hal-2-2
+    stop vendor.samsung.power-default
+    stop statsd
+    stop traced_probes
+    stop traced
+    stop incidentd
+    stop storaged
+    stop vendor.drm-clearkey-hal-1-3
+    stop vendor.drm-widevine-hal-1-3
+    stop vendor.cas-hal-1-2
+    stop credstore
+    stop gpu
+    stop display-color-hal-1-0
+    stop vendor-qti-media-c2-hal-1-0
+    stop samsung-software-media-c2-hal-1-0
+    # Save the PMIC wake setting in memory before overriding it. init continues
+    # after a failed copy, so never depend on a file in /data for the rollback.
+    # The synchronous reader can only publish these two values. An unset
+    # property makes init skip the write with an expansion error.
+    setprop sys.abyss.volkey_active ""
+    setprop sys.abyss.volkey_saved ""
+    # Four dollars survive both init expansions (action and temporary service).
+    exec u:r:abyss_wake:s0 system system -- /system/bin/sh -c "IFS= read -r key < /sys/power/volkey_wakeup || exit 1; case $$$$key in 0|1) setprop sys.abyss.volkey_saved $$$$key && setprop sys.abyss.volkey_active 1;; *) exit 1;; esac"
+    write /sys/power/volkey_wakeup ${sys.abyss.volkey_active}
+    # The four big cores are not needed for a music player.
+    write /sys/devices/system/cpu/cpu4/online 0
+    write /sys/devices/system/cpu/cpu5/online 0
+    write /sys/devices/system/cpu/cpu6/online 0
+    write /sys/devices/system/cpu/cpu7/online 0
+    # Bluetooth, mobile data and Wi-Fi are off at the start of every session; rild in charge.
+    setprop sys.abyss.bt off
+    setprop sys.abyss.mobile off
+    setprop sys.abyss.modem rild
+    setprop sys.abyss.wifi off
+    # Capture feedback with the screen off: abyssd writes the timed_output vibrator itself.
+    # init.rc chowns the node system:system and the kernel makes it 0644, so give the group
+    # write while active. 0644 again on leave.
+    chmod 0664 /sys/class/timed_output/vibrator/enable
+    # Deep sleep on by default (2026-11-26). The abyssd prebuilt of 2026-11-22 still reads
+    # persist.abyss.suspend as "off unless 1"; without it no Abyss state ever suspends the SoC
+    # (screen off and idle, DSP playback between fragments, radio between batched reads all ran
+    # awake). Unset becomes 1 here, a stored value stays: `setprop persist.abyss.suspend 0`
+    # (root) turns deep sleep off for good. abyssd reads it once at its start, right below.
+    # persist.abyss.* is abyss_config_prop (no app can read it); written only on a real enter.
+    setprop persist.abyss.suspend ${persist.abyss.suspend:-1}
+    start abyssd
+    # The 10 s power-key escape (service abyss-guard above).
+    start abyss-guard
+    # After `start`: if abyssd already died, this setprop itself fires the crash guard below.
+    setprop sys.abyss.state active
+
+# ---------------------------------------------------------------------------------------
+# LEAVE (abyssd sets sys.abyss.request=leave for Back to Android; abyss-guard after the 10 s
+# power-key hold; the crash guard too)
+on property:sys.abyss.request=leave && property:sys.abyss.state=active
+    # Leave "active" before stopping abyssd so its "stopped" does not re-fire the crash guard.
+    setprop sys.abyss.state leaving
+    # The guard first: its job ends here. Its timed wakelock would expire by itself (12 s); a
+    # sysfs wakelock has no owner, so drop it now (EINVAL when it was not held: logged, harmless).
+    stop abyss-guard
+    write /sys/power/wake_unlock abyss_guard
+    # Why (sys.abyss.leave_why: set right before the request by abyssd, abyss-guard or the crash
+    # guard below; empty = someone else, e.g. a root shell) into /data/misc/abyss/last_leave for the
+    # welcome-back card; the file's mtime is when. init's `write` creates it root 0600: hand it to
+    # system (the entry app reads it through group system). Not app-readable: the dir is 02770.
+    rm /data/misc/abyss/last_leave
+    write /data/misc/abyss/last_leave ${sys.abyss.leave_why:-unknown}
+    chown system system /data/misc/abyss/last_leave
+    chmod 0640 /data/misc/abyss/last_leave
+    # A bare leave request is the legacy user/shell path. The death guard supplies its reason.
+    setprop sys.abyss.leave_why ${sys.abyss.leave_why:-user}
+    setprop sys.abyss.brightness ""
+    stop abyssd
+    chmod 0644 /sys/class/timed_output/vibrator/enable
+    # Bluetooth helper off BEFORE the framework: Android's Bluetooth needs the HCI HAL.
+    stop abyss-btd
+    write /sys/power/wake_unlock bluetooth_timer
+    setprop sys.abyss.bt off
+    # Wi-Fi and mobile data off BEFORE the framework.
+    setprop sys.abyss.wifi off
+    setprop sys.abyss.mobile off
+    # netd outlives the framework stop/start and keeps Android's old networks; stock avoids this
+    # with `onrestart restart netd` on the zygote, which an explicit stop/start never runs.
+    # abyss-net goes first and explicitly (the wifi=off trigger above only queues), then netd is
+    # stopped and started with an empty state. Not `restart`: netd.rc has `onrestart restart
+    # zygote`. (init.rilcommon.rc starts recover_radio only on init.svc.netd=restarting, and that
+    # script is a no-op here: ro.vendor.use_data_netmgrd is not true.)
+    stop abyss-net
+    stop netd
+    start netd
+    # Android's RIL back BEFORE the framework. `start` on a running service is a no-op.
+    setprop sys.abyss.modem rild
+    start ril-daemon
+    # The daemons the enter path stopped, while the zygote is still down.
+    start vendor.sensors
+    start factory_ssc
+    start vendor.sensors-hal-2-0-multihal
+    start vendor.samsung.power-default
+    start perf-hal-2-2
+    start nfc_hal_service
+    # Not vendor.fps_hal / vendor.face_hal here: stage 3 below, once the framework has booted.
+    start sec-camera-provider-4-0
+    start gnss_service
+    start loc_launcher
+    start statsd
+    start traced
+    start traced_probes
+    start incidentd
+    start storaged
+    start vendor.drm-clearkey-hal-1-3
+    start vendor.drm-widevine-hal-1-3
+    start credstore
+    start gpu
+    start display-color-hal-1-0
+    start vendor-qti-media-c2-hal-1-0
+    start samsung-software-media-c2-hal-1-0
+    # ONEUI: what stock restarts with the zygote (hyper-default-sec.rc,
+    # vendor.samsung.hardware.thermal@1.0-service.rc, emservice.rc, init.zygote64.rc,
+    # perfsdkserver.rc). vendor.trustedui-1-0 starts by itself on
+    # init.svc.zygote=running; the tlc services are started on demand.
+    restart vendor.samsung.hardware.hyper-default
+    restart sec-thermal-1-0
+    restart emservice
+    start perfmond
+    start perfsdkserver
+    write /sys/power/volkey_wakeup ${sys.abyss.volkey_saved}
+    setprop sys.abyss.volkey_active ""
+    setprop sys.abyss.volkey_saved ""
+    # Put Android's level back before the composer starts. The file is init's own (root, 0600),
+    # so `copy` accepts it. Missing file = logged, no-op.
+    copy /data/misc/abyss/brightness.saved /sys/class/backlight/panel0-backlight/brightness
+    write /sys/devices/system/cpu/cpu4/online 1
+    write /sys/devices/system/cpu/cpu5/online 1
+    write /sys/devices/system/cpu/cpu6/online 1
+    write /sys/devices/system/cpu/cpu7/online 1
+    # Stage 2 (below) starts the zygote once SurfaceFlinger runs; stage 3 the biometric HALs once the
+    # framework says it has booted. Set BEFORE the start: init matches queued events against the
+    # values when it takes them, after this whole action, so with the stage set later the "running"
+    # event of the start would fire stage 2 a second time.
+    setprop sys.abyss.leave_stage display
+    start vendor.qti.hardware.display.composer
+    start surfaceflinger
+    # audioserver.rc's `init.svc.audioserver=running` action starts the HAL services (no-op:
+    # vendor.audio-hal is already running).
+    start audioserver
+    start media
+    start mediaextractor
+    start mediametrics
+    start media.swcodec
+    start cameraserver
+
+# LEAVE, staged (2026-11-26, owner phone: leaving restarted the framework with everything at once:
+# ~55 lmkd kills and fingerprint / face / Widevine ion ENOMEM for ~18 s):
+#   1. the action above: Abyss's own services off, the HALs and daemons back, composer +
+#      SurfaceFlinger + audio + media started, then sys.abyss.leave_stage=display;
+#   2. init.svc.surfaceflinger running (init sets it when it has started the process; restarting =
+#      it crashed, init brings it back: the zygote must not wait for ever): the zygote;
+#   3. dev.bootcomplete=1 (ActivityManager at the end of the framework's boot; set to 0 before the
+#      zygote so the old value cannot fire it at once): the fingerprint and face HALs, so their
+#      TEE / ion allocations do not land in the zygote's preload. The AOSP framework fetches them on
+#      a background thread (no boot dependency); persist.abyss.leave.biometrics_early=1 (root
+#      shell, abyss_config_prop) starts them with the zygote again if One UI turns out to wait.
+# sys.abyss.leave_stage: stopped-enter | stopped-leave | display | framework | "" (init only; abyss_state_prop). Not on the
+# enabled/state rules of "DORMANT BY DEFAULT": it is only set by LEAVE or its crash fallback.
+on property:sys.abyss.leave_stage=display && property:init.svc.surfaceflinger=running
+    setprop dev.bootcomplete 0
+    setprop sys.abyss.leave_stage framework
+
+on property:sys.abyss.leave_stage=display && property:init.svc.surfaceflinger=restarting
+    setprop dev.bootcomplete 0
+    setprop sys.abyss.leave_stage framework
+
+# Init queues matching actions in file order. Only an explicit return or the 10 s
+# power hold starts at count one. Daemon death and ordinary crashes keep history.
+on property:sys.abyss.leave_stage=framework && property:sys.abyss.state=leaving && property:sys.abyss.leave_why=user
+    setprop crashrecovery.rescue_boot_count 0
+
+on property:sys.abyss.leave_stage=framework && property:sys.abyss.state=leaving && property:sys.abyss.leave_why=guard-hold
+    setprop crashrecovery.rescue_boot_count 0
+
+on property:sys.abyss.leave_stage=framework && property:sys.abyss.state=leaving
+    start zygote
+    setprop sys.abyss.leave_why ""
+    setprop sys.abyss.state off
+    setprop sys.abyss.request ""
+
+on property:sys.abyss.leave_stage=framework && property:persist.abyss.leave.biometrics_early=1
+    start vendor.fps_hal
+    start vendor.face_hal
+
+on property:dev.bootcomplete=1 && property:sys.abyss.leave_stage=framework
+    start vendor.fps_hal
+    start vendor.face_hal
+    setprop sys.abyss.leave_stage ""
+
+# A request that cannot run (wrong state) is dropped so the next one is a fresh write.
+on property:sys.abyss.request=leave && property:sys.abyss.state=off
+    setprop sys.abyss.request ""
+
+# ---------------------------------------------------------------------------------------
+# Crash guard: abyssd is oneshot; if it exits (crash, panic, OOM kill) while Abyss is active,
+# bring Android back instead of leaving a black, deaf phone.
+on property:init.svc.abyssd=stopped && property:sys.abyss.state=active
+    # Snapshot before init submits its own request. A real leave can already
+    # be queued behind the death notification. Empty (re-armed) is like enter.
+    setprop sys.abyss.leave_stage stopped-${sys.abyss.request:-enter}
+    # A reason abyssd wrote before it died (panic, error) wins.
+    setprop sys.abyss.leave_why ${sys.abyss.leave_why:-abyssd-stopped}
+    setprop sys.abyss.request leave
+
+# A guard can die between writing its reason and submitting the request.
+# Unlike abyssd, the guard stays alive on a successful hold. If init had to
+# request the leave for a dead daemon, a leftover hold is not its cause.
+on property:sys.abyss.leave_stage=stopped-enter && property:sys.abyss.state=active && property:sys.abyss.leave_why=guard-hold
+    setprop sys.abyss.leave_why abyssd-stopped
+
+# Backlight: abyssd sets sys.abyss.brightness=<level> after its first frame and on every wake;
+# init writes it (the node is vendor_sysfs_graphics). Only while active.
+on property:sys.abyss.brightness=* && property:sys.abyss.state=active
+    write /sys/class/backlight/panel0-backlight/brightness ${sys.abyss.brightness}
+
+# Audio guard: if the vendor audio HAL crashes while Abyss is active, its `onrestart restart
+# audioserver` brings audioserver back and it would grab the PCMs. Stop it again; audioserver.rc
+# then restarts the HAL once more, which resets the mixer, so tell abyssd to re-apply its route.
+# abyssd treats more than 3 of these within 60 s as fatal and requests leave (loop breaker).
+on property:init.svc.audioserver=running && property:sys.abyss.state=active
+    stop audioserver
+    setprop sys.abyss.hal restarted

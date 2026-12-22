@@ -8,12 +8,12 @@
 # Its own fallback for a throwing setVideoFrc() (setSpeedWithPlaybackParam) is an empty method in this build, so the
 # fallback speed change has to happen inside SemMediaPlayer.setVideoFrc() itself.
 # The same Gallery flag also enables "Save slow-mo clip" (SemMediaCapture/VEKit, works without the AI FRC pipe) and the
-# motion photo view modes Boomerang/Slow-mo (libaplayer dynamic viewing, dropped natively without AI FRC): K4SlowMo
-# turns those two view modes off again inside the Gallery process, see K4SlowMo.smali.
+# motion photo view modes Boomerang/Slow-mo (libaplayer dynamic viewing, dropped natively without AI FRC): SlowMoRouter
+# turns those two view modes off again inside the Gallery process, see SlowMoRouter.smali.
 #
-# Part 1 (framework.jar): SemMediaPlayer.setVideoFrc() and SemFloatingFeature go through K4SlowMo, which picks one of
-# three paths per hold: neural (x4 at 0.25x, when the gallery_slowmo_neural patch's k4front MPP store is registered and
-# persist.sys.k4.slowmo_neural is not 0), classical (the pipe of part 2, x2) or plain slow playback.
+# Part 1 (framework.jar): SemMediaPlayer.setVideoFrc() and SemFloatingFeature go through SlowMoRouter, which picks one of
+# three paths per hold: neural (x4 at 0.25x, when the gallery_slowmo_neural patch's secvfrc MPP store is registered and
+# persist.sys.slowmo_neural is not 0), classical (the pipe of part 2, x2) or plain slow playback.
 # Part 2 (libaplayer.so, libimageconverter.so): the S26 Ultra player's Instant Slow-mo path (the "AI FRC" post
 # generator) runs on the A52s vendor's own frame rate conversion pipe (MPP HAL V1 type 3: libmppfrc + libFrucDYNVLib,
 # OpenCL, exact x2, 8-bit NV12 up to 1920x1088 at 30 fps). Measured on 9.3.17/9.3.18 with a test player on the phone:
@@ -25,13 +25,13 @@
 FRAMEWORK="system/framework/framework.jar"
 DECODE_APK "system" "$FRAMEWORK" || ABORT "Failed to decode $FRAMEWORK"
 
-LOG "- Gallery Instant Slow-mo: SemMediaPlayer.setVideoFrc() and the Gallery-only feature flag go through K4SlowMo (neural, classical or plain per hold)"
+LOG "- Gallery Instant Slow-mo: SemMediaPlayer.setVideoFrc() and the Gallery-only feature flag go through SlowMoRouter (neural, classical or plain per hold)"
 python3 - "$APKTOOL_DIR/system/${FRAMEWORK//system\//}" \
-    "$SRC_DIR/target/a52sxq/patches/gallery_slowmo/K4SlowMo.smali" << 'PYEOF' || ABORT "Failed to apply the Gallery slow motion patch"
+    "$SRC_DIR/target/a52sxq/patches/gallery_slowmo/SlowMoRouter.smali" << 'PYEOF' || ABORT "Failed to apply the Gallery slow motion patch"
 import glob, os, re, shutil, sys
 
 d, helper_src = sys.argv[1], sys.argv[2]
-HELPER = "Lcom/k4/media/K4SlowMo;"
+HELPER = "Lcom/samsung/android/media/slowmo/SlowMoRouter;"
 
 
 def one(pattern):
@@ -56,13 +56,13 @@ PLAYER = "Lcom/samsung/android/media/SemMediaPlayer;"
 NATIVE = "    invoke-direct {p0, p1, p2, p3}, " + PLAYER + "->_setVideoFrc(IFZ)V\n"
 OLD = "    invoke-static {p0, p1, p2}, " + HELPER + "->setVideoFrc(" + PLAYER + "IF)V\n"   # this patch up to 9.3.18
 OURS = "    invoke-static {p0, p1, p2, p3}, " + HELPER + "->setVideoFrc(" + PLAYER + "IFZ)V\n"
-ACCESSOR = (".method public blacklist k4NativeVideoFrc(IFZ)V\n"
+ACCESSOR = (".method public blacklist setVideoFrcDirect(IFZ)V\n"
             "    .locals 0\n\n" + NATIVE + "\n"
             "    return-void\n"
             ".end method\n")
 changed = False
 
-# a) setVideoFrc(IFZ)V: K4SlowMo decides (frame rate conversion or plain speed) instead of the native AI FRC request
+# a) setVideoFrc(IFZ)V: SlowMoRouter decides (frame rate conversion or plain speed) instead of the native AI FRC request
 start, end = method(src, "setVideoFrc(IFZ)V")
 body = src[start:end]
 if OURS in body:
@@ -80,22 +80,22 @@ else:
         "SemMediaPlayer.setPlaybackParams(PlaybackParams) not found"
     src = src[:start] + body.replace(was, OURS) + src[end:]
     changed = True
-    print("SemMediaPlayer.setVideoFrc: -> K4SlowMo.setVideoFrc")
+    print("SemMediaPlayer.setVideoFrc: -> SlowMoRouter.setVideoFrc")
 
-# b) k4NativeVideoFrc(IFZ)V: the way back to the private native method, right behind setVideoFrc()
+# b) setVideoFrcDirect(IFZ)V: the way back to the private native method, right behind setVideoFrc()
 if ACCESSOR in src:
-    print("SemMediaPlayer.k4NativeVideoFrc: already there")
+    print("SemMediaPlayer.setVideoFrcDirect: already there")
 else:
-    assert "k4NativeVideoFrc" not in src, "SemMediaPlayer has a different k4NativeVideoFrc"
+    assert "setVideoFrcDirect" not in src, "SemMediaPlayer has a different setVideoFrcDirect"
     assert len(re.findall(r"^\.method private (?:[\w-]+ )*native (?:[\w-]+ )*_setVideoFrc\(IFZ\)V$", src, re.M)) == 1, \
         "SemMediaPlayer._setVideoFrc(IFZ)V is not a private native instance method"
     start, end = method(src, "setVideoFrc(IFZ)V")
     src = src[:end] + "\n" + ACCESSOR + src[end:]
     changed = True
-    print("SemMediaPlayer.k4NativeVideoFrc: added")
+    print("SemMediaPlayer.setVideoFrcDirect: added")
 
 # c) init(FileDescriptor, long, long): every local source ends up here (paths, content URIs, AssetFileDescriptors);
-#    K4SlowMo looks at the video format before the native player takes the file
+#    SlowMoRouter looks at the video format before the native player takes the file
 PROBE = "    invoke-static/range {p0 .. p5}, " + HELPER + "->sourceOpened(" + PLAYER + "Ljava/io/FileDescriptor;JJ)V\n\n"
 INIT = "    invoke-direct/range {p0 .. p5}, " + PLAYER + "->_init(Ljava/io/FileDescriptor;JJ)V\n"
 start, end = method(src, "init(Ljava/io/FileDescriptor;JJ)V")
@@ -103,12 +103,12 @@ body = src[start:end]
 if PROBE + INIT in body:
     print("SemMediaPlayer.init(FileDescriptor, long, long): already hooked")
 else:
-    assert HELPER not in body, "SemMediaPlayer.init(FileDescriptor, long, long) has a different K4SlowMo hook"
+    assert HELPER not in body, "SemMediaPlayer.init(FileDescriptor, long, long) has a different SlowMoRouter hook"
     assert body.count(INIT) == 1 and src.count(INIT) == 1, "SemMediaPlayer: _init(FileDescriptor, long, long) is not called from exactly one place"
     assert " static " not in body.split("\n", 1)[0], "init(FileDescriptor, long, long) became static"
     src = src[:start] + body.replace(INIT, PROBE + INIT) + src[end:]
     changed = True
-    print("SemMediaPlayer.init(FileDescriptor, long, long): -> K4SlowMo.sourceOpened first")
+    print("SemMediaPlayer.init(FileDescriptor, long, long): -> SlowMoRouter.sourceOpened first")
 if changed:
     open(player, "w").write(src)
 
@@ -119,15 +119,15 @@ HOOKS = (
     ("getBoolean(Ljava/lang/String;)Z",
      "    invoke-static {p1}, " + HELPER + "->featureBoolean(Ljava/lang/String;)Z\n\n"
      "    move-result v0\n\n"
-     "    if-eqz v0, :k4_slowmo_bool\n\n"
+     "    if-eqz v0, :sec_ext_slowmo_bool\n\n"
      "    return v0\n\n"
-     "    :k4_slowmo_bool\n"),
+     "    :sec_ext_slowmo_bool\n"),
     ("getString(Ljava/lang/String;)Ljava/lang/String;",
      "    invoke-static {p1}, " + HELPER + "->featureString(Ljava/lang/String;)Ljava/lang/String;\n\n"
      "    move-result-object v0\n\n"
-     "    if-eqz v0, :k4_slowmo_string\n\n"
+     "    if-eqz v0, :sec_ext_slowmo_string\n\n"
      "    return-object v0\n\n"
-     "    :k4_slowmo_string\n"),
+     "    :sec_ext_slowmo_string\n"),
 )
 changed = False
 for name, hook in HOOKS:
@@ -136,7 +136,7 @@ for name, hook in HOOKS:
     if hook in body:
         print("SemFloatingFeature.%s: already patched" % name)
         continue
-    assert HELPER not in body, "SemFloatingFeature.%s has a different K4SlowMo hook" % name
+    assert HELPER not in body, "SemFloatingFeature.%s has a different SlowMoRouter hook" % name
     head = re.match(r"\.method public (?:[\w-]+ )*%s\n    \.locals (\d+)\n" % re.escape(name), body)
     assert head, "SemFloatingFeature.%s: unexpected method header" % name
     assert " static " not in body.split("\n", 1)[0], "SemFloatingFeature.%s became static" % name
@@ -163,36 +163,36 @@ assert re.search(r"^\.method public static (?:[\w-]+ )*currentPackageName\(\)Lja
                  open(one("smali*/android/app/ActivityThread.smali")).read(), re.M), \
     "ActivityThread.currentPackageName() not found"
 helper = open(helper_src).read()
-for needs, where in (("->k4NativeVideoFrc(IFZ)V", "the SemMediaPlayer accessor"),
+for needs, where in (("->setVideoFrcDirect(IFZ)V", "the SemMediaPlayer accessor"),
                      (".method public static blacklist setVideoFrc(" + PLAYER + "IFZ)V", "setVideoFrc"),
                      (".method public static blacklist sourceOpened(" + PLAYER + "Ljava/io/FileDescriptor;JJ)V", "sourceOpened"),
                      (".method public static blacklist featureBoolean(Ljava/lang/String;)Z", "featureBoolean"),
                      (".method public static blacklist featureString(Ljava/lang/String;)Ljava/lang/String;", "featureString")):
-    assert needs in helper, "K4SlowMo.smali does not match this script (%s)" % where
+    assert needs in helper, "SlowMoRouter.smali does not match this script (%s)" % where
 assert re.search(r"^\.method public static (?:[\w-]+ )*getInt\(Ljava/lang/String;I\)I$",
                  open(one("smali*/android/os/SystemProperties.smali")).read(), re.M), "SystemProperties.getInt(String, int) not found"
 # the neural path: service lookup and the one-way warm-up call
-assert "persist.sys.k4.slowmo_neural" in helper and "ISehMppStore/k4front" in helper, "K4SlowMo.smali does not match this script (neural path)"
+assert "persist.sys.slowmo_neural" in helper and "ISehMppStore/secvfrc" in helper, "SlowMoRouter.smali does not match this script (neural path)"
 assert re.search(r"^\.method public static (?:[\w-]+ )*checkService\(Ljava/lang/String;\)Landroid/os/IBinder;$",
                  open(one("smali*/android/os/ServiceManager.smali")).read(), re.M), "ServiceManager.checkService(String) not found"
 assert re.search(r"^\.method public final (?:[\w-]+ )*writeInterfaceToken\(Ljava/lang/String;\)V$",
                  open(one("smali*/android/os/Parcel.smali")).read(), re.M), "Parcel.writeInterfaceToken(String) not found"
-dst = os.path.join(player[:player.index("/com/samsung/android/media/SemMediaPlayer.smali")], "com/k4/media")
+dst = os.path.join(player[:player.index("/com/samsung/android/media/SemMediaPlayer.smali")], "com/samsung/android/media/slowmo")
 os.makedirs(dst, exist_ok=True)
-shutil.copyfile(helper_src, os.path.join(dst, "K4SlowMo.smali"))
-stale = [p for p in glob.glob(os.path.join(d, "smali*/com/k4/media/K4SlowMo.smali")) if os.path.dirname(p) != dst]
-assert not stale, "stale K4SlowMo.smali copies: %s" % stale
-print("K4SlowMo.smali ->", os.path.relpath(dst, d))
+shutil.copyfile(helper_src, os.path.join(dst, "SlowMoRouter.smali"))
+stale = [p for p in glob.glob(os.path.join(d, "smali*/com/samsung/android/media/slowmo/SlowMoRouter.smali")) if os.path.dirname(p) != dst]
+assert not stale, "stale SlowMoRouter.smali copies: %s" % stale
+print("SlowMoRouter.smali ->", os.path.relpath(dst, d))
 PYEOF
 # Part 1b (framework.jar): Gallery's "Save slow-mo clip". The stock save goes SemMediaCapture -> VEKit and repeats every
-# frame four times. K4SlowMoCapture takes exactly that case (Gallery, one dynamic viewing section over the whole range,
-# capture type 89, eligible source, neural service registered, persist.sys.k4.slowmo_neural not 0) and lets
-# K4SlowMoExport make the clip: an offline k4neuralmpp render session by default (persist.sys.k4.slowmo_save_film), else
+# frame four times. SlowMoCapture takes exactly that case (Gallery, one dynamic viewing section over the whole range,
+# capture type 89, eligible source, neural service registered, persist.sys.slowmo_neural not 0) and lets
+# SlowMoExport make the clip: an offline mppfrcserver render session by default (persist.sys.slowmo_save_film), else
 # a recording of the neural playback (off-screen SemMediaPlayer -> H.264 encoder surface -> MP4); constant frame
-# cadence, audio only with persist.sys.k4.slowmo_save_audio != 0. Everything else and every failure - also one after the export has
+# cadence, audio only with persist.sys.slowmo_save_audio != 0. Everything else and every failure - also one after the export has
 # started: the output is cleared first - continues on the stock VEKit path. The helper classes are generated from
-# K4SlowMoCapture.java / K4SlowMoExport.java (save_smali/, recipe at the top of K4SlowMo.java).
-LOG "- Gallery \"Save slow-mo clip\": SemMediaCapture hands the instant slow-mo clip to K4SlowMoCapture (neural export)"
+# SlowMoCapture.java / SlowMoExport.java (save_smali/, recipe at the top of SlowMoRouter.java).
+LOG "- Gallery \"Save slow-mo clip\": SemMediaCapture hands the instant slow-mo clip to SlowMoCapture (neural export)"
 python3 - "$APKTOOL_DIR/system/${FRAMEWORK//system\//}" \
     "$SRC_DIR/target/a52sxq/patches/gallery_slowmo/save_smali" << 'PYEOF' || ABORT "Failed to apply the Gallery slow motion save patch"
 import glob, os, re, shutil, sys
@@ -210,7 +210,7 @@ path = one("smali*/com/samsung/android/media/mediacapture/SemMediaCapture.smali"
 src = open(path).read()
 C = "Lcom/samsung/android/media/mediacapture/SemMediaCapture;"
 W = "Lcom/samsung/vekit/Control/MediaCaptureWrapper;"
-K = "Lcom/k4/media/K4SlowMoCapture;"
+K = "Lcom/samsung/android/media/slowmo/SlowMoCapture;"
 OBJ = "Ljava/lang/Object;"
 
 def method(name):
@@ -235,7 +235,7 @@ def at_entry(name, call):
     global src
     start, end = method(name); body = src[start:end]
     if call in body: return
-    assert K not in body, "SemMediaCapture.%s has a different K4SlowMoCapture hook" % name
+    assert K not in body, "SemMediaCapture.%s has a different SlowMoCapture hook" % name
     assert " static " not in body.split("\n", 1)[0], "SemMediaCapture.%s became static" % name
     i = first_instruction(body)
     src = src[:start] + body[:i] + call + "\n" + body[i:] + src[end:]; changed.append(name)
@@ -249,14 +249,14 @@ at_entry("setDynamicViewingConfigurations(Ljava/util/List;)V", "    invoke-stati
 at_entry("release()V", "    invoke-static {p0}, %s->release(%s)V\n" % (K, OBJ))
 
 def before_wrapper_call(name, wrapper_method, hook):
-    """if (K4SlowMoCapture.<hook>(this)) return;  right before  this.mWrapper.<wrapper_method>()  (v0 is dead there)"""
+    """if (SlowMoCapture.<hook>(this)) return;  right before  this.mWrapper.<wrapper_method>()  (v0 is dead there)"""
     global src
     start, end = method(name); body = src[start:end]
     anchor = ("    iget-object p0, p0, %s->mWrapper:%s\n\n    invoke-virtual {p0}, %s->%s()V\n" % (C, W, W, wrapper_method))
     if anchor not in body: anchor = anchor.replace("\n\n", "\n")
-    code = ("    invoke-static {p0}, %s->%s(%s)Z\n\n    move-result v0\n\n    if-eqz v0, :k4_stock\n\n    return-void\n\n    :k4_stock\n" % (K, hook, OBJ))
+    code = ("    invoke-static {p0}, %s->%s(%s)Z\n\n    move-result v0\n\n    if-eqz v0, :sec_ext_stock\n\n    return-void\n\n    :sec_ext_stock\n" % (K, hook, OBJ))
     if code in body: return
-    assert K not in body, "SemMediaCapture.%s has a different K4SlowMoCapture hook" % name
+    assert K not in body, "SemMediaCapture.%s has a different SlowMoCapture hook" % name
     assert body.count(anchor) == 1, "SemMediaCapture.%s: mWrapper.%s() call not found exactly once" % (name, wrapper_method)
     head = re.search(r"^    \.(locals|registers) (\d+)$", body, re.M)
     assert head and int(head.group(2)) >= (1 if head.group(1) == "locals" else 2), "SemMediaCapture.%s has no local register" % name
@@ -269,10 +269,10 @@ before_wrapper_call("stopCapture()V", "stopCapture", "stopCapture")
 # getProgressForCapture(): ours while our export runs; the method has no local register of its own -> add one
 name = "getProgressForCapture()F"
 start, end = method(name); body = src[start:end]
-code = ("    invoke-static {p0}, %s->ours(%s)Z\n\n    move-result v0\n\n    if-eqz v0, :k4_stock\n\n"
-        "    invoke-static {p0}, %s->progress(%s)F\n\n    move-result v0\n\n    return v0\n\n    :k4_stock\n" % (K, OBJ, K, OBJ))
+code = ("    invoke-static {p0}, %s->ours(%s)Z\n\n    move-result v0\n\n    if-eqz v0, :sec_ext_stock\n\n"
+        "    invoke-static {p0}, %s->progress(%s)F\n\n    move-result v0\n\n    return v0\n\n    :sec_ext_stock\n" % (K, OBJ, K, OBJ))
 if code not in body:
-    assert K not in body, "SemMediaCapture.%s has a different K4SlowMoCapture hook" % name
+    assert K not in body, "SemMediaCapture.%s has a different SlowMoCapture hook" % name
     head = re.search(r"^    \.(locals|registers) (\d+)$", body, re.M)
     assert head, "SemMediaCapture.%s: no .locals/.registers line" % name
     assert not re.search(r"\bv\d+\b", body), "SemMediaCapture.%s uses local registers now" % name
@@ -284,26 +284,26 @@ if changed:
     open(path, "w").write(src)
 print("SemMediaCapture: " + ("hooked " + ", ".join(changed) if changed else "already hooked"))
 
-# the helper classes go into the last dex: the one K4SlowMo.smali sits in is within a few hundred method references of
+# the helper classes go into the last dex: the one SlowMoRouter.smali sits in is within a few hundred method references of
 # the 65536 limit ("Unsigned short value out of range: 65536" from smali when it overflows)
 last = max(glob.glob(os.path.join(d, "smali_classes*")), key=lambda x: int(re.search(r"smali_classes(\d+)$", x).group(1)))
-dst = os.path.join(last, "com", "k4", "media")
+dst = os.path.join(last, "com", "samsung", "android", "media", "slowmo")
 os.makedirs(dst, exist_ok=True)
 helpers = sorted(glob.glob(os.path.join(helper_dir, "*.smali")))
 names = [os.path.basename(h) for h in helpers]
-for needed in ("K4SlowMoCapture.smali", "K4SlowMoExport.smali", "K4SlowMoExport$Listener.smali"):
+for needed in ("SlowMoCapture.smali", "SlowMoCapture$Fallback.smali", "SlowMoExport.smali", "SlowMoExport$Listener.smali"):
     assert needed in names, "save_smali/%s is missing" % needed
-capture = open(os.path.join(helper_dir, "K4SlowMoCapture.smali")).read()
+capture = open(os.path.join(helper_dir, "SlowMoCapture.smali")).read()
 for sig in ("source(Ljava/lang/Object;Ljava/io/FileDescriptor;)V", "source(Ljava/lang/Object;Ljava/io/FileDescriptor;JJ)V",
             "output(Ljava/lang/Object;Ljava/io/FileDescriptor;)V", "parameter(Ljava/lang/Object;II)V", "startEnd(Ljava/lang/Object;II)V",
             "dynamicViewing(Ljava/lang/Object;Ljava/util/List;)V", "release(Ljava/lang/Object;)V", "startCapture(Ljava/lang/Object;)Z",
             "stopCapture(Ljava/lang/Object;)Z", "ours(Ljava/lang/Object;)Z", "progress(Ljava/lang/Object;)F"):
-    assert ".method public static blacklist " + sig in capture, "K4SlowMoCapture.smali does not match this script (%s)" % sig
-for old in glob.glob(os.path.join(d, "smali*/com/k4/media/K4SlowMoCapture*.smali")) + glob.glob(os.path.join(d, "smali*/com/k4/media/K4SlowMoExport*.smali")):
+    assert ".method public static blacklist " + sig in capture, "SlowMoCapture.smali does not match this script (%s)" % sig
+for old in glob.glob(os.path.join(d, "smali*/com/samsung/android/media/slowmo/SlowMoCapture*.smali")) + glob.glob(os.path.join(d, "smali*/com/samsung/android/media/slowmo/SlowMoExport*.smali")):
     os.remove(old)
 for h in helpers:
     shutil.copyfile(h, os.path.join(dst, os.path.basename(h)))
-print("%d K4SlowMoCapture/K4SlowMoExport smali files -> %s" % (len(helpers), os.path.relpath(dst, d)))
+print("%d SlowMoCapture/SlowMoExport smali files -> %s" % (len(helpers), os.path.relpath(dst, d)))
 PYEOF
 # Part 2: the native player. Every patch below is located by its instruction/data pattern, must match exactly once,
 # and is skipped when the patched bytes are already there. libmppclient.so (HAL V5 client) is used as it is: against

@@ -1,0 +1,29 @@
+# Keybox health reporter (target/a52sxq/patches/k4_kbhealth). Installed as /system_ext/etc/init/kbhealth.rc.
+#
+# Settings > K4_UN1CA > Spoof settings > Keybox health sets sys.k4.kbhealth.req=<epoch seconds> (after clearing
+# sys.k4.kbhealth.result). init starts the oneshot, which reads the PUBLIC certificate fields of the keybox the
+# user's attestation module loaded (/data/adb/teesim, /data/adb/tricky_store), the PIF module posture
+# (/data/adb/modules) and persist.sys.gms_certprops, writes /data/misc/k4/kbhealth.json (0644) and sets
+# sys.k4.kbhealth.result (ok | nokeybox | error) + sys.k4.kbhealth.summary. It never reads <PrivateKey> blocks
+# and has no network; Settings does the revocation lookup. The property names and the output path are compiled into
+# the binary (helper source: ~/git/android device/samsung/sm7325-common/k4/kbhealth, README.md).
+#
+# ON DEMAND ONLY: nothing here runs at boot (no post-fs-data action, no service start), so a phone on which the page
+# was never opened has no /data/misc/k4 and no sys.k4.kbhealth.* property. The request trigger creates the directory
+# (labelled kbhealth_data_file through plat_file_contexts, sepolicy/file_contexts) right before the helper runs; init
+# runs the three commands in order and `start` only forks after them. After a check the report file and the three
+# properties (req, result, summary: kbhealth_prop, readable by Settings and the helper only, not by apps or adb
+# shell) stay until the next reboot / the next check.
+
+service kbhealth /system_ext/bin/kbhealth
+    user root
+    group root system
+    seclabel u:r:kbhealth:s0
+    disabled
+    oneshot
+
+# "*" also matches an empty value: Settings must never write "" to the request property (it would run the helper).
+on property:sys.k4.kbhealth.req=*
+    mkdir /data/misc/k4 0755 root system
+    restorecon /data/misc/k4
+    start kbhealth

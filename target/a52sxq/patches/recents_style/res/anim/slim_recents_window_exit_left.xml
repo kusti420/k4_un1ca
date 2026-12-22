@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- frameworks/opt/slimrecent/res/anim/slim_recent_screen_exit_orig_left.xml (config_slimRecentExitDur 450 ms):
+     the panel window's exit animation, run by the window manager (styles.xml slim_recents_window_left). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/decelerate_interpolator">
+    <translate android:fromXDelta="0" android:toXDelta="-100%p"
+        android:duration="450" />
+</set>

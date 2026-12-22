@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/sec_ext_ui_settings_title" settings:hierarchicalParentFragment="com.samsung.android.settings.extended.ExtendedSettingsFragment" settings:topLevelPreferenceKey="sec_ext_ui_settings"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="@string/sec_ext_native_blur_title" android:key="sec_ext_native_blur" settings:controller="com.samsung.android.settings.extended.ui.LiveBlurPreferenceController" />
+    <SecSwitchPreference android:title="@string/sec_ext_boot_sound_title" android:key="sec_ext_boot_sound" settings:controller="com.samsung.android.settings.extended.ui.BootSoundPreferenceController" />
+</PreferenceScreen>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text/button styles follow FotaAgent res/values/styles.xml (Widget.TextView.*, TextAppearance.Widget.*, Widget.Button.*),
+     rebased on framework widgets: FotaAgent's own views (SeslProgressBar, TextViewWithLimitedFontSize, SeslRecoilDrawable)
+     live in its APK, not in the system. The window theme is the platform One UI DeviceDefault theme (as Settings uses). -->
+<resources>
+    <style name="Theme.SystemUpdater" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/content_background_color</item>
+        <item name="android:colorBackground">@color/content_background_color</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/status_bar_window_light</item>
+        <item name="android:windowLightNavigationBar">@bool/status_bar_window_light</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="TextAppearance.RobotoRegular" parent="">
+        <item name="android:fontFamily">sec</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.RobotoSemiBold" parent="@style/TextAppearance.RobotoRegular">
+        <item name="android:textFontWeight">600</item>
+    </style>
+
+    <style name="Widget.TextView" parent="">
+        <item name="android:gravity">start</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textDirection">locale</item>
+    </style>
+    <!-- main_content_minor.xml -->
+    <style name="Widget.TextView.Main.Title.Minor" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoSemiBold</item>
+        <item name="android:textSize">@dimen/main_title_textsize</item>
+        <item name="android:textColor">@color/main_title_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_extra_medium</item>
+        <item name="android:layout_marginTop">@dimen/spacing_vertical_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_extra_tiny</item>
+    </style>
+    <style name="Widget.TextView.Main.Body.Warn" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoRegular</item>
+        <item name="android:textSize">@dimen/main_body_warn_textsize</item>
+        <item name="android:textColor">@color/main_body_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_extra_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_huge</item>
+    </style>
+    <!-- sub_title_and_body_content.xml / whats_new_content.xml -->
+    <style name="Widget.TextView.Sub.Title" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoSemiBold</item>
+        <item name="android:textSize">@dimen/content_title_textsize</item>
+        <item name="android:textColor">@color/subinformation_title_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_extra_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_extra_tiny</item>
+    </style>
+    <style name="Widget.TextView.Sub.Body.Last" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoRegular</item>
+        <item name="android:textSize">@dimen/content_body_textsize</item>
+        <item name="android:textColor">@color/description_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_extra_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_huge</item>
+    </style>
+    <style name="Widget.TextView.WhatsNew.Body" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoRegular</item>
+        <item name="android:textSize">@dimen/whats_new_textsize</item>
+        <item name="android:textColor">@color/contents_description_textcolor</item>
+        <item name="android:textColorLink">@color/description_link_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_extra_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_huge</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+    <!-- progress_bar_content.xml -->
+    <style name="Widget.TextView.Progress.Body" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoRegular</item>
+        <item name="android:textSize">@dimen/progress_textsize</item>
+        <item name="android:textColor">@color/main_body2_textcolor</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_tiny</item>
+    </style>
+    <style name="Widget.ProgressBar.NonAB" parent="@android:style/Widget.DeviceDefault.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/progress_bar_height</item>
+        <item name="android:maxHeight">@dimen/progress_bar_height</item>
+        <item name="android:progressDrawable">@drawable/progress_horizontal</item>
+        <item name="android:layout_marginTop">@dimen/spacing_vertical_mini</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_vertical_medium_small</item>
+    </style>
+    <!-- information_content.xml -->
+    <style name="Widget.TextView.Information.OneUI" parent="@style/Widget.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:minHeight">@dimen/information_oneui_title_layout_height</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/samsungsharpsans_bold</item>
+        <item name="android:textSize">@dimen/information_oneui_textsize</item>
+        <item name="android:textColor">@color/main_title_textcolor</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="Widget.TextView.Information.Body" parent="@style/Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.RobotoRegular</item>
+        <item name="android:textSize">@dimen/information_body_textsize</item>
+        <item name="android:textColor">@color/description_textcolor</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginHorizontal">@dimen/spacing_horizontal_huge</item>
+    </style>
+    <style name="Widget.TextView.Information.Detail" parent="@style/Widget.TextView.Information.Body">
+        <item name="android:textSize">@dimen/content_body_textsize</item>
+        <item name="android:layout_marginTop">@dimen/spacing_vertical_mini</item>
+    </style>
+    <!-- buttons_content.xml / one_button_content.xml -->
+    <style name="Widget.Button" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/button_min_height</item>
+        <item name="android:fontFamily">sec</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textSize">@dimen/button_textsize</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingHorizontal">16.0dp</item>
+    </style>
+    <style name="Widget.Button.HighEmphasis" parent="@style/Widget.Button">
+        <item name="android:textColor">@color/high_emphasis_button_textcolor</item>
+        <item name="android:background">@drawable/button_background_high</item>
+    </style>
+    <style name="Widget.Button.MediumEmphasis" parent="@style/Widget.Button">
+        <item name="android:textColor">@color/medium_emphasis_button_textcolor</item>
+        <item name="android:background">@drawable/button_background_medium</item>
+    </style>
+    <!-- nonab_please_wait_layout.xml -->
+    <style name="Widget.TextView.ProgressCircleDialog" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:fontFamily">sec</item>
+        <item name="android:textSize">@dimen/please_wait_dialog_textsize</item>
+        <item name="android:textColor">@color/progress_circle_text_color</item>
+    </style>
+</resources>

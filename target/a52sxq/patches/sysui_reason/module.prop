@@ -1,0 +1,4 @@
+id=a52sxq_sysui_reason
+name=Galaxy A52s 5G: handle screen-off reasons in SystemUI
+author=kusti420
+description=Avoid treating numeric screen-off reasons as dialog names. Keep the existing string handling for power menu and shade events.

@@ -1,0 +1,450 @@
+Zip64 support for minzip in AROMA-Next-Installer bcc3f92d5247ed9376c11123e650ea853c6f7d72 (apply with git apply / patch -p1).
+
+diff --git a/libs/minzip/Zip.c b/libs/minzip/Zip.c
+index d90928e..b45ab39 100644
+--- a/libs/minzip/Zip.c
++++ b/libs/minzip/Zip.c
+@@ -177,26 +177,64 @@ static int validFilename(const char *fileName, unsigned int fileNameLen)
+     return 1;
+ }
+ 
++/*
++ * Read exactly "len" bytes at absolute offset "off" (64-bit, no mmap: the
++ * archive may be a FUSE file such as /sideload/package.zip).
++ */
++static bool readFully(int fd, void* buf, size_t len, off64_t off)
++{
++    unsigned char* p = (unsigned char*) buf;
++    while (len > 0) {
++        ssize_t n = pread64(fd, p, len, off);
++        if (n < 0 && errno == EINTR)
++            continue;
++        if (n <= 0)
++            return false;
++        p += n;
++        len -= (size_t) n;
++        off += n;
++    }
++    return true;
++}
++
++enum {
++    ZIP64_LOCSIG = 0x07064b50,  // Zip64 end of central directory locator
++    ZIP64_LOCHDR = 20,
++    ZIP64_ENDSIG = 0x06064b50,  // Zip64 end of central directory record
++    ZIP64_ENDHDR = 56,
++    ZIP64_EXTID  = 0x0001,      // Zip64 extended information extra field
++    MAX_COMMENT  = 0xffff,
++};
++
+ /*
+  * Parse the contents of a Zip archive.  After confirming that the file
+  * is in fact a Zip, we scan out the contents of the central directory and
+- * store it in a hash table.
++ * store it in a hash table.  Supports Zip64 (end record, locator and the
++ * 0x0001 extra field); a classic archive is parsed exactly as before.
+  *
+  * Returns "true" on success.
+  */
+-static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
++static bool parseZipArchive(ZipArchive* pArchive, off64_t fileLen)
+ {
+     bool result = false;
+     const unsigned char* ptr;
+-    unsigned int i, numEntries, cdOffset;
++    const unsigned char* cdEnd;
++    unsigned char* tail = NULL;
++    unsigned char hdr[ZIP64_ENDHDR];
++    uint64_t numEntries64, cdOffset, cdSize;
++    unsigned int i, numEntries;
+     unsigned int val;
++    size_t tailLen;
++    off64_t tailOff, eocdOff;
+ 
+     /*
+      * The first 4 bytes of the file will either be the local header
+      * signature for the first file (LOCSIG) or, if the archive doesn't
+      * have any files in it, the end-of-central-directory signature (ENDSIG).
+      */
+-    val = get4LE(pMap->addr);
++    if (!readFully(pArchive->fd, hdr, 4, 0))
++        goto bail;
++    val = get4LE(hdr);
+     if (val == ENDSIG) {
+         LOGI("Found Zip archive, but it looks empty\n");
+         goto bail;
+@@ -207,34 +245,84 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+ 
+     /*
+      * Find the EOCD.  We'll find it immediately unless they have a file
+-     * comment.
++     * comment; read only the tail that can hold it (record + max comment).
+      */
+-    ptr = pMap->addr + pMap->length - ENDHDR;
++    tailLen = (fileLen > ENDHDR + MAX_COMMENT) ?
++        (size_t)(ENDHDR + MAX_COMMENT) : (size_t) fileLen;
++    tailOff = fileLen - (off64_t) tailLen;
++    tail = (unsigned char*) malloc(tailLen);
++    if (tail == NULL || !readFully(pArchive->fd, tail, tailLen, tailOff))
++        goto bail;
+ 
+-    while (ptr >= (const unsigned char*) pMap->addr) {
++    ptr = tail + tailLen - ENDHDR;
++    while (ptr >= tail) {
+         if (*ptr == (ENDSIG & 0xff) && get4LE(ptr) == ENDSIG)
+             break;
+         ptr--;
+     }
+-    if (ptr < (const unsigned char*) pMap->addr) {
++    if (ptr < tail) {
+         LOGI("Could not find end-of-central-directory in Zip\n");
+         goto bail;
+     }
++    eocdOff = tailOff + (ptr - tail);
+ 
+     /*
+      * There are two interesting items in the EOCD block: the number of
+      * entries in the file, and the file offset of the start of the
+      * central directory.
+      */
+-    numEntries = get2LE(ptr + ENDSUB);
++    numEntries64 = get2LE(ptr + ENDSUB);
++    cdSize = get4LE(ptr + ENDSIZ);
+     cdOffset = get4LE(ptr + ENDOFF);
+ 
+-    LOGVV("numEntries=%d cdOffset=%d\n", numEntries, cdOffset);
+-    if (numEntries == 0 || cdOffset >= pMap->length) {
+-        LOGW("Invalid entries=%d offset=%d (len=%zd)\n",
+-            numEntries, cdOffset, pMap->length);
++    /*
++     * Zip64: a locator right before the EOCD points at the Zip64 end
++     * record, which carries the 64-bit entry count, size and offset.
++     */
++    if (eocdOff >= ZIP64_LOCHDR) {
++        unsigned char loc[ZIP64_LOCHDR];
++        if (!readFully(pArchive->fd, loc, ZIP64_LOCHDR,
++                eocdOff - ZIP64_LOCHDR))
++            goto bail;
++        if (get4LE(loc) == ZIP64_LOCSIG) {
++            uint64_t z64Off = get8LE(loc + 8);
++            if (z64Off > (uint64_t) fileLen - ZIP64_ENDHDR ||
++                !readFully(pArchive->fd, hdr, ZIP64_ENDHDR, (off64_t) z64Off) ||
++                get4LE(hdr) != ZIP64_ENDSIG) {
++                LOGW("Bad Zip64 end of central directory\n");
++                goto bail;
++            }
++            numEntries64 = get8LE(hdr + 32);
++            cdSize = get8LE(hdr + 40);
++            cdOffset = get8LE(hdr + 48);
++        }
++    }
++
++    LOGVV("numEntries=%llu cdOffset=%llu\n",
++        (unsigned long long) numEntries64, (unsigned long long) cdOffset);
++    if (numEntries64 == 0 || numEntries64 > UINT_MAX / sizeof(ZipEntry) ||
++        cdOffset >= (uint64_t) fileLen ||
++        cdSize > (uint64_t) fileLen - cdOffset || cdSize > SIZE_MAX / 2) {
++        LOGW("Invalid entries=%llu offset=%llu size=%llu (len=%lld)\n",
++            (unsigned long long) numEntries64, (unsigned long long) cdOffset,
++            (unsigned long long) cdSize, (long long) fileLen);
+         goto bail;
+     }
++    numEntries = (unsigned int) numEntries64;
++
++    /*
++     * Keep a private copy of the central directory: entry names point
++     * into it for the lifetime of the archive.
++     */
++    pArchive->cdLen = (size_t) cdSize;
++    pArchive->cdBuf = (unsigned char*) malloc(pArchive->cdLen ? pArchive->cdLen : 1);
++    if (pArchive->cdBuf == NULL ||
++        !readFully(pArchive->fd, pArchive->cdBuf, pArchive->cdLen,
++            (off64_t) cdOffset)) {
++        LOGW("Can't read central directory (%zu bytes)\n", pArchive->cdLen);
++        goto bail;
++    }
++    cdEnd = pArchive->cdBuf + pArchive->cdLen;
+ 
+     /*
+      * Create data structures to hold entries.
+@@ -245,14 +333,15 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+     if (pArchive->pEntries == NULL || pArchive->pHash == NULL)
+         goto bail;
+ 
+-    ptr = pMap->addr + cdOffset;
++    ptr = pArchive->cdBuf;
+     for (i = 0; i < numEntries; i++) {
+         ZipEntry* pEntry;
+-        unsigned int fileNameLen, extraLen, commentLen, localHdrOffset;
+-        const unsigned char* localHdr;
++        unsigned int fileNameLen, extraLen, commentLen;
++        uint64_t localHdrOffset, compLen, uncompLen, dataOff;
++        unsigned char localHdr[LOCHDR];
+         const char *fileName;
+ 
+-        if (ptr + CENHDR > (const unsigned char*)pMap->addr + pMap->length) {
++        if (ptr + CENHDR > cdEnd) {
+             LOGW("Ran off the end (at %d)\n", i);
+             goto bail;
+         }
+@@ -262,13 +351,15 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+         }
+ 
+         localHdrOffset = get4LE(ptr + CENOFF);
++        compLen = get4LE(ptr + CENSIZ);
++        uncompLen = get4LE(ptr + CENLEN);
+         fileNameLen = get2LE(ptr + CENNAM);
+         extraLen = get2LE(ptr + CENEXT);
+         commentLen = get2LE(ptr + CENCOM);
+         fileName = (const char*)ptr + CENHDR;
+-        
+-        
+-        if (fileName + fileNameLen > (const char*)pMap->addr + pMap->length) {
++
++        if ((const unsigned char*) fileName + fileNameLen + extraLen +
++                commentLen > cdEnd) {
+             LOGW("Filename ran off the end (at %d)\n", i);
+             goto bail;
+         }
+@@ -277,6 +368,50 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+             goto bail;
+         }
+ 
++        /*
++         * Zip64 extended information: holds, in this order, only those of
++         * uncompressed size, compressed size and local header offset whose
++         * 32-bit fields are 0xffffffff.
++         */
++        if (uncompLen == 0xffffffffu || compLen == 0xffffffffu ||
++                localHdrOffset == 0xffffffffu) {
++            const unsigned char* ex = (const unsigned char*) fileName + fileNameLen;
++            const unsigned char* exEnd = ex + extraLen;
++            bool found = false;
++            while (ex + 4 <= exEnd) {
++                unsigned int id = get2LE(ex), sz = get2LE(ex + 2);
++                const unsigned char* d = ex + 4;
++                const unsigned char* dEnd = d + sz;
++                if (dEnd > exEnd)
++                    break;
++                if (id == ZIP64_EXTID) {
++                    found = true;
++                    if (uncompLen == 0xffffffffu) {
++                        if (d + 8 > dEnd) { found = false; break; }
++                        uncompLen = get8LE(d); d += 8;
++                    }
++                    if (compLen == 0xffffffffu) {
++                        if (d + 8 > dEnd) { found = false; break; }
++                        compLen = get8LE(d); d += 8;
++                    }
++                    if (localHdrOffset == 0xffffffffu) {
++                        if (d + 8 > dEnd) { found = false; break; }
++                        localHdrOffset = get8LE(d); d += 8;
++                    }
++                    break;
++                }
++                ex = dEnd;
++            }
++            if (!found) {
++                LOGW("Missing Zip64 extra field (at %d)\n", i);
++                goto bail;
++            }
++        }
++        if (compLen > (uint64_t) LONG_MAX || uncompLen > (uint64_t) LONG_MAX) {
++            LOGW("Entry too large (at %d)\n", i);
++            goto bail;
++        }
++
+ #if SORT_ENTRIES
+         /* Figure out where this entry should go (binary search).
+          */
+@@ -330,14 +465,11 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+         pEntry = &pArchive->pEntries[i];
+ #endif
+ 
+-        //LOGI("%d: localHdr=%d fnl=%d el=%d cl=%d\n",
+-        //    i, localHdrOffset, fileNameLen, extraLen, commentLen);
+-
+         pEntry->fileNameLen = fileNameLen;
+         pEntry->fileName = fileName;
+ 
+-        pEntry->compLen = get4LE(ptr + CENSIZ);
+-        pEntry->uncompLen = get4LE(ptr + CENLEN);
++        pEntry->compLen = (long) compLen;
++        pEntry->uncompLen = (long) uncompLen;
+         pEntry->compression = get2LE(ptr + CENHOW);
+         pEntry->modTime = get4LE(ptr + CENTIM);
+         pEntry->crc32 = get4LE(ptr + CENCRC);
+@@ -354,32 +486,25 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+         }
+         pEntry->externalFileAttributes = get4LE(ptr + CENATX);
+ 
+-        // Perform pMap->addr + localHdrOffset, ensuring that it won't
+-        // overflow. This is needed because localHdrOffset is untrusted.
+-        if (!safe_add((uintptr_t *)&localHdr, (uintptr_t)pMap->addr,
+-            (uintptr_t)localHdrOffset)) {
+-            LOGW("Integer overflow adding in parseZipArchive\n");
+-            goto bail;
+-        }
+-        if ((uintptr_t)localHdr + LOCHDR >
+-            (uintptr_t)pMap->addr + pMap->length) {
+-            LOGW("Bad offset to local header: %d (at %d)\n", localHdrOffset, i);
++        /* localHdrOffset is untrusted: bound it by the file size. */
++        if (localHdrOffset > (uint64_t) fileLen - LOCHDR ||
++            !readFully(pArchive->fd, localHdr, LOCHDR, (off64_t) localHdrOffset)) {
++            LOGW("Bad offset to local header: %llu (at %d)\n",
++                (unsigned long long) localHdrOffset, i);
+             goto bail;
+         }
+         if (get4LE(localHdr) != LOCSIG) {
+             LOGW("Missed a local header sig (at %d)\n", i);
+             goto bail;
+         }
+-        pEntry->offset = localHdrOffset + LOCHDR
++        dataOff = localHdrOffset + LOCHDR
+             + get2LE(localHdr + LOCNAM) + get2LE(localHdr + LOCEXT);
+-        if (!safe_add(NULL, pEntry->offset, pEntry->compLen)) {
+-            LOGW("Integer overflow adding in parseZipArchive\n");
+-            goto bail;
+-        }
+-        if ((size_t)pEntry->offset + pEntry->compLen > pMap->length) {
++        if (dataOff > (uint64_t) fileLen ||
++            compLen > (uint64_t) fileLen - dataOff) {
+             LOGW("Data ran off the end (at %d)\n", i);
+             goto bail;
+         }
++        pEntry->offset = (long) dataOff;
+ 
+ #if !SORT_ENTRIES
+         /* Add to hash table; no need to lock here.
+@@ -408,6 +533,7 @@ static bool parseZipArchive(ZipArchive* pArchive, const MemMapping* pMap)
+     result = true;
+ 
+ bail:
++    free(tail);
+     if (!result) {
+         mzHashTableFree(pArchive->pHash);
+         pArchive->pHash = NULL;
+@@ -418,10 +544,9 @@ bail:
+ /*
+  * Open a Zip archive and scan out the contents.
+  *
+- * The easiest way to do this is to mmap() the whole thing and do the
+- * traditional backward scan for central directory.  Since the EOCD is
+- * a relatively small bit at the end, we should end up only touching a
+- * small set of pages.
++ * Only the end of the file and the central directory are read (pread64);
++ * the archive is not mapped, so files > 4 GiB (Zip64) and FUSE-backed
++ * files such as /sideload/package.zip work.
+  *
+  * This will be called on non-Zip files, especially during startup, so
+  * we don't want to be too noisy about failures.  (Do we want a "quiet"
+@@ -431,48 +556,44 @@ bail:
+  */
+ int mzOpenZipArchive(const char* fileName, ZipArchive* pArchive)
+ {
+-    MemMapping map;
++    struct stat64 st;
+     int err;
+ 
+     LOGV("Opening archive '%s' %p\n", fileName, pArchive);
+ 
+-    map.addr = NULL;
+     memset(pArchive, 0, sizeof(*pArchive));
+ 
+-    pArchive->fd = open(fileName, O_RDONLY, 0);
++    pArchive->fd = open(fileName, O_RDONLY | O_LARGEFILE, 0);
+     if (pArchive->fd < 0) {
+         err = errno ? errno : -1;
+         LOGV("Unable to open '%s': %s\n", fileName, strerror(err));
+         goto bail;
+     }
+ 
+-    if (sysMapFileInShmem(pArchive->fd, &map) != 0) {
++    if (fstat64(pArchive->fd, &st) != 0) {
+         err = -1;
+-        LOGW("Map of '%s' failed\n", fileName);
++        LOGW("Stat of '%s' failed\n", fileName);
+         goto bail;
+     }
+ 
+-    if (map.length < ENDHDR) {
++    if (st.st_size < ENDHDR) {
+         err = -1;
+-        LOGV("File '%s' too small to be zip (%zd)\n", fileName, map.length);
++        LOGV("File '%s' too small to be zip (%lld)\n", fileName,
++            (long long) st.st_size);
+         goto bail;
+     }
+ 
+-    if (!parseZipArchive(pArchive, &map)) {
++    if (!parseZipArchive(pArchive, (off64_t) st.st_size)) {
+         err = -1;
+         LOGV("Parsing '%s' failed\n", fileName);
+         goto bail;
+     }
+ 
+     err = 0;
+-    sysCopyMap(&pArchive->map, &map);
+-    map.addr = NULL;
+ 
+ bail:
+     if (err != 0)
+         mzCloseZipArchive(pArchive);
+-    if (map.addr != NULL)
+-        sysReleaseShmem(&map);
+     return err;
+ }
+ 
+@@ -487,8 +608,9 @@ void mzCloseZipArchive(ZipArchive* pArchive)
+ 
+     if (pArchive->fd >= 0)
+         close(pArchive->fd);
+-    if (pArchive->map.addr != NULL)
+-        sysReleaseShmem(&pArchive->map);
++    free(pArchive->cdBuf);
++    pArchive->cdBuf = NULL;
++    pArchive->cdLen = 0;
+ 
+     free(pArchive->pEntries);
+ 
+@@ -676,13 +798,14 @@ bool mzProcessZipEntryContents(const ZipArchive *pArchive,
+     void *cookie)
+ {
+     bool ret = false;
+-    off_t oldOff;
++    off64_t oldOff;
+ 
+     /* save current offset */
+-    oldOff = lseek(pArchive->fd, 0, SEEK_CUR);
++    oldOff = lseek64(pArchive->fd, 0, SEEK_CUR);
+ 
+     /* Seek to the beginning of the entry's compressed data. */
+-    lseek(pArchive->fd, pEntry->offset, SEEK_SET);
++    if (lseek64(pArchive->fd, (off64_t) pEntry->offset, SEEK_SET) < 0)
++        return false;
+ 
+     switch (pEntry->compression) {
+     case STORED:
+@@ -698,7 +821,7 @@ bool mzProcessZipEntryContents(const ZipArchive *pArchive,
+     }
+ 
+     /* restore file offset */
+-    lseek(pArchive->fd, oldOff, SEEK_SET);
++    lseek64(pArchive->fd, oldOff, SEEK_SET);
+     return ret;
+ }
+ 
+diff --git a/libs/minzip/Zip.h b/libs/minzip/Zip.h
+index 1c1df2f..7d3eca3 100644
+--- a/libs/minzip/Zip.h
++++ b/libs/minzip/Zip.h
+@@ -43,7 +43,8 @@ typedef struct ZipArchive {
+     unsigned int numEntries;
+     ZipEntry*   pEntries;
+     HashTable*  pHash;          // maps file name to ZipEntry
+-    MemMapping  map;
++    unsigned char* cdBuf;       // central directory copy (fileName points here)
++    size_t      cdLen;
+ } ZipArchive;
+ 
+ /*

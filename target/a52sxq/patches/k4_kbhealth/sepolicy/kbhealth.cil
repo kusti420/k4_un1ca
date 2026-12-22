@@ -1,0 +1,52 @@
+; Keybox health reporter (target/a52sxq/patches/k4_kbhealth/sepolicy). Appended to plat_sepolicy.cil by
+; ../customize.sh, which first checks that every type and attribute named here exists. Attribute memberships are NOT
+; here: customize.sh adds the new types into the platform's single existing (typeattributeset <attr> (...)) lines
+; (device secilc rejects a second statement for one attribute):
+;   kbhealth            domain coredomain
+;   kbhealth_exec       file_type exec_type system_file_type
+;   kbhealth_data_file  file_type data_file_type core_data_file_type
+;   kbhealth_prop       property_type system_property_type
+; Based on the helper's draft policy (kbhealth.te / kbhealth.cil next to its source), with the roletype statements,
+; the property service socket and the persist.sys.gms_certprops read it needs on the device added.
+
+(type kbhealth)
+(roletype r kbhealth)
+(type kbhealth_exec)
+(roletype object_r kbhealth_exec)
+(type kbhealth_data_file)
+(roletype object_r kbhealth_data_file)
+(type kbhealth_prop)
+(roletype object_r kbhealth_prop)
+
+; init -> kbhealth (the service's seclabel)
+(allow init kbhealth_exec (file (read getattr map execute open)))
+(allow init kbhealth (process (transition siginh rlimitinh)))
+(dontaudit init kbhealth (process (noatsecure)))
+(allow kbhealth kbhealth_exec (file (read getattr map execute open entrypoint)))
+; init: kbhealth.rc's mkdir + restorecon of /data/misc/k4
+(allow init kbhealth_data_file (dir (create search getattr setattr read open write add_name relabelto)))
+
+; the keybox and the module posture under /data/adb (read only; KernelSU / Magisk keep it adb_data_file, module
+; contents may carry system_file)
+(allow kbhealth adb_data_file (dir (read getattr open search)))
+(allow kbhealth adb_data_file (file (read getattr open)))
+(allow kbhealth adb_data_file (lnk_file (read getattr)))
+(allow kbhealth system_file (file (read getattr open)))
+(allow kbhealth self (capability (dac_read_search dac_override)))
+
+; the report
+(allow kbhealth kbhealth_data_file (dir (search write add_name remove_name open read getattr)))
+(allow kbhealth kbhealth_data_file (file (create open write read getattr setattr unlink)))
+
+; properties: sys.k4.kbhealth.result / .summary (set), persist.sys.gms_certprops (system_prop, read)
+(allow kbhealth property_socket (sock_file (write)))
+(allow kbhealth init (unix_stream_socket (connectto)))
+(allow kbhealth kbhealth_prop (property_service (set)))
+(allow kbhealth kbhealth_prop (file (read getattr map open)))
+(allow kbhealth system_prop (file (read getattr map open)))
+
+; Settings (system_app): sets sys.k4.kbhealth.req / clears .result, reads the props and the report
+(allow system_app kbhealth_prop (property_service (set)))
+(allow system_app kbhealth_prop (file (read getattr map open)))
+(allow system_app kbhealth_data_file (dir (getattr search)))
+(allow system_app kbhealth_data_file (file (read getattr open)))

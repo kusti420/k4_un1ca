@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">AOD parlaklığı</string>
+    <string name="settings_aod_brightness_legacy_highest">En yüksek (eski ayar)</string>
+    <string name="sec_ext_hdr_brightness_title">HDR için ekranı aydınlat</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR video ve fotoğraflar gösterilirken ekran parlaklığını artırır. Normal parlaklığı korumak için kapatın.</string>
+    <string name="sec_ext_adaptive_delay_title">Adaptif mod gecikmesi</string>
+    <string name="sec_ext_adaptive_delay_summary">Son dokunuştan %1$s sonra 60 Hz değerine geç</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Yalnızca “Pürüzsüz hareket” seçeneği “Adaptif” olarak ayarlandığında kullanılır</string>
+    <string name="sec_ext_pure_black_title">Tam siyah karanlık mod</string>
+    <string name="sec_ext_pure_black_summary">Android karanlık temasını kullanan uygulamalarda koyu gri yerine tam siyah kullanır. One UI kartları ve panelleri değişmez.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI ses kaydırıcısı (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Geçerli ses düzeyini yuvarlak uçlu ince bir çubukta sayıyla gösterir.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS hızlı paneli (deneysel)</string>
+    <string name="sec_ext_shoal_qs_summary">Hızlı ayar düğmelerini IchthysOS düzeninde gösterir. Açıkken Good Lock QuickStar düğme ızgarası ve simgeleri ile One UI hızlı panel düzeni ayarları uygulanmaz. Bu ayar değiştiğinde durum çubuğu yeniden başlar.</string>
+    <string name="sec_ext_shoal_accent_title">Vurgu rengi</string>
+    <string name="sec_ext_shoal_accent_summary">Etkin düğmeler, noktalar, saatin saniyeleri ve kaydırıcılar IchthysOS sistemindeki gibi tema renginde gösterilir.</string>
+    <string name="sec_ext_shoal_clock_title">Daraltılmış panelde saat</string>
+    <string name="sec_ext_shoal_clock_summary">Saniyeli IchthysOS saatini daraltılmış panelde de gösterir. Bu ayar değiştiğinde durum çubuğu yeniden başlar.</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Düğme titreşimi</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Düğmeler açıldığında, kapatıldığında veya basılı tutulduğunda titreşim verir.</string>
+    <string name="sec_ext_shoal_slider_title">Parlaklık kaydırıcısı</string>
+    <string name="sec_ext_shoal_slider_summary">Hızlı panelde parlaklık kaydırıcısını gösterir.</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Düğmelerin altında parlaklık kaydırıcısı</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Parlaklık kaydırıcısını düğmelerin altına taşır.</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Parlaklık kaydırıcısı titreşimi</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Parlaklık kaydırıcısını sürüklerken titreşim verir.</string>
+    <string name="sec_ext_shoal_auto_pills_title">Otomatik parlaklık düğmeleri</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Kaydırıcının yanında minimum parlaklık ve otomatik parlaklık düğmelerini gösterir.</string>
+    <string name="sec_ext_shoal_floor_title">Minimum otomatik parlaklık</string>
+    <string name="sec_ext_shoal_floor_summary">Otomatik parlaklık, kaydırıcıyla ayarlanan alt sınırın altına düşmez.</string>
+    <string name="sec_ext_shoal_weather_title">Başlıkta hava durumu</string>
+    <string name="sec_ext_shoal_weather_summary">One UI Hava Durumu uygulamasından güncel hava durumunu, sıcaklığı ve günün en yüksek ve en düşük sıcaklıklarını gösterir.</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Medya oynatıcı için yer ayır</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Medya oynatılmadığında da sabitlenmiş oynatıcının yerini korur.</string>
+    <string name="sec_ext_shoal_dock_custom_title">Dördüncü medya düğmesi</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Uygulamanın ilk özel eylemini sabitlenmiş medya oynatıcıya ekler.</string>
+    <string name="sec_ext_shoal_show_edit_title">Düzenleme düğmesi</string>
+    <string name="sec_ext_shoal_show_edit_summary">Düğme düzenleyicisini açan düğmeyi gösterir.</string>
+    <string name="sec_ext_shoal_notes_title">Notlar sayfası</string>
+    <string name="sec_ext_shoal_notes_summary">Hızlı ayar düğmelerinin solunda bir not sayfası gösterir.</string>
+    <string name="sec_ext_slim_recents_title">Slim son uygulamalar (deneysel)</string>
+    <string name="sec_ext_slim_recents_summary">Son uygulamalar düğmesi One UI ekranı yerine IchthysOS sistemindeki gibi bir yan panel açar. Kaydırma hareketleri yine One UI son uygulamalar ekranını açar.</string>
+    <string name="sec_ext_slim_recents_main_title">Slim son uygulamaları kullan</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Panel konumu</string>
+    <string name="sec_ext_slim_recents_scale_title">Panel boyutu</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kart önizlemeleri</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maksimum uygulama sayısı</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kart köşe yarıçapı</string>
+    <string name="sec_ext_slim_recents_animation_title">Açılma ve kapanma animasyonu</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Gizli uygulamalar</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Simge paketi</string>
+    <string name="sec_ext_slim_recents_membar_category">Bellek çubuğu</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM çubuğunu göster</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Panelin üstünde bellek kullanım çubuğunu gösterir.</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Tümünü kapatmak için basılı tut</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Favoriler dışındaki tüm son uygulamaları kapatmak için bellek çubuğunu basılı tutun.</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM çubuğu rengi</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM metni rengi</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Uygulama yan çubuğu</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Uygulama yan çubuğunu göster</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Panel açıkken seçtiğiniz uygulamaları ekranın karşı kenarında gösterir. Son uygulamalar kapanırken bir uygulamayı başlatmak için yana kaydırın.</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Yan çubuk uygulamaları</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Yan çubuk boyutu</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Uygulama adlarını gizle</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Panelle birlikte aç</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Yan çubuk arka plan rengi</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Yan çubuk metin rengi</string>
+    <string name="sec_ext_slim_recents_tips_title">İpuçları</string>
+    <string name="sec_ext_slim_recents_tips_summary">Önceki uygulamaya geçmek için Son uygulamalar düğmesine tekrar basın. Uygulama bilgileri, bölünmüş ekran ve zorla durdurma için kartı, favorilere eklemek için simgesini basılı tutun. Tüm uygulamaları kapatmak için listede iki parmağınızı birbirine yaklaştırın. Güvenlik ayarlarında Pencereleri sabitle açıksa geçerli uygulamayı raptiye simgesiyle sabitleyebilirsiniz.</string>
+    <string name="sec_ext_gpu_driver_add_checking">Sürücü kontrol ediliyor…</string>
+    <string name="sec_ext_kernel_list_title">Çekirdek</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Otomatik</item>
+        <item>Otomatik, daha parlak</item>
+        <item>En düşük</item>
+        <item>Düşük</item>
+        <item>Orta</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 saniye</item>
+        <item>1,5 saniye</item>
+        <item>2 saniye</item>
+        <item>2,5 saniye</item>
+        <item>3 saniye</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">Kullanılan GPU sürücüsü</string>
+    <string name="sec_ext_gpu_driver_title">GPU sürücüsü</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (etkin)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Bu açılışta root erişimi olmadığı için üreticinin sürücüsü kullanılıyor. Seçiminiz root erişimiyle başlatma için kaydedildi.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s seçildi. Kullanmak için yeniden başlatın.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Yeniden başlatma gerekiyor</string>
+    <string name="sec_ext_gpu_driver_restart_summary">Yeniden başlattıktan sonra %1$s kullanılacak. O zamana kadar %2$s etkin kalacak.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Şimdi yeniden başlat</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU sürücüsü değişikliği geri alındı</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon %1$s ile başlatılamadığı için %2$s sürücüsüne geri dönüldü.</string>
+    <string name="sec_ext_gpu_driver_failed_button">Tamam</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (etkin, bağlayan %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%1$s sürücüsünü %2$s bağladığı için burada ne seçerseniz seçin bu sürücü kullanılır. Başka bir sürücü kullanmak için %2$s içinde %3$s modülünü devre dışı bırakıp yeniden başlatın.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">root yöneticiniz</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (/vendor içinde)</string>
+    <string name="sec_ext_gpu_driver_label_module">%1$s modülünün sürücüsü</string>
+    <string name="sec_ext_gpu_driver_label_added">Eklenen sürücü</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU sürücüsü kullanılamıyor</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s eksik veya hasarlı olduğu için %2$s kullanılıyor.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU sürücüsü yüklenmedi</string>
+    <string name="sec_ext_gpu_driver_add_title">Sürücü ekle…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Zip dosyasından Adreno sürücüsü yükleyin (sürücü modülü veya yalnızca kitaplıklar).</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s eklendi</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">GPU sürücüsü olarak kullanılsın mı? Bir sonraki yeniden başlatmada yüklenir. Telefon bu sürücüyle başlatılamazsa sonraki yeniden başlatmada %1$s sürücüsüne geri dönülür.</string>
+    <string name="sec_ext_gpu_driver_add_use">Kullan</string>
+    <string name="sec_ext_gpu_driver_add_later">Daha sonra</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Sürücü eklenmedi</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Bu dosyada Adreno sürücüsü yok (libGLESv2_adreno.so bulunamadı).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Bu sürücü yalnızca 32 bit kitaplıklar (lib/) içeriyor. Telefon için 64 bit kitaplıklar (lib64/) gerekiyor.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Sürücü eksik. Bulunamayan dosya: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s bir 64 bit ARM kitaplığı değil.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Bu dosya bir Adreno sürücü kitaplığı değil: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s için Adreno sürüm bilgisi (V@…) yok.</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Sürücü çok büyük (%1$s MB üzerinde).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Bu bir zip dosyası değil.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s zaten listede.</string>
+    <string name="sec_ext_gpu_driver_err_space">Yeterli boş alan yok.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Dosya okunamadı veya kopyalanamadı.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Sürücüyü kaldır…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Sürücüyü kaldır</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s sürücüsü %2$s içindeki %3$s modülünden geliyor. Kaldırmak için %2$s içinde modülü kaldırın veya devre dışı bırakın ve yeniden başlatın. Bunun yerine listede gizlensin mi?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$s, %3$s modülündeki %1$s sürücüsünü bağlıyor. Burada ne seçerseniz seçin bu sürücü kullanılır. Kaldırmak için %2$s içinde modülü kaldırın veya devre dışı bırakın ve yeniden başlatın.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Gizle</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s silinsin mi? Dosyaları bir sonraki yeniden başlatmada silinecek.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s silinsin mi?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Sil</string>
+    <string name="sec_ext_gpu_driver_cancel">İptal</string>
+    <string name="sec_ext_kernel_active_title">Kullanılan çekirdek</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Yerleşik olmayan çekirdek\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">yerleşik olmayan bir çekirdek</string>
+    <string name="sec_ext_kernel_title">Çekirdeği değiştir…</string>
+    <string name="sec_ext_kernel_summary">Yerleşik çekirdekler: %1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s - çalışıyor</string>
+    <string name="sec_ext_kernel_switch_title">%1$s çekirdeğine geçilsin mi?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s yeniden yüklensin mi?</string>
+    <string name="sec_ext_kernel_msg_experimental">Deneysel çekirdek. Telefon açılmayabilir veya bazı özellikler çalışmayabilir.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon TWRP ile yeniden başlatılır, çekirdek yüklenir ve telefon kendiliğinden yeniden başlar. Bu yaklaşık bir dakika sürer. Bu sırada telefona dokunmayın.</string>
+    <string name="sec_ext_kernel_msg_default">Bu ROM sürümünün çekirdeği (boot, vendor_boot ve dtbo) ROM tarafından yüklendiği şekliyle geri yazılır.</string>
+    <string name="sec_ext_kernel_msg_rollback">Telefon açılmazsa TWRP ekranını açın (telefonu kapatın ve USB kablosu bağlıyken Ses açma ve Güç tuşlarını basılı tutun). Install seçeneğine dokunup %1$s paketini yükleyin. Başka bir çekirdek seçiliyken paket orada kalır.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM güncellemesi %2$s çekirdeğini korur. Önce yeni sürüm, sonra bu sürüme dahil olan %2$s paketi yüklenir. İşlem başarısız olursa telefon %1$s ile açılır ve bu sayfada bilgi verilir.</string>
+    <string name="sec_ext_kernel_install">Yeniden başlat ve yükle</string>
+    <string name="sec_ext_kernel_cancel">İptal</string>
+    <string name="sec_ext_kernel_ok">Tamam</string>
+    <string name="sec_ext_kernel_preparing">Çekirdek hazırlanıyor…</string>
+    <string name="sec_ext_kernel_err_title">Çekirdek değişmedi</string>
+    <string name="sec_ext_kernel_err_damaged">Yerleşik %1$s paketi hasarlı (sağlama toplamı uyuşmuyor). Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_err_space">Çekirdek paketleri için yeterli boş alan yok. Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s içinde yeterli alan yok (%2$d MB boş, %3$d MB gerekli). Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefonunuzda ekran kilidi var. Kurtarma ortamı çekirdeği yüklemeden önce PIN, desen veya parola isteyebilir. Devam etmek için orada girin.</string>
+    <string name="sec_ext_kernel_err_io">Yükleme dosyaları hazırlanamadı. Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon TWRP ile yeniden başlatılamadı. Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_warn_tethering">Bu ROM, %1$s üzerinde Tethering %2$s sürümüyle test edilmedi. %1$s üzerinde hotspot ve USB tethering çalışmayabilir. Diğer her şey etkilenmez; istediğin zaman Ayarlar &gt; Kernel bölümünden geri dönebilirsin.</string>
+    <string name="sec_ext_kernel_switch_anyway">Yine de değiştir</string>
+    <string name="sec_ext_kernel_err_tethering">Bu ROM, %1$s çekirdeğinin %2$s Tethering sürümünü desteklediğini doğrulayamıyor. Geçerli çekirdeğinizi (%3$s) koruyun. %1$s çekirdeğini TWRP ile elle yüklemek bu denetimi atlar ve telefonun sürekli yeniden başlamasına neden olabilir. Uyumlu bir ROM sürümünü bekleyin.</string>
+    <string name="sec_ext_kernel_done_title">Çekirdek yüklendi</string>
+    <string name="sec_ext_kernel_done_summary">%1$s çalışıyor (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Çekirdek değişikliği tamamlanamadı</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s yüklenemedi veya başlatılamadı. Çalışan çekirdek: %2$s (Linux %3$s). TWRP günlüğü: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">%1$s çekirdeğine geri dönüldü</string>
+    <string name="sec_ext_kernel_reverted_summary">TWRP ile yükleme yapıldığında %2$s yerine bu ROM sürümünün çekirdeği olan %1$s yüklenir. ROM güncellemesi ise seçili çekirdeği korur. %2$s çekirdeğini yeniden yüklemek için Çekirdeği değiştir… seçeneğini kullanın.</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s güncellemesi %2$s çekirdeğini yeniden yükleyemedi (neden: %4$s). Telefon bu ROM sürümünün çekirdeği olan %1$s ile çalışıyor. %2$s çekirdeğini yeniden yüklemek için Çekirdeği değiştir… seçeneğini kullanın. TWRP günlüğü: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s çekirdeği K4_UN1CA %3$s sürümüne dahil olmadığından güncelleme bu ROM sürümünün çekirdeği olan %1$s ile tamamlandı.</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (orijinal, 2021)</item>
+        <item>V@0530.55.1 (orijinal, 2025)</item>
+        <item>V@0849.0 (Eyl 2025, varsayılan)</item>
+        <item>V@0863.1 (Ara 2025)</item>
+    </string-array>
+</resources>

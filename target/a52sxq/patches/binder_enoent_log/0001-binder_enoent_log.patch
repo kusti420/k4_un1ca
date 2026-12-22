@@ -1,0 +1,37 @@
+--- a/smali_classes5/com/android/internal/os/BinderCallsStats.smali
++++ b/smali_classes5/com/android/internal/os/BinderCallsStats.smali
+@@ -4882,12 +4882,34 @@
+ 
+     :goto_2
+     :try_start_4
++    instance-of v0, p1, Ljava/io/FileNotFoundException;
++
++    if-eqz v0, :binder_log_io_error
++
++    invoke-virtual {p1}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
++
++    move-result-object v0
++
++    instance-of v2, v0, Landroid/system/ErrnoException;
++
++    if-eqz v2, :binder_log_io_error
++
++    check-cast v0, Landroid/system/ErrnoException;
++
++    iget v0, v0, Landroid/system/ErrnoException;->errno:I
++
++    sget v2, Landroid/system/OsConstants;->ENOENT:I
++
++    if-eq v0, v2, :binder_use_unknown
++
++    :binder_log_io_error
+     const-string v0, "BinderCallsStats"
+ 
+     const-string v2, "IO errors occurred ..."
+ 
+     invoke-static {v0, v2, p1}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+ 
++    :binder_use_unknown
+     const-string/jumbo p1, "unknown"
+     :try_end_4
+     .catchall {:try_start_4 .. :try_end_4} :catchall_1

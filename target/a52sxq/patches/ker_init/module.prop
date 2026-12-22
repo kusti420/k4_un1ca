@@ -1,0 +1,4 @@
+id=a52sxq_ker_init
+name=Galaxy A52s 5G: match KER initialization to vendor accounts
+author=kusti420
+description=Exclude the known donor-only KER ownership commands on A52s vendors without the KER user and group.

@@ -76,16 +76,17 @@ chk = "".join("""    const-string v0, "%s"
 
     move-result v0
 
-    if-nez v0, :k4_no_logcat
+    if-nez v0, :sec_ext_no_logcat
 
 """ % n for n in NOISY)
 ins = ("    %s: no logcat copy for %s (perfetto ProtoLog unchanged)\n" % (MARK, ", ".join(NOISY)) + chk +
-       "    goto :k4_logcat_keep\n\n    :k4_no_logcat\n    const/4 p4, 0x0\n\n    :k4_logcat_keep\n")
+       "    goto :sec_ext_logcat_keep\n\n    :sec_ext_no_logcat\n    const/4 p4, 0x0\n\n    :sec_ext_logcat_keep\n")
 nb = body.replace("    .locals 0\n", "    .locals 1\n", 1).replace(iput, ins + iput, 1)
 s = s[:m[0].start()] + nb + s[m[0].end():]
 open(f, "w").write(s)
 print("  - ShellProtoLogGroup: logcat off for " + ", ".join(NOISY))
 PYEOF
+python3 "$SRC_DIR/target/a52sxq/patches/sysui_frame_logs/alpha.py" "$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk" || ABORT "Unexpected keyguard alpha logging code"
 
 SET_PROP "system" "log.tag.SurfaceComposerClient" "I"
 SET_PROP "system" "log.tag.PluginLockMediatorImpl" "I"

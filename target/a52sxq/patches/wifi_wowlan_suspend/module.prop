@@ -1,0 +1,4 @@
+id=a52sxq_wifi_wowlan_suspend
+name=Galaxy A52s 5G: Wi-Fi stays associated across suspend
+author=kusti420
+description=With no WoWLAN configuration cfg80211 wiphy_suspend() leaves the network (deauth reason 3) before every system suspend. Samsung's 5.4 driver sets a default wiphy->wowlan_config itself; the 6.12 driver does not, so on the 6.12 kernels Wi-Fi dropped at each suspend attempt (owner's daily: 157 of 157 in-suspend disconnects reason 3; lab PHONE_B_SERIAL 9.3.209 / 6.12.81 on 2026-12-08: 6 of 6 forced suspends deauthenticated and aborted). wowlan_triggers=magic_pkt in the vendor supplicant overlay makes wpa_supplicant set the configuration over nl80211: same lab test, 6 of 6 suspends succeeded, 0 deauth, link up after resume.

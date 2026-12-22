@@ -1,0 +1,51 @@
+; ui_props: two platform-internal property types for the ROM's own feature / state / kernel-marker properties.
+; Appended to plat_sepolicy.cil by ../customize.sh, which first merges the attribute memberships
+; (property_type, system_property_type, system_internal_property_type) into the platform's existing statements.
+; system_internal_property_type is what keeps ordinary apps out (neverallow in system/sepolicy/public/property.te);
+; ui_config_prop: no rule names an app domain except Settings (system_app) and SystemUI (platform_app / platform_app_36).
+; ui_hook_prop: switches that framework hooks read INSIDE app processes (the Play Integrity hook in GMS / the Play Store,
+; the SemFloatingFeature blur override in any system app, the Gallery slow-motion router). It adds the privileged app
+; domains (priv_app, priv_app_36, gmscore_app) but never untrusted_app / isolated_app / ephemeral_app / sdk sandboxes:
+; an ordinary app (a detector) reads "not set", which is each hook's default (no spoof / stock behaviour).
+(type ui_config_prop)
+(roletype object_r ui_config_prop)
+
+; Settings toggles (system_app), system_server
+(allow system_app ui_config_prop (property_service (set)))
+(allow system_server ui_config_prop (property_service (set)))
+(allow system_app ui_config_prop (file (read getattr map open)))
+(allow system_server ui_config_prop (file (read getattr map open)))
+; SystemUI (qs_panel_style, recents_style)
+(allow platform_app_all ui_config_prop (file (read getattr map open)))
+; kernel_check reads ro.boot.a52sxq.k612vb
+(allow kernel_check ui_config_prop (file (read getattr map open)))
+; the shell (getprop over a debug connection; check_props.sh)
+(allow shell ui_config_prop (file (read getattr map open)))
+
+; ui_hook_prop: set by Settings (blur, Play Integrity page), read by system_server (Play Integrity services hooks),
+; Settings, SystemUI, the privileged apps (Gallery, Play Store), GMS (gmscore_app: the Build spoof) and the shell.
+; hal_mpp_default (the slow-motion daemon) is added to the vendor policy by ../customize.sh.
+(type ui_hook_prop)
+(roletype object_r ui_hook_prop)
+(allow system_app ui_hook_prop (property_service (set)))
+(allow system_server ui_hook_prop (property_service (set)))
+(allow system_app ui_hook_prop (file (read getattr map open)))
+(allow system_server ui_hook_prop (file (read getattr map open)))
+(allow platform_app_all ui_hook_prop (file (read getattr map open)))
+(allow priv_app_all ui_hook_prop (file (read getattr map open)))
+(allow gmscore_app ui_hook_prop (file (read getattr map open)))
+(allow shell ui_hook_prop (file (read getattr map open)))
+; system processes that load the hooked framework and so map this property area at start-up (media storage,
+; Samsung's system helper, phone / carrier-ID manager, network stack, Bluetooth, NFC: every persistent system app): the switches are harmless to them and a denied
+; read only means a default value plus an avc line per start (seen on 9.3.186)
+(allow mediaprovider ui_hook_prop (file (read getattr map open)))
+(allow mediaprovider_app ui_hook_prop (file (read getattr map open)))
+(allow radio ui_hook_prop (file (read getattr map open)))
+(allow network_stack ui_hook_prop (file (read getattr map open)))
+(allow bluetooth ui_hook_prop (file (read getattr map open)))
+(allow nfc ui_hook_prop (file (read getattr map open)))
+; every app process runs the hooks, so an ordinary app's read is denied on each start: keep that out of the audit log
+; (only the ordinary app classes: a denial for any other domain still shows up and means that domain needs a rule)
+(dontaudit untrusted_app_all ui_hook_prop (file (read getattr map open)))
+(dontaudit isolated_app_all ui_hook_prop (file (read getattr map open)))
+(dontaudit ephemeral_app ui_hook_prop (file (read getattr map open)))

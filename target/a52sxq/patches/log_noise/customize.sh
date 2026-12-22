@@ -7,8 +7,8 @@ SET_PROP "system" "log.tag.BSOHChargingDataCollector" "W"
 SET_PROP "system" "log.tag.vendor.qti.bluetooth@1.0-ibs_handler" "W"
 SET_PROP "system" "log.tag.vendor.qti.bluetooth@1.0-wake_lock" "W"
 
-# K4LN_APPEND <cil> <line>
-K4LN_APPEND()
+# LN_APPEND <cil> <line>
+LN_APPEND()
 {
     [ -f "$1" ] || ABORT "log_noise: ${1//$WORK_DIR/} not found"
     if ! grep -q -x -F -- "$2" "$1"; then
@@ -24,11 +24,11 @@ VEND="$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 # handler for any of them, the denials are only audit noise. dontauditx, not allowx: a grant would let every domain
 # secure-discard any file it can open the day a kernel picks up the sec-trim backport. sdcard_type too (stock S26U
 # lists both; FUSE/sdcardfs files were still audited).
-K4LN_APPEND "$PLAT" "(dontauditx domain file_type (ioctl file (0xf514 0xf522 0xf528)))"
-K4LN_APPEND "$PLAT" "(dontauditx domain sdcard_type (ioctl file (0xf514 0xf522 0xf528)))"
-K4LN_APPEND "$SEXT" "(dontaudit mediaserver vendor_sys_gpp_prop (file (read getattr map open)))"
-K4LN_APPEND "$VEND" "(dontaudit appdomain vendor_display_prop (file (read getattr map open)))"
-K4LN_APPEND "$VEND" "(dontaudit mediaserver_30_0 vendor_display_prop (file (read getattr map open)))"
+LN_APPEND "$PLAT" "(dontauditx domain file_type (ioctl file (0xf514 0xf522 0xf528)))"
+LN_APPEND "$PLAT" "(dontauditx domain sdcard_type (ioctl file (0xf514 0xf522 0xf528)))"
+LN_APPEND "$SEXT" "(dontaudit mediaserver vendor_sys_gpp_prop (file (read getattr map open)))"
+LN_APPEND "$VEND" "(dontaudit appdomain vendor_display_prop (file (read getattr map open)))"
+LN_APPEND "$VEND" "(dontaudit mediaserver_30_0 vendor_display_prop (file (read getattr map open)))"
 LOG "- Less log/audit noise (SurfaceFlinger corner radius warnings, BSOH charging sampler, BT HAL IBS traces, Samsung F2FS ioctls, unset vendor display props)"
 unset PLAT SEXT VEND
-unset -f K4LN_APPEND
+unset -f LN_APPEND

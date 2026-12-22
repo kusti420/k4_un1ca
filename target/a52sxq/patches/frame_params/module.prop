@@ -1,0 +1,4 @@
+id=a52sxq_frame_params
+name=Galaxy A52s 5G: avoid repeated frame parameter formatting
+author=kusti420
+description=Gate only rounded-corner offset and three image-filter parameter messages on DEBUG for their original tags. Preserve drawing and shader updates.

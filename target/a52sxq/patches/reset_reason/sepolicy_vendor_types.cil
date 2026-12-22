@@ -1,0 +1,2 @@
+(allow k4_reset_reason debug_block_device (blk_file (read getattr open ioctl)))
+(allow k4_reset_reason proc_reset_reason (file (read getattr open)))

@@ -1,0 +1,4 @@
+id=a52sxq_surface_position
+name=Galaxy A52s 5G: avoid repeated SurfaceView coordinate formatting
+author=kusti420
+description=Defer RenderWorker and crop strings until SurfaceView DEBUG logging is enabled. Keep the existing position, visibility and crop updates.

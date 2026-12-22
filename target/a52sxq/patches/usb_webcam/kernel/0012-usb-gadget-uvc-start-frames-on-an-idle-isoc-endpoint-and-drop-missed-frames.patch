@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: start frames on an idle isoc endpoint, drop frames with missed payloads
 
 "Use phone as webcam" delivered corrupted MJPEG frames to the host: at 1080p

@@ -1,0 +1,4 @@
+id=a52sxq_routine_font_preview_list
+name=Galaxy A52s 5G: Bound routine font preview references
+author=kusti420
+description=Publish a current font list on each preview reload while retaining the list object used for synchronization.

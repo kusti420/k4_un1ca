@@ -2,7 +2,82 @@
 on post-fs-data
     # zram is only set up at sys.boot_completed (RAM Plus, swapon_all fstab.ramplus); lz4 decompresses much faster
     # than the default lzo-rle, which is what an app resumed from swap waits on
+    # zram is a module on the 6.x kernel and can appear after this trigger (then the write was lost and the kernel's
+    # default lzo-rle stayed, as a tester saw): wait for the node, and write once more at boot, still before swapon
+    wait /sys/block/zram0/comp_algorithm 5
     write /sys/block/zram0/comp_algorithm lz4
+
+on boot
+    write /sys/block/zram0/comp_algorithm lz4
+
+# Optional zstd (K4_UN1CA Settings > System settings > "Stronger RAM compression (zstd)", persist.sys.zram_algorithm=zstd):
+# better ratio, more CPU per page. Runs right after the lz4 write above (same trigger, same file, parsed later), with
+# the persistent properties loaded (init.rc's post-fs-data waits for load_persist_props) and before zram is sized and
+# switched on (sys.boot_completed: swapon_all fstab.ramplus and the vendor post_boot script). A kernel without zstd
+# rejects the write (EINVAL) and lz4 stays. Deliberately not a bare "on property:" trigger: flipping the switch on a
+# running system must not touch the node (the kernel would refuse anyway, the device is initialised: EBUSY).
+on boot && property:persist.sys.zram_algorithm=zstd
+    write /sys/block/zram0/comp_algorithm zstd
+
+# 6.x kernel (ro.boot.a52sxq.k612vb=1, target/a52sxq/patches/kernel_6x_mode): the same tuning on the nodes WALT and its
+# input boost have there (/proc/sys/walt, /proc/sys/walt/input_boost; the 5.4 paths written below do not exist, those
+# writes just fail). input_boost_freq is one value per CPU there: 0-3 silver, 4-6 gold, 7 prime. Runs before the action
+# below (same trigger, parsed first), so the perf HAL restart there comes after it. Labels: kernel_6x_mode genfscon.
+on property:vendor.post_boot.parsed=1 && property:ro.boot.a52sxq.k612vb=1
+    write /proc/sys/walt/sched_downmigrate "65 85"
+    write /proc/sys/walt/sched_upmigrate "71 95"
+    write /proc/sys/walt/input_boost/input_boost_freq "1324800 1324800 1324800 1324800 1766400 1766400 1766400 1766400"
+    write /proc/sys/walt/input_boost/input_boost_ms 150
+
+# 6.x kernel: the rest of the vendor post_boot script (init.kernel.post_boot-yupik.sh), which is written for the 5.4
+# names. What it sets there and misses on 6.x, with the same values (customize.sh aborts the build when the script no
+# longer has one of the mirrored lines):
+# - the WALT sysctls, /proc/sys/kernel/sched_* -> /proc/sys/walt/* (same names, same single values). sched_boost 0 ends
+#   WALT's boot boost here as on 5.4 (the 6.x kernel otherwise drops it by itself 45 s after boot).
+# - the cpufreq governor. The 5.4 "schedutil" is Qualcomm's WALT governor (hispeed_freq/hispeed_load, pl, rtg_boost_freq,
+#   up/down_rate_limit_us); on 6.x that governor is called "walt" and "schedutil" is the upstream PELT one, which the
+#   script selects by name: no WALT load, no hispeed, no predictive load, no related-thread-group boost, and none of the
+#   perf HAL's governor boosts can land. Select walt and write the script's tunables to policyN/walt/.
+# Gone on 6.x with nothing to write instead: cpuN/sched_load_boost (-6 on cpu4-7), cpu7/core_ctl/nr_prev_assist_thresh.
+# Unchanged paths the script already reaches on 6.x: core_ctl, scaling_min_freq, cpusets, mem_sleep; the bus DCVS /
+# memlat values are applied by the 6.x kernel itself.
+# On 6.x this action and the perf HAL / HYPER mounts are ON by default. At zygote-start,
+# a52sxq_kernel_6x.rc sets sys.a52sxq.k6x_perf from the persistent override, falling back to on.
+# To compare with schedutil and stock HAL paths, run setprop persist.sys.a52sxq.k6x_perf off
+# as root and reboot. Explicit on and an unset override select the same configuration.
+# Runs after the action above and before the perf HAL restart below (same trigger, parse order), so the restarted HAL
+# reads its defaults from the walt nodes.
+on property:vendor.post_boot.parsed=1 && property:ro.boot.a52sxq.k612vb=1 && property:sys.a52sxq.k6x_perf=on
+    write /proc/sys/walt/sched_group_upmigrate 100
+    write /proc/sys/walt/sched_group_downmigrate 85
+    write /proc/sys/walt/sched_walt_rotate_big_tasks 1
+    write /proc/sys/walt/sched_coloc_busy_hysteresis_enable_cpus 0
+    write /proc/sys/walt/sched_busy_hysteresis_enable_cpus 240
+    write /proc/sys/walt/sched_boost 0
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor walt
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq 1152000
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/pl 0
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor walt
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq 1228800
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_load 85
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq 0
+    write /sys/devices/system/cpu/cpufreq/policy4/walt/pl 0
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_governor walt
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us 0
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq 1324800
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_load 85
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/rtg_boost_freq 0
+    write /sys/devices/system/cpu/cpufreq/policy7/walt/pl 0
+    write /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq 691200
+    write /proc/sys/walt/sched_min_task_util_for_boost 51
+    write /proc/sys/walt/sched_min_task_util_for_colocation 35
+    write /proc/sys/walt/sched_task_unfilter_period 20000000
+    write /proc/sys/walt/sched_conservative_pl 1
 
 on property:vendor.post_boot.parsed=1
     # The Qualcomm perf HAL (perf-hal-2-2) records sched_upmigrate when it starts - the kernel default 94 94, before the
@@ -12,4 +87,11 @@ on property:vendor.post_boot.parsed=1
     # three launches, no crashes).
     write /proc/sys/kernel/sched_downmigrate "65 85"
     write /proc/sys/kernel/sched_upmigrate "71 95"
+    # Touch boost for the big cores: Samsung's yupik post_boot script sets the Qualcomm input boost to "0:0", and the
+    # Samsung input booster only lifts the big cluster to ~1.34 GHz, too slow for the S26U SystemUI (shade pull:
+    # 46% of frames over the 8.3 ms budget, p99 24 ms, measured with real evdev touches on 9.3.131). With the gold
+    # and prime clusters at >=1.77 GHz for 150 ms after each touch event: 30%, p99 15.6 ms (2.05 GHz was no better).
+    # Written before the perf HAL restart so the HAL records these values.
+    write /sys/devices/system/cpu/cpu_boost/input_boost_freq "0:1324800 4:1766400 7:1766400"
+    write /sys/devices/system/cpu/cpu_boost/input_boost_ms 150
     restart perf-hal-2-2

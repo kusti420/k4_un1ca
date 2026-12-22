@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../K4StRetry*.smali from com/k4/soundtrigger/K4StRetry.java (javac --release 11 + d8 + baksmali).
+# Regenerates ../SoundTriggerLoadRetry*.smali from com/samsung/android/server/soundtrigger/SoundTriggerLoadRetry.java (javac --release 11 + d8 + baksmali).
 # stubs/ only declares the hidden framework / services.jar members the helper uses; they are not shipped
 # (the helper is copied into services.jar, next to the real classes).
 set -euo pipefail
@@ -15,6 +15,6 @@ javac -nowarn --release 11 -cp "$JAR" -d "$TMP/stubs" $(find "$HERE/stubs" -name
 javac -nowarn --release 11 -cp "$TMP/stubs:$JAR" -d "$TMP/cls" $(find "$HERE/com" -name '*.java')
 "$BT/d8" --min-api 36 --lib "$JAR" --classpath "$TMP/stubs" --output "$TMP/dex" $(find "$TMP/cls" -name '*.class')
 java -cp "$SRC_DIR/out/tools/bin/apktool.jar" com.android.tools.smali.baksmali.Main d -o "$TMP/smali" "$TMP/dex/classes.dex"
-rm -f "$HERE"/../K4StRetry*.smali
-cp "$TMP"/smali/com/k4/soundtrigger/K4StRetry*.smali "$HERE/.."
-ls "$HERE"/../K4StRetry*.smali
+rm -f "$HERE"/../SoundTriggerLoadRetry*.smali
+cp "$TMP"/smali/com/samsung/android/server/soundtrigger/SoundTriggerLoadRetry*.smali "$HERE/.."
+ls "$HERE"/../SoundTriggerLoadRetry*.smali

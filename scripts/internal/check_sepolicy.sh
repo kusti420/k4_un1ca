@@ -21,6 +21,10 @@ fi
 if [ -z "$SECILC" ] && [ -x "$HOME/git/android/out/host/linux-x86/bin/secilc" ]; then
     SECILC="$HOME/git/android/out/host/linux-x86/bin/secilc"
 fi
+# Upstream SELinux userspace secilc (3.9, built from SELinuxProject/selinux) kept outside any AOSP tree
+if [ -z "$SECILC" ] && [ -x "$HOME/.local/share/oneui9-tools/secilc" ]; then
+    SECILC="$HOME/.local/share/oneui9-tools/secilc"
+fi
 if [ -z "$SECILC" ] || [ ! -x "$SECILC" ]; then
     LOGW "secilc not found (set SECILC), the SELinux policy is not checked"
     exit 0

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">Какая среда восстановления установлена?</string>
+    <string name="k4_reset_unknown">Не знаю</string>
+    <string name="k4_reset_stop">Сброс остановлен. Проверьте, какая среда восстановления установлена, и прочитайте инструкции выше.</string>
+    <string name="k4_reset_help">Сброс через настройки этого телефона доступен только со средой восстановления Samsung или K4. Если сомневаетесь, отмените сброс. Сохраните резервную копию файлов вне телефона и проверьте пароль аккаунта Google. Чтобы навсегда удалить приложения, настройки и файлы из внутренней памяти, вручную запустите среду восстановления.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → введите yes и подтвердите. При выборе Swipe to Factory Reset файлы во внутренней памяти сохранятся.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → введите yes и подтвердите. Перезагрузите телефон в режиме OrangeFox.</string>
+</resources>

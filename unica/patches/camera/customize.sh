@@ -142,7 +142,7 @@ PYEOF
         if [ -f "$CAMERA_DIR/AndroidManifest.xml" ] && ! grep -q "com.samsung.keyguard.shortcut.icon" "$CAMERA_DIR/AndroidManifest.xml"; then
             LOG "- Adding the lock screen shortcut glyph to SamsungCamera"
             mkdir -p "$CAMERA_DIR/res/drawable"
-            cat > "$CAMERA_DIR/res/drawable/unica_keyguard_shortcut_camera.xml" << 'XMLEOF'
+            cat > "$CAMERA_DIR/res/drawable/sec_ext_keyguard_shortcut_camera.xml" << 'XMLEOF'
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="108.0dp" android:width="108.0dp" android:viewportWidth="108.0" android:viewportHeight="108.0">
     <path android:fillColor="#ffffff" android:pathData="M68.64,28.8C74.02,28.8 76.71,28.8 78.76,29.85C80.57,30.77 82.03,32.24 82.96,34.04C84,36.1 84,38.78 84,44.16V63.84C84,69.22 84,71.9 82.96,73.96C82.03,75.76 80.57,77.23 78.76,78.15C76.71,79.2 74.02,79.2 68.64,79.2H39.36C33.99,79.2 31.3,79.2 29.24,78.15C27.44,77.23 25.97,75.76 25.05,73.96C24,71.9 24,69.22 24,63.84V44.16C24,38.78 24,36.1 25.05,34.04C25.97,32.24 27.44,30.77 29.24,29.85C31.3,28.8 33.99,28.8 39.36,28.8H68.64ZM54,36C44.06,36 36,44.06 36,54C36,63.94 44.06,72 54,72C63.94,72 72,63.94 72,54C72,44.06 63.94,36 54,36ZM33.6,35.4C31.95,35.4 30.6,36.74 30.6,38.4C30.6,40.06 31.95,41.4 33.6,41.4C35.26,41.4 36.6,40.06 36.6,38.4C36.6,36.74 35.26,35.4 33.6,35.4Z" />
@@ -158,7 +158,7 @@ assert m, "Camera activity"
 act = m.group(0)
 meta = '<meta-data android:name="com.samsung.keyguard.SHOW_WHEN_LOCKED_SHORTCUT" android:value="true"/>'
 assert act.count(meta) == 1, "SHOW_WHEN_LOCKED_SHORTCUT meta-data"
-act2 = act.replace(meta, meta + '\n            <meta-data android:name="com.samsung.keyguard.shortcut.icon" android:resource="@drawable/unica_keyguard_shortcut_camera"/>')
+act2 = act.replace(meta, meta + '\n            <meta-data android:name="com.samsung.keyguard.shortcut.icon" android:resource="@drawable/sec_ext_keyguard_shortcut_camera"/>')
 s = s[:m.start()] + act2 + s[m.end():]
 open(p, "w").write(s)
 PYEOF
@@ -547,23 +547,27 @@ fi
 # Fix portrait mode
 if [ -f "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" ]; then
     if grep -q "ro.build.flavor" "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" 2> /dev/null; then
-        SET_PROP "system" "ro.build.flavor" "$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/build.prop" "ro.build.flavor")"
+        # The system build.prop keeps the source (stock) ro.build.flavor: the source product/etc/build.prop sets it
+        # too and is loaded later, so a target value written here never reached getprop. Engines that match their
+        # profile on the flavor get their match string patched by a target patch instead (a52sxq:
+        # camera_livefocus_profile).
+        :
     elif grep -q "ro.product.name" "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" 2> /dev/null; then
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib/libDualCamBokehCapture.camera.samsung.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib/liblivefocus_capture_engine.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib/liblivefocus_preview_engine.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib64/liblivefocus_capture_engine.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         HEX_PATCH_ONCE "$WORK_DIR/vendor/lib64/liblivefocus_preview_engine.so" \
-            "726f2e70726f647563742e6e616d6500" "726f2e756e6963612e63616d65726100"
+            "726f2e70726f647563742e6e616d6500" "726f2e63616d6572612e6d6f64656c00"
         LOG "- Patching /system/system/etc/selinux/plat_property_contexts"
-        EVAL "echo \"ro.unica.camera u:object_r:build_prop:s0 exact string\"  >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
-        SET_PROP "system" "ro.unica.camera" "$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/build.prop" "ro.product.system.name")"
+        EVAL "echo \"ro.camera.model u:object_r:build_prop:s0 exact string\"  >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
+        SET_PROP "system" "ro.camera.model" "$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/build.prop" "ro.product.system.name")"
     fi
 fi
 

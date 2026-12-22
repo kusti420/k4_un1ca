@@ -1,0 +1,4 @@
+id=a52sxq_charging_in_use_toggle
+name=Galaxy A52s 5G: Battery setting for full charging speed while the phone is in use
+author=kusti420
+description=Adds "Full-speed charging while in use" to Settings > K4_UN1CA > System settings (default off). SamsungDeviceHealthManagerService applies the SIOP policy's "Charging" limiter by writing /sys/class/power_supply/battery/siop_level (j5/h1.k). siop_a52sxq_sm7325.xml caps it at 70 with the screen on above 35.0 C skin, in calls with the screen off, during video calls and with the live camera; all are comfort caps. With the switch on (Settings.Global k4_full_speed_charging_in_use=1) that write becomes 100. The charger and battery driver's own temperature protections (battery temperature, swelling control, ChargingOverheat) are not touched. Flipping the switch reapplies the current level at once.

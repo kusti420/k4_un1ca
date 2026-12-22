@@ -1,0 +1,18 @@
+; Kernel selector package store (target/a52sxq/patches/kernel_selector/sepolicy). Appended to plat_sepolicy.cil by
+; ../customize.sh, which first checks that every type named here exists. The attribute memberships are NOT here:
+; customize.sh adds the new type into the platform's single existing (typeattributeset <attr> (...)) lines
+; (device secilc rejects a second statement for one attribute):
+;   kernel_pkg_file     file_type system_file_type
+;
+; /system/etc/kernels (kernels.conf, kernel-<id>.zip) is labeled kernel_pkg_file instead of system_file: every app
+; domain may list and read system_file under /system/etc (appdomain system_file r_dir_perms), so any app could have read
+; which kernels this ROM offers. The type is deliberately NOT part of any attribute an app domain is granted, and no
+; rule below names appdomain. Settings (system_app, android.uid.system) is the only reader: KernelModel reads
+; kernels.conf and copies the selected package to /data/ota_package. /system/etc itself stays system_file (searchable);
+; recovery/TWRP and the installer read the ROM zip and the unlabeled mounted image, not this label.
+
+(type kernel_pkg_file)
+(roletype object_r kernel_pkg_file)
+
+(allow system_app kernel_pkg_file (dir (getattr open read search)))
+(allow system_app kernel_pkg_file (file (getattr open read)))

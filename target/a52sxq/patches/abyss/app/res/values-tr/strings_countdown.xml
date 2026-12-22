@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">Abyss açılıyor</string>
+    <string name="countdown_in">%1$d sn</string>
+    <string name="countdown_cancel_hint">İptal etmek için ekrana dokunun veya bir tuşa basın.</string>
+    <string name="countdown_note">Android kapanacak. Geri dönmek için Abyss ana ekranında “Back to Android” seçeneğini kullanın.</string>
+    <string name="countdown_cancel">İptal</string>
+    <string name="countdown_close">Kapat</string>
+    <string name="countdown_a11y">Abyss %1$d saniye sonra açılacak. İptal etmek için ekrana dokunun veya bir tuşa basın.</string>
+</resources>

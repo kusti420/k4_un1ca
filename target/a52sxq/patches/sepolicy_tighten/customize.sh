@@ -12,10 +12,19 @@ for RULE in "(allow platform_app_30_0 shell_data_file_30_0 (file (execute execut
     fi
     ! grep -q -x -F -- "$RULE" "$VEND" || ABORT "sepolicy_tighten: $RULE still present"
 done
+# The A52s vendor grants sys_admin to filesystem checkers for removable storage.
+# The port uses the S26U checkers, whose stock policy runs them without that capability.
+OLD_FSCK="(allow fsck_untrusted_30_0 self (capability (kill sys_admin)))"
+NEW_FSCK="(allow fsck_untrusted_30_0 self (capability (kill)))"
+if grep -qxF "$OLD_FSCK" "$VEND"; then
+    sed -i "s/^${OLD_FSCK}\$/${NEW_FSCK}/" "$VEND" || ABORT "sepolicy_tighten: failed to restrict fsck_untrusted"
+fi
+[ "$(grep -cxF "$NEW_FSCK" "$VEND")" = 1 ] || ABORT "sepolicy_tighten: unexpected fsck_untrusted capability rule"
+unset OLD_FSCK NEW_FSCK
 for f in precompiled_sepolicy precompiled_sepolicy.plat_sepolicy_and_mapping.sha256 \
     precompiled_sepolicy.product_sepolicy_and_mapping.sha256 precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256; do
     [ ! -f "$WORK_DIR/odm/etc/selinux/$f" ] || DELETE_FROM_WORK_DIR "odm" "etc/selinux/$f"
 done
 [ ! -e "$WORK_DIR/odm/etc/selinux/precompiled_sepolicy" ] || ABORT "sepolicy_tighten: odm precompiled_sepolicy still present"
-LOG "- SELinux: dropped A14-only platform_app rules (exec in /data/local/tmp, sec_debugfs), removed the stale odm precompiled policy"
+LOG "- SELinux: dropped A14-only platform_app rules (exec in /data/local/tmp, sec_debugfs), restricted fsck_untrusted capabilities, removed the stale odm precompiled policy"
 unset VEND RULE N f

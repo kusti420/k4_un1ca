@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Loading sessions…</string>
+    <string name="zzzz_energy_title">Abyss battery usage</string>
+    <string name="zzzz_energy_partial">Partial</string>
+    <string name="zzzz_energy_skipped">Some session data couldn’t be read.</string>
+    <string name="zzzz_energy_empty">No Abyss sessions to show.</string>
+    <string name="zzzz_energy_choose">Choose a session</string>
+    <string name="zzzz_energy_interrupted">Interrupted session · partial data</string>
+    <string name="zzzz_energy_estimated">Estimated from battery level</string>
+    <string name="zzzz_energy_measured">Measured by the charge counter</string>
+    <string name="zzzz_energy_charging">Charging\u0020\u0020·\u0020\u0020%1$s. Charging intervals are excluded from mAh only. Activity times include them.</string>
+    <string name="zzzz_energy_no_discharge">No discharge registered. Short sessions can fall below gauge resolution.</string>
+    <string name="zzzz_energy_share">Estimated battery use</string>
+    <string name="zzzz_energy_screen">Screen</string>
+    <string name="zzzz_energy_cpu">CPU</string>
+    <string name="zzzz_energy_mobile">Mobile network</string>
+    <string name="zzzz_energy_other">Other or unknown</string>
+    <string name="zzzz_energy_radio_note">Radio estimates use the last observed network type.</string>
+    <string name="zzzz_energy_no_split">Separate 4G and 5G figures aren’t available for this session.</string>
+    <string name="zzzz_energy_audio">Audio</string>
+    <string name="zzzz_energy_standby">Standby and other</string>
+    <string name="zzzz_energy_times">Activity times can overlap. CPU time adds up across cores. Standby includes unassigned discharge.</string>
+    <string name="zzzz_energy_unavailable">Unavailable</string>
+    <string name="zzzzzz_energy_period">Selected period</string>
+    <string name="zzzzzz_energy_prorated">Usage across period boundaries is estimated by time.</string>
+    <string name="zzzzzz_energy_zdesign">Percentage estimated from battery capacity.</string>
+    <string name="zzzzzz_energy_zlimit">Percentages are scaled to fit one full charge.</string>
+    <string name="zzzzzz_energy_zmixed">Uses both the charge counter and battery level.</string>
+    <string name="zzzzzz_energy_zpartial">Some readings were missing. Only recorded discharge is shown.</string>
+</resources>

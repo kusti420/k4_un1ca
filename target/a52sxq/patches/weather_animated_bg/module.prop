@@ -1,0 +1,4 @@
+id=a52sxq_weather_animated_bg
+name=Galaxy A52s 5G: animated background in Samsung Weather
+author=kusti420
+description=Weather's detail screen background (shader sky, clouds, rain/snow, the looping character clip) has three quality tiers. With no override the app grades the phone once by the average of every core's cpuinfo_max_freq: under 2200 MHz = LOWEST (still pictures only), 2200-2399 = LOW, else HIGH, and stores the result (datastore DevicePerformance, version 2). SM7325 is 4 x 1804.8 + 4 x 2400 = 2102 MHz, so the A52s got the still tier. Measured on the phone by forcing the stored value (6 s on the detail screen, Tallinn, cloudy night): LOW 2 % janky frames, 7 ms median; HIGH 21 % janky, 12 ms median. The stored LOWEST grade is now mapped to the LOW tier where it is read (so phones that already stored the grade are covered too); HIGH/LOW grades and the app's developer override are unchanged.

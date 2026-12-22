@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Abyss</string>
+    <string name="title">Abyss</string>
+    <string name="intro">The phone as a keys-only music player, with Android switched off.</string>
+
+    <!-- Settings home page tile (injected through com.android.settings.action.IA_SETTINGS). -->
+    <string name="settings_tile_title">Abyss</string>
+    <string name="settings_tile_summary">Keys-only music mode, Bluetooth, internet, modules</string>
+
+    <!-- Enter -->
+    <string name="deep_body">Android switches off. The screen stays black and the phone keys run a small music player. Longest battery.</string>
+    <string name="stops_heading">Stops while you are in Abyss</string>
+    <string name="stops_body">• Calls can\'t reach or leave the phone. Missed calls are not shown.\n• Texts usually arrive after you\'re back.\n• Clock alarms don\'t ring.\n• Wi-Fi and mobile data come on only while the radio or a module needs them.</string>
+    <string name="keeps_heading">Keeps going</string>
+    <string name="keeps_body">• Music from the microSD card and phone storage.\n• Wired or USB headphones, or Bluetooth headphones paired in Android (switch them on in Abyss: menu › Bluetooth).</string>
+    <string name="back_heading">Coming back</string>
+    <string name="back_body">Back to Android in the side menu (or on Home), or hold the power key for 10 seconds if Abyss does not answer. Android takes about 30 s to come back.</string>
+    <string name="lite_note">This is v1-lite: while music plays the phone does not deep-sleep yet, so the battery goes down faster than it will later.</string>
+    <string name="enter">Enter Abyss</string>
+    <string name="going">Going dark…</string>
+    <!-- sys.abyss.state has no value: Abyss is turned off (the master switch, default off). Shown by the control
+         center instead of its pages, and by the power menu countdown. The name is the IchthysOS one. -->
+    <string name="not_installed">Abyss is turned off. Turn on Abyss in Settings first: Settings › K4_UN1CA Settings › Abyss.</string>
+    <string name="busy">Abyss is busy (%1$s). Try again in a moment.</string>
+    <string name="failed">Could not start Abyss.</string>
+    <string name="not_owner">Only the phone\'s owner can start Abyss, not other users or guests.</string>
+    <!-- Entering is refused while any call goes on (also an emergency call): Enter.IN_CALL. -->
+    <string name="in_call">Not during a call.</string>
+
+    <!-- Captures -->
+    <string name="captures_empty">Nothing saved yet. In Abyss, press Volume Down + Power briefly to save the song that\'s playing.</string>
+    <string name="captures_hint">Up to 2,000 matches, newest first. Save checks again when you choose a file. Tap to copy. Touch and hold to share or delete.</string>
+    <string name="captures_count">In list: %1$d</string>
+    <string name="captures_unreadable">The captures file could not be read.</string>
+    <string name="captures_write_failed">Could not change the captures file.</string>
+    <string name="captures_share_all">Share shown</string>
+    <string name="captures_save_file">Save latest</string>
+    <string name="captures_clear_all">Clear shown</string>
+    <string name="captures_clear_title">Clear these captures?</string>
+    <string name="captures_clear_body">Remove the captures shown on this page (%1$d)? This can\'t be undone.</string>
+    <string name="captures_clear_ok">Clear</string>
+    <string name="captures_saved_to_file">Saved %1$d captures.</string>
+    <string name="captures_deleted">Deleted.</string>
+    <string name="capture_copy">Copy</string>
+    <string name="capture_share">Share</string>
+    <string name="capture_delete">Delete</string>
+    <string name="captures_share_subject">Saved in Abyss</string>
+    <string name="captures_file_name">abyss-captures.txt</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Settings -->
+    <string name="brightness_title">Brightness in Abyss</string>
+    <string name="brightness_value">%1$d of 486</string>
+    <string name="brightness_default">%1$d of 486 · default</string>
+    <string name="screen_timeout_title">Screen stays on</string>
+    <string name="screen_timeout_summary">After a key press, before the screen goes black again.</string>
+    <string name="screen_timeout_other">Set to %1$d s by hand.</string>
+    <string name="seconds">%1$d s</string>
+    <string name="net_mode_title">Internet in Abyss</string>
+    <string name="net_mode_summary">For the radio and modules. Mobile data comes on only while something needs it and no known Wi-Fi is there, then the modem goes back to sleep. Uses Android\'s mobile data and roaming switches and SIM 1, and no mobile data at all if Android was in airplane mode. Calls and texts still wait until you are back.</string>
+    <string name="net_mode_wifi_mobile">Wi-Fi, then mobile</string>
+    <string name="net_mode_wifi">Wi-Fi only</string>
+    <string name="net_mode_mobile">Mobile only</string>
+    <string name="net_format_title">Radio on mobile data</string>
+    <string name="net_format_summary">Highest quality plays the lossless stream (about 450 MB an hour); MP3 128 uses about 58 MB an hour. Abyss shows the data used on its Battery screen.</string>
+    <string name="net_format_small">MP3 128</string>
+    <string name="net_format_same">Highest quality (same as Wi-Fi)</string>
+    <string name="net_rat_title">Mobile network</string>
+    <string name="net_rat_summary">LTE is enough for the radio and uses less battery: on 5G (NSA) the phone keeps an LTE and a 5G radio busy for the same stream. Applies only while Abyss uses mobile data; Android\'s own setting comes back when you leave.</string>
+    <string name="net_rat_lte">LTE</string>
+    <string name="net_rat_nr">5G when available</string>
+    <string name="net_window_title">Fast station switching</string>
+    <string name="net_window_summary">After you pick or change a station, Abyss keeps Wi-Fi or mobile data ready this long, so the next station starts at once instead of after a reconnect. Costs about as much battery as one reconnect.</string>
+    <string name="net_window_90">90 s</string>
+    <string name="net_window_30">30 s</string>
+    <string name="net_window_off">Off</string>
+    <string name="nav_keys_note">Abyss opens on one main screen: what plays on top (● plays or pauses it; your last song or station is ready where you left it, even with the screen off), then Music, your radios, Bluetooth, Battery &amp; network. Time, battery, draw and network are on every screen. Waking the screen (● ● or any first press) shows where you were and does nothing else. ▲ + ● opens the full player (volume, skip), ▲ + ▼ goes back, holding ▲ or ▼ keeps moving in lists and changes the station on a radio.</string>
+    <string name="suspend_title">Deep sleep (experimental)</string>
+    <string name="suspend_summary">On unless you switch it off. Lets the phone sleep while the screen is off: when idle, and between music fragments when the DSP plays. Not proven on this phone yet: if keys or music misbehave, switch it off.</string>
+    <string name="volume_title">Volume limit</string>
+    <string name="volume_summary">200 volume steps. Above 140, the safe-listening mark, Abyss asks for a second ▲ press before it goes louder.</string>
+    <string name="bt_title">Bluetooth headphones</string>
+    <string name="bt_summary">Abyss uses the headphones paired here in Android. Bluetooth is off at the start of every Abyss session; switch it on there: menu › Bluetooth.</string>
+    <string name="bt_none">No Bluetooth headphones paired.</string>
+    <string name="bt_off">Bluetooth is off in Android, so the paired list can\'t be shown.</string>
+    <string name="bt_last_used">last used in Abyss</string>
+    <string name="bt_open_settings">Pair headphones</string>
+    <string name="bt_quality_title">LDAC quality (kbps)</string>
+    <string name="bt_quality_summary">For headphones with LDAC. More kbps = more radio time = more battery. Adaptive steps down when the link is weak. Headphones without LDAC use AAC or SBC.</string>
+    <string name="bt_quality_990">990</string>
+    <string name="bt_quality_660">660</string>
+    <string name="bt_quality_330">330</string>
+    <string name="bt_quality_abr">Adaptive</string>
+    <string name="setting_failed">Could not save this setting.</string>
+
+    <!-- Coming next -->
+    <string name="coming_next">coming next · %1$s</string>
+    <string name="scripts_body">Your own Termux bash scripts, run from all-off: Wi-Fi time, triggers and a receipt for each run. Not in this build: you can\'t add scripts yet.</string>
+    <string name="apps_body">abyss.* apps from sources you add, with their own screens in Abyss; containers as an experiment. Not in this build.</string>
+    <string name="docs_scripts">Read more: Abyss guide › Scripts and apps</string>
+    <string name="docs_apps">Read more: Abyss reference › Containers</string>
+    <!-- Where the Abyss docs live. Empty = the "Read more" lines are plain text, not links. -->
+    <string name="docs_base_url" translatable="false"></string>
+    <string name="docs_path_scripts" translatable="false">guide/scripts-and-apps</string>
+    <string name="docs_path_apps" translatable="false">reference/containers</string>
+</resources>

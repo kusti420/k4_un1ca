@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigate_up">رجوع</string>
+
+    <string name="state_plays_label">التشغيل</string>
+    <string name="state_out_label">مخرج الصوت</string>
+    <string name="state_battery_label">البطارية</string>
+    <string name="state_plays_radio">%1$s (راديو)</string>
+    <string name="state_plays_song">%1$s</string>
+    <string name="state_plays_nothing">لم يتم تشغيل شيء بعد</string>
+    <string name="state_out_wired">سماعات رأس سلكية</string>
+    <string name="state_out_bt">%1$s (بلوتوث: Home › Connect)</string>
+    <string name="state_out_none">لا يوجد جهاز متصل. أقرن سماعات البلوتوث من قسم «البلوتوث والصوت».</string>
+    <string name="state_battery">%1$d %%</string>
+    <string name="state_battery_hours">%1$d %% · نحو %2$s ساعة من الموسيقى</string>
+    <string name="state_battery_unknown">غير معروف</string>
+    <string name="enter_more">ما يتوقف وما يستمر في العمل ›</string>
+    <string name="enter_note">تنتظر المكالمات والرسائل النصية والمنبهات حتى تعود. للعودة، اختر «Back to Android» من القائمة الجانبية أو اضغط مطولًا على زر التشغيل لمدة 10 ثوانٍ.</string>
+
+    <string name="sec_quick">الضبط السريع</string>
+    <string name="sec_apps_list">تطبيقات Abyss</string>
+    <string name="sec_system">النظام</string>
+    <string name="apps_install">تثبيت التطبيقات</string>
+    <string name="apps_install_sum">من ملف ‎.abyssapp موقّع أو من مصدر</string>
+    <string name="next_entry_note">يسري عند دخول Abyss في المرة القادمة.</string>
+
+    <string name="sec_audio">البلوتوث والصوت</string>
+    <string name="sec_internet">الإنترنت</string>
+    <string name="sec_navigation">التنقل والأزرار</string>
+    <string name="sec_screen">الشاشة والطاقة</string>
+    <string name="sec_before">قبل الدخول</string>
+    <string name="sec_before_sum">ما يتوقف وما يستمر في العمل وكيفية العودة</string>
+    <string name="sec_advanced">إعدادات متقدمة</string>
+    <string name="sec_advanced_sum">الحالة وضبط الإعدادات من سطر الأوامر والميزات القادمة</string>
+
+    <string name="app_captures">الأغاني المحفوظة</string>
+    <string name="app_update">التحديث من ملف…</string>
+    <string name="app_update_sum">اختر ملف ‎.abyssapp موقّعًا لإصدار أحدث من هذا التطبيق. تعرض شاشة التثبيت التغييرات.</string>
+
+    <string name="app_music">الموسيقى</string>
+    <string name="music_sum">مكتبتك على بطاقة microSD وفي مساحة تخزين الهاتف</string>
+    <string name="music_now_title">متابعة التشغيل</string>
+    <string name="music_now">%1$s، من %2$s</string>
+    <string name="music_now_shuffle">%1$s، من %2$s · التشغيل العشوائي مفعّل</string>
+    <string name="music_now_radio_last">آخر ما استمعت إليه هو الراديو، لذا ستُفتح شاشة التشغيل على الراديو. يمكنك متابعة هذه الأغنية من قسم «الموسيقى».</string>
+    <string name="music_where_title">مصادر الموسيقى</string>
+    <string name="music_where_body">جميع الملفات الصوتية على بطاقة microSD وفي مساحة تخزين الهاتف، مرتبة حسب الفنان والألبوم والمجلد. تظهر الأغاني المضافة في Android عند دخول Abyss في المرة القادمة.</string>
+
+    <string name="sec_bt_quality">الصوت عبر البلوتوث</string>
+    <string name="sec_volume">مستوى الصوت</string>
+    <string name="bt_codec_title">أفضل برنامج ترميز</string>
+    <string name="bt_codec_summary">أفضل برنامج ترميز يُسمح لتطبيق Abyss باستخدامه. إذا لم تدعمه السماعات، يجرّب Abyss أولًا AAC ثم SBC.</string>
+    <string name="bt_codec_ldac">LDAC</string>
+    <string name="bt_codec_aac">AAC</string>
+    <string name="bt_codec_sbc">SBC</string>
+    <string name="bt_offload_title">بلوتوث عبر معالج الصوت DSP (تجريبي)</string>
+    <string name="bt_offload_summary">يرمّز معالج الصوت DSP صوت البلوتوث بدلًا من المعالج المركزي CPU، ليتمكن الهاتف من الدخول في وضع السكون أثناء تشغيل الموسيقى. لم تُختبر هذه الميزة بعد على هذا الهاتف. أوقفها إذا انقطع الصوت أو تقطّع. يسري التغيير عند تشغيل البلوتوث في Abyss في المرة القادمة.</string>
+    <string name="bt_offload_short">الصوت عبر DSP</string>
+
+    <string name="net_format_short">الراديو عبر بيانات الهاتف: %1$s</string>
+
+    <string name="sec_keys">الأزرار في Abyss</string>
+    <string name="nav_short">شاشة رئيسية واحدة · ▲ + ● المشغّل · ▲ + ▼ رجوع</string>
+
+    <string name="sec_screen_group">الشاشة</string>
+    <string name="sec_power">الطاقة</string>
+    <string name="battery_title">البطارية</string>
+    <string name="battery_detail">الشحن الآن %1$d %%. قاس Abyss استهلاكًا قدره %2$d ملي أمبير أثناء تشغيل الموسيقى والشاشة مطفأة. يكفي ذلك لنحو %3$s ساعة من الموسيقى.</string>
+    <string name="battery_detail_unlearned">الشحن الآن %1$d %%. تظهر ساعات الاستماع المتبقية بعد أن يقيس Abyss الاستهلاك أثناء تشغيل الموسيقى والشاشة مطفأة لمدة 10 دقائق تقريبًا.</string>
+    <string name="screen_short">إضاءة الشاشة %1$s · السطوع %2$d · السكون العميق %3$s</string>
+    <string name="suspend_short_on">مفعّل</string>
+    <string name="suspend_short_off">متوقف</string>
+
+
+    <string name="sec_diag">التشخيص</string>
+    <string name="adv_state_title">حالة Abyss</string>
+    <string name="adv_tuning_title">ضبط دقيق</string>
+    <string name="adv_tuning_count">عدد القيم المضبوطة من سطر الأوامر: %1$d</string>
+    <string name="adv_tuning_none">لم تُضبط أي قيمة من سطر الأوامر. كل الإعدادات غير المعروضة في هذه الصفحات لها قيمها الافتراضية.</string>
+    <string name="adv_tuning_hint">اضبط القيم باستخدام setprop من سطر الأوامر (‎persist.abyss.…‎). يقرأها Abyss عند الدخول.</string>
+    <string name="adv_orphan_captures">أغانٍ محفوظة من تطبيقات أُزيلت</string>
+    <string name="sec_coming_next">قريبًا</string>
+    <string name="sec_scripts_title">البرامج النصية</string>
+    <string name="sec_apps_title">التطبيقات والحاويات</string>
+</resources>

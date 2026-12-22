@@ -15,8 +15,9 @@
 # every flash; a text profile dumped from a used device (profman --dump-classes-and-methods) placed in
 # target/<codename>/profiles/<apk or jar name>.txt[.gz] is compiled in the same way. When both exist they are merged.
 #
-# Needs a host profman: PROFMAN=/path/to/profman, profman in PATH, or an AOSP host build at
-# ~/git/android/out/host/linux-x86/bin/profman. Without one the build aborts: the source profiles match nothing in
+# Uses PROFMAN=/path/to/profman, profman in PATH, an AOSP host build at
+# ~/git/android/out/host/linux-x86/bin/profman, or else the ART module's profman under qemu-aarch64
+# (scripts/internal/art_profman.sh). Without any of them the build aborts: the source profiles match nothing in
 # the patched jars/APKs, so the ROM would ship an almost uncompiled boot image (9.3.92-9.3.111 did). Set
 # ALLOW_NO_PROFMAN=true to build anyway (warning only).
 
@@ -97,6 +98,8 @@ REGEN_PROFILE()
 
 PROFMAN="${PROFMAN:-$(command -v profman)}"
 [ -x "$PROFMAN" ] || PROFMAN="$HOME/git/android/out/host/linux-x86/bin/profman"
+# Fallback: the ART module's own profman under qemu-aarch64 (scripts/internal/art_profman.sh)
+[ -x "$PROFMAN" ] || PROFMAN="$SRC_DIR/scripts/internal/art_profman.sh"
 if [ ! -x "$PROFMAN" ]; then
     [[ "$ALLOW_NO_PROFMAN" == "true" ]] || { LOGE "profman not found (set PROFMAN, or ALLOW_NO_PROFMAN=true to ship the unmatched source app profiles)"; exit 1; }
     LOGW "profman not found (set PROFMAN), keeping the source app profiles"

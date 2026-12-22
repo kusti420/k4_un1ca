@@ -1,0 +1,4 @@
+id=a52sxq_receiver_null_looper
+name=Skip the receiver slow-dispatch log on threads without a Looper
+author=K4_UN1CA
+description=LoadedApk receiver dispatch checks Looper.myLooper() for null before Samsung's perf-log query instead of throwing and catching a NullPointerException.

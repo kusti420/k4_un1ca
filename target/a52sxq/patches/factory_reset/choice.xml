@@ -1,0 +1,13 @@
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/sec_widget_body_text_padding_start_end" android:paddingBottom="16dp">
+                <TextView style="@style/body_text_style" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/k4_reset_title" android:accessibilityHeading="true" />
+                <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:tag="@string/k4_reset_stop">
+                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false" android:tag="k4_supported" android:text="Samsung / K4" />
+                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false" android:text="TWRP" />
+                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false" android:text="OrangeFox" />
+                    <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false" android:text="@string/k4_reset_unknown" />
+                </RadioGroup>
+                <TextView style="@style/body_text_style" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/k4_reset_help" />
+                <TextView style="@style/body_text_style" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="@string/k4_reset_twrp" />
+                <TextView style="@style/body_text_style" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="@string/k4_reset_fox" />
+            </LinearLayout>

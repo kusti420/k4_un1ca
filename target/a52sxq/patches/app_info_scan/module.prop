@@ -1,0 +1,4 @@
+id=a52sxq_app_info_scan
+name=Galaxy A52s 5G: remember App info permission lookups
+author=kusti420
+description=Remember per APK whether an app requests screen control, so App info does not read every package on each refresh. Consents are still read live.

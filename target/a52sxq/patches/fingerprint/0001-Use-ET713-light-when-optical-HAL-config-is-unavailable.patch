@@ -1,0 +1,37 @@
+Subject: [PATCH] Read ET713 optical configuration if the HAL is not ready
+
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
+@@ -1132,13 +1132,30 @@
+ 
+     move-result v0
+ 
+     move-object/from16 v5, v22
+ 
++    :try_start_9
++    if-gtz v0, :cond_optical_bytes_ready
++
++    new-instance v5, Ljava/io/File;
++
++    const-string v7, "/sys/devices/virtual/fingerprint/fingerprint/rb"
++
++    invoke-direct {v5, v7}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    invoke-static {v5}, Lcom/android/server/biometrics/SemUtils;->readFile(Ljava/io/File;)[B
++
++    move-result-object v5
++
++    if-eqz v5, :cond_19
++
++    array-length v0, v5
++
+     if-lez v0, :cond_19
+ 
+-    :try_start_9
++    :cond_optical_bytes_ready
+     new-instance v7, Ljava/lang/String;
+ 
+     sget-object v9, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+ 
+     invoke-direct {v7, v5, v11, v0, v9}, Ljava/lang/String;-><init>([BIILjava/nio/charset/Charset;)V

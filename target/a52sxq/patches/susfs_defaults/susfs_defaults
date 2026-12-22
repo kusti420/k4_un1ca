@@ -1,0 +1,130 @@
+#!/system/bin/sh
+# SUSFS runtime defaults for the bone-machine ReSukiSU kernel (target/a52sxq/patches/susfs_defaults, see module.prop).
+#
+# Runs once per boot in KernelSU's own domain (u:r:ksu:s0, like ksud's own boot stages and metamod apply) after
+# sys.boot_completed=1. It turns on the SUSFS capabilities the kernel compiles in but leaves inert, so the ROM's
+# default runtime matches a stock One UI environment for non-root apps. SUSFS only ever hides from "umounted",
+# non-su app processes with uid >= 10000; su/ksu processes, the bundled modules (playintegrityfix, teesim,
+# zygisksu) and the preinstalled manager keep seeing everything, so granted root is unaffected.
+LOG=/data/adb/.susfs_defaults.log
+KSUD=/data/adb/ksu/bin/ksud
+log() { echo "$(date +%H:%M:%S) $*" >> "$LOG" 2>/dev/null; }
+
+[ "$1" = twrp ] || : > "$LOG" 2>/dev/null
+
+# KernelSU must be active (this script only ships on the ReSukiSU kernel build). Degrade quietly otherwise.
+if [ ! -x "$KSUD" ]; then
+    if command -v ksud >/dev/null 2>&1; then KSUD=ksud; else log "ksud not found, nothing to do"; exit 0; fi
+fi
+"$KSUD" susfs show version >/dev/null 2>&1 || { log "susfs not available, nothing to do"; exit 0; }
+log "susfs $("$KSUD" susfs show version 2>/dev/null)"
+
+# "twrp" stage (started at sys.user.0.ce_available=true): hide TWRP's internal-storage folder from non-root apps.
+# Native Detector reports /sdcard/TWRP as "Detected Magisk" (verified 2026-11-27: with these sus_paths it reports
+# "The Environment is normal"). TWRP itself runs in recovery without SUSFS and still reads/writes the folder; root
+# file managers keep seeing it. Both the lower path and the FUSE view are added; a missing folder is not an error.
+if [ "$1" = twrp ]; then
+    for p in /data/media/0/TWRP /storage/emulated/0/TWRP; do
+        [ -d "$p" ] || continue
+        if "$KSUD" susfs add_sus_path "$p" 2>>"$LOG"; then log "sus_path $p"; else log "sus_path $p FAILED"; fi
+    done
+    exit 0
+fi
+
+# 1. Hide ksu/module mounts from /proc/<pid>/{mounts,mountinfo,mountstats} for non-su processes.
+if "$KSUD" susfs hide_sus_mnts_for_non_su_procs 1 2>>"$LOG"; then log "hide_sus_mnts=1"; else log "hide_sus_mnts FAILED"; fi
+
+# NOTE: add_sus_path /data/adb is deliberately NOT used. On this kernel it also blocks unlink/rmdir inside the
+# path for the root (ksu) context - ksud module management and the metamodule would fail to delete files in
+# /data/adb - and it buys nothing for parity: a non-root app already gets EACCES on /data/adb, which Duck
+# Detector's SU card reports as the normal "Restricted" state (making it ENOENT instead is no different to the
+# oracle). Removing the divergence beats a spoof that breaks granted root.
+
+# 2. Spoof the 'su' tcontext in kernel AVC denial logs so logcat readers see no ksu-domain denials.
+if "$KSUD" susfs enable_avc_log_spoofing 1 2>>"$LOG"; then log "avc_log_spoofing=1"; else log "avc_log_spoofing FAILED"; fi
+
+# 3. Enable SELinux policy hiding for app UIDs (>= 10000). The kernel takes a snapshot of the
+# pre-KernelSU policy at boot ("backup_sepolicy") and serves it to app processes querying
+# /sys/fs/selinux/context, /sys/fs/selinux/access and /proc/self/attr/current. This hides:
+#   - context oracle: KSU-injected types (ksu, ksu_file) and module types (magisk_file,
+#     xposed_data, xposed_file) return EINVAL instead of EACCES
+#   - dirty sepolicy: system_server execmem, zygote->adb_data_file search etc. return DENIED
+#   - seqno split: app processes see the clean pre-modification status page
+# The feature must be in the saved feature config BEFORE boot so the kernel retains the backup
+# policy. The runtime enable here covers the current boot; the persistent seed below ensures
+# ksud loads it on future boots.
+if "$KSUD" feature set selinux_hide 1 2>>"$LOG"; then log "selinux_hide=1"; else log "selinux_hide FAILED (needs reboot if first enable)"; fi
+
+# NOTE: uname and /proc/cmdline are deliberately NOT spoofed. A boot-completed uname spoof can never match
+# System.getProperty("os.version"), which is cached from the real uname at zygote start, so spoofing one source
+# only creates a "kernel identity changed after boot" divergence (it lit Duck Detector's Kernel Check on 9.3.124).
+# /proc/cmdline is SELinux-denied to untrusted_app anyway, so spoofing it buys apps nothing. Stock-like beats spoofed.
+
+# One-time cleanup (v2) of state an earlier TEST build (9.3.124/9.3.125) persisted into ksud's SUSFS config that
+# this build no longer wants: the uname spoof (9.3.124) and the /data/adb sus_path (9.3.125). The old v1 seed
+# marker blocks re-seeding, so these must be removed explicitly. 9.3.124 never shipped, so this only matters for
+# the test phone and anyone who dirty-flashed a test build; it is a safe no-op otherwise. Runs each boot until the
+# removes succeed, so a transient ksud failure retries next boot.
+SEED2=/data/adb/.susfs_defaults_v2
+if [ ! -f "$SEED2" ]; then
+    ok=1
+    "$KSUD" susfs config uname remove 2>>"$LOG" || ok=0               # persisted uname spoof -> real on next apply
+    "$KSUD" susfs config cmdline_or_bootconfig remove 2>>"$LOG" || ok=0
+    "$KSUD" susfs config sus_path remove /data/adb 2>>"$LOG" || ok=0   # the sus_path this build dropped
+    # Un-spoof uname for the CURRENT boot (ksud already applied the persisted spoof at post-fs-data). The real
+    # values for this kernel are fixed (kernel_bone_machine). Best-effort; next reboot applies the cleaned config.
+    # Only on the ROM's own 5.4 kernel: on a 6.x kernel (ro.boot.a52sxq.k612vb=1, target/a52sxq/patches/
+    # kernel_6x_mode) these strings would BE a spoof; the config removes above are enough there. That matters since
+    # the kernel selector has a 6.12 build WITH SUSFS (6.12-susfs, ro.boot.a52sxq.susfs=1): this script gets this far
+    # on it. Either 6.x sign is enough to skip (a marker property, or a release that is not a 5.4 one).
+    case "$(uname -r 2>/dev/null)" in 5.4.*) REL54=1 ;; *) REL54=0 ;; esac
+    if [ -n "$(getprop ro.boot.a52sxq.k612vb)$(getprop ro.boot.a52sxq.susfs)" ] || [ "$REL54" != 1 ]; then
+        log "v2: not the ROM's 5.4 kernel ($(uname -r 2>/dev/null)): uname left as it is"
+    else
+        "$KSUD" susfs set_uname "5.4.302-bone-machine-qgki" "#1 SMP PREEMPT Sun Oct 4 12:00:42 UTC 2026" 2>>"$LOG" || true
+    fi
+    rm -f /data/adb/.susfs_cmdline 2>/dev/null                        # leftover fake cmdline file
+    [ "$ok" = 1 ] && { : > "$SEED2" 2>/dev/null; log "v2: cleared stale uname/cmdline/sus_path susfs config"; } \
+                   || log "v2 cleanup incomplete, will retry next boot"
+fi
+
+# Register the ROM-owned helper for future boots, and cover the installed rules
+# on the first boot after upgrading from a ROM without the hook.
+guard=/system/bin/k4_vector_policy
+hook=/data/adb/post-fs-data.d/46-k4-vector-policy.sh
+if [ ! -e "$hook" ] && [ ! -L "$hook" ]; then
+    mkdir -p "${hook%/*}" && ln -s "$guard" "$hook" || log "Vector permission hook registration failed"
+fi
+"$guard" installed || log "Vector permission rule update failed"
+
+# Seed ksud's persisted SUSFS config once, so ksud re-applies the toggles at post-fs-data on later boots too (the
+# runtime calls above already cover the current boot). Seeded a single time.
+SEED=/data/adb/.susfs_defaults_seeded
+if [ ! -f "$SEED" ]; then
+    "$KSUD" susfs config enable 2>>"$LOG"
+    "$KSUD" susfs config hide_sus_mnts_for_non_su_procs add 2>>"$LOG"
+    "$KSUD" susfs config avc_log_spoofing add 2>>"$LOG"
+    : > "$SEED" 2>/dev/null
+    log "seeded persisted susfs config"
+fi
+
+# Seed the selinux_hide KSU feature persistently. Unlike SUSFS toggles (which go in .susfs.json),
+# this is a ReSukiSU feature saved in .feature_config. ksud loads .feature_config at post-fs-data
+# and the kernel retains backup_sepolicy only if selinux_hide=1 is present at that time.
+# On upgrade from an older ROM: the first boot has no backup (the kernel dropped it), so the runtime
+# enable fails with EAGAIN. That's fine — the save below ensures the NEXT boot retains the backup.
+# The seed marker is separate because existing installs already have .susfs_defaults_seeded.
+SEED3=/data/adb/.susfs_defaults_v3
+if [ ! -f "$SEED3" ]; then
+    # Write selinux_hide=1 into .feature_config regardless of whether the runtime enable succeeds.
+    # Uses the ksud feature protocol: check → get → set → save. If 'set' returns EAGAIN the value
+    # is still stored in ksud's in-memory state and 'save' writes it to disk for the next boot.
+    if ! "$KSUD" feature get selinux_hide 2>/dev/null | grep -q 'Value: 1'; then
+        "$KSUD" feature set selinux_hide 1 2>>"$LOG" || log "selinux_hide runtime enable deferred to next reboot"
+    fi
+    "$KSUD" feature save 2>>"$LOG" && log "seeded selinux_hide in feature_config" \
+                                    || log "feature save FAILED"
+    : > "$SEED3" 2>/dev/null
+fi
+log "done"
+exit 0

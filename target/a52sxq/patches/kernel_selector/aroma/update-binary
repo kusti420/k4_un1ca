@@ -1,0 +1,165 @@
+#!/system/bin/sh
+# Kernel selector (target/a52sxq/patches/kernel_selector/aroma): the ROM zip's META-INF/com/google/android/update-binary.
+# Shows the install-time kernel menu as an AROMA touch page, then runs the ROM's real updater (packaged as
+# META-INF/com/google/android/update-binary-k4) with the recovery's own arguments and returns its exit code.
+#   update-binary <api> <outfd> <zip>
+# The page offers exactly what twrp/keep-kernel.sh's menu would offer, preselected the same way: keep-kernel.sh
+# menu-plan answers (/tmp/k4-kernel-menu.plan). The page's answer goes to /tmp/k4-kernel-choice, which the
+# updater-script's preflight (menu_choose) validates and uses instead of the volume-key menu. Anything that goes
+# wrong here (no arm64, no display: AROMA exit 77, a crash, a timeout, no plan, nothing chosen) only skips the page:
+# preflight's volume-key menu then asks as before. A missing updater or an uncleared prior answer stops the install.
+# Log: /tmp/k4-aroma.log. Test hooks (test/aroma-wrapper.sh): K4_AROMA_TESTMODE=1 roots /tmp at K4_AROMA_TEST_ROOT,
+# skips the architecture check and passes K4_KEEP_TESTMODE through to keep-kernel.sh.
+A=META-INF/com/google/android
+R=""
+TESTMODE=${K4_AROMA_TESTMODE:-0}
+[ "$TESTMODE" = 1 ] && R=${K4_AROMA_TEST_ROOT:-}
+D=$R/tmp/k4-aroma
+LOG=$R/tmp/k4-aroma.log
+PLAN=$R/tmp/k4-kernel-menu.plan
+MENUPROP=$R/tmp/k4-aroma-menu.prop
+HOOK=$R/tmp/k4-kernel-choice
+# the page order; keep-kernel.sh menu_choose lists its options in this order (preferred, other prebuilts, ROM, root-free)
+ORDER="6.12-susfs 6.12 5.4 5.4-rootfree"
+WAIT=${K4_AROMA_TIMEOUT:-120}
+
+log() { printf '%s\n' "$*" >> "$LOG" 2>/dev/null; }
+ui_print() {
+	if [ -n "$2" ] && [ -e "/proc/self/fd/$2" ]; then printf 'ui_print %s\nui_print\n' "$1" > "/proc/self/fd/$2" 2>/dev/null; fi
+	echo "$1"
+}
+
+# /proc fields 3, 4 and 22. The command in parentheses may contain spaces.
+proc_info() {
+	local line
+	IFS= read -r line 2>/dev/null < "/proc/$1/stat" || return 1
+	set -- ${line##*) }
+	[ "$#" -ge 20 ] || return 1
+	state=$1 parent=$2 started=${20}
+}
+
+# AROMA stops its ancestors, including any enclosing timeout. Run alongside
+# it and remember only this invocation's parents through recovery. A stopped
+# parent cannot reap an exited child, so a zombie counts as finished.
+watch_page() {
+	local page=$1 state parent started birth pid chain="" member name ticks=0
+	proc_info "$page" || return 1
+	birth=$started pid=$parent
+	while [ "$pid" -gt 1 ] && proc_info "$pid"; do
+		[ "$state" = T ] || chain="$chain $pid:$started"
+		if [ "$TESTMODE" = 1 ]; then
+			[ "$pid" = "$$" ] && break
+		else
+			IFS= read -r name < "/proc/$pid/comm" || break
+			[ "$name" = recovery ] && break
+		fi
+		pid=$parent
+	done
+	: > "$D/ready" || return 1
+	while proc_info "$page" && [ "$started" = "$birth" ] && [ "$state" != Z ]; do
+		if [ "$ticks" -ge "$((WAIT + 10))" ]; then
+			kill -KILL "$page" 2>/dev/null
+			break
+		elif [ "$ticks" -eq "$WAIT" ]; then
+			kill -TERM "$page" 2>/dev/null
+		fi
+		sleep 1
+		ticks=$((ticks + 1))
+	done
+	for member in $chain; do
+		pid=${member%:*}
+		proc_info "$pid" && [ "$started" = "${member#*:}" ] && [ "$state" = T ] &&
+			kill -CONT "$pid" 2>/dev/null
+	done
+	return 0
+}
+
+gui() {
+	local bin plan opts pre shown i n s rc ch
+	# an unattended flash (openrecoveryscript, e.g. the Settings OTA): no page, keep-kernel.sh takes its preselection
+	# only a script that installs (Settings OTA: "install <zip>") is unattended. TWRP also leaves this file for an adb
+	# "twrp sideload" (content "sideload"), where the user is at the phone and the page must show (lab 12-12, 9.3.219)
+	if grep -qs '^[[:space:]]*install[[:space:]]' "$R/tmp/openrecoveryscript"; then log "openrecoveryscript install: no page"; return 0; fi
+	if [ "$TESTMODE" != 1 ]; then
+		case $(uname -m) in aarch64|arm64*) ;; *) log "not arm64: no page"; return 0;; esac
+	fi
+	unzip -o "$3" "$A/k4/aroma_installer-arm64" kernels/keep-kernel.sh kernels/kernels.conf kernels/aroma.prop \
+		-d "$D" >> "$LOG" 2>&1 || { log "payload missing: no page"; return 0; }
+	bin=$D/$A/k4/aroma_installer-arm64
+	chmod 755 "$bin" || return 0
+	boot=$(sed -n 's/^boot=//p' "$D/kernels/aroma.prop")
+	vboot=$(sed -n 's/^vendor_boot=//p' "$D/kernels/aroma.prop")
+	ver=$(sed -n 's/^version=//p' "$D/kernels/aroma.prop")
+	[ -n "$boot" ] && [ -n "$vboot" ] || { log "no devices in aroma.prop: no page"; return 0; }
+	rm -f "$PLAN" "$MENUPROP"
+	sh "$D/kernels/keep-kernel.sh" menu-plan "$D/kernels/kernels.conf" "$boot" "$vboot" >> "$LOG" 2>&1 ||
+		{ log "menu-plan failed: no page"; return 0; }
+	opts=$(sed -n 's/^options=//p' "$PLAN" 2>/dev/null)
+	pre=$(sed -n 's/^preselect=//p' "$PLAN" 2>/dev/null)
+	opts=$(echo $opts)
+	[ -n "$opts" ] || { log "menu would not run (plan empty): no page"; return 0; }
+	shown=""
+	for i in $ORDER; do case " $opts " in *" $i "*) shown="$shown $i";; esac; done
+	shown=$(echo $shown)
+	# an option the page does not know, or another order: the key menu asks instead
+	[ "$shown" = "$opts" ] || { log "options [$opts] do not fit the page [$ORDER]: no page"; return 0; }
+	case " $opts " in *" $pre "*) ;; *) pre=${opts%% *};; esac
+	{
+		printf 'version=%s\n' "$ver"
+		for i in $ORDER; do
+			case " $opts " in
+			*" $i "*) if [ "$i" = "$pre" ]; then s=1; else s=0; fi;;
+			*) s=3;;
+			esac
+			printf 's.%s=%s\n' "$i" "$s"
+		done
+		n=0
+		for i in $opts; do n=$((n + 1)); printf 'id.%s=%s\n' "$n" "$i"; done
+	} > "$MENUPROP" || return 0
+	log "page: options=[$opts] preselect=$pre timeout=${WAIT}s"
+	local page guard
+	case "$WAIT" in 0*|*[!0-9]*|??????*) WAIT=120;; esac
+	# Gate exec until the sibling has captured the chain, even on a fast launch.
+	(
+		for attempt in 1 2 3 4 5; do
+			[ ! -f "$D/ready" ] || exec "$bin" "$1" "$2" "$3"
+			sleep 0.1
+		done
+		exit 77
+	) <&0 &
+	page=$!
+	watch_page "$page" &
+	guard=$!
+	wait "$page" 2>> "$LOG"
+	rc=$?
+	wait "$guard"
+	ch=$(sed -n 1p "$HOOK" 2>/dev/null | tr -d ' \r\t')
+	case " $opts " in
+	*" $ch "*) [ -n "$ch" ] || { rm -f "$HOOK"; ch=""; };;
+	*) rm -f "$HOOK"; ch="";;
+	esac
+	log "aroma: rc=$rc choice=${ch:-none}"
+	if [ -n "$ch" ]; then
+		printf '%s\n' "$ch" > "$HOOK"
+	elif [ "$rc" = 77 ]; then
+		# log only (owner 2026-12-20: no explanations on the installer screen); the key menu itself follows
+		log "Touch installer: no display in this recovery, using the volume-key menu."
+		echo "Touch installer: no display in this recovery, using the volume-key menu." >&2
+	fi
+	return 0
+}
+
+# Recovery /tmp survives retries. Invalidate the previous page answer before
+# any optional GUI path, including unattended installs and missing payloads.
+rm -f "$HOOK" || exit 1
+rm -rf "$D" "$LOG"
+mkdir -p "$D" || exit 1
+real=$D/update-binary-k4
+unzip -o -j "$3" "$A/update-binary-k4" -d "$D" >> "$LOG" 2>&1
+if [ ! -f "$real" ]; then
+	ui_print "This zip has no $A/update-binary-k4. No partitions were changed." "$2"
+	exit 1
+fi
+chmod 755 "$real" || exit 1
+( gui "$@" ) || log "page: failed (ignored)"
+exec "$real" "$@"

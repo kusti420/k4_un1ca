@@ -1,0 +1,4 @@
+id=a52sxq_routine_eye_comfort
+name=Restore Eye comfort shield after Routines preview
+author=kusti420
+description=Keep the display baseline and the unsaved Routines draft across editor recreation.

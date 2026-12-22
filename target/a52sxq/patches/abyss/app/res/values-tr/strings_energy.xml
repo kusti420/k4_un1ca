@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Oturumlar yükleniyor…</string>
+    <string name="zzzz_energy_title">Abyss pil kullanımı</string>
+    <string name="zzzz_energy_partial">Kısmi</string>
+    <string name="zzzz_energy_skipped">Bazı oturum verileri okunamadı.</string>
+    <string name="zzzz_energy_empty">Gösterilecek Abyss oturumu yok.</string>
+    <string name="zzzz_energy_choose">Oturum seçin</string>
+    <string name="zzzz_energy_interrupted">Oturum kesildi · Veriler eksik</string>
+    <string name="zzzz_energy_estimated">Pil düzeyine göre tahmin edildi</string>
+    <string name="zzzz_energy_measured">Şarj sayacıyla ölçüldü</string>
+    <string name="zzzz_energy_charging">Şarj süresi\u0020\u0020·\u0020\u0020%1$s. Şarj süreleri yalnızca mAh hesabından çıkarılır. Etkinlik sürelerine dahildir.</string>
+    <string name="zzzz_energy_no_discharge">Deşarj kaydedilmedi. Kısa oturumlarda tüketim, ölçüm sınırının altında kalabilir.</string>
+    <string name="zzzz_energy_share">Tahmini pil kullanımı</string>
+    <string name="zzzz_energy_screen">Ekran</string>
+    <string name="zzzz_energy_cpu">İşlemci</string>
+    <string name="zzzz_energy_mobile">Mobil ağ</string>
+    <string name="zzzz_energy_other">Diğer veya bilinmiyor</string>
+    <string name="zzzz_energy_radio_note">Şebeke tahminleri, son algılanan ağ türüne dayanır.</string>
+    <string name="zzzz_energy_no_split">Bu oturumda 4G ve 5G için ayrı veriler yok.</string>
+    <string name="zzzz_energy_audio">Ses</string>
+    <string name="zzzz_energy_standby">Bekleme ve diğer</string>
+    <string name="zzzz_energy_times">Etkinlik süreleri çakışabilir. İşlemci süresi tüm çekirdeklerin toplamıdır. Sınıflandırılamayan tüketim bekleme süresine dahildir.</string>
+    <string name="zzzz_energy_unavailable">Kullanılamıyor</string>
+    <string name="zzzzzz_energy_period">Seçilen dönem</string>
+    <string name="zzzzzz_energy_prorated">Dönem sınırlarını aşan kullanım süreye göre tahmin edilir.</string>
+    <string name="zzzzzz_energy_zdesign">Yüzde, pil kapasitesine göre tahmin edilir.</string>
+    <string name="zzzzzz_energy_zlimit">Yüzdeler bir tam şarja göre ölçeklendirildi.</string>
+    <string name="zzzzzz_energy_zmixed">Şarj sayacı ve pil düzeyi birlikte kullanıldı.</string>
+    <string name="zzzzzz_energy_zpartial">Bazı ölçümler eksik. Yalnızca kaydedilen tüketim gösterilir.</string>
+</resources>

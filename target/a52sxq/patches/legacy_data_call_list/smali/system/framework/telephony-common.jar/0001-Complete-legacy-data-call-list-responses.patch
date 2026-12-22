@@ -1,0 +1,141 @@
+diff --git a/smali/com/android/internal/telephony/RadioResponse.smali b/smali/com/android/internal/telephony/RadioResponse.smali
+--- a/smali/com/android/internal/telephony/RadioResponse.smali
++++ b/smali/com/android/internal/telephony/RadioResponse.smali
+@@ -3050,35 +3050,134 @@
+             "Landroid/hardware/radio/V1_6/Call;",
+             ">;)V"
+         }
+     .end annotation
+ 
+     invoke-direct {p0, p1, p2}, Lcom/android/internal/telephony/RadioResponse;->responseCurrentCalls_1_6(Landroid/hardware/radio/V1_6/RadioResponseInfo;Ljava/util/ArrayList;)V
+ 
+     return-void
+ .end method
+ 
+ .method public blacklist getDataCallListResponse(Landroid/hardware/radio/V1_0/RadioResponseInfo;Ljava/util/ArrayList;)V
+-    .locals 0
++    .locals 4
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "(",
+             "Landroid/hardware/radio/V1_0/RadioResponseInfo;",
+             "Ljava/util/ArrayList<",
+             "Landroid/hardware/radio/V1_0/SetupDataCallResult;",
+             ">;)V"
+         }
+     .end annotation
+ 
+-    invoke-direct {p0, p1}, Lcom/android/internal/telephony/RadioResponse;->responseNotSupported(Landroid/hardware/radio/V1_0/RadioResponseInfo;)V
+-
++    iget-object v0, p0, Lcom/android/internal/telephony/RadioResponse;->mRil:Lcom/android/internal/telephony/RIL;
++
++    invoke-virtual {v0, p1}, Lcom/android/internal/telephony/RIL;->processResponse(Landroid/hardware/radio/V1_0/RadioResponseInfo;)Lcom/android/internal/telephony/RILRequest;
++
++    move-result-object v1
++
++    if-eqz v1, :return
++
++    const/4 v2, 0x0
++
++    iget v3, p1, Landroid/hardware/radio/V1_0/RadioResponseInfo;->error:I
++
++    if-nez v3, :complete
++
++    invoke-static {p2}, Lcom/android/internal/telephony/RadioResponse;->convertLegacyDataCalls(Ljava/util/ArrayList;)Ljava/util/ArrayList;
++
++    move-result-object v2
++
++    if-nez v2, :deliver
++
++    # Never publish a partial snapshot as successful. INVALID_RESPONSE = 66.
++    const/16 v3, 0x42
++
++    iput v3, p1, Landroid/hardware/radio/V1_0/RadioResponseInfo;->error:I
++
++    goto :complete
++
++    :deliver
++    iget-object v3, v1, Lcom/android/internal/telephony/RILRequest;->mResult:Landroid/os/Message;
++
++    invoke-static {v3, v2}, Lcom/android/internal/telephony/RadioResponse;->sendMessageResponse(Landroid/os/Message;Ljava/lang/Object;)V
++
++    :complete
++    invoke-virtual {v0, v1, p1, v2}, Lcom/android/internal/telephony/RIL;->processResponseDone(Lcom/android/internal/telephony/RILRequest;Landroid/hardware/radio/V1_0/RadioResponseInfo;Ljava/lang/Object;)V
++
++    :return
+     return-void
++
++.end method
++
++.method private static convertLegacyDataCalls(Ljava/util/ArrayList;)Ljava/util/ArrayList;
++    .locals 4
++
++    if-eqz p0, :invalid_response
++
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
++
++    move-result-object p0
++
++    :next_call
++    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :deliver
++
++    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    # Bad link prefixes can throw before a response object is returned.
++    :try_convert
++    invoke-static {v1}, Lcom/android/internal/telephony/RILUtils;->convertDataCallResultToMultiMtu(Ljava/lang/Object;)Landroid/telephony/data/DataCallResponse;
++
++    move-result-object v1
++
++    :end_convert
++    .catch Ljava/lang/IllegalArgumentException; {:try_convert .. :end_convert} :bad_prefix
++
++    if-eqz v1, :invalid_response
++
++    # Samsung also returns null LinkAddress entries on unparseable input.
++    invoke-virtual {v1}, Landroid/telephony/data/DataCallResponse;->getAddresses()Ljava/util/List;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    invoke-static {v2, v3}, Ljava/util/Collections;->frequency(Ljava/util/Collection;Ljava/lang/Object;)I
++
++    move-result v2
++
++    if-nez v2, :invalid_response
++
++    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    goto :next_call
++
++    :deliver
++    return-object v0
++
++    :bad_prefix
++    move-exception v1
++
++    :invalid_response
++    const/4 v0, 0x0
++
++    return-object v0
+ .end method
+ 
+ .method public blacklist getDataCallListResponse_1_4(Landroid/hardware/radio/V1_0/RadioResponseInfo;Ljava/util/ArrayList;)V
+     .locals 0
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "(",
+             "Landroid/hardware/radio/V1_0/RadioResponseInfo;",
+             "Ljava/util/ArrayList<",
+             "Landroid/hardware/radio/V1_4/SetupDataCallResult;",

@@ -1,0 +1,16 @@
+Keybox health helper for the One UI port. Build output of IchthysOS (~/git/android, lunch a52sxq), copied unchanged:
+
+  system_ext/bin/kbhealth   <- out/target/product/a52sxq/system/system_ext/bin/k4-kbhealth
+                               source device/samsung/sm7325-common/k4/kbhealth (rust_binary k4-kbhealth)
+                               (installed here as "kbhealth": the service and SELinux names follow the ROM's stock-style
+                               naming; the property names and /data/misc/k4 are compiled into the binary)
+
+Copied 2026-11-22 from the build of device/samsung/sm7325-common @ bb61a51 + the uncommitted k4/kbhealth tree
+(kbhealth_fix.patch applied: rustutils::android::system_properties, clippy, TEESimulator config.json targets). Stripped binary
+(out/target/product/.../system/system_ext/bin, not symbols/), NEEDED libc.so only.
+
+Refresh: rebuild in ~/git/android, then from this directory
+  cp "$(find ~/git/android/out/target/product/a52sxq -name k4-kbhealth -type f -path '*/bin/*' | head -n 1)" system_ext/bin/kbhealth
+  chmod 755 system_ext/bin/kbhealth
+  find . -type f ! -name SHA256SUMS ! -name PROVENANCE.txt | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+and replace the NOT YET COPIED paragraph with the build date and the ~/git/android commit.

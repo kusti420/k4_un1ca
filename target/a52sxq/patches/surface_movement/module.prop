@@ -1,0 +1,4 @@
+id=a52sxq_surface_movement
+name=Galaxy A52s 5G: defer position-only SurfaceView summaries
+author=kusti420
+description=Skip formatting the Changes summary on attached position-only movement unless SurfaceView DEBUG is enabled. Preserve lifecycle logs and all transactions.

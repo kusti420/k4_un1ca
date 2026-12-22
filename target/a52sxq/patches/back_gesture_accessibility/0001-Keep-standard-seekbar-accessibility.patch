@@ -1,0 +1,24 @@
+--- a/smali_classes3/com/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference.smali
++++ b/smali_classes3/com/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference.smali
+@@ -137,21 +137,6 @@
+ 
+     check-cast p1, Landroid/widget/TextView;
+ 
+-    iget-object p1, p0, Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference;->mAccessibilityDelegate:Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference$1;
+-
+-    if-nez p1, :cond_1
+-
+-    new-instance p1, Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference$1;
+-
+-    invoke-direct {p1, p0}, Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference$1;-><init>(Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference;)V
+-
+-    iput-object p1, p0, Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference;->mAccessibilityDelegate:Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference$1;
+-
+-    iget-object v0, p0, Lcom/samsung/android/settings/navigationbar/NavigationBarBackGesturePreference;->mSensitivitySeekBar:Landroid/widget/SeekBar;
+-
+-    invoke-virtual {v0, p1}, Landroid/widget/SeekBar;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
+-
+-    :cond_1
+     invoke-virtual {p0}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
+ 
+     move-result-object p1

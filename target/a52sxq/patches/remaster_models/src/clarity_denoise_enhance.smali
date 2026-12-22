@@ -1,12 +1,12 @@
 .method public enhance([B[BIII)Z
     .locals 10
 
-    # k4_remaster_dn: Denoise (DENOISE enhancer) for SM7325. Stock: AI_CLARITY_2X on the full picture (12 MP in ->
+    # sec_ext_remaster_dn: Denoise (DENOISE enhancer) for SM7325. Stock: AI_CLARITY_2X on the full picture (12 MP in ->
     # 6936x9248 float buffers, 88 GPU tiles x 1.5 s) then a 2x downscale; on the A52s that is >140 s and lmkd kills
     # the service at ~2 GB. Here: if w*h > cap, downscale by f = min(0.5, sqrt(cap / (w*h))) (INTER_AREA), run the
     # same clarity model as a true 2x (runClarityEnhancer scale 2, the VSWClarity2xEnhancer call), and resize the
     # result to w x h (INTER_CUBIC; a plain copy when f is exactly 0.5).
-    # cap = persist.sys.k4.remaster_dn_kpx * 1000 pixels (default 4000 = 4.0 MP); 0 = stock full-size path,
+    # cap = persist.sys.remaster_dn_kpx * 1000 pixels (default 4000 = 4.0 MP); 0 = stock full-size path,
     # negative = no AI denoise (output = input, HDR still runs).
     sget-object v0, Lcom/samsung/android/photoremaster/engine/enhancer/VSWClarity2xDownscaledTo1xEnhancer;->TAG:Ljava/lang/String;
 
@@ -18,25 +18,25 @@
 
     const v2, 0x3d0900
 
-    const-string v1, "persist.sys.k4.remaster_dn_kpx"
+    const-string v1, "persist.sys.remaster_dn_kpx"
 
     invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    :try_start_k4
+    :try_start_sec_ext
     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v1
 
     mul-int/lit16 v2, v1, 0x3e8
-    :try_end_k4
-    .catch Ljava/lang/RuntimeException; {:try_start_k4 .. :try_end_k4} :k4_cap_set
+    :try_end_sec_ext
+    .catch Ljava/lang/RuntimeException; {:try_start_sec_ext .. :try_end_sec_ext} :sec_ext_cap_set
 
-    :k4_cap_set
-    if-eqz v2, :k4_stock
+    :sec_ext_cap_set
+    if-eqz v2, :sec_ext_stock
 
-    if-gez v2, :k4_check_size
+    if-gez v2, :sec_ext_check_size
 
     # cap < 0: no AI denoise
     array-length v1, p1
@@ -45,7 +45,7 @@
 
     invoke-static {p1, v3, p2, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    const-string v1, "k4: AI denoise skipped (persist.sys.k4.remaster_dn_kpx < 0)"
+    const-string v1, "AI denoise skipped (persist.sys.remaster_dn_kpx < 0)"
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -53,10 +53,10 @@
 
     return v1
 
-    :k4_check_size
+    :sec_ext_check_size
     mul-int v3, p3, p4
 
-    if-le v3, v2, :k4_stock
+    if-le v3, v2, :sec_ext_stock
 
     # f = min(0.5, sqrt(cap / pixels)) in v4/v5
     int-to-double v4, v2
@@ -94,9 +94,9 @@
 
     const/16 v0, 0x40
 
-    if-lt v7, v0, :k4_stock
+    if-lt v7, v0, :sec_ext_stock
 
-    if-lt v8, v0, :k4_stock
+    if-lt v8, v0, :sec_ext_stock
 
     # v9 = small = new byte[w2 * h2 * 3]; resize3ch(in, small, w, h, w2, h2, INTER_AREA)
     mul-int v0, v7, v8
@@ -134,7 +134,7 @@
 
     move-result v9
 
-    if-eqz v9, :k4_split_done
+    if-eqz v9, :sec_ext_split_done
 
     # resize3ch(big, out, 2 w2, 2 h2, w, h, INTER_CUBIC)
     move-object v0, v6
@@ -153,12 +153,12 @@
 
     invoke-static/range {v0 .. v6}, Lcom/samsung/android/photoremaster/JNI;->resize3ch([B[BIIIII)V
 
-    :k4_split_done
+    :sec_ext_split_done
     sget-object v0, Lcom/samsung/android/photoremaster/engine/enhancer/VSWClarity2xDownscaledTo1xEnhancer;->TAG:Ljava/lang/String;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "k4: denoise "
+    const-string v2, "denoise "
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -196,7 +196,7 @@
 
     return v9
 
-    :k4_stock
+    :sec_ext_stock
     sget-object v0, Lcom/samsung/android/photoremaster/engine/enhancer/VSWClarity2xDownscaledTo1xEnhancer;->TAG:Ljava/lang/String;
 
     invoke-static {p1, p2, p3, p4}, Lcom/samsung/android/photoremaster/engine/nativeInterface/VSWEngineNativeInterface;->runClarity2xEnhancerDownscaledTo1x([B[BII)Z

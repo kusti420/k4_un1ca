@@ -1,0 +1,42 @@
+--- a/smali/com/samsung/android/photoremaster/RemasterDirector.smali
++++ b/smali/com/samsung/android/photoremaster/RemasterDirector.smali
+@@ -6074,8 +6074,23 @@
+     iget-object v2, p0, Lcom/samsung/android/photoremaster/RemasterDirector;->mEstimatorsMap:Ljava/util/Map;
+
+     sget-object v3, Lcom/samsung/android/photoremaster/estimator/EstimatorTypeSingle;->MOIRE:Lcom/samsung/android/photoremaster/estimator/EstimatorTypeSingle;
++    invoke-static {}, Lvizinsight/atl/artifactdetector/ArtifactDetectorWrapper;->isArtifactDetectorAvailable()Z
++    move-result v4
++    if-nez v4, :gal_moire_original
++    new-instance v4, Lcom/samsung/android/photoremaster/sdk/estimator_v2/EstimatorAdapter;
+
++    new-instance v2, Lcom/samsung/android/photoremaster/engine/estimator/VSWMoireEstimator;
++
++    invoke-direct {v2}, Lcom/samsung/android/photoremaster/engine/estimator/VSWMoireEstimator;-><init>()V
++
++    invoke-direct {v4, v2}, Lcom/samsung/android/photoremaster/sdk/estimator_v2/EstimatorAdapter;-><init>(Lcom/samsung/android/photoremaster/sdk/estimator/IEstimator;)V
++
++    iget-object v2, p0, Lcom/samsung/android/photoremaster/RemasterDirector;->mEstimatorsMap:Ljava/util/Map;
++    invoke-interface {v2, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    goto :gal_moire_done
++    :gal_moire_original
+     invoke-interface {v2, v3, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    :gal_moire_done
+
+     iget-object v2, p0, Lcom/samsung/android/photoremaster/RemasterDirector;->mEstimatorsMap:Ljava/util/Map;
+
+--- a/smali/com/samsung/android/photoremaster/analyzer/AnalyzerUtil.smali
++++ b/smali/com/samsung/android/photoremaster/analyzer/AnalyzerUtil.smali
+@@ -626,8 +626,13 @@
+     :cond_6
+     if-eqz v0, :cond_7
+
+     if-eqz v4, :cond_7
++
++    # Keep ordinary Remaster alongside the standalone moire detector.
++    invoke-static {}, Lvizinsight/atl/artifactdetector/ArtifactDetectorWrapper;->isArtifactDetectorAvailable()Z
++    move-result v4
++    if-eqz v4, :cond_7
+
+     invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+     move-result-object v0

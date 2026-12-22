@@ -9,7 +9,7 @@ p = sys.argv[1]
 s = open(p).read()
 old = "on charger\n    class_start charger\n"
 assert s.count(old) == 1, "on charger stanza: %d" % s.count(old)
-s = s.replace(old, "on charger\n    # k4: stock A52s runs only class sec-charger (Samsung lpm) in power-off charging\n")
+s = s.replace(old, "on charger\n    # stock A52s runs only class sec-charger (Samsung lpm) in power-off charging\n")
 open(p, "w").write(s)
 PYEOF
 fi

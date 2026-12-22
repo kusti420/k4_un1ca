@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">جارٍ تشغيل Abyss</string>
+    <string name="countdown_in">%1$d ث</string>
+    <string name="countdown_cancel_hint">للإلغاء، المس الشاشة أو اضغط على أي مفتاح.</string>
+    <string name="countdown_note">سيتوقف Android. للعودة، اختر «Back to Android» من شاشة Abyss الرئيسية.</string>
+    <string name="countdown_cancel">إلغاء</string>
+    <string name="countdown_close">إغلاق</string>
+    <string name="countdown_a11y">جارٍ تشغيل Abyss. عدد الثواني المتبقية: %1$d. للإلغاء، المس الشاشة أو اضغط على أي مفتاح.</string>
+</resources>

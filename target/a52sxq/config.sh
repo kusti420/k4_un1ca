@@ -55,6 +55,6 @@ TARGET_BOOT_SEANDROID_MAGIC=false
 # false: our own build of the loader reads both BPF map-def layouts and loads /system/etc/bpf/a52_netd.o (the maps of
 # every known 26Q3-era Play train) or a52_netd.<versionCode>.o (one per newer train, 373041100 first; tethering_trains
 # guards all of them at build time), so trains apply. A train nobody has seen still needs its objects in
-# tethering_trains/known/, tethering/regen.py --train-progs + a rebuild; until then k4-tethering-gate makes apexd revert it
-# in one reboot (k4-mainline-diag says why).
+# tethering_trains/known/, tethering/regen.py --train-progs + a rebuild; until then tethering_gate makes apexd revert it
+# in one reboot (mainline_diag says why).
 TARGET_TETHERING_RESIGN_APEX=false

@@ -1,0 +1,11 @@
+# Reason of the last reset (target/a52sxq/patches/reset_reason): once per boot, read-only, after the persistent
+# properties are loaded (it extends persist.sys.k4.reset_history). Sets sys.k4.reset_reason/_raw/_unexpected.
+service k4_reset_reason /system/bin/sh /system/bin/k4_reset_reason --boot
+    user root
+    group root
+    seclabel u:r:k4_reset_reason:s0
+    oneshot
+    disabled
+
+on property:ro.persistent_properties.ready=true
+    start k4_reset_reason

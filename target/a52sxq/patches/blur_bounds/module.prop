@@ -1,0 +1,4 @@
+id=a52sxq_blur_bounds
+name=Galaxy A52s 5G: pass canvas blur bounds directly
+author=kusti420
+description=Avoid the temporary clipping rectangle on each canvas blur draw. Keep the existing offset calculation and shader sizing.

@@ -8,6 +8,24 @@ SET_PROP "system" "pm.dexopt.boot-after-ota" "speed-profile"
 SET_PROP "system" "pm.dexopt.first-boot" "speed-profile"
 SET_PROP "system" "pm.dexopt.post-boot" "verify"
 
+# dex2oat CPU budget once the phone is in use. Neither the source nor the target sets any dalvik.vm.*dex2oat-threads /
+# -cpu-set prop, so every dex2oat that artd starts after boot (an app install or update: pm.dexopt.install=speed-profile,
+# the Play Store/Galaxy Store update wave right after the setup wizard, GMS module dexopt, background dexopt) runs one
+# thread per core on all eight cores, the prime core included, next to the UI. Keep foreground-priority compiles on the
+# four little + two of the three big cores (cpu6 and the prime cpu7 stay free for the app on screen and RenderThread)
+# and background-priority ones (bg-dexopt job, Samsung's post-update profile utilization) on the little cores.
+# Dexopt during boot (first-boot / boot-after-ota, odrefresh) is not touched: artd uses dalvik.vm.boot-dex2oat-* for it,
+# left unset = all cores, nothing else needs them then.
+SET_PROP "system" "dalvik.vm.dex2oat-cpu-set" "0,1,2,3,4,5"
+SET_PROP "system" "dalvik.vm.dex2oat-threads" "6"
+SET_PROP "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
+SET_PROP "system" "dalvik.vm.background-dex2oat-threads" "4"
+for _P in "dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5" "dalvik.vm.dex2oat-threads=6" \
+        "dalvik.vm.background-dex2oat-cpu-set=0,1,2,3" "dalvik.vm.background-dex2oat-threads=4"; do
+    grep -q -x -F "$_P" "$WORK_DIR/system/system/build.prop" || ABORT "perf_tuning: $_P missing from /system/build.prop"
+done
+unset _P
+
 # The source enables ART's userfaultfd GC; the 5.4 kernel has no userfaultfd support, odrefresh logs
 # "Userfaultfd GC check failed ... kernel_supports_uffd: false" on every run and falls back to the CC collector.
 # Match the target (A52s stock has it off) so the runtime and odrefresh agree from the start.
@@ -27,7 +45,12 @@ SET_PROP "product" "persist.settings.large_screen_opt.enabled" "false"
 # GHz, ~2.0 GHz, for the hint and its app-start variant (APP_START_LOW_HEAT, ID 901). GPU and DDR caps are left alone.
 HYPER_CFG="$WORK_DIR/vendor/etc/hyper/config_vendor.json"
 [ -f "$HYPER_CFG" ] || ABORT "perf_tuning: /vendor/etc/hyper/config_vendor.json not found"
-python3 - "$HYPER_CFG" << 'PYEOF' || ABORT "Failed to lower the Light performance profile CPU cap"
+# kernel_6x_mode (applied before this patch) keeps a 6.x variant of the file with two DDR node paths moved; it gets
+# the same edit, and must then differ from the stock file in exactly those two lines.
+HYPER_K6X="$WORK_DIR/vendor/etc/k6x/hyper/config_vendor.json"
+[ -f "$HYPER_K6X" ] || ABORT "perf_tuning: /vendor/etc/k6x/hyper/config_vendor.json not found (kernel_6x_mode must run first)"
+for HYPER_F in "$HYPER_CFG" "$HYPER_K6X"; do
+python3 - "$HYPER_F" << 'PYEOF' || ABORT "Failed to lower the Light performance profile CPU cap in ${HYPER_F//$WORK_DIR/}"
 import re, sys
 p = sys.argv[1]; s = open(p).read()
 n = 0
@@ -42,5 +65,8 @@ if n != 2:
     sys.exit("expected 2 CPUMaxFreq 90# entries in the LOW_HEAT hints, patched %d" % n)
 open(p, "w").write(s)
 PYEOF
+done
+[ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep -c '^[<>]')" = 4 ] && [ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep '^>' | grep -c -F 'bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/')" = 2 ] || \
+    ABORT "perf_tuning: the 6.x HYPER vendor file no longer differs from the stock one in exactly the two DDR paths"
 LOG "- Light performance profile: CPU cap 2208000 -> 2035200 kHz (~2.0 GHz)"
-unset HYPER_CFG
+unset HYPER_CFG HYPER_K6X HYPER_F

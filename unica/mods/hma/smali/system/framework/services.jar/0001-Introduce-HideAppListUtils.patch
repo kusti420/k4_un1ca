@@ -82,7 +82,7 @@ index 0000000..e87876c
 +    .end packed-switch
 +.end method
 diff --git a/smali_classes2/com/android/server/pm/ComputerEngine.smali b/smali_classes2/com/android/server/pm/ComputerEngine.smali
-index acbb4c9..f357d0c 100644
+index d25da8a..99014e7 100644
 --- a/smali_classes2/com/android/server/pm/ComputerEngine.smali
 +++ b/smali_classes2/com/android/server/pm/ComputerEngine.smali
 @@ -583,6 +583,20 @@
@@ -106,7 +106,17 @@ index acbb4c9..f357d0c 100644
  .method public static resolveExternalPackageName(Lcom/android/server/pm/pkg/AndroidPackage;)Ljava/lang/String;
      .locals 1
  
-@@ -1545,6 +1559,144 @@
+@@ -768,5 +782,9 @@
+     move/from16 v5, p6
+ 
++    move/from16 v1, p4
++
++    invoke-virtual {v0, v10, v1, v5}, Lcom/android/server/pm/ComputerEngine;->filterHiddenActivities(Ljava/util/List;II)V
++
+     invoke-virtual/range {p7 .. p7}, Landroid/content/Intent;->isWebIntent()Z
+ 
+     move-result v1
+@@ -1541,6 +1555,144 @@
      return p0
  .end method
  
@@ -120,6 +130,12 @@ index acbb4c9..f357d0c 100644
 +    const/4 v1, 0x0
 +
 +    if-eqz v0, :cond_6
++
++    invoke-static {p1}, Landroid/os/Process;->isIsolated(I)Z
++
++    move-result v0
++
++    if-nez v0, :cond_6
 +
 +    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
@@ -229,12 +245,6 @@ index acbb4c9..f357d0c 100644
 +
 +    if-nez p0, :cond_6
 +
-+    invoke-static {p1}, Landroid/os/Process;->isIsolated(I)Z
-+
-+    move-result p0
-+
-+    if-nez p0, :cond_6
-+
 +    invoke-static {p1}, Landroid/os/Process;->isSdkSandboxUid(I)Z
 +
 +    move-result p0
@@ -251,67 +261,7 @@ index acbb4c9..f357d0c 100644
  .method public final canPackageQuery(Ljava/lang/String;[Ljava/lang/String;I)[Z
      .locals 10
  
-@@ -12380,6 +12532,29 @@
- 
-     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
- 
-+    move-result v0
-+
-+    invoke-virtual {p0, v0, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :hma_get_app_visible
-+
-+    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
-+
-+    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :hma_get_app_visible
-+
-+    const/4 v0, 0x0
-+
-+    return-object v0
-+
-+    :hma_get_app_visible
-+    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-+
-     move-result v1
- 
-     move-object v0, p0
-@@ -16649,6 +16824,29 @@
- .method public final getPackageInfo(Ljava/lang/String;JI)Landroid/content/pm/PackageInfo;
-     .locals 8
- 
-+    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-+
-+    move-result v0
-+
-+    invoke-virtual {p0, v0, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :hma_get_pkg_visible
-+
-+    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
-+
-+    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :hma_get_pkg_visible
-+
-+    const/4 v0, 0x0
-+
-+    return-object v0
-+
-+    :hma_get_pkg_visible
-     const-wide/16 v4, -0x1
- 
-     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-@@ -21103,6 +21301,88 @@
+@@ -21351,6 +21503,88 @@
      return p0
  .end method
  
@@ -400,7 +350,7 @@ index acbb4c9..f357d0c 100644
  .method public final isComponentVisibleToInstantApp(ILandroid/content/ComponentName;)Z
      .locals 6
  
-@@ -27627,6 +27907,82 @@
+@@ -27879,6 +28115,82 @@
      return-void
  .end method
  
@@ -422,7 +372,7 @@ index acbb4c9..f357d0c 100644
 +    return-object p3
 +
 +    :cond_0
-+    invoke-static {p2}, Lio/mesalabs/unica/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
++    invoke-static {p2}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
 +
 +    move-result-object p0
 +
@@ -461,7 +411,7 @@ index acbb4c9..f357d0c 100644
 +    return-object p0
 +
 +    :cond_0
-+    invoke-static {p2}, Lio/mesalabs/unica/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
++    invoke-static {p2}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/Context;)Ljava/util/Set;
 +
 +    move-result-object p0
 +
@@ -483,7 +433,7 @@ index acbb4c9..f357d0c 100644
  .method public resolveComponentName()Landroid/content/ComponentName;
      .locals 0
  
-@@ -28289,6 +28645,17 @@
+@@ -28538,6 +28850,17 @@
  .method public final shouldFilterApplication(Lcom/android/server/pm/pkg/PackageStateInternal;ILandroid/content/ComponentName;IIZZ)Z
      .locals 8
  
@@ -501,12 +451,12 @@ index acbb4c9..f357d0c 100644
      invoke-static {p2}, Landroid/os/Process;->isSdkSandboxUid(I)Z
  
      move-result v0
-@@ -28567,6 +28934,82 @@
+@@ -28814,6 +29137,132 @@
      return v0
  .end method
  
 +.method public final shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z
-+    .locals 2
++    .locals 3
 +
 +    invoke-static {}, Lcom/android/server/pm/ComputerEngine;->isBootCompleted()Z
 +
@@ -533,6 +483,8 @@ index acbb4c9..f357d0c 100644
 +    return v1
 +
 +    :cond_2
++    move v2, p2
++
 +    invoke-virtual {p0, p2, p1}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(ILjava/lang/String;)Z
 +
 +    move-result v0
@@ -547,18 +499,12 @@ index acbb4c9..f357d0c 100644
 +
 +    invoke-virtual {p0, p2, p3}, Lcom/android/server/pm/ComputerEngine;->isCallerHome(II)Z
 +
-+    move-result p2
++    move-result v0
 +
-+    if-eqz p2, :cond_3
-+
-+    goto :goto_0
++    if-nez v0, :cond_4
 +
 +    :cond_3
-+    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-+
-+    move-result p2
-+
-+    invoke-virtual {p0, p2, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
++    invoke-virtual {p0, v2, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
 +
 +    move-result p2
 +
@@ -566,7 +512,7 @@ index acbb4c9..f357d0c 100644
 +
 +    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    invoke-static {p0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {p0, p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result p0
 +
@@ -581,14 +527,68 @@ index acbb4c9..f357d0c 100644
 +    return v1
 +.end method
 +
++.method public final filterHiddenActivities(Ljava/util/List;II)V
++    .locals 5
++
++    if-nez p1, :cond_0
++
++    return-void
++
++    :cond_0
++    invoke-interface {p1}, Ljava/util/List;->size()I
++
++    move-result v1
++
++    add-int/lit8 v1, v1, -0x1
++
++    :goto_0
++    if-ltz v1, :cond_2
++
++    invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/content/pm/ResolveInfo;
++
++    iget-object v3, v2, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
++
++    if-eqz v3, :cond_1
++
++    iget-object v3, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
++
++    const/16 v4, 0x3e8
++
++    invoke-virtual {p0, v4, v3}, Lcom/android/server/pm/ComputerEngine;->getPackageStateInternal(ILjava/lang/String;)Lcom/android/server/pm/PackageSetting;
++
++    move-result-object v3
++
++    if-eqz v3, :cond_1
++
++    invoke-virtual {p0, v3, p2, p3}, Lcom/android/server/pm/ComputerEngine;->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_1
++
++    invoke-interface {p1, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
++
++    :cond_1
++    add-int/lit8 v1, v1, -0x1
++
++    goto :goto_0
++
++    :cond_2
++    return-void
++.end method
++
  .method public final shouldFilterApplicationIncludingUninstalled(Lcom/android/server/pm/SharedUserSetting;II)Z
      .locals 2
  
 diff --git a/smali_classes2/com/android/server/wm/ActivityStarter.smali b/smali_classes2/com/android/server/wm/ActivityStarter.smali
-index ca6069c..a75d4d2 100644
+index fbf68f5..d24ba57 100644
 --- a/smali_classes2/com/android/server/wm/ActivityStarter.smali
 +++ b/smali_classes2/com/android/server/wm/ActivityStarter.smali
-@@ -829,6 +829,226 @@
+@@ -824,6 +824,226 @@
      return p0
  .end method
  
@@ -815,16 +815,18 @@ index ca6069c..a75d4d2 100644
  .method public final canMoveTaskToBottomTask(ILcom/android/server/wm/Task;)Z
      .locals 2
  
-@@ -6087,8 +6307,29 @@
+@@ -6645,8 +6865,31 @@
      :goto_11
      if-nez v0, :cond_25
-
+ 
 -    if-nez v28, :cond_25
 +    move-object/from16 v7, v28
 +
 +    if-eqz v7, :hma_activity_missing
 +
-+    invoke-virtual {v3, v13, v7}, Lcom/android/server/wm/ActivityStarter;->canHideApp(ILandroid/content/pm/ActivityInfo;)Z
++    move/from16 v0, v20
++
++    invoke-virtual {v3, v0, v7}, Lcom/android/server/wm/ActivityStarter;->canHideApp(ILandroid/content/pm/ActivityInfo;)Z
 +
 +    move-result v0
 +
@@ -836,7 +838,7 @@ index ca6069c..a75d4d2 100644
 +
 +    iget-object v6, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 +
-+    invoke-static {v0, v6}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
++    invoke-static {v0, v6}, Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v0
 +
@@ -846,5 +848,3 @@ index ca6069c..a75d4d2 100644
      sget-object v0, Lcom/android/server/pm/PackageArchiver;->OPACITY_LAYER_FILTER:Landroid/graphics/PorterDuffColorFilter;
  
      iget-object v0, v3, Lcom/android/server/wm/ActivityStarter;->mService:Lcom/android/server/wm/ActivityTaskManagerService;
--- 
-2.51.2

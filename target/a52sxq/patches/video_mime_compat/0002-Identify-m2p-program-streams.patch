@@ -1,0 +1,13 @@
+Subject: [PATCH] Identify .m2p as an MPEG program stream when otherwise unmapped
+
+diff --git a/unknown/res/vendor.mime.types b/unknown/res/vendor.mime.types
+--- a/unknown/res/vendor.mime.types
++++ b/unknown/res/vendor.mime.types
+@@ -6,6 +6,7 @@
+ ?audio/dsd ?dsd
+ ?audio/evrc ?evc
+ ?video/mp2ts ?tp ?trp
++?video/mp2p ?m2p
+ ?audio/mp3 ?mp3
+ ?audio/mpeg3 ?mp3
+ ?application/vnd.oma.drm.content ?dm ?dcf

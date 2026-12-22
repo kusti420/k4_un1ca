@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FotaAgent layout/nonab_please_wait_layout.xml: shown between "Install" and the reboot into recovery. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/progress_circle_dialog_padding"
+    android:paddingTop="@dimen/progress_circle_dialog_padding"
+    android:paddingBottom="@dimen/spacing_vertical_huge">
+
+    <ProgressBar
+        android:id="@+id/progress_circle"
+        android:layout_width="@dimen/progress_circle_dialog_circle_size"
+        android:layout_height="@dimen/progress_circle_dialog_circle_size"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="@dimen/progress_circle_dialog_circle_marginend"
+        android:indeterminate="true" />
+
+    <TextView
+        android:id="@+id/progress_content"
+        style="@style/Widget.TextView.ProgressCircleDialog"
+        android:text="@string/STR_COMMON_PLZ_WAIT_SEVERAL_MINUTES" />
+</LinearLayout>

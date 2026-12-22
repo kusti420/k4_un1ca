@@ -1,0 +1,4 @@
+id=a52sxq_battery_charging_read
+name=Read the published charging flag without the statistics monitor
+author=K4_UN1CA
+description=Read the published charging flag without the statistics monitor.

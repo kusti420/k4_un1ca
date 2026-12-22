@@ -62,7 +62,7 @@ s = s[:start] + body + s[end:]
 # 2. startChildZygote: reset the socket in the IOException handler.
 start, end = method(".method public blacklist startChildZygote(")
 body = s[start:end]
-if ":unica_nz_reset_done" in body:
+if ":sec_ext_nz_reset_done" in body:
     done.append("child zygote reset")
 else:
     m = re.search(r"\n    :catch_0\n    move-exception v0\n", body)
@@ -71,22 +71,22 @@ else:
     assert not re.search(r"\n    \S+ p0,|move-result(-object)? p0\n", body), "startChildZygote writes p0"
     reset = ("\n    move-object/from16 v2, p0\n\n"
              "    iget-object v1, v2, " + SOCK + "\n\n"
-             "    if-eqz v1, :unica_nz_reset_done\n\n"
-             "    :try_start_unica_nz\n"
+             "    if-eqz v1, :sec_ext_nz_reset_done\n\n"
+             "    :try_start_sec_ext_nz\n"
              "    invoke-virtual {v1}, Landroid/net/LocalSocket;->close()V\n"
-             "    :try_end_unica_nz\n"
-             "    .catch Ljava/io/IOException; {:try_start_unica_nz .. :try_end_unica_nz} :unica_nz_close_failed\n\n"
-             "    :unica_nz_close_failed\n"
+             "    :try_end_sec_ext_nz\n"
+             "    .catch Ljava/io/IOException; {:try_start_sec_ext_nz .. :try_end_sec_ext_nz} :sec_ext_nz_close_failed\n\n"
+             "    :sec_ext_nz_close_failed\n"
              "    const/4 v1, 0x0\n\n"
              "    iput-object v1, v2, " + SOCK + "\n\n"
-             "    :unica_nz_reset_done\n")
+             "    :sec_ext_nz_reset_done\n")
     body = body[:m.end()] + reset + body[m.end():]
 s = s[:start] + body + s[end:]
 
 # 3. start(): same reset for the ordinary native process spawn.
 start, end = method(".method public final blacklist start(Ljava/lang/String;Ljava/lang/String;II[IIIILjava/lang/String;")
 body = s[start:end]
-if ":unica_nz_start_catch" in body:
+if ":sec_ext_nz_start_catch" in body:
     done.append("start reset")
 else:
     assert re.search(r"\n    \.locals 12\n", body), "start locals"
@@ -105,15 +105,15 @@ else:
     tail = "    const/4 p0, 0x0\n\n    return-object p0\n"
     assert body.endswith(tail), "start tail"
     body = body.replace(head, "    move-object p1, p0\n\n" + head)
-    body = body.replace(c0, c0.replace(":catch_0", ":unica_nz_start_catch"))
+    body = body.replace(c0, c0.replace(":catch_0", ":sec_ext_nz_start_catch"))
     body = body.replace(log, log.replace("    move-exception v0\n",
-                                         "    move-exception v0\n\n    :unica_nz_start_log\n"))
-    body += ("\n    :unica_nz_start_catch\n    move-exception v0\n\n"
+                                         "    move-exception v0\n\n    :sec_ext_nz_start_log\n"))
+    body += ("\n    :sec_ext_nz_start_catch\n    move-exception v0\n\n"
              "    iget-object v1, p1, " + SOCK + "\n\n"
              "    invoke-static {v1}, " + CLOSEQ + "\n\n"
              "    const/4 v1, 0x0\n\n"
              "    iput-object v1, p1, " + SOCK + "\n\n"
-             "    goto :unica_nz_start_log\n")
+             "    goto :sec_ext_nz_start_log\n")
 s = s[:start] + body + s[end:]
 
 if len(done) == 4:

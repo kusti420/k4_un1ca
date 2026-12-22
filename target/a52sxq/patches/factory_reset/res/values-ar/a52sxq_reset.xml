@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">ما بيئة الاسترداد المثبّتة؟</string>
+    <string name="k4_reset_unknown">لست متأكدًا</string>
+    <string name="k4_reset_stop">توقفت عملية إعادة الضبط. تحقّق من بيئة الاسترداد واقرأ التعليمات أعلاه.</string>
+    <string name="k4_reset_help">لا يمكن إعادة ضبط هذا الهاتف من الإعدادات إلا باستخدام بيئة الاسترداد من Samsung أو K4. إذا لم تكن متأكدًا، فألغِ العملية. احفظ نسخة احتياطية من ملفاتك خارج الهاتف وتحقّق من كلمة مرور حسابك على Google. لمحو التطبيقات والإعدادات والملفات في وحدة التخزين الداخلية نهائيًا، افتح بيئة الاسترداد يدويًا.</string>
+    <string name="k4_reset_twrp">في &#x2066;TWRP&#x2069;، اختر &#x2066;Wipe → Format Data&#x2069; ثم اكتب &#x2066;yes&#x2069; وأكّد العملية. يحتفظ خيار &#x2066;Swipe to Factory Reset&#x2069; بالملفات في وحدة التخزين الداخلية.</string>
+    <string name="k4_reset_fox">في &#x2066;OrangeFox&#x2069;، اختر &#x2066;Menu → Manage Partitions → Data → Format Data&#x2069; ثم اكتب &#x2066;yes&#x2069; وأكّد العملية. أعد تشغيل الهاتف في وضع &#x2066;OrangeFox&#x2069;.</string>
+</resources>

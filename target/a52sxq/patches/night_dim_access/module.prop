@@ -1,0 +1,4 @@
+id=a52sxq_night_dim_access
+name=Galaxy A52s 5G: Eye comfort shield night dim works
+author=kusti420
+description=One UI 9 (S948B framework) writes /sys/class/lcd/panel/night_dim for Eye comfort shield's extra dim at night. The S948B vendor rc gives the node to system; the A52s vendor rc (from a One UI without night dim) never does, so the node stays root:root 0664 and system_server's write fails with EACCES (EyeComfortSolutionService.updateNightDimSettings, seen on 9.3.235). This rc does the same chown/chmod as the S948B rc. On a kernel without the node, init only logs a missing path.

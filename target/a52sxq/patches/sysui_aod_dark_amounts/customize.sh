@@ -21,7 +21,10 @@ f = glob.glob(A + "/smali*/com/android/systemui/facewidget/plugin/FaceWidgetCont
 assert len(f) == 1, f
 f = f[0]
 s = open(f).read()
+R = "Ljava/util/concurrent/atomic/AtomicReference;"
+cache = C + "->mNoDarkAmounts:" + R
 if MARK in s:
+    assert s.count(cache) == 2, "stale dark amount patch, decode a clean SystemUI"
     print("  - setDarkAmounts already patched")
     sys.exit(0)
 
@@ -35,45 +38,65 @@ assert body.count(".catchall ") == 1 and body.count("iget-object") == 2, "try/ca
 assert "->mPluginKeyguardStatusView:" + P in body, "plugin field"
 
 new = """.method public final setDarkAmounts(FF)V
-    .locals 2
+    .locals 3
 
     %(MARK)s: skip the AbstractMethodError for plugins without setDarkAmounts(FF)
+    iget-object v2, p0, %(cache)s
+
+    if-eqz v2, :sec_ext_ret
+
     iget-object v0, p0, %(C)s->mPluginKeyguardStatusView:%(P)s
 
-    if-eqz v0, :k4_ret
+    if-eqz v0, :sec_ext_ret
 
-    iget-object v1, p0, %(C)s->k4NoDarkAmounts:%(P)s
+    invoke-virtual {v2}, %(R)s->get()Ljava/lang/Object;
 
-    if-eq v1, v0, :k4_single
+    move-result-object v1
 
-    :try_start_k4
+    if-eq v1, v0, :sec_ext_single
+
+    :try_start_sec_ext
     invoke-interface {v0, p1, p2}, %(P)s->setDarkAmounts(FF)V
-    :try_end_k4
-    .catchall {:try_start_k4 .. :try_end_k4} :catchall_k4
+    :try_end_sec_ext
+    .catchall {:try_start_sec_ext .. :try_end_sec_ext} :catchall_sec_ext
 
     return-void
 
-    :catchall_k4
+    :catchall_sec_ext
     move-exception v1
 
     instance-of v1, v1, Ljava/lang/IncompatibleClassChangeError;
 
-    if-eqz v1, :k4_single
+    if-eqz v1, :sec_ext_single
 
-    iput-object v0, p0, %(C)s->k4NoDarkAmounts:%(P)s
+    invoke-virtual {v2, v0}, %(R)s->set(Ljava/lang/Object;)V
 
-    :k4_single
+    :sec_ext_single
     invoke-interface {v0, p2}, %(P)s->setDarkAmount(F)V
 
-    :k4_ret
+    :sec_ext_ret
     return-void
 .end method
-""" % {"MARK": MARK, "C": C, "P": P}
+""" % {"MARK": MARK, "C": C, "P": P, "cache": cache, "R": R}
 s = s[:m.start()] + new + s[m.end():]
 
 anchor = ".field public mPluginKeyguardStatusView:" + P + "\n"
 assert s.count(anchor) == 1, "field anchor"
-s = s.replace(anchor, anchor + "\n.field public k4NoDarkAmounts:" + P + "\n", 1)
+s = s.replace(anchor, anchor + "\n.field private volatile mNoDarkAmounts:" + R + "\n", 1)
+
+# Publish a fresh empty cache after every plugin write, including detach.
+# Frames capture the holder before reading the plugin. A late failure can
+# only update the captured holder, never a later attachment's cache.
+write = "    iput-object p1, p0, " + C + "->mPluginKeyguardStatusView:" + P
+start = ".method public final initPlugin(" + P + "Landroid/view/View;Ljava/util/List;)V\n    .locals 6\n\n"
+assert s.count(start + write) == 1, "initPlugin entry"
+s = s.replace(start + write, start + f"""    new-instance v0, {R}
+
+    invoke-direct {{v0}}, {R}-><init>()V
+
+{write}
+
+    iput-object v0, p0, {cache}""", 1)
 open(f, "w").write(s)
 print("  - setDarkAmounts: no AbstractMethodError per frame")
 PYEOF

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">جارٍ تحميل الجلسات…</string>
+    <string name="zzzz_energy_title">استهلاك البطارية في Abyss</string>
+    <string name="zzzz_energy_partial">بيانات جزئية</string>
+    <string name="zzzz_energy_skipped">تعذّرت قراءة بعض بيانات الجلسات.</string>
+    <string name="zzzz_energy_empty">لا توجد جلسات Abyss لعرضها.</string>
+    <string name="zzzz_energy_choose">اختيار جلسة</string>
+    <string name="zzzz_energy_interrupted">انقطعت الجلسة · بيانات جزئية</string>
+    <string name="zzzz_energy_estimated">تقدير حسب مستوى البطارية</string>
+    <string name="zzzz_energy_measured">قياس بواسطة عدّاد الشحن</string>
+    <string name="zzzz_energy_charging">مدة الشحن\u0020\u0020·\u0020\u0020%1$s. تُستبعد فترات الشحن من حساب الاستهلاك بالملّي أمبير ساعة فقط. وتشملها أوقات النشاط.</string>
+    <string name="zzzz_energy_no_discharge">لم يُسجَّل أي تفريغ للبطارية. قد يقل استهلاك الجلسات القصيرة عن حد دقة القياس.</string>
+    <string name="zzzz_energy_share">الاستخدام التقديري للبطارية</string>
+    <string name="zzzz_energy_screen">الشاشة</string>
+    <string name="zzzz_energy_cpu">المعالج</string>
+    <string name="zzzz_energy_mobile">شبكة الهاتف المحمول</string>
+    <string name="zzzz_energy_other">نوع آخر أو غير معروف</string>
+    <string name="zzzz_energy_radio_note">تستند التقديرات إلى آخر نوع شبكة تم رصده.</string>
+    <string name="zzzz_energy_no_split">لا تتوفر أرقام منفصلة لشبكتي 4G و5G لهذه الجلسة.</string>
+    <string name="zzzz_energy_audio">الصوت</string>
+    <string name="zzzz_energy_standby">وضع الاستعداد وغيره</string>
+    <string name="zzzz_energy_times">قد تتداخل أوقات النشاط. وقت المعالج هو مجموع أوقات جميع الأنوية. يشمل وضع الاستعداد الاستهلاك غير المصنّف.</string>
+    <string name="zzzz_energy_unavailable">غير متاح</string>
+    <string name="zzzzzz_energy_period">الفترة المحددة</string>
+    <string name="zzzzzz_energy_prorated">يُقدّر استهلاك الجلسات الممتدة عبر أكثر من فترة بحسب الوقت.</string>
+    <string name="zzzzzz_energy_zdesign">النسبة تقديرية بناءً على سعة البطارية.</string>
+    <string name="zzzzzz_energy_zlimit">عُدّلت النسب المئوية بما يتناسب مع شحنة كاملة واحدة.</string>
+    <string name="zzzzzz_energy_zmixed">تُستخدم قراءات عدّاد الشحن ومستوى البطارية معًا.</string>
+    <string name="zzzzzz_energy_zpartial">بعض القراءات مفقودة. يظهر استهلاك البطارية المسجّل فقط.</string>
+</resources>

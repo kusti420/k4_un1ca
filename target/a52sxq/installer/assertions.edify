@@ -1,3 +1,33 @@
-is_substring("A528BXX", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528BXXU5FWK4") && abort("E3003: This package requires Android 14 firmware.");
-is_substring("A528BZT", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528BZTU5FWK6") && abort("E3003: This package requires Android 14 firmware.");
-is_substring("A528NKS", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528NKSU2FWL2") && abort("E3003: This package requires Android 14 firmware.");
+# verify_no_downgrade accepts malformed lengths. Check the three supported build families first.
+# Pass the property as argv data. Reject incomplete values before the first partition change.
+run_program("/system/bin/sh", "-c", "case $1 in A528BXX??????|A528BZT??????|A528NKS??????) ;; *) exit 1 ;; esac; case $1 in *[!A-Z0-9]*) exit 1 ;; esac", "firmware", getprop("ro.boot.bootloader")) == "0" || (
+  ui_print("Recovery did not return a supported A52s bootloader ID. No partitions were changed.");
+  abort("E3003: Cannot verify firmware. Save the recovery log and check the phone model and bootloader version.")
+);
+is_substring("A528BXX", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528BXXU5FWK4") && (
+  ui_print(" ");
+  ui_print("ERROR: your stock firmware is too old. Your bootloader is " + getprop("ro.boot.bootloader") + ", this ROM needs A528BXXU5FWK4 (Android 14) or newer.");
+  ui_print("Nothing was changed on your phone.");
+  ui_print("Keep your current bootloader bit. A higher bit may prevent rollback.");
+  ui_print("Save the recovery log and check for a ROM compatible with your current firmware.");
+  ui_print(" ");
+  abort("E3003: This package requires Android 14 firmware.")
+);
+is_substring("A528BZT", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528BZTU5FWK6") && (
+  ui_print(" ");
+  ui_print("ERROR: your stock firmware is too old. Your bootloader is " + getprop("ro.boot.bootloader") + ", this ROM needs A528BZTU5FWK6 (Android 14) or newer.");
+  ui_print("Nothing was changed on your phone.");
+  ui_print("Keep your current bootloader bit. A higher bit may prevent rollback.");
+  ui_print("Save the recovery log and check for a ROM compatible with your current firmware.");
+  ui_print(" ");
+  abort("E3003: This package requires Android 14 firmware.")
+);
+is_substring("A528NKS", getprop("ro.boot.bootloader")) && verify_no_downgrade(getprop("ro.boot.bootloader"), "A528NKSU2FWL2") && (
+  ui_print(" ");
+  ui_print("ERROR: your stock firmware is too old. Your bootloader is " + getprop("ro.boot.bootloader") + ", this ROM needs A528NKSU2FWL2 (Android 14) or newer.");
+  ui_print("Nothing was changed on your phone.");
+  ui_print("Keep your current bootloader bit. A higher bit may prevent rollback.");
+  ui_print("Save the recovery log and check for a ROM compatible with your current firmware.");
+  ui_print(" ");
+  abort("E3003: This package requires Android 14 firmware.")
+);

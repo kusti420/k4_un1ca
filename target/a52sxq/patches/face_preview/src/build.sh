@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../smali/com/k4/face/*.smali from the Java source here (javac + d8 + baksmali). Public SDK only.
+# Regenerates ../smali/com/samsung/android/biometrics/app/setting/face/*.smali from the Java source here (javac + d8 + baksmali). Public SDK only.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC_DIR="${SRC_DIR:-$(cd "$HERE/../../../../.." && pwd)}"

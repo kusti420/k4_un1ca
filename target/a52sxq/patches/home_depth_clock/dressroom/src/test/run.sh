@@ -5,5 +5,6 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../com/k4/dressroom/StretchHold.java" $(find "$HERE/com" -name '*.java')
-java -cp "$TMP" com.k4.dressroom.StretchHoldTest
+javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../com/samsung/android/app/dressroom/homeclock/StretchHold.java" $(find "$HERE/com" -name '*.java')
+java -cp "$TMP" com.samsung.android.app.dressroom.homeclock.StretchHoldTest
+python3 -B "$HERE/save.py"

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Загрузка сеансов…</string>
+    <string name="zzzz_energy_title">Расход заряда в Abyss</string>
+    <string name="zzzz_energy_partial">Неполные данные</string>
+    <string name="zzzz_energy_skipped">Не удалось прочитать часть данных о сеансах.</string>
+    <string name="zzzz_energy_empty">Нет сеансов Abyss для отображения.</string>
+    <string name="zzzz_energy_choose">Выберите сеанс</string>
+    <string name="zzzz_energy_interrupted">Сеанс прерван · Данные неполные</string>
+    <string name="zzzz_energy_estimated">Оценка по уровню заряда батареи</string>
+    <string name="zzzz_energy_measured">Измерено счётчиком заряда</string>
+    <string name="zzzz_energy_charging">Зарядка\u0020\u0020·\u0020\u0020%1$s. Периоды зарядки исключаются только при расчёте мА·ч. Во время активности они включены.</string>
+    <string name="zzzz_energy_no_discharge">Разряд не зафиксирован. При коротких сеансах расход может быть ниже порога чувствительности датчика.</string>
+    <string name="zzzz_energy_share">Примерный расход заряда</string>
+    <string name="zzzz_energy_screen">Экран</string>
+    <string name="zzzz_energy_cpu">Процессор</string>
+    <string name="zzzz_energy_mobile">Мобильная сеть</string>
+    <string name="zzzz_energy_other">Другой или неизвестный тип</string>
+    <string name="zzzz_energy_radio_note">Оценка основана на последнем определённом типе сети.</string>
+    <string name="zzzz_energy_no_split">Раздельные данные по 4G и 5G для этого сеанса недоступны.</string>
+    <string name="zzzz_energy_audio">Звук</string>
+    <string name="zzzz_energy_standby">Режим ожидания и прочее</string>
+    <string name="zzzz_energy_times">Периоды активности могут пересекаться. Время работы процессора суммируется по всем ядрам. Неучтённый расход относится к режиму ожидания.</string>
+    <string name="zzzz_energy_unavailable">Недоступно</string>
+    <string name="zzzzzz_energy_period">Выбранный период</string>
+    <string name="zzzzzz_energy_prorated">Расход на границе периодов рассчитывается пропорционально времени.</string>
+    <string name="zzzzzz_energy_zdesign">Процент рассчитан по ёмкости аккумулятора.</string>
+    <string name="zzzzzz_energy_zlimit">Доли пересчитаны в пределах одного полного заряда.</string>
+    <string name="zzzzzz_energy_zmixed">Использованы счётчик заряда и уровень заряда батареи.</string>
+    <string name="zzzzzz_energy_zpartial">Часть показаний отсутствует. Показан только зарегистрированный расход.</string>
+</resources>

@@ -57,18 +57,18 @@ else:
     assert flat.count("return-void") == 1 and flat.rstrip().endswith("return-void\n.end method"), "onCreate: one return at the end"
     m = re.match(r"\.method public onCreate\(\)V\n    \.locals (\d+)\n", flat)
     assert m and int(m.group(1)) >= 3, "onCreate .locals"
-    # The original body becomes k4InitExtension() (without the super call), guarded against UnsupportedOperationException.
-    init = flat.replace(".method public onCreate()V\n", ".method public k4InitExtension()V\n", 1)
+    # The original body becomes initSamsungExtension() (without the super call), guarded against UnsupportedOperationException.
+    init = flat.replace(".method public onCreate()V\n", ".method public initSamsungExtension()V\n", 1)
     init = init.replace(super_call, "", 1)
-    init = init.replace(m.group(0).replace("onCreate()V", "k4InitExtension()V"),
-                        ".method public k4InitExtension()V\n    .locals %s\n\n    :k4_try_start\n" % m.group(1), 1)
+    init = init.replace(m.group(0).replace("onCreate()V", "initSamsungExtension()V"),
+                        ".method public initSamsungExtension()V\n    .locals %s\n\n    :sec_ext_try_start\n" % m.group(1), 1)
     k = init.rindex("    return-void\n")
-    init = (init[:k] + "    :k4_try_end\n    .catch Ljava/lang/UnsupportedOperationException; {:k4_try_start .. :k4_try_end} :k4_catch\n\n"
+    init = (init[:k] + "    :sec_ext_try_end\n    .catch Ljava/lang/UnsupportedOperationException; {:sec_ext_try_start .. :sec_ext_try_end} :sec_ext_catch\n\n"
             "    return-void\n\n"
-            "    :k4_catch\n"
+            "    :sec_ext_catch\n"
             "    move-exception v0\n\n"
             "    const-string v1, \"SecNfcApplication\"\n\n"
-            "    const-string v2, \"k4: SamsungExtension init failed, NFC unavailable (no crash loop)\"\n\n"
+            "    const-string v2, \"SamsungExtension init failed, NFC unavailable (no crash loop)\"\n\n"
             "    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\n\n"
             "    return-void\n"
             ".end method\n")
@@ -84,33 +84,33 @@ else:
 
     move-result-object v0
 
-    if-nez v0, :k4_nfc_up
+    if-nez v0, :sec_ext_nfc_up
 
-    sput-object p0, %(app)s->k4Deferred:%(app)s
+    sput-object p0, %(app)s->sDeferredApp:%(app)s
 
     const-string v1, "SecNfcApplication"
 
-    const-string v2, "k4: process started for com.samsung.android.nfc before NfcService (no \\"nfc\\" service); loading com.android.nfc, SamsungExtension waits for OEM_EXTENSION_INIT"
+    const-string v2, "process started for com.samsung.android.nfc before NfcService (no \\"nfc\\" service); loading com.android.nfc, SamsungExtension waits for OEM_EXTENSION_INIT"
 
     invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {p0}, %(app)s->k4StartNfcApp()V
+    invoke-virtual {p0}, %(app)s->startNfcAppDeferred()V
 
     return-void
 
-    :k4_nfc_up
-    invoke-virtual {p0}, %(app)s->k4InitExtension()V
+    :sec_ext_nfc_up
+    invoke-virtual {p0}, %(app)s->initSamsungExtension()V
 
     return-void
 .end method
 
-.method public k4StartNfcApp()V
+.method public startNfcAppDeferred()V
     .locals 3
 
-    :k4_kick_start
+    :sec_ext_kick_start
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "com.samsung.android.nfc.action.K4_START_NFC_SERVICE"
+    const-string v1, "com.samsung.android.nfc.action.START_NFC_SERVICE_DEFERRED"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -125,29 +125,29 @@ else:
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
-    :k4_kick_end
-    .catch Ljava/lang/Exception; {:k4_kick_start .. :k4_kick_end} :k4_kick_catch
+    :sec_ext_kick_end
+    .catch Ljava/lang/Exception; {:sec_ext_kick_start .. :sec_ext_kick_end} :sec_ext_kick_catch
 
     return-void
 
-    :k4_kick_catch
+    :sec_ext_kick_catch
     move-exception v0
 
     const-string v1, "SecNfcApplication"
 
-    const-string v2, "k4: could not start com.android.nfc"
+    const-string v2, "could not start com.android.nfc"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     return-void
 .end method
 
-.method public static k4OnOemExtensionInit()V
+.method public static onOemExtensionInitDeferred()V
     .locals 3
 
-    sget-object v0, %(app)s->k4Deferred:%(app)s
+    sget-object v0, %(app)s->sDeferredApp:%(app)s
 
-    if-eqz v0, :k4_nothing
+    if-eqz v0, :sec_ext_nothing
 
     const-string v1, "nfc"
 
@@ -155,34 +155,34 @@ else:
 
     move-result-object v1
 
-    if-eqz v1, :k4_nothing
+    if-eqz v1, :sec_ext_nothing
 
     const/4 v1, 0x0
 
-    sput-object v1, %(app)s->k4Deferred:%(app)s
+    sput-object v1, %(app)s->sDeferredApp:%(app)s
 
     const-string v1, "SecNfcApplication"
 
-    const-string v2, "k4: OEM_EXTENSION_INIT received, starting the deferred SamsungExtension"
+    const-string v2, "OEM_EXTENSION_INIT received, starting the deferred SamsungExtension"
 
     invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v0}, %(app)s->k4InitExtension()V
+    invoke-virtual {v0}, %(app)s->initSamsungExtension()V
 
-    :k4_nothing
+    :sec_ext_nothing
     return-void
 .end method
 """ % {"mark": MARK, "app": APP}
     s = s[:i] + new + "\n" + init + s[j:]
     anchor = "# direct methods\n"
     assert s.count(anchor) == 1, "SecNfcApplication direct methods anchor"
-    s = s.replace(anchor, "# static fields\n.field public static k4Deferred:%s\n\n\n%s" % (APP, anchor), 1)
+    s = s.replace(anchor, "# static fields\n.field public static sDeferredApp:%s\n\n\n%s" % (APP, anchor), 1)
     open(f, "w").write(s)
 
 # --- SecBootCompleteReceiver: OEM_EXTENSION_INIT runs the deferred init ---
 f = one("SecBootCompleteReceiver.smali")
 s = open(f).read()
-call = "    invoke-static {}, %s->k4OnOemExtensionInit()V\n\n" % APP
+call = "    invoke-static {}, %s->onOemExtensionInitDeferred()V\n\n" % APP
 if call in s:
     print("  - SecBootCompleteReceiver already patched")
 else:

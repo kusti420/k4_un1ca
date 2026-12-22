@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">どのリカバリーがインストールされていますか？</string>
+    <string name="k4_reset_unknown">わかりません</string>
+    <string name="k4_reset_stop">リセットを中止しました。リカバリーの種類を確認し、上記の手順をお読みください。</string>
+    <string name="k4_reset_help">この端末を設定からリセットできるのは、Samsung または K4 のリカバリーを使用している場合のみです。不明な場合はキャンセルしてください。ファイルを端末以外の場所にバックアップし、Google アカウントのパスワードを確認してください。アプリ、設定、内部ストレージのファイルを完全に消去するには、リカバリーを手動で起動してください。</string>
+    <string name="k4_reset_twrp">TWRP：Wipe → Format Data の順に選択し、yes と入力して確定します。Swipe to Factory Reset では内部ストレージのファイルは削除されません。</string>
+    <string name="k4_reset_fox">OrangeFox：Menu → Manage Partitions → Data → Format Data の順に選択し、yes と入力して確定します。端末を再起動して OrangeFox を開きます。</string>
+</resources>

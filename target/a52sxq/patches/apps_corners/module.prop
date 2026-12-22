@@ -1,0 +1,4 @@
+id=a52sxq_apps_corners
+name=Galaxy A52s 5G: allocate Apps list corners on demand
+author=kusti420
+description=Create only the rounded corner masks used by visible rows during each draw.

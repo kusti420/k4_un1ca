@@ -35,19 +35,19 @@ assert s.count(head + "    iget-object v0, p0, " + OAC + "->ongoingChipAdapter:L
 guard = """    %(MARK)s: already bound to these views -> nothing to rebuild
     iget-object v0, p0, %(OAC)s->mParentView:Landroid/view/View;
 
-    if-ne v0, p1, :k4_cap_init
+    if-ne v0, p1, :sec_ext_cap_init
 
     iget-object v0, p0, %(OAC)s->mStatusBar:Landroid/view/View;
 
-    if-ne v0, p2, :k4_cap_init
+    if-ne v0, p2, :sec_ext_cap_init
 
     iget-object v0, p0, %(OAC)s->mCapsuleRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
-    if-eqz v0, :k4_cap_init
+    if-eqz v0, :sec_ext_cap_init
 
     return-void
 
-    :k4_cap_init
+    :sec_ext_cap_init
 """ % {"MARK": MARK, "OAC": OAC}
 s = s.replace(head, head + guard, 1)
 open(f, "w").write(s)

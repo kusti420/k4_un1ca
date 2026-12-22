@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FotaAgent drawable/button_background.xml (SeslRecoilDrawable over a 26dp-radius shape) as a framework ripple. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/button_ripple_color">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/high_emphasis_button_background_color" />
+            <corners android:radius="@dimen/button_corner_radius" />
+        </shape>
+    </item>
+</ripple>

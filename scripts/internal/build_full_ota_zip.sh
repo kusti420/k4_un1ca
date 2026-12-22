@@ -5,8 +5,6 @@
 # [
 source "$SRC_DIR/scripts/utils/install_utils.sh" || exit 1
 
-TMP_DIR="$OUT_DIR/target/$TARGET_CODENAME/zip"
-
 PRIVATE_KEY_PATH="$SRC_DIR/security/"
 PUBLIC_KEY_PATH="$SRC_DIR/security/"
 if $ROM_IS_OFFICIAL; then
@@ -19,8 +17,6 @@ fi
 PRIVATE_KEY_PATH+=".pk8"
 PUBLIC_KEY_PATH+=".x509.pem"
 
-trap 'rm -rf "$TMP_DIR"' EXIT INT
-
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#4042
 GENERATE_OP_LIST()
 {
@@ -29,8 +25,8 @@ GENERATE_OP_LIST()
     local SUPER_GROUP_NAME
     local SUPER_GROUP_SIZE
 
-    SUPER_GROUP_NAME="$(grep "^super_partition_group" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    SUPER_GROUP_SIZE="$(grep "^super_${SUPER_GROUP_NAME}_group_size" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SUPER_GROUP_NAME="$(grep "^super_partition_group=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SUPER_GROUP_SIZE="$(grep "^super_${SUPER_GROUP_NAME}_group_size=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
     local PARTITION_SIZE=0
     local OCCUPIED_SPACE=0
@@ -48,13 +44,13 @@ GENERATE_OP_LIST()
         done
         for p in $PARTITIONS_LIST; do
             if [ -f "$TMP_DIR/$p.img" ]; then
-                PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/$p.img")"
+                PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/$p.img")" || exit 1
                 echo "# Grow partition $p from 0 to $PARTITION_SIZE"
                 echo "resize $p $PARTITION_SIZE"
                 OCCUPIED_SPACE=$((OCCUPIED_SPACE + PARTITION_SIZE))
             fi
         done
-    } > "$OP_LIST_FILE"
+    } > "$OP_LIST_FILE" || exit 1
 
     if [ "$OCCUPIED_SPACE" -gt "$SUPER_GROUP_SIZE" ]; then
         LOGE "OS size ($OCCUPIED_SPACE) is bigger than the target group size ($SUPER_GROUP_SIZE)"
@@ -73,7 +69,7 @@ GENERATE_OTA_METADATA()
     local SECURITY_PATCH_LEVEL
     local FINGERPRINT
 
-    DEVICE="$(grep "^device" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    DEVICE="$(grep "^device=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     RELEASE="$(grep "^os_version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     INCREMENTAL="$(grep "^build_incremental" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     TIMESTAMP="$(grep "^build_date" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
@@ -111,6 +107,17 @@ GENERATE_OTA_METADATA()
     } > "$TMP_DIR/META-INF/com/android/metadata"
 }
 
+# PRINT_ERROR_HELP <line>...
+# Prints edify ui_print() calls that explain an install error to the user, framed by blank lines.
+PRINT_ERROR_HELP()
+{
+    echo    '  ui_print(" ");'
+    for l in "$@"; do
+        echo "  ui_print(\"${l//\"/\\\"}\");"
+    done
+    echo    '  ui_print(" ");'
+}
+
 GENERATE_UPDATER_SCRIPT()
 {
     local SCRIPT_FILE="$TMP_DIR/META-INF/com/google/android/updater-script"
@@ -134,22 +141,26 @@ GENERATE_UPDATER_SCRIPT()
             # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#4007
             echo -e "\n# --- Start patching dynamic partitions ---\n"
             echo -e "\n# Update dynamic partition metadata\n"
-            echo -n 'assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")'
+            echo -n 'update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")'
             if [ -f "$TMP_DIR/unsparse_super_empty.img" ]; then
                 # https://github.com/LineageOS/android_build/commit/98549f6893c3a93057e2d4cdd1015a93e9473b16
                 # https://github.com/LineageOS/android_bootable_deprecated-ota/commit/e97be4333bd3824b8561c9637e9e6de28bc29da0
                 echo -n ', package_extract_file("unsparse_super_empty.img")'
             fi
-            echo    '));'
+            echo    ') || ('
+            PRINT_ERROR_HELP \
+                "ERROR: the installer could not recreate the system partitions inside the super partition." \
+                "The old system may already be removed: do NOT reboot, the phone may not start." \
+                "1. TWRP > Reboot > Recovery, then flash this zip again." \
+                "2. Still failing: TWRP > Advanced > Copy Log, then send /sdcard/recovery.log to the developer."
+            echo    '  abort("E1000: Failed to update the dynamic partition metadata.")'
+            echo    ');'
         fi
         for p in $PARTITIONS_LIST; do
             if [ ! -f "$TMP_DIR/$p.transfer.list" ]; then
                 continue
             fi
             $TARGET_USE_DYNAMIC_PARTITIONS && echo -e "\n# Patch partition $p\n"
-            echo -n 'ui_print("Patching '
-            echo -n "$p image unconditionally..."
-            echo    '");'
             if [[ "$p" == "system" ]]; then
                 echo -n 'show_progress(0.'
                 echo -n "$(bc -l <<< "9 - $PARTITION_COUNT")"
@@ -166,19 +177,24 @@ GENERATE_UPDATER_SCRIPT()
             [ -f "$TMP_DIR/$p.new.dat.br" ] && echo -n ".br"
             echo -n '", "'
             echo -n "$p.patch.dat"
-            echo    '") ||'
+            echo    '") || ('
+            PRINT_ERROR_HELP \
+                "ERROR: writing the $p image failed." \
+                "The system partitions are now incomplete: do NOT reboot, the phone will not start until an install succeeds." \
+                "Most likely the zip is damaged (incomplete or corrupted download or copy)." \
+                "1. Download the zip again; do not reuse the same file." \
+                "2. Put it on internal storage and flash it again in this TWRP session." \
+                "3. Still failing: TWRP > Advanced > Copy Log, then send /sdcard/recovery.log to the developer."
             echo -n '  abort("'
             [[ "$p" == "system" ]] && echo -n "E1001" || echo -n "E2001"
             echo -n ": Failed to update $p image."
-            echo    '");'
+            echo    '")'
+            echo    ');'
         done
         $TARGET_USE_DYNAMIC_PARTITIONS && echo -e "\n# --- End patching dynamic partitions ---\n"
 
         for b in $KERNEL_BINS; do
             if [ -f "$TMP_DIR/$b.img" ]; then
-                echo -n 'ui_print("Full Patching '
-                echo -n "$b.img img..."
-                echo    '");'
                 echo -n 'package_extract_file("'
                 echo -n "$b.img"
                 echo -n '", '
@@ -187,7 +203,6 @@ GENERATE_UPDATER_SCRIPT()
             fi
         done
         if [ -f "$TMP_DIR/boot.img" ]; then
-            echo    'ui_print("Installing boot image...");'
             echo -n 'package_extract_file("boot.img", '
             GET_DEVICE_FROM_MOUNTPOINT "/boot"
             echo    ");"
@@ -201,8 +216,6 @@ GENERATE_UPDATER_SCRIPT()
 
         echo    'set_progress(1.000000);'
 
-        PRINT_SEPARATOR
-        echo    'ui_print(" ");'
     } > "$SCRIPT_FILE"
 }
 # ]
@@ -220,9 +233,14 @@ if ! unzip -l "$TARGET_ZIP" | grep -q "build_info.txt" || unzip -l "$TARGET_ZIP"
     exit 1
 fi
 
-[ -d "$TMP_DIR" ] && rm -rf "$TMP_DIR"
-mkdir -p "$TMP_DIR/META-INF/com/google/android"
-cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
+# Own only this invocation's scratch files, even on failure or interruption.
+work_parent="${OUT_DIR:?}/target/${TARGET_CODENAME:?}"
+mkdir -p -- "$work_parent" || exit 1
+TMP_DIR=$(mktemp -d -- "$work_parent/zip.XXXXXXXX") || exit 1
+trap 'rm -rf -- "$TMP_DIR"' EXIT
+trap 'exit 1' INT TERM HUP
+mkdir -p "$TMP_DIR/META-INF/com/google/android" || exit 1
+cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary" || exit 1
 
 LOG "- Extracting target files"
 EVAL "unzip -o \"$TARGET_ZIP\" -d \"$TMP_DIR\"" || exit 1
@@ -230,13 +248,17 @@ EVAL "unzip -o \"$TARGET_ZIP\" -d \"$TMP_DIR\"" || exit 1
 BUILD_INFO="$(cat "$TMP_DIR/build_info.txt")"
 rm -f "$TMP_DIR/build_info.txt"
 
-TARGET_CODENAME="$(grep "^device" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-if [ ! -d "$SRC_DIR/target/$TARGET_CODENAME" ]; then
+TARGET_CODENAME="$(grep "^device=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+if [[ -z "$TARGET_CODENAME" || ! -d "$SRC_DIR/target/$TARGET_CODENAME" ]]; then
     LOGE "Folder not found: target/$TARGET_CODENAME"
     exit 1
 fi
 
-TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions=" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+
+if [[ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/check-layout.sh" ]]; then
+    (source "$SRC_DIR/target/$TARGET_CODENAME/installer/check-layout.sh" target "$TMP_DIR" "$BUILD_INFO") || exit 1
+fi
 
 if $TARGET_USE_DYNAMIC_PARTITIONS; then
     LOG "- Generating dynamic_partitions_op_list"
@@ -291,12 +313,6 @@ EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=0 -mmt=$(nproc) $TMP_DIR/rom.zip -r *.patch.dat -ir!META-INF/com/android/* -i!*.new.dat.br" || exit 1
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=3 -mmt=$(nproc) $TMP_DIR/rom.zip -r * -xr!META-INF/com/android/* -x!*.new.dat.br -x!*.patch.dat -x!rom.zip" || exit 1
 
-if ! $DEBUG || $ROM_IS_OFFICIAL; then
-    LOG "- Signing zip"
-    EVAL "signapk -w \"$PUBLIC_KEY_PATH\" \"$PRIVATE_KEY_PATH\" \"$TMP_DIR/rom.zip\" \"$OUTPUT_FILE\"" || exit 1
-    rm -f "$TMP_DIR/rom.zip"
-else
-    mv -f "$TMP_DIR/rom.zip" "$OUTPUT_FILE"
-fi
+SAVE_OTA_ZIP "$OUTPUT_FILE" "$TARGET_ZIP" || exit 1
 
 exit 0

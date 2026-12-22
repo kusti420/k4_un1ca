@@ -139,7 +139,7 @@ guard = (
     "    move-result-object v0\n\n"
     "    invoke-virtual {v0}, Ljava/util/Optional;->isPresent()Z\n\n"
     "    move-result v0\n\n"
-    "    if-nez v0, :k4_has_main_session\n\n"
+    "    if-nez v0, :sec_ext_has_main_session\n\n"
     "    const-string v0, \"RecordingSessionController\"\n\n"
     "    const-string v1, \"prepareRecording : there is no main session, media recorder not prepared\"\n\n"
     "    invoke-static {v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\n\n"
@@ -147,7 +147,7 @@ guard = (
     "    const/4 v1, 0x2\n\n"
     "    invoke-direct {v0, v1}, %s-><init>(I)V\n\n"
     "    throw v0\n\n"
-    "    :k4_has_main_session\n") % (GUARD_MARK, RSM, pred, pred_idx, pred, exc, exc)
+    "    :sec_ext_has_main_session\n") % (GUARD_MARK, RSM, pred, pred_idx, pred, exc, exc)
 head = ".method public prepareRecording()V\n    .locals 3\n\n"
 if GUARD_MARK in body:
     assert body.startswith(head + guard), "prepareRecording(): another camera_stability version"
@@ -222,8 +222,8 @@ else:
 SCR = "Lcom/samsung/android/camera/core2/local/vendorkey/SemCaptureResult;"
 f = one("com/samsung/android/camera/core2/local/vendorkey/SemCaptureResult.smali")
 s = open(f).read()
-FIELD = SCR + "->k4UnsupportedKeys:Ljava/util/Set;"
-field_decl = ".field private static final k4UnsupportedKeys:Ljava/util/Set;\n\n"
+FIELD = SCR + "->sUnsupportedKeyCache:Ljava/util/Set;"
+field_decl = ".field private static final sUnsupportedKeyCache:Ljava/util/Set;\n\n"
 clinit_init = ("    %s: names of keys without a vendor tag on this HAL\n"
                "    invoke-static {}, Ljava/util/concurrent/ConcurrentHashMap;->newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;\n\n"
                "    move-result-object v0\n\n"
@@ -234,24 +234,24 @@ skip = ("    %s: no vendor tag for this key on this HAL, don't look it up again\
         "    move-result-object v3\n\n"
         "    invoke-interface {v2, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z\n\n"
         "    move-result v2\n\n"
-        "    if-eqz v2, :k4_lookup\n\n"
+        "    if-eqz v2, :sec_ext_lookup\n\n"
         "    return-object v0\n\n"
-        "    :k4_lookup\n") % (MARK, FIELD)
+        "    :sec_ext_lookup\n") % (MARK, FIELD)
 remember = ("    %s: \"Could not find tag for key\" = this HAL has no such vendor tag\n"
             "    instance-of v2, p0, Ljava/lang/IllegalArgumentException;\n\n"
-            "    if-eqz v2, :k4_log\n\n"
+            "    if-eqz v2, :sec_ext_log\n\n"
             "    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;\n\n"
             "    move-result-object v2\n\n"
-            "    if-eqz v2, :k4_log\n\n"
+            "    if-eqz v2, :sec_ext_log\n\n"
             "    const-string v3, \"Could not find tag for key\"\n\n"
             "    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z\n\n"
             "    move-result v2\n\n"
-            "    if-eqz v2, :k4_log\n\n"
+            "    if-eqz v2, :sec_ext_log\n\n"
             "    sget-object v2, %s\n\n"
             "    invoke-virtual {p1}, Landroid/hardware/camera2/CaptureResult$Key;->getName()Ljava/lang/String;\n\n"
             "    move-result-object v3\n\n"
             "    invoke-interface {v2, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z\n\n"
-            "    :k4_log\n") % (MARK, FIELD)
+            "    :sec_ext_log\n") % (MARK, FIELD)
 GET_DECL = ".method public static a(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;"
 a, b = method(s, GET_DECL)
 body = s[a:b]
@@ -271,7 +271,7 @@ else:
                         "    :catch_0\n    move-exception p0\n\n" + remember + "\n",
                         "SemCaptureResult.a() catch")
     # the stock log line must still follow (p1 is only overwritten after the key name was taken)
-    assert re.search(r":k4_log\n\n    new-instance v2, Ljava/lang/StringBuilder;\n\n    const-string v3, \"UnsupportedOperationException - \"\n", body)
+    assert re.search(r":sec_ext_log\n\n    new-instance v2, Ljava/lang/StringBuilder;\n\n    const-string v3, \"UnsupportedOperationException - \"\n", body)
     s = s[:a] + body + s[b:]
     s = replace_once(s, "\n# direct methods\n", "\n" + field_decl + "\n# direct methods\n", "SemCaptureResult fields")
     s = replace_once(s, ".method static constructor <clinit>()V\n    .locals 12\n\n",
@@ -286,10 +286,10 @@ else:
 # post-processing ends; the processed result (LLHDR merge, UW shape correction, ...) is then dropped (camera audit
 # 2026-11-14). The S26U camera puts is_drm=1 on its draft the same way; the final photo row ends with is_drm=0 because
 # the MediaStore scan sync overwrites it (verified on 9.3.117: SecMP is_drm 0, _data_draft and sef_file_type NULL,
-# MediaStore is_drm 0; save path runDraft -> runComplete state DRAFT). K4_CAMERA_PPP_DRM=0 leaves it out.
+# MediaStore is_drm 0; save path runDraft -> runComplete state DRAFT). CAMERA_PPP_DRM=0 leaves it out.
 import os
-if os.environ.get("K4_CAMERA_PPP_DRM", "1") != "1":
-    print("  - PPP draft is_drm: not applied (K4_CAMERA_PPP_DRM=0)")
+if os.environ.get("CAMERA_PPP_DRM", "1") != "1":
+    print("  - PPP draft is_drm: not applied (CAMERA_PPP_DRM=0)")
 else:
     f = one("com/samsung/android/camera/core2/processor/postSaving/module/PostSavingModuleSecMpInsert.smali")
     s = open(f).read()

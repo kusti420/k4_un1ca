@@ -1,0 +1,1 @@
+disabled 2026-11-15 (task6 item 9): the imported-keybox feature stored the private key in app-readable Settings.Secure and loaded it into every app process; removed per owner decision (peer_keybox_exposure.md option 3).

@@ -1,2 +1,2 @@
-on zygote-start && property:persist.sys.unica.vulkan=true
+on zygote-start && property:persist.sys.hwui_vulkan=true
     setprop debug.hwui.renderer skiavk

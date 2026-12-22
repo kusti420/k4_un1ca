@@ -1,12 +1,17 @@
-meta-overlayfs 1.3.1-k4.1 (versionCode 13101), the metamodule this patch ships: the official meta-overlayfs 1.3.1
-(versionCode 13100) with K4 changes to three scripts (checked 2026-10-24)
+meta-overlayfs 1.3.1-r4 (versionCode 13104), the metamodule this patch ships: the official meta-overlayfs 1.3.1
+(versionCode 13100) with ROM changes to four scripts (checked 2026-10-24, post-mount.sh 2026-11-14). 13103 (2026-11-14,
+service rename) only follows the GPU driver selector's new path /system/bin/gpudrv and calls its change marks "ROM";
+the earlier builds were 13101 ("1.3.1-k4.1", 9.3.83-9.3.88) and 13102 ("1.3.1-k4.2", 9.3.89-9.3.119), whose change log
+was named K4_CHANGES.txt (the in-place update removes it).
+Version 13104 stages full module replacements and recovers interrupted renames at boot (2026-12-12).
+The same private candidate retires stale overlays on non-overlay reinstalls, including cold images.
 
-The shipped zip, meta-overlayfs-13101-1.3.1-k4.1.zip (sha256 73695f19fd362620738955069306963ef9dde119ce509c3ce90aa27a76ff0669),
-is built by meta-overlayfs-k4/make_zip.sh from the official release zip below: the release's own entries in their
-order, with metainstall.sh, metamount.sh and module.prop replaced by the files in meta-overlayfs-k4/ and
-K4_CHANGES.txt added (the GPL-3.0 notice of the modification, inside the zip). The binaries and the other scripts
+The shipped zip, meta-overlayfs-13104-1.3.1-r4.zip (sha256 65d651a404ade50f2e8a3282e2f8515d7e1753cbd337afc5e57ce24699550725),
+is built by meta-overlayfs-rom/make_zip.sh from the official release zip below: the release's own entries in their
+order, with metainstall.sh, metamount.sh, post-mount.sh and module.prop replaced by the files in meta-overlayfs-rom/ and
+CHANGES.txt added (the GPL-3.0 notice of the modification, inside the zip). The binaries and the other scripts
 are the release's files byte for byte (customize.sh checks each one's sha256 at build time, and that the changed
-files equal meta-overlayfs-k4/). Why the changes: see "K4 changes" at the end.
+files equal meta-overlayfs-rom/). Why the changes: see "ROM changes" at the end.
 
 
 Official sources only:
@@ -26,7 +31,7 @@ Official sources only:
     release build of src/ (mount.rs, xcp.rs). Author "KernelSU Developers".
   - Licence: GPL-3.0 (Cargo.toml license = "GPL-3.0", README "License: GPL-3.0"; KernelSU itself is GPL-3.0).
     Shipping the binary in the ROM is a distribution: the corresponding source is the tag above (the binaries are
-    unmodified) plus the changed scripts themselves (meta-overlayfs-k4/, also inside the shipped zip, GPL-3.0);
+    unmodified) plus the changed scripts themselves (meta-overlayfs-rom/, also inside the shipped zip, GPL-3.0);
     a copy is archived on the build PC: /mnt/B1/OneUi9/scratch/metamodule/meta-overlayfs-1.3.1-source.tar.gz
     (git archive of 7143eb7, sha256 55e09407d1f9aba4da236148dfad6f124fe54eab305b41263e28cdc8d0f3d436).
 
@@ -36,32 +41,57 @@ What it does on this phone (5.4 kernel, erofs system/vendor/product/odm):
   - metainstall.sh (sourced by ksud for every later module install): copies the module's system/ vendor/ ...
     into the image (labels copied), the module itself stays in /data/adb/modules/<id>.
   - metamount.sh (ksud post-fs-data, after all post-fs-data scripts, before init's /system/etc/init post-fs-data
-    actions such as k4-gpu-driver): loop-mounts the image and overlays /system, /vendor, /product, /odm with the
+    actions such as gpudrv): loop-mounts the image and overlays /system, /vendor, /product, /odm with the
     enabled modules' content as lower layers (source "KSU", so KernelSU's umount feature recognises the mounts);
     child mounts are re-bound. Needs CONFIG_OVERLAY_FS, CONFIG_BLK_DEV_LOOP, CONFIG_EXT4_FS: all =y in the
     bone-machine 5.4.302 kernel (/proc/config.gz). erofs lower layers are fine (overlayfs only needs an upper/work
     dir on a writable fs, which it does not use here unless /data/adb/modules/.rw exists).
-  - post-mount.sh: ksud kernel nuke-ext4-sysfs (supported by this ksud).
+  - post-mount.sh (ksud post-fs-data, right after metamount.sh and ksud's umount config, before init starts
+    zygote): ksud kernel nuke-ext4-sysfs (supported by this ksud), then (K4 change 5) the per-app umount below.
   A module installed before the metamodule (none yet, or another one such as Mountify) is not in the image:
-  k4-metamodule copies it in at boot_completed the way metainstall.sh would (same conditions, cp -af under
+  metamod copies it in at boot_completed the way metainstall.sh would (same conditions, cp -af under
   ksud's busybox, metainstall.sh's own label functions), so it is mounted from the next boot on; no reinstall.
-  - hide from ordinary apps (k4-metamodule, boot_completed): the ext4 image mount on
-    /data/adb/modules/meta-overlayfs/mnt is a /data/adb line in every /proc/<pid>/mountinfo (what Native Detector /
+  Only into the image metamount.sh mounted at post-fs-data: on the boot of a fresh install (and when the mount
+  failed) the image is not mounted and the import waits for the next boot (2026-11-14; until then the hook
+  loop-mounted the image itself at boot_completed. A mount made after the user unlock gets an ordinary kernel mount
+  ID, see below, so every app forked later had a hole in its mount IDs where the per-app umount took it out, and
+  the apps already running saw the mount). On a fresh install, modules installed before the metamodule are
+  therefore mounted from the third boot on instead of the second.
+  - hide from ordinary apps (post-mount.sh since 1.3.1-k4.2; metamod at boot_completed before that, now
+    the fallback): the ext4 image mount on /data/adb/modules/meta-overlayfs/mnt is a /data/adb line in every
+    /proc/<pid>/mountinfo (what Native Detector /
     banking apps flag, "Suspicious Mount"), and whenever a module overlays a partition that partition's overlay line
     carries lowerdir=/data/adb/modules/.../mnt/<id>/... ("KSU/AP modules.img"); the image also makes a
     /proc/fs/ext4/<loop> entry, which the image's post-mount.sh drops (ksud kernel nuke-ext4-sysfs). ReSukiSU already
     umounts module mounts per non-root app (ksu_uid_should_umount, default on), which hides those lines and gives the
     app the stock partition - but only for mount points on its umount list and only after the kernel is told modules
     are mounted. On a metamodule ROM ksud mounts no module itself, so it never notifies (ksu_module_mounted stays
-    false) and the list stays empty: the per-app umount was dead and every app saw everything. The hook now, every
-    boot, adds the image mount point and each live "KSU" overlay mount point (read from mountinfo, so only partitions
-    actually overlaid) to the kernel umount list and notifies the kernel (ksud kernel umount add / notify-module-
-    mounted). Non-root apps then see the stock partitions; the shell and su-granted apps keep the modules. Not a
-    detach (umount -l would hide the image from root too, but a later module install re-mounts it - a second ext4
-    superblock on one backing file while overlayfs pins the first, which can corrupt the image). ROM-side (hook)
-    change only; the shipped zip is unchanged (still 1.3.1-k4.1, versionCode 13101), so there is no in-place
-    metamodule update. No susfs on this kernel (CONFIG_KSU_SUSFS off), so a su-granted app or a process not covered by
-    the per-app umount still sees the mounts - a generic KernelSU trait, not hideable here without kernel changes.
+    false) and the list stays empty: the per-app umount was dead and every app saw everything. Every boot, the image
+    mount point and each live "KSU" overlay mount point (read from mountinfo, so only partitions actually overlaid)
+    go on the kernel umount list and the kernel is notified (ksud kernel umount add / notify-module-mounted, the
+    same call other metamodules make after mounting, e.g. magic_mount_rs's metamount.sh). Non-root apps then see the
+    stock partitions; the shell and su-granted apps keep the modules. Not a detach (umount -l would hide the image
+    from root too, but a later module install re-mounts it - a second ext4 superblock on one backing file while
+    overlayfs pins the first, which can corrupt the image).
+    When: 9.3.88 did it from metamod at boot_completed (no zip change), so every app forked before that -
+    SystemUI, the launcher, the keyboard, persistent apps such as microG's - kept the module mounts for the whole
+    boot. 1.3.1-k4.2 (2026-11-14) does it in its post-mount.sh (K4 change 5), which ksud runs inside post-fs-data,
+    after metamount.sh; init starts zygote only when ksud's post-fs-data exec has returned, so the list is in
+    place before the first app. ksud's shared script deadline (BOOT_STAGE_TIMEOUT, 35 s from the start of
+    post-fs-data) is the one limit: if the earlier post-fs-data scripts used it up, ksud starts post-mount.sh
+    without waiting. metamod still registers at boot_completed as the fallback (an older or another build, the
+    boot of the in-place update); entries already on the list are left alone (the kernel refuses duplicates).
+    Mount IDs: meta-overlayfs's mounts are made by ksud (u:r:ksu:s0) at post-fs-data, before /data/media/0 is first
+    opened, so the SUSFS kernel gives them IDs >= DEFAULT_KSU_MNT_ID (2e9) that never show among an app's normal
+    IDs: their per-app umount leaves no gap in an app's mount ID sequence.
+    Migration: an installed 1.3.1-k4.1 (13101, 9.3.83-9.3.119) or the unmodified 13100 is updated in place at
+    boot_completed (post-mount.sh, module.prop, CHANGES.txt are the files that differ from 13101), effective from
+    the next boot. Behaviour change for testers with modules: apps started during boot now get the stock partitions
+    too, as apps started later already did since 9.3.88 (and as KernelSU's per-app umount is meant to work); an app
+    that needs a module's files without root gets "Umount modules" turned off in its KernelSU App Profile.
+    The kernel has SUSFS 2.3.0 since 2026-11-03 (CONFIG_KSU_SUSFS=y), but the ROM sets no SUSFS toggle
+    (hide_sus_mnts_for_non_su_procs stays off), so a su-granted app or a process not covered by the per-app umount
+    still sees the mounts unless the user enables SUSFS hiding.
 
 Alternatives looked at (all metamodules in the official KernelSU-Modules-Repo org):
   - meta-mm (Magic Mount, 7a72) v1.0.1-sprout: GitHub repo is a placeholder, its sourceUrl
@@ -72,7 +102,7 @@ Alternatives looked at (all metamodules in the official KernelSU-Modules-Repo or
   - hybrid_mount v6.2.0 (Apache-2.0): three mount engines (OverlayFS, magic mount, Kasumi), 3.4 MB, web UI: far
     more than "mount the modules", more to go wrong in a default.
 
-K4 changes (meta-overlayfs-k4/K4_CHANGES.txt; each changed script says what changed, look for "K4"):
+ROM changes (meta-overlayfs-rom/CHANGES.txt; each changed script says what changed, look for "ROM"):
   Found on 9.3.81 (2026-10-24): with the unmodified 1.3.1 the phone bootlooped into recovery after an Adreno V@0849
   driver module (no customize.sh) was installed through it. KernelSU's installer labels everything under
   system/vendor vendor_file, metainstall.sh copies those labels into the image, so /vendor/lib64/egl/*.so (and the
@@ -84,7 +114,7 @@ K4 changes (meta-overlayfs-k4/K4_CHANGES.txt; each changed script says what chan
   file and directory vendor_file and its mnt/ directories unlabeled.
   1. metainstall.sh: set_perm got a mode in its SELinux-context argument (set_perm <dir> 0 0 0755 0644), which
      printed "chcon: invalid context: 0644" on every install and left mnt/ and mnt/<id> unlabeled.
-  2. metainstall.sh: on a ROM with /system/bin/k4-gpu-driver, a module carrying an Adreno set
+  2. metainstall.sh: on a ROM with /system/bin/gpudrv, a module carrying an Adreno set
      ({vendor,system/vendor}/{lib64,lib}/egl/libGLESv2_adreno.so) is not copied into the image; the GPU driver
      selector imports it with the stock labels, its allowlist and a trial boot (also the first boot after the
      install). metamount.sh removes such a module's copy that an earlier install left in the image.
@@ -93,6 +123,9 @@ K4 changes (meta-overlayfs-k4/K4_CHANGES.txt; each changed script says what chan
      vendor_hal_file one, /vendor/etc the vendor_configs_file one). Files keep the module's labels.
   4. metamount.sh: the image copy of an uninstalled module is removed (metauninstall.sh runs before the image is
      mounted and skips it; a reinstall of the same id then also mounted the old version's leftover files).
-  k4-metamodule updates an installed meta-overlayfs with a lower versionCode (the unmodified 13100, installed
-  by 9.3.81) to this build in place, and completes a fresh install at once (no pending state: ksud blocks every
+  5. post-mount.sh (1.3.1-k4.2, 2026-11-14): after the upstream nuke-ext4-sysfs line, the image mount and each
+     "KSU" partition overlay go on KernelSU's per-app umount list and the kernel is notified, before zygote (see
+     "hide from ordinary apps" above). Only when the image is mounted; a failed add (already listed) is not counted.
+  metamod updates an installed meta-overlayfs with a lower versionCode (the unmodified 13100, installed
+  by 9.3.81, or 1.3.1-k4.1 = 13101, shipped by 9.3.83-9.3.119) to this build in place, and completes a fresh install at once (no pending state: ksud blocks every
   module install while a metamodule is pending, "Installation Blocked ... Reboot to apply changes first").

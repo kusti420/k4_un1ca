@@ -1,0 +1,16 @@
+<resources>
+    <string name="zzzzz_refusal_duplicate">El archivo contiene «%1$s» dos veces.</string>
+    <string name="zzzzz_refusal_count">Demasiados archivos (máximo %1$s).</string>
+    <string name="zzzzz_refusal_size">El paquete es demasiado grande (máximo 4 MiB).</string>
+    <string name="zzzzz_refusal_unsigned">El paquete no está firmado. Falta SIGNATURE.</string>
+    <string name="zzzzz_refusal_header">SIGNATURE no es una firma de aplicación de Abyss (#abyss-tree v1).</string>
+    <string name="zzzzz_refusal_line">La línea %1$s de SIGNATURE tiene un formato incorrecto.</string>
+    <string name="zzzzz_refusal_order">La lista de archivos de SIGNATURE está desordenada.</string>
+    <string name="zzzzz_refusal_missing">«%1$s» tiene firma, pero falta en el paquete.</string>
+    <string name="zzzzz_refusal_changed">«%1$s» se modificó después de firmarse.</string>
+    <string name="zzzzz_refusal_unlisted">«%1$s» está en el paquete, pero no tiene firma.</string>
+    <string name="zzzzz_refusal_limits">El paquete es demasiado grande (máximo %1$s archivos y 4 MiB).</string>
+    <string name="zzzzz_refusal_signature">Firma no válida — %1$s.</string>
+    <string name="zzzzz_refusal_path">Nombre de archivo no permitido «%1$s».</string>
+    <string name="zzzzz_refusal_file">«%1$s» es demasiado grande (máximo 1 MiB).</string>
+</resources>

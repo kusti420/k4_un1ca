@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds prebuilt/k4neuralmpp (arm64, vendor, plain C) from this directory.
+# Builds prebuilt/mppfrcserver (arm64, vendor, plain C) from this directory.
 # Needs an AOSP tree for the toolchain only: the prebuilt clang, the NDK sysroot produced by a platform build
 # (API 30 stubs of libc, libm, libdl, liblog, libbinder_ndk) and bionic's crtbegin_dynamic.o / crtend_android.o.
 #   AOSP=~/git/android ./build.sh
@@ -16,5 +16,5 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 cp "$CRT/crtbegin_dynamic/android_arm64_armv8-a/crtbegin_dynamic.o" "$CRT/crtend_android/android_arm64_armv8-a/crtend_android.o" "$T/"
 "$CLANG" --target=aarch64-linux-android30 --sysroot="$SYSROOT" -B"$T" -O2 -fPIE -pie -Wall -Wno-unused-function -ffp-contract=fast \
     -Wl,--export-dynamic-symbol=remote_handle64_control \
-    k4neuralmpp.c k4n_engine.c -o ../prebuilt/k4neuralmpp -lbinder_ndk -llog -lm -ldl
-ls -la ../prebuilt/k4neuralmpp; sha256sum ../prebuilt/k4neuralmpp
+    -Wl,--export-dynamic-symbol=ioctl mppfrcserver.c mfrc_engine.c quiet-sync.c -o ../prebuilt/mppfrcserver -lbinder_ndk -llog -lm -ldl
+ls -la ../prebuilt/mppfrcserver; sha256sum ../prebuilt/mppfrcserver

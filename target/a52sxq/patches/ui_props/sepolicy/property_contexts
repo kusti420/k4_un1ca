@@ -1,0 +1,42 @@
+# ui_props (target/a52sxq/patches/ui_props/sepolicy/property_contexts): exact lines beat the persist.sys. / sys. / ro.boot. prefix defaults
+persist.sys.qs_panel_style    u:object_r:ui_config_prop:s0 exact string
+persist.sys.qs_panel_clock    u:object_r:ui_config_prop:s0 exact string
+persist.sys.qs_panel_top      u:object_r:ui_config_prop:s0 exact string
+persist.sys.qs_panel_wide     u:object_r:ui_config_prop:s0 exact string
+persist.sys.recents_style     u:object_r:ui_config_prop:s0 exact string
+persist.sys.zram_algorithm    u:object_r:ui_config_prop:s0 exact string
+persist.sys.a52sxq.k6x_perf   u:object_r:ui_config_prop:s0 exact string
+sys.a52sxq.k6x_perf           u:object_r:ui_config_prop:s0 exact string
+ro.boot.a52sxq.k612vb         u:object_r:ui_config_prop:s0 exact string
+ro.boot.a52sxq.susfs          u:object_r:ui_config_prop:s0 exact string
+persist.sys.boot_sound        u:object_r:ui_config_prop:s0 exact string
+
+# ROM switches/state read only by system_server, Settings, SystemUI, init and the shell
+persist.sys.asks_check        u:object_r:ui_config_prop:s0 exact string
+persist.sys.hwui_vulkan       u:object_r:ui_config_prop:s0 exact string
+persist.sys.aod_brightness    u:object_r:ui_config_prop:s0 exact string
+persist.sys.adaptive_idle_ms  u:object_r:ui_config_prop:s0 exact string
+persist.sys.home_depth_clock  u:object_r:ui_config_prop:s0 prefix string
+persist.sys.lock_bfu_snapshot u:object_r:ui_config_prop:s0 exact string
+persist.sys.remaster_dn_kpx   u:object_r:ui_config_prop:s0 exact string
+persist.sys.samsung_wakeup    u:object_r:ui_config_prop:s0 exact string
+persist.sys.wakeup_dsp_bits   u:object_r:ui_config_prop:s0 exact string
+persist.sys.staged_base_fp    u:object_r:ui_config_prop:s0 exact string
+persist.sys.setup_defaults_v1 u:object_r:ui_config_prop:s0 exact string
+sys.mainline.legacy           u:object_r:ui_config_prop:s0 exact string
+sys.mainline.legacy_prefix    u:object_r:ui_config_prop:s0 exact string
+sys.mainline.staged_boot      u:object_r:ui_config_prop:s0 exact string
+# build.prop identity of the ROM: default_prop is readable by every app, ui_config_prop only by Settings (ROM version row)
+ro.build.version.rom           u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_release   u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_commit    u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_name      u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_variant   u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_device    u:object_r:ui_config_prop:s0 exact string
+ro.build.version.rom_timestamp u:object_r:ui_config_prop:s0 exact string
+# ui_hook_prop: switches that framework code reads inside app processes (SemFloatingFeature hook, Play Integrity hook in
+# GMS / Play Store, Gallery slow-motion router) - system/platform/privileged apps and GMS read them, ordinary apps cannot
+persist.sys.gms_certprops     u:object_r:ui_hook_prop:s0 exact string
+persist.sys.pif.              u:object_r:ui_hook_prop:s0 prefix string
+persist.sys.native_blur       u:object_r:ui_hook_prop:s0 exact string
+persist.sys.slowmo_           u:object_r:ui_hook_prop:s0 prefix string

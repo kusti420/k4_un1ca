@@ -1,0 +1,213 @@
+Subject: [PATCH] Refresh changed stock APNs on same-ID upgrades and retain edited conflicts
+
+diff --git a/smali/com/android/providers/telephony/TelephonyProvider.smali b/smali/com/android/providers/telephony/TelephonyProvider.smali
+--- a/smali/com/android/providers/telephony/TelephonyProvider.smali
++++ b/smali/com/android/providers/telephony/TelephonyProvider.smali
+@@ -26331,13 +26331,13 @@
+     const/4 v0, 0x0
+
+     if-nez v14, :cond_1
+
+-    const-string v1, "Detected wrong APN from apn-changes."
++    const-string v1, "Skipping rejected APN from apn-changes."
+
+     invoke-static {v1}, Lcom/android/providers/telephony/TelephonyProvider;->log(Ljava/lang/String;)V
+
+-    return v0
++    return v12
+
+     :cond_1
+     new-instance v2, Ljava/lang/StringBuilder;
+
+@@ -26390,8 +26390,42 @@
+
+     move v6, v0
+
+     :cond_2
++    const-string v0, "owned_by"
++
++    invoke-interface {v3, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
++
++    move-result v0
++
++    invoke-interface {v3, v0}, Landroid/database/Cursor;->getInt(I)I
++
++    move-result v0
++
++    if-eqz v0, :matched_edit
++
++    const-string v0, "edited"
++
++    invoke-interface {v3, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
++
++    move-result v0
++
++    invoke-interface {v3, v0}, Landroid/database/Cursor;->getInt(I)I
++
++    move-result v0
++
++    if-eqz v0, :replay
++
++    const/4 v7, 0x4
++
++    if-eq v0, v7, :replay
++
++    :matched_edit
++    const/4 v9, 0x1
++
++    goto :goto_0
++
++    :replay
+     const-string v0, "mvno_type"
+
+     invoke-interface {v3, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+
+@@ -26420,9 +26454,9 @@
+     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+-    const-string v0, " and bearer_bitmask!="
++    const-string v0, " and edited in (0,4) and owned_by!=0 and bearer_bitmask!="
+
+     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+     const/16 v0, 0x8f8
+@@ -26553,8 +26587,10 @@
+
+     invoke-interface {v3}, Landroid/database/Cursor;->close()V
+
+     :cond_4
++    if-nez v9, :cond_8
++
+     const-wide/16 v15, 0x0
+
+     if-nez v0, :cond_5
+
+@@ -26981,28 +27017,8 @@
+
+     const-string v2, "edited=0 and owned_by!=0"
+
+     invoke-virtual {v3, v1, v2, v6}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+-
+-    const-string v1, "VZW"
+-
+-    invoke-static {v7}, Lcom/android/internal/telephony/TelephonyFeatures;->getMainOperatorName(I)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_5
+-
+-    const-string v1, "updateApnDb: Delete VZW APNs"
+-
+-    invoke-static {v1}, Lcom/android/providers/telephony/TelephonyProvider;->log(Ljava/lang/String;)V
+-
+-    iget-object v1, p0, Lcom/android/providers/telephony/TelephonyProvider;->mOpenHelper:Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;
+-
+-    invoke-static {v1, v3}, Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;->-$$Nest$mdeleteRowWhereVzwNumeric(Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;Landroid/database/sqlite/SQLiteDatabase;)V
+     :try_end_4
+     .catch Landroid/database/SQLException; {:try_start_4 .. :try_end_4} :catch_0
+     .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+@@ -40108,9 +40124,17 @@
+     const-wide/16 v17, -0x1
+
+     cmp-long v0, v2, v17
+
+-    if-nez v0, :cond_c
++    if-eqz v0, :cond_b
++
++    iget-object v0, v1, Lcom/android/providers/telephony/TelephonyProvider;->mOpenHelper:Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;
++
++    invoke-virtual {v0}, Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;->needsStockApns()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_c
+
+     :cond_b
+     const-string v0, "onCreate: do updateApnDb()"
+
+diff --git a/smali/com/android/providers/telephony/TelephonyProvider$DatabaseHelper.smali b/smali/com/android/providers/telephony/TelephonyProvider$DatabaseHelper.smali
+--- a/smali/com/android/providers/telephony/TelephonyProvider$DatabaseHelper.smali
++++ b/smali/com/android/providers/telephony/TelephonyProvider$DatabaseHelper.smali
+@@ -5142,10 +5142,18 @@
+
+     move-result v0
+
+     if-eqz v0, :cond_2
+
++    const/4 v7, 0x1
++
++    if-eq v0, v7, :close_cursor
++
++    const/4 v7, 0x4
++
++    if-eq v0, v7, :close_cursor
++
+     if-ne v0, v1, :cond_0
+
+     const/4 v0, 0x3
+
+     goto :goto_0
+@@ -5174,10 +5182,11 @@
+
+     move-object v2, p1
+
+     invoke-static/range {v2 .. v8}, Lcom/android/providers/telephony/TelephonyProvider;->mergeFieldsAndUpdateDb(Landroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;Landroid/database/Cursor;Landroid/content/ContentValues;Landroid/content/ContentValues;ZLandroid/content/Context;)V
+
++    :close_cursor
+     invoke-interface {v4}, Landroid/database/Cursor;->close()V
+
+     :cond_3
+     return-void
+ .end method
+@@ -6773,9 +6782,44 @@
+     invoke-static {p0}, Lcom/android/providers/telephony/TelephonyProvider;->-$$Nest$smlog(Ljava/lang/String;)V
+
+     return v0
+ .end method
+
++.method public final needsStockApns()Z
++    .locals 4
++
++    const-wide v2, 0x2b946f7eL
++
++    invoke-direct {p0}, Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;->getApnConfChecksum()J
++
++    move-result-wide v0
++
++    cmp-long v0, v0, v2
++
++    if-eqz v0, :unchanged
++
++    invoke-direct {p0}, Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;->getApnConfFile()Ljava/io/File;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0}, Lcom/android/providers/telephony/TelephonyProvider$DatabaseHelper;->getChecksum(Ljava/io/File;)J
++
++    move-result-wide v0
++
++    cmp-long v0, v0, v2
++
++    if-nez v0, :unchanged
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :unchanged
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method public onCreate(Landroid/database/sqlite/SQLiteDatabase;)V
+     .locals 4
+
+     invoke-static {}, Lcom/android/providers/telephony/TelephonyProvider;->startProcessLog()V

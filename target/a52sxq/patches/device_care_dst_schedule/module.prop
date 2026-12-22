@@ -1,0 +1,4 @@
+id=a52sxq_device_care_dst_schedule
+name=Galaxy A52s 5G: Device Care local schedule after daylight saving changes
+author=kusti420
+description=Calculate each daily restart or optimization alarm using its configured wall-clock time on the target day.

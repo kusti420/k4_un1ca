@@ -1,0 +1,16 @@
+<resources>
+    <string name="zzzzz_refusal_duplicate">تحتوي الحزمة على «%1$s» مرتين.</string>
+    <string name="zzzzz_refusal_count">عدد الملفات كبير جدًا (الحد الأقصى %1$s).</string>
+    <string name="zzzzz_refusal_size">حجم الحزمة كبير جدًا (الحد الأقصى 4 MiB).</string>
+    <string name="zzzzz_refusal_unsigned">الحزمة غير موقّعة. ملف SIGNATURE مفقود.</string>
+    <string name="zzzzz_refusal_header">لا يحتوي ملف SIGNATURE على توقيع تطبيق Abyss بتنسيق ‎#abyss-tree v1‎.</string>
+    <string name="zzzzz_refusal_line">تنسيق السطر %1$s في ملف SIGNATURE غير صحيح.</string>
+    <string name="zzzzz_refusal_order">ترتيب الملفات في SIGNATURE غير صحيح.</string>
+    <string name="zzzzz_refusal_missing">الملف «%1$s» موقّع لكنه غير موجود في الحزمة.</string>
+    <string name="zzzzz_refusal_changed">تم تعديل «%1$s» بعد توقيعه.</string>
+    <string name="zzzzz_refusal_unlisted">الملف «%1$s» موجود في الحزمة لكنه غير موقّع.</string>
+    <string name="zzzzz_refusal_limits">الحزمة كبيرة جدًا (الحد الأقصى %1$s ملفًا و4 MiB).</string>
+    <string name="zzzzz_refusal_signature">التوقيع غير صالح — %1$s.</string>
+    <string name="zzzzz_refusal_path">اسم الملف «%1$s» غير مسموح به.</string>
+    <string name="zzzzz_refusal_file">حجم «%1$s» كبير جدًا (الحد الأقصى 1 MiB).</string>
+</resources>

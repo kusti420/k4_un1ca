@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- frameworks/opt/slimrecent/res/anim/slim_recent_screen_enter_orig_right.xml (config_slimRecentDefaultDurOrig 150 ms):
+     the panel window's enter animation, run by the window manager (styles.xml slim_recents_window_right). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/decelerate_interpolator">
+    <translate android:fromXDelta="100%p" android:toXDelta="0"
+        android:duration="150" />
+</set>

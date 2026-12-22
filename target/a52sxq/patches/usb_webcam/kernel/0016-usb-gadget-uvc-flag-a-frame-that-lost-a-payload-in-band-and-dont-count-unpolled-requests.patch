@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: flag a frame that lost a payload in-band, don't count requests the host never polled
 
 Since 0012 a frame is queued as a whole, EOF payload included, before the

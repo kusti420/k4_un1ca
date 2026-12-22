@@ -36,13 +36,13 @@ tmp, info, target = m.group(2), m.group(3), m.group(5)
 nul = re.search(r"\n    const/16 (v\d+), 0x0\n", body[:m.start()])
 assert nul, "null register"
 guard = (m.group(1) +
-         "\n    if-eqz %(i)s, :unica_native_ok\n"
+         "\n    if-eqz %(i)s, :sec_ext_native_ok\n"
          "\n    iget %(t)s, %(i)s, Landroid/content/pm/ServiceInfo;->flags:I\n"
          "\n    and-int/lit8 %(t)s, %(t)s, 0x22\n"
          "\n    xor-int/lit8 %(t)s, %(t)s, 0x22\n"
-         "\n    if-nez %(t)s, :unica_native_ok\n"
+         "\n    if-nez %(t)s, :sec_ext_native_ok\n"
          "\n    move-object/from16 %(i)s, %(n)s\n"
-         "\n    :unica_native_ok\n" % {"i": info, "t": tmp, "n": nul.group(1)} +
+         "\n    :sec_ext_native_ok\n" % {"i": info, "t": tmp, "n": nul.group(1)} +
          m.group(4))
 body = body[:m.start()] + guard + body[m.end():]
 s = s[:start] + body + s[end:]
@@ -54,7 +54,7 @@ open(f, "w").write(s)
 start = s.index(".method public final bindServiceLocked(")
 end = s.index(".end method", start)
 body = s[start:end]
-assert "unica_chrome_done" not in body, "bindServiceLocked already patched"
+assert "sec_ext_chrome_done" not in body, "bindServiceLocked already patched"
 hdr = re.match(r"(\.method public final bindServiceLocked\(Landroid/app/IApplicationThread;Landroid/os/IBinder;Landroid/content/Intent;[^\n]*\n    \.locals (\d+)\n)", body)
 assert hdr, "bindServiceLocked header"
 nloc = int(hdr.group(2))
@@ -68,7 +68,7 @@ redirect = """
 
     move-result-object v1
 
-    if-eqz v1, :unica_chrome_done
+    if-eqz v1, :sec_ext_chrome_done
 
     invoke-virtual {v1}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
 
@@ -80,7 +80,7 @@ redirect = """
 
     move-result v4
 
-    if-eqz v4, :unica_chrome_done
+    if-eqz v4, :sec_ext_chrome_done
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
@@ -102,7 +102,7 @@ redirect = """
 
     invoke-virtual {v0, v3, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    :unica_chrome_done
+    :sec_ext_chrome_done
 """
 body = body[:hdr.end()] + redirect + body[hdr.end():]
 s = s[:start] + body + s[end:]

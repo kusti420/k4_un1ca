@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: queue whole 1080p frames of bright scenes, 128 requests by default
 
 0012 queues each frame in one go with up to 64 requests (3 x 1024-byte

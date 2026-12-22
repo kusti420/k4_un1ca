@@ -9,7 +9,10 @@
 # last touch. Idle timer: once nothing has been drawn for that long the scheduler drops to the policy minimum.
 # So the panel switches at most once up per touch session and once down after it, instead of per gesture.
 #
-# When Adaptive drops to 60 Hz is NOT decided by these two timers but by a system_server vote (K4AdaptiveTouch,
+# While Samsung requests passive mode, hold Adaptive at the physical high-speed maximum
+# through both idle and touch. Slot 8 yields to higher constraints and stays out of
+# app render votes. Outside those flicker-sensitive conditions the delay still applies.
+# When Adaptive drops to 60 Hz is NOT decided by these two timers but by a system_server vote (SecAdaptiveTouchVote,
 # below): any frame resets the idle timer, and frames without layer votes would otherwise pick 120 Hz again. That
 # delay is user-selectable (Settings > Display > "Adaptive smoothness delay", ADAPTIVE_IDLE_CHOICES_MS, default
 # ADAPTIVE_IDLE_DEFAULT_MS = 2 s; 3 s fixed up to 9.3.15, 2 s fixed in 9.3.16) and lives in the system property
@@ -20,7 +23,7 @@
 # once the vote has made the primary range single-rate [60, 60] the same touch boost ("rank the primary range
 # descending") yields 60 Hz, so an earlier vote cannot bounce back. 500 ms on top of the longest choice keeps the
 # timer expiry and the vote from racing when both would otherwise fall on the same instant.
-ADAPTIVE_IDLE_PROP="persist.sys.k4.adaptive_idle_ms"
+ADAPTIVE_IDLE_PROP="persist.sys.adaptive_idle_ms"
 ADAPTIVE_IDLE_CHOICES_MS="1000 1500 2000 2500 3000"
 ADAPTIVE_IDLE_DEFAULT_MS=2000
 ADAPTIVE_IDLE_MIN_MS="$(tr " " "\n" <<< "$ADAPTIVE_IDLE_CHOICES_MS" | sort -n | head -n 1)"
@@ -149,7 +152,7 @@ fi
 #     Samsung only offers it on switchable (HFR mode 1) panels, where it means a fixed maximum. Vote
 #     [max, max] for it instead, so High is a single-rate 120 Hz policy (Vote.forPolicyRate(120, 120) also
 #     disables refresh-rate switching) on the A52s too. That vote is physical only; the 120 fps render floor that
-#     makes High "120 always" is placed by K4AdaptiveTouch (below) in two other slots, on purpose not in this one.
+#     makes High "120 always" is placed by SecAdaptiveTouchVote (below) in two other slots, on purpose not in this one.
 SERVICES="system/framework/services.jar"
 DECODE_APK "system" "$SERVICES" || ABORT "Failed to decode $SERVICES"
 LOG "- Making refresh_rate_mode 2 (High) a fixed maximum refresh rate vote in RefreshRateController"
@@ -159,7 +162,7 @@ hits = glob.glob(sys.argv[1] + "/smali*/com/android/server/display/mode/RefreshR
 assert len(hits) == 1, "RefreshRateController: %d" % len(hits)
 f = hits[0]
 s = open(f).read()
-if ":cond_unica_rr_always" in s:
+if ":cond_sec_ext_rr_always" in s:
     print("  - already patched"); sys.exit(0)
 m = re.search(r"^\.method public final updateRefreshRateModeLocked\(Z\)V\n.*?^\.end method\n", s, re.M | re.S)
 assert m, "updateRefreshRateModeLocked(Z)V"
@@ -179,7 +182,7 @@ hs = re.search(
     r"    goto :goto_3\n", body, re.S)
 assert hs and body.count("\n    :cond_3\n") == 1, "high-speed vote block"
 always = """
-    :cond_unica_rr_always
+    :cond_sec_ext_rr_always
     iget-object v0, p0, %s
 
     invoke-virtual {v0}, %s
@@ -199,7 +202,7 @@ always = """
     goto :goto_3
 """ % (cfg, hs.group(1), hs.group(2), hs.group(3))
 new = body[:hs.end()] + always + body[hs.end():]
-new = new.replace(branch, "    const/4 v3, 0x2\n\n    if-eq v0, v3, :cond_unica_rr_always\n")
+new = new.replace(branch, "    const/4 v3, 0x2\n\n    if-eq v0, v3, :cond_sec_ext_rr_always\n")
 open(f, "w").write(s[:m.start()] + new + s[m.end():])
 print("  - refresh_rate_mode 2 -> forPolicyRate(max, max)")
 PYEOF
@@ -212,7 +215,7 @@ PYEOF
 # dropped (frame_rate_category_mrr is off), so ordinary UI frames - here a single status bar frame every few
 # seconds while idle on the home screen, "VRI-StatusBar ... voted NoVote" -> "No layers with votes - choose 120.00 Hz"
 # right after each "Idle - choose 60.00 Hz" - push the panel back to 120 Hz, a visible 60 <-> 120 Hz flicker.
-# Fix it in DisplayModeDirector instead: K4AdaptiveTouch votes the minimum high-speed rate [60, 60] at
+# Fix it in DisplayModeDirector instead: SecAdaptiveTouchVote votes the minimum high-speed rate [60, 60] at
 # PRIORITY_FIXED_REFRESH_RATE (8) that delay after the last user-activity power boost, and removes the vote on the next
 # boost. The boost is the one PowerManagerService.userActivityNoUpdateLocked() already sends for touches
 # (nativeSetPowerBoost(INTERACTION) -> SurfaceFlinger::notifyPowerBoost -> the touch timer above), so both
@@ -228,8 +231,13 @@ PYEOF
 # for refresh_rate_mode 1 only. In refresh_rate_mode 2 the slot holds a render rate floor instead, and the same
 # floor is also placed where it binds the app-request range (see the class comment): the High mode vote fixes the
 # panel at 120 Hz but leaves the render range [0, 120], which let SurfaceFlinger compose the whole screen at a
-# playing video's 30 fps in High while Adaptive stayed at 60.
-LOG "- Holding Adaptive at 60 Hz from $ADAPTIVE_IDLE_MIN_MS-$ADAPTIVE_IDLE_MAX_MS ms (default $ADAPTIVE_IDLE_DEFAULT_MS, $ADAPTIVE_IDLE_PROP) after the last touch (K4AdaptiveTouch)"
+# playing video's 30 fps in High while Adaptive stayed at 60. Standard (refresh_rate_mode 0) gets the same floor at
+# the normal-speed maximum (60 fps): its mode vote fixes the panel at 60 Hz with render range [0, 60], and YouTube's
+# video SurfaceView (setFrameRate 30, ExactOrMultiple) made SurfaceFlinger render the whole screen - player UI and
+# a scrolled comment list included - at 30 fps for as long as a video played (tester dump, 9.3.119: renderRate 30,
+# 2 h of 30 Hz in one day). The panel already runs at 60 Hz in Standard, so the floor only stops the render rate
+# from going below it.
+LOG "- Holding Adaptive at 60 Hz from $ADAPTIVE_IDLE_MIN_MS-$ADAPTIVE_IDLE_MAX_MS ms (default $ADAPTIVE_IDLE_DEFAULT_MS, $ADAPTIVE_IDLE_PROP) after the last touch (SecAdaptiveTouchVote)"
 python3 - "$APKTOOL_DIR/system/${SERVICES//system\//}" "$ADAPTIVE_IDLE_PROP" "$ADAPTIVE_IDLE_MIN_MS" "$ADAPTIVE_IDLE_DEFAULT_MS" \
     "$ADAPTIVE_IDLE_MAX_MS" << 'PYEOF' || ABORT "Failed to add the Adaptive touch vote"
 import glob, os, re, sys
@@ -246,12 +254,12 @@ def one(rel):
 
 rrc = one("com/android/server/display/mode/RefreshRateController.smali")
 pms = one("com/android/server/power/PowerManagerService.smali")
-if glob.glob(root + "/smali*/com/android/server/display/mode/K4AdaptiveTouch.smali"):
+if glob.glob(root + "/smali*/com/android/server/display/mode/SecAdaptiveTouchVote.smali"):
     print("  - already patched"); sys.exit(0)
 
 RRC = "Lcom/android/server/display/mode/RefreshRateController;"
 CFG = "Lcom/samsung/android/hardware/display/RefreshRateConfig;"
-K4 = "Lcom/android/server/display/mode/K4AdaptiveTouch;"
+K4 = "Lcom/android/server/display/mode/SecAdaptiveTouchVote;"
 s = open(rrc).read()
 for need in (".field public static mHandler:Lcom/android/server/display/DisplayManagerService$DisplayManagerHandler;",
              ".field public static mVotesStorage:Lcom/android/server/display/mode/VotesStorage;",
@@ -262,8 +270,11 @@ hs = re.search(r"invoke-virtual \{v\d+\}, (" + re.escape(CFG) + r"->getHighSpeed
                r"    move-result-object v\d+\n\n"
                r"    invoke-virtual \{v\d+\}, (L[^;]+;)->min\(\)I", s)
 assert hs, "getHighSpeedRefreshRates().min()"
+# Standard's render floor: the normal-speed maximum, read the same way RefreshRateController.getNormalSpeedVote() does
+ns = hs.group(1).replace("->getHighSpeedRefreshRates()", "->getNormalSpeedRefreshRates()")
+assert s.count("invoke-virtual {v0}, " + ns + "\n") >= 1, "getNormalSpeedRefreshRates()"
 
-# The vote slots K4AdaptiveTouch writes, by number: they must still be these priorities, 9 must still be the
+# The vote slots SecAdaptiveTouchVote writes, by number: they must still be these priorities, 9 must still be the
 # app-request cutoff DisplayModeDirector uses, a display's own vote must still replace a global one of the same
 # priority (VotesStorage.getVotes), and Samsung must still write a global priority-9 vote on discrete-VRR panels only
 mode = os.path.dirname(rrc)
@@ -293,7 +304,7 @@ assert re.search(r"    const/16 p5, 0x9\n\n    invoke-virtual \{p3, p1, p5, v2\}
                  open(mode + "/DisplayModeDirector$AppRequestObserver.smali").read()), "AppRequestObserver render range vote"
 
 # 1. RefreshRateController.updateRefreshRateModeLocked(Z): hand every refresh_rate_mode change (v0 = new mode) to
-#    K4AdaptiveTouch right before the PRIORITY_REFRESH_RATE_MODE vote is built
+#    SecAdaptiveTouchVote right before the PRIORITY_REFRESH_RATE_MODE vote is built
 m = re.search(r"^\.method public final updateRefreshRateModeLocked\(Z\)V\n.*?^\.end method\n", s, re.M | re.S)
 assert m, "updateRefreshRateModeLocked(Z)V"
 body = m.group(0)
@@ -303,10 +314,21 @@ anchor = re.findall(r"\n    invoke-virtual \{p1, v0\}, Ljava/util/concurrent/ato
 assert len(anchor) == 1, "mode vote anchor: %d" % len(anchor)
 body = body.replace(anchor[0], "    invoke-static {p0, v0}, %s->onRefreshRateMode(%sI)V\n\n" % (K4, RRC) + anchor[0], 1)
 s = s[:m.start()] + body + s[m.end():]
+# Passive can change without a touch or mode change. Recompute the same votes
+# after the atomic transition. v0 is dead here (the log call just consumed it).
+m = re.search(r"^\.method public updatePassiveLocked\(\)V\n.*?^\.end method", s, re.M | re.S)
+assert m and "->mPassive:Ljava/util/concurrent/atomic/AtomicBoolean;" in m.group()
+notify = "    invoke-virtual {p0}, " + RRC + "->notifyRefreshRateModeLocked()V"
+assert m.group().count(notify) == 1 and "->d(Ljava/lang/String;Ljava/lang/String;)I\n\n" + notify in m.group()
+hook = ("    iget-object v0, p0, " + RRC + "->mRefreshRateMode:Ljava/util/concurrent/atomic/AtomicInteger;\n\n"
+        "    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I\n\n"
+        "    move-result v0\n\n"
+        "    invoke-static {p0, v0}, " + K4 + "->onRefreshRateMode(" + RRC + "I)V\n\n")
+s = s[:m.start()] + m.group().replace(notify, hook + notify) + s[m.end():]
 open(rrc, "w").write(s)
 
 # 2. PowerManagerService.userActivityNoUpdateLocked(PowerGroup, ...): every time it sends the INTERACTION power boost
-#    (the same call that reaches SurfaceFlinger::notifyPowerBoost -> its touch timer), tell K4AdaptiveTouch too
+#    (the same call that reaches SurfaceFlinger::notifyPowerBoost -> its touch timer), tell SecAdaptiveTouchVote too
 p = open(pms).read()
 m = re.search(r"^\.method public final userActivityNoUpdateLocked\(Lcom/android/server/power/PowerGroup;JIII\)Z\n.*?^\.end method\n",
               p, re.M | re.S)
@@ -320,10 +342,10 @@ open(pms, "w").write(p)
 
 # 3. The helper (classes2.dex has more method-id headroom than classes.dex)
 os.makedirs(root + "/smali_classes2/com/android/server/display/mode", exist_ok=True)
-open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.smali", "w").write("""\
+open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVote.smali", "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4AdaptiveTouch.java"
+.source "SecAdaptiveTouchVote.java"
 
 # interfaces
 .implements Ljava/lang/Runnable;
@@ -338,7 +360,8 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 # overrides it. The slot belongs to Samsung's seamless opt-out passive mode, which is off on this device
 # (CoreRune.FW_VRR_SEAMLESS_OPTOUT_PASSIVE); if it ever gets enabled the vote is left to Samsung.
 #
-# High = 120 Hz panel AND 120 fps rendering, always. The mode vote only fixes the physical rate; with frame rate
+# High = 120 Hz panel AND 120 fps rendering, always (Standard: 60 Hz panel and 60 fps rendering, the same way with
+# the normal-speed maximum, see onRefreshRateMode). The mode vote only fixes the physical rate; with frame rate
 # override on, SurfaceFlinger still picks a lower display render rate on its own:
 #  - by content detection once its touch timer runs out (60 fps, or 40 fps for a slow animation - what "Show
 #    refresh rate" displays). It only does that inside the primary range, so in High the FIXED_REFRESH_RATE slot
@@ -372,6 +395,8 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 .field public static final TOUCH:%(K4)s
 
 .field public static volatile sIdleVote:Lcom/android/server/display/mode/Vote;
+
+.field public static volatile sPassiveVote:Lcom/android/server/display/mode/Vote;
 
 .field public static volatile sTouchVote:Lcom/android/server/display/mode/Vote;
 
@@ -429,6 +454,18 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    # High and Standard publish the same non-null vote for both states.
+    # Always cancel the previous timer and post TOUCH before testing the
+    # volatile pair. Adaptive and mixed snapshots retain the idle timer.
+    sget-object v2, %(K4)s->sTouchVote:Lcom/android/server/display/mode/Vote;
+
+    if-eqz v2, :schedule_idle
+
+    sget-object v3, %(K4)s->sIdleVote:Lcom/android/server/display/mode/Vote;
+
+    if-eq v2, v3, :cond_0
+
+    :schedule_idle
     invoke-static {}, %(K4)s->idleDelayMs()J
 
     move-result-wide v2
@@ -478,16 +515,19 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 .end method
 
 # RefreshRateController.updateRefreshRateModeLocked(): Adaptive (1) on the main display arms the idle vote,
-# High (2) holds the render rate floor both touched and idle (sTouchVote is non-null in High only; setIdle()
-# puts it into slot 8 and slot 9), any other mode clears both; then start a fresh idle window
+# High (2) holds the render rate floor [high-speed max] and Standard (0) the floor [normal-speed max] both touched
+# and idle (sTouchVote is non-null in High and Standard only; setIdle() puts it into slot 8 and slot 9), any other
+# mode clears both; then start a fresh idle window
 .method public static onRefreshRateMode(%(RRC)sI)V
-    .locals 3
+    .locals 4
 
     iget-boolean v0, p0, %(RRC)s->mIsExtraBuiltinScreen:Z
 
     if-nez v0, :cond_0
 
     const/4 v0, 0x0
+
+    const/4 v3, 0x0
 
     const/4 v2, 0x0
 
@@ -501,6 +541,25 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 
     move-result-object v0
 
+    iget-object v1, p0, %(RRC)s->mPassive:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+
+    move-result v1
+
+    if-eqz v1, :adaptive_min
+
+    invoke-virtual {v0}, %(SR)s->max()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-static {v1, v1}, Lcom/android/server/display/mode/Vote;->forPhysicalRefreshRates(FF)Lcom/android/server/display/mode/CombinedVote;
+
+    move-result-object v3
+
+    :adaptive_min
     invoke-virtual {v0}, %(SR)s->min()I
 
     move-result v0
@@ -516,7 +575,7 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
     :cond_2
     const/4 v1, 0x2
 
-    if-ne p1, v1, :cond_1
+    if-ne p1, v1, :cond_3
 
     iget-object v0, p0, %(RRC)s->mConfig:%(CFG)s
 
@@ -524,6 +583,7 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 
     move-result-object v0
 
+    :goto_0
     invoke-virtual {v0}, %(SR)s->max()I
 
     move-result v0
@@ -536,7 +596,22 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 
     move-object v0, v2
 
+    goto :cond_1
+
+    :cond_3
+    if-nez p1, :cond_1
+
+    iget-object v0, p0, %(RRC)s->mConfig:%(CFG)s
+
+    invoke-virtual {v0}, %(NS)s
+
+    move-result-object v0
+
+    goto :goto_0
+
     :cond_1
+    sput-object v3, %(K4)s->sPassiveVote:Lcom/android/server/display/mode/Vote;
+
     sput-object v0, %(K4)s->sIdleVote:Lcom/android/server/display/mode/Vote;
 
     sput-object v2, %(K4)s->sTouchVote:Lcom/android/server/display/mode/Vote;
@@ -548,8 +623,8 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 .end method
 
 # Display thread. Slot 8 (PRIORITY_FIXED_REFRESH_RATE): the idle vote while idle, sTouchVote while touched (null
-# in Adaptive = vote removed; High's render floor in High). Slot 9 (global app-request render range): sTouchVote
-# in both states, i.e. High's render floor or nothing. VotesStorage.updateVote() ignores an unchanged vote.
+# in Adaptive = vote removed; the render floor in High/Standard). Slot 9 (global app-request render range):
+# sTouchVote in both states, i.e. the High/Standard render floor or nothing. VotesStorage.updateVote() ignores an unchanged vote.
 .method public static setIdle(Z)V
     .locals 4
 
@@ -564,6 +639,10 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
     sget-boolean v1, Lcom/samsung/android/rune/CoreRune;->FW_VRR_SEAMLESS_OPTOUT_PASSIVE:Z
 
     if-nez v1, :cond_1
+
+    sget-object v1, %(K4)s->sPassiveVote:Lcom/android/server/display/mode/Vote;
+
+    if-nez v1, :cond_0
 
     move-object v1, v3
 
@@ -600,11 +679,11 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4AdaptiveTouch.sma
 
     return-void
 .end method
-""" % dict(K4=K4, RRC=RRC, CFG=CFG, HS=hs.group(1), SR=hs.group(2), IDLE_PROP=IDLE_PROP,
+""" % dict(K4=K4, RRC=RRC, CFG=CFG, HS=hs.group(1), NS=ns, SR=hs.group(2), IDLE_PROP=IDLE_PROP,
            IDLE_MIN="0x%x" % IDLE_MIN, IDLE_DEFAULT="0x%x" % IDLE_DEFAULT, IDLE_MAX="0x%x" % IDLE_MAX,
            IDLE_MIN_DEC=IDLE_MIN, IDLE_DEFAULT_DEC=IDLE_DEFAULT, IDLE_MAX_DEC=IDLE_MAX))
 print("  - idle vote on PRIORITY_FIXED_REFRESH_RATE, armed from PowerManagerService user activity, delay from %s" % IDLE_PROP)
-print("  - High: render floor in the FIXED_REFRESH_RATE slot and the global app-request render range slot (%d, %d)"
+print("  - High/Standard: render floor in the FIXED_REFRESH_RATE slot and the global app-request render range slot (%d, %d)"
       % (prio["PRIORITY_FIXED_REFRESH_RATE"], prio["PRIORITY_APP_REQUEST_RENDER_FRAME_RATE_RANGE"]))
 PYEOF
 
@@ -618,7 +697,7 @@ PYEOF
 # and SurfaceFlinger picked 40 fps on the 120 Hz mode (30 fps on 60 Hz) in High, Adaptive and Standard alike.
 # Ignore such a value right where the two settings are read: a finite, positive rate more than 1 Hz below the
 # lowest refresh rate the display has is treated as unset (peak -> the default peak the observer already uses,
-# min -> 0), with one WARN line (tag K4RefreshRate) per ignored value. The floor is the lowest rate among the
+# min -> 0), with one WARN line (tag SecRefreshRate) per ignored value. The floor is the lowest rate among the
 # display's modes, but never above the panel minimum from TARGET_LCD_CONFIG_HFR_SUPPORTED_REFRESH_RATE, so a mode
 # list narrowed at runtime cannot turn a deliberate 60 into "stale". Everything that means something keeps working:
 # 0 (off), infinity (Force peak refresh rate), 60 as a real cap, 120 (the retired UN1CA Force peak toggle wrote
@@ -638,17 +717,17 @@ def one(rel):
     assert len(hits) == 1, "%s: %d" % (rel, len(hits))
     return hits[0]
 
-K4 = "Lcom/android/server/display/mode/K4RefreshRateSettings;"
+K4 = "Lcom/android/server/display/mode/SecRefreshRateSettings;"
 OBS = "Lcom/android/server/display/mode/DisplayModeDirector$SettingsObserver;"
 DMD = "Lcom/android/server/display/mode/DisplayModeDirector;"
 MODES = "Landroid/util/SparseArray;"
 obs = one("com/android/server/display/mode/DisplayModeDirector$SettingsObserver.smali")
-helper = glob.glob(root + "/smali*/com/android/server/display/mode/K4RefreshRateSettings.smali")
+helper = glob.glob(root + "/smali*/com/android/server/display/mode/SecRefreshRateSettings.smali")
 s = open(obs).read()
 if K4 in s:
     assert len(helper) == 1, "hooked, but %d helper classes" % len(helper)
     print("  - already patched"); sys.exit(0)
-assert not helper, "stale K4RefreshRateSettings.smali"
+assert not helper, "stale SecRefreshRateSettings.smali"
 
 # no other class of the display code may read the two keys (the Injector only builds their Uris)
 readers = sorted(os.path.basename(f) for f in glob.glob(root + "/smali*/com/android/server/display/**/*.smali", recursive=True)
@@ -699,12 +778,12 @@ body = body[:rd.end(1)] + modes("v3") + \
 assert body.count(K4) == 2
 open(obs, "w").write(s[:m.start()] + body + s[m.end():])
 
-# The helper (classes2.dex, next to K4AdaptiveTouch)
+# The helper (classes2.dex, next to SecAdaptiveTouchVote)
 os.makedirs(root + "/smali_classes2/com/android/server/display/mode", exist_ok=True)
-open(root + "/smali_classes2/com/android/server/display/mode/K4RefreshRateSettings.smali", "w").write("""\
+open(root + "/smali_classes2/com/android/server/display/mode/SecRefreshRateSettings.smali", "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4RefreshRateSettings.java"
+.source "SecRefreshRateSettings.java"
 
 
 # Settings.System peak_refresh_rate / min_refresh_rate, as DisplayModeDirector$SettingsObserver reads them:
@@ -861,7 +940,7 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4RefreshRateSettin
 
     move-result-object v0
 
-    const-string v1, "K4RefreshRate"
+    const-string v1, "SecRefreshRate"
 
     invoke-static {v1, v0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -936,7 +1015,7 @@ open(root + "/smali_classes2/com/android/server/display/mode/K4RefreshRateSettin
     return p3
 .end method
 """ % dict(K4=K4, MODES=MODES, FLOOR="0x%08x    # %sf" % (struct.unpack("<I", struct.pack("<f", floor))[0], floor)))
-print("  - updateRefreshRateSettingLocked(I)V: min/peak read through K4RefreshRateSettings (panel minimum %g Hz)" % floor)
+print("  - updateRefreshRateSettingLocked(I)V: min/peak read through SecRefreshRateSettings (panel minimum %g Hz)" % floor)
 PYEOF
 unset MIN_PANEL_RATE
 
@@ -952,7 +1031,7 @@ hits = glob.glob(sys.argv[1] + "/smali*/com/samsung/android/hardware/secinputdev
 assert len(hits) == 1, "SettingHandler: %d" % len(hits)
 f = hits[0]
 s = open(f).read()
-if ":cond_unica_rr_touch" in s:
+if ":cond_sec_ext_rr_touch" in s:
     print("  - already patched"); sys.exit(0)
 head = ".method private updateRefreshRateMode(I)I\n    .locals 4\n"
 assert s.count(head) == 1, "updateRefreshRateMode(I)I"
@@ -961,11 +1040,11 @@ assert "Command;->REFRESH_RATE:" in m.group(0), "REFRESH_RATE command"
 s = s.replace(head, head + """
     const/4 v0, 0x2
 
-    if-ne p1, v0, :cond_unica_rr_touch
+    if-ne p1, v0, :cond_sec_ext_rr_touch
 
     const/4 p1, 0x1
 
-    :cond_unica_rr_touch
+    :cond_sec_ext_rr_touch
 """)
 open(f, "w").write(s)
 print("  - refresh_rate_mode 2 -> 1 for the touch IC")
@@ -988,7 +1067,7 @@ hits = glob.glob(root + "/smali*/com/samsung/android/settings/display/HighRefres
 assert len(hits) == 1, "HighRefreshRateFragment: %d" % len(hits)
 f = hits[0]
 s = orig = open(f).read()
-if "unicaSyncHighMode" in s:
+if "syncHighRefreshMode" in s:
     print("  - already patched"); sys.exit(0)
 pub = open(root + "/res/values/public.xml").read()
 rid = re.search(r'<public type="string" name="sec_high_refresh_rate_best_display_pd_summary" id="(0x[0-9a-f]+)" />', pub)
@@ -1015,26 +1094,26 @@ else:
 
 # 1. field
 anchor = ".field public mPowerfulMode:%s\n" % R
-s = s.replace(anchor, anchor + "\n.field public mUnicaHighMode:%s\n" % R)
+s = s.replace(anchor, anchor + "\n.field public mHighRefreshModeRadio:%s\n" % R)
 
 # 2. initUI: register the High button right after mPowerfulMode got its listener
 init = re.search(r"(    iput-object p0, v\d+, " + re.escape(R + "->mListener:" + L) + r"\n\n)(    const-string v\d+, \"sec_high_refresh_rate_standard_off\"\n)", s)
 assert init and s.count('"sec_high_refresh_rate_standard_off"') == 1, "initUI anchor"
-s = s[:init.end(1)] + "    invoke-virtual {p0}, %s->unicaInitHighMode()V\n\n" % C + s[init.end(1):]
+s = s[:init.end(1)] + "    invoke-virtual {p0}, %s->initHighRefreshMode()V\n\n" % C + s[init.end(1):]
 
 # 3. onRadioButtonClicked: the High button selects mode 2
 click = re.search(r"^\.method public final onRadioButtonClicked\(" + re.escape(R) + r"\)V\n    \.locals ([1-9]\d*)\n", s, re.M)
 assert click, "onRadioButtonClicked"
 s = s[:click.end()] + """
-    invoke-virtual {p0, p1}, %s->unicaOnHighClicked(%s)Z
+    invoke-virtual {p0, p1}, %s->onHighRefreshClicked(%s)Z
 
     move-result v0
 
-    if-eqz v0, :cond_unica_hrr_click
+    if-eqz v0, :cond_sec_ext_hrr_click
 
     return-void
 
-    :cond_unica_hrr_click
+    :cond_sec_ext_hrr_click
 """ % (C, R) + s[click.end():]
 
 # 4. refreshUI: after the checked state is set, sync the High button (checked / enabled / summary)
@@ -1042,12 +1121,12 @@ m = re.search(r"^\.method public final " + re.escape(refresh) + r"\(\)V\n.*?^\.e
 body = m.group(0)
 hs60 = re.search(r"\n(    invoke-static \{v\d+\}, Lcom/samsung/android/settings/display/SecDisplayUtils;->isSupportMaxHS60RefreshRate\()", body)
 assert hs60 and body.count("isSupportMaxHS60RefreshRate(") == 1, "refreshUI anchor"
-body = body[:hs60.start(1)] + "    invoke-virtual {p0}, %s->unicaSyncHighMode()V\n\n" % C + body[hs60.start(1):]
+body = body[:hs60.start(1)] + "    invoke-virtual {p0}, %s->syncHighRefreshMode()V\n\n" % C + body[hs60.start(1):]
 s = s[:m.start()] + body + s[m.end():]
 
 s = s.rstrip("\n") + "\n" + """
 # k4_un1ca: High (refresh_rate_mode 2, locked max refresh rate) on seamless panels too
-.method public final unicaInitHighMode()V
+.method public final initHighRefreshMode()V
     .locals 2
 
     iget v0, p0, %(C)s->mSeamless:I
@@ -1066,7 +1145,7 @@ s = s.rstrip("\n") + "\n" + """
 
     if-eqz v0, :cond_0
 
-    iput-object v0, p0, %(C)s->mUnicaHighMode:%(R)s
+    iput-object v0, p0, %(C)s->mHighRefreshModeRadio:%(R)s
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setVisible(Z)V
 
@@ -1076,10 +1155,10 @@ s = s.rstrip("\n") + "\n" + """
     return-void
 .end method
 
-.method public final unicaOnHighClicked(%(R)s)Z
+.method public final onHighRefreshClicked(%(R)s)Z
     .locals 1
 
-    iget-object v0, p0, %(C)s->mUnicaHighMode:%(R)s
+    iget-object v0, p0, %(C)s->mHighRefreshModeRadio:%(R)s
 
     if-eqz v0, :cond_0
 
@@ -1105,10 +1184,10 @@ s = s.rstrip("\n") + "\n" + """
     return v0
 .end method
 
-.method public final unicaSyncHighMode()V
+.method public final syncHighRefreshMode()V
     .locals 4
 
-    iget-object v0, p0, %(C)s->mUnicaHighMode:%(R)s
+    iget-object v0, p0, %(C)s->mHighRefreshModeRadio:%(R)s
 
     if-eqz v0, :cond_0
 
@@ -1192,8 +1271,8 @@ PYEOF
 # touch Adaptive drops to 60 Hz. A plain SecPreference that opens a single-choice dialog (the same pair of widgets
 # unica/mods/settings uses for Screen resolution; SecDropDownPreference fails to resolve its item text attribute
 # under this theme), enabled only while Motion smoothness is Adaptive, with the current choice - or why it is
-# greyed out - as its summary. Its controller (K4AdaptiveDelayPreferenceController.smali next to this script,
-# generated from the .java beside it) writes ADAPTIVE_IDLE_PROP, which K4AdaptiveTouch reads on the next touch;
+# greyed out - as its summary. Its controller (AdaptiveDelayPreferenceController.smali next to this script,
+# generated from the .java beside it) writes ADAPTIVE_IDLE_PROP, which SecAdaptiveTouchVote reads on the next touch;
 # choices, labels and default are resources generated here from ADAPTIVE_IDLE_CHOICES_MS / ADAPTIVE_IDLE_DEFAULT_MS,
 # so the class carries no numbers. This R8-processed SecSettings leaves several BasePreferenceController / Sliceable
 # methods abstract and gives every controller its own copies; the class has them, and the script refuses to install
@@ -1202,16 +1281,16 @@ PYEOF
 # before this patch; unica/mods/settings: sec_screen_size, runs after target patches), so every order works.
 LOG "- Adding the \"Adaptive smoothness delay\" choice (${ADAPTIVE_IDLE_CHOICES_MS// /, } ms) to Display settings"
 # shellcheck disable=SC2086
-python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$MODPATH/K4AdaptiveDelayPreferenceController.smali" \
+python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$MODPATH/AdaptiveDelayPreferenceController.smali" \
     "$ADAPTIVE_IDLE_PROP" "$ADAPTIVE_IDLE_DEFAULT_MS" $ADAPTIVE_IDLE_CHOICES_MS << 'PYEOF' || ABORT "Failed to add the Adaptive delay setting"
 import glob, os, re, sys
 root, helper_src, prop, default = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 choices = sorted(int(a) for a in sys.argv[5:])
 assert len(choices) >= 2 and len(set(choices)) == len(choices) and choices[0] > 0 and default in choices, (choices, default)
 
-OURS = "Lcom/k4/settings/display/K4AdaptiveDelayPreferenceController;"
-KEY = "k4_adaptive_delay"
-LITERAL = "persist.sys.k4.adaptive_idle_ms"     # the property name compiled into the generated class
+OURS = "Lcom/samsung/android/settings/display/controller/AdaptiveDelayPreferenceController;"
+KEY = "sec_ext_adaptive_delay"
+LITERAL = "persist.sys.adaptive_idle_ms"     # the property name compiled into the generated class
 
 
 def label(ms):
@@ -1221,15 +1300,15 @@ def label(ms):
 
 
 STRINGS = (
-    ("k4_adaptive_delay_title", "Adaptive smoothness delay"),
-    ("k4_adaptive_delay_summary", "Switch to 60 Hz %1$s after the last touch"),
-    ("k4_adaptive_delay_summary_off", "Only used when Motion smoothness is set to Adaptive"),
+    ("sec_ext_adaptive_delay_title", "Adaptive smoothness delay"),
+    ("sec_ext_adaptive_delay_summary", "Switch to 60 Hz %1$s after the last touch"),
+    ("sec_ext_adaptive_delay_summary_off", "Only used when Motion smoothness is set to Adaptive"),
 )
 ARRAYS = (
-    ("string-array", "k4_adaptive_delay_entries", [label(c) for c in choices]),
-    ("integer-array", "k4_adaptive_delay_values", [str(c) for c in choices]),
+    ("string-array", "sec_ext_adaptive_delay_entries", [label(c) for c in choices]),
+    ("integer-array", "sec_ext_adaptive_delay_values", [str(c) for c in choices]),
 )
-INTEGERS = (("k4_adaptive_delay_default", str(default)),)
+INTEGERS = (("sec_ext_adaptive_delay_default", str(default)),)
 
 _cache = {}
 def load(desc):
@@ -1279,7 +1358,7 @@ for owner, member in sorted(set(re.findall(r"(L(?:androidx|com/android/settings|
     assert found or (left and kind == "method"), "%s->%s not found in this SecSettings" % (owner, member)
     checked += 1
 assert checked >= 15, checked
-for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h))):
+for cls in sorted(set(re.findall(r"L(?:androidx|com/android/settings|com/android/settingslib|com/samsung)/[^;]+;", h)) - {OURS}):
     assert load(cls), "%s is not in this SecSettings" % cls
 assert declares("Lcom/samsung/android/settings/cube/Controllable$ControllableType;", "field",
                 "NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;"), "ControllableType.NO_INTERACTION"
@@ -1307,8 +1386,8 @@ assert "->refreshSummary(Landroidx/preference/Preference;)V" in \
 dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
 assert dirs, "no smali_classesN"
-dst = dirs[-1] + "/com/k4/settings/display/K4AdaptiveDelayPreferenceController.smali"
-stale = [f for f in glob.glob(root + "/smali*/com/k4/settings/display/K4AdaptiveDelayPreferenceController.smali") if f != dst]
+dst = dirs[-1] + "/com/samsung/android/settings/display/controller/AdaptiveDelayPreferenceController.smali"
+stale = [f for f in glob.glob(root + "/smali*/com/samsung/android/settings/display/controller/AdaptiveDelayPreferenceController.smali") if f != dst]
 assert not stale, "stale controller copies: %s" % stale
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 text = h.replace(LITERAL, prop)
@@ -1359,7 +1438,7 @@ else:
     assert lines[i].lstrip().startswith("<") and lines[i].rstrip().endswith("/>") and \
         'android:fragment="com.samsung.android.settings.display.HighRefreshRateFragment"' in lines[i], "anchor is not the single-line Motion smoothness row"
     indent = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
-    lines.insert(i + 1, indent + '<SecPreference android:title="@string/k4_adaptive_delay_title" android:key="%s" '
+    lines.insert(i + 1, indent + '<SecPreference android:title="@string/sec_ext_adaptive_delay_title" android:key="%s" '
                  'android:summary="@string/summary_placeholder" settings:controller="%s" />' % (KEY, OURS[1:-1].replace("/", ".")))
     open(xf, "w").write("\n".join(lines))
     print("  - row after sec_high_refresh_rate in sec_display_settings.xml")

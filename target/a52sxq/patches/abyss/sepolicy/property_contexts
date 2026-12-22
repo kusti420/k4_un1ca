@@ -1,0 +1,25 @@
+# Abyss (target/a52sxq/patches/abyss/sepolicy/property_contexts)
+sys.abyss.              u:object_r:abyss_prop:s0 prefix string
+sys.abyss.request       u:object_r:abyss_prop:s0 exact enum enter leave
+# Why Abyss is being left (abyssd, abyss-guard, the rc's crash guard); abyss.rc copies it to
+# /data/misc/abyss/last_leave. Same type as the request (same writers).
+sys.abyss.leave_why     u:object_r:abyss_prop:s0 exact string
+sys.abyss.state         u:object_r:abyss_state_prop:s0 exact enum off entering active leaving
+sys.abyss.hal           u:object_r:abyss_state_prop:s0 exact string
+# The staged leave (abyss.rc LEAVE): init only.
+sys.abyss.leave_stage   u:object_r:abyss_state_prop:s0 exact enum stopped-enter stopped-leave display framework
+sys.abyss.bt            u:object_r:abyss_bt_prop:s0 exact enum on off
+sys.abyss.wifi          u:object_r:abyss_wifi_prop:s0 exact enum on off
+sys.abyss.brightness    u:object_r:abyss_brightness_prop:s0 exact uint
+sys.abyss.mobile        u:object_r:abyss_mobile_prop:s0 exact enum on off
+sys.abyss.modem         u:object_r:abyss_mobile_prop:s0 exact enum rild abyss
+persist.abyss.          u:object_r:abyss_config_prop:s0 prefix string
+persist.abyss.after_leave u:object_r:abyss_after_leave_prop:s0 exact string
+persist.abyss.screen_timeout_s u:object_r:abyss_config_prop:s0 exact uint
+# The power menu item's two by-hand switches live in persist.sys.* (SystemUI reads them): exact lines override that
+# prefix's default (system_prop, app-readable) so they are as private as persist.abyss.enabled.
+persist.sys.abyss_power_menu         u:object_r:abyss_config_prop:s0 exact string
+persist.sys.abyss_power_menu_confirm u:object_r:abyss_config_prop:s0 exact string
+sys.abyss.volkey_saved  u:object_r:abyss_wake_prop:s0 exact enum 0 1
+sys.abyss.volkey_active u:object_r:abyss_wake_prop:s0 exact enum 1
+sys.abyss.restore_cass  u:object_r:abyss_state_prop:s0 exact bool

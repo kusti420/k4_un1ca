@@ -1,0 +1,52 @@
+# Qualcomm perf HAL (perf-hal-2-2, libqti-perfd.so) resource nodes that moved on the 6.x kernels
+# (target/a52sxq/patches/kernel_6x_mode). One line per resource:
+#     <Major> <Minor> <node the 5.4 config resolves to> <node on 6.x>
+# customize.sh builds /vendor/etc/k6x/perf/targetresourceconfigs.xml from the stock /vendor/etc/perf one with a
+# <Config MajorValue= MinorValue= Node="<6.x node>"/> override for each line (the HAL's own mechanism: the stock file
+# already moves 0x1/0x2 and 0xB/0x2 that way), and a52sxq_kernel_6x.rc binds it over the stock file on a 6.x kernel
+# before the HAL starts. The 5.4 kernel never sees it. The build aborts when the 5.4 node of a line is no longer what
+# commonresourceconfigs.xml + targetresourceconfigs.xml resolve to for yupik, or the resource is marked unsupported.
+#
+# Only resources whose 6.x node takes the SAME value the HAL writes on 5.4 are listed (one integer, same meaning),
+# so the boost tables in perfboostsconfig.xml / powerhint.xml stay valid unchanged:
+# - WALT sysctls: /proc/sys/kernel/<name> -> /proc/sys/walt/<name> (bsp612 soc-repo kernel/sched/walt/sysctl.c; every
+#   name below is in the 6.12 node listing). Label proc_sched (genfs_contexts_6x), which the HAL may write.
+# - governor tunables: the 5.4 "schedutil" is the WALT governor, called "walt" on 6.x (cpufreq_walt.c; launch_tuning
+#   selects it on 6.x): cpuN/cpufreq/schedutil/<name> -> cpuN/cpufreq/walt/<name>.
+# Deliberately NOT listed (the stock node stays; see the inventory in module.prop):
+# - 0x3/0x7 0x8 0x15 0x16 sched_{up,down}migrate, sched_group_{up,down}migrate: multi-value / ordered writes, no yupik
+#   boost changes them (0x15/0x16 are requested with the post_boot values); the 6.x kernel's compat module accepts
+#   the HAL's writes at the 5.4 names and launch_tuning sets the real ones.
+# - 0x3/0x2A sched_prefer_spread: gone on 6.x (compat module accepts the write).
+# - 0x3/0x1A cpuN/sched_load_boost, 0x3/0x20 0x2C 0x2D /proc/<tid>/sched_boost, 0x3/0x34 /proc/<tid>/sched_low_latency:
+#   gone; the 6.x replacements take "<pid> <value>" pairs in one sysctl, which a node path cannot express.
+# - 0xB/0x2 input boost frequency: 6.x wants eight per-CPU values instead of "cpu:freq" pairs; no yupik boost uses it
+#   (launch_tuning writes the 6.x node at boot).
+# - 0xD/* L3 memlat and 0x6/0xC bus monitor nodes: kernel side (compat module / bus_dcvs).
+#
+# Qualcomm CPU frequency votes use the same per-CPU tuple format at the new path.
+0x2 0x0 /sys/module/msm_performance/parameters/cpu_min_freq /sys/kernel/msm_performance/parameters/cpu_min_freq
+0x2 0x1 /sys/module/msm_performance/parameters/cpu_max_freq /sys/kernel/msm_performance/parameters/cpu_max_freq
+
+# sched major
+0x1 0x2 /proc/sys/kernel/sched_busy_hyst_ns /proc/sys/walt/sched_busy_hyst_ns
+0x3 0x0 /proc/sys/kernel/sched_boost /proc/sys/walt/sched_boost
+0x3 0x1D /proc/sys/kernel/sched_busy_hysteresis_enable_cpus /proc/sys/walt/sched_busy_hysteresis_enable_cpus
+0x3 0x1E /proc/sys/kernel/sched_min_task_util_for_colocation /proc/sys/walt/sched_min_task_util_for_colocation
+0x3 0x1F /proc/sys/kernel/sched_min_task_util_for_boost /proc/sys/walt/sched_min_task_util_for_boost
+0x3 0x21 /proc/sys/kernel/sched_user_hint /proc/sys/walt/sched_user_hint
+0x3 0x23 /proc/sys/kernel/sched_coloc_downmigrate_ns /proc/sys/walt/sched_coloc_downmigrate_ns
+0x3 0x24 /proc/sys/kernel/sched_coloc_busy_hysteresis_enable_cpus /proc/sys/walt/sched_coloc_busy_hysteresis_enable_cpus
+0x3 0x26 /proc/sys/kernel/sched_window_stats_policy /proc/sys/walt/sched_window_stats_policy
+0x3 0x27 /proc/sys/kernel/sched_many_wakeup_threshold /proc/sys/walt/sched_many_wakeup_threshold
+0x3 0x28 /proc/sys/kernel/sched_sync_hint_enable /proc/sys/walt/sched_sync_hint_enable
+0x3 0x29 /proc/sys/kernel/sched_ravg_window_nr_ticks /proc/sys/walt/sched_ravg_window_nr_ticks
+0x3 0x32 /proc/sys/kernel/walt_rtg_cfs_boost_prio /proc/sys/walt/walt_rtg_cfs_boost_prio
+0x3 0x33 /proc/sys/kernel/sched_force_lb_enable /proc/sys/walt/sched_force_lb_enable
+0x3 0x36 /proc/sys/kernel/walt_low_latency_task_threshold /proc/sys/walt/walt_low_latency_task_threshold
+# governor major (cpu0 = the HAL's per-cluster placeholder, as in the stock file)
+0x5 0xF /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq /sys/devices/system/cpu/cpu0/cpufreq/walt/hispeed_freq
+0x5 0x10 /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load /sys/devices/system/cpu/cpu0/cpufreq/walt/hispeed_load
+0x5 0x11 /sys/devices/system/cpu/cpu0/cpufreq/schedutil/pl /sys/devices/system/cpu/cpu0/cpufreq/walt/pl
+0x5 0x12 /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us /sys/devices/system/cpu/cpu0/cpufreq/walt/down_rate_limit_us
+0x5 0x13 /sys/devices/system/cpu/cpu0/cpufreq/schedutil/rtg_boost_freq /sys/devices/system/cpu/cpu0/cpufreq/walt/rtg_boost_freq

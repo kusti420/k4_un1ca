@@ -19,14 +19,14 @@ for f in "$DIFU" "$DIM1" "$MNG"; do
     [ -f "$f" ] && [ "$(wc -l <<< "$f")" -eq 1 ] || ABORT "device_image_a52s: SecSettings About phone classes not found"
 done
 
-DI_DIR="$WORK_DIR/system/system/etc/k4_device_image"
+DI_DIR="$WORK_DIR/system/system/etc/device_image"
 mkdir -p "$DI_DIR"
 for c in ZK LV LG ZW; do
     cp -f "$SRC_DIR/prebuilts/device_image/a52s_$c.png" "$DI_DIR/" || ABORT "device_image_a52s: missing a52s_$c.png"
 done
-SET_METADATA "system" "system/etc/k4_device_image" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/device_image" 0 0 755 "u:object_r:system_file:s0"
 for c in ZK LV LG ZW; do
-    SET_METADATA "system" "system/etc/k4_device_image/a52s_$c.png" 0 0 644 "u:object_r:system_file:s0"
+    SET_METADATA "system" "system/etc/device_image/a52s_$c.png" 0 0 644 "u:object_r:system_file:s0"
 done
 
 LOG "- About phone: A52s 5G picture (front and back, phone's colour) and real model name"
@@ -37,7 +37,7 @@ difu, dim1, mng = sys.argv[1:4]
 s = open(difu).read()
 m = re.search(r"\.method public static getImageFilePath\(Landroid/content/Context;\)Ljava/lang/String;\n.*?\.end method\n", s, re.S)
 assert m and 'const-string v1, "DeviceImage.png"' in m.group(0), "getImageFilePath changed"
-D = "/system/etc/k4_device_image/a52s_"
+D = "/system/etc/device_image/a52s_"
 new = f""".method public static getImageFilePath(Landroid/content/Context;)Ljava/lang/String;
     .locals 4
 
@@ -55,7 +55,7 @@ new = f""".method public static getImageFilePath(Landroid/content/Context;)Ljava
 
     const/16 v3, 0xa
 
-    if-lt v2, v3, :k4_colour
+    if-lt v2, v3, :sec_ext_colour
 
     const/16 v2, 0x8
 
@@ -63,7 +63,7 @@ new = f""".method public static getImageFilePath(Landroid/content/Context;)Ljava
 
     move-result-object v1
 
-    :k4_colour
+    :sec_ext_colour
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v2, "{D}"
@@ -88,11 +88,11 @@ new = f""".method public static getImageFilePath(Landroid/content/Context;)Ljava
 
     move-result v2
 
-    if-nez v2, :k4_found
+    if-nez v2, :sec_ext_found
 
     const-string v0, "{D}ZK.png"
 
-    :k4_found
+    :sec_ext_found
     return-object v0
 .end method
 """
@@ -113,11 +113,11 @@ new = ('    const-string v2, "ro.boot.em.model"\n\n'
        '    move-result-object v2\n\n'
        '    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\n\n'
        '    move-result v3\n\n'
-       '    if-eqz v3, :k4_model_ok\n\n'
+       '    if-eqz v3, :sec_ext_model_ok\n\n'
        '    const-string v2, "ro.product.model"\n\n'
        '    invoke-static {v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;\n\n'
        '    move-result-object v2\n\n'
-       '    :k4_model_ok\n')
+       '    :sec_ext_model_ok\n')
 open(mng, "w").write(s.replace(old, new))
 PY
 unset SECSETTINGS SS_DIR AP DIFU DIM1 MNG DI_DIR c f

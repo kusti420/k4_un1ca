@@ -1,6 +1,6 @@
 # See module.prop.
 #
-# Evidence (R5CTA0ESFTF, 9.3.72, 2026-10-23, /mnt/B1/OneUi9/scratch/agents/search/):
+# Evidence (PHONE_A_SERIAL, 9.3.72, 2026-10-23, /mnt/B1/OneUi9/scratch/agents/search/):
 #   am force-stop com.android.settings; open Settings search ->
 #     Settings pid starts "for content provider SettingsSearchIndexablesProvider", 120 ms later
 #     E DatabaseUtils: java.lang.UnsupportedOperationException: Spa environment is not set
@@ -11,8 +11,8 @@
 #     -> updateDataInDatabase "[D - E] com.android.settings_pd_extra_dim" and 703 more rows; prefs_index enabled
 #        1846 -> 2550 of 2827; "Maximum privacy protection" (Privacy display, no such panel here) shows up in search.
 # Verify after flashing (phone unlocked): am force-stop com.android.settings, open search, type "maximum privacy"
-# -> no result; logcat -d | grep -E "Spa environment is not set|K4SpaEnvWait|D - E\] com.android.settings_pd"
-# -> only "K4SpaEnvWait: search provider waited for the Spa environment", no D - E lines.
+# -> no result; logcat -d | grep -E "Spa environment is not set|SpaEnvWait|D - E\] com.android.settings_pd"
+# -> only "SpaEnvWait: search provider waited for the Spa environment", no D - E lines.
 SECSETTINGS="system/priv-app/SecSettings/SecSettings.apk"
 SSI="system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
 DECODE_APK "system" "$SECSETTINGS" || ABORT "Failed to decode $SECSETTINGS"
@@ -37,7 +37,7 @@ def sub_once(body, old, new, what):
     return body.replace(old, new)
 
 # ---- 1. SecSettings: SpaSearchRepository.getSearchIndexablePageList waits for the Spa environment ----
-WAIT = "Lcom/k4/settings/search/K4SpaEnvWait;"
+WAIT = "Lcom/samsung/android/settings/search/SpaEnvWait;"
 ENV = "Lcom/android/settingslib/spa/framework/common/SpaEnvironmentFactory;->spaEnvironment:Lcom/android/settings/spa/SettingsSpaEnvironment;"
 f = one(SS, "com/android/settingslib/spa/search/SpaSearchRepository.smali")
 s = open(f).read()
@@ -57,14 +57,14 @@ fe = open(one(SS, "com/android/settingslib/spa/framework/common/SpaEnvironmentFa
 assert ".field public static spaEnvironment:Lcom/android/settings/spa/SettingsSpaEnvironment;" in fe, "SpaEnvironmentFactory.spaEnvironment"
 
 dst = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(f))))))
-stale = [p for p in glob.glob(SS + "/smali*/com/k4/settings/search/K4SpaEnvWait.smali")
+stale = [p for p in glob.glob(SS + "/smali*/com/samsung/android/settings/search/SpaEnvWait.smali")
          if not p.startswith(dst + "/")]
-assert not stale, "K4SpaEnvWait in another dex dir: " + ", ".join(stale)
-os.makedirs(dst + "/com/k4/settings/search", exist_ok=True)
-open(dst + "/com/k4/settings/search/K4SpaEnvWait.smali", "w").write("""\
-.class public final Lcom/k4/settings/search/K4SpaEnvWait;
+assert not stale, "SpaEnvWait in another dex dir: " + ", ".join(stale)
+os.makedirs(dst + "/com/samsung/android/settings/search", exist_ok=True)
+open(dst + "/com/samsung/android/settings/search/SpaEnvWait.smali", "w").write("""\
+.class public final Lcom/samsung/android/settings/search/SpaEnvWait;
 .super Ljava/lang/Object;
-.source "K4SpaEnvWait.java"
+.source "SpaEnvWait.java"
 
 
 # SettingsApplication sets SpaEnvironmentFactory.spaEnvironment on a background thread at the end of onCreate; the
@@ -117,7 +117,7 @@ open(dst + "/com/k4/settings/search/K4SpaEnvWait.smali", "w").write("""\
     return-void
 
     :ready
-    const-string v0, "K4SpaEnvWait"
+    const-string v0, "SpaEnvWait"
 
     const-string v1, "search provider waited for the Spa environment"
 
@@ -126,7 +126,7 @@ open(dst + "/com/k4/settings/search/K4SpaEnvWait.smali", "w").write("""\
     return-void
 
     :timeout
-    const-string v0, "K4SpaEnvWait"
+    const-string v0, "SpaEnvWait"
 
     const-string v1, "Spa environment still not set after 3 s"
 
@@ -164,12 +164,12 @@ for name, getter in (("addNonIndexablesKeysFromRemoteProvider", "getNonIndexable
                      ("addSecNonIndexablesKeysFromRemoteProvider", "getSecNonIndexablesKeysFromRemoteProvider")):
     m = method(s, " %s(Ljava/lang/String;Ljava/lang/String;Lcom/android/settings/intelligence/search/indexing/PreIndexData;)V" % name)
     body = m.group(0)
-    if ":k4_have_keys" in body:
+    if ":sec_ext_have_keys" in body:
         print("  - %s already patched" % name)
         continue
     old = ("    invoke-virtual {p0, p1, p2}, Lcom/android/settings/intelligence/search/indexing/PreIndexDataCollector;->%s(Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;\n\n"
            "    move-result-object p0\n\n" % getter)
-    new = old + "    if-nez p0, :k4_have_keys\n\n    return-void\n\n    :k4_have_keys\n"
+    new = old + "    if-nez p0, :sec_ext_have_keys\n\n    return-void\n\n    :sec_ext_have_keys\n"
     body = sub_once(body, old, new, name)
     assert body.count("addNonIndexableKeysForAuthority(") == 1, name + ": authority put changed"
     s = s[:m.start()] + body + s[m.end():]
@@ -182,5 +182,52 @@ for getter in ("getNonIndexablesKeysFromRemoteProvider", "getSecNonIndexablesKey
     assert re.search(r"\n\n    move-result-object (\w+)\n(    :try_end_\d+\n    \.catch [^\n]+\n)?\n    return-object \1\n", tail), \
         getter + ": result not returned directly"
 open(f, "w").write(s)
+
+# ---- 3. Full indexing: join static rows to completed exclusion queries ----
+# Both the regular collector and the enhanced Samsung path have finished here.
+# The converter treats a missing answer like an explicit empty one. Keep only
+# authorities with an answer, and reuse the donor's provider-version invalidation
+# so the next search retries an incomplete build. Incremental refresh stays async.
+path = "com/android/settings/intelligence/search/indexing/"
+prefix = "L" + path + "PreIndexData;"
+data = open(one(SSI, path + "PreIndexData.smali")).read()
+for field in (".field public mSecSettingsIndexingFailed:Z",
+              ".method public getDataToUpdate()Ljava/util/Map;",
+              ".method public getNonIndexableKeys()Ljava/util/Map;"):
+    if field not in data:
+        raise ValueError(field)
+
+f = one(SSI, path + "DatabaseIndexingManager.smali")
+s = open(f).read()
+m = method(s, " performIndexing(L" + path + "IndexingCallback;L" + path + "DatabaseIndexingManager$IndexingTask;I)V")
+body = m.group(0)
+anchor = ("    invoke-virtual/range {v0 .. v5}, L" + path + "DatabaseIndexingManager;->getIndexDataFromProviders("
+          "L" + path + "IndexingCallback;Ljava/util/List;Ljava/util/List;ZI)" + prefix + "\n\n"
+          "    move-result-object v1\n")
+# v4 is fullIndex. v3 and v5 are scratch after collection.
+guard = f"""
+    if-eqz v4, :k4_exclusions_checked
+    invoke-virtual {{v1}}, {prefix}->getDataToUpdate()Ljava/util/Map;
+    move-result-object v3
+    invoke-interface {{v3}}, Ljava/util/Map;->keySet()Ljava/util/Set;
+    move-result-object v3
+    invoke-virtual {{v1}}, {prefix}->getNonIndexableKeys()Ljava/util/Map;
+    move-result-object v5
+    invoke-interface {{v5}}, Ljava/util/Map;->keySet()Ljava/util/Set;
+    move-result-object v5
+    invoke-interface {{v3, v5}}, Ljava/util/Set;->retainAll(Ljava/util/Collection;)Z
+    move-result v3
+    if-eqz v3, :k4_exclusions_checked
+    const/4 v3, 0x1
+    iput-boolean v3, v1, {prefix}->mSecSettingsIndexingFailed:Z
+    :k4_exclusions_checked
+"""
+if body.count(anchor) != 1 or "->isSecSettingsIndexingFailed()Z" not in body:
+    raise ValueError("performIndexing collection or failure handling changed")
+if anchor + guard not in body:
+    if ":k4_exclusions_checked" in body:
+        raise ValueError("unexpected exclusion guard")
+    body = body.replace(anchor, anchor + guard)
+    open(f, "w").write(s[:m.start()] + body + s[m.end():])
 PYEOF
 unset SECSETTINGS SSI

@@ -1,0 +1,40 @@
+getprop("ro.product.device") == "@DEVICE@" || (ui_print(" "); ui_print("ERROR: this kernel package is for @DEVICE@. Nothing was written."); ui_print(" "); abort("E4001: This package is for \"@DEVICE@\" devices; this is a \"" + getprop("ro.product.device") + "\"."));
+ui_print(" ");
+ui_print("K4_UN1CA kernel package: @LABEL@");
+ui_print("Linux @KREL@, the kernel of K4_UN1CA @ROM_VERSION@");
+ui_print("Writes boot, vendor_boot and dtbo exactly as that ROM build installs them.");
+ui_print(" ");
+show_progress(0.900000, 0);
+package_extract_file("verify.sh", "/tmp/k4-kernel-verify.sh") || abort("E4002: cannot extract verify.sh. Nothing was written.");
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "check-board", "@KERNEL_ID@") == "0" || abort("This board cannot use this kernel. Choose 5.4. No partitions were changed.");
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "fits", "@DEV_BOOT@", "@SIZE_BOOT@", "@DEV_VENDOR_BOOT@", "@SIZE_VENDOR_BOOT@", "@DEV_DTBO@", "@SIZE_DTBO@") == "0" || (ui_print(" "); ui_print("ERROR: Cannot verify distinct boot, vendor_boot and dtbo partitions with enough space. Nothing was written. Save the recovery log."); ui_print(" "); abort("E4003: unexpected partition layout"));
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "check-boot-flag") == "0" || abort("Cannot verify Samsung boot flag. No partitions were changed.");
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "check-intent") == "0" || abort("Cannot check the recovery marker on /cache. Nothing was written.");
+ui_print("Writing boot...");
+package_extract_file("boot.img", "@DEV_BOOT@") || ui_print("WARNING: writing boot reported an error");
+ui_print("Writing vendor_boot...");
+package_extract_file("vendor_boot.img", "@DEV_VENDOR_BOOT@") || ui_print("WARNING: writing vendor_boot reported an error");
+ui_print("Writing dtbo...");
+package_extract_file("dtbo.img", "@DEV_DTBO@") || ui_print("WARNING: writing dtbo reported an error");
+ui_print("Verifying (sha256)...");
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "check", "@DEV_BOOT@", "@SIZE_BOOT@", "@SHA_BOOT@", "@DEV_VENDOR_BOOT@", "@SIZE_VENDOR_BOOT@", "@SHA_VENDOR_BOOT@", "@DEV_DTBO@", "@SIZE_DTBO@", "@SHA_DTBO@") == "0" || (
+  ui_print("Verification failed, writing again...");
+  package_extract_file("boot.img", "@DEV_BOOT@");
+  package_extract_file("vendor_boot.img", "@DEV_VENDOR_BOOT@");
+  package_extract_file("dtbo.img", "@DEV_DTBO@");
+  run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "check", "@DEV_BOOT@", "@SIZE_BOOT@", "@SHA_BOOT@", "@DEV_VENDOR_BOOT@", "@SIZE_VENDOR_BOOT@", "@SHA_VENDOR_BOOT@", "@DEV_DTBO@", "@SIZE_DTBO@", "@SHA_DTBO@") == "0" || (
+    ui_print(" ");
+    ui_print("DANGER: boot, vendor_boot or dtbo do not match the package after two tries. Do NOT reboot.");
+    ui_print("Flash this zip again now. If it keeps failing: TWRP > Advanced > Copy Log, and send /sdcard/recovery.log.");
+    ui_print(" ");
+    abort("E4004: the kernel partitions could not be verified")
+  )
+);
+ui_print("boot, vendor_boot and dtbo written and verified.");
+# A successful deliberate kernel install supersedes an interrupted root-free transaction.
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "clear-intent") == "0" || abort("Kernel verified but the recovery marker could not be cleared. Stay in recovery and save the log.");
+# Samsung's "boot to recovery" param flag back to normal (as the in-ROM updater and the kernel selector do before
+# they install): a reboot from TWRP then starts the system, also after a manual flash of this zip.
+run_program("/system/bin/sh", "/tmp/k4-kernel-verify.sh", "normal-boot") == "0" || abort("Kernel images verified, but normal boot could not be confirmed. Stay in recovery and save the recovery log.");
+set_progress(1.000000);
+ui_print(" ");

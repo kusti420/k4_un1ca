@@ -8,13 +8,13 @@ KeyboxUtils.getOSVersion() maps SDK_INT 33-36 to the KeyMint osVersion
 (SDK 37) every keybox-signed attestation carried osVersion 0, which a real
 Android 17 device never reports. Map SDK 37 to 170000.
 ---
- smali_classes6/io/mesalabs/unica/KeyboxUtils.smali | 6 ++++++
+ smali_classes7/com/samsung/android/core/compat/KeyboxUtils.smali | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/smali_classes6/io/mesalabs/unica/KeyboxUtils.smali b/smali_classes6/io/mesalabs/unica/KeyboxUtils.smali
+diff --git a/smali_classes7/com/samsung/android/core/compat/KeyboxUtils.smali b/smali_classes7/com/samsung/android/core/compat/KeyboxUtils.smali
 index c6bc67e..de41f03 100644
---- a/smali_classes6/io/mesalabs/unica/KeyboxUtils.smali
-+++ b/smali_classes6/io/mesalabs/unica/KeyboxUtils.smali
+--- a/smali_classes7/com/samsung/android/core/compat/KeyboxUtils.smali
++++ b/smali_classes7/com/samsung/android/core/compat/KeyboxUtils.smali
 @@ -1486,6 +1486,11 @@
  
      return v0

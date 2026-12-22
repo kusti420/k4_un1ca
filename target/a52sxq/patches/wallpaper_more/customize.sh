@@ -46,6 +46,7 @@ find "$WPM_DIR/res/raw" "$WPM_DIR/res/drawable-nodpi-v4" -maxdepth 1 -type f -na
 
 WPM_COPY="$(python3 - "$WPM_DIR/res/raw/resources_info.json" "$PREBUILT" "$WPM_SETS" << 'EOF2'
 import json, os, sys
+import xml.etree.ElementTree as ET
 
 path, prebuilt, sets = sys.argv[1], sys.argv[2], sys.argv[3].split()
 with open(path) as f:
@@ -90,6 +91,24 @@ for s in sets:
             stills += 1
         names.add(name)
         phone.append(e)
+# The first four S26U video IDs now hold S24U clips. Apktool represents
+# the last two stripped files as strings in raws.xml. Preserve those IDs
+# for restored resource URIs without duplicating media or picker entries.
+raws = os.path.join(os.path.dirname(path), "..", "values", "raws.xml")
+tree = ET.parse(raws)
+for n in (5, 6):
+    old, new = f"video_00{n}", f"wpm_s26u_v0{n}"
+    items = tree.findall(f"./item[@type='raw'][@name='{old}']")
+    if len(items) != 1 or new not in names:
+        raise ValueError(f"missing or ambiguous wallpaper mapping for {old}")
+    item = items[0]
+    alias = "@raw/" + new
+    if item.text not in ("res/raw/" + old + ".mp4", alias):
+        raise ValueError(f"unexpected value for {old}: {item.text}")
+    item.attrib.pop("format", None)
+    item.text = alias
+tree.write(raws, encoding="utf-8", xml_declaration=True)
+
 for n, item in enumerate(phone):
     item["index"] = n
 data["phone"] = phone

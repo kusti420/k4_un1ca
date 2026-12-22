@@ -1,0 +1,4 @@
+id=a52sxq_legacy_data_call_list
+name=Galaxy A52s 5G legacy radio data-call list
+author=kusti420
+description=Complete legacy HIDL data-call list callbacks using the Samsung converter for version 1.0 data calls. Preserve the radio error on failed requests.

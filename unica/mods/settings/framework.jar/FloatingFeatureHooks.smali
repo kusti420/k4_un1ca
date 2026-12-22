@@ -1,4 +1,4 @@
-.class public final Lio/mesalabs/unica/FloatingFeatureHooks;
+.class public final Lcom/samsung/android/core/compat/FloatingFeatureHooks;
 .super Ljava/lang/Object;
 .source "FloatingFeatureHooks.java"
 
@@ -6,9 +6,8 @@
 # Backend for the UN1CA Settings toggles that override floating features at runtime
 # (called from SemFloatingFeature.getBoolean/getInt/getString). Returning null keeps the value from
 # floating_feature.xml, so an unset property never changes stock behaviour.
-#   persist.sys.unica.nativeblur (true/false) -> SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG
-#   persist.sys.unica.launcher_anim_type (0..3) -> SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE
-#                                                  (HighEnd, Mass, LowEnd, LowestEnd)
+#   persist.sys.native_blur (true/false) -> SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG
+# (the launcher animation type override is gone, see onGetString)
 
 
 # direct methods
@@ -29,7 +28,7 @@
 
     if-eqz v0, :cond_none
 
-    const-string v0, "persist.sys.unica.nativeblur"
+    const-string v0, "persist.sys.native_blur"
 
     const-string v1, ""
 
@@ -69,7 +68,7 @@
 
 # k4: the "Launcher animation type" option is gone (2026-10-11): the launcher always gets the source's own
 # SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE (HighEnd on the S26 Ultra base). A leftover
-# persist.sys.unica.launcher_anim_type from an older build is ignored.
+# launcher animation type value from an older build is ignored (and removed at boot, prop_migration).
 .method public static blacklist onGetString(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 

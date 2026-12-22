@@ -1,14 +1,15 @@
 # Samsung's SystemServer (and a few of its services) load extra jars with `new PathClassLoader("/system/framework/X.jar",
 # getSystemClassLoader())` instead of the standalone-system-server-jar mechanism. Stock compiles them at build time into
-# /system/framework/oat, which this build drops (the boot image is rebuilt on device, so build-time odex would be
-# kOatBootImageOutOfDate anyway). Result on every boot: system_server verifies each jar again, tries to cache an
-# "anonymous vdex" next to the jar (read-only /system -> "Could not create directory /system/framework/oat") and then
-# interprets/JITs them. motionrecognitionservice.jar alone is 11 MB, imsmanager (IMS/VoLTE) 650 KB.
+# /system/framework/oat, which this build drops with the rest of the source firmware's odex files (compiled against its
+# own boot image). Unlisted, system_server would verify each jar again on every boot, try to cache an "anonymous vdex"
+# next to the jar (read-only /system -> "Could not create directory /system/framework/oat") and then interpret/JIT
+# them. motionrecognitionservice.jar alone is 11 MB, imsmanager (IMS/VoLTE) 650 KB.
 #
-# odrefresh compiles everything derive_classpath exports as STANDALONE_SYSTEMSERVER_JARS into
-# /data/misc/apexdata/com.android.art/dalvik-cache, and ART's OatFileAssistant looks there first for ANY dex location
-# (GetApexDataOdexFilename), so listing the jars in systemserverclasspath.pb is enough for system_server to pick up
-# the compiled code. The pb is the ExportedClasspathsJars proto: Jar { path = 1; classpath = 2 (4 =
+# Everything derive_classpath exports as STANDALONE_SYSTEMSERVER_JARS gets compiled: into /system/framework/oat by
+# scripts/internal/build_boot_image.sh at build time, and by odrefresh into /data/misc/apexdata/com.android.art/
+# dalvik-cache once an APEX update makes the /system files unusable. ART's OatFileAssistant looks in the latter first for
+# ANY dex location (GetApexDataOdexFilename), so listing the jars in systemserverclasspath.pb is enough for
+# system_server to pick up the compiled code. The pb is the ExportedClasspathsJars proto: Jar { path = 1; classpath = 2 (4 =
 # STANDALONE_SYSTEMSERVER_JARS); min_sdk_version = 3; max_sdk_version = 4 }, repeated as field 1.
 PB="$WORK_DIR/system/system/etc/classpaths/systemserverclasspath.pb"
 if [ -f "$PB" ]; then

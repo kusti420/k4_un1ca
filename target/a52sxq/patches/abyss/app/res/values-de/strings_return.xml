@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zz_return_idle">Keine Wiedergabe</string>
+    <string name="zz_return_radio">Radio über %1$s</string>
+    <string name="zz_return_jack">3,5 mm</string>
+    <string name="zz_return_usb">USB-DAC</string>
+    <string name="zz_return_short">weniger als eine Minute</string>
+    <string name="zz_return_minutes">%1$d Min.</string>
+    <string name="zz_return_hours">%1$d Std.</string>
+    <string name="zz_return_elapsed">%1$d Std. %2$d Min.</string>
+</resources>

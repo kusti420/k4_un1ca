@@ -1,9 +1,6 @@
-if [ ! "$(GET_PROP "system" "ro.unica.codename")" ]; then
-    # Match latest Samsung's flagship device codename
-    ROM_CODENAME="$(basename "$MODPATH")"
-    SET_PROP "system" "ro.unica.codename" "${ROM_CODENAME^}"
-    unset ROM_CODENAME
-fi
+# k4: upstream also sets the ROM codename prop to this mod's directory name ("Miracle", the flagship's codename) for
+# the Settings "ROM version" row; this fork leaves it unset (no ROM name in any property value), the row then shows
+# "<rom name> (<commit>)" only.
 
 LOG_STEP_IN "- Enabling portable Miracle floating features"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_ACCESSIBILITY_SUPPORT_AI_CORE_IMAGE_DESCRIPTION" "TRUE"

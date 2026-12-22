@@ -20,6 +20,14 @@ mkdir -p "$WORK_DIR/.extra_preload/ReSukiSU"
 # PrePackageInstaller keeps the file name (/system/preload/ReSukiSU/X.apk -> /data/app/ReSukiSU/X.apk) and
 # throne_tracker only matches files named exactly base.apk: as ReSukiSU.apk the kernel never recognised the manager,
 # so its seccomp was never lifted ("KernelSU driver install syscall was blocked by seccomp") and root was dead.
+# The file name is not enough on a clean install: there the manager ends up as /data/app/ReSukiSU/base.apk, and the
+# kernel takes the package name from the directory name up to its first '-' (apk_sign.c get_pkg_from_apk_path, used by
+# throne_tracker.c crown_manager), so "ReSukiSU" names no package and the manager is never crowned ("No KernelSU
+# driver detected"). patches/first_boot_defaults (SecManagerRepair) installs the same APK again through an ordinary
+# session at boot, which moves it to /data/app/~~x/com.resukisu.resukisu-y/base.apk. Kernel-side alternative for a
+# later kernel build: read the package name from the APK/packages.list instead of the directory name.
+[ -f "$SRC_DIR/target/a52sxq/patches/first_boot_defaults/disable" ] && \
+    ABORT "knox_kernel_compat: needs patches/first_boot_defaults (KernelSU manager code path repair)"
 cp -f "$KSU_APK" "$WORK_DIR/.extra_preload/ReSukiSU/base.apk"
 LOG "- ReSukiSU v4.2.0-rc3 (35222) manager staged for /system/preload (installed as a user app on first boot)"
 unset KSU_APK KSU_SHA

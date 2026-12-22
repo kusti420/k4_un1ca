@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zz_return_idle">لا يتم تشغيل أي شيء</string>
+    <string name="zz_return_radio">راديو عبر %1$s</string>
+    <string name="zz_return_jack">٣٫٥ مم</string>
+    <string name="zz_return_usb">USB DAC</string>
+    <string name="zz_return_short">أقل من دقيقة</string>
+    <string name="zz_return_minutes">%1$d د</string>
+    <string name="zz_return_hours">%1$d س</string>
+    <string name="zz_return_elapsed">%1$d س و%2$d د</string>
+</resources>

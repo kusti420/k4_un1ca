@@ -1,0 +1,4 @@
+id=a52sxq_factory_reset
+name=Factory reset recovery choice
+author=kusti420
+description=UNTESTED-ON-DEVICE. Require a supported recovery selection before Settings starts a factory reset.

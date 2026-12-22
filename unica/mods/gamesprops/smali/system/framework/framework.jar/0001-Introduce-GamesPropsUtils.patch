@@ -5,17 +5,17 @@ Subject: [PATCH] Introduce GamesPropsUtils
 
 UN1CA: this patch is not complete! Please check unica/mods/gamesprops/customize.sh for more info.
 ---
- .../io/mesalabs/unica/GamesPropsUtils.smali   | 999 ++++++++++++++++++
- 1 file changed, 999 insertions(+)
- create mode 100644 smali_classes6/io/mesalabs/unica/GamesPropsUtils.smali
+ .../com/samsung/android/core/compat/GamesPropsUtils.smali   | 1124 ++++++++++++++++++
+ 1 file changed, 1124 insertions(+)
+ create mode 100644 smali_classes7/com/samsung/android/core/compat/GamesPropsUtils.smali
 
-diff --git a/smali_classes6/io/mesalabs/unica/GamesPropsUtils.smali b/smali_classes6/io/mesalabs/unica/GamesPropsUtils.smali
+diff --git a/smali_classes7/com/samsung/android/core/compat/GamesPropsUtils.smali b/smali_classes7/com/samsung/android/core/compat/GamesPropsUtils.smali
 new file mode 100644
 index 00000000..a3dc5958
 --- /dev/null
-+++ b/smali_classes6/io/mesalabs/unica/GamesPropsUtils.smali
-@@ -0,0 +1,1003 @@
-+.class public final Lio/mesalabs/unica/GamesPropsUtils;
++++ b/smali_classes7/com/samsung/android/core/compat/GamesPropsUtils.smali
+@@ -0,0 +1,1124 @@
++.class public final Lcom/samsung/android/core/compat/GamesPropsUtils;
 +.super Ljava/lang/Object;
 +.source "GamesPropsUtils.java"
 +
@@ -53,21 +53,21 @@ index 00000000..a3dc5958
 +
 +# direct methods
 +.method static constructor blacklist <clinit>()V
-+    .locals 13
++    .locals 6
 +
 +    new-instance v0, Ljava/util/HashMap;
 +
 +    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 +
-+    sput-object v0, Lio/mesalabs/unica/GamesPropsUtils;->propsToChange:Ljava/util/Map;
++    sput-object v0, Lcom/samsung/android/core/compat/GamesPropsUtils;->propsToChange:Ljava/util/Map;
 +
 +    new-instance v1, Ljava/util/HashMap;
 +
 +    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 +
-+    sput-object v1, Lio/mesalabs/unica/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
++    sput-object v1, Lcom/samsung/android/core/compat/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createBS4Props()Ljava/util/Map;
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createBS4Props()Ljava/util/Map;
 +
 +    move-result-object v2
 +
@@ -75,281 +75,359 @@ index 00000000..a3dc5958
 +
 +    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const/4 v2, 0x1
++    const/16 v4, 0x1
 +
-+    new-array v4, v2, [Ljava/lang/String;
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v5, "com.proximabeta.mf.uamo"
++    const/16 v5, 0x0
 +
-+    const/4 v6, 0x0
++    const-string v2, "com.proximabeta.mf.uamo"
 +
-+    aput-object v5, v4, v6
++    aput-object v2, v4, v5
 +
 +    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createF5Props()Ljava/util/Map;
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createF5Props()Ljava/util/Map;
 +
-+    move-result-object v3
++    move-result-object v2
 +
-+    const-string v4, "F5"
++    const-string v3, "F5"
 +
-+    invoke-interface {v0, v4, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const/4 v3, 0x3
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createMI11TPProps()Ljava/util/Map;
 +
-+    new-array v5, v3, [Ljava/lang/String;
++    move-result-object v2
 +
-+    const-string v7, "com.dts.freefiremax"
++    const-string v3, "MI11TP"
 +
-+    aput-object v7, v5, v6
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v7, "com.dts.freefireth"
++    const/16 v4, 0x3
 +
-+    aput-object v7, v5, v2
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v7, "com.mobile.legends"
++    const/16 v5, 0x0
 +
-+    const/4 v8, 0x2
++    const-string v2, "com.ea.gp.apexlegendsmobilefps"
 +
-+    aput-object v7, v5, v8
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v1, v4, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v5, 0x1
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createMI11TPProps()Ljava/util/Map;
++    const-string v2, "com.levelinfinite.hotta.gp"
 +
-+    move-result-object v4
++    aput-object v2, v4, v5
 +
-+    const-string v5, "MI11TP"
++    const/16 v5, 0x2
 +
-+    invoke-interface {v0, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const-string v2, "com.supercell.clashofclans"
 +
-+    const/4 v4, 0x4
++    aput-object v2, v4, v5
 +
-+    new-array v7, v4, [Ljava/lang/String;
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v9, "com.ea.gp.apexlegendsmobilefps"
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createMI13PProps()Ljava/util/Map;
 +
-+    aput-object v9, v7, v6
++    move-result-object v2
 +
-+    const-string v9, "com.levelinfinite.hotta.gp"
++    const-string v3, "MI13P"
 +
-+    aput-object v9, v7, v2
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v9, "com.supercell.clashofclans"
++    const/16 v4, 0x2
 +
-+    aput-object v9, v7, v8
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v9, "com.vng.mlbbvn"
++    const/16 v5, 0x0
 +
-+    aput-object v9, v7, v3
++    const-string v2, "com.levelinfinite.sgameGlobal"
 +
-+    invoke-interface {v1, v5, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    aput-object v2, v4, v5
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createMI13PProps()Ljava/util/Map;
++    const/16 v5, 0x1
 +
-+    move-result-object v5
++    const-string v2, "com.tencent.tmgp.sgame"
 +
-+    const-string v7, "MI13P"
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v0, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    new-array v5, v8, [Ljava/lang/String;
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createOP8PProps()Ljava/util/Map;
 +
-+    const-string v9, "com.levelinfinite.sgameGlobal"
++    move-result-object v2
 +
-+    aput-object v9, v5, v6
++    const-string v3, "OP8P"
 +
-+    const-string v9, "com.tencent.tmgp.sgame"
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    aput-object v9, v5, v2
++    const/16 v4, 0x7
 +
-+    invoke-interface {v1, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createOP8PProps()Ljava/util/Map;
++    const/16 v5, 0x0
 +
-+    move-result-object v5
++    const-string v2, "com.netease.lztgglobal"
 +
-+    const-string v7, "OP8P"
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v0, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v5, 0x1
 +
-+    const/4 v5, 0x7
++    const-string v2, "com.riotgames.league.wildrift"
 +
-+    new-array v9, v5, [Ljava/lang/String;
++    aput-object v2, v4, v5
 +
-+    const-string v10, "com.netease.lztgglobal"
++    const/16 v5, 0x2
 +
-+    aput-object v10, v9, v6
++    const-string v2, "com.riotgames.league.wildrifttw"
 +
-+    const-string v10, "com.riotgames.league.wildrift"
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v9, v2
++    const/16 v5, 0x3
 +
-+    const-string v10, "com.riotgames.league.wildrifttw"
++    const-string v2, "com.riotgames.league.wildriftvn"
 +
-+    aput-object v10, v9, v8
++    aput-object v2, v4, v5
 +
-+    const-string v10, "com.riotgames.league.wildriftvn"
++    const/16 v5, 0x4
 +
-+    aput-object v10, v9, v3
++    const-string v2, "com.riotgames.league.teamfighttactics"
 +
-+    const-string v10, "com.riotgames.league.teamfighttactics"
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v9, v4
++    const/16 v5, 0x5
 +
-+    const-string v10, "com.riotgames.league.teamfighttacticstw"
++    const-string v2, "com.riotgames.league.teamfighttacticstw"
 +
-+    const/4 v11, 0x5
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v9, v11
++    const/16 v5, 0x6
 +
-+    const-string v10, "com.riotgames.league.teamfighttacticsvn"
++    const-string v2, "com.riotgames.league.teamfighttacticsvn"
 +
-+    const/4 v12, 0x6
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v9, v12
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    invoke-interface {v1, v7, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createOP9PProps()Ljava/util/Map;
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createOP9PProps()Ljava/util/Map;
++    move-result-object v2
 +
-+    move-result-object v7
++    const-string v3, "OP9P"
 +
-+    const-string v9, "OP9P"
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    invoke-interface {v0, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v4, 0x3
 +
-+    new-array v7, v3, [Ljava/lang/String;
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v10, "com.epicgames.fortnite"
++    const/16 v5, 0x0
 +
-+    aput-object v10, v7, v6
++    const-string v2, "com.epicgames.fortnite"
 +
-+    const-string v10, "com.epicgames.portal"
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v7, v2
++    const/16 v5, 0x1
 +
-+    const-string v10, "com.tencent.lolm"
++    const-string v2, "com.epicgames.portal"
 +
-+    aput-object v10, v7, v8
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v1, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v5, 0x2
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createROG6Props()Ljava/util/Map;
++    const-string v2, "com.tencent.lolm"
 +
-+    move-result-object v7
++    aput-object v2, v4, v5
 +
-+    const-string v9, "ROG6"
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    invoke-interface {v0, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createROG6Props()Ljava/util/Map;
 +
-+    new-array v7, v11, [Ljava/lang/String;
++    move-result-object v2
 +
-+    const-string v10, "com.ea.gp.fifamobile"
++    const-string v3, "ROG6"
 +
-+    aput-object v10, v7, v6
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v10, "com.gameloft.android.ANMP.GloftA9HM"
++    const/16 v4, 0x5
 +
-+    aput-object v10, v7, v2
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v10, "com.madfingergames.legends"
++    const/16 v5, 0x0
 +
-+    aput-object v10, v7, v8
++    const-string v2, "com.ea.gp.fifamobile"
 +
-+    const-string v10, "com.pearlabyss.blackdesertm.gl"
++    aput-object v2, v4, v5
 +
-+    aput-object v10, v7, v3
++    const/16 v5, 0x1
 +
-+    const-string v10, "com.pearlabyss.blackdesertm"
++    const-string v2, "com.gameloft.android.ANMP.GloftA9HM"
 +
-+    aput-object v10, v7, v4
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v1, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v5, 0x2
 +
-+    const-string v7, "ROG6D"
++    const-string v2, "com.madfingergames.legends"
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createROG6DProps()Ljava/util/Map;
++    aput-object v2, v4, v5
 +
-+    move-result-object v10
++    const/16 v5, 0x3
 +
-+    invoke-interface {v0, v7, v10}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const-string v2, "com.pearlabyss.blackdesertm.gl"
 +
-+    new-array v7, v2, [Ljava/lang/String;
++    aput-object v2, v4, v5
 +
-+    const-string v10, "com.proxima.dfm"
++    const/16 v5, 0x4
 +
-+    aput-object v10, v7, v6
++    const-string v2, "com.pearlabyss.blackdesertm"
 +
-+    invoke-interface {v1, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    aput-object v2, v4, v5
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createS24UProps()Ljava/util/Map;
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    move-result-object v7
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createROG6DProps()Ljava/util/Map;
 +
-+    const-string v9, "S24U"
++    move-result-object v2
 +
-+    invoke-interface {v0, v9, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const-string v3, "ROG6D"
 +
-+    new-array v5, v5, [Ljava/lang/String;
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v7, "com.blizzard.diablo.immortal"
++    const/16 v4, 0x1
 +
-+    aput-object v7, v5, v6
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v7, "com.pubg.imobile"
++    const/16 v5, 0x0
 +
-+    aput-object v7, v5, v2
++    const-string v2, "com.proxima.dfm"
 +
-+    const-string v7, "com.pubg.krmobile"
++    aput-object v2, v4, v5
 +
-+    aput-object v7, v5, v8
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v7, "com.rekoo.pubgm"
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createS24UProps()Ljava/util/Map;
 +
-+    aput-object v7, v5, v3
++    move-result-object v2
 +
-+    const-string v7, "com.tencent.ig"
++    const-string v3, "S24U"
 +
-+    aput-object v7, v5, v4
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v7, "com.tencent.tmgp.pubgmhd"
++    const/16 v4, 0x1
 +
-+    aput-object v7, v5, v11
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v7, "com.vng.pubgmobile"
++    const/16 v5, 0x0
 +
-+    aput-object v7, v5, v12
++    const-string v2, "com.blizzard.diablo.immortal"
 +
-+    invoke-interface {v1, v9, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    aput-object v2, v4, v5
 +
-+    invoke-static {}, Lio/mesalabs/unica/GamesPropsUtils;->createLenovoY700Props()Ljava/util/Map;
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    move-result-object v5
++    invoke-static {}, Lcom/samsung/android/core/compat/GamesPropsUtils;->createGT30PProps()Ljava/util/Map;
 +
-+    const-string v7, "LenovoY700"
++    move-result-object v2
 +
-+    invoke-interface {v0, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const-string v3, "GT30P"
 +
-+    new-array v0, v4, [Ljava/lang/String;
++    invoke-interface {v0, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    const-string v4, "com.activision.callofduty.shooter"
++    const/16 v4, 0xf
 +
-+    aput-object v4, v0, v6
++    new-array v4, v4, [Ljava/lang/String;
 +
-+    const-string v4, "com.garena.game.codm"
++    const/16 v5, 0x0
 +
-+    aput-object v4, v0, v2
++    const-string v2, "com.tencent.ig"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x1
++
++    const-string v2, "com.pubg.imobile"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x2
++
++    const-string v2, "com.pubg.krmobile"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x3
++
++    const-string v2, "com.vng.pubgmobile"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x4
++
++    const-string v2, "com.rekoo.pubgm"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x5
++
++    const-string v2, "com.tencent.tmgp.pubgmhd"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x6
++
++    const-string v2, "com.activision.callofduty.shooter"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x7
++
++    const-string v2, "com.garena.game.codm"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x8
 +
 +    const-string v2, "com.tencent.tmgp.kr.codm"
 +
-+    aput-object v2, v0, v8
++    aput-object v2, v4, v5
++
++    const/16 v5, 0x9
 +
 +    const-string v2, "com.vng.codmvn"
 +
-+    aput-object v2, v0, v3
++    aput-object v2, v4, v5
 +
-+    invoke-interface {v1, v7, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    const/16 v5, 0xa
++
++    const-string v2, "com.mobile.legends"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0xb
++
++    const-string v2, "com.vng.mlbbvn"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0xc
++
++    const-string v2, "com.dts.freefireth"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0xd
++
++    const-string v2, "com.dts.freefiremax"
++
++    aput-object v2, v4, v5
++
++    const/16 v5, 0xe
++
++    const-string v2, "com.garena.game.ffi"
++
++    aput-object v2, v4, v5
++
++    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    return-void
 +.end method
@@ -774,6 +852,49 @@ index 00000000..a3dc5958
 +    return-object v0
 +.end method
 +
++.method private static blacklist createGT30PProps()Ljava/util/Map;
++    .locals 4
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()",
++            "Ljava/util/Map<",
++            "Ljava/lang/String;",
++            "Ljava/lang/Object;",
++            ">;"
++        }
++    .end annotation
++
++    new-instance v0, Ljava/util/HashMap;
++
++    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
++
++    const-string v1, "BRAND"
++
++    const-string v2, "Infinix"
++
++    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    const-string v1, "DEVICE"
++
++    const-string v3, "Infinix-X6873"
++
++    invoke-interface {v0, v1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    const-string v1, "MANUFACTURER"
++
++    const-string v2, "INFINIX"
++
++    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    const-string v1, "MODEL"
++
++    const-string v2, "Infinix X6873"
++
++    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    return-object v0
++.end method
++
 +.method private static blacklist dlog(Ljava/lang/String;)V
 +    .locals 0
 +
@@ -812,7 +933,7 @@ index 00000000..a3dc5958
 +
 +    move-result-object v0
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/GamesPropsUtils;->dlog(Ljava/lang/String;)V
++    invoke-static {v0}, Lcom/samsung/android/core/compat/GamesPropsUtils;->dlog(Ljava/lang/String;)V
 +
 +    const-class v0, Landroid/os/Build;
 +
@@ -901,7 +1022,7 @@ index 00000000..a3dc5958
 +    goto :goto_1
 +
 +    :cond_0
-+    const-string v0, "persist.sys.unica.gamehooks"
++    const-string v0, "persist.sys.game_props"
 +
 +    const/4 v1, 0x1
 +
@@ -914,7 +1035,7 @@ index 00000000..a3dc5958
 +    goto :goto_1
 +
 +    :cond_1
-+    sget-object v0, Lio/mesalabs/unica/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
++    sget-object v0, Lcom/samsung/android/core/compat/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
 +
 +    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 +
@@ -937,7 +1058,7 @@ index 00000000..a3dc5958
 +
 +    check-cast v1, Ljava/lang/String;
 +
-+    sget-object v2, Lio/mesalabs/unica/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
++    sget-object v2, Lcom/samsung/android/core/compat/GamesPropsUtils;->packagesToChange:Ljava/util/Map;
 +
 +    invoke-interface {v2, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -969,9 +1090,9 @@ index 00000000..a3dc5958
 +
 +    move-result-object p0
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/GamesPropsUtils;->dlog(Ljava/lang/String;)V
++    invoke-static {p0}, Lcom/samsung/android/core/compat/GamesPropsUtils;->dlog(Ljava/lang/String;)V
 +
-+    sget-object p0, Lio/mesalabs/unica/GamesPropsUtils;->propsToChange:Ljava/util/Map;
++    sget-object p0, Lcom/samsung/android/core/compat/GamesPropsUtils;->propsToChange:Ljava/util/Map;
 +
 +    invoke-interface {p0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 +
@@ -1010,7 +1131,7 @@ index 00000000..a3dc5958
 +
 +    move-result-object v0
 +
-+    invoke-static {v1, v0}, Lio/mesalabs/unica/GamesPropsUtils;->setPropValue(Ljava/lang/String;Ljava/lang/Object;)V
++    invoke-static {v1, v0}, Lcom/samsung/android/core/compat/GamesPropsUtils;->setPropValue(Ljava/lang/String;Ljava/lang/Object;)V
 +
 +    goto :goto_0
 +

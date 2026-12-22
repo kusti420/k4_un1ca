@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">Hangi kurtarma yazılımı yüklü?</string>
+    <string name="k4_reset_unknown">Emin değilim</string>
+    <string name="k4_reset_stop">Sıfırlama durduruldu. Kurtarma yazılımınızı kontrol edin ve yukarıdaki talimatları okuyun.</string>
+    <string name="k4_reset_help">Ayarlar üzerinden bu telefonu yalnızca Samsung veya K4 kurtarma yazılımıyla sıfırlayabilirsiniz. Emin değilseniz iptal edin. Dosyalarınızı telefon dışında bir yere yedekleyin ve Google hesabınızın şifresini kontrol edin. Uygulamaları, ayarları ve dahili depolamadaki dosyaları kalıcı olarak silmek için kurtarma yazılımını elle açın.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → yes yazıp onaylayın. Swipe to Factory Reset seçeneği dahili depolamadaki dosyaları silmez.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → yes yazıp onaylayın. Telefonu yeniden başlatarak OrangeFox moduna girin.</string>
+</resources>

@@ -3,14 +3,15 @@
 #
 # Rebuilds system/etc/boot-image.prof against the final boot classpath jars.
 #
-# The preopted boot image is debloated, so odrefresh compiles the boot classpath on device with the
-# speed-profile filter. Binary boot profiles key every dex file by its checksum: once patches rebuild
+# The boot image is compiled with the speed-profile filter, by build_boot_image.sh at build time and by odrefresh on
+# device after an ART module update. Binary boot profiles key every dex file by its checksum: once patches rebuild
 # framework.jar & co., dex2oat silently drops all of their entries and the boot image ends up with almost
 # no framework code compiled (everything then runs in the interpreter/JIT). Converting the source profile
 # to text against the source jars and back against the final jars keeps Samsung's method list intact.
 #
-# Needs a host profman: PROFMAN=/path/to/profman, profman in PATH, or an AOSP host build at
-# ~/git/android/out/host/linux-x86/bin/profman. Without one the build aborts: the source profiles match nothing in
+# Uses PROFMAN=/path/to/profman, profman in PATH, an AOSP host build at
+# ~/git/android/out/host/linux-x86/bin/profman, or else the ART module's profman under qemu-aarch64
+# (scripts/internal/art_profman.sh). Without any of them the build aborts: the source profiles match nothing in
 # the patched jars/APKs, so the ROM would ship an almost uncompiled boot image (9.3.92-9.3.111 did). Set
 # ALLOW_NO_PROFMAN=true to build anyway (warning only).
 
@@ -74,6 +75,8 @@ SOURCE_PROFILE="$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/etc/boot-image.prof"
 
 PROFMAN="${PROFMAN:-$(command -v profman)}"
 [ -x "$PROFMAN" ] || PROFMAN="$HOME/git/android/out/host/linux-x86/bin/profman"
+# Fallback: the ART module's own profman under qemu-aarch64 (scripts/internal/art_profman.sh)
+[ -x "$PROFMAN" ] || PROFMAN="$SRC_DIR/scripts/internal/art_profman.sh"
 if [ ! -x "$PROFMAN" ]; then
     [[ "$ALLOW_NO_PROFMAN" == "true" ]] || { LOGE "profman not found (set PROFMAN, or ALLOW_NO_PROFMAN=true to ship the unmatched source boot image profile)"; exit 1; }
     LOGW "profman not found (set PROFMAN), keeping the source boot image profile"

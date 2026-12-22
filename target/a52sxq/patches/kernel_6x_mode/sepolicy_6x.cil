@@ -1,0 +1,18 @@
+; Platform policy rules a 6.x kernel needs (target/a52sxq/patches/kernel_6x_mode), appended to plat_sepolicy.cil.
+; Only rules no 5.4 code path uses, so 5.4 behaves exactly as before. One rule per line; customize.sh checks every
+; type it names first (a missing type would stop the boot when init compiles the split policy).
+;
+; perf_event_open from kernel context after a CPU hotplug (6.12: the hotplug path re-creates per-CPU perf events, SELinux
+; checks perf_event:cpu on the kernel domain since 5.7; IchthysOS on 6.12 needed the same rule).
+(allow kernel self (perf_event (cpu)))
+;
+; 6.x performance HAL node variants (customize.sh section 4): a52sxq_kernel_6x.rc binds
+; /vendor/etc/k6x/{perf/targetresourceconfigs.xml,hyper/config_chipset.json} over the stock files on a 6.x kernel only.
+; init needs mounton on the target files (vendor_configs_file); the GPU driver selector adds the same rule for its
+; Vulkan feature file, repeated here so this patch does not depend on that one.
+(allow init vendor_configs_file (file (mounton)))
+; The Qualcomm perf HAL writes WALT's sysctls. On 5.4 they are files in /proc/sys/kernel (directory label proc); on
+; 6.x they live in the directories /proc/sys/walt and /proc/sys/walt/input_boost, labelled proc_sched as a whole
+; (genfs_contexts_6x). The vendor policy gives the HAL the files (proc_sched file rw) but no search on a proc_sched
+; directory, which does not exist on 5.4.
+(allow vendor_hal_perf_default proc_sched (dir (search)))

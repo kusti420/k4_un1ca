@@ -5,7 +5,14 @@
 # [
 source "$SRC_DIR/scripts/utils/install_utils.sh" || exit 1
 
-trap 'rm -rf "$TMP_DIR"' EXIT INT
+PACK_DIR=""
+cleanup() {
+    rm -rf "$TMP_DIR"
+    if [ -n "$PACK_DIR" ]; then rm -rf "$PACK_DIR"; fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/build_super_image.py#72
 BUILD_SUPER_EMPTY()
@@ -69,13 +76,13 @@ GENERATE_BUILD_INFO()
 
     {
         echo -n "device="
-        [ "$(GET_PROP "system" "ro.unica.device")" ] && GET_PROP "system" "ro.unica.device" || echo "$TARGET_CODENAME"
+        [ "$(GET_PROP "system" "ro.build.version.rom_device")" ] && GET_PROP "system" "ro.build.version.rom_device" || echo "$TARGET_CODENAME"
         [ "$TARGET_ASSERT_MODEL" ] && echo "model=${TARGET_ASSERT_MODEL//:/;}"
         echo "name=$TARGET_NAME"
         echo -n "version="
-        [ "$(GET_PROP "system" "ro.unica.version")" ] && GET_PROP "system" "ro.unica.version" || echo "$ROM_VERSION"
+        [ "$(GET_PROP "system" "ro.build.version.rom")" ] && GET_PROP "system" "ro.build.version.rom" || echo "$ROM_VERSION"
         echo -n "timestamp="
-        [ "$(GET_PROP "system" "ro.unica.timestamp")" ] && GET_PROP "system" "ro.unica.timestamp" || echo "$ROM_BUILD_TIMESTAMP"
+        [ "$(GET_PROP "system" "ro.build.version.rom_timestamp")" ] && GET_PROP "system" "ro.build.version.rom_timestamp" || echo "$ROM_BUILD_TIMESTAMP"
         echo "os_version=$(GET_PROP "system" "ro.build.version.release")"
         echo "oneui_version=$(GET_PROP "system" "ro.build.version.oneui")"
         echo "build_incremental=$(GET_PROP "system" "ro.build.version.incremental")"
@@ -158,7 +165,15 @@ LOG "- Generating build_info.txt"
 GENERATE_BUILD_INFO
 
 LOG "- Creating zip"
-rm -f "$OUTPUT_FILE"
-EVAL "cd \"$TMP_DIR\" && zip -q -r -3 -X \"$OUTPUT_FILE\" *" || exit 1
+# Stage beside the destination so a failed run cannot leave a partial target-files
+# archive for make_rom to reuse. The OTA tools read standard ZIP64 archives.
+OUTPUT_FILE="$(realpath -m "$OUTPUT_FILE")" || exit 1
+PACK_DIR="$(mktemp -d -- "${OUTPUT_FILE}.tmp.XXXXXXXX")" || exit 1
+case "${TARGET_FILES_COMPRESSION:-deflate}" in
+    store)   (cd "$TMP_DIR" && zip -q -0 -r -X "$PACK_DIR/target.zip" ./*) || exit 1 ;;
+    deflate) (cd "$TMP_DIR" && 7z a -tzip -mm=Deflate -mx=1 -mmt=4 "$PACK_DIR/target.zip" ./* >/dev/null) || exit 1 ;;
+    *) LOGE "TARGET_FILES_COMPRESSION must be store or deflate"; exit 1 ;;
+esac
+mv -f -- "$PACK_DIR/target.zip" "$OUTPUT_FILE" || exit 1
 
 exit 0

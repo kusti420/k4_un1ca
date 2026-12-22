@@ -1,0 +1,4 @@
+id=a52sxq_ramplus_writeback
+name=Galaxy A52s 5G RAM Plus backing file
+author=kusti420
+description=Leave the sparse zram backing file unpinned so F2FS can allocate blocks on first write under Linux 6.12. Keep the existing size, direct I/O, quota and lifetime on both kernel families.

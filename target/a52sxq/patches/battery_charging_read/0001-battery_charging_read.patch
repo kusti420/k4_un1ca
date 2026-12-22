@@ -1,0 +1,45 @@
+--- a/smali_classes2/com/android/server/power/stats/BatteryStatsImpl.smali
++++ b/smali_classes2/com/android/server/power/stats/BatteryStatsImpl.smali
+@@ -100,7 +100,7 @@
+ 
+ .field public final mChargeStepTracker:Landroid/os/BatteryStats$LevelStepTracker;
+ 
+-.field public mCharging:Z
++.field public volatile mCharging:Z
+ 
+ .field public mChargingLevelThreshold:I
+ 
+--- a/smali/com/android/server/am/BatteryStatsService.smali
++++ b/smali/com/android/server/am/BatteryStatsService.smali
+@@ -6049,29 +6049,13 @@
+ .end method
+ 
+ .method public final isCharging()Z
+-    .locals 1
+-
+-    iget-object v0, p0, Lcom/android/server/am/BatteryStatsService;->mStats:Lcom/android/server/power/stats/BatteryStatsImpl;
+-
+-    monitor-enter v0
+-
+-    :try_start_0
++    .locals 0
++
+     iget-object p0, p0, Lcom/android/server/am/BatteryStatsService;->mStats:Lcom/android/server/power/stats/BatteryStatsImpl;
+ 
+     iget-boolean p0, p0, Lcom/android/server/power/stats/BatteryStatsImpl;->mCharging:Z
+ 
+-    monitor-exit v0
+-
+     return p0
+-
+-    :catchall_0
+-    move-exception p0
+-
+-    monitor-exit v0
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    throw p0
+ .end method
+ 
+ .method public final monitor()V

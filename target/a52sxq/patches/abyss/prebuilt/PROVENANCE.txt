@@ -1,0 +1,70 @@
+Abyss prebuilts for the One UI port. Build outputs of IchthysOS (~/git/android, Android 17 / SDK 37, lunch a52sxq),
+copied unchanged on 2026-11-21 from out/target/product/a52sxq:
+
+  system_ext/bin/abyssd          <- system/system_ext/bin/abyssd            (built 2026-11-17 21:13)
+                                    source device/samsung/sm7325-common/abyss (rust_binary abyssd), repo at bb61a512e6e3 + uncommitted changes
+  system_ext/bin/abyss-btd       <- apex/com.android.bt/bin/abyss-btd       (rebuilt 2026-11-21 with the One UI link-key decrypt: reads Samsung VaultKeeper-encrypted LinkKey)
+                                    source packages/modules/Bluetooth/abyss (cc_binary, stack linked statically), repo at 70b92d37d398 + uncommitted changes
+  system/lib64/libaudioroute.so  <- system/lib64/libaudioroute.so           (built 2026-11-07 18:06; system/media 440eb272fd3d)
+  system_ext/etc/abyss/features  <- device/samsung/sm7325-common/abyss/etc/features (identical to the installed copy)
+
+Checked against the One UI image of 2026-11-20 (out/target/a52sxq/work_dir), offline:
+  every undefined dynamic symbol of abyssd, abyss-btd and libaudioroute.so is exported by the One UI libraries they
+  load (/system/lib64 + libstatssocket.so of com.google.android.os.statsd); abyss-btd's 3 android::CallStack symbols
+  are weak. abyss-btd on IchthysOS is installed in the com.android.bt APEX; here it is /system_ext/bin/abyss-btd.
+
+Refresh: rebuild in ~/git/android, copy the outputs listed above, regenerate SHA256SUMS
+  (cd prebuilt && find . -type f ! -name SHA256SUMS ! -name PROVENANCE.txt | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
+
+Added 2026-12-01: system_ext/bin/abyss-guard, from sm7325-common ff2ff8f3f99ee39765b19ac5e6009de965543111
+(feat/abyss-guard-ux), abyss/guard/src/{main,hold}.rs. Built from the separate guard worktree with the A52s
+release's Soong rust_binary rule, arm64 Rust 1.93.1, the existing target std and liblibc rlibs and liblog.
+The link rule and artifacts are in /mnt/B1/OneUi9/scratch/abyss_guard_1201. Refresh with m abyss-guard
+from a source tree including that commit and copy system/system_ext/bin/abyss-guard here before rehashing.
+The older shipped abyssd lacks the optional guard socket client; it handles its own crash through init.
+The guard monitors the physical power key independently of that optional client. Device hold test pending.
+
+2026-12-16 review build, supersedes only system_ext/bin/abyssd above.
+Native source feature/abyss-native-141 at bfeb1683aa4689eddcfc7dfd09fe6e540230cea7
+in ~/git/abyss-native-141, based on the November 26 sm7325-common archive.
+Includes persistent music indexes, preload, playback updates and mobile energy buckets.
+Also overlaps scan and service setup, accounts for startup, skips cover art and avoids double AAC buffering.
+Reserves playable audio while waiting for radio refills without TCP probe timing.
+Cross-compiled with Cargo release for aarch64-linux-android, Rust 1.95, NDK 27.2 API 35.
+Local recipe ~/agents/abyss-arm64/build.sh and Cargo.lock SHA-256
+0fff21be3d5be78b26216b6d1f8ec6452268a3f0cf080547897d599457c52f81.
+Uses AOSP AAC 41f344ff and system properties 7fbb3e4a, public AOSP main Binder
+instead of the unavailable platform fork, and statically linked AWS-LC for rustls.
+Links staged c5cb1e00 libbinder_ndk, libaudioroute and libtinyalsa.
+This is a standalone Cargo build. The original Soong checkout was unavailable.
+Hardware playback, battery drain, radio handover and the full enter/exit cycle remain untested.
+
+2026-12-18 review update for system_ext/bin/abyssd only.
+Native fix/abyss-integer-upgrade at 966376e31a1b185e67894345f83a419f22efea48
+in ~/git/abyss-integer includes 69c878436b1abb73df563f3048d1cac5adc81b65
+and 2e89f3148ca62c3f1f8f019d0352c8eadcb48419. Pair with the planned-return
+rules and leave-stage property declaration from 74dd6d9b and 50216b53.
+Java module and energy readers are already present in ROM base 52ac0a8a.
+Daemon SHA-256 2e466f72d5056b3b9634a906889395e4b6cbe9858a6c856990804565c963ff06.
+Rebuild with bash verify.sh in ~/agents/verify226/pair229/native.
+Standalone Cargo recipe copied from ~/agents/abyss-pair227 with the source
+path adjusted for the private directory. Same Cargo.lock digest as above.
+Rust 1.95.0 and NDK 27.2.12479018 API 35, aarch64-linux-android release,
+locked offline dependencies, linked against staged 68cb3cd9 libraries.
+The standalone Binder substitution described above still applies.
+
+Battery and playback update on ROM b9593288.
+Native fix/abyss-play232@d8a5470d4b4d37aea28c850f89357403fdfce649, including card cache 9f3fbff,
+radio batching, demand-driven DSP wakes and discharge measurement coverage.
+Daemon SHA-256 123d1add3364520bb6763703c61eb31b58ec3da1390073abba5930d9b0fd1fe1.
+From ~/agents/abyss232/native run bash release-check.sh d8a5470d4b4d37aea28c850f89357403fdfce649 NEW_PREFIX.
+Two clean identical aarch64-linux-android builds. Rust 1.95.0, NDK
+27.2.12479018 API 35, locked offline, staged .231 libraries, standalone
+Binder substitution as above. See pins.sha256, README.md and RESULT.md.
+
+Library delta update on ROM 734e2b4a.
+Native fix/abyss234@78d7157f69120fb40a75784ce01196ebeaafcea5.
+Daemon SHA-256 ba33a178d93a563218e561b7d9ebc38add8db0e15d15b326794bd29605abd9a8.
+From ~/agents/hub/review/234/abyss/native run bash pair.sh 78d7157f69120fb40a75784ce01196ebeaafcea5 NEW_PREFIX.
+Rust 1.95.0, NDK 27.2.12479018 API 35, locked offline, staged .233
+libraries, standalone Binder substitution as above.

@@ -1,0 +1,18 @@
+#!/system/bin/sh
+# KernelSU processes common scripts before promoting pending module updates and
+# loading their policy. Restrict only Vector's known blanket grant in both trees.
+set -eu
+# At boot completion an installer may be writing the staging tree. Only touch
+# it in the common early-boot stage, before KernelSU promotes the update.
+if [ "${1:-}" = installed ]; then
+    set -- /data/adb/modules
+else
+    set -- /data/adb/modules /data/adb/modules_update
+fi
+for tree do
+    module="$tree/zygisk_vector"
+    rule="$module/sepolicy.rule"
+    [ ! -L "$tree" ] && [ ! -L "$module" ] && [ ! -L "$rule" ] && [ -f "$rule" ] || continue
+    grep -qxF 'allow * xposed_data {file dir} *' "$rule" || continue
+    sed -i 's/^allow \* xposed_data {file dir} \*$/allow {system_server zygote dex2oat installd isolated_app shell ksu su magisk crash_dump} xposed_data {file dir} */' "$rule"
+done

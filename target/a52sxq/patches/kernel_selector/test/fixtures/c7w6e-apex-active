@@ -1,0 +1,51 @@
+
+/
+com.android.tzdata_0.apexcom.android.tzdata
+7
+com.android.adservices_0.apexcom.android.adservices
+H
+!com.android.ondeviceperson_0.apex#com.android.ondevicepersonalization
+/
+com.android.sdkext_0.apexcom.android.sdkext
+=
+ com.android.crashrecovery_0.apexcom.android.crashrecovery
+5
+com.android.conscrypt_0.apexcom.android.conscrypt
++
+com.android.adbd_0.apexcom.android.adbd
+=
+ com.android.cellbroadcast_0.apexcom.android.cellbroadcast
+7
+com.android.scheduling_0.apexcom.android.scheduling
++
+com.android.rkpd_0.apexcom.android.rkpd
+/
+com.android.resolv_0.apexcom.android.resolv
+=
+ com.android.media.swcodec_0.apexcom.android.media.swcodec
+=
+ com.android.mediaprovider_0.apexcom.android.mediaprovider
+-
+com.android.ipsec_0.apexcom.android.ipsec
+)
+com.android.art_0.apexcom.android.art
+7
+com.android.permission_0.apexcom.android.permission
+=
+ com.android.healthfitness_0.apexcom.android.healthfitness
+?
+!com.android.neuralnetworks_0.apexcom.android.neuralnetworks
+E
+!com.android.configinfrastr_0.apex com.android.configinfrastructure
+5
+com.android.tethering_0.apexcom.android.tethering
+5
+com.android.profiling_0.apexcom.android.profiling
+9
+com.android.extservices_0.apexcom.android.extservices
+5
+com.android.appsearch_0.apexcom.android.appsearch
+-
+com.android.media_0.apexcom.android.media
+5
+com.android.os.statsd_0.apexcom.android.os.statsd

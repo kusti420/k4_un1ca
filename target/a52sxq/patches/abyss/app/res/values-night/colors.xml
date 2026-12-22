@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode (One UI port, see values/colors.xml). The ground is pure black: IchthysOS gets
+     that from theme.pitchBlack; here it is fixed, the pages are meant to be OLED-friendly. -->
+<resources>
+    <color name="abyss_bg">#FF000000</color>
+    <color name="abyss_card">@android:color/system_surface_container_low_dark</color>
+    <color name="abyss_text">@android:color/system_on_surface_dark</color>
+    <color name="abyss_dim">@android:color/system_on_surface_variant_dark</color>
+    <color name="abyss_accent">@android:color/system_primary_dark</color>
+    <color name="abyss_on_accent">@android:color/system_on_primary_dark</color>
+    <color name="abyss_accent_tint">@android:color/system_secondary_container_dark</color>
+    <color name="abyss_track">@android:color/system_surface_container_highest_dark</color>
+    <color name="abyss_outline">@android:color/system_outline_dark</color>
+    <color name="abyss_rule">@android:color/system_outline_variant_dark</color>
+    <color name="abyss_warn">#FFD08A2A</color>
+</resources>

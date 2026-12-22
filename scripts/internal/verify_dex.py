@@ -2,7 +2,7 @@
 #
 # Runs ART's own class verifier (host dex2oat, --compiler-filter=verify) on every dex container the build rebuilt
 # with apktool, against the ROM's own boot class path, and fails on hard verification failures - the kind that
-# throw VerifyError at runtime and reject the whole class (9.3.74: K4NandswapQuota.start passed 3 registers to
+# throw VerifyError at runtime and reject the whole class (9.3.74: SecNandswapQuota.start passed 3 registers to
 # Handler.postDelayed(Runnable, long), system_server died on every boot).
 #
 # Only failures that are NEW count: each file is also verified as Samsung shipped it (same path in the source
@@ -31,6 +31,7 @@
 
 import argparse
 import concurrent.futures
+import fcntl
 import hashlib
 import json
 import os
@@ -242,9 +243,19 @@ class ApexCache:
                 if os.path.isdir(os.path.join(fs, d)):
                     os.rename(os.path.join(fs, d), os.path.join(tmp, d))
             shutil.rmtree(fs, ignore_errors=True)
-            shutil.rmtree(out, ignore_errors=True)
-            os.rename(tmp, out)
-            open(os.path.join(out, ".done"), "w").close()
+            # Publish the marker with its files. Independent verifier processes
+            # can race past get() on a cold key, so recheck under a short lock.
+            open(os.path.join(tmp, ".done"), "w").close()
+            fd = os.open(self.dir, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                if os.path.isfile(os.path.join(out, ".done")):
+                    return out
+                if os.path.isdir(out):
+                    shutil.rmtree(out)
+                os.rename(tmp, out)
+            finally:
+                os.close(fd)
             return out
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -449,6 +460,14 @@ class Runner:
         os.makedirs(self.cache_dir, exist_ok=True)
         os.makedirs(os.path.join(self.work, "data"), exist_ok=True)
         self.tool_fp = fingerprint(dex2oat)
+        # Native dex2oat is fingerprinted directly. The fallback is a script
+        # whose actual verifier and runtime libraries come from the ROM.
+        wrapper = os.path.join(os.path.dirname(__file__), "art_profman.sh")
+        if os.path.realpath(dex2oat) == os.path.realpath(wrapper):
+            runtime = subprocess.check_output([dex2oat, "--print-art-cache-key"], text=True).strip()
+            if not re.fullmatch(r"[a-f0-9]{16}", runtime):
+                raise ValueError("invalid ART runtime cache key")
+            self.tool_fp += ":" + runtime
         self.env = dict(os.environ, ANDROID_ROOT=self.host_root, ANDROID_ART_ROOT=self.host_root,
                         ANDROID_I18N_ROOT=os.path.join(self.host_root, "com.android.i18n"),
                         ANDROID_TZDATA_ROOT=os.path.join(self.host_root, "com.android.tzdata"),
@@ -496,9 +515,12 @@ class Runner:
             last = p.stdout.strip().splitlines()[-1:]
             res["error"] = " | ".join(tail[:3]) or (last[0] if last else "exit status %d" % p.returncode)
         else:
-            with open(cached + ".tmp", "w") as f:
+            # The output path is unique per process and job, even when two
+            # workers verify identical inputs. Cleanup owns abandoned files.
+            staged = out + ".json"
+            with open(staged, "w") as f:
                 json.dump(res, f)
-            os.replace(cached + ".tmp", cached)
+            os.replace(staged, cached)
         res["cached"] = False
         return res
 
@@ -529,11 +551,25 @@ def prune(cache_dir, days=30):
         if os.path.getmtime(p) < limit:
             os.remove(p)
     apex = os.path.join(cache_dir, "apex")
-    for d in os.listdir(apex) if os.path.isdir(apex) else []:
-        done = os.path.join(apex, d, ".done")
-        if not os.path.exists(done) or os.path.getmtime(done) < limit:
-            if ".tmp" not in d or os.path.getmtime(os.path.join(apex, d)) < limit:
-                shutil.rmtree(os.path.join(apex, d), ignore_errors=True)
+    if not os.path.isdir(apex):
+        return
+    fd = os.open(apex, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        # Never mistake a newly published directory for an incomplete one.
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        for d in os.listdir(apex):
+            path = os.path.join(apex, d)
+            done = os.path.join(path, ".done")
+            try:
+                if ".tmp" in d and os.path.getmtime(path) >= limit:
+                    continue
+                if not os.path.exists(done) or os.path.getmtime(done) < limit:
+                    shutil.rmtree(path, ignore_errors=True)
+            except FileNotFoundError:
+                # A losing extractor already cleaned up its own staging dir.
+                continue
+    finally:
+        os.close(fd)
 
 
 def main():

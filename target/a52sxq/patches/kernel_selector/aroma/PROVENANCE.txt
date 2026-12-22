@@ -1,0 +1,36 @@
+AROMA touch front end of the ROM zip's kernel menu (update-binary + aroma-config in this directory).
+
+aroma_installer-arm64
+  AROMA-Next-Installer V26.12-RC5 source (https://github.com/Miustone/AROMA-Next-Installer, commit
+  bcc3f92d5247ed9376c11123e650ea853c6f7d72) plus aroma/zip64.patch, rebuilt locally 2026-12-13.
+  sha256 b152721fddc9085a9d1339a867b7ce25c1b6c126f96fd6609ef1e2392bc03fef (pinned in SHA256SUMS, checked by
+  target/a52sxq/installer/customize.sh at every ROM zip build).
+  zip64.patch (libs/minzip/Zip.c, Zip.h): the archive is no longer mmapped; the EOCD tail and the central directory
+  are read with pread64 into a private buffer, the Zip64 end record/locator and the 0x0001 extra field (64-bit
+  sizes and local header offsets) are honoured, and all offsets are 64-bit. Classic zips parse as before.
+  Without it AROMA logged "Cannot Open Archive" for the 7.5 GB (Zip64) ROM zip on sideload.
+  Build: ~/Android/Sdk/ndk/27.2.12479018/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk
+  NDK_APPLICATION_MK=Application.mk APP_ABI=arm64-v8a (the upstream CI command, NDK r27c, arm64 only);
+  output libs/arm64-v8a/aroma_installer. Upstream's release asset was 3d6e8f42...0375 (V26.12-RC5); an unpatched
+  local rebuild has the same size but a different hash; `strings` of the shipped RC5 asset and the patched build
+  differ only in the build date (2026.12.06 vs 2026.12.13, from Android.mk) and the minzip changes.
+  ELF 64-bit aarch64, statically linked, NDK r27c; no dependence on the recovery's libc.
+  Source: the same repository at bcc3f92d5247ed9376c11123e650ea853c6f7d72 (also the HEAD of
+  https://github.com/ArKT-7/AROMA-Next-Installer at the time of import), the last commit before RC6 (e520737) removed
+  the image themes and maps theme("touchwiz"/"ics"/"miui") to its own Material theme. Its DRM/KMS backend
+  (src/libs/graph_drm.c) is unchanged from bcc3f92 to Miustone HEAD 7ce1aa20 (2026-12-07).
+  Based on amarullz/AROMA-Installer (de82ccc5c4f832ef2a495300f2c4a85c74a9a4d3). License: Apache-2.0 (LICENSE).
+  How it gets the display in TWRP (which holds DRM master the whole time): it SIGSTOPs the recovery, makes the
+  recovery drop master (pidfd_getfd on kernels >= 5.6; on the A52s recovery kernel 5.4 by ptrace-injecting
+  DRM_IOCTL_DROP_MASTER into the recovery), takes master, and on exit (also SIGTERM / crash) gives it back and
+  SIGCONTs the recovery. Cannot get the display: exit 77, and update-binary falls back to the volume-key menu.
+
+aroma/themes/materialize_teal_dark
+  Derived from "Materialize Theme for AROMA Installer" (teal, info.author = Humble Potato II), as shipped in Galaxy
+  A3 2016 (A310F) ROMs; recoloured dark (background #212121, cards #2a2a2a, dividers #3a3a3a, navbar #1a1a1a) by
+  ~/git/aroma-arm64/tools/gen_teal_dark.py. The original theme states no license.
+
+aroma/ttf/Roboto-Regular.ttf
+  From the AROMA-Next V26.12-RC7 release zip (Roboto, Google, Apache-2.0).
+
+Imported 2026-12-12. Work tree with the previews and the host simulator: ~/git/aroma-arm64.

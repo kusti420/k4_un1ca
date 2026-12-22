@@ -1,0 +1,75 @@
+Subject: [PATCH] Use saved Bounce Keys and Slow Keys delays for keyboard shortcuts
+
+--- a/smali/com/android/server/input/InputManagerService.smali
++++ b/smali/com/android/server/input/InputManagerService.smali
+@@ -14632,6 +14632,31 @@
+     throw p0
+ .end method
+ 
++.method private static savedKeyboardDelayMs(Landroid/content/Context;Ljava/lang/String;F)I
++    .locals 2
++
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    move-result-object p0
++
++    const/4 v0, -0x2
++    invoke-static {p0, p1, p2, v0}, Landroid/provider/Settings$Secure;->getFloatForUser(Landroid/content/ContentResolver;Ljava/lang/String;FI)F
++    move-result v0
++
++    const/high16 v1, 0x40a00000    # Samsung Settings limits the period to 5 seconds
++    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
++    move-result v0
++
++    const/high16 v1, 0x447a0000    # milliseconds per second
++    mul-float/2addr v0, v1
++    float-to-int v0, v0
++    if-gtz v0, :done
++    mul-float/2addr p2, v1
++    float-to-int v0, p2
++
++    :done
++    return v0
++.end method
++
+ .method public handleKeyGestureEvent(Landroid/hardware/input/KeyGestureEvent;)V
+     .locals 9
+ 
+@@ -14679,8 +14704,6 @@
+ 
+     packed-switch v6, :pswitch_data_0
+ 
+-    const/16 v0, 0x1f4
+-
+     const-string/jumbo v5, "accessibility"
+ 
+     const-string v7, "InputManager"
+@@ -14824,7 +14847,13 @@
+     goto :goto_1
+ 
+     :cond_3
+-    move v3, v0
++    const-string/jumbo v0, "slow_keys_period"
++
++    const v1, 0x3e99999a
++
++    invoke-static {p0, v0, v1}, Lcom/android/server/input/InputManagerService;->savedKeyboardDelayMs(Landroid/content/Context;Ljava/lang/String;F)I
++
++    move-result v3
+ 
+     :goto_1
+     invoke-static {p0, v3}, Landroid/hardware/input/InputSettings;->setAccessibilitySlowKeysThreshold(Landroid/content/Context;I)V
+@@ -14888,7 +14917,13 @@
+     goto :goto_2
+ 
+     :cond_5
+-    move v3, v0
++    const-string/jumbo v0, "bounce_keys_period"
++
++    const v1, 0x3f000000
++
++    invoke-static {p0, v0, v1}, Lcom/android/server/input/InputManagerService;->savedKeyboardDelayMs(Landroid/content/Context;Ljava/lang/String;F)I
++
++    move-result v3
+ 
+     :goto_2
+     invoke-static {p0, v3}, Landroid/hardware/input/InputSettings;->setAccessibilityBounceKeysThreshold(Landroid/content/Context;I)V

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- frameworks/opt/slimrecent/res/anim/recent_enter.xml (config_recentDefaultDur 150 ms): the panel window's enter
+     animation for slim_recent_enter_exit_animation=1, run by the window manager (styles.xml slim_recents_window_scale). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+        android:interpolator="@android:interpolator/decelerate_quad">
+    <scale android:fromXScale="0.9" android:toXScale="1.0"
+           android:fromYScale="0.9" android:toYScale="1.0"
+           android:pivotX="50%" android:pivotY="50%"
+           android:duration="150" />
+    <alpha android:fromAlpha="0.0" android:toAlpha="1.0"
+            android:duration="150" />
+</set>

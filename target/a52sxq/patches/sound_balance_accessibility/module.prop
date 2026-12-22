@@ -1,0 +1,4 @@
+id=a52sxq_sound_balance_accessibility
+name=Galaxy A52s 5G: Accurate sound balance accessibility feedback
+author=kusti420
+description=Report the position of the sound balance sliders as percentages and preserve each selected notch when the screen reopens.

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigate_up">Geri</string>
+
+    <string name="state_plays_label">Çalan</string>
+    <string name="state_out_label">Çıkış</string>
+    <string name="state_battery_label">Pil</string>
+    <string name="state_plays_radio">%1$s (radyo)</string>
+    <string name="state_plays_song">%1$s</string>
+    <string name="state_plays_nothing">Henüz bir şey çalınmadı</string>
+    <string name="state_out_wired">Kablolu kulaklık</string>
+    <string name="state_out_bt">%1$s (Bluetooth: Home › Connect)</string>
+    <string name="state_out_none">Bağlı cihaz yok. Bluetooth kulaklığınızı “Bluetooth ve ses” bölümünde eşleştirin.</string>
+    <string name="state_battery">%1$d %%</string>
+    <string name="state_battery_hours">%1$d %% · yaklaşık %2$s saat müzik</string>
+    <string name="state_battery_unknown">Bilinmiyor</string>
+    <string name="enter_more">Neler durur, neler devam eder? ›</string>
+    <string name="enter_note">Aramalar, SMS ve alarmlar siz dönene kadar bekler. Geri dönmek için yan menüden “Back to Android” seçeneğini seçin veya güç tuşunu 10 saniye basılı tutun.</string>
+
+    <string name="sec_quick">Hızlı ayarlar</string>
+    <string name="sec_apps_list">Abyss uygulamaları</string>
+    <string name="sec_system">Sistem</string>
+    <string name="apps_install">Uygulama yükle</string>
+    <string name="apps_install_sum">İmzalı bir .abyssapp dosyasından veya bir kaynaktan</string>
+    <string name="next_entry_note">Abyss’e bir sonraki girişinizde uygulanır.</string>
+
+    <string name="sec_audio">Bluetooth ve ses</string>
+    <string name="sec_internet">İnternet</string>
+    <string name="sec_navigation">Gezinme ve tuşlar</string>
+    <string name="sec_screen">Ekran ve güç</string>
+    <string name="sec_before">Girmeden önce</string>
+    <string name="sec_before_sum">Neler durur, neler devam eder ve nasıl geri dönülür?</string>
+    <string name="sec_advanced">Gelişmiş</string>
+    <string name="sec_advanced_sum">Durum, kabuk ayarları ve gelecek özellikler</string>
+
+    <string name="app_captures">Kaydedilen şarkılar</string>
+    <string name="app_update">Dosyadan güncelle…</string>
+    <string name="app_update_sum">Bu uygulamanın daha yeni, imzalı bir .abyssapp dosyasını seçin. Yükleme ekranında değişiklikleri görebilirsiniz.</string>
+
+    <string name="app_music">Müzik</string>
+    <string name="music_sum">microSD kartınız ve telefon hafızanızdaki müzik arşivi</string>
+    <string name="music_now_title">Çalmaya devam et</string>
+    <string name="music_now">%1$s, %2$s konumundan</string>
+    <string name="music_now_shuffle">%1$s, %2$s konumundan · karışık çalma açık</string>
+    <string name="music_now_radio_last">En son radyo çaldığı için oynatma ekranı radyoyla açılır. Bu şarkıya Müzik bölümünden devam edebilirsiniz.</string>
+    <string name="music_where_title">Müziğin kaynağı</string>
+    <string name="music_where_body">microSD kart ve telefon hafızasındaki tüm ses dosyaları sanatçıya, albüme ve klasöre göre listelenir. Android’de eklenen şarkılar Abyss’e bir sonraki girişinizde görünür.</string>
+
+    <string name="sec_bt_quality">Bluetooth ile ses</string>
+    <string name="sec_volume">Ses seviyesi</string>
+    <string name="bt_codec_title">En iyi kodek</string>
+    <string name="bt_codec_summary">Abyss’in kullanabileceği en iyi kodek. Kulaklık bu kodeği desteklemiyorsa önce AAC, ardından SBC denenir.</string>
+    <string name="bt_codec_ldac">LDAC</string>
+    <string name="bt_codec_aac">AAC</string>
+    <string name="bt_codec_sbc">SBC</string>
+    <string name="bt_offload_title">Ses DSP’si üzerinden Bluetooth (deneysel)</string>
+    <string name="bt_offload_summary">Ses DSP’si Bluetooth sesini CPU yerine kodlar. Böylece Bluetooth ile müzik çalarken telefon uykuya geçebilir. Bu telefonda henüz doğrulanmadı. Ses gelmezse veya kesilirse kapatın. Abyss’te Bluetooth’u bir sonraki açışınızda uygulanır.</string>
+    <string name="bt_offload_short">DSP ile ses</string>
+
+    <string name="net_format_short">Mobil veride radyo: %1$s</string>
+
+    <string name="sec_keys">Abyss tuşları</string>
+    <string name="nav_short">Tek ana ekran · ▲ + ● oynatıcı · ▲ + ▼ geri</string>
+
+    <string name="sec_screen_group">Ekran</string>
+    <string name="sec_power">Güç</string>
+    <string name="battery_title">Pil</string>
+    <string name="battery_detail">Şu an %1$d %%. Abyss, ekran kapalıyken müzik çalarken %2$d mA ölçtü. Yaklaşık %3$s saat daha müzik dinleyebilirsiniz.</string>
+    <string name="battery_detail_unlearned">Şu an %1$d %%. Ekran kapalıyken yaklaşık 10 dakika müzik çaldıktan sonra Abyss tüketimi ölçer ve kalan müzik süresini saat olarak gösterir.</string>
+    <string name="screen_short">Ekran süresi %1$s · parlaklık %2$d · derin uyku %3$s</string>
+    <string name="suspend_short_on">açık</string>
+    <string name="suspend_short_off">kapalı</string>
+
+
+    <string name="sec_diag">Tanılama</string>
+    <string name="adv_state_title">Abyss durumu</string>
+    <string name="adv_tuning_title">İnce ayarlar</string>
+    <string name="adv_tuning_count">Kabuktan ayarlanan değer sayısı: %1$d</string>
+    <string name="adv_tuning_none">Kabuktan ayarlanmış değer yok. Bu sayfalarda görünmeyen tüm ayarlar varsayılan değerlerinde.</string>
+    <string name="adv_tuning_hint">Kabukta setprop ile ayarlayın (persist.abyss.…). Abyss bu değerleri girişte okur.</string>
+    <string name="adv_orphan_captures">Kaldırılan uygulamalarda kaydedilen şarkılar</string>
+    <string name="sec_coming_next">Yakında</string>
+    <string name="sec_scripts_title">Betikler</string>
+    <string name="sec_apps_title">Uygulamalar ve kapsayıcılar</string>
+</resources>

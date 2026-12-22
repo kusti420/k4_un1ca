@@ -1,15 +1,31 @@
 #!/usr/bin/env bash
 # Host test of the GPU driver selector's plain-Java parts (GpuDriverModel: entries, selection, removal;
-# GpuDriverPackage: zip layouts, checks, version strings): the real classes from ../io, a test in the same package.
+# GpuDriverPackage: zip layouts, checks, version strings) and of Spoof settings > Keybox health (KeyboxHealth: verdicts,
+# warnings, PIF switch state): the real classes from ../com, a test in the same package.
 # They use no Android classes, so no stubs or fakes are needed. Nothing here is shipped.
+#   kernel selector:     KernelModel (manifest, choices, running kernel, switch files, state, TWRP script)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
+python3 "$HERE/../../check_homepage.py" "$HERE/../../SecSettings.apk/res/xml/sec_top_level_settings.xml"
+python3 "$HERE/photos_switch.py"
 JDK="${JDK:-$HOME/jdk17}"
 JAVAC="$JDK/bin/javac"; [ -x "$JAVAC" ] || JAVAC=javac
 JAVA="$JDK/bin/java"; [ -x "$JAVA" ] || JAVA=java
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-U="$HERE/../io/mesalabs/unica/settings/ui"
-"$JAVAC" --release 11 -nowarn -encoding UTF-8 -d "$TMP" "$U/GpuDriverModel.java" "$U/GpuDriverPackage.java" \
-    $(find "$HERE/io" -name "*.java")
-"$JAVA" -cp "$TMP" io.mesalabs.unica.settings.ui.GpuDriverHostTest
+U="$HERE/../com/samsung/android/settings/display/gpudriver"
+K="$HERE/../com/samsung/android/settings/extended/integrity"
+KS="$HERE/../com/samsung/android/settings/extended/kernel"
+python3 "$HERE/gpu_import.py" "$U/GpuDriverActivity.java" "$TMP/GpuDriverActivity.java"
+"$JAVAC" --release 11 -nowarn -encoding UTF-8 -d "$TMP" "$TMP/GpuDriverActivity.java" "$U/GpuDriverModel.java" "$U/GpuDriverPackage.java" \
+    "$K/KeyboxHealth.java" "$KS/KernelModel.java" $(find "$HERE/com" -name "*.java")
+"$JAVA" -cp "$TMP" com.samsung.android.settings.display.gpudriver.GpuDriverHostTest
+"$JAVA" -cp "$TMP" com.samsung.android.settings.display.gpudriver.GpuDriverActivity "$TMP"
+"$JAVA" -cp "$TMP" com.samsung.android.settings.extended.integrity.KeyboxHealthHostTest
+"$JAVA" -cp "$TMP" com.samsung.android.settings.extended.kernel.KernelHostTest
+
+# Exercise picker callbacks and mirrored SettingsProvider failures in isolation.
+python3 "$HERE/selection_ui.py"
+SEL="$HERE/../selection"
+"$JAVAC" --release 11 -d "$TMP/selection" "$SEL/SelectionSave.java" $(find "$SEL/test" -name '*.java')
+"$JAVA" -cp "$TMP/selection" SelectionSaveTest

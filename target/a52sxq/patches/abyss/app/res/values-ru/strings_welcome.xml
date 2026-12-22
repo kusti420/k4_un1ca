@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_title">Возврат из Abyss</string>
+    <string name="wb_when">С %1$s до %2$s · Время в Abyss: %3$s</string>
+    <string name="wb_battery">Заряд с %1$d %% до %2$d %% · Измеренный расход: %3$s мА·ч</string>
+    <string name="wb_battery_nomah">Заряд с %1$d %% до %2$d %%</string>
+    <string name="wb_charging">Из них с подключённым зарядным устройством: %s</string>
+    <string name="wb_estimate">Прогноз при запуске: ≈ %1$s (%2$s–%3$s)</string>
+    <string name="wb_estimate_mode">Прогноз при запуске: ≈ %1$s (%2$s–%3$s), %4$s</string>
+    <string name="wb_pace_in">При фактическом расходе: ≈ %s, в пределах прогноза ✓</string>
+    <string name="wb_pace_out">При фактическом расходе: ≈ %s, за пределами прогноза</string>
+    <string name="wb_pace_none">Сеанс слишком короткий для сравнения с прогнозом.</string>
+    <string name="wb_pace_mixed">Сравнение невозможно. Прогноз рассчитан на воспроизведение музыки через один аудиовыход при выключенном экране. Большую часть сеанса условия были другими.</string>
+    <string name="wb_calls">Во время работы Abyss звонки и SMS не поступали на телефон, поэтому Android не может их показать. Оператор может прислать SMS о пропущенных звонках.</string>
+    <string name="wb_crash">Работа Abyss неожиданно завершилась или телефон перезагрузился. Позиция воспроизведения сохранена. Она записывается каждые 15 секунд.</string>
+    <string name="wb_music_only">Работа Abyss дважды подряд неожиданно завершилась, поэтому при следующем запуске будет доступна только музыка без приложений.</string>
+    <string name="wb_end">Завершение в %1$s: %2$s.</string>
+    <string name="wb_end_user">вы выбрали «Back to Android»</string>
+    <string name="wb_end_guard_hold">вы удерживали клавишу питания 10 секунд</string>
+    <string name="wb_end_guard_hangup">Abyss перестал отвечать, поэтому служба безопасности вернула телефон в Android</string>
+    <string name="wb_end_crash">работа Abyss завершилась сама собой, и Android запустился автоматически</string>
+    <string name="wb_end_error">из-за ошибки Abyss вернул телефон в Android</string>
+    <string name="wb_end_audio">аудиосистема постоянно перезапускалась, поэтому Abyss вернул телефон в Android</string>
+    <string name="wb_end_unknown">возврат в Android был вызван извне Abyss</string>
+    <string name="wb_log_title">Последние строки журнала Abyss:</string>
+    <string name="wb_ok">ОК</string>
+    <string name="enter_music_only">В следующий раз будет доступна только музыка. Работа Abyss дважды подряд неожиданно завершилась, поэтому приложения будут отключены на один сеанс.</string>
+</resources>

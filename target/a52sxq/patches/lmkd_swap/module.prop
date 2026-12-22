@@ -1,0 +1,4 @@
+id=a52sxq_lmkd_swap
+name=Galaxy A52s 5G: lmkd swap-low threshold for the 8 GiB RAM Plus zram
+author=kusti420
+description=The S26 lmkd treats swap as low once more than (100 - 60)% x ro.slmk.base_swaptotal (3 GiB) = 1.2 GiB of it is used (6 GB RAM bucket), whatever the zram size, so with the 8 GiB RAM Plus zram (4 GiB + persist.sys.zram.ram_expand_size) it kills visible apps (adj 100: launcher, keyboard, WhatsApp) at the min watermark with 6.5 GiB of swap free. ro.slmk.base_swaptotal 3072 -> 12288 moves the used threshold to 4.8 GiB, what the same lmkd computes itself for a 8 GiB RAM Plus tier.

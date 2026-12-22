@@ -38,11 +38,11 @@
      move-result p1
  
 -    if-nez p1, :cond_c
-+    if-nez p1, :cond_unica_custom_signature
++    if-nez p1, :cond_sec_ext_custom_signature
 +
 +    goto :cond_b
 +
-+    :cond_unica_custom_signature
++    :cond_sec_ext_custom_signature
 +    invoke-virtual {p2}, Landroid/content/pm/SigningDetails;->getSignatures()[Landroid/content/pm/Signature;
 +
 +    move-result-object p1

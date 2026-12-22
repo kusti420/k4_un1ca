@@ -12,6 +12,33 @@ source "$SRC_DIR/scripts/utils/module_utils.sh" || exit 1
 [ "$SOURCE_FIRMWARE_PATH" ] || SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
 [ "$TARGET_FIRMWARE_PATH" ] || TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
+# EOF alone cannot distinguish an empty list from a failed search. Drain the
+# producer before waiting, then expose its list only on successful completion.
+DISCOVER_MODULE_FILES()
+{
+    local -n result="$1"
+    local order="$2" fd pid
+    local -a paths
+    shift 2
+    exec {fd}< <(
+        set -o pipefail
+        case "$order" in
+            modules) find "$@" -print0 | LC_ALL=C sort -z ;;
+            patches) find "$@" -print0 | sort -zn ;;
+            unsorted) find "$@" -print0 ;;
+            *) exit 1 ;;
+        esac
+    ) || return 1
+    pid=$!
+    mapfile -d '' -t paths <&"$fd" || return 1
+    exec {fd}<&- || return 1
+    if ! wait "$pid"; then
+        echo "Module discovery failed in $1" >&2
+        return 1
+    fi
+    result=("${paths[@]}")
+}
+
 APPLY_MODULE()
 {
     local MODPATH="$1"
@@ -64,9 +91,12 @@ APPLY_MODULE()
     fi
 
     if [ -d "$MODPATH/smali" ]; then
-        while IFS= read -r f; do
-            APPLY_SMALI_PATCHES "$MODPATH/smali" "$f"
-        done < <(find "$MODPATH/smali" -type d \( -name "*.apk" -o -name "*.jar" \) | sed "s|$MODPATH/smali/||")
+        local -a targets
+        local f
+        DISCOVER_MODULE_FILES targets unsorted "$MODPATH/smali" -type d \( -name "*.apk" -o -name "*.jar" \) || exit 1
+        for f in "${targets[@]}"; do
+            APPLY_SMALI_PATCHES "$MODPATH/smali" "${f#"$MODPATH/smali/"}"
+        done
     fi
 
     LOG_STEP_OUT
@@ -87,14 +117,17 @@ APPLY_SMALI_PATCHES()
         return 1
     fi
 
-    while IFS= read -r p; do
+    local -a patches
+    local p
+    DISCOVER_MODULE_FILES patches patches "$PATCHES_PATH/$TARGET" -type f -name "*.patch" || exit 1
+    for p in "${patches[@]}"; do
         local FILE="$TARGET"
         if [[ "$PARTITION" != "system" ]]; then
             FILE="$(cut -d "/" -f 2- -s <<< "$FILE")"
         fi
 
         APPLY_PATCH "$PARTITION" "$FILE" "$p"
-    done < <(find "$PATCHES_PATH/$TARGET" -type f -name "*.patch" | sort -n)
+    done
 
     return 0
 }
@@ -104,7 +137,10 @@ READ_AND_APPLY_PROPS()
     local MODPATH="$1"
     local PARTITION
 
-    while IFS= read -r f; do
+    local -a props
+    local f
+    DISCOVER_MODULE_FILES props unsorted "$MODPATH" -maxdepth 1 -type f -name "*.prop" || exit 1
+    for f in "${props[@]}"; do
         PARTITION=$(basename "$f" | sed "s/.prop//")
         IS_VALID_PARTITION_NAME "$PARTITION" || continue
 
@@ -124,7 +160,7 @@ READ_AND_APPLY_PROPS()
                 return 1
             fi
         done < "$f"
-    done < <(find "$MODPATH" -maxdepth 1 -type f -name "*.prop")
+    done
 
     return 0
 }
@@ -138,8 +174,9 @@ elif [ ! -d "$1" ]; then
     exit 1
 fi
 
-while IFS= read -r f; do
+DISCOVER_MODULE_FILES module_dirs modules "$1" -mindepth 1 -maxdepth 1 -type d || exit 1
+for f in "${module_dirs[@]}"; do
     APPLY_MODULE "$f"
-done < <(find "$1" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
+done
 
 exit 0

@@ -5,10 +5,12 @@
 #       a52_netd.<versionCode>.o files next to a52_netd.o are the version-specific objects the loader prefers for
 #       that Tethering version (NetBpfLoad.cpp netdObjectPath()); each known train is checked against the object the
 #       loader would pick for it, and every such object gets the program/loadability checks too.
-#   check_netd.py --list <known netd.o>...          prints the /system/etc/bpf/a52_netd.known lines:
+#   check_netd.py --list [--loader <a52_netd.o>] <known netd.o>...          prints the /system/etc/bpf/a52_netd.known lines:
 #       "<set sha256> <netd.o sha256> Tethering <versionCode> (<label>)", set sha256 = sha256 of the five lines
-#       "<sha256 of X.o>\n" for X = netd offload test clatd dscpPolicy (k4-mainline-diag computes the same on the phone,
+#       "<sha256 of X.o>\n" for X = netd offload test clatd dscpPolicy (mainline_diag computes the same on the phone,
 #       so a train that only changes offload.o is not mistaken for a verified one)
+#
+#       --loader also emits "loader <versionCode> <sha256>" for the selected ROM object once per version.
 #
 # Our loader (netbpfload_a52b) never loads the APEX's own netd.o but /system/etc/bpf/a52_netd.<active version>.o, or
 # /system/etc/bpf/a52_netd.o when there is none, whatever Tethering APEX is active. The APEX's userspace
@@ -22,7 +24,7 @@
 #     >= 5.10, e.g. sk_storage, may differ), and
 #   * every program pin that netd.o would pin on this kernel at API 37.
 # Known objects live in known/ as <versionCode>_<label>_netd.o (the factory one and each Play train's, pulled from
-# /apex/com.android.tethering/etc/bpf/mainline/netd.o or /cache/k4_mainline/failed_staged_tethering_netd.o).
+# /apex/com.android.tethering/etc/bpf/mainline/netd.o or /cache/mainline_diag/failed_staged_tethering_netd.o).
 #
 # The other objects the frozen loader loads come from the ACTIVE APEX itself (loadAllObjects in netbpfload 371021120,
 # same order: offload.o test.o clatd.o dscpPolicy.o netd.o; the @funcs.o variants only on >= 6.6.118 kernels). Each
@@ -69,7 +71,7 @@
 # program type only gets for some attach types (counted as available), verifier complexity limits, pin collisions
 # between objects, a legacy-path object without .BTF or a libbpf object without .android_maps. None occurs in the
 # known objects; the factory objects running on the phone are the real proof, a new train still needs its first
-# update boot watched (k4-mainline-diag).
+# update boot watched (mainline_diag).
 import hashlib, os, re, struct, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tethering"))
@@ -320,10 +322,25 @@ def parse_obj(path):
 
 if sys.argv[1] == "--list":
     sets = {}                                            # one line per distinct object set (a train may reship them)
-    for k in sys.argv[2:]:
+    args = sys.argv[2:]
+    # Optional per-version digest of the ROM object selected by netdObjectPath().
+    loader = None
+    emitted = set()
+    if args[:1] == ["--loader"]:
+        if len(args) < 3:
+            sys.exit("--loader requires the default ROM object and at least one known object")
+        loader, args = args[1], args[2:]
+    if not args:
+        sys.exit("missing known objects")
+    for k in args:
         ver, lab = label(k); d = os.path.dirname(os.path.abspath(k))
         hs = [hashlib.sha256(open(k if o == "netd" else os.path.join(d, f"{ver}_{lab}_{o}.o"), "rb").read()).hexdigest()
               for o in ("netd",) + LOADER_OBJS]
+        if loader and ver not in emitted:
+            emitted.add(ver)
+            versioned = os.path.join(os.path.dirname(loader), f"a52_netd.{ver}.o")
+            with open(versioned if os.path.exists(versioned) else loader, "rb") as obj:
+                print("loader", ver, hashlib.sha256(obj.read()).hexdigest())
         whole = hashlib.sha256("".join(h + "\n" for h in hs).encode()).hexdigest()
         sets.setdefault((whole, hs[0]), []).append(f"Tethering {ver} ({lab})")
     for (whole, netd), labs in sets.items():
@@ -393,7 +410,7 @@ for ver, lab in factory + sorted(set(known) - set(factory)):
         p = os.path.join(known[(ver, lab)], f"{ver}_{lab}_{obj}.o")
         if not os.path.exists(p):
             print(f"Tethering {ver} ({lab}): known/{os.path.basename(p)} missing - copy it from that APEX's "
-                  f"etc/bpf/mainline/{obj}.o (or /cache/k4_mainline/failed_staged_tethering_{obj}.o)"); bad += 1; continue
+                  f"etc/bpf/mainline/{obj}.o (or /cache/mainline_diag/failed_staged_tethering_{obj}.o)"); bad += 1; continue
         probs, req, made = parse_obj(p)
         missing = req - made
         if lab == "factory": base[obj] = missing

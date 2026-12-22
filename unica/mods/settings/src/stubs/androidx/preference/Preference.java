@@ -1,6 +1,7 @@
 package androidx.preference;
 public class Preference {
     public interface OnPreferenceChangeListener { boolean onPreferenceChange(Preference preference, Object newValue); }
+    public String getKey() { throw new RuntimeException("stub"); }
     public final android.content.Context getContext() { throw new RuntimeException("stub"); }
     public void setTitle(CharSequence title) { throw new RuntimeException("stub"); }
     public void setSummary(CharSequence summary) { throw new RuntimeException("stub"); }

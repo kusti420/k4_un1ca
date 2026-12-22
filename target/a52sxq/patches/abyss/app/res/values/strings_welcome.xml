@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The welcome-back card (WelcomeBack.java, EntryActivity) and the music-only note. Plain words,
+     no apostrophes (aapt2). Numbers are measured (charge_counter) or labelled as the estimate. -->
+<resources>
+    <string name="wb_title">Back from Abyss</string>
+    <string name="wb_when">%1$s to %2$s · %3$s in Abyss</string>
+    <string name="wb_battery">Battery %1$d %% to %2$d %% · %3$s mAh used (measured)</string>
+    <string name="wb_battery_nomah">Battery %1$d %% to %2$d %%</string>
+    <string name="wb_charging">%s of it on the charger</string>
+    <string name="wb_estimate">Estimate at the start: ≈ %1$s (%2$s–%3$s)</string>
+    <string name="wb_estimate_mode">Estimate at the start: ≈ %1$s (%2$s–%3$s), %4$s</string>
+    <string name="wb_pace_in">Real pace: ≈ %s, inside the range ✓</string>
+    <string name="wb_pace_out">Real pace: ≈ %s, outside the range</string>
+    <string name="wb_pace_none">Too short to compare with the estimate.</string>
+    <string name="wb_pace_mixed">Not compared: the estimate is for music with the screen off on one output, and most of this session was something else.</string>
+    <string name="wb_calls">Calls and texts sent while you were in Abyss never reached this phone, so Android cannot list them. Your carrier may text you about missed calls.</string>
+    <string name="wb_crash">Abyss did not end normally: it stopped by itself, or the phone restarted. Your place in the music is kept (saved every 15 s).</string>
+    <string name="wb_music_only">Next time Abyss starts with music only (apps off), because it stopped unexpectedly twice in a row.</string>
+    <string name="wb_end">How it ended at %1$s: %2$s.</string>
+    <string name="wb_end_user">you chose Back to Android</string>
+    <string name="wb_end_guard_hold">you held the power key for 10 s</string>
+    <string name="wb_end_guard_hangup">Abyss had stopped, so the safety service brought Android back</string>
+    <string name="wb_end_crash">Abyss stopped by itself and Android came back on its own</string>
+    <string name="wb_end_error">Abyss hit an error and brought Android back</string>
+    <string name="wb_end_audio">the audio system kept restarting, so Abyss brought Android back</string>
+    <string name="wb_end_unknown">Android was brought back from outside Abyss</string>
+    <string name="wb_log_title">Last lines of the Abyss log:</string>
+    <string name="wb_ok">OK</string>
+    <string name="enter_music_only">Music only next time: Abyss stopped unexpectedly twice in a row, so apps stay off for one session.</string>
+</resources>

@@ -104,8 +104,18 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 - Screenshot/screen recording detection toggle
 - Unlimited backup storage on Google Photos
 - Games FPS unlock toggle
+- Keybox health check and Play Store device profile refresh (Spoof settings)
 
-Play Integrity: Settings > K4_UN1CA Settings > Spoof settings has the built-in Play Integrity Fix switch and the hardware attestation (keybox) spoof. Both are off by default and no keybox is included, so bring your own keybox or use your own modules instead.
+Play Integrity: Settings > K4_UN1CA Settings > Spoof settings has the built-in Play Integrity Fix switch and the hardware attestation (keybox) spoof. Both are off by default and no keybox is included, so bring your own keybox or use your own modules instead. The same page shows **Keybox health** (is your keybox module's keybox valid, expired or revoked), warns about a broken setup and has **Refresh Play device profile**.
+
+### Tester FAQ: banking/carrier apps show "Your device isn't compatible"
+Many banking and carrier apps use a Play Store filter that hides them from devices that don't pass **device integrity**. That is your keybox/PIF setup, not a ROM bug. Go through Settings > K4_UN1CA Settings > Spoof settings:
+1. **Keybox health** must say "Valid until …" (or, if you use the ROM's own keybox instead of a module, the "Spoof hardware attestation" row must say "Valid keybox"). "REVOKED", "Expired …" or "Software keybox" means you need another keybox: a public or leaked keybox gets revoked by Google quickly.
+2. No "Play Store isn't in your keybox module's target list" warning: add `com.android.vending` (and `com.google.android.gms`) to your module's target list (Tricky Store: `target.txt`; TEESimulator: the `apps` list in `/data/adb/teesim/config.json`).
+3. Only one Play Integrity layer: either the ROM's **Play Integrity Fix** switch or a PIF module, never both (the page warns if both are on).
+4. Tap **Refresh Play device profile**, restart the phone, then open Play Store and search again. Play caches the old device verdict until its data is cleared.
+
+Region-locked apps (for example Vodafone Egypt on a Google account from another country) stay hidden whatever you do. That is the developer's country restriction, not a ROM bug.
 
 # Licensing
 This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE). External dependencies might be distributed under a different license, such as:

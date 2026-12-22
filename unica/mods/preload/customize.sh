@@ -1,6 +1,6 @@
 # Samsung Internet Browser
 # https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser
-SBROWSER_SHA256="b0196949a20e4e323995a2026bfaeb0ca29264517ab249bc84818bd491eb46c6"
+SBROWSER_SHA256="baeab4d2ceb97ae369d9bd1ca00cf00b54627ff1664c4df8d3bfaa3e19fecad3"
 LOG "- Downloading Samsung Internet app"
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.sbrowser")" \
     "$WORK_DIR/system/system/preload/SBrowser/SBrowser.apk"

@@ -13,13 +13,13 @@
 #    the switch needs (/product/overlay has no config dir on this ROM).
 #    It is built by the pipeline itself: a decoded-apk directory in $APKTOOL_DIR is picked up by make_rom's
 #    "Building APKs/JARs" step (scripts/apktool.sh b), which links it against the source framework, signs it with the
-#    ROM's platform key and moves it to $WORK_DIR/product/overlay/K4PureBlack/K4PureBlack.apk.
+#    ROM's platform key and moves it to $WORK_DIR/product/overlay/PureBlackSurface/PureBlackSurface.apk.
 # 2. The switch: Settings > Display, in the dark mode card right under "Dark mode schedule".
-#    K4PureBlackPreferenceController (smali next to this script) reads and switches the overlay through
+#    PureBlackPreferenceController (smali next to this script) reads and switches the overlay through
 #    OverlayManager (SecSettings is android.uid.system); hidden when the overlay is not installed.
-OVERLAY_PACKAGE="com.k4.overlay.pureblack"
-OVERLAY_DIR="overlay/K4PureBlack"
-OVERLAY_APK="$OVERLAY_DIR/K4PureBlack.apk"
+OVERLAY_PACKAGE="com.android.theme.surface.pureblack"
+OVERLAY_DIR="overlay/PureBlackSurface"
+OVERLAY_APK="$OVERLAY_DIR/PureBlackSurface.apk"
 # Only names ending in _dark (checked below), i.e. resources no light theme uses.
 # system_surface_container_highest_dark is NOT forced: Material text-selection / suggestion popups (Telegram's DELETE
 # bubble, text_edit_suggestion_container_material -> floating_popup_background) are drawn in it, and #000 on a black
@@ -71,6 +71,18 @@ for c in colors:
     b = c.encode()
     assert len(b) < 128 and bytes([len(b), len(b)]) + b + b"\0" in arsc, "android:color/%s no longer exists in framework-res" % c
 
+# An RRO maps matching resource names to its target. Keep the package label local.
+label = "a52sxq_pure_black_overlay_label"
+assert label.encode() not in arsc and label.encode("utf-16le") not in arsc, "overlay label collides with a target resource"
+labels = {
+    "": "Pure black dark mode",
+    "-ar": "الأسود الخالص في الوضع الداكن",
+    "-de": "Tiefschwarz im Dunkelmodus",
+    "-es": "Negro puro en modo oscuro",
+    "-ja": "ダークモードの背景を漆黒にする",
+    "-ru": "Чёрный фон в тёмном режиме",
+    "-tr": "Tam siyah karanlık mod",
+}
 files = {
     "apktool.yml": """\
 version: v3.0.3-8-c0886b27-SNAPSHOT
@@ -95,13 +107,16 @@ doNotCompress:
     "AndroidManifest.xml": """\
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="%(sdk)s" android:compileSdkVersionCodename="%(release)s" package="%(package)s" platformBuildVersionCode="%(sdk)s" platformBuildVersionName="%(release)s">
-    <application android:hasCode="false" android:label="Pure black dark mode"/>
+    <application android:hasCode="false" android:label="@string/%(label)s"/>
     <overlay android:targetPackage="android"/>
 </manifest>
-""" % dict(sdk=sdk, release=release, package=package),
+""" % dict(sdk=sdk, release=release, package=package, label=label),
     "res/values/colors.xml": '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
         + "".join('    <color name="%s">#ff000000</color>\n' % c for c in colors) + "</resources>\n",
 }
+for suffix, title in labels.items():
+    files["res/values%s/strings.xml" % suffix] = (
+        '<resources>\n    <string name="%s">%s</string>\n</resources>\n' % (label, title))
 changed = False
 for rel, text in files.items():
     p = os.path.join(out, rel)
@@ -111,7 +126,9 @@ for rel, text in files.items():
         changed = True
 # scripts/apktool.sh copies original/META-INF into the build; a new package has none
 os.makedirs(os.path.join(out, "original", "META-INF"), exist_ok=True)
-stray = sorted(set(os.listdir(os.path.join(out, "res", "values"))) - {"colors.xml"})
+stray = sorted(os.path.relpath(os.path.join(d, f), out)
+               for d, _, fs in os.walk(os.path.join(out, "res")) for f in fs
+               if os.path.relpath(os.path.join(d, f), out) not in files)
 assert not stray, "unexpected files in the overlay sources: %s" % stray
 print("  - %s: %d colours%s" % (package, len(colors), "" if changed else " (already present)"))
 PYEOF
@@ -120,18 +137,18 @@ SET_METADATA "product" "$OVERLAY_DIR" 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "product" "$OVERLAY_APK" 0 0 644 "u:object_r:system_file:s0"
 
 LOG "- Adding the \"Pure black dark mode\" switch to Display settings"
-python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$MODPATH/K4PureBlackPreferenceController.smali" \
+python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$MODPATH/PureBlackPreferenceController.smali" \
     "$OVERLAY_PACKAGE" << 'PYEOF' || ABORT "Failed to add the pure black switch"
 import glob, os, re, sys
 root, helper_src, package = sys.argv[1:4]
 
 PARENT = "Lcom/android/settings/display/HdrBrightnessPreferenceController;"
-OURS = "Lcom/k4/settings/display/K4PureBlackPreferenceController;"
-KEY = "k4_pure_black"
-LITERAL = "com.k4.overlay.pureblack"        # the package name written in the smali source
+OURS = "Lcom/samsung/android/settings/display/controller/PureBlackPreferenceController;"
+KEY = "sec_ext_pure_black"
+LITERAL = "com.android.theme.surface.pureblack"        # the package name written in the smali source
 STRINGS = (
-    ("k4_pure_black_title", "Pure black dark mode"),
-    ("k4_pure_black_summary",
+    ("sec_ext_pure_black_title", "Pure black dark mode"),
+    ("sec_ext_pure_black_summary",
      "Use true black instead of dark grey in apps that follow Android\\'s dark theme. "
      "One UI\\'s own cards and panels are not changed."),
 )
@@ -163,8 +180,8 @@ assert re.search(r"^\.field protected (final )?mContext:Landroid/content/Context
 dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
 assert dirs, "no smali_classesN"
-dst = dirs[-1] + "/com/k4/settings/display/K4PureBlackPreferenceController.smali"
-stale = [f for f in glob.glob(root + "/smali*/com/k4/settings/display/K4PureBlackPreferenceController.smali") if f != dst]
+dst = dirs[-1] + "/com/samsung/android/settings/display/controller/PureBlackPreferenceController.smali"
+stale = [f for f in glob.glob(root + "/smali*/com/samsung/android/settings/display/controller/PureBlackPreferenceController.smali") if f != dst]
 assert not stale, "stale controller copies: %s" % stale
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 text = h.replace('"%s"' % LITERAL, '"%s"' % package)
@@ -206,8 +223,8 @@ else:
     assert i > 0 and 'android:key="dark_mode"' in lines[i - 1], "dark_mode_settings no longer follows the dark mode selector"
     assert 'xmlns:settings="http://schemas.android.com/apk/res-auto"' in x, "settings namespace"
     indent = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
-    row = (indent + '<SecSwitchPreference android:title="@string/k4_pure_black_title" android:key="%s" '
-           'android:summary="@string/k4_pure_black_summary" '
+    row = (indent + '<SecSwitchPreference android:title="@string/sec_ext_pure_black_title" android:key="%s" '
+           'android:summary="@string/sec_ext_pure_black_summary" '
            'settings:controller="%s" />') % (KEY, OURS[1:-1].replace("/", "."))
     lines.insert(i + 1, row)
     open(xf, "w").write("\n".join(lines))

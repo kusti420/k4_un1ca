@@ -20,11 +20,11 @@ import glob, os, re, sys
 root = sys.argv[1]
 
 PARENT = "Lcom/android/settings/display/HdrBrightnessPreferenceController;"
-OURS = "Lcom/k4/settings/display/K4HdrBrightnessPreferenceController;"
-KEY = "k4_hdr_brightness"
+OURS = "Lcom/samsung/android/settings/display/controller/SecHdrBrightnessToggleController;"
+KEY = "sec_ext_hdr_brightness"
 STRINGS = (
-    ("k4_hdr_brightness_title", "Brighten screen for HDR"),
-    ("k4_hdr_brightness_summary",
+    ("sec_ext_hdr_brightness_title", "Brighten screen for HDR"),
+    ("sec_ext_hdr_brightness_summary",
      "Raise the screen brightness while HDR videos and photos are shown. Turn off to keep your normal brightness."),
 )
 
@@ -57,14 +57,14 @@ assert re.search(r"^\.field protected (final )?mContext:Landroid/content/Context
 # 2. Our controller: same toggle, available whenever the default display is an HDR display
 dst = root + "/smali_classes3"
 assert os.path.isdir(dst), "smali_classes3"
-stale = [f for f in glob.glob(root + "/smali*/com/k4/settings/display/K4HdrBrightnessPreferenceController.smali")
+stale = [f for f in glob.glob(root + "/smali*/com/samsung/android/settings/display/controller/SecHdrBrightnessToggleController.smali")
          if not f.startswith(dst + "/")]
 assert not stale, "stale controller copies: %s" % stale
-os.makedirs(dst + "/com/k4/settings/display", exist_ok=True)
-open(dst + "/com/k4/settings/display/K4HdrBrightnessPreferenceController.smali", "w").write("""\
+os.makedirs(dst + "/com/samsung/android/settings/display/controller", exist_ok=True)
+open(dst + "/com/samsung/android/settings/display/controller/SecHdrBrightnessToggleController.smali", "w").write("""\
 .class public %(OURS)s
 .super %(PARENT)s
-.source "K4HdrBrightnessPreferenceController.java"
+.source "SecHdrBrightnessToggleController.java"
 
 
 # Settings > Display > "Brighten screen for HDR" (a52sxq hdr_brightness_toggle patch). The parent is the stock toggle
@@ -155,8 +155,8 @@ else:
     assert lines[i].lstrip().startswith("<SeslPreferenceCaption ") and lines[i].rstrip().endswith("/>"), "anchor is not a single-line caption"
     assert 'xmlns:settings="http://schemas.android.com/apk/res-auto"' in x, "settings namespace"
     indent = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
-    row = (indent + '<SecSwitchPreference android:title="@string/k4_hdr_brightness_title" android:key="%s" '
-           'android:summary="@string/k4_hdr_brightness_summary" '
+    row = (indent + '<SecSwitchPreference android:title="@string/sec_ext_hdr_brightness_title" android:key="%s" '
+           'android:summary="@string/sec_ext_hdr_brightness_summary" '
            'settings:controller="%s" />') % (KEY, OURS[1:-1].replace("/", "."))
     lines.insert(i + 1, row)
     open(xf, "w").write("\n".join(lines))

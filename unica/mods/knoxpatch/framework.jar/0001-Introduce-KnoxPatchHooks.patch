@@ -6,9 +6,9 @@ Subject: [PATCH] Introduce KnoxPatchHooks
 UN1CA: this patch is not complete! Please check unica/mods/knoxpatch/customize.sh for more info.
 ---
  .../android/os/SystemProperties.smali         |  22 +-
- .../io/mesalabs/unica/KnoxPatchHooks.smali    | 269 ++++++++++++++++++
+ .../com/samsung/android/core/compat/KnoxPatchHooks.smali    | 269 ++++++++++++++++++
  2 files changed, 289 insertions(+), 2 deletions(-)
- create mode 100644 smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
+ create mode 100644 smali_classes7/com/samsung/android/core/compat/KnoxPatchHooks.smali
 
 diff --git a/smali_classes3/android/os/SystemProperties.smali b/smali_classes3/android/os/SystemProperties.smali
 index 3af84b7b..7d5d50e4 100644
@@ -23,7 +23,7 @@ index 3af84b7b..7d5d50e4 100644
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
-+    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
@@ -44,7 +44,7 @@ index 3af84b7b..7d5d50e4 100644
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
-+    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
@@ -56,13 +56,13 @@ index 3af84b7b..7d5d50e4 100644
      invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
  
      move-result-object p0
-diff --git a/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali b/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
+diff --git a/smali_classes7/com/samsung/android/core/compat/KnoxPatchHooks.smali b/smali_classes7/com/samsung/android/core/compat/KnoxPatchHooks.smali
 new file mode 100644
 index 00000000..8b68148a
 --- /dev/null
-+++ b/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
++++ b/smali_classes7/com/samsung/android/core/compat/KnoxPatchHooks.smali
 @@ -0,0 +1,269 @@
-+.class public final Lio/mesalabs/unica/KnoxPatchHooks;
++.class public final Lcom/samsung/android/core/compat/KnoxPatchHooks;
 +.super Ljava/lang/Object;
 +.source "KnoxPatchHooks.java"
 +
@@ -120,7 +120,7 @@ index 00000000..8b68148a
 +    return-void
 +
 +    :cond_0
-+    sput-object v0, Lio/mesalabs/unica/KnoxPatchHooks;->sPackageName:Ljava/lang/String;
++    sput-object v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sPackageName:Ljava/lang/String;
 +
 +    const/4 v1, 0x1
 +
@@ -149,7 +149,7 @@ index 00000000..8b68148a
 +    move p0, v2
 +
 +    :goto_0
-+    sput-boolean p0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofKnox:Z
++    sput-boolean p0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofKnox:Z
 +    :try_end_0
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 +
@@ -180,9 +180,9 @@ index 00000000..8b68148a
 +
 +    move-result-object p0
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
 +
-+    sput-boolean v2, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofKnox:Z
++    sput-boolean v2, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofKnox:Z
 +
 +    :goto_1
 +    const-string p0, "com.samsung.android.scpm"
@@ -191,7 +191,7 @@ index 00000000..8b68148a
 +
 +    move-result p0
 +
-+    sput-boolean p0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBuildTypeProp:Z
++    sput-boolean p0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBuildTypeProp:Z
 +
 +    const-string p0, "com.samsung.android.fmm"
 +
@@ -224,7 +224,7 @@ index 00000000..8b68148a
 +
 +    :cond_3
 +    :goto_2
-+    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofKeystoreProp:Z
++    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofKeystoreProp:Z
 +
 +    return-void
 +.end method
@@ -232,7 +232,7 @@ index 00000000..8b68148a
 +.method public static blacklist onEDMGetAPILevel()I
 +    .locals 1
 +
-+    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofKnox:Z
++    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofKnox:Z
 +
 +    if-nez v0, :cond_0
 +
@@ -247,7 +247,7 @@ index 00000000..8b68148a
 +    :cond_0
 +    const-string v0, "Spoofing EnterpriseDeviceManager.getAPILevel()"
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {v0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
 +
 +    const/4 v0, -0x1
 +
@@ -265,7 +265,7 @@ index 00000000..8b68148a
 +
 +    if-eqz v0, :cond_0
 +
-+    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBuildTypeProp:Z
++    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBuildTypeProp:Z
 +
 +    if-eqz v0, :cond_1
 +
@@ -282,7 +282,7 @@ index 00000000..8b68148a
 +
 +    if-eqz v0, :cond_1
 +
-+    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofKeystoreProp:Z
++    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofKeystoreProp:Z
 +
 +    if-eqz v0, :cond_1
 +
@@ -326,7 +326,7 @@ index 00000000..8b68148a
 +
 +    move-result-object p0
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
++    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->dlog(Ljava/lang/String;)V
 +
 +    :cond_2
 +    return-object v0

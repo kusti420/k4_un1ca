@@ -16,12 +16,14 @@
 *.png binary
 *.qmg binary
 *.webp binary
+*.ttf binary
+*.otf binary
 *.mp4 binary
 
 # ROM-specific prebuilt blobs
 prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
-unica/mods/prophide/system/bin/rezetprop binary
+unica/mods/prophide/system/bin/init_props binary
 
 # Device-specific prebuilt blobs
 target/a52sxq/patches/*/prebuilt/** binary
@@ -38,6 +40,7 @@ target/*/profiles/*.gz binary
 # extension-less prebuilt binaries shipped by target patches
 target/*/patches/suspend_hidl/android.system.suspend-hidl-shim binary
 target/*/patches/tethering/netbpfload_a52* binary
+target/*/patches/kernel_selector/aroma/aroma_installer-arm64 binary
 *.o binary
 *.prof binary
 

@@ -1,0 +1,4 @@
+id=a52sxq_app_manage_space_launch
+name=Handle unavailable app storage managers
+author=kusti420
+description=Show a localized message when an app storage manager cannot be opened.

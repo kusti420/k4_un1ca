@@ -6,8 +6,8 @@
 #     invoke-static {X, vB, vA}, ReflectionUtilsKt;->invokeReflection(Object;String;[Object;)Object
 #     move-result-object Y ; check-cast Y, Lkotlin/Unit;
 # vA is written by the sget right after, so it is free for the instance-of. The block is wrapped in
-#     instance-of vA, X, BackgroundBlurDrawable ; if-eqz vA, :k4_pdm_skip ... :k4_pdm_skip
-# Field stack (9.3.77, k4diag build): WorkspaceCellLayoutContainer.setBlurProgress -> f -> CellLayoutBlurUpdater.updateBlur
+#     instance-of vA, X, BackgroundBlurDrawable ; if-eqz vA, :sec_ext_pdm_skip ... :sec_ext_pdm_skip
+# Field stack (9.3.77, pdmdiag build): WorkspaceCellLayoutContainer.setBlurProgress -> f -> CellLayoutBlurUpdater.updateBlur
 # -> new GradientDrawable -> setBackground override -> invokeReflection miss, 3 containers x every frame.
 DECODE_APK "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk"
 python3 - "$APKTOOL_DIR/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" << 'PYEOF' || ABORT "Failed to gate the launcher setPorterDuffMode reflection"
@@ -49,11 +49,11 @@ for f in calls:
     assert a != x, name
     new = ("    %s: setPorterDuffMode only exists on BackgroundBlurDrawable\n"
            "    instance-of %s, %s, %s\n\n"
-           "    if-eqz %s, :k4_pdm_skip\n\n"
+           "    if-eqz %s, :sec_ext_pdm_skip\n\n"
            "%s\n"
-           "    :k4_pdm_skip\n") % (MARK, a, x, BBD, a, m.group(0))
+           "    :sec_ext_pdm_skip\n") % (MARK, a, x, BBD, a, m.group(0))
     s = s[:m.start()] + new + s[m.end():]
-    assert s.count(MARK) == 1 and s.count(":k4_pdm_skip") == 2
+    assert s.count(MARK) == 1 and s.count(":sec_ext_pdm_skip") == 2
     open(f, "w").write(s)
     print("  - %s: setPorterDuffMode gated on BackgroundBlurDrawable" % name)
 PYEOF

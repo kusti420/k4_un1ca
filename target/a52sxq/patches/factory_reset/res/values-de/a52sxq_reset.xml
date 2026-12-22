@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">Welche Recovery ist installiert?</string>
+    <string name="k4_reset_unknown">Ich bin mir nicht sicher</string>
+    <string name="k4_reset_stop">Zurücksetzen gestoppt. Prüfe, welche Recovery installiert ist, und lies die Anleitung oben.</string>
+    <string name="k4_reset_help">Über die Einstellungen kannst du dieses Smartphone nur mit der Recovery von Samsung oder K4 zurücksetzen. Brich ab, wenn du dir unsicher bist. Sichere deine Dateien außerhalb des Smartphones und prüfe das Passwort für dein Google-Konto. Öffne die Recovery manuell, um Apps, Einstellungen und Dateien im internen Speicher dauerhaft zu löschen.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → gib yes ein und bestätige. Bei Swipe to Factory Reset bleiben die Dateien im internen Speicher erhalten.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → gib yes ein und bestätige. Starte das Gerät anschließend wieder in OrangeFox.</string>
+</resources>

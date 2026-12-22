@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">ネットワーク診断ログ</string>
+    <string name="zzz_net_mark">問題を記録</string>
+    <string name="zzz_net_about">モバイルデータ通信や Wi-Fi の問題を報告するための機能です。\n\n有効にすると、無線通信とシステムのログ、各ネットワークの毎秒のパケット数、データの受信が途切れた時刻を古い記録から順に上書きしながら保存します。画面がオンの間は 3 秒ごとに接続も確認します。ログは端末内に保存され、使用容量は最大約 100 MB です。共有するか削除するかは自分で選べます。\n\n問題が起きたら、すぐにクイック設定の「%1$s」タイルか下のボタンをタップしてください。その後、この画面に戻ってログを共有してください。\n\n共有ファイルでは、検出された IMEI、SIM 番号、電話番号、Wi-Fi 名、MAC アドレス、公開 IP アドレスをマスクします。アプリ名や端末の通信先サイトなど、一部の情報が残ることがあります。ファイルは ROM のメンテナンス担当者にのみ共有してください。</string>
+    <string name="zzz_net_toggle">ネットワーク診断ログを記録</string>
+    <string name="zzz_net_mark_now">今すぐ問題を記録</string>
+    <string name="zzz_net_turn_on">先にログの記録をオンにしてください</string>
+    <string name="zzz_net_marked">問題を記録しました</string>
+    <string name="zzz_net_share">ログを共有</string>
+    <string name="zzz_net_delete_log">ログを削除</string>
+    <string name="zzz_net_confirm">これまでの記録をすべて削除しますか？</string>
+    <string name="zzz_net_delete">削除</string>
+    <string name="zzz_net_recording">記録中</string>
+    <string name="zzz_net_off">オフ</string>
+    <string name="zzz_net_status">%1$s　保存容量：%2$s\n受信の中断：%3$d 件　マーク：%4$d 件　状態の記録：%5$d 件</string>
+    <string name="zzz_net_empty">まだ記録がありません</string>
+    <string name="zzz_net_preparing">ログを準備中…</string>
+    <string name="zzz_net_chooser">ネットワーク診断ログを共有（%1$s）</string>
+    <string name="zzz_net_failed">エクスポートできませんでした：%1$s</string>
+    <string name="zzz_net_notification">ネットワーク診断ログを記録中</string>
+    <string name="zzz_net_actions">タップして問題の記録、ログの共有、記録の停止を行えます</string>
+    <string name="zzz_net_tile_marked">ネットワーク診断ログに問題を記録しました</string>
+    <string name="zzzzzz_net_mark_failed">マーカーを保存できませんでした</string>
+</resources>

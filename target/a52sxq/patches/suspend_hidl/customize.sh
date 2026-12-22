@@ -3,8 +3,8 @@
 # e17d431), so on the One UI 9 system rild, emservice, the sensors multihal, audio, camera... all log
 # "ISystemSuspend::getService() failed" and run without wake locks (missed wakeups in deep sleep).
 #
-# android.system.suspend-hidl-shim is built from source in the IchthysOS tree (vendor/k4/suspend-hidl-shim, HIDL
-# interface restored from git e17d431^). It registers ISystemSuspend/default over hwbinder and backs every IWakeLock
+# Build src/main.cpp as the IchthysOS vendor/k4/suspend-hidl-shim/main.cpp translation unit, using that module's
+# Android.bp and restored HIDL interface from e17d431^. It registers ISystemSuspend/default over hwbinder and backs every IWakeLock
 # with a kernel wake lock written to /sys/power/wake_lock (refcounted per "<name>.<pid>"), released on
 # IWakeLock::release() or client death. It never touches the AIDL service, /sys/power/state or wakeup_count: while a
 # kernel wake lock is held the AIDL service simply blocks in its wakeup_count read.
@@ -26,8 +26,9 @@ if ! grep -q "suspend@1.0" "$SUSPEND_SVC"; then
     for f in android.system.suspend-hidl-shim android.system.suspend@1.0.so android.system.suspend-hidl-shim.rc android.system.suspend-hidl-shim.xml; do
         [ -f "$SRC/$f" ] || ABORT "suspend_hidl: $f missing from the patch dir"
     done
-    # pinned: IchthysOS build of vendor/k4/suspend-hidl-shim (update after a rebuild)
-    [ "$(sha256sum "$SRC/android.system.suspend-hidl-shim" | cut -d " " -f 1)" = "478495b64702a95d0a94436696f463a2fbb0f2b0a92dd645500ea7b470a01257" ] || \
+    # Pinned arm64 Soong builds. The shim source below src/ retains failed
+    # last-reference unlocks across HIDL object destruction and retries them.
+    [ "$(sha256sum "$SRC/android.system.suspend-hidl-shim" | cut -d " " -f 1)" = "e27c903ea1c2c0d1bc2c22522f7a00f70ab0be164d57509d94b3b72a666e590c" ] || \
         ABORT "suspend_hidl: android.system.suspend-hidl-shim is not the reviewed build"
     [ "$(sha256sum "$SRC/android.system.suspend@1.0.so" | cut -d " " -f 1)" = "2bbc13d5ec2298216cd18a736a9f8aba2c830909b7294d435d09329d8133dfaf" ] || \
         ABORT "suspend_hidl: android.system.suspend@1.0.so is not the reviewed build"

@@ -72,6 +72,10 @@ LOG_STEP_IN()
     fi
 
     local INDENT="${INDENT_LEVEL:=0}"
+    if [[ "${ROM_TIMING_LEVEL:-}" == "$INDENT" && -n "$1" ]]; then
+        ROM_STAGE_LABEL="$1"
+        ROM_STAGE_START=$SECONDS
+    fi
     export INDENT_LEVEL="$((INDENT + 2))"
 }
 
@@ -82,5 +86,9 @@ LOG_STEP_OUT()
     local INDENT="${INDENT_LEVEL:=0}"
     if [ "$INDENT_LEVEL" -gt 0 ]; then
         export INDENT_LEVEL=$((INDENT - 2))
+        if [[ "${ROM_TIMING_LEVEL:-}" == "$INDENT_LEVEL" && -n "${ROM_STAGE_LABEL:-}" ]]; then
+            LOG "Completed $ROM_STAGE_LABEL in $((SECONDS - ROM_STAGE_START)) s"
+            unset ROM_STAGE_LABEL ROM_STAGE_START
+        fi
     fi
 }

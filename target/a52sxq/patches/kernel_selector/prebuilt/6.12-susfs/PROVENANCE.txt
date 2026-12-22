@@ -1,0 +1,5 @@
+9.3.232 r9, 2026-12-20. 6.12-susfs, Linux 6.12.97-4k-g11eb79be566c.
+Source: a52sxq-mainline fix/all232@483e6a32. Build receipts in agents/kernel133/candidate232/r9/RESULT.md.
+Lab ZIP SHA256 44d494c47e529ba9b3ed420a1f9fdf3d2715287cdac3c1c74e8ebc5e7aadbb04. Only README-TWRP.txt, TITLE in a52s-k612.conf and SHA256SUMS changed for release. F042 and F092 installer unchanged.
+Lab SUSFS booted on SM-A528B. Wi-Fi ping passed. Same four kernel warnings as before, no new warnings.
+Boot flag update after r9: only META-INF/com/google/android/update-binary changed. Preserve normal 0 or 1, convert recovery 2 to 1 and verify the exact byte after sync. Host tests in test/fixtures/boot-flag.py.

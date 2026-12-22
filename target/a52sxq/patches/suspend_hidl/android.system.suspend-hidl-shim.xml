@@ -1,7 +1,3 @@
-<!--
-    Input:
-        vendor/k4/suspend-hidl-shim/android.system.suspend-hidl-shim.xml
--->
 <manifest version="9.0" type="framework">
     <hal format="hidl">
         <name>android.system.suspend</name>

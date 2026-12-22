@@ -1,0 +1,104 @@
+Subject: [PATCH] Handle missing game metadata in Samsung GOS
+
+--- a/smali/android/content/pm/PackageManager.smali
++++ b/smali/android/content/pm/PackageManager.smali
+@@ -2127,18 +2127,42 @@
+
+     move-result-object v0
+
+     invoke-interface {v0, p0, p1, p2, p3}, Landroid/content/pm/IPackageManager;->getPackageInfo(Ljava/lang/String;JI)Landroid/content/pm/PackageInfo;
+
+     move-result-object p0
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
++    # Samsung IPM expects a non-null JNI string. Keep this process-local.
++    if-eqz p0, :k4_version_done
++
++    iget-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
++
++    if-nez v0, :k4_version_done
++
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string p3, "com.samsung.android.game.gos"
++
++    invoke-virtual {p3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :k4_version_done
++
++    const-string v0, ""
++
++    iput-object v0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
++
++    :k4_version_done
+     return-object p0
+
+     :catch_0
+     move-exception p0
+
+     invoke-virtual {p0}, Landroid/os/RemoteException;->rethrowFromSystemServer()Ljava/lang/RuntimeException;
+
+     move-result-object p0
+
+--- a/smali/android/app/ApplicationPackageManager.smali
++++ b/smali/android/app/ApplicationPackageManager.smali
+@@ -4314,9 +4314,9 @@
+     throw p0
+ .end method
+
+ .method public blacklist getAppCategoryInfos(Ljava/lang/String;)Ljava/util/Map;
+-    .locals 0
++    .locals 6
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "(",
+             "Ljava/lang/String;",
+@@ -4337,8 +4337,43 @@
+     move-result-object p0
+     :try_end_0
+     .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
++    # Only the local GOS reply, only for a named package with no category hints.
++    if-eqz p0, :done_game
++    if-eqz p1, :done_game
++    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "com.samsung.android.game.gos"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :done_game
++    invoke-interface {p0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v0
++    instance-of v1, v0, [Ljava/lang/String;
++    if-eqz v1, :done_game
++    check-cast v0, [Ljava/lang/String;
++    array-length v1, v0
++    const/4 v2, 0x5
++    if-ne v1, v2, :done_game
++    const/4 v1, 0x0
++    aget-object v3, v0, v1
++    const-string v4, "0"
++    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3, :done_game
++    const-string v5, "-1"
++    :next_hint
++    add-int/lit8 v1, v1, 0x1
++    aget-object v3, v0, v1
++    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3, :done_game
++    const/4 v2, 0x4
++    if-lt v1, v2, :next_hint
++    const/4 v1, 0x1
++    aput-object v4, v0, v1
++    :done_game
+     return-object p0
+
+     :catch_0
+     move-exception p0

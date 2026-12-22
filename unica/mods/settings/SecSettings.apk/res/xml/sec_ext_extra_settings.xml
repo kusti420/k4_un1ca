@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/sec_ext_extra_settings_title" settings:hierarchicalParentFragment="com.samsung.android.settings.extended.ExtendedSettingsFragment" settings:topLevelPreferenceKey="sec_ext_extra_settings"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="@string/sec_ext_allow_downgrade_title" android:key="sec_ext_allow_downgrade" settings:controller="com.samsung.android.settings.extended.pm.AppDowngradePreferenceController" />
+    <SecSwitchPreference android:title="@string/sec_ext_allow_sdkbypass_title" android:key="sec_ext_allow_sdkbypass" settings:controller="com.samsung.android.settings.extended.pm.AppTargetSDKBypassPreferenceController" />
+    <SecSwitchPreference android:title="@string/sec_ext_asks_title" android:key="sec_ext_asks" settings:controller="com.samsung.android.settings.extended.pm.ASKSPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/sec_ext_secure_ss_title" android:key="sec_ext_secure_ss" settings:controller="com.samsung.android.settings.extended.wm.SecureScreenshotPreferenceController" />
+    <SecSwitchPreference android:title="@string/sec_ext_ss_detection_title" android:key="sec_ext_ss_detection" settings:controller="com.samsung.android.settings.extended.wm.CaptureDetectionPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/sec_ext_gphotos_title" android:key="sec_ext_gphotos" settings:controller="com.samsung.android.settings.extended.extra.GooglePhotosPreferenceController" />
+    <SecSwitchPreference android:title="@string/sec_ext_games_spoof_title" android:key="sec_ext_games_spoof" settings:controller="com.samsung.android.settings.extended.extra.GamesPropsPreferenceController" />
+</PreferenceScreen>

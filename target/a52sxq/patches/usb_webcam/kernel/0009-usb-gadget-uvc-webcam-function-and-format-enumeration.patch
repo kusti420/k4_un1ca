@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: enable the configfs webcam function and add V4L2 format enumeration
 
 One UI 9 / Android 17 "Use phone as webcam" (com.android.DeviceAsWebcam, USB function "uvc") binds the UVC

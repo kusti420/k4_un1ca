@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values copied from FotaAgent res/values/colors.xml (night variants in values-night). -->
+<resources>
+    <color name="content_background_color">#fff1f1f3</color>
+    <color name="main_title_textcolor">#ff010102</color>
+    <color name="main_body_textcolor">#ff636368</color>
+    <color name="main_body2_textcolor">#ff010102</color>
+    <color name="description_textcolor">#ff636368</color>
+    <color name="contents_description_textcolor">#ff010102</color>
+    <color name="subinformation_title_textcolor">#ff010102</color>
+    <color name="high_emphasis_button_background_color">#ff387aff</color>
+    <color name="high_emphasis_button_textcolor">#fffafaff</color>
+    <color name="medium_emphasis_button_background_color">#ffe4e4e7</color>
+    <color name="medium_emphasis_button_textcolor">#ff010102</color>
+    <color name="divider_color">#ffe4e4e7</color>
+    <color name="description_link_textcolor">#ff376fde</color>
+    <color name="inactive_progress_view_textcolor">#ff929295</color>
+    <color name="progress_circle_text_color">#ff252528</color>
+    <color name="progress_track_color">#ffe4e4e7</color>
+    <color name="progress_activated_color">#ff387aff</color>
+    <color name="button_ripple_color">#1f000000</color>
+</resources>

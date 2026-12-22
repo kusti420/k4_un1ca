@@ -1,0 +1,24 @@
+K4_UN1CA kernel package: @LABEL@ - Linux @KREL@
+=================================================
+
+The kernel of K4_UN1CA @ROM_VERSION@ (Galaxy A52s 5G, @DEVICE@): its boot.img, vendor_boot.img and dtbo.img,
+byte for byte the images that build's ROM zip installs (boot header OS patch level @SPL@, unchanged).
+
+Settings > K4_UN1CA Settings > UI > Kernel copies this zip to /data/ota_package/@RESTORE_NAME@ before it switches to
+another built-in kernel, and keeps it there while that kernel is selected. A ROM update that keeps the selected kernel
+replaces it there with the new build's copy first.
+
+If Settings blocked the switch because of a Tethering update, do not flash this package manually.
+TWRP skips that compatibility check. Keep the working kernel until a ROM build supports the update.
+
+ROLL BACK BY HAND (the other kernel does not start):
+  1. Open TWRP: power off, then hold Volume up + Power with a USB cable connected.
+  2. Install > /data/ota_package/@RESTORE_NAME@ (readable in TWRP without unlocking the phone) > swipe.
+  3. Reboot > System.
+It writes boot, vendor_boot and dtbo, verifies them (sha256) and resets the "boot to recovery" flag.
+Only for the ROM build named above: a newer ROM build brings its own kernel (and its own copy of this zip).
+
+Image hashes (sha256 of the full partition images):
+  boot.img         @SHA_BOOT@
+  vendor_boot.img  @SHA_VENDOR_BOOT@
+  dtbo.img         @SHA_DTBO@

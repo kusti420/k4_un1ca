@@ -5,8 +5,6 @@
 # [
 source "$SRC_DIR/scripts/utils/install_utils.sh" || exit 1
 
-TMP_DIR="$OUT_DIR/target/$TARGET_CODENAME/zip"
-
 PRIVATE_KEY_PATH="$SRC_DIR/security/"
 PUBLIC_KEY_PATH="$SRC_DIR/security/"
 if $ROM_IS_OFFICIAL; then
@@ -19,27 +17,31 @@ fi
 PRIVATE_KEY_PATH+=".pk8"
 PUBLIC_KEY_PATH+=".x509.pem"
 
-trap 'rm -rf "$TMP_DIR"' EXIT INT
-
 CALCULATE_MIN_CACHE_SIZE()
 {
-    local PRUNE_CACHE_FILES="$1"
+    # Version 4 transfer lists declare the peak number of 4096-byte stash
+    # blocks in line four. Check img2sdat's optional byte count against it.
+    python3 - "$TMP_DIR" <<'STASH'
+from pathlib import Path
+import sys
 
-    local MAX="0"
-    local VAL="0"
-
-    while IFS= read -r f; do
-        VAL="$(cat "$f")"
-        if [ "$VAL" -gt "$MAX" ]; then
-            MAX="$VAL"
-        fi
-    done < <(find "$TMP_DIR" -maxdepth 1 -type f -name "*.max_stashed_size")
-
-    if $PRUNE_CACHE_FILES || [[ "$MAX" == "0" ]]; then
-        find "$TMP_DIR" -maxdepth 1 -type f -name "*.max_stashed_size" -delete &> /dev/null
-    fi
-
-    echo -n "$MAX"
+root = Path(sys.argv[1])
+peak = 0
+for record in root.glob("*.max_stashed_size"):
+    if not record.with_suffix(".transfer.list").is_file():
+        raise SystemExit(f"Missing transfer list for {record.name}")
+for path in root.glob("*.transfer.list"):
+    with path.open("rb") as stream:
+        version, total, slots, blocks = (stream.readline(32).rstrip(b"\n") for _ in range(4))
+    if version != b"4" or not all(v.isdigit() and len(v) <= 10 for v in (total, slots, blocks)):
+        raise SystemExit(f"Invalid transfer header: {path.name}")
+    size = int(blocks) * 4096
+    sidecar = path.with_name(path.name.removesuffix(".transfer.list") + ".max_stashed_size")
+    if sidecar.exists() and sidecar.read_bytes().strip() != str(size).encode():
+        raise SystemExit(f"Inconsistent stash size: {sidecar.name}")
+    peak = max(peak, size)
+print(peak)
+STASH
 }
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/common.py#4067
@@ -52,18 +54,24 @@ GENERATE_OP_LIST()
     local TARGET_SUPER_GROUP_NAME
     local TARGET_SUPER_GROUP_SIZE
 
-    SOURCE_SUPER_GROUP_NAME="$(grep "^super_partition_group" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    SOURCE_SUPER_GROUP_SIZE="$(grep "^super_${SOURCE_SUPER_GROUP_NAME}_group_size" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_SUPER_GROUP_NAME="$(grep "^super_partition_group" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_SUPER_GROUP_SIZE="$(grep "^super_${TARGET_SUPER_GROUP_NAME}_group_size" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SOURCE_SUPER_GROUP_NAME="$(grep "^super_partition_group=" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SOURCE_SUPER_GROUP_SIZE="$(grep "^super_${SOURCE_SUPER_GROUP_NAME}_group_size=" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    TARGET_SUPER_GROUP_NAME="$(grep "^super_partition_group=" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    TARGET_SUPER_GROUP_SIZE="$(grep "^super_${TARGET_SUPER_GROUP_NAME}_group_size=" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
 
     local SOURCE_PARTITION_SIZE=0
     local TARGET_PARTITION_SIZE=0
     local OCCUPIED_SPACE=0
+    local UNCHANGED=true
+    if [[ "$SOURCE_SUPER_GROUP_NAME" != "$TARGET_SUPER_GROUP_NAME" ||
+          "$SOURCE_SUPER_GROUP_SIZE" != "$TARGET_SUPER_GROUP_SIZE" ]]; then
+        UNCHANGED=false
+    fi
 
     {
         for p in $PARTITIONS_LIST; do
             if [ -f "$TMP_DIR/source/$p.img" ] && [ ! -f "$TMP_DIR/target/$p.img" ]; then
+                UNCHANGED=false
                 echo "remove $p"
             fi
         done
@@ -76,8 +84,8 @@ GENERATE_OP_LIST()
         done
         for p in $PARTITIONS_LIST; do
             if [ -f "$TMP_DIR/source/$p.img" ] && [ -f "$TMP_DIR/target/$p.img" ]; then
-                SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")"
-                TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")"
+                SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")" || exit 1
+                TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")" || exit 1
                 if [ "$SOURCE_PARTITION_SIZE" -gt "$TARGET_PARTITION_SIZE" ]; then
                     echo "# Shrink partition $p from $SOURCE_PARTITION_SIZE to $TARGET_PARTITION_SIZE"
                     echo "resize $p $TARGET_PARTITION_SIZE"
@@ -104,6 +112,7 @@ GENERATE_OP_LIST()
         fi
         for p in $PARTITIONS_LIST; do
             if [ ! -f "$TMP_DIR/source/$p.img" ] && [ -f "$TMP_DIR/target/$p.img" ]; then
+                UNCHANGED=false
                 echo "# Add partition $p to group $TARGET_SUPER_GROUP_NAME"
                 echo "add $p $TARGET_SUPER_GROUP_NAME"
             fi
@@ -113,11 +122,11 @@ GENERATE_OP_LIST()
                 continue
             fi
             if [ -f "$TMP_DIR/source/$p.img" ]; then
-                SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")"
+                SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")" || exit 1
             else
                 SOURCE_PARTITION_SIZE=0
             fi
-            TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")"
+            TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")" || exit 1
             if [ "$SOURCE_PARTITION_SIZE" -lt "$TARGET_PARTITION_SIZE" ]; then
                 echo "# Grow partition $p from $SOURCE_PARTITION_SIZE to $TARGET_PARTITION_SIZE"
                 echo "resize $p $TARGET_PARTITION_SIZE"
@@ -131,17 +140,26 @@ GENERATE_OP_LIST()
                 echo "move $p $TARGET_SUPER_GROUP_NAME"
             fi
         done
-    } > "$OP_LIST_FILE"
+    } > "$OP_LIST_FILE" || exit 1
 
     for p in $PARTITIONS_LIST; do
         if [ -f "$TMP_DIR/source/$p.img" ] && [ -f "$TMP_DIR/target/$p.img" ]; then
-            SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")"
-            TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")"
+            SOURCE_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/source/$p.img")" || exit 1
+            TARGET_PARTITION_SIZE="$(GET_IMAGE_SIZE "$TMP_DIR/target/$p.img")" || exit 1
             if [[ "$SOURCE_PARTITION_SIZE" == "$TARGET_PARTITION_SIZE" ]]; then
                 OCCUPIED_SPACE=$((OCCUPIED_SPACE + TARGET_PARTITION_SIZE))
+            else
+                UNCHANGED=false
             fi
         fi
     done
+
+    if $UNCHANGED; then
+        echo '# Unchanged dynamic partition layout' > "$OP_LIST_FILE" || exit 1
+    elif [ ! -s "$OP_LIST_FILE" ]; then
+        LOGE "Missing partition operations for a changed layout"
+        exit 1
+    fi
 
     if [ "$OCCUPIED_SPACE" -gt "$TARGET_SUPER_GROUP_SIZE" ]; then
         LOGE "OS size ($OCCUPIED_SPACE) is bigger than the target group size ($TARGET_SUPER_GROUP_SIZE)"
@@ -162,7 +180,7 @@ GENERATE_OTA_METADATA()
     local SOURCE_FINGERPRINT
     local TARGET_FINGERPRINT
 
-    DEVICE="$(grep "^device" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    DEVICE="$(grep "^device=" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
     RELEASE="$(grep "^os_version" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
     SOURCE_INCREMENTAL="$(grep "^build_incremental" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
     TARGET_INCREMENTAL="$(grep "^build_incremental" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
@@ -187,14 +205,14 @@ GENERATE_OTA_METADATA()
         MESSAGE+=", timestamp: $TIMESTAMP"
         MESSAGE+=", sdk_level: \\\"$RELEASE\\\""
         MESSAGE+=", security_patch_level: \\\"$SECURITY_PATCH_LEVEL\\\"}"
-        MESSAGE+=", required_cache: $(CALCULATE_MIN_CACHE_SIZE false)"
+        MESSAGE+=", required_cache: $REQUIRED_CACHE"
 
         EVAL "protoc --encode=build.tools.releasetools.OtaMetadata --proto_path=\"$(dirname "$PROTO_FILE")\" \"$PROTO_FILE\" <<< \"$MESSAGE\" > \"$TMP_DIR/META-INF/com/android/metadata.pb\"" || exit 1
     fi
 
     # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/ota_utils.py#313
     {
-        echo "ota-required-cache=$(CALCULATE_MIN_CACHE_SIZE true)"
+        echo "ota-required-cache=$REQUIRED_CACHE"
         echo "ota-type=BLOCK"
         echo "post-build=$TARGET_FINGERPRINT"
         echo "post-build-incremental=$TARGET_INCREMENTAL"
@@ -209,8 +227,12 @@ GENERATE_OTA_METADATA()
 
 GENERATE_UPDATER_SCRIPT()
 {
+    # Share one checked value between Edify, metadata and metadata.pb.
+    REQUIRED_CACHE="$(CALCULATE_MIN_CACHE_SIZE)" || exit 1
+    find "$TMP_DIR" -maxdepth 1 -type f -name "*.max_stashed_size" -delete || exit 1
     local SCRIPT_FILE="$TMP_DIR/META-INF/com/google/android/updater-script"
 
+    local source_record source_ranges source_hash
     local PARTITION_COUNT=0
 
     [ -f "$TMP_DIR/vendor.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
@@ -227,23 +249,49 @@ GENERATE_UPDATER_SCRIPT()
         PRINT_HEADER "$TARGET_BUILD_INFO" || exit 1
 
         # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/non_ab_ota.py#397
-        echo    'ui_print("Verify partitions...");'
+        echo '# --- Before incremental source verification ---'
         # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/common.py#3492
         for p in $PARTITIONS_LIST; do
             if [ ! -f "$TMP_DIR/$p.transfer.list" ]; then
                 continue
             fi
-            if [ ! -f "$TMP_DIR/$p.touched_src_sha1" ]; then
-                echo -n 'ui_print("Image '
-                echo -n "$p"
-                echo    ' will be patched unconditionally.");'
+            if [[ ${FULL_TRANSFER[$p]:-} == 1 ]]; then
+                :
             else
+                # A missing checksum must never turn a source delta into a full write.
+                source_record="$(python3 - "$TMP_DIR/$p" <<'SOURCE'
+from pathlib import Path
+import re
+import sys
+
+base = Path(sys.argv[1])
+digest = base.with_suffix(".touched_src_sha1")
+ranges = base.with_suffix(".touched_src_ranges")
+if not digest.is_file() or not ranges.is_file():
+    raise SystemExit(f"Missing source verification data for {base.name}")
+sha = digest.read_bytes()
+raw = ranges.read_bytes()
+if not re.fullmatch(rb"[0-9a-f]{40}", sha):
+    raise SystemExit(f"Invalid source SHA-1 for {base.name}")
+fields = raw.split(b",")
+if not all(v.isdigit() and len(v) <= 10 for v in fields):
+    raise SystemExit(f"Invalid source range syntax for {base.name}")
+count, *bounds = map(int, fields)
+if (not count or count != len(bounds) or count % 2 or
+        any(a >= b for a, b in zip(bounds[::2], bounds[1::2])) or
+        any(a > b for a, b in zip(bounds[1::2], bounds[2::2]))):
+    raise SystemExit(f"Invalid source ranges for {base.name}")
+print(sha.decode(), raw.decode())
+SOURCE
+)" || exit 1
+                read -r source_hash source_ranges <<< "$source_record" || exit 1
+                rm -f "$TMP_DIR/$p.touched_src_sha1" "$TMP_DIR/$p.touched_src_ranges" || exit 1
                 echo -n "if (range_sha1("
                 GET_DEVICE_FROM_MOUNTPOINT "/$p"
                 echo -n ', "'
-                cat "$TMP_DIR/$p.touched_src_ranges"
+                echo -n "$source_ranges"
                 echo -n '") == "'
-                cat "$TMP_DIR/$p.touched_src_sha1" && rm -f "$TMP_DIR/$p.touched_src_sha1"
+                echo -n "$source_hash"
                 echo -n '" || block_image_verify('
                 GET_DEVICE_FROM_MOUNTPOINT "/$p"
                 echo -n ', package_extract_file("'
@@ -253,14 +301,12 @@ GENERATE_UPDATER_SCRIPT()
                 echo -n '", "'
                 echo -n "$p.patch.dat"
                 echo    '")) then'
-                echo -n 'ui_print("Verified '
-                echo -n "$p image..."
-                echo    '");'
+                echo    '"";'
                 echo    'else'
                 echo -n "ifelse (block_image_recover("
                 GET_DEVICE_FROM_MOUNTPOINT "/$p"
                 echo -n ', "'
-                cat "$TMP_DIR/$p.touched_src_ranges" && rm -f "$TMP_DIR/$p.touched_src_ranges"
+                echo -n "$source_ranges"
                 echo -n '") && block_image_verify('
                 GET_DEVICE_FROM_MOUNTPOINT "/$p"
                 echo -n ', package_extract_file("'
@@ -279,10 +325,11 @@ GENERATE_UPDATER_SCRIPT()
             fi
         done
 
-        if [ "$(CALCULATE_MIN_CACHE_SIZE false)" -gt "0" ]; then
+        echo '# --- Before incremental cache check ---'
+        if [ "$REQUIRED_CACHE" -gt "0" ]; then
             # https://android.googlesource.com/platform/build/+/refs/tags/android-16.0.0_r4/tools/releasetools/edify_generator.py#212
             echo -n "apply_patch_space("
-            CALCULATE_MIN_CACHE_SIZE false
+            echo -n "$REQUIRED_CACHE"
             echo -n ") || abort("
             echo    '"E3006: Not enough free space on /cache to apply patches.");'
         fi
@@ -299,14 +346,6 @@ GENERATE_UPDATER_SCRIPT()
                 fi
                 if grep -q "Shrink partition $p " "$TMP_DIR/dynamic_partitions_op_list"; then
                     echo -e "\n# Patch partition $p\n"
-                    echo -n 'ui_print("Patching '
-                    echo -n "$p"
-                    if [ -s "$TMP_DIR/$p.patch.dat" ]; then
-                        echo -n " image after verification."
-                    else
-                        echo -n " image unconditionally..."
-                    fi
-                    echo    '");'
                     if [[ "$p" == "system" ]]; then
                         echo -n 'show_progress(0.'
                         echo -n "$(bc -l <<< "9 - $PARTITION_COUNT")"
@@ -330,14 +369,16 @@ GENERATE_UPDATER_SCRIPT()
                     echo    '");'
                 fi
             done
-            echo -e "\n# Update dynamic partition metadata\n"
-            echo -n 'assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")'
-            if [ -f "$TMP_DIR/unsparse_super_empty.img" ]; then
-                # https://github.com/LineageOS/android_build/commit/98549f6893c3a93057e2d4cdd1015a93e9473b16
-                # https://github.com/LineageOS/android_bootable_deprecated-ota/commit/e97be4333bd3824b8561c9637e9e6de28bc29da0
-                echo -n ', package_extract_file("unsparse_super_empty.img")'
+            if ! grep -Fxq '# Unchanged dynamic partition layout' "$TMP_DIR/dynamic_partitions_op_list"; then
+                echo -e "\n# Update dynamic partition metadata\n"
+                echo -n 'assert(update_dynamic_partitions(package_extract_file("dynamic_partitions_op_list")'
+                if [ -f "$TMP_DIR/unsparse_super_empty.img" ]; then
+                    # https://github.com/LineageOS/android_build/commit/98549f6893c3a93057e2d4cdd1015a93e9473b16
+                    # https://github.com/LineageOS/android_bootable_deprecated-ota/commit/e97be4333bd3824b8561c9637e9e6de28bc29da0
+                    echo -n ', package_extract_file("unsparse_super_empty.img")'
+                fi
+                echo    '));'
             fi
-            echo    '));'
         fi
         for p in $PARTITIONS_LIST; do
             if [ ! -f "$TMP_DIR/$p.transfer.list" ]; then
@@ -345,14 +386,6 @@ GENERATE_UPDATER_SCRIPT()
             fi
             if ! $TARGET_USE_DYNAMIC_PARTITIONS || ! grep -q "Shrink partition $p " "$TMP_DIR/dynamic_partitions_op_list"; then
                 $TARGET_USE_DYNAMIC_PARTITIONS && echo -e "\n# Patch partition $p\n"
-                echo -n 'ui_print("Patching '
-                echo -n "$p"
-                if [ -s "$TMP_DIR/$p.patch.dat" ]; then
-                    echo -n " image after verification."
-                else
-                    echo -n " image unconditionally..."
-                fi
-                echo    '");'
                 if [[ "$p" == "system" ]]; then
                     echo -n 'show_progress(0.'
                     echo -n "$(bc -l <<< "9 - $PARTITION_COUNT")"
@@ -380,9 +413,6 @@ GENERATE_UPDATER_SCRIPT()
 
         for b in $KERNEL_BINS; do
             if [ -f "$TMP_DIR/$b.img" ]; then
-                echo -n 'ui_print("Full Patching '
-                echo -n "$b.img img..."
-                echo    '");'
                 echo -n 'package_extract_file("'
                 echo -n "$b.img"
                 echo -n '", '
@@ -391,7 +421,6 @@ GENERATE_UPDATER_SCRIPT()
             fi
         done
         if [ -f "$TMP_DIR/boot.img" ]; then
-            echo    'ui_print("Installing boot image...");'
             echo -n 'package_extract_file("boot.img", '
             GET_DEVICE_FROM_MOUNTPOINT "/boot"
             echo    ");"
@@ -403,9 +432,14 @@ GENERATE_UPDATER_SCRIPT()
 
         echo    'set_progress(1.000000);'
 
-        PRINT_SEPARATOR
-        echo    'ui_print(" ");'
     } > "$SCRIPT_FILE"
+}
+
+# Require a single nonempty value, including when a duplicate line is empty.
+INCREMENTAL_FIELD()
+{
+    awk -v key="$1=" 'index($0,key)==1 { count++; value=substr($0,length(key)+1) }
+        END { if (count==1 && length(value)) print value }' <<< "$2"
 }
 
 VERIFY_SOURCE_COMPATIBILITY()
@@ -415,17 +449,27 @@ VERIFY_SOURCE_COMPATIBILITY()
     local TARGET_DEVICE
     local TARGET_SPL
 
-    SOURCE_DEVICE="$(grep "^device" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    SOURCE_SPL="$(grep "^security_patch" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_DEVICE="$(grep "^device" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_SPL="$(grep "^security_patch" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+    SOURCE_DEVICE="$(INCREMENTAL_FIELD device "$SOURCE_BUILD_INFO")"
+    SOURCE_SPL="$(INCREMENTAL_FIELD security_patch "$SOURCE_BUILD_INFO")"
+    TARGET_DEVICE="$(INCREMENTAL_FIELD device "$TARGET_BUILD_INFO")"
+    TARGET_SPL="$(INCREMENTAL_FIELD security_patch "$TARGET_BUILD_INFO")"
 
-    if [[ "$SOURCE_DEVICE" != "$TARGET_DEVICE" ]]; then
+    if [[ -z "$SOURCE_DEVICE" || "$SOURCE_DEVICE" != "$TARGET_DEVICE" ]]; then
         LOGE "Source device ($SOURCE_DEVICE) does not match target device ($TARGET_DEVICE)"
         exit 1
     fi
 
-    if [ "$(date --date "$SOURCE_SPL" "+%s")" -gt "$(date --date "$TARGET_SPL" "+%s")" ]; then
+    # Empty dates resolve to today, and an invalid date can leave test with
+    # a nonnumeric operand. Validate both archive fields before comparing.
+    local patch
+    for patch in "$SOURCE_SPL" "$TARGET_SPL"; do
+        if [[ ! "$patch" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] ||
+            [[ "$(date -u --date "$patch" +%F 2>/dev/null)" != "$patch" ]]; then
+            LOGE "Invalid security_patch in incremental source or target build_info.txt"
+            exit 1
+        fi
+    done
+    if [[ "$SOURCE_SPL" > "$TARGET_SPL" ]]; then
         LOGE "Target security patch level ($TARGET_SPL) is older than source SPL ($SOURCE_SPL)"
         exit 1
     fi
@@ -451,9 +495,14 @@ if ! unzip -l "$TARGET_ZIP" | grep -q "build_info.txt" || unzip -l "$TARGET_ZIP"
     exit 1
 fi
 
-[ -d "$TMP_DIR" ] && rm -rf "$TMP_DIR"
-mkdir -p "$TMP_DIR/META-INF/com/google/android"
-cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
+# Own only this invocation's scratch files, even on failure or interruption.
+work_parent="${OUT_DIR:?}/target/${TARGET_CODENAME:?}"
+mkdir -p -- "$work_parent" || exit 1
+TMP_DIR=$(mktemp -d -- "$work_parent/zip.XXXXXXXX") || exit 1
+trap 'rm -rf -- "$TMP_DIR"' EXIT
+trap 'exit 1' INT TERM HUP
+mkdir -p "$TMP_DIR/META-INF/com/google/android" || exit 1
+cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$TMP_DIR/META-INF/com/google/android/update-binary" || exit 1
 
 LOG "- Extracting source files"
 EVAL "unzip -o \"$SOURCE_ZIP\" -d \"$TMP_DIR/source\"" || exit 1
@@ -464,45 +513,72 @@ EVAL "unzip -o \"$TARGET_ZIP\" -d \"$TMP_DIR/target\"" || exit 1
 SOURCE_BUILD_INFO="$(cat "$TMP_DIR/source/build_info.txt")"
 TARGET_BUILD_INFO="$(cat "$TMP_DIR/target/build_info.txt")"
 
-TARGET_CODENAME="$(grep "^device" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+TARGET_CODENAME="$(grep "^device=" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
 if [ ! -d "$SRC_DIR/target/$TARGET_CODENAME" ]; then
     LOGE "Folder not found: target/$TARGET_CODENAME"
     exit 1
 fi
 
-TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
+TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions=" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
 
 VERIFY_SOURCE_COMPATIBILITY
+
+# Validate the device layout before missing files become remove/add operations.
+if [ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/check-incremental.sh" ]; then
+    (source "$SRC_DIR/target/$TARGET_CODENAME/installer/check-incremental.sh") || exit 1
+fi
 
 if $TARGET_USE_DYNAMIC_PARTITIONS; then
     LOG "- Generating dynamic_partitions_op_list"
     GENERATE_OP_LIST
 fi
 
+declare -A FULL_TRANSFER=()
 for p in $PARTITIONS_LIST; do
     if [ ! -f "$TMP_DIR/target/$p.img" ]; then
         continue
     fi
 
     if [ -f "$TMP_DIR/source/$p.img" ]; then
-        if [[ "$(sha1sum "$TMP_DIR/source/$p.img" | cut -d " " -f 1)" != "$(sha1sum "$TMP_DIR/target/$p.img" | cut -d " " -f 1)" ]]; then
-            _CHECK_NON_EMPTY_PARAM "TARGET_CACHE_PARTITION_SIZE" "${TARGET_CACHE_PARTITION_SIZE//none/}" || exit 1
-            LOG "- Generating $p.img block diff"
-            EVAL "img2sdat -o \"$TMP_DIR\" -c \"$TARGET_CACHE_PARTITION_SIZE\" --src-image \"$TMP_DIR/source/$p.img\" --src-block-map \"$TMP_DIR/source/$p.map\" --tgt-block-map \"$TMP_DIR/target/$p.map\" \"$TMP_DIR/target/$p.img\"" || exit 1
+        # cmp returns 1 for different contents and >1 for a comparison error.
+        result=0
+        cmp -s -- "$TMP_DIR/source/$p.img" "$TMP_DIR/target/$p.img" || result=$?
+        if (( result > 1 )); then
+            LOGE "Cannot compare source and target $p.img"
+            exit 1
         fi
-        rm -f "$TMP_DIR/source/$p.img" "$TMP_DIR/source/$p.map" \
-            "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map"
+        if (( result == 0 )); then
+            rm -f "$TMP_DIR/source/$p.img" "$TMP_DIR/source/$p.map" \
+                "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map" || exit 1
+            continue
+        fi
+        _CHECK_NON_EMPTY_PARAM "TARGET_CACHE_PARTITION_SIZE" "${TARGET_CACHE_PARTITION_SIZE//none/}" || exit 1
+        LOG "- Generating $p.img block diff"
+        EVAL "img2sdat -o \"$TMP_DIR\" -c \"$TARGET_CACHE_PARTITION_SIZE\" --src-image \"$TMP_DIR/source/$p.img\" --src-block-map \"$TMP_DIR/source/$p.map\" --tgt-block-map \"$TMP_DIR/target/$p.map\" \"$TMP_DIR/target/$p.img\"" || exit 1
     else
+        FULL_TRANSFER[$p]=1
         LOG "- Converting $p.img to $p.new.dat"
         EVAL "img2sdat -o \"$TMP_DIR\" --tgt-block-map \"$TMP_DIR/target/$p.map\" \"$TMP_DIR/target/$p.img\"" || exit 1
-        rm -f "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map"
+    fi
 
-        if ! $DEBUG; then
-            LOG "- Compressing $p.new.dat"
-            # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
-            EVAL "brotli --quality=6 --output=\"$TMP_DIR/$p.new.dat.br\" \"$TMP_DIR/$p.new.dat\"" || exit 1
-            rm -f "$TMP_DIR/$p.new.dat"
+    # Empty data streams are legal, but recovery still needs both ZIP entries.
+    if [[ ! -s "$TMP_DIR/$p.transfer.list" || ! -f "$TMP_DIR/$p.new.dat" ||
+          ! -f "$TMP_DIR/$p.patch.dat" ]]; then
+        LOGE "Incomplete img2sdat output for $p.img"
+        exit 1
+    fi
+    rm -f "$TMP_DIR/source/$p.img" "$TMP_DIR/source/$p.map" \
+        "$TMP_DIR/target/$p.img" "$TMP_DIR/target/$p.map" || exit 1
+
+    if [[ ${FULL_TRANSFER[$p]:-} == 1 ]] && ! $DEBUG; then
+        LOG "- Compressing $p.new.dat"
+        # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
+        EVAL "brotli --quality=6 --output=\"$TMP_DIR/$p.new.dat.br\" \"$TMP_DIR/$p.new.dat\"" || exit 1
+        if [[ ! -s "$TMP_DIR/$p.new.dat.br" ]]; then
+            LOGE "Missing compressed data for $p.img"
+            exit 1
         fi
+        rm -f "$TMP_DIR/$p.new.dat" || exit 1
     fi
 done
 
@@ -535,6 +611,8 @@ fi
 if [ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh" ]; then
     LOG_STEP_IN "- Running target custom install script"
     (
+    # Target hooks use the same build metadata as full OTA generation.
+    BUILD_INFO="$TARGET_BUILD_INFO"
     . "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh"
     ) || exit 1
     LOG_STEP_OUT
@@ -549,12 +627,6 @@ EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=0 -mmt=$(nproc) $TMP_DIR/rom.zip -r *.patch.dat -ir!META-INF/com/android/* -i!*.new.dat.br" || exit 1
 EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=3 -mmt=$(nproc) $TMP_DIR/rom.zip -r * -xr!META-INF/com/android/* -x!*.new.dat.br -x!*.patch.dat -x!rom.zip" || exit 1
 
-if ! $DEBUG || $ROM_IS_OFFICIAL; then
-    LOG "- Signing zip"
-    EVAL "signapk -w \"$PUBLIC_KEY_PATH\" \"$PRIVATE_KEY_PATH\" \"$TMP_DIR/rom.zip\" \"$OUTPUT_FILE\"" || exit 1
-    rm -f "$TMP_DIR/rom.zip"
-else
-    mv -f "$TMP_DIR/rom.zip" "$OUTPUT_FILE"
-fi
+SAVE_OTA_ZIP "$OUTPUT_FILE" "$TARGET_ZIP" "$SOURCE_ZIP" || exit 1
 
 exit 0

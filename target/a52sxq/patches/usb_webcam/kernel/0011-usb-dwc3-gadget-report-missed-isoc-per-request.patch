@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: dwc3: gadget: report missed isochronous transfers per request
 
 The A73 USB backport (6f6ff833223a "drivers: usb: Backport changes from A73")

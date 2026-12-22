@@ -16,7 +16,7 @@ index 69788ff4..46fc8a68 100644
      .locals 4
  
 -    const/16 v0, 0x64
-+    const-string v0, "persist.sys.unica.keybox"
++    const-string v0, "persist.sys.keystore_compat"
  
      const/4 v1, 0x0
  

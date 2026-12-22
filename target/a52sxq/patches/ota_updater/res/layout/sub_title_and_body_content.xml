@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FotaAgent layout/sub_title_and_body_content.xml ("Update information", "Caution"). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_content_title"
+        style="@style/Widget.TextView.Sub.Title" />
+
+    <TextView
+        android:id="@+id/tv_content_body"
+        style="@style/Widget.TextView.Sub.Body.Last" />
+</LinearLayout>

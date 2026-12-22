@@ -1,0 +1,34 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -484,6 +484,7 @@
+                 <action android:name="com.samsung.server.BatteryService.action.ACTION_POPUP_BATTERY_DETERIORATION"/>
+                 <action android:name="com.samsung.android.sm.ACTION_BATTERY_OPTIMIZE_NOTI"/>
+                 <action android:name="android.intent.action.TIME_SET"/>
++                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                 <action android:name="com.samsung.intent.action.SETTINGS_SOFT_RESET"/>
+                 <action android:name="com.sec.android.app.setupwizard.SETUPWIZARD_COMPLETE"/>
+                 <action android:name="com.sec.android.app.secsetupwizard.SETUPWIZARD_COMPLETE"/>
+--- a/smali/com/samsung/android/sm/external/receiver/SmartManagerReceiver.smali
++++ b/smali/com/samsung/android/sm/external/receiver/SmartManagerReceiver.smali
+@@ -350,6 +350,13 @@
+     :cond_6
+     const/16 v16, 0x9
+ 
++    goto/16 :goto_0
++
++    :sswitch_timezone
++    const-string v4, "android.intent.action.TIMEZONE_CHANGED"
++    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v4
++    if-nez v4, :cond_7
+     goto/16 :goto_0
+ 
+     :sswitch_5
+@@ -989,6 +996,7 @@
+         0x45be6b3 -> :sswitch_8
+         0x8658582 -> :sswitch_7
+         0x1771832c -> :sswitch_6
++        0x1df32313 -> :sswitch_timezone
+         0x1e1f7f95 -> :sswitch_5
+         0x4a63d4b7 -> :sswitch_4
+         0x4c0c0e1b -> :sswitch_3

@@ -11,7 +11,8 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/stubs" "$TMP/cls" "$TMP/fakes" "$TMP/test"
 javac -nowarn -source 11 -target 11 -cp "$JAR" -d "$TMP/stubs" $(find "$HERE/../stubs" -name '*.java')
-javac -nowarn -source 11 -target 11 -cp "$JAR:$TMP/stubs" -d "$TMP/cls" $(find "$HERE/../com" -name '*.java') 2>&1 | grep -v '^Note: ' || true
+javac -nowarn -source 11 -target 11 -cp "$JAR:$TMP/stubs" -d "$TMP/cls" $(find "$HERE/../com" -name '*.java')
 javac -nowarn -source 11 -target 11 -cp "$JAR" -d "$TMP/fakes" $(find "$HERE/fakes" -name '*.java')
 javac -nowarn -source 11 -target 11 -cp "$TMP/fakes:$TMP/cls:$JAR" -d "$TMP/test" $(find "$HERE/com" -name '*.java')
-java -Decho="$([ "${1:-}" = -v ] && echo true || echo false)" -cp "$TMP/fakes:$TMP/test:$TMP/cls:$JAR" com.k4.homeclock.HostTest
+java -Decho="$([ "${1:-}" = -v ] && echo true || echo false)" -cp "$TMP/fakes:$TMP/test:$TMP/cls:$JAR" com.samsung.android.wallpaper.live.homeclock.HostTest
+python3 "$HERE/resolution.py"

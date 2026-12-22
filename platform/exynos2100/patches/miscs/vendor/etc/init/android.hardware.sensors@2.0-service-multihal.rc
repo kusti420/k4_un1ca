@@ -7,7 +7,7 @@ service vendor.sensors-hal-2-0-multihal /vendor/bin/hw/android.hardware.sensors@
     capabilities BLOCK_SUSPEND
     rlimit rtprio 10 10
 
-service vendor.monsterrom-wait-sensors-ready /system/bin/sh /vendor/bin/monsterrom_wait_sensors_ready.sh
+service vendor.sensors-wait-ready /system/bin/sh /vendor/bin/wait_sensors_ready.sh
     class core
     user root
     group root system
@@ -15,7 +15,7 @@ service vendor.monsterrom-wait-sensors-ready /system/bin/sh /vendor/bin/monsterr
     disabled
 
 on boot
-    start vendor.monsterrom-wait-sensors-ready
+    start vendor.sensors-wait-ready
 
-on property:vendor.monsterrom.sensors_ready=1
+on property:vendor.sensors_multihal.ready=1
     start vendor.sensors-hal-2-0-multihal

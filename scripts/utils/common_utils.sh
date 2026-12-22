@@ -492,13 +492,11 @@ EVAL()
     local CMD="$1"
 
     local OUT
-    OUT="$(eval "$CMD" 2>&1)"
-    # shellcheck disable=SC2181,SC2291
-    if [ $? -ne 0 ]; then
+    if ! OUT="$(eval "$CMD" 2>&1)"; then
         LOGE "Command returned a non-zero exit code\n"
         echo -e    '\033[0;31m'"$CMD"'\033[0m\n' >&2
         echo -n -e '\033[0;33m' >&2
-        echo -n    "$OUT" >&2
+        printf '%s' "$OUT" >&2
         echo -e    '\033[0m' >&2
         return 1
     fi
@@ -627,20 +625,57 @@ SET_METADATA()
 
     LOG "- Adding metadata for /$ENTRY (uid:$USER gid:$GROUP mode:$MODE selabel:$LABEL)"
 
-    local PATTERN
-    PATTERN="${ENTRY//\//\\/}"
-    sed -i "/^$PATTERN /d" "$WORK_DIR/configs/fs_config-$PARTITION"
+    # Stage both literal-key replacements before publishing either file.
+    # A subshell keeps cleanup independent of the caller's build traps.
+    (
+        local DIR="$WORK_DIR/configs" STAGE FILE KEY VALUE INPUT CONTEXT_KEY
+        local FS="$DIR/fs_config-$PARTITION" FC="$DIR/file_context-$PARTITION"
+        CONTEXT_KEY="/$(_HANDLE_SPECIAL_CHARS "$ENTRY")" || exit 1
+        STAGE=$(mktemp -d "$DIR/.metadata-XXXXXXXX") || exit 1
+        trap 'rm -rf -- "$STAGE"' EXIT
+        trap 'exit 1' INT TERM HUP
+        for FILE in "$FS" "$FC"; do
+            if [[ "$FILE" == "$FS" ]]; then
+                KEY="$ENTRY"
+                VALUE="$USER $GROUP $MODE capabilities=0x0"
+            else
+                KEY="$CONTEXT_KEY"
+                VALUE="$LABEL"
+            fi
+            INPUT=/dev/null
+            if [[ -e "$FILE" || -L "$FILE" ]]; then
+                [[ -f "$FILE" && ! -L "$FILE" ]] || exit 1
+                INPUT=$FILE
+            fi
+            # ENVIRON preserves the backslashes in file_context keys.
+            LC_ALL=C META_KEY="$KEY" META_VALUE="$VALUE" awk '
+                BEGIN { key = ENVIRON["META_KEY"] }
+                index($0, key) != 1 || substr($0, length(key) + 1, 1) !~ /[[:blank:]]/
+                END { print key " " ENVIRON["META_VALUE"] }
+            ' "$INPUT" > "$STAGE/${FILE##*/}" || exit 1
+            if [[ "$INPUT" != /dev/null ]]; then
+                chmod --reference="$FILE" "$STAGE/${FILE##*/}" || exit 1
+            fi
+        done
 
-    echo "$ENTRY $USER $GROUP $MODE capabilities=0x0" >> "$WORK_DIR/configs/fs_config-$PARTITION"
-
-    PATTERN="$(_HANDLE_SPECIAL_CHARS "$ENTRY")"
-    PATTERN="${PATTERN//\\/\\\\}"
-    PATTERN="${PATTERN//\//\\/}"
-    sed -i "/^\/$PATTERN /d" "$WORK_DIR/configs/file_context-$PARTITION"
-
-    echo "/$(_HANDLE_SPECIAL_CHARS "$ENTRY") $LABEL" >> "$WORK_DIR/configs/file_context-$PARTITION"
-
-    return 0
+        if [[ -f "$FS" ]]; then
+            ln -- "$FS" "$STAGE/original" || exit 1
+        fi
+        # Finish or roll back the pair before accepting a termination signal.
+        trap '' INT TERM HUP
+        mv -fT -- "$STAGE/${FS##*/}" "$FS" || exit 1
+        if ! mv -fT -- "$STAGE/${FC##*/}" "$FC"; then
+            if [[ -f "$STAGE/original" ]]; then
+                if ! mv -fT -- "$STAGE/original" "$FS"; then
+                    trap - EXIT
+                    LOGE "Metadata rollback failed. Original retained at $STAGE/original"
+                fi
+            else
+                rm -f -- "$FS"
+            fi
+            exit 1
+        fi
+    )
 }
 
 # SET_PROP "<partition>" "<prop>" "<value>"

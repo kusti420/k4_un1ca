@@ -1,0 +1,11 @@
+crash
+share_empty
+property_changed
+permission_changed
+doze_changed
+rotation_changed
+tuning_changed
+default_home_changed
+default_dialer_changed
+font_scale_changed
+reboot_restore

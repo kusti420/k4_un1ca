@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- STR_*: name and English text copied from Samsung's FotaAgent (com.wssyncmldm, One UI 9, res/values/strings.xml).
+     ota_*: our own text for what FotaAgent has no string for (TWRP install, R2 bucket, release date). -->
+<resources>
+    <string name="STR_SWUPDATE_TITLE">Software update</string>
+    <string name="STR_SWUPDATE_TITLE_ONEUI">One UI %s</string>
+    <string name="STR_BTN_CANCEL">Cancel</string>
+    <string name="STR_BTN_CHECK_FOR_UPDATES">Check for updates</string>
+    <string name="STR_BTN_DOWNLOAD">Download</string>
+    <string name="STR_BTN_INSTALL">Install now</string>
+    <string name="STR_BTN_LATER">Not now</string>
+    <string name="STR_BTN_OK">OK</string>
+    <string name="STR_BTN_PAUSE">Pause</string>
+    <string name="STR_BTN_RESUME_DOWNLOAD">Resume download</string>
+    <string name="STR_CAUTION">Caution</string>
+    <string name="STR_COMMON_LOW_BATTERY">Low battery</string>
+    <string name="STR_COMMON_PERCENT">%d%%</string>
+    <string name="STR_COMMON_PLZ_WAIT_SEVERAL_MINUTES">"Getting ready to restart...
+This may take several minutes."</string>
+    <string name="STR_CURRENT_VERSION">Current version: %s</string>
+    <string name="STR_DM_CONNECTING_SERVER">Connecting to server…</string>
+    <string name="STR_DM_CONNECT_FAIL">Unable to update the software. A network or server error occurred. Try again later.</string>
+    <string name="STR_DOWNLOADING_UPDATE">Downloading update…</string>
+    <string name="STR_DOWNLOAD_PAUSED">Download paused</string>
+    <string name="STR_DOWNLOAD_TIME_LEFT">Time left: %s</string>
+    <string name="STR_FOTA_CHARGE_YOUR_BATTERY">Charge your battery to at least %d%% to continue the update.</string>
+    <string name="STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING_AND_WIFI_RECOMMENDATION">Using mobile data to download may result in additional charges. Using Wi-Fi is recommended.</string>
+    <string name="STR_FOTA_DOWNLOAD_CONFIRM_TITLE_PHONE">Update your phone</string>
+    <string name="STR_FOTA_DOWNLOAD_FAIL_TITLE">"Couldn't download update"</string>
+    <string name="STR_FOTA_INSTALL_CAUTION_BACK_UP_DATA">"This update shouldn't affect your personal data, but it's always a good idea to back up your data just in case."</string>
+    <string name="STR_FOTA_INSTALL_CAUTION_NOT_USE_PHONE_DURING_UPDATE_EMERGENCY_CALL">"You won't be able to use your phone during the update, even for emergency calls."</string>
+    <string name="STR_FOTA_INSTALL_CONFIRM_TITLE">Update ready to install</string>
+    <string name="STR_FOTA_INSTALL_RESTART_PHONE">Your phone will restart after the update is installed.</string>
+    <string name="STR_FOTA_LAST_UPDATE_MENU">Last update</string>
+    <string name="STR_FOTA_LAST_UPDATE_TITLE">Last successful update</string>
+    <string name="STR_FOTA_LAST_UPDATE_DESCRIPTION_NODATA">"There's no information about this update."</string>
+    <string name="STR_FOTA_LATEST_VERSION">Your software is up to date.</string>
+    <string name="STR_FOTA_INSTALL_FAIL_TITLE">"Couldn't install update"</string>
+    <string name="STR_FOTA_UPDATE_FAIL_TITLE">"Couldn't update"</string>
+    <string name="STR_SOFTWARE_INFO">Software information</string>
+    <string name="STR_UPDATE_INFO">Update information</string>
+    <string name="STR_UPDATE_SIZE_MB">Size: %s MB</string>
+    <string name="STR_UPDATE_VERSION">Version: %s</string>
+    <string name="STR_VERIFICATION_PROGRESSBAR_AB">Verification</string>
+    <string name="STR_VERIFYING_UPDATE_NOTI_AB">Verifying update...</string>
+
+    <string name="ota_checking_title">Checking for updates…</string>
+    <string name="ota_last_checked">Last checked: %s</string>
+    <string name="ota_released">Released: %s</string>
+    <string name="ota_install_twrp">"Your phone restarts into TWRP, installs the update (about 5 minutes) and restarts. If TWRP asks for your PIN or password, enter it or tap Cancel; the update continues either way. Your apps and data are kept."</string>
+    <string name="ota_install_confirm_title">Install %s?</string>
+    <string name="ota_install_confirm_body">"Your phone restarts into TWRP and installs the update. Don't press any buttons until it has restarted into the system. Your apps and data are kept."</string>
+    <string name="ota_install_start_fail">"Couldn't start the install"</string>
+    <string name="ota_mobile_data_title">Use mobile data?</string>
+    <string name="ota_mobile_data_body">"The update is %s. You're on a metered connection."</string>
+    <string name="ota_last_update_failed">The last update (%s) was not installed.</string>
+    <string name="ota_last_update_ok">Updated to %s.</string>
+</resources>

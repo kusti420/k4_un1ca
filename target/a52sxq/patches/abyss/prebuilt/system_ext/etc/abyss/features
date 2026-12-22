@@ -1,0 +1,23 @@
+# Features the abyssd module host implements (abyssd/src/modules.rs FEATURES; a unit test keeps
+# the two in step). Installed as /system_ext/etc/abyss/features; the module installer refuses a
+# module whose requires.features names anything not listed here.
+apps
+settings
+menu:get
+media:stream
+media:stream:radio-v1
+media:stream:http
+media:stream:screen
+media:stream:icy
+menu:header
+menu:header-loading
+menu:get-at
+net:https
+capture:fields
+post:capture
+needs:media
+radio:wifi
+menu:item-when
+settings:set
+media:stream:mobile
+media:stream:aac

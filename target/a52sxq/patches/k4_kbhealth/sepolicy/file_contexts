@@ -1,0 +1,3 @@
+# Keybox health reporter (target/a52sxq/patches/k4_kbhealth/sepolicy/file_contexts)
+/(system_ext|system/system_ext)/bin/kbhealth    u:object_r:kbhealth_exec:s0
+/data/misc/k4(/.*)?                             u:object_r:kbhealth_data_file:s0

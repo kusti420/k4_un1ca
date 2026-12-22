@@ -106,14 +106,14 @@ for sub in glob.glob(A + "/smali*/com/android/keyguard/*MessageArea.smali"):
     if re.search(r"^\.super %s$" % re.escape(KMA), t, re.M):
         assert "onConfigurationChanged(" not in t, "%s overrides onConfigurationChanged" % sub
 # drop the v1 method if this runs on sources that already carry it
-s = re.sub(r"\n\.method public final k4UpdateMargins\(\)V\n.*?^\.end method\n", "\n", s, flags=re.M | re.S)
+s = re.sub(r"\n\.method public final updateMessageAreaMargins\(\)V\n.*?^\.end method\n", "\n", s, flags=re.M | re.S)
 att = re.search(r"^\.method public final onAttachedToWindow\(\)V\n.*?^\.end method\n", s, re.M | re.S)
 assert att, "onAttachedToWindow"
 store = "    iput-object v0, p0, %s->mContainer:Landroid/view/ViewGroup;\n" % KMA
 ab = att.group(0)
 assert ab.count(store) == 1 and ab.rstrip().endswith("return-void\n.end method".rstrip()), "onAttachedToWindow body"
-if "k4UpdateMargins" not in ab:
-    ab = ab.replace(store, store + "\n    invoke-virtual {p0}, %s->k4UpdateMargins()V\n" % KMA)
+if "updateMessageAreaMargins" not in ab:
+    ab = ab.replace(store, store + "\n    invoke-virtual {p0}, %s->updateMessageAreaMargins()V\n" % KMA)
     s = s[:att.start()] + ab + s[att.end():]
 s = s.rstrip("\n") + """
 
@@ -122,12 +122,12 @@ s = s.rstrip("\n") + """
 
     invoke-super {p0, p1}, %(SUT)s->onConfigurationChanged(%(CFG)s)V
 
-    invoke-virtual {p0}, %(KMA)s->k4UpdateMargins()V
+    invoke-virtual {p0}, %(KMA)s->updateMessageAreaMargins()V
 
     return-void
 .end method
 
-.method public final k4UpdateMargins()V
+.method public final updateMessageAreaMargins()V
     .locals 5
 
     iget-object v0, p0, %(KMA)s->mContainer:Landroid/view/ViewGroup;

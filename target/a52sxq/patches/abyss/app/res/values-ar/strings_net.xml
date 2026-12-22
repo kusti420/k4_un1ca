@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">سجل تشخيص الشبكة</string>
+    <string name="zzz_net_mark">تحديد مشكلة</string>
+    <string name="zzz_net_about">للإبلاغ عن مشاكل بيانات الهاتف المحمول أو شبكة Wi-Fi.\n\nعند تفعيل التسجيل، يحتفظ الهاتف بسجل متجدد لسجلات الاتصالات اللاسلكية والنظام، وعدد الحزم لكل شبكة كل ثانية، وأوقات توقف وصول البيانات. ويختبر الاتصال كل 3 ثوانٍ عندما تكون الشاشة قيد التشغيل. يبقى السجل على الهاتف ويشغل ما يصل إلى نحو 100 ميغابايت. يمكنك اختيار مشاركته أو حذفه.\n\nعند حدوث مشكلة، اضغط فورًا على «%1$s» في الإعدادات السريعة أو على الزر أدناه. ثم عُد إلى هنا لمشاركة السجل.\n\nيخفي الملف الذي تشاركه ما يتم اكتشافه من أرقام IMEI وشرائح SIM وأرقام الهواتف وأسماء شبكات Wi-Fi وعناوين MAC وعناوين IP العامة. قد تبقى بعض التفاصيل ظاهرة، بما فيها أسماء التطبيقات والمواقع التي اتصل بها الهاتف. لا تشارك الملف إلا مع المسؤول عن صيانة نظام ROM.</string>
+    <string name="zzz_net_toggle">تسجيل بيانات تشخيص الشبكة</string>
+    <string name="zzz_net_mark_now">تحديد المشكلة الآن</string>
+    <string name="zzz_net_turn_on">فعّل التسجيل أولًا</string>
+    <string name="zzz_net_marked">تم تحديد المشكلة</string>
+    <string name="zzz_net_share">مشاركة السجل</string>
+    <string name="zzz_net_delete_log">حذف السجل</string>
+    <string name="zzz_net_confirm">هل تريد حذف كل ما تم تسجيله حتى الآن؟</string>
+    <string name="zzz_net_delete">حذف</string>
+    <string name="zzz_net_recording">جارٍ التسجيل.</string>
+    <string name="zzz_net_off">التسجيل متوقف.</string>
+    <string name="zzz_net_status">%1$s  الحجم المحفوظ: %2$s\nمرات انقطاع البيانات: %3$d   العلامات: %4$d   لقطات الحالة: %5$d</string>
+    <string name="zzz_net_empty">لم يتم تسجيل أي شيء بعد</string>
+    <string name="zzz_net_preparing">جارٍ تحضير السجل…</string>
+    <string name="zzz_net_chooser">مشاركة سجل تشخيص الشبكة (%1$s)</string>
+    <string name="zzz_net_failed">تعذّر التصدير: %1$s</string>
+    <string name="zzz_net_notification">جارٍ تسجيل بيانات تشخيص الشبكة</string>
+    <string name="zzz_net_actions">اضغط لتحديد مشكلة أو مشاركة السجل أو إيقاف التسجيل</string>
+    <string name="zzz_net_tile_marked">تم تحديد المشكلة في سجل تشخيص الشبكة</string>
+    <string name="zzzzzz_net_mark_failed">تعذّر حفظ العلامة</string>
+</resources>

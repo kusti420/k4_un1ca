@@ -1,0 +1,6 @@
+# patches/night_dim_access: see module.prop. Same lines as the S948B vendor init.samsung.display.rc.
+on boot
+    chown system system /sys/class/lcd/panel/night_dim
+    chmod 0660 /sys/class/lcd/panel/night_dim
+    chown system system /sys/class/lcd/panel1/night_dim
+    chmod 0660 /sys/class/lcd/panel1/night_dim

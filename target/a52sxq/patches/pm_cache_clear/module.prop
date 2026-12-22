@@ -1,0 +1,4 @@
+id=a52sxq_pm_cache_clear
+name=Galaxy A52s 5G package cache command
+author=kusti420
+description=Return a permission error when the package manager shell cannot clear an app cache.

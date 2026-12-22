@@ -1,0 +1,260 @@
+--- a/smali/com/samsung/android/photoremaster/EnhancerUtil.smali
++++ b/smali/com/samsung/android/photoremaster/EnhancerUtil.smali
+@@ -2425,6 +2425,156 @@
+ .end method
+ 
+ .method private static runEnhancerForParallel(Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/PrBuffer;IILjava/lang/String;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++    .locals 5
++
++    # The native enhancers return true even when inference failed or was stopped, and then leave the output all zero,
++    # which the residual merge turns into a black picture. Run an enhancer again once when that happens. If Denoise
++    # still has no output, hand the merge a copy of the input (no Denoise residual) so HDR is kept; a blank result of
++    # any other enhancer fails the request, as a reported native error would.
++    const/4 v4, 0x0
++
++    :again
++    invoke-static/range {p0 .. p8}, Lcom/samsung/android/photoremaster/EnhancerUtil;->runEnhancerOnce(Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/PrBuffer;IILjava/lang/String;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++
++    move-result-object v0
++
++    if-eqz v0, :done
++
++    invoke-virtual/range {p4 .. p4}, Lcom/samsung/android/photoremaster/PrBuffer;->getByteArray()[B
++
++    move-result-object v1
++
++    invoke-virtual {v0}, Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;->getOutBgrBuffer()[B
++
++    move-result-object v2
++
++    invoke-static {v1, v2}, Lcom/samsung/android/photoremaster/EnhancerUtil;->isBlankOutput([B[B)Z
++
++    move-result v3
++
++    if-eqz v3, :done
++
++    const/4 v0, 0x0
++
++    invoke-interface/range {p8 .. p8}, Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;->isRequestCancelled()Z
++
++    move-result v3
++
++    if-nez v3, :done
++
++    const-string v3, "EnhancerUtil"
++
++    if-nez v4, :give_up
++
++    const-string v4, "runEnhancerForParallel: blank enhancer output, running it again"
++
++    invoke-static {v3, v4}, Lcom/samsung/android/photoremaster/util/LogUtil;->w(Ljava/lang/String;Ljava/lang/String;)V
++
++    # init needs a moment to bring a crashed SNAP service back
++    const-wide/16 v3, 0x7d0
++
++    invoke-static {v3, v4}, Landroid/os/SystemClock;->sleep(J)V
++
++    invoke-interface/range {p8 .. p8}, Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;->isRequestCancelled()Z
++
++    move-result v3
++
++    if-nez v3, :done
++
++    const/4 v4, 0x1
++
++    goto :again
++
++    :give_up
++    const-string v4, "runEnhancerForParallel - X: enhancer output is blank twice"
++
++    invoke-static {v3, v4}, Lcom/samsung/android/photoremaster/util/LogUtil;->e(Ljava/lang/String;Ljava/lang/String;)V
++
++    sget-object v4, Lcom/samsung/android/photoremaster/EnhanceTypeSingle;->DENOISE:Lcom/samsung/android/photoremaster/EnhanceTypeSingle;
++
++    if-ne p0, v4, :done
++
++    array-length v2, v2
++
++    array-length v4, v1
++
++    if-ne v2, v4, :done
++
++    const-string v4, "runEnhancerForParallel: continuing without Denoise"
++
++    invoke-static {v3, v4}, Lcom/samsung/android/photoremaster/util/LogUtil;->w(Ljava/lang/String;Ljava/lang/String;)V
++
++    invoke-virtual {v1}, [B->clone()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, [B
++
++    new-instance v2, Lcom/samsung/android/photoremaster/sdk/ip/PrSize;
++
++    invoke-direct {v2, p5, p6}, Lcom/samsung/android/photoremaster/sdk/ip/PrSize;-><init>(II)V
++
++    new-instance v0, Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++
++    const/4 v3, 0x1
++
++    invoke-direct {v0, v3, v2, v1}, Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;-><init>(ZLcom/samsung/android/photoremaster/sdk/ip/PrSize;[B)V
++
++    :done
++    return-object v0
++.end method
++
++.method private static isBlankOutput([B[B)Z
++    .locals 4
++
++    # true when every byte of the output (p1) is 0 although the input (p0) is not a black picture
++    const/4 v3, 0x0
++
++    if-eqz p1, :no
++
++    array-length v0, p1
++
++    const/4 v1, 0x0
++
++    :out
++    if-ge v1, v0, :check_input
++
++    aget-byte v2, p1, v1
++
++    if-nez v2, :no
++
++    add-int/lit8 v1, v1, 0x1
++
++    goto :out
++
++    :check_input
++    array-length v0, p0
++
++    const/4 v1, 0x0
++
++    :in
++    if-ge v1, v0, :no
++
++    aget-byte v2, p0, v1
++
++    and-int/lit16 v2, v2, 0xff
++
++    const/16 p1, 0x20
++
++    if-ge v2, p1, :yes
++
++    add-int/lit8 v1, v1, 0x1
++
++    goto :in
++
++    :yes
++    const/4 v3, 0x1
++
++    :no
++    return v3
++.end method
++
++.method private static runEnhancerOnce(Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/PrBuffer;IILjava/lang/String;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
+     .locals 20
+ 
+     move-object/from16 v0, p0
+@@ -2771,6 +2921,68 @@
+ .end method
+ 
+ .method public static runEnhancerSeries(Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++    .locals 10
++
++    # As in runEnhancerForParallel: one more try after a failed step (SNAP service restarting). Every run moves
++    # the enhanced buffer of the context to its input first, so put the buffers and sizes back before the second one.
++    iget-object v4, p0, Lcom/samsung/android/photoremaster/PrContext;->inputBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    iget v5, p0, Lcom/samsung/android/photoremaster/PrContext;->srcWidth:I
++
++    iget v6, p0, Lcom/samsung/android/photoremaster/PrContext;->srcHeight:I
++
++    iget-object v7, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    iget v8, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedWidth:I
++
++    iget v9, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedHeight:I
++
++    invoke-static {p0, p1, p2, p3, p4}, Lcom/samsung/android/photoremaster/EnhancerUtil;->runEnhancerSeriesOnce(Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++
++    move-result-object v0
++
++    if-nez v0, :done
++
++    const-wide/16 v1, 0x7d0
++
++    invoke-static {v1, v2}, Landroid/os/SystemClock;->sleep(J)V
++
++    if-eqz p4, :again
++
++    invoke-interface {p4}, Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;->isRequestCancelled()Z
++
++    move-result v1
++
++    if-nez v1, :done
++
++    :again
++    iput-object v4, p0, Lcom/samsung/android/photoremaster/PrContext;->inputBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    iput v5, p0, Lcom/samsung/android/photoremaster/PrContext;->srcWidth:I
++
++    iput v6, p0, Lcom/samsung/android/photoremaster/PrContext;->srcHeight:I
++
++    iput-object v7, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    iput v8, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedWidth:I
++
++    iput v9, p0, Lcom/samsung/android/photoremaster/PrContext;->enhancedHeight:I
++
++    const-string v1, "EnhancerUtil"
++
++    const-string v2, "runEnhancerSeries: failed, running it again"
++
++    invoke-static {v1, v2}, Lcom/samsung/android/photoremaster/util/LogUtil;->w(Ljava/lang/String;Ljava/lang/String;)V
++
++    invoke-static {p0, p1, p2, p3, p4}, Lcom/samsung/android/photoremaster/EnhancerUtil;->runEnhancerSeriesOnce(Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
++
++    move-result-object v0
++
++    :done
++    return-object v0
++.end method
++
++.method private static runEnhancerSeriesOnce(Lcom/samsung/android/photoremaster/PrContext;Landroid/content/Context;Lcom/samsung/android/photoremaster/IEnhanceType;Lcom/samsung/android/photoremaster/sdk/enhancer_v2/IEnhancer;Lcom/samsung/android/photoremaster/sdk/ip/IRequestCancelledChecker;)Lcom/samsung/android/photoremaster/sdk/enhancer/EnhanceResult;
+     .locals 23
+ 
+     move-object/from16 v0, p0
+@@ -3038,6 +3250,31 @@
+     move-object/from16 v7, v17
+ 
+     :goto_1
++    iget-object v3, v0, Lcom/samsung/android/photoremaster/PrContext;->inputBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    invoke-virtual {v3}, Lcom/samsung/android/photoremaster/PrBuffer;->getByteArray()[B
++
++    move-result-object v3
++
++    iget-object v4, v0, Lcom/samsung/android/photoremaster/PrContext;->enhancedBgrPrBuffer:Lcom/samsung/android/photoremaster/PrBuffer;
++
++    invoke-virtual {v4}, Lcom/samsung/android/photoremaster/PrBuffer;->getByteArray()[B
++
++    move-result-object v4
++
++    invoke-static {v3, v4}, Lcom/samsung/android/photoremaster/EnhancerUtil;->isBlankOutput([B[B)Z
++
++    move-result v3
++
++    if-eqz v3, :enhancer_output_ok
++
++    const-string v3, "runEnhancerSeries - X: enhancer output is blank"
++
++    invoke-static {v11, v3}, Lcom/samsung/android/photoremaster/util/LogUtil;->e(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-object v20
++
++    :enhancer_output_ok
+     invoke-virtual {v7}, Lcom/samsung/android/photoremaster/sdk/ip/PrSize;->getWidth()I
+ 
+     move-result v3

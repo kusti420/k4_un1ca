@@ -21,14 +21,14 @@
 # AODService is Samsung-signed and Store-updated, so it is not modified (same rule as patches/aod_brightness).
 #
 # Fix: framework.jar ContentResolver.call(String, String, String, Bundle) first asks
-# com.k4.lockscreen.K4LockSnapshot.handles(authority) - true only for LockStar's authority inside the
-# com.android.systemui process - and then lets K4LockSnapshot.call() answer: unlocked = real call + the answer to the
+# com.samsung.android.lock.snapshot.LockSnapshot.handles(authority) - true only for LockStar's authority inside the
+# com.android.systemui process - and then lets LockSnapshot.call() answer: unlocked = real call + the answer to the
 # read-only "get" requests (item, items, lock_data_bundle, all_item_keys) is stored in SystemUI's device-protected
 # storage; locked = the stored answer for the identical request, or the stock call when there is none.
-# The helper source is src/com/k4/lockscreen/K4LockSnapshot.java (src/build.sh regenerates smali/); it goes into the
+# The helper source is src/com/samsung/android/lock/snapshot/LockSnapshot.java (src/build.sh regenerates smali/); it goes into the
 # last framework.jar dex (classes6 is close to the 65536 method reference limit).
 FRAMEWORK="system/framework/framework.jar"
-HELPERS="$SRC_DIR/target/a52sxq/patches/lockstar_bfu_clock/smali/com/k4/lockscreen"
+HELPERS="$SRC_DIR/target/a52sxq/patches/lockstar_bfu_clock/smali/com/samsung/android/lock/snapshot"
 
 LOG "- Lock screen: keep the LockStar clock layout for the time before the first unlock"
 
@@ -38,15 +38,15 @@ python3 - "$APKTOOL_DIR/system/framework/framework.jar" "$HELPERS" << 'PYEOF' ||
 import glob, os, re, shutil, sys
 fw, helper_dir = sys.argv[1:3]
 MARK = "# k4 lockstar_bfu_clock"
-CLS = "Lcom/k4/lockscreen/K4LockSnapshot;"
+CLS = "Lcom/samsung/android/lock/snapshot/LockSnapshot;"
 HANDLES = CLS + "->handles(Ljava/lang/String;)Z"
 CALL = CLS + "->call(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;"
 
 # helper smali: must offer exactly the two entry points the hook calls
 helpers = sorted(glob.glob(os.path.join(helper_dir, "*.smali")))
 names = [os.path.basename(h) for h in helpers]
-assert "K4LockSnapshot.smali" in names, "smali/com/k4/lockscreen/K4LockSnapshot.smali is missing"
-main = open(os.path.join(helper_dir, "K4LockSnapshot.smali")).read()
+assert "LockSnapshot.smali" in names, "smali/com/samsung/android/lock/snapshot/LockSnapshot.smali is missing"
+main = open(os.path.join(helper_dir, "LockSnapshot.smali")).read()
 assert re.search(r"^\.class public final " + re.escape(CLS) + r"$", main, re.M)
 assert ".method public static blacklist handles(Ljava/lang/String;)Z" in main
 assert ".method public static blacklist call(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;" in main
@@ -80,11 +80,11 @@ else:
     hook = ("    " + MARK + "\n"
             "    invoke-static {p1}, " + HANDLES + "\n\n"
             "    move-result v0\n\n"
-            "    if-eqz v0, :k4_lock_snapshot_skip\n\n"
+            "    if-eqz v0, :sec_ext_lock_snapshot_skip\n\n"
             "    invoke-static {p0, p1, p2, p3, p4}, " + CALL + "\n\n"
             "    move-result-object v0\n\n"
             "    return-object v0\n\n"
-            "    :k4_lock_snapshot_skip\n")
+            "    :sec_ext_lock_snapshot_skip\n")
     body = body.replace(anchor, head + hook + anchor[len(head):], 1)
     s = s[:m[0].start()] + body + s[m[0].end():]
     open(path, "w").write(s)
@@ -94,13 +94,13 @@ else:
 dirs = [d for d in glob.glob(fw + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))]
 assert dirs, "no smali_classesN in framework.jar"
 last = max(dirs, key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
-dst = os.path.join(last, "com", "k4", "lockscreen")
-for old in glob.glob(fw + "/smali*/com/k4/lockscreen/K4LockSnapshot*.smali"):
+dst = os.path.join(last, "com", "samsung", "android", "lock", "snapshot")
+for old in glob.glob(fw + "/smali*/com/samsung/android/lock/snapshot/LockSnapshot*.smali"):
     os.remove(old)
 os.makedirs(dst, exist_ok=True)
 for h in helpers:
     shutil.copyfile(h, os.path.join(dst, os.path.basename(h)))
-print("  - %d K4LockSnapshot smali files -> %s" % (len(helpers), os.path.relpath(dst, fw)))
+print("  - %d LockSnapshot smali files -> %s" % (len(helpers), os.path.relpath(dst, fw)))
 PYEOF
 
 unset FRAMEWORK HELPERS

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="k4_reset_title">Which recovery is installed?</string>
+    <string name="k4_reset_unknown">I’m not sure</string>
+    <string name="k4_reset_stop">Reset stopped. Check your recovery and read the instructions above.</string>
+    <string name="k4_reset_help">Settings can only reset this phone with Samsung or K4 recovery. If unsure, cancel. Back up files off the phone and check your Google account password. To permanently erase apps, settings and internal files, open your recovery manually.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → type yes and confirm. Swipe to Factory Reset keeps internal files.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → type yes and confirm. Restart into OrangeFox.</string>
+</resources>

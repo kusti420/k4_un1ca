@@ -1,7 +1,7 @@
 # See module.prop. One call site in PackageInstallerService.restoreAndApplyStagedSessionIfNeeded() is wrapped; the helper
 # class is copied next to it. Anchored, aborts on mismatch, skipped when already applied.
 DECODE_APK "system" "system/framework/services.jar"
-python3 - "$APKTOOL_DIR/system/framework/services.jar" "$SRC_DIR/target/$TARGET_CODENAME/patches/staged_updates_keep/K4StagedSessionPolicy.smali" << 'PYEOF' || ABORT "Failed to keep staged sessions across ROM-only updates"
+python3 - "$APKTOOL_DIR/system/framework/services.jar" "$SRC_DIR/target/$TARGET_CODENAME/patches/staged_updates_keep/SecStagedSessionPolicy.smali" << 'PYEOF' || ABORT "Failed to keep staged sessions across ROM-only updates"
 import glob, os, shutil, sys
 J, HELPER = sys.argv[1], sys.argv[2]
 f = glob.glob(J + "/smali*/com/android/server/pm/PackageInstallerService.smali")
@@ -12,7 +12,7 @@ sig = ".method public final restoreAndApplyStagedSessionIfNeeded()V\n"
 assert s.count(sig) == 1, sig
 a = s.index(sig); b = s.index(".end method", a)
 body = s[a:b]
-CALL = "Lcom/android/server/pm/K4StagedSessionPolicy;->failStagedOnUpgrade(Z)Z"
+CALL = "Lcom/android/server/pm/SecStagedSessionPolicy;->failStagedOnUpgrade(Z)Z"
 if CALL in body:
     print("  - staged session restore: already patched")
 else:
@@ -26,6 +26,6 @@ else:
     s = s[:a] + body.replace(old, new) + s[b:]
     open(f, "w").write(s)
     print("  - staged session restore: fails sessions only when ro.build.fingerprint changed")
-dst = os.path.join(os.path.dirname(f), "K4StagedSessionPolicy.smali")
+dst = os.path.join(os.path.dirname(f), "SecStagedSessionPolicy.smali")
 shutil.copyfile(HELPER, dst)
 PYEOF

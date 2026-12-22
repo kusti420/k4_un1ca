@@ -1,0 +1,788 @@
+#!/system/bin/sh
+# Wi-Fi data-path watchdog (target/a52sxq/patches/wifi_watchdog, see module.prop).
+#
+# The WLAN firmware can be left in power save toward the AP (see wifi_runtime_pm): the link stays "connected", beacons
+# and scans arrive, but no data frame does. Android never recovers on its own: the gateway was never NUD_REACHABLE in
+# that IpClient session, and NetworkStack (Android 16+) unconditionally ignores NUD failures of never-reachable
+# neighbours, so no "lost provisioning", no reconnect, and the network keeps looking validated. Samsung's own monitor
+# (WifiConnectivityMonitor) is disabled on this port.
+#
+# Every 10 s while wlan0 has a default route in any routing table (`ip route show table all`: so also under a VPN, whose
+# tun0 holds the main default - the Wi-Fi uplink underneath still matters - but not while Wi-Fi is off, not connected,
+# or still in DHCP; a restart can briefly drop a VPN; defer while sharing Wi-Fi):
+#   dead = the gateway's neighbour entry is FAILED/INCOMPLETE/missing AND tx packets grew AND rx packets did not.
+# Two dead samples in a row (20 s; the first 30 s after the route appears are ignored) -> un-wedge:
+#   1. ask Android to revalidate the affected Wi-Fi network and restart Wi-Fi
+#      (svc wifi disable/enable: a new association; on PHONE_A_SERIAL the dead ones were the 2.4 GHz BSS of a dual-band
+#      router and the restart usually lands on the healthy 5 GHz BSS; it also clears the framework's 10-minute
+#      "repeated NUD failures" lockout of the network)
+#   2. if still dead 20 s later: one more restart
+#   3. if still dead: give up for 10 minutes (log), then start over.
+# Opt-out: setprop persist.sys.wifi_dp_watchdog 0 (adb shell). Status: sys.wifi_dp_watchdog, kernel log "wifi_dp_watchdog:".
+# Cost: the loop never holds a wake lock (sleep is a plain timer, it does not wake the SoC from suspend). While Wi-Fi is
+# not the default route (off, cellular, hotspot only) it only looks once a minute; the status property is written on a
+# change only (a setprop every tick woke every property waiter in the system for nothing). A tick is a handful of
+# execs, ~150 ms of CPU on this kernel: the old 5 s tick with 8 execs was 2.9 % of a core around the clock while
+# Wi-Fi was up (9.3.108). The tick is 10 s now (two 10 s samples = the same 20 s), the uptime is read with a shell
+# builtin, and the gateway's neighbour state (ip + shell) is only looked up when it can change the verdict: tx grew
+# without rx, or the last verdict was not "ok". Measured side by side over 120 s: 1.1 % of a core instead of 2.9 %.
+# Runs as root in the shell domain (like init's console service): needs ip/netlink, /proc/net, binder to cmd.
+
+P=persist.sys.wifi_dp_watchdog
+# Migration runs before either service. Cache the retired value only as
+# a fallback when the live switch is unset. Retry unsuccessful reads.
+legacy_watch=
+read_legacy_watch() {
+    [ -z "$legacy_watch" ] || return 0
+    retired=$(getprop 'persist.sys.k''4.wifiwatch') || return 1
+    legacy_watch=${retired:-1}
+}
+NEED=2        # consecutive dead samples
+TICK=10
+GRACE=30      # seconds after the wlan0 default route appears
+COOLDOWN=600  # seconds to stay quiet after both actions failed
+
+log() {
+    echo "wifi_dp_watchdog: $*" > /dev/kmsg 2> /dev/null
+}
+
+# The policy must remember an opt-out even if publishing it fails.
+# Only suppress a repeated property write after it succeeded.
+last_status=
+published_status=
+status() {
+    last_status=$1
+    [ "$published_status" = "$1" ] && return
+    if setprop sys.wifi_dp_watchdog "$1"; then
+        published_status=$1
+    else
+        published_status=
+    fi
+}
+
+# /proc/net/dev emits canonical decimal counters. Android mksh arithmetic
+# wraps at 32 bits, so compare lengths then digits without subtraction.
+counter_ge() {
+    [ "${#1}" -gt "${#2}" ] && return 0
+    [ "${#1}" -eq "${#2}" ] && ! [ "$1" \< "$2" ]
+}
+
+# Read both choices in one SettingsProvider request. Keep only the two
+# expected rows and require the command to finish successfully.
+radio_intent() {
+    { err=$(settings list global 2>&1 >&3) && [ -z "$err" ] && echo ':settings-ok:'; } 3>&1 |
+        awk '
+            /^wifi_on=/ { wifi++; w=$0 }
+            /^airplane_mode_on=/ { plane++; a=$0 }
+            /^:settings-ok:$/ { last=NR; ok++ }
+            END {
+                if (ok!=1 || last!=NR || wifi!=1 || plane!=1 ||
+                    w !~ /^wifi_on=[12]$/ || a !~ /^airplane_mode_on=[01]$/) exit 1
+                print substr(a,length(a)) ":" substr(w,length(w))
+            }'
+}
+
+shutdown_idle() {
+    shutdown="$(getprop sys.shutdown.requested)" && [ -z "$shutdown" ] &&
+        powerctl="$(getprop sys.powerctl)" && [ -z "$powerctl" ]
+}
+
+# Only an observed link veto is idle. A failed or ambiguous query is
+# unknown and never authorizes recovery or spends an attempt.
+hostapd_idle() {
+    link_veto=unknown
+    ap_service="$(getprop init.svc.hostapd)" || return 1
+    case "$ap_service" in
+        ""|stopped) return 0 ;;
+        running|starting|stopping|restarting) link_veto=idle ;;
+    esac
+    return 1
+}
+
+# The enforcing shell domain can stat the two sysfs nodes but cannot
+# open them. On that path require both Android association and kernel
+# flags. IFF_RUNNING alone also matches IF_OPER_UNKNOWN. Only ask on a
+# confirmed stall, never during the normal ten-second poll.
+# Buffer stdout until the command exits. Any diagnostic on stderr then
+# precedes the required first row, even when the command exits zero.
+query_radio() {
+    reply="$("$@")" || return 1
+    printf '%s\n' "$reply"
+}
+
+associated_station() {
+    association="$(query_radio cmd wifi status 2>&1)" || return 1
+    printf '%s\n' "$association" | awk '
+        /^Wifi is / { reports++ }
+        NR==1 && $0=="Wifi is enabled" { enabled=1 }
+        /^[[:space:]]*(DUMP (TIMEOUT|FAILED|TRUNCATED)|Permission Denial:|Error:|Exception)/ { failed=1 }
+        /^==== ClientModeManager instance:/ { managers++ }
+        /^==== ClientModeManager instance: ConcreteClientModeManager[{]id=[0-9]+ iface=wlan0 role=ROLE_CLIENT_PRIMARY[}] ====$/ { primary=NR }
+        /^Wifi is connected to [[:space:]]*[^[:space:]]/ { connected=NR }
+        /^WifiInfo: / {
+            infos++
+            if (primary && connected==primary+1 && NR==connected+1 &&
+                split($0, states, ", Supplicant state: ")==2 &&
+                states[2] ~ /^COMPLETED, Wi-Fi standard: (unknown|legacy|11n|11ac|11ax|11ad|11be|null), RSSI: -?[0-9]+, /) ok=1
+        }
+        END { exit !(!failed && enabled && reports==2 && managers==1 && infos==1 && ok) }'
+}
+
+# Avoid another process per query inside the one-second decision window.
+# Toybox prints a single flags row. Reject unexpected rows and diagnostics.
+interface_flags() (
+    details="$(ifconfig "$1" 2>&1)" || return 1
+    set -f
+    dev=$1
+    verdict=0
+    header=
+    flags=
+    IFS='
+'
+    for line in $details; do
+        if [ -z "$header" ]; then
+            # Toybox keeps the flags when the hardware address ioctl
+            # is denied. The shared ifreq then renders the type as UNSPEC.
+            case "$dev:$line" in
+                "wlan0:wlan0     Link encap:"*|"swlan0:swlan0    Link encap:"*) ;;
+                *) return 1 ;;
+            esac
+            case "${line#*encap:}" in "Ethernet "*|"UNSPEC "*) ;; *) return 1 ;; esac
+            header=1
+            continue
+        fi
+        case "$line" in
+            "          inet "*|"          inet6 "*|"          RX "*|"          TX "*|"          collisions:"*|"          Interrupt:"*) continue ;;
+        esac
+        [ -z "$flags" ] || return 1
+        case "$dev:$line" in
+            'wlan0:          UP BROADCAST RUNNING MULTICAST  MTU:'*|'swlan0:          BROADCAST MULTICAST  MTU:'*) ;;
+            'wlan0:          BROADCAST MULTICAST  MTU:'*|'wlan0:          UP BROADCAST MULTICAST  MTU:'*|\
+            'swlan0:          UP BROADCAST MULTICAST  MTU:'*|'swlan0:          UP BROADCAST RUNNING MULTICAST  MTU:'*) verdict=2 ;;
+            *) return 1 ;;
+        esac
+        mtu=${line#*MTU:}
+        metric=${mtu#*"  Metric:"}
+        mtu=${mtu%%"  Metric:"*}
+        case "$mtu" in ""|0*|*[!0-9]*) return 1 ;; esac
+        case "$metric" in ""|*[!0-9]*) return 1 ;; esac
+        [ "${line#*MTU:}" = "$mtu  Metric:$metric" ] || return 1
+        flags=1
+    done
+    [ "$flags" = 1 ] || return 1
+    return "$verdict"
+)
+
+station_evidence() {
+    link_veto=unknown
+    net=/sys/class/net
+    station_source=sysfs
+    [ -r "$net/wlan0/operstate" ] && return 0
+    [ -f "$net/wlan0/operstate" ] && [ -f "$net/swlan0/flags" ] &&
+        [ ! -r "$net/swlan0/flags" ] && associated_station || return 1
+    station_source=framework
+}
+
+station_up_ap_idle() {
+    link_veto=unknown
+    net=/sys/class/net
+    if [ "$station_source" = framework ]; then
+        interface_flags wlan0 && interface_flags swlan0 && return 0
+        [ "$?" = 2 ] && link_veto=idle
+        return 1
+    fi
+    # A default route can outlive a station disconnect. Dormant or
+    # unknown state cannot establish that the station is still usable.
+    [ -r "$net" ] && [ -x "$net" ] &&
+        IFS= read -r station_state 2>/dev/null < "$net/wlan0/operstate" || return 1
+    case "$station_state" in
+        up) ;;
+        down|lowerlayerdown|dormant|notpresent|testing) link_veto=idle; return 1 ;;
+        *) return 1 ;;
+    esac
+    # Some kernels create swlan0 only for tethering. A dangling
+    # sysfs link is ambiguous and must not count as absent.
+    if [ ! -e "$net/swlan0" ]; then
+        [ ! -L "$net/swlan0" ]
+        return
+    fi
+    # IFF_UP covers hotspot startup before DHCP. An existing interface
+    # must yield a complete hexadecimal flags word with that bit clear.
+    IFS= read -r ap_flags 2>/dev/null < "$net/swlan0/flags" || return 1
+    [ "${#ap_flags}" -le 10 ] || return 1
+    case "${ap_flags#0x}" in *[!0-9a-fA-F]*) return 1 ;; esac
+    case "$ap_flags" in
+        0x*[02468aAcCeE]) return 0 ;;
+        0x*[13579bBdDfF]) link_veto=idle ;;
+    esac
+    return 1
+}
+
+# With no argument, reevaluate targets the system default, which may
+# already be cellular. Only request revalidation of the stalled uplink.
+# A missing or ambiguous ID must not prevent local ARP recovery.
+wifi_netid() {
+    networks="$(dumpsys -t 1 connectivity networks 2>/dev/null)" || return 1
+    printf '%s\n' "$networks" | awk -v gateway="$gw" '
+        # Android can print a timeout after a valid route and exit zero.
+        /DUMP TIMEOUT( [(][0-9]+ms[)] EXPIRED)? [*][*][*][[:space:]]*$|^[[:space:]]*(Permission Denial:|DUMP TIMEOUT[[:space:]]*$)/ { incomplete=1 }
+        /^NetworkAgentInfo[{]network[{][1-9][0-9]*[}] +handle[{][0-9]+[}] +ni[{]WIFI CONNECTED / &&
+        / lp[{][{]InterfaceName: wlan0 / {
+            count++
+            if (/ factorySerialNumber=-?[0-9]+[}][[:space:]]*$/ &&
+                /Score[(]Policies : ([A-Z0-9_]+&)*IS_VALIDATED[ &]/ && index($0, "0.0.0.0/0 -> " gateway " wlan0 ")) {
+                split($1, parts, /[{}]/)
+                id = parts[3]
+            }
+        }
+        END {if (!incomplete && count == 1 && id > 0 && id <= 65535) print id}'
+}
+
+wlan_defaults() {
+    dump="$(ip -4 route show table all 2>/dev/null)" || return 1
+    set -f
+    fields=$IFS
+    IFS='
+'
+    for row in $dump; do
+        case "$row" in *wlan0*) ;; *) continue ;; esac
+        IFS=$fields
+        set -- $row
+        [ "$1" = default ] && [ "$2" = via ] && [ "$4" = dev ] && [ "$5" = wlan0 ] || continue
+        echo "$3" || return 1
+    done
+    return 0
+}
+
+still_stalled() {
+    # Confirm the target still exists and no alternate gateway looks usable.
+    routes="$(wlan_defaults)" || return 1
+    # Compare all gateways against one complete neighbor dump. Separate
+    # reads can combine failures even when one gateway is always reachable.
+    [ -n "$routes" ] || return 1
+    neighbors="$(ip -4 neigh show dev wlan0 2>/dev/null)" || return 1
+    present=0
+    for alt in $routes; do
+        if [ "$alt" = "$gw" ]; then present=1; fi
+        case "$(neighbor_state "$alt")" in
+            FAILED | INCOMPLETE | MISSING) ;;
+            *) return 1 ;;
+        esac
+    done
+    [ "$present" = 1 ] || return 1
+    # Traffic or an opt-out can arrive during the route and neighbour queries.
+    set -- $(counters)
+    [ "$#" -eq 2 ] && [ "$1" = "$rx" ] && counter_ge "$2" "$tx" || return 1
+    return 0
+}
+
+gw_ip() {
+    sample=
+    # Reject interrupted dumps before selecting a gateway. Keep the previous
+    # one whenever it remains listed, even if Android reordered the tables.
+    routes="$(ip -4 route show table all 2>/dev/null)" || return 1
+    # Packet polls run in the caller. Restore its splitting and globbing
+    # options even on a missing route or unreadable counters.
+    gw_saved_ifs=$IFS
+    gw_ifs_set=${IFS+x}
+    gw_flags=$-
+    set -f
+    gw_parse "$@"
+    case $gw_flags in *f*) ;; *) set +f ;; esac
+    if [ "$gw_ifs_set" = x ]; then IFS=$gw_saved_ifs; else unset IFS; fi
+    return 0
+}
+
+gw_parse() {
+    sample_mode=${1:-}
+    first=
+    space=' 	'
+    IFS='
+'
+    for row in $routes; do
+        case "$row" in *wlan0*) ;; *) continue ;; esac
+        IFS=$space
+        set -- $row
+        [ "$1" = default ] && [ "$2" = via ] && [ "$4" = dev ] && [ "$5" = wlan0 ] || continue
+        [ -n "$first" ] || first=$3
+        if [ "$3" = "$last_gw" ]; then first=$3; break; fi
+    done
+    IFS=$space
+    [ -n "$first" ] || return 0
+    if [ "$sample_mode" != packets ]; then echo "$first"; return 0; fi
+    sample=$first
+    # Android mksh can read procfs without starting cat. The host test shell
+    # uses a portable fallback. Keep packet counts as decimal strings.
+    if [ -n "$KSH_VERSION" ]; then
+        devs=$(< /proc/net/dev) 2>/dev/null || return 0
+    else
+        devs=$(cat /proc/net/dev 2>/dev/null) || return 0
+    fi
+    IFS='
+'
+    for row in $devs; do
+        case "$row" in *wlan0:*) ;; *) continue ;; esac
+        IFS=$space
+        set -- ${row%%:*}
+        [ "$#" = 1 ] && [ "$1" = wlan0 ] || continue
+        set -- ${row#*:}
+        sample="$first
+$2 ${10}"
+        break
+    done
+    IFS=$space
+    return 0
+}
+
+gw_state() {
+    # A failed dump cannot establish that the gateway is missing.
+    neighbors="$(ip -4 neigh show dev wlan0 2> /dev/null)" || { echo UNKNOWN; return; }
+    neighbor_state "$1"
+}
+
+neighbor_state() {
+    # Called by command substitution. Split complete rows first and
+    # disable pathname expansion while separating the fields of a match.
+    set -f
+    old_ifs=$IFS
+    IFS='
+'
+    for row in $neighbors; do
+        IFS=$old_ifs
+        set -- "$1" $row
+        [ "$1" = "$2" ] || continue
+        for state do :; done
+        echo "$state"
+        return
+    done
+    echo MISSING
+}
+
+counters() {
+    # All callers run in a subshell. Preserve full-width packet counts.
+    set -f
+    while IFS= read -r line; do
+        case "$line" in *wlan0:*) ;; *) continue ;; esac
+        set -- ${line%%:*}
+        [ "$#" = 1 ] && [ "$1" = wlan0 ] || continue
+        set -- ${line#*:}
+        [ "$#" -ge 10 ] || return 1
+        case "$2${10}" in *[!0-9]*) return 1 ;; esac
+        echo "$2 ${10}" || return 1
+        return 0
+    done 2>/dev/null < /proc/net/dev
+    return 1
+}
+
+# Only a successful read can distinguish the normal unset property
+# from a missed opt-out. Rebuild the observation window after an error.
+paused() {
+    if ! optout="$(getprop "$P")"; then
+        since=0
+        status idle
+        return 0
+    fi
+    if [ -z "$optout" ]; then
+        if ! read_legacy_watch; then
+            since=0
+            status unknown
+            return 0
+        fi
+        optout=$legacy_watch
+    fi
+    [ "$optout" = 0 ] || return 1
+    status off
+    return 0
+}
+
+probe_current() {
+    # Never carry a restart probe across a missed tick or an opt-out.
+    # Allow the normal 3 s restart and 15 s association wait.
+    [ "$(gw_ip)" = "$gw" ] || return 1
+    if paused; then return 1; fi
+    read -r checked _ < /proc/uptime &&
+        [ $((${checked%%.*} - now)) -lt $((3 + 15 + TICK)) ]
+}
+
+alive() {
+    # An unrelated RX packet and a cached neighbor cannot prove recovery.
+    probe_current || return 1
+    # The shell domain can read neighbors but cannot flush them.
+    r0="$(counters | cut -d ' ' -f 1)"
+    probe_current || return 1
+    ping -I wlan0 -c 2 -W 1 "$1" > /dev/null 2>&1
+    ping_result=$?
+    sleep 1
+    [ "$ping_result" = 0 ] || return 1
+    r1="$(counters | cut -d ' ' -f 1)"
+    # A missing baseline is not zero. Require a strict increase even
+    # across mksh's signed arithmetic boundary before clearing retries.
+    case "$r0" in ''|*[!0-9]*) return 1 ;; esac
+    case "$r1" in ''|*[!0-9]*) return 1 ;; esac
+    case "$(gw_state "$1")" in
+        REACHABLE | STALE | DELAY | PROBE)
+            [ "$r1" != "$r0" ] && counter_ge "$r1" "$r0" && probe_current && return 0 ;;
+    esac
+    return 1
+}
+
+dead=0
+since=0
+route_lost_at=0
+last_gw=
+prev_rx=0
+prev_tx=0
+actions=0
+last_poll=0
+quiet_until=0
+restart_gw=
+roam_credit_at=0
+status idle
+log "started"
+while true; do
+    sleep $TICK
+    read -r now _ < /proc/uptime
+    now=${now%%.*}
+    # Uptime includes suspend. A missed poll breaks packet continuity,
+    # even if we resume on a different network with the same gateway.
+    if [ $((now - last_poll)) -ge $((2 * TICK)) ]; then
+        dead=0; since=0; prev_rx=
+    fi
+    last_poll=$now
+    if paused; then
+        # Samples separated by a disabled interval are not consecutive.
+        # Keep the retry limit and cooldown across a toggle.
+        last_gw=; dead=0; since=0; route_lost_at=0
+        # Retry an unreadable setting on the next normal poll.
+        if [ "$last_status" = off ]; then sleep 50; fi
+        continue
+    fi
+    # A late opt-out can end before the next poll. Start fresh even then.
+    if [ "$last_status" = off ]; then
+        last_gw=; dead=0; since=0; route_lost_at=0
+        status idle
+    fi
+    gw_ip packets || {
+        # An interrupted dump proves neither a route nor a disconnection.
+        dead=0; since=0; route_lost_at=0
+        continue
+    }
+    set -- $sample
+    gw=${1:-}
+    if [ -z "$gw" ]; then
+        last_gw=; dead=0; since=0
+        # Our own restart drops this route. Keep its failure count until we have
+        # evidence of recovery, or Wi-Fi has actually been away for a full cooldown.
+        [ "$route_lost_at" -ne 0 ] || route_lost_at=$now
+        status idle
+        sleep 50      # no wlan0 default route: nothing to watch, look again in a minute
+        continue
+    fi
+    if [ "$route_lost_at" -ne 0 ]; then
+        [ $((now - route_lost_at)) -lt "$COOLDOWN" ] || actions=0
+        route_lost_at=0
+    fi
+    # A new default gateway may appear between polls without a route gap.
+    # Start a fresh observation window but retain the retry budget and cooldown.
+    if [ "$gw" != "$last_gw" ]; then
+        last_gw=$gw
+        dead=0
+        since=$now
+    fi
+    [ "$since" = 0 ] && since=$now
+    shift
+    # Missing counters break continuity. Wait for a new baseline.
+    if [ "$#" -ne 2 ]; then dead=0; prev_rx=; continue; fi
+    rx=$1; tx=$2
+    if [ -z "$prev_rx" ] || ! counter_ge "$rx" "$prev_rx" || ! counter_ge "$tx" "$prev_tx"; then
+        prev_rx=$rx; prev_tx=$tx; dead=0
+        continue
+    fi
+    drx=0; dtx=0
+    [ "$rx" = "$prev_rx" ] || drx=1
+    [ "$tx" = "$prev_tx" ] || dtx=1
+    prev_rx=$rx; prev_tx=$tx
+    if [ $((now - since)) -lt $GRACE ] || [ "$now" -lt "$quiet_until" ]; then
+        # A new gateway is intentionally exempt from the restart probe.
+        # Count traffic only after its first poll, on a confirmed reachable
+        # route. Limit this extra credit if associations keep flapping.
+        if [ "$actions" -gt 0 ] && [ -n "$restart_gw" ] && [ "$gw" != "$restart_gw" ] &&
+           [ "$now" -ge "$roam_credit_at" ] && [ "$now" -ge "$quiet_until" ] &&
+           [ "$now" -gt "$since" ] && [ "$drx" -gt 0 ] && [ "$dtx" -gt 0 ] &&
+           [ "$(gw_state "$gw")" = REACHABLE ] && [ "$(gw_ip)" = "$gw" ]; then
+            actions=0
+            roam_credit_at=$((now + COOLDOWN))
+            status ok
+        fi
+        dead=0
+        continue
+    fi
+    if [ "$dtx" -le 0 ] || [ "$drx" -gt 0 ]; then
+        # rx moving (or nothing sent): not dead whatever the neighbour state. Once the last verdict is "ok" with no
+        # action pending, the lookup below could only repeat it.
+        if [ "$last_status" = ok ] && [ "$actions" = 0 ]; then
+            dead=0
+            status ok
+            continue
+        fi
+    fi
+    st="$(gw_state "$gw")"
+    case "$st" in
+        FAILED | INCOMPLETE | MISSING)
+            if [ "$dtx" -gt 0 ] && [ "$drx" -le 0 ]; then dead=$((dead + 1)); else dead=0; fi ;;
+        REACHABLE | STALE | DELAY | PROBE | PERMANENT)
+            dead=0
+            # Only a confirmed neighbor can restore the passive retry budget.
+            if [ "$st" = REACHABLE ] && [ "$drx" -gt 0 ]; then actions=0; fi
+            status ok ;;
+        *) dead=0 ;;
+    esac
+    [ "$dead" -ge $NEED ] || continue
+
+    dead=0
+    still_stalled || continue
+    # Remember a brief opt-out here too, so the next poll restarts grace.
+    if paused; then
+        continue
+    fi
+    actions=$((actions + 1))
+    if [ "$actions" -le 2 ]; then
+        target="$(wifi_netid)" || target=
+        ap="$(settings get global airplane_mode_on 2> /dev/null)" || ap=
+        # The network lookup may have blocked while the owner disabled recovery.
+        if paused; then
+            actions=$((actions - 1))
+            continue
+        fi
+        # The route may outlive a user request to turn Wi-Fi off.
+        wifi="$(settings get global wifi_on 2>/dev/null)" || wifi=
+        # Airplane mode may have changed while querying the route or Wi-Fi.
+        # Avoid disabling an active override that we would then refuse to restore.
+        current_ap="$(settings get global airplane_mode_on 2>/dev/null)" || current_ap=
+        if [ -z "$current_ap" ] || [ "$current_ap" != "$ap" ]; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        case "$ap:$wifi" in
+            0:1|0:2|1:1|1:2) ;;
+            *) actions=$((actions - 1)); status idle; continue ;;
+        esac
+        # Recheck routes, neighbors and RX after blocking settings calls.
+        if ! still_stalled; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        if paused; then
+            actions=$((actions - 1))
+            continue
+        fi
+        if [ -n "$target" ] && station_evidence && station_up_ap_idle && hostapd_idle &&
+           shutdown_idle &&
+           read -r checked _ < /proc/uptime && [ $((${checked%%.*} - now)) -lt "$TICK" ]; then
+            cmd connectivity reevaluate "$target" > /dev/null 2>&1
+            if paused; then
+                actions=$((actions - 1))
+                continue
+            fi
+        fi
+        # Do not publish a restart while the hotspot or station vetoes it.
+        if ! station_evidence || ! station_up_ap_idle || ! hostapd_idle; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        log "gateway $gw $st, tx moving and no rx for $((NEED * TICK)) s: restarting Wi-Fi (try $actions)"
+        status "unwedge:wifi$actions"
+        # Publishing the recovery status may have blocked.
+        # Publication may have overlapped a manual Wi-Fi or airplane toggle.
+        final_wifi="$(settings get global wifi_on 2>/dev/null)" || final_wifi=
+        final_ap="$(settings get global airplane_mode_on 2>/dev/null)" || final_ap=
+        if [ "$final_wifi" != "$wifi" ] || [ "$final_ap" != "$ap" ]; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Avoid interrupting traffic that resumed while publishing.
+        if ! still_stalled; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Binder can block while the user changes radio settings. Do this
+        # before the intent reads and sample kernel flags again at the end.
+        if ! station_evidence; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        # A slow final route or neighbor lookup can overlap a user toggle.
+        # Check intent again, then reject resumed traffic or a missed poll
+        # while the settings service was busy. Do not spend a retry on either.
+        # Bound the entire decision. A slow Wi-Fi settings read can
+        # leave the preceding airplane-mode result stale before netlink.
+        read -r intent_at _ < /proc/uptime || intent_at=
+        final_ap="$(settings get global airplane_mode_on 2>/dev/null)" || final_ap=
+        final_wifi="$(settings get global wifi_on 2>/dev/null)" || final_wifi=
+        # Uptime has fixed-width hundredths. Compare seconds and fraction
+        # together as a decimal string to avoid mksh overflow and octal.
+        intent_sec=${intent_at%%.*}
+        intent_deadline="$((intent_sec + 1))${intent_at#"$intent_sec"}"
+        # The old default can disappear or be replaced without receiving
+        # any packets. Revalidate it along with RX before touching Wi-Fi.
+        if [ "$final_ap" != "$ap" ] || [ "$final_wifi" != "$wifi" ] || ! still_stalled; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # A manual off can precede route teardown even on a fast dump.
+        # Check again after netlink, then ensure the same set of defaults
+        # survived the Settings call. Keep both reads inside the deadline.
+        queued_wifi="$(settings get global wifi_on 2>/dev/null)" || queued_wifi=
+        if [ "$queued_wifi" != "$wifi" ] || ! queued_routes="$(wlan_defaults)" ||
+           [ "$queued_routes" != "$routes" ]; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # hostapd may start before swlan0 goes up. Keep this query
+        # inside the same deadline as the radio intent checks.
+        if ! hostapd_idle; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        if paused; then
+            actions=$((actions - 1))
+            continue
+        fi
+        # ShutdownThread announces shutdown before init handles powerctl.
+        # Either property lookup can overlap a user toggle.
+        if ! shutdown_idle; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Either route dump can outlive a radio toggle. If airplane mode
+        # changed, disable could strand a Wi-Fi override we would not restore.
+        # Avoid mixing a stale Wi-Fi choice with a newer airplane state.
+        if ! queued="$(radio_intent)" || [ "$queued" != "$ap:$wifi" ]; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Interface queries can block. Keep them inside the deadline,
+        # before rechecking user switches, RX and hostapd. Readable sysfs
+        # can still be checked directly at the very end.
+        if [ "$station_source" = framework ] && ! station_up_ap_idle; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        # Provider output may still be in transit when the user changes
+        # either switch. Recheck both, Wi-Fi last, under the same one-second
+        # deadline. No Settings read can lock out a later user action.
+        if ! queued_ap="$(settings get global airplane_mode_on 2>&1)" ||
+           [ "$queued_ap" != "$ap" ] ||
+           ! queued_wifi="$(settings get global wifi_on 2>&1)" ||
+           [ "$queued_wifi" != "$wifi" ]; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Shutdown can begin while Settings is queued. A persisted disable
+        # may survive reboot if init stops us before the matching enable.
+        if ! shutdown_idle; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # Settings may have blocked while recovery was turned off.
+        # Keep this read inside the deadline and recheck traffic and AP after it.
+        if paused; then
+            actions=$((actions - 1))
+            continue
+        fi
+        set -- $(counters)
+        if [ "$#" -ne 2 ] || [ "$1" != "$rx" ] || ! counter_ge "$2" "$tx"; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        if ! hostapd_idle; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        if [ "$station_source" = sysfs ] && ! station_up_ap_idle; then
+            actions=$((actions - 1))
+            status "$link_veto"
+            continue
+        fi
+        if [ -z "$intent_at" ] || ! read -r checked _ < /proc/uptime ||
+           [ $((${checked%%.*} - now)) -ge "$TICK" ] ||
+           counter_ge "$checked" "$intent_deadline"; then
+            actions=$((actions - 1))
+            status idle
+            continue
+        fi
+        # svc execs cmd. A failed command does not establish that we
+        # switched Wi-Fi off. Spend this attempt but never blindly enable.
+        restart_gw=
+        if ! svc wifi disable; then
+            log "Wi-Fi disable command failed"
+            status failed
+            since=0
+            continue
+        fi
+        sleep 3
+        # the user may have turned on airplane mode in those 3 s: do not switch Wi-Fi back on over that
+        # A transient Settings outage must not strand an otherwise healthy
+        # radio. Stop on the first valid reading, even if the mode changed.
+        for delay in 0 1 1; do
+            [ "$delay" = 0 ] || sleep "$delay"
+            after="$(settings get global airplane_mode_on 2>/dev/null)" || after=
+            case "$after" in 0|1) break ;; esac
+        done
+        if [ "$after" = "$ap" ]; then
+            if ! svc wifi enable; then
+                # One transient cmd failure must not strand the radio.
+                # Retry only in this same short restart window, while still
+                # off and in the original airplane mode. No delayed retries.
+                log "Wi-Fi enable command failed"
+                sleep 1
+                retry_wifi="$(settings get global wifi_on 2>/dev/null)" || retry_wifi=
+                retry_ap="$(settings get global airplane_mode_on 2>/dev/null)" || retry_ap=
+                if [ "$retry_wifi" != 0 ] || [ "$retry_ap" != "$ap" ] ||
+                   ! read -r checked _ < /proc/uptime || [ $((${checked%%.*} - now)) -ge "$TICK" ] ||
+                   ! svc wifi enable; then
+                    log "Wi-Fi restore retry skipped or failed"
+                    status failed
+                    since=0
+                    continue
+                fi
+            fi
+            restart_gw=$gw
+        else
+            log "airplane mode changed or unreadable during the restart: leaving Wi-Fi off"
+        fi
+        since=0
+        # Finish restoring Wi-Fi first, but skip further active probes on opt-out.
+        if paused; then continue; fi
+        sleep 15
+        if paused; then continue; fi
+        # A new association may have moved to a different gateway. Let
+        # normal polling evaluate it without probing the previous gateway.
+        if alive "$gw"; then
+            log "recovered by the Wi-Fi restart"
+            status "recovered:wifi"
+            actions=0
+        fi
+    else
+        log "still dead after both actions: giving up for $COOLDOWN s"
+        status "failed"
+        quiet_until=$((now + COOLDOWN))
+        actions=0
+    fi
+done

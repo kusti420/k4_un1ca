@@ -46,13 +46,14 @@ GET_IMAGE_SIZE()
 
         bc -l <<< "$BLOCKS * $BLOCK_SIZE"
     else
-        GET_DISK_USAGE "$FILE"
+        # Raw images need byte-exact lengths for partition alignment checks.
+        stat -c %s -- "$FILE"
     fi
 }
 
 # [
 DEPENDENCIES=(
-    "7z" "awk" "basename" "bc" "brotli" "cat" "clang" "cmake"
+    "7z" "awk" "basename" "bc" "brotli" "cat" "clang" "cmake" "cmp"
     "cp" "cpio" "curl" "cut" "cwebp" "dd" "dirname" "du" "ffmpeg"
     "file" "getfattr" "git" "grep" "head" "java" "ln"
     "lz4" "make" "md5sum" "mkdir" "mount" "mv" "perl" "protoc"

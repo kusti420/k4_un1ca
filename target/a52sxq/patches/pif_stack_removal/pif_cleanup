@@ -1,0 +1,213 @@
+#!/system/bin/sh
+# One-time removal of what the ROM's old Play Integrity stack (target/a52sxq/patches/pif_stack and its setup tool, removed
+# 2026-11-02) left in /data. See module.prop. Runs from pif_cleanup.rc after boot in KernelSU's domain; does nothing
+# when that stack never ran here (its state dir ST missing) or once it is done (the state dir is deleted last). The
+# old stack's names are split in two quoted parts, so this file holds none in clear text.
+#
+# Host tests: PIFC_ROOT (path prefix), PIFC_PROPFILE (properties in a file), PIFC_KSUD (ksud to run), PIFC_SETTINGS
+# (the `settings` command), PIFC_KMSG (kernel log file). test/run.sh.
+
+R="${PIFC_ROOT:-}"
+ADB="$R/data/adb"
+ST="$ADB/.k""4_gmscompat"
+KSUD="${PIFC_KSUD:-$ADB/ksud}"
+SETTINGS="${PIFC_SETTINGS:-settings}"
+IDS="zygisksu teesim playintegrityfix"
+# sha256 of the files pif_stack seeded (seed/pif.prop, seed/teesim_config.json, seed/teesim_overrides.json) and of
+# every keybox.xml a release shipped (seed/keybox.history)
+SHA_PIF_PROP=55eff3acbd9bff2bfbf79b8828e826aeafcaf5572dbc8d74dbe88c021ed4e0db
+SHA_TEESIM_CONFIG=06ffc1d3ecbeede95b0d92667c83149e242d97252a23bc934b08824cd26e01bf
+SHA_TEESIM_OVERRIDES=eb6648ac44c9cda391f74a342322b3e14612fbdc67d7cc89743920ed3333dcdc
+SHA_SHIPPED_KEYBOXES="182ae9c288a61ce8e78223e3a71dc5b2d8098b9f3887a5f9ab9bb55d17a028ab"
+
+log() {
+    echo "pif_cleanup: $*" 2> /dev/null > "${PIFC_KMSG:-/dev/kmsg}"
+}
+
+sp() {
+    if [ -n "$PIFC_PROPFILE" ]; then
+        echo "$1=$2" >> "$PIFC_PROPFILE"
+    else
+        setprop "$1" "$2"
+    fi
+}
+
+sha_of() {
+    sha256sum "$1" 2> /dev/null | cut -d ' ' -f 1
+}
+
+# A staged install belongs to its installer, even at the old versionCode.
+# Treat incomplete entries and links as occupied too.
+staged() {
+    [ -e "$ADB/modules_update/$1" ] || [ -L "$ADB/modules_update/$1" ]
+}
+
+# Remember a staged replacement across a failed operation. On the next
+# boot it can already be active, with the same id, version and timestamps.
+replaced() {
+    case "$1" in teesim|playintegrityfix) ;; *) return 0 ;; esac
+    [ -e "$ST/$1.replaced" ] && return 0
+    staged "$1" || return 1
+    # If out of inodes, retire just our stale receipt in the same directory.
+    mkdir "$ST/$1.replaced" 2>/dev/null ||
+        mv "$ST/$1.ours" "$ST/$1.replaced" 2>/dev/null ||
+        log "$1: could not record staged replacement"
+    return 0
+}
+
+active() {
+    [ -d "$ADB/modules/$1" ] && [ ! -e "$ADB/modules/$1/remove" ] && [ ! -e "$ADB/modules/$1/disable" ]
+}
+
+# module $1 is the one the old stack installed, unchanged since (same versionCode, no update staged by the user)
+ours() {
+    replaced "$1" && return 1
+    [ -f "$ST/$1.ours" ] && [ ! -L "$ST/$1.ours" ] || return 1
+    v="$(cat "$ST/$1.ours")" || return 1
+    case "$v" in ""|*[!0-9]*) return 1 ;; esac
+    prop="$ADB/modules/$1/module.prop"
+    [ ! -L "$ADB/modules/$1" ] && [ -f "$prop" ] && [ ! -L "$prop" ] || return 1
+    # The old installer wrote its receipt after installing module.prop.
+    [ "$prop" -nt "$ST/$1.ours" ] && return 1
+    [ "$(sed -n 's/^id=//p' "$prop")" = "$1" ] &&
+        [ "$(sed -n 's/^versionCode=//p' "$prop")" = "$v" ]
+}
+
+# an active module other than $GOING still loads a Zygisk library (LSPosed, the user's own PIF, ...)
+zygisk_needed() {
+    for z in "$ADB"/modules/*/zygisk; do
+        [ -d "$z" ] || continue
+        m="${z%/zygisk}"
+        m="${m##*/}"
+        case " $GOING " in *" $m "*) continue ;; esac
+        active "$m" && return 0
+    done
+    return 1
+}
+
+# delete $1 when it is byte-identical to one of the hashes in $2 and module $3 is no longer there for the user
+drop_seed() {
+    [ -f "$1" ] || return 0
+    replaced "$3" && return 0
+    [ ! -e "$ADB/modules/$3" ] && [ ! -L "$ADB/modules/$3" ] || return 0
+    h="$(sha_of "$1")"
+    case " $2 " in *" $h "*) rm -f "$1" && log "deleted $1 (shipped by the ROM)" ;; esac
+}
+
+[ -d "$ST" ] || { sp sys.pif_cleanup none; exit 0; }
+[ -x "$KSUD" ] || { sp sys.pif_cleanup noksud; exit 0; }
+# Two phases. Boot 1 uninstalls (ksud only marks the modules; they keep running until the next boot, and a live
+# TEESimulator rewrites its files) and records them in $ST/phase2. Boot 2, once their directories are gone, removes
+# the files they left. Settings / props are cleared in boot 1 already (nothing running reads them any more).
+if [ -f "$ST/phase2" ]; then
+    pending="$(cat "$ST/phase2")" || { sp sys.pif_cleanup retry; exit 0; }
+    GOING=""
+    for id in $pending; do
+        replaced "$id" && continue
+        # A promoted replacement has no pending removal marker.
+        if [ -d "$ADB/modules/$id" ] && [ ! -e "$ADB/modules/$id/remove" ]; then
+            continue
+        fi
+        GOING="$GOING $id"
+        if [ -d "$ADB/modules/$id" ]; then
+            sp sys.pif_cleanup "pending: $id still installed, next boot"
+            log "$id still installed (removed at the next boot), file cleanup waits"
+            exit 0
+        fi
+    done
+    log "modules gone, removing their files"
+    fail=0
+else
+log "removing the old ROM Play Integrity stack"
+
+# Zygisk Next is a generic Zygisk provider, not Play Integrity by itself: it stays, so a PIF (or any Zygisk module) the
+# user installs afterwards works. 9.3.98-9.3.100 removed it when nothing else used Zygisk at that moment, and users who
+# then installed their own PIF got a module that silently did nothing.
+[ -d "$ADB/modules/zygisksu" ] && log "zygisksu kept (Zygisk provider for the user's own modules)"
+
+fail=0
+GOING=""
+for id in teesim playintegrityfix; do
+    # Another installer may have run while the preceding operation waited.
+    ours "$id" || continue
+    GOING="$GOING $id"
+    [ -e "$ADB/modules/$id/remove" ] && continue
+    if "$KSUD" module uninstall "$id" > /dev/null 2>&1; then
+        log "$id: uninstalled (gone from the next boot)"
+    else
+        log "$id: ksud module uninstall failed, trying again next boot"
+        fail=1
+    fi
+done
+for id in $IDS; do
+    case " $GOING " in *" $id "*) ;; *) [ -d "$ADB/modules/$id" ] && log "$id: kept (installed or updated by the user)" ;; esac
+done
+
+# Since 9.3.101 persist.sys.gms_certprops is the switch of the framework PlayIntegrityHooks again (unset = OFF since 9.3.104:
+# owner: users bring their own Play Integrity setup). On a phone coming from the module-stack builds it was that stack's
+# switch, so it is reset to the default once. The imported-keybox feature was removed in 9.3.125 (its private key was
+# app-readable in Settings.Secure); first_boot_defaults wipes sec_ext_keybox_data and prop_migration drops the switch
+# prop. Only the teesim/keybox.xml below (a different, root-only file) is the user's own and is left untouched here.
+# The default is written as "false" (what the Settings switch writes for off), never "": an empty value may not replace
+# the stored one in /data/property, so the old stack's value could come back after a restart.
+[ -n "$PIFC_PROPFILE" ] || [ -n "$(getprop persist.sys.gms_certprops)" ] && sp persist.sys.gms_certprops false
+
+if [ "$fail" != 0 ]; then
+    # Recheck both ids after the last blocking call, before retrying.
+    for id in teesim playintegrityfix; do replaced "$id"; done
+    sp sys.pif_cleanup retry
+    exit 0
+fi
+if true; then
+    still=""
+    for id in $GOING; do [ -d "$ADB/modules/$id" ] && still="$still $id"; done
+    if [ -n "$still" ]; then
+        echo $GOING > "$ST/phase2"
+        sp sys.pif_cleanup "pending:$(echo $GOING | tr ' ' ',')"
+        log "uninstall marked for:$still; their files are removed after the next boot"
+        exit 0
+    fi
+fi
+fi
+
+drop_seed "$ADB/pif.prop" "$SHA_PIF_PROP" playintegrityfix
+# A linked data directory is not ours. Leave it alone rather than following
+# it or repeatedly running the migration on every subsequent boot.
+if replaced teesim || [ -e "$ADB/modules/teesim" ] || [ -L "$ADB/modules/teesim" ]; then
+    log "leaving data in place for installed or staged module"
+elif [ -L "$ADB/teesim" ]; then
+    log "skipping linked data directory"
+else
+    drop_seed "$ADB/teesim/config.json" "$SHA_TEESIM_CONFIG" teesim
+    drop_seed "$ADB/teesim/overrides.json" "$SHA_TEESIM_OVERRIDES" teesim
+    drop_seed "$ADB/teesim/keybox.xml" "$SHA_SHIPPED_KEYBOXES" teesim
+    # Only the matching seeds above are known to be ours. Retire remaining files
+    # outside module and data paths. A private directory per attempt avoids replacing
+    # a previous backup, including after an interrupted move on the same filesystem.
+    case " $GOING " in *" teesim "*)
+        saved=""
+        for f in "$ADB"/teesim/* "$ADB"/teesim/.[!.]* "$ADB"/teesim/..?*; do
+            [ -e "$f" ] || [ -L "$f" ] || continue
+            [ "$f" = "$ADB/teesim/keybox.xml" ] && continue
+            if [ -z "$saved" ]; then
+                saved="$(mktemp -d "$ADB/.retired-data.XXXXXX")" || { fail=1; break; }
+                log "saving unrecognized files in $saved"
+            fi
+            if ! mv "$f" "$saved/" || [ -e "$f" ] || [ -L "$f" ] ||
+                { [ ! -e "$saved/${f##*/}" ] && [ ! -L "$saved/${f##*/}" ]; }; then
+                fail=1
+                break
+            fi
+        done
+        [ "$fail" = 0 ] || log "could not retire all files, retrying next boot" ;;
+    esac
+    rmdir "$ADB/teesim" 2> /dev/null
+fi
+
+if [ "$fail" = 0 ]; then
+    rm -rf "$ST" "$ST.log"
+    sp sys.pif_cleanup "done${GOING:+:}$(echo $GOING | tr ' ' ',')"
+    log "done"
+else
+    sp sys.pif_cleanup retry
+fi

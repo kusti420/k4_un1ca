@@ -1,0 +1,4 @@
+id=a52sxq_advanced_diagnostics
+name=K4 Advanced diagnostics
+author=kusti420
+description=Opt-in status icon assertions, bounded SystemUI history and local ZIP sharing in K4 System settings. Applied by post_mods after the settings screen and status bar are present.

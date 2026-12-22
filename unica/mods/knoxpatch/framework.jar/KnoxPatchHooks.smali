@@ -1,4 +1,4 @@
-.class public final Lio/mesalabs/unica/KnoxPatchHooks;
+.class public final Lcom/samsung/android/core/compat/KnoxPatchHooks;
 .super Ljava/lang/Object;
 .source "KnoxPatchHooks.java"
 
@@ -39,45 +39,45 @@
 
     if-eqz v0, :cond_0
 
-    sput-object v0, Lio/mesalabs/unica/KnoxPatchHooks;->sPackageName:Ljava/lang/String;
+    sput-object v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sPackageName:Ljava/lang/String;
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object v1
 
-    if-eqz v1, :unica_system_app
+    if-eqz v1, :sec_ext_system_app
 
     iget v1, v1, Landroid/content/pm/ApplicationInfo;->flags:I
 
     and-int/lit8 v1, v1, 0x1
 
-    if-nez v1, :unica_system_app
+    if-nez v1, :sec_ext_system_app
 
     const/4 v1, 0x1
 
-    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sUserApp:Z
+    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sUserApp:Z
 
-    :unica_system_app
+    :sec_ext_system_app
 
-    invoke-static {v0}, Lio/mesalabs/unica/KnoxPatchHooks;->isPropertySpoofPackage(Ljava/lang/String;)Z
-
-    move-result v1
-
-    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBootState:Z
-
-    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBuildType:Z
-
-    invoke-static {v0}, Lio/mesalabs/unica/KnoxPatchHooks;->isSakDisablePackage(Ljava/lang/String;)Z
+    invoke-static {v0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->isPropertySpoofPackage(Ljava/lang/String;)Z
 
     move-result v1
 
-    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sDisableSak:Z
+    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBootState:Z
 
-    invoke-static {v0}, Lio/mesalabs/unica/KnoxPatchHooks;->isRootDetectionPackage(Ljava/lang/String;)Z
+    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBuildType:Z
+
+    invoke-static {v0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->isSakDisablePackage(Ljava/lang/String;)Z
 
     move-result v1
 
-    sput-boolean v1, Lio/mesalabs/unica/KnoxPatchHooks;->sHideRoot:Z
+    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sDisableSak:Z
+
+    invoke-static {v0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->isRootDetectionPackage(Ljava/lang/String;)Z
+
+    move-result v1
+
+    sput-boolean v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sHideRoot:Z
 
     const-string v1, "com.sec.android.app.shealth"
 
@@ -85,7 +85,7 @@
 
     move-result v0
 
-    sput-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sDisableKnoxSdk:Z
+    sput-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sDisableKnoxSdk:Z
 
     :cond_0
     return-void
@@ -241,11 +241,11 @@
 .method public static blacklist onPackageNameQuery(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sHideRoot:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sHideRoot:Z
 
     if-eqz v0, :cond_0
 
-    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->isRootPackage(Ljava/lang/String;)Z
+    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->isRootPackage(Ljava/lang/String;)Z
 
     move-result v0
 
@@ -268,7 +268,7 @@
 
     if-eqz v0, :cond_0
 
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sUserApp:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sUserApp:Z
 
     if-nez v0, :cond_1
 
@@ -277,7 +277,7 @@
     return-object p0
 
     :cond_0
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBuildType:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBuildType:Z
 
     if-eqz v0, :cond_1
 
@@ -308,16 +308,16 @@
 
     move-result v0
 
-    if-eqz v0, :unica_not_official
+    if-eqz v0, :sec_ext_not_official
 
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sUserApp:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sUserApp:Z
 
     if-nez v0, :cond_7
 
     goto :cond_8
 
-    :unica_not_official
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBuildType:Z
+    :sec_ext_not_official
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBuildType:Z
 
     if-eqz v0, :cond_0
 
@@ -334,7 +334,7 @@
     return-object p0
 
     :cond_0
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sDisableSak:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sDisableSak:Z
 
     if-eqz v0, :cond_1
 
@@ -347,36 +347,10 @@
     if-nez v0, :cond_8
 
     :cond_1
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sSpoofBootState:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sSpoofBootState:Z
 
     if-eqz v0, :cond_7
 
-    const-string v0, "ro.boot.flash.locked"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    const-string p0, "1"
-
-    return-object p0
-
-    :cond_2
-    const-string v0, "ro.boot.verifiedbootstate"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3
-
-    const-string p0, "green"
-
-    return-object p0
-
-    :cond_3
     const-string v0, "ro.boot.warranty_bit"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -410,7 +384,7 @@
 .method public static blacklist shouldDisableKnoxSdk()Z
     .locals 1
 
-    sget-boolean v0, Lio/mesalabs/unica/KnoxPatchHooks;->sDisableKnoxSdk:Z
+    sget-boolean v0, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sDisableKnoxSdk:Z
 
     return v0
 .end method

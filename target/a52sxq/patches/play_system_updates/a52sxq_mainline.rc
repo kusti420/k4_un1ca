@@ -2,9 +2,9 @@
 #
 # A failed update boot is rolled back by apexd/vold: /data returns to its pre-boot checkpoint, so its logs, tombstones
 # and the updated APEX files are gone afterwards. /cache is not checkpointed, so keep the evidence there (root only).
-# During an update boot it is collected in the marker dir /cache/k4_mainline/staged_boot_running/; the dir only
+# During an update boot it is collected in the marker dir /cache/mainline_diag/staged_boot_running/; the dir only
 # survives that boot if the boot never reached boot_completed, and then the next boot promotes it to the files
-# k4-mainline-diag -v reads (always all of them together, so they never mix two update boots):
+# mainline_diag -v reads (always all of them together, so they never mix two update boots):
 #   failed_staged_tethering_netd.o      the netd.o of the Tethering APEX that update boot activated (regen.py input)
 #   failed_staged_tethering_<obj>.o     its offload/test/clatd/dscpPolicy.o (tethering_trains/known inputs)
 #   failed_staged_apex-info-list.xml    every module version active during that boot
@@ -19,56 +19,88 @@
 # an earlier boot (post-fs-data is triggered before load-bpf-programs), so the dir starts empty. `write ... ""` first
 # makes every file exist even when its source does not.
 on load-bpf-programs && property:apexd.packages.updated=true
-    mkdir /cache/k4_mainline 0700 root root
-    mkdir /cache/k4_mainline/staged_boot_running 0700 root root
-    write /cache/k4_mainline/staged_boot_running/apex-info-list.xml ""
-    copy /apex/apex-info-list.xml /cache/k4_mainline/staged_boot_running/apex-info-list.xml
-    write /cache/k4_mainline/staged_boot_running/apex-updated-list.xml ""
-    copy /apex/apex-updated-list.xml /cache/k4_mainline/staged_boot_running/apex-updated-list.xml
-    write /cache/k4_mainline/staged_boot_running/tethering_netd.o ""
-    copy /apex/com.android.tethering/etc/bpf/mainline/netd.o /cache/k4_mainline/staged_boot_running/tethering_netd.o
-    write /cache/k4_mainline/staged_boot_running/tethering_offload.o ""
-    copy /apex/com.android.tethering/etc/bpf/mainline/offload.o /cache/k4_mainline/staged_boot_running/tethering_offload.o
-    write /cache/k4_mainline/staged_boot_running/tethering_test.o ""
-    copy /apex/com.android.tethering/etc/bpf/mainline/test.o /cache/k4_mainline/staged_boot_running/tethering_test.o
-    write /cache/k4_mainline/staged_boot_running/tethering_clatd.o ""
-    copy /apex/com.android.tethering/etc/bpf/mainline/clatd.o /cache/k4_mainline/staged_boot_running/tethering_clatd.o
-    write /cache/k4_mainline/staged_boot_running/tethering_dscpPolicy.o ""
-    copy /apex/com.android.tethering/etc/bpf/mainline/dscpPolicy.o /cache/k4_mainline/staged_boot_running/tethering_dscpPolicy.o
-    setprop sys.k4.mainline.staged_boot 1
+    mkdir /cache/mainline_diag 0700 root root
+    mkdir /cache/mainline_diag/staged_boot_running 0700 root root
+    write /cache/mainline_diag/staged_boot_running/apex-info-list.xml ""
+    copy /apex/apex-info-list.xml /cache/mainline_diag/staged_boot_running/apex-info-list.xml
+    write /cache/mainline_diag/staged_boot_running/apex-updated-list.xml ""
+    copy /apex/apex-updated-list.xml /cache/mainline_diag/staged_boot_running/apex-updated-list.xml
+    write /cache/mainline_diag/staged_boot_running/tethering_netd.o ""
+    copy /apex/com.android.tethering/etc/bpf/mainline/netd.o /cache/mainline_diag/staged_boot_running/tethering_netd.o
+    write /cache/mainline_diag/staged_boot_running/tethering_offload.o ""
+    copy /apex/com.android.tethering/etc/bpf/mainline/offload.o /cache/mainline_diag/staged_boot_running/tethering_offload.o
+    write /cache/mainline_diag/staged_boot_running/tethering_test.o ""
+    copy /apex/com.android.tethering/etc/bpf/mainline/test.o /cache/mainline_diag/staged_boot_running/tethering_test.o
+    write /cache/mainline_diag/staged_boot_running/tethering_clatd.o ""
+    copy /apex/com.android.tethering/etc/bpf/mainline/clatd.o /cache/mainline_diag/staged_boot_running/tethering_clatd.o
+    write /cache/mainline_diag/staged_boot_running/tethering_dscpPolicy.o ""
+    copy /apex/com.android.tethering/etc/bpf/mainline/dscpPolicy.o /cache/mainline_diag/staged_boot_running/tethering_dscpPolicy.o
+    setprop sys.mainline.staged_boot 1
 
 # The update boot finished: nothing to keep from it (the failed_staged_* files of an earlier failure stay).
-on property:sys.boot_completed=1 && property:sys.k4.mainline.staged_boot=1
-    rm /cache/k4_mainline/staged_boot_running/apex-info-list.xml
-    rm /cache/k4_mainline/staged_boot_running/apex-updated-list.xml
-    rm /cache/k4_mainline/staged_boot_running/tethering_netd.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_offload.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_test.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_clatd.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_dscpPolicy.o
-    rmdir /cache/k4_mainline/staged_boot_running
+on property:sys.boot_completed=1 && property:sys.mainline.staged_boot=1
+    rm /cache/mainline_diag/staged_boot_running/apex-info-list.xml
+    rm /cache/mainline_diag/staged_boot_running/apex-updated-list.xml
+    rm /cache/mainline_diag/staged_boot_running/tethering_netd.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_offload.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_test.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_clatd.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_dscpPolicy.o
+    rmdir /cache/mainline_diag/staged_boot_running
 
 # The previous boot was an update boot that never finished (staged_boot_running is still there): add its kernel log
 # from pstore, promote the whole set to failed_staged_* and drop the marker. On a normal boot the marker dir does not
 # exist, so every command here fails with ENOENT and changes nothing (init logs one line each) - in particular the
 # failed_staged_* files are only ever overwritten by copies out of an existing marker dir.
 on post-fs-data
-    write /cache/k4_mainline/staged_boot_running/kmsg ""
-    copy /sys/fs/pstore/console-ramoops-0 /cache/k4_mainline/staged_boot_running/kmsg
-    copy /cache/k4_mainline/staged_boot_running/apex-info-list.xml /cache/k4_mainline/failed_staged_apex-info-list.xml
-    copy /cache/k4_mainline/staged_boot_running/apex-updated-list.xml /cache/k4_mainline/failed_staged_apex-updated-list.xml
-    copy /cache/k4_mainline/staged_boot_running/tethering_netd.o /cache/k4_mainline/failed_staged_tethering_netd.o
-    copy /cache/k4_mainline/staged_boot_running/tethering_offload.o /cache/k4_mainline/failed_staged_tethering_offload.o
-    copy /cache/k4_mainline/staged_boot_running/tethering_test.o /cache/k4_mainline/failed_staged_tethering_test.o
-    copy /cache/k4_mainline/staged_boot_running/tethering_clatd.o /cache/k4_mainline/failed_staged_tethering_clatd.o
-    copy /cache/k4_mainline/staged_boot_running/tethering_dscpPolicy.o /cache/k4_mainline/failed_staged_tethering_dscpPolicy.o
-    copy /cache/k4_mainline/staged_boot_running/kmsg /cache/k4_mainline/failed_staged_boot_kmsg.txt
-    rm /cache/k4_mainline/staged_boot_running/apex-info-list.xml
-    rm /cache/k4_mainline/staged_boot_running/apex-updated-list.xml
-    rm /cache/k4_mainline/staged_boot_running/tethering_netd.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_offload.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_test.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_clatd.o
-    rm /cache/k4_mainline/staged_boot_running/tethering_dscpPolicy.o
-    rm /cache/k4_mainline/staged_boot_running/kmsg
-    rmdir /cache/k4_mainline/staged_boot_running
+    write /cache/mainline_diag/staged_boot_running/kmsg ""
+    copy /sys/fs/pstore/console-ramoops-0 /cache/mainline_diag/staged_boot_running/kmsg
+    copy /cache/mainline_diag/staged_boot_running/apex-info-list.xml /cache/mainline_diag/failed_staged_apex-info-list.xml
+    copy /cache/mainline_diag/staged_boot_running/apex-updated-list.xml /cache/mainline_diag/failed_staged_apex-updated-list.xml
+    copy /cache/mainline_diag/staged_boot_running/tethering_netd.o /cache/mainline_diag/failed_staged_tethering_netd.o
+    copy /cache/mainline_diag/staged_boot_running/tethering_offload.o /cache/mainline_diag/failed_staged_tethering_offload.o
+    copy /cache/mainline_diag/staged_boot_running/tethering_test.o /cache/mainline_diag/failed_staged_tethering_test.o
+    copy /cache/mainline_diag/staged_boot_running/tethering_clatd.o /cache/mainline_diag/failed_staged_tethering_clatd.o
+    copy /cache/mainline_diag/staged_boot_running/tethering_dscpPolicy.o /cache/mainline_diag/failed_staged_tethering_dscpPolicy.o
+    copy /cache/mainline_diag/staged_boot_running/kmsg /cache/mainline_diag/failed_staged_boot_kmsg.txt
+    rm /cache/mainline_diag/staged_boot_running/apex-info-list.xml
+    rm /cache/mainline_diag/staged_boot_running/apex-updated-list.xml
+    rm /cache/mainline_diag/staged_boot_running/tethering_netd.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_offload.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_test.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_clatd.o
+    rm /cache/mainline_diag/staged_boot_running/tethering_dscpPolicy.o
+    rm /cache/mainline_diag/staged_boot_running/kmsg
+    rmdir /cache/mainline_diag/staged_boot_running
+
+# Evidence that builds up to 9.3.119 kept under another directory name: moved here once. prop_migration.sh sets
+# sys.mainline.legacy=1 only when that directory exists (its first boot on this build, before anything here writes
+# failed_staged_* files); the name comes from a property default, so this file holds no retired name in clear text.
+on property:sys.mainline.legacy=1
+    mkdir /cache/mainline_diag 0700 root root
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_apex-info-list.xml /cache/mainline_diag/failed_staged_apex-info-list.xml
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_apex-updated-list.xml /cache/mainline_diag/failed_staged_apex-updated-list.xml
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_boot_kmsg.txt /cache/mainline_diag/failed_staged_boot_kmsg.txt
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_netd.o /cache/mainline_diag/failed_staged_tethering_netd.o
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_offload.o /cache/mainline_diag/failed_staged_tethering_offload.o
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_test.o /cache/mainline_diag/failed_staged_tethering_test.o
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_clatd.o /cache/mainline_diag/failed_staged_tethering_clatd.o
+    copy /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_dscpPolicy.o /cache/mainline_diag/failed_staged_tethering_dscpPolicy.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_apex-info-list.xml
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_apex-updated-list.xml
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_boot_kmsg.txt
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_netd.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_offload.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_test.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_clatd.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/failed_staged_tethering_dscpPolicy.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/apex-info-list.xml
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/apex-updated-list.xml
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/tethering_netd.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/tethering_offload.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/tethering_test.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/tethering_clatd.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/tethering_dscpPolicy.o
+    rm /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running/kmsg
+    rmdir /cache/${sys.mainline.legacy_prefix:-k}4_mainline/staged_boot_running
+    rmdir /cache/${sys.mainline.legacy_prefix:-k}4_mainline

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzz_energy_loading">Sitzungen werden geladen…</string>
+    <string name="zzzz_energy_title">Akkuverbrauch von Abyss</string>
+    <string name="zzzz_energy_partial">Unvollständig</string>
+    <string name="zzzz_energy_skipped">Einige Sitzungsdaten konnten nicht gelesen werden.</string>
+    <string name="zzzz_energy_empty">Keine Abyss-Sitzungen vorhanden.</string>
+    <string name="zzzz_energy_choose">Sitzung auswählen</string>
+    <string name="zzzz_energy_interrupted">Sitzung unterbrochen · Unvollständige Daten</string>
+    <string name="zzzz_energy_estimated">Anhand des Akkustands geschätzt</string>
+    <string name="zzzz_energy_measured">Mit dem Ladungszähler gemessen</string>
+    <string name="zzzz_energy_charging">Ladezeit\u0020\u0020·\u0020\u0020%1$s. Ladezeiten sind nur bei den mAh-Werten ausgenommen. Die Aktivitätszeiten schließen sie ein.</string>
+    <string name="zzzz_energy_no_discharge">Keine Entladung erfasst. Bei kurzen Sitzungen ist der Verbrauch eventuell zu gering für die Messung.</string>
+    <string name="zzzz_energy_share">Geschätzter Akkuverbrauch</string>
+    <string name="zzzz_energy_screen">Display</string>
+    <string name="zzzz_energy_cpu">CPU</string>
+    <string name="zzzz_energy_mobile">Mobilfunknetz</string>
+    <string name="zzzz_energy_other">Sonstige oder unbekannt</string>
+    <string name="zzzz_energy_radio_note">Die Schätzung basiert auf dem zuletzt erkannten Netztyp.</string>
+    <string name="zzzz_energy_no_split">Für diese Sitzung sind keine getrennten Werte für 4G und 5G verfügbar.</string>
+    <string name="zzzz_energy_audio">Audio</string>
+    <string name="zzzz_energy_standby">Standby und Sonstiges</string>
+    <string name="zzzz_energy_times">Aktivitätszeiten können sich überschneiden. Die CPU-Zeit wird über alle Kerne summiert. Nicht zugeordneter Verbrauch zählt zu Standby.</string>
+    <string name="zzzz_energy_unavailable">Nicht verfügbar</string>
+    <string name="zzzzzz_energy_period">Ausgewählter Zeitraum</string>
+    <string name="zzzzzz_energy_prorated">Bei Zeitüberschneidungen wird der Verbrauch zeitanteilig geschätzt.</string>
+    <string name="zzzzzz_energy_zdesign">Prozentwert anhand der Akkukapazität geschätzt.</string>
+    <string name="zzzzzz_energy_zlimit">Die Prozentwerte wurden auf eine volle Akkuladung umgerechnet.</string>
+    <string name="zzzzzz_energy_zmixed">Ladungszähler und Akkustand wurden verwendet.</string>
+    <string name="zzzzzz_energy_zpartial">Einige Messwerte fehlen. Nur die erfasste Entladung wird angezeigt.</string>
+</resources>

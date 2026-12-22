@@ -3,7 +3,7 @@
 # The S26 Ultra source profile (23,294 methods) leaves out hot per-frame framework code such as
 # Choreographer.doCallbacks, Choreographer$CallbackQueue.addCallbackLocked and the ViewRootImpl vsync callbacks, which
 # then run in the interpreter in every app (simpleperf of a shade pull on 9.3.112: 6.8% of SystemUI's main thread in
-# interpreted framework.jar). Source of this list: 9.3.112 on R5CTA0ESFTF with
+# interpreted framework.jar). Source of this list: 9.3.112 on PHONE_A_SERIAL with
 # persist.device_config.runtime_native_boot.profilebootclasspath=true, ~20 min of scripted use (shade, quick settings,
 # home pages, app drawer, recents, Settings pages, Phone, Contacts, Gallery, Camera, Clock, Calculator, My Files,
 # Messages, WhatsApp), the current profiles of those 12 apps dumped against the device's boot classpath jars; kept:

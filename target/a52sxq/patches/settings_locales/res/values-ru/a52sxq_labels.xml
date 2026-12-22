@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">Яркость AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Максимальная (устаревший режим)</string>
+    <string name="sec_ext_hdr_brightness_title">Повышать яркость экрана для HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Увеличивать яркость экрана при просмотре фото и видео в HDR. Отключите, чтобы сохранить обычную яркость.</string>
+    <string name="sec_ext_adaptive_delay_title">Задержка смены частоты экрана</string>
+    <string name="sec_ext_adaptive_delay_summary">Переключаться на 60 Гц через %1$s после последнего касания</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Доступно только при выборе режима «Адаптивная» в разделе «Плавность движений»</string>
+    <string name="sec_ext_pure_black_title">Чёрный фон в тёмном режиме</string>
+    <string name="sec_ext_pure_black_summary">Приложения с тёмной темой Android будут использовать чёрный цвет вместо тёмно-серого. Карточки и панели One UI не изменятся.</string>
+    <string name="sec_ext_oneui6_volume_title">Ползунок громкости One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Текущий уровень громкости отображается числом на узкой полоске со скруглёнными краями.</string>
+    <string name="sec_ext_shoal_qs_title">Панель быстрого доступа IchthysOS (экспериментальная)</string>
+    <string name="sec_ext_shoal_qs_summary">Кнопки быстрых настроек будут расположены как в IchthysOS. Сетка и значки кнопок из QuickStar в Good Lock и настройки макета панели One UI не применяются. При изменении этого параметра строка состояния перезапускается.</string>
+    <string name="sec_ext_shoal_accent_title">Цвет акцента</string>
+    <string name="sec_ext_shoal_accent_summary">Окрашивать активные кнопки, точки, секунды на часах и ползунки в цвет темы, как в IchthysOS.</string>
+    <string name="sec_ext_shoal_clock_title">Часы на свёрнутой панели</string>
+    <string name="sec_ext_shoal_clock_summary">Показывать часы IchthysOS с секундами и на свёрнутой панели. При изменении параметра строка состояния перезапускается.</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Вибрация кнопок</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Вибрация при включении и выключении кнопки, а также при долгом нажатии.</string>
+    <string name="sec_ext_shoal_slider_title">Ползунок яркости</string>
+    <string name="sec_ext_shoal_slider_summary">Показывать ползунок яркости на панели быстрого доступа.</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Ползунок яркости под кнопками</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Поместить ползунок яркости под кнопками.</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Вибрация при изменении яркости</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Вибрация при перемещении ползунка яркости.</string>
+    <string name="sec_ext_shoal_auto_pills_title">Кнопки автояркости</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Показывать кнопки минимальной яркости и автояркости рядом с ползунком.</string>
+    <string name="sec_ext_shoal_floor_title">Минимальная автояркость</string>
+    <string name="sec_ext_shoal_floor_summary">При автоматической регулировке яркость не опустится ниже заданного на ползунке значения.</string>
+    <string name="sec_ext_shoal_weather_title">Погода в заголовке</string>
+    <string name="sec_ext_shoal_weather_summary">Показывать текущую погоду, температуру, максимум и минимум за день из приложения «Погода» One UI.</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Сохранять место для плеера</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Оставлять место для закреплённого плеера, даже когда ничего не воспроизводится.</string>
+    <string name="sec_ext_shoal_dock_custom_title">Четвёртая кнопка плеера</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Добавить в закреплённый плеер первое дополнительное действие приложения.</string>
+    <string name="sec_ext_shoal_show_edit_title">Кнопка редактирования</string>
+    <string name="sec_ext_shoal_show_edit_summary">Показывать кнопку редактирования быстрых настроек.</string>
+    <string name="sec_ext_shoal_notes_title">Страница заметок</string>
+    <string name="sec_ext_shoal_notes_summary">Показывать страницу заметок слева от кнопок.</string>
+    <string name="sec_ext_slim_recents_title">Недавние приложения Slim (экспериментально)</string>
+    <string name="sec_ext_slim_recents_summary">Кнопка недавних приложений открывает боковую панель, как в IchthysOS. При использовании жестов по-прежнему открывается экран недавних приложений One UI.</string>
+    <string name="sec_ext_slim_recents_main_title">Использовать панель Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Панель</string>
+    <string name="sec_ext_slim_recents_gravity_title">Положение панели</string>
+    <string name="sec_ext_slim_recents_scale_title">Размер панели</string>
+    <string name="sec_ext_slim_recents_expanded_title">Миниатюры карточек</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Максимум приложений</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Радиус скругления карточек</string>
+    <string name="sec_ext_slim_recents_animation_title">Анимация открытия и закрытия</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Скрытые приложения</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Набор значков</string>
+    <string name="sec_ext_slim_recents_membar_category">Индикатор памяти</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Показывать индикатор ОЗУ</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Показывать использование памяти вверху панели.</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Закрывать всё долгим нажатием</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Нажмите и удерживайте индикатор памяти, чтобы закрыть все недавние приложения, кроме избранных.</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Цвет индикатора ОЗУ</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Цвет текста ОЗУ</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Боковая панель приложений</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Показывать боковую панель приложений</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Когда панель открыта, у противоположного края экрана виден столбец выбранных приложений. Смахните приложение в сторону, чтобы запустить его при закрытии списка недавних.</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Приложения на боковой панели</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Размер боковой панели</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Скрыть названия приложений</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Открывать вместе с панелью</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Цвет фона боковой панели</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Цвет текста боковой панели</string>
+    <string name="sec_ext_slim_recents_tips_title">Советы</string>
+    <string name="sec_ext_slim_recents_tips_summary">Снова нажмите кнопку недавних приложений, чтобы вернуться к предыдущему. Удерживайте карточку для доступа к сведениям, разделению экрана и принудительной остановке, а значок для добавления в избранное. Сведите два пальца на списке, чтобы закрыть все приложения. Если в настройках безопасности включено закрепление окон, нажмите на булавку, чтобы закрепить текущее приложение.</string>
+    <string name="sec_ext_gpu_driver_add_checking">Проверка драйвера…</string>
+    <string name="sec_ext_kernel_list_title">Ядро</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Автоматически</item>
+        <item>Автоматически, ярче</item>
+        <item>Минимальная</item>
+        <item>Низкая</item>
+        <item>Средняя</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 с</item>
+        <item>1,5 с</item>
+        <item>2 с</item>
+        <item>2,5 с</item>
+        <item>3 с</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">Используемый драйвер графического процессора</string>
+    <string name="sec_ext_gpu_driver_title">Драйвер графического процессора</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (активен)</string>
+    <string name="sec_ext_gpu_driver_rootfree">При этом запуске без root-доступа используется драйвер производителя. Ваш выбор сохранён для запусков с root-доступом.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Выбран драйвер %1$s. Перезагрузите телефон, чтобы использовать его.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Требуется перезагрузка</string>
+    <string name="sec_ext_gpu_driver_restart_summary">После перезагрузки будет использоваться %1$s. До тех пор активен %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Перезагрузить сейчас</string>
+    <string name="sec_ext_gpu_driver_failed_title">Смена драйвера графического процессора отменена</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Телефон не смог завершить загрузку с %1$s и вернулся к %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">ОК</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (активен, подключён через %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s подключает %1$s, поэтому он используется независимо от выбора здесь. Чтобы использовать другой драйвер, отключите модуль %3$s в %2$s и перезагрузите телефон.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">ваш менеджер root-доступа</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (в /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Драйвер модуля %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Добавленный драйвер</string>
+    <string name="sec_ext_gpu_driver_missing_title">Драйвер графического процессора недоступен</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s отсутствует или повреждён, поэтому используется %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Драйвер графического процессора не установлен</string>
+    <string name="sec_ext_gpu_driver_add_title">Добавить драйвер…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Установить драйвер Adreno из ZIP-архива (модуль драйвера или только библиотеки)</string>
+    <string name="sec_ext_gpu_driver_add_done_title">Добавлен драйвер %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Использовать в качестве драйвера графического процессора? Он будет установлен при следующей перезагрузке. Если телефон не сможет завершить загрузку с ним, при последующей перезагрузке снова будет использоваться %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Использовать</string>
+    <string name="sec_ext_gpu_driver_add_later">Позже</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Драйвер не добавлен</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">В файле нет драйвера Adreno (отсутствует libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">В драйвере есть только 32-разрядные библиотеки (lib/). Телефону нужны 64-разрядные библиотеки (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Драйвер неполный. Отсутствует: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s не является 64-разрядной библиотекой ARM.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Этот файл не является библиотекой драйвера Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">В %1$s не указана версия Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Слишком большой размер драйвера (более %1$s МБ).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Это не ZIP-архив.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s уже есть в списке.</string>
+    <string name="sec_ext_gpu_driver_err_space">Недостаточно свободного места.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Не удалось прочитать или скопировать файл.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Удалить драйвер…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Удалить драйвер</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">Источник %1$s — модуль %3$s в %2$s. Для удаления драйвера удалите или отключите этот модуль в %2$s и перезагрузите телефон. Скрыть драйвер из списка вместо удаления?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$s подключает %1$s из модуля %3$s, поэтому этот драйвер используется независимо от выбора здесь. Для удаления драйвера удалите или отключите этот модуль в %2$s и перезагрузите телефон.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Скрыть</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Удалить %1$s? Файлы будут удалены при следующей перезагрузке.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Удалить %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Удалить</string>
+    <string name="sec_ext_gpu_driver_cancel">Отмена</string>
+    <string name="sec_ext_kernel_active_title">Используемое ядро</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Стороннее ядро\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ядро, не входящее в состав прошивки</string>
+    <string name="sec_ext_kernel_title">Сменить ядро…</string>
+    <string name="sec_ext_kernel_summary">Встроенные ядра: %1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s — запущено</string>
+    <string name="sec_ext_kernel_switch_title">Перейти на %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Переустановить %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Экспериментальное ядро. Телефон может не загрузиться, а некоторые функции могут не работать.</string>
+    <string name="sec_ext_kernel_msg_how">Телефон перезагрузится в TWRP, установит ядро и автоматически перезагрузится (около минуты). Не трогайте телефон в это время.</string>
+    <string name="sec_ext_kernel_msg_default">Будет восстановлено ядро этой сборки прошивки (boot, vendor_boot и dtbo) в том виде, в котором оно устанавливается вместе с прошивкой.</string>
+    <string name="sec_ext_kernel_msg_rollback">Если телефон не загружается, откройте TWRP (выключите телефон, затем при подключённом USB-кабеле удерживайте кнопки увеличения громкости и питания), нажмите «Install» и прошейте %1$s. Файл останется там, пока выбрано другое ядро.</string>
+    <string name="sec_ext_kernel_msg_ota">При обновлении прошивки сохранится %2$s. Сначала установится новая сборка, а затем входящий в неё пакет %2$s. В случае ошибки телефон загрузится с %1$s, и на этой странице появится уведомление.</string>
+    <string name="sec_ext_kernel_install">Перезагрузить и установить</string>
+    <string name="sec_ext_kernel_cancel">Отмена</string>
+    <string name="sec_ext_kernel_ok">ОК</string>
+    <string name="sec_ext_kernel_preparing">Подготовка ядра…</string>
+    <string name="sec_ext_kernel_err_title">Ядро не изменено</string>
+    <string name="sec_ext_kernel_err_damaged">Встроенный пакет %1$s повреждён (контрольная сумма не совпадает). Изменения не внесены.</string>
+    <string name="sec_ext_kernel_err_space">Недостаточно свободного места для пакетов ядер. Изменения не внесены.</string>
+    <string name="sec_ext_kernel_err_space_at">Недостаточно места в %1$s (свободно %2$d МБ, требуется %3$d МБ). Изменения не внесены.</string>
+    <string name="sec_ext_kernel_msg_lock">На телефоне включена блокировка экрана. Перед установкой ядра в режиме восстановления может потребоваться ПИН-код, графический ключ или пароль. Введите его там, чтобы продолжить.</string>
+    <string name="sec_ext_kernel_err_io">Не удалось подготовить файлы установки. Изменения не внесены.</string>
+    <string name="sec_ext_kernel_err_reboot">Не удалось перезагрузить телефон в TWRP. Изменения не внесены.</string>
+    <string name="sec_ext_kernel_warn_tethering">Эта прошивка не проверена с версией Tethering %2$s на %1$s. Точка доступа и USB-модем могут не работать на %1$s. Всё остальное не затронуто, и вернуться можно в любой момент в Настройки &gt; Ядро.</string>
+    <string name="sec_ext_kernel_switch_anyway">Всё равно сменить</string>
+    <string name="sec_ext_kernel_err_tethering">Эта прошивка не может подтвердить поддержку Tethering версии %2$s ядром %1$s. Оставьте текущее ядро (%3$s). При ручной прошивке %1$s через TWRP эта проверка пропускается, что может привести к циклической перезагрузке. Дождитесь совместимой сборки прошивки.</string>
+    <string name="sec_ext_kernel_done_title">Ядро установлено</string>
+    <string name="sec_ext_kernel_done_summary">Запущено %1$s (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Смена ядра не завершена</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s не установлено или не запустилось. Запущено %2$s (Linux %3$s). Журнал TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Возврат к %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">Вместо %2$s установлено %1$s — ядро этой сборки. Это происходит при прошивке через TWRP (при обновлении прошивки выбранное ядро сохраняется). Чтобы снова установить %2$s, выберите «Сменить ядро…».</string>
+    <string name="sec_ext_kernel_not_kept_summary">При обновлении до K4_UN1CA %3$s не удалось повторно установить %2$s (причина: %4$s), поэтому используется %1$s — ядро этой сборки. Чтобы снова установить %2$s, выберите «Сменить ядро…». Журнал TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s не входит в состав K4_UN1CA %3$s, поэтому после обновления осталось %1$s — ядро этой сборки.</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (штатный, 2021)</item>
+        <item>V@0530.55.1 (штатный, 2025)</item>
+        <item>V@0849.0 (сент. 2025, по умолчанию)</item>
+        <item>V@0863.1 (дек. 2025)</item>
+    </string-array>
+</resources>

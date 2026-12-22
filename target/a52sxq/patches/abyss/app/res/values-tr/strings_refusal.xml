@@ -1,0 +1,16 @@
+<resources>
+    <string name="zzzzz_refusal_duplicate">Paket “%1$s” dosyasını iki kez içeriyor.</string>
+    <string name="zzzzz_refusal_count">Çok fazla dosya var (en fazla %1$s).</string>
+    <string name="zzzzz_refusal_size">Paket çok büyük (en fazla 4 MiB).</string>
+    <string name="zzzzz_refusal_unsigned">Paket imzalanmamış. SIGNATURE eksik.</string>
+    <string name="zzzzz_refusal_header">SIGNATURE bir Abyss uygulama imzası değil (#abyss-tree v1).</string>
+    <string name="zzzzz_refusal_line">SIGNATURE dosyasının %1$s. satırının biçimi hatalı.</string>
+    <string name="zzzzz_refusal_order">SIGNATURE içindeki dosyalar yanlış sıralanmış.</string>
+    <string name="zzzzz_refusal_missing">“%1$s” imzalanmış ancak pakette yok.</string>
+    <string name="zzzzz_refusal_changed">“%1$s” imzalandıktan sonra değiştirilmiş.</string>
+    <string name="zzzzz_refusal_unlisted">“%1$s” pakette var ancak imzalanmamış.</string>
+    <string name="zzzzz_refusal_limits">Paket çok büyük (en fazla %1$s dosya ve 4 MiB).</string>
+    <string name="zzzzz_refusal_signature">Geçersiz imza — %1$s.</string>
+    <string name="zzzzz_refusal_path">“%1$s” dosya adına izin verilmiyor.</string>
+    <string name="zzzzz_refusal_file">“%1$s” çok büyük (en fazla 1 MiB).</string>
+</resources>

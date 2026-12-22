@@ -1,0 +1,6 @@
+id=screen_timeout_summary
+name=Screen timeout summary
+version=1.0
+versionCode=1
+author=IchthysOS
+description=Show the actual saved screen timeout when it exceeds this display's available choices.

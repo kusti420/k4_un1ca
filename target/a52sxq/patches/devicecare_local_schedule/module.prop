@@ -1,0 +1,4 @@
+id=a52sxq_devicecare_local_schedule
+name=Galaxy A52s 5G: Device Care schedules follow the local time zone
+author=kusti420
+description=Refresh existing Auto restart and Auto optimization alarms when the active time zone changes.

@@ -29,9 +29,9 @@ else:
             "    const/4 v1, 0x3\n\n"
             "    invoke-static {v0, v1}, Landroid/util/Log;->isLoggable(Ljava/lang/String;I)Z\n\n"
             "    move-result v0\n\n"
-            "    if-nez v0, :k4_log_on\n\n"
+            "    if-nez v0, :sec_ext_log_on\n\n"
             "    return-void\n\n"
-            "    :k4_log_on\n") % MARK
+            "    :sec_ext_log_on\n") % MARK
     for name, call in (("info", "i"), ("debug", "d")):
         for sig in ("Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;", "Ljava/lang/String;Ljava/lang/String;"):
             head = ".method public static final %s(%s)V\n    .locals 2\n\n" % (name, sig)

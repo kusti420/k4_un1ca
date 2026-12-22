@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The power menu's "Abyss" item (EnterCountdownActivity): the same 3 s cancel window as
+     Abyss' own "Back to Android" (abyssd keys.rs LEAVE_CANCEL_MS), the other way round. -->
+<resources>
+    <string name="countdown_title">Entering Abyss</string>
+    <!-- Seconds left; big. -->
+    <string name="countdown_in">in %1$d s</string>
+    <string name="countdown_cancel_hint">Any key or tap cancels.</string>
+    <string name="countdown_note">Android switches off. Back to Android is on the Abyss home screen.</string>
+    <string name="countdown_cancel">Cancel</string>
+    <string name="countdown_close">Close</string>
+    <!-- Spoken by TalkBack once a second. -->
+    <string name="countdown_a11y">Entering Abyss in %1$d seconds. Any key or tap cancels.</string>
+</resources>

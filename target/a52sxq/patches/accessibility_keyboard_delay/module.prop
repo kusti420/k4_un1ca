@@ -1,0 +1,4 @@
+id=a52sxq_accessibility_keyboard_delay
+name=Use saved Bounce Keys and Slow Keys delays for keyboard shortcuts
+author=kusti420
+description=Physical keyboard accessibility shortcuts use the current user's delay from Samsung Settings.

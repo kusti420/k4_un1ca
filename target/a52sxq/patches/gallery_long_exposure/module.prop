@@ -1,0 +1,4 @@
+id=a52sxq_gallery_long_exposure
+name=Galaxy A52s 5G Gallery Long exposure cache
+author=kusti420
+description=Keep the primary external cache when available. If Gallery cannot obtain it, use a dedicated private cache subdirectory for Gallery contexts in its own process. This isolates Gallery cleanup from other internal cache entries.

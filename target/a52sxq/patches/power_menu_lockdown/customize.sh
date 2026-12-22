@@ -37,6 +37,40 @@ print("  - %s" % body.split("\n")[0])
 PYEOF
 LOG "- Power menu only locks the phone when \"Secure lock with Power button\" is on"
 
+# The presenter now honors the menu-lock switch for every entry point. Keep the existing
+# side-key indication if the device is already in lockdown; preserve the quick-panel UI.
+python3 - "$APKTOOL_DIR/system/framework/framework.jar" << 'PYGUIDE' || ABORT "Failed to align the power menu lockdown guide"
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+view, = root.glob("smali*/com/samsung/android/globalactions/presentation/view/GlobalActionsContentView.smali")
+source = view.read_text()
+signature = ".method private blacklist updateAutoLockdownSectionVisibility()V"
+assert source.count(signature) == 1, "unexpected guide method"
+start = source.index(signature)
+end = source.index(".end method", start)
+method = source[start:end]
+gate = "    if-eqz v0, :cond_3"
+fixed = ("    if-nez v0, :k4_check_menu_lock_option\n\n"
+         "    if-nez v1, :cond_3\n\n"
+         "    :k4_check_menu_lock_option")
+entry = "->mIsFromQuickPanel:Z\n\n"
+checker = "\n\n    iget-object v0, p0, Lcom/samsung/android/globalactions/presentation/view/GlobalActionsContentView;->mConditionChecker:"
+before = entry + gate + checker
+after = entry + fixed + checker
+# v1 still contains the original IS_LOCKDOWN_STATE result at this branch.
+state = method.index("->IS_LOCKDOWN_STATE:")
+option = method.index("->IS_LOCKDOWN_OPTION_ENABLED:")
+between = method[state:method.index(entry)]
+assert "    move-result v1" in between and "    if-eqz v1, :cond_2" in between
+assert method.index(entry) < option
+if method.count(before) == 1 and ":k4_check_menu_lock_option" not in method:
+    view.write_text(source[:start] + method.replace(before, after) + source[end:])
+else:
+    assert method.count(after) == 1 and before not in method, "unexpected guide option guard"
+PYGUIDE
+
 # Fresh installs: SettingsProvider's SecOneUIUpgradeController inserts lockdown_option_enabled=1 when the setting is
 # null (and SecSettings' BOOT_COMPLETED receiver writes 1 only while it is still unset), so "Secure lock with Power
 # button" starts on and the power menu locks the phone. Insert 0 instead. Existing values are never touched.

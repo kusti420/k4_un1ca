@@ -1,0 +1,4 @@
+id=a52sxq_apps_corner_matrix
+name=Galaxy A52s 5G: reuse Settings corner transform matrix
+author=kusti420
+description=Reuse a local Matrix for three sequential transforms in Settings corner drawing.

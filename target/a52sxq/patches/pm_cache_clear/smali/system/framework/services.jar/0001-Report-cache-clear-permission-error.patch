@@ -1,0 +1,34 @@
+Subject: [PATCH] Return a permission error when pm cannot clear the cache
+
+diff --git a/smali_classes2/com/android/server/pm/PackageManagerShellCommand.smali b/smali_classes2/com/android/server/pm/PackageManagerShellCommand.smali
+--- a/smali_classes2/com/android/server/pm/PackageManagerShellCommand.smali
++++ b/smali_classes2/com/android/server/pm/PackageManagerShellCommand.smali
+@@ -10832,6 +10832,28 @@
+     goto :goto_1
+ 
+     :cond_5
++    # The service drops legacy unprivileged cache requests without notifying the observer.
++    iget-object v3, p0, Lcom/android/server/pm/PackageManagerShellCommand;->mContext:Landroid/content/Context;
++
++    const-string v6, "android.permission.INTERNAL_DELETE_CACHE_FILES"
++
++    invoke-virtual {v3, v6}, Landroid/content/Context;->checkCallingOrSelfPermission(Ljava/lang/String;)I
++
++    move-result v3
++
++    if-eqz v3, :clear_cache_allowed
++
++    invoke-virtual {p0}, Landroid/os/ShellCommand;->getErrPrintWriter()Ljava/io/PrintWriter;
++
++    move-result-object v3
++
++    const-string v6, "Cache clear denied: requires android.permission.INTERNAL_DELETE_CACHE_FILES"
++
++    invoke-virtual {v3, v6}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
++
++    return v5
++
++    :clear_cache_allowed
+     iget-object v3, p0, Lcom/android/server/pm/PackageManagerShellCommand;->mInterface:Lcom/android/server/pm/PackageManagerService$IPackageManagerImpl;
+ 
+     invoke-virtual {v3, v0, v2, v4}, Lcom/android/server/pm/PackageManagerService$IPackageManagerImpl;->deleteApplicationCacheFilesAsUser(Ljava/lang/String;ILandroid/content/pm/IPackageDataObserver;)V

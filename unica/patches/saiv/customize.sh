@@ -228,7 +228,7 @@ hits = glob.glob(sys.argv[1] + "/smali*/vizinsight/atl/artifactdetector/Artifact
 assert len(hits) == 1, "ArtifactDetectorWrapper: %d" % len(hits)
 f = hits[0]
 s = open(f).read()
-if ":cond_unica_artifact_detector" in s:
+if ":cond_sec_ext_artifact_detector" in s:
     print("  - already patched"); sys.exit(0)
 W = "Lvizinsight/atl/artifactdetector/ArtifactDetectorWrapper;"
 AVAILABLE = "    invoke-static {}, %s->isArtifactDetectorAvailable()Z\n\n" % W
@@ -248,9 +248,9 @@ head = ".method public init(Landroid/content/Context;)V\n    .locals 0\n\n    ig
 assert m.group(0).startswith(head), "init(Context) head"
 body = m.group(0).replace("    .locals 0\n\n", "    .locals 0\n\n" + AVAILABLE +
     "    move-result p1\n\n"
-    "    if-nez p1, :cond_unica_artifact_detector\n\n"
+    "    if-nez p1, :cond_sec_ext_artifact_detector\n\n"
     "    return-void\n\n"
-    "    :cond_unica_artifact_detector\n", 1)
+    "    :cond_sec_ext_artifact_detector\n", 1)
 s = s[:m.start()] + body + s[m.end():]
 
 # estimateMulti(...): locals are unassigned at entry; v0 is loaded with `this` by the first instruction
@@ -260,11 +260,11 @@ assert re.search(r"^    \.locals (\d+)$", m.group(0), re.M) and int(re.search(r"
 assert m.group(0).count(first) == 1, "estimateMulti head"
 body = m.group(0).replace(first, "    .end annotation\n\n" + AVAILABLE +
     "    move-result v0\n\n"
-    "    if-nez v0, :cond_unica_artifact_detector\n\n"
+    "    if-nez v0, :cond_sec_ext_artifact_detector\n\n"
     "    new-instance v0, Ljava/util/HashMap;\n\n"
     "    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V\n\n"
     "    return-object v0\n\n"
-    "    :cond_unica_artifact_detector\n"
+    "    :cond_sec_ext_artifact_detector\n"
     "    move-object/from16 v0, p0\n", 1)
 s = s[:m.start()] + body + s[m.end():]
 open(f, "w").write(s)

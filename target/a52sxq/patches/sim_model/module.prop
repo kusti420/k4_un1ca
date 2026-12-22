@@ -1,0 +1,4 @@
+id=a52sxq_sim_model
+name=Galaxy A52s 5G Korean SIM configuration
+author=kusti420
+description=Use the stock single SIM configuration on SM-A528N and retain factory detection on other models.

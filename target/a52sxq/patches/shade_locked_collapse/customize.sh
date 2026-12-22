@@ -66,7 +66,7 @@ ins = """\
 
     const/4 v3, 0x2
 
-    if-ne v1, v3, :cond_k4_slc_done
+    if-ne v1, v3, :cond_sec_ext_slc_done
 
     move/from16 v1, p1
 
@@ -78,7 +78,7 @@ ins = """\
 
     cmpl-float v3, v1, v3
 
-    if-eqz v3, :cond_k4_slc_done
+    if-eqz v3, :cond_sec_ext_slc_done
 
     iget v3, v0, %(NPVC)s->mExpandedHeight:F
 
@@ -108,7 +108,7 @@ ins = """\
 
     invoke-virtual {v2, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    :cond_k4_slc_done
+    :cond_sec_ext_slc_done
 """ % {"mark": MARK, "NPVC": NPVC}
 new = anchor.sub(lambda g: g.group(1) + ins + g.group(2), body)
 assert new.count(MARK) == 1

@@ -1,0 +1,15 @@
+; Hide My Applist list properties (target/a52sxq/patches/hma_prop/sepolicy). Appended to plat_sepolicy.cil by ../customize.sh,
+; which first checks that every type named here exists and adds hma_config_prop to the platform's existing
+; (typeattributeset property_type / system_property_type / system_internal_property_type ...) lines (the device secilc
+; rejects a second statement for one attribute). system_internal_property_type is what makes it app-UNREADABLE: apps may
+; read system_public_property_type / system_restricted_property_type only (neverallow in property.te).
+
+(type hma_config_prop)
+(roletype object_r hma_config_prop)
+
+; HideAppListStore (framework.jar): system_server reads the list (package queries, activity starts) and sets it;
+; Settings (system_app, Hide my applist page) sets and reads it. Nobody else: no shell, no appdomain.
+(allow system_server hma_config_prop (property_service (set)))
+(allow system_server hma_config_prop (file (read getattr map open)))
+(allow system_app hma_config_prop (property_service (set)))
+(allow system_app hma_config_prop (file (read getattr map open)))

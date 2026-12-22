@@ -1,0 +1,4 @@
+id=a52sxq_device_identity
+name=Galaxy A52s public hardware identity
+author=kusti420
+description=Report the installed A52s hardware to Android and applications while retaining each firmware partition's own build identity.

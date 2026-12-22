@@ -17,7 +17,22 @@ REMASTER_MODELS_CHECK_SOURCES
 PRS_APK="system/priv-app/PhotoRemasterService/PhotoRemasterService.apk"
 [ -f "$WORK_DIR/system/$PRS_APK" ] || ABORT "remaster_models: /$PRS_APK not found"
 DECODE_APK "system" "$PRS_APK" || ABORT "remaster_models: failed to decode $PRS_APK"
-LOG "- PhotoRemasterService: Denoise runs AI clarity on at most persist.sys.k4.remaster_dn_kpx (default 4000) kpx"
+# Reject black results before Gallery caches them. Retry once from the source.
+(
+    cd "$APKTOOL_DIR/system/${PRS_APK//system\//}" || exit 1
+    # enhancer_guard.diff (on top of residual.diff): the native enhancers report success with an all-zero output when
+    # inference failed (SNAP service died, stopped), which the merge turns into a black or very dark picture. Rerun
+    # that enhancer once, then go on without Denoise. Each diff is recognised by a method it adds: patch --batch
+    # --reverse also succeeds on a file that was never patched.
+    util="smali/com/samsung/android/photoremaster/EnhancerUtil.smali"
+    for step in residual.diff:mergeAttempt enhancer_guard.diff:runEnhancerOnce; do
+        if ! grep -q "^\.method .* ${step#*:}(" "$util"; then
+            patch --batch --fuzz=0 -p1 --forward -i "$REMASTER_MODELS_DIR/src/${step%%:*}" || exit 1
+        fi
+        grep -q "^\.method .* ${step#*:}(" "$util" || exit 1
+    done
+) || ABORT "remaster_models: unexpected EnhancerUtil"
+LOG "- PhotoRemasterService: Denoise runs AI clarity on at most persist.sys.remaster_dn_kpx (default 4000) kpx"
 python3 - "$APKTOOL_DIR/system/${PRS_APK//system\//}" "$REMASTER_MODELS_DIR/src/clarity_denoise_enhance.smali" << 'PYEOF' || ABORT "remaster_models: failed to patch VSWClarity2xDownscaledTo1xEnhancer"
 import glob, re, sys
 root, new_method = sys.argv[1], open(sys.argv[2]).read()
@@ -29,8 +44,8 @@ s = open(f).read()
 ms = list(re.finditer(r"^\.method public enhance\(\[B\[BIII\)Z\n.*?^\.end method\n", s, re.M | re.S))
 assert len(ms) == 1, "enhance([B[BIII)Z: %d" % len(ms)
 body = ms[0].group(0)
-if "k4_remaster_dn" in body:
-    assert body == new_method, "enhance([B[BIII)Z carries an older k4_remaster_dn version"
+if "sec_ext_remaster_dn" in body:
+    assert body == new_method, "enhance([B[BIII)Z carries an older sec_ext_remaster_dn version"
     print("  - enhance([B[BIII)Z already patched")
     sys.exit(0)
 # the method being replaced must still be the stock one: full-size runClarity2xEnhancerDownscaledTo1x, nothing else
@@ -148,4 +163,67 @@ open(path, "wb").write(d)
 print("  patched 0x%x: AIclarity_1x adds the clarity residual to the upscaled input" % va_of(o + 8))
 PYEOF
 
-unset REMASTER_MODELS_DIR PRS_APK MIDAS_DNN
+# 4. Remaster crash when an AI step cannot start (same library). The constructors of these modules clear +0x8, +0x10
+#    and +0x28 up, but not the buffer pointer at +0x18, which only a successful Init sets. When the SNAP session or a
+#    model fails to open, DeInit frees that garbage ("Pointer tag ... was truncated", SIGABRT) and
+#    photoremasterservice dies, so nothing above it can retry (seen in AIhdr and AIupscale_1x).
+#    str wzr,[x19,#0x20] -> stp xzr,xzr,[x19,#0x18]: +0x18 is cleared together with +0x20 (and the word at +0x24).
+#    AIdeblur, AIdeblur140 and AIMdeblur leave more pointers unset and are not covered.
+LOG "- libmidas_DNNInterface: AI modules start with a null buffer pointer"
+python3 - "$MIDAS_DNN" << 'PYEOF' || ABORT "remaster_models: failed to patch the AI module constructors"
+import struct, sys
+
+OLD, NEW = 0xB900227F, 0xA901FE7F
+d = bytearray(open(sys.argv[1], "rb").read())
+shoff, = struct.unpack_from("<Q", d, 0x28)
+shnum, = struct.unpack_from("<H", d, 0x3C)
+sh = [struct.unpack_from("<IIQQQQIIQQ", d, shoff + i * 64) for i in range(shnum)]
+dynsym = next(s for s in sh if s[1] == 11)
+dynstr = sh[dynsym[6]][4]
+ctors = {b"_ZN5AIhdrC2Ev", b"_ZN12AIclarity_1xC2Ev", b"_ZN12AIupscale_1xC2Ev", b"_ZN15AIupscale_ultraC2Ev",
+         b"_ZN15AISrEnhancementC2Ev"}
+for o in range(dynsym[4], dynsym[4] + dynsym[5], 24):
+    name, _, _, _, va, size = struct.unpack_from("<IBBHQQ", d, o)
+    name = bytes(d[dynstr + name:d.index(b"\0", dynstr + name)])
+    if name not in ctors:
+        continue
+    ctors.remove(name)
+    sec = next(s for s in sh if s[3] <= va < s[3] + s[5] and s[2] & 4)
+    off = va - sec[3] + sec[4]
+    at = [p for p in range(off, off + size, 4) if struct.unpack_from("<I", d, p)[0] in (OLD, NEW)]
+    assert len(at) == 1, "%s: %d matches" % (name.decode(), len(at))
+    struct.pack_into("<I", d, at[0], NEW)
+assert not ctors, "missing %s" % ctors
+open(sys.argv[1], "wb").write(d)
+PYEOF
+
+# 5. Remaster stays broken after one crash of the SNAP service (libsnap_aidl, the client side of the vendor HAL). Its
+#    global ISehSnap handle is looked up again only when its use count is 0, and the death callback only logs. An Open
+#    that fails after getService() took a use returns without giving it back (Close says "Open Failed" and returns
+#    too), so once the service died the count never reaches 0 again and every later session of that process gets the
+#    dead handle: photoremasterservice then fails every AI step until it is restarted. Release the use in that error
+#    branch; the log call there is kept, its three adrp+add pairs become adr to make room for
+#    adrp/ldr x0 = &serviceProvider; bl release. The code is position dependent, hence the checksums.
+SNAP_AIDL="$WORK_DIR/system/system/lib64/libsnap_aidl.snap.samsung.so"
+[ -f "$SNAP_AIDL" ] || ABORT "remaster_models: $SNAP_AIDL not found"
+LOG "- libsnap_aidl: a failed Open releases the SNAP service"
+python3 - "$SNAP_AIDL" << 'PYEOF' || ABORT "remaster_models: failed to patch libsnap_aidl.snap.samsung.so"
+import hashlib, struct, sys
+
+# .text only: snap_vendor_brand edits a property name in .rodata of the same file
+TEXT = slice(0xC000, 0x222C0)
+ORIGINAL = "b88fae0b6ddf4130c8f0db8123ddc605d7bc62122de377e3a985779fbab7e282"
+PATCHED = "56d8ac8d801297e97eb6bee4ea47cdb840068b4909d98cbc9c48b188cb06e3bb"
+new = [0x70F564E1, 0x70F52F82, 0x50F5A063, 0x528000C0, 0x2A0803F3, 0x94001D86,
+       0xD0000040, 0xF9439000, 0x940009C7, 0x2A1303E0, 0x140001E1]
+d = open(sys.argv[1], "rb").read()
+text = lambda: hashlib.sha256(d[TEXT]).hexdigest()
+assert d[0x5A2B:].startswith(b"snap_aidl_v6\0") and d[0x5383:].startswith(b"%s Status NOT OK!\0"), "strings moved"
+if text() != PATCHED:
+    assert text() == ORIGINAL, "unknown libsnap_aidl " + text()
+    d = d[:0x1AD8C] + struct.pack("<11I", *new) + d[0x1AD8C + 44:]
+    assert text() == PATCHED, "unexpected result"
+    open(sys.argv[1], "wb").write(d)
+PYEOF
+
+unset REMASTER_MODELS_DIR PRS_APK MIDAS_DNN SNAP_AIDL

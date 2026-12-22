@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_title">Abyss から戻りました</string>
+    <string name="wb_when">%1$s ～ %2$s · Abyss の使用時間：%3$s</string>
+    <string name="wb_battery">バッテリー残量：%1$d %% → %2$d %% · 消費量（実測値）：%3$s mAh</string>
+    <string name="wb_battery_nomah">バッテリー残量：%1$d %% → %2$d %%</string>
+    <string name="wb_charging">うち充電器の接続時間：%s</string>
+    <string name="wb_estimate">開始時の予測：約 %1$s（%2$s～%3$s）</string>
+    <string name="wb_estimate_mode">開始時の予測：約 %1$s（%2$s～%3$s）、%4$s</string>
+    <string name="wb_pace_in">実際の消費量に基づく時間：約 %s（予測範囲内）✓</string>
+    <string name="wb_pace_out">実際の消費量に基づく時間：約 %s（予測範囲外）</string>
+    <string name="wb_pace_none">使用時間が短いため、予測と比較できません。</string>
+    <string name="wb_pace_mixed">予測は画面を消した状態で出力先を変えずに音楽を再生する場合のものです。今回はほとんどの時間で条件が異なるため、比較できません。</string>
+    <string name="wb_calls">Abyss の使用中にかかってきた電話や送信された SMS は端末に届いていないため、Android では表示できません。通信事業者から不在着信のお知らせが SMS で届く場合があります。</string>
+    <string name="wb_crash">Abyss が予期せず終了したか、端末が再起動しました。再生位置は保持されています（15 秒ごとに保存）。</string>
+    <string name="wb_music_only">Abyss が 2 回連続で予期せず終了したため、次回はアプリを無効にして音楽のみで起動します。</string>
+    <string name="wb_end">終了時刻：%1$s。終了理由：%2$s。</string>
+    <string name="wb_end_user">「Back to Android」を選択しました</string>
+    <string name="wb_end_guard_hold">電源キーを 10 秒間長押ししました</string>
+    <string name="wb_end_guard_hangup">Abyss が応答しなくなったため、安全サービスが Android を起動しました</string>
+    <string name="wb_end_crash">Abyss が予期せず終了し、自動的に Android に戻りました</string>
+    <string name="wb_end_error">Abyss でエラーが発生したため、Android に戻りました</string>
+    <string name="wb_end_audio">オーディオシステムが再起動を繰り返したため、Abyss が Android を起動しました</string>
+    <string name="wb_end_unknown">Abyss の外部から Android が起動されました</string>
+    <string name="wb_log_title">Abyss のログの末尾：</string>
+    <string name="wb_ok">OK</string>
+    <string name="enter_music_only">次回は音楽のみ利用できます。Abyss が 2 回連続で予期せず終了したため、次の 1 回だけアプリを無効にします。</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigate_up">戻る</string>
+
+    <string name="state_plays_label">再生</string>
+    <string name="state_out_label">出力</string>
+    <string name="state_battery_label">バッテリー</string>
+    <string name="state_plays_radio">%1$s（ラジオ）</string>
+    <string name="state_plays_song">%1$s</string>
+    <string name="state_plays_nothing">まだ再生していません</string>
+    <string name="state_out_wired">有線ヘッドホン</string>
+    <string name="state_out_bt">%1$s（Bluetooth: Home › Connect）</string>
+    <string name="state_out_none">何も接続されていません。「Bluetoothとオーディオ」でBluetoothヘッドホンをペアリングしてください。</string>
+    <string name="state_battery">%1$d %%</string>
+    <string name="state_battery_hours">%1$d %% · 音楽再生は約%2$s時間</string>
+    <string name="state_battery_unknown">不明</string>
+    <string name="enter_more">停止する機能と引き続き使える機能 ›</string>
+    <string name="enter_note">Androidに戻るまで通話、SMS、アラームは保留されます。戻るにはサイドメニューの「Back to Android」を選ぶか、電源キーを10秒間長押ししてください。</string>
+
+    <string name="sec_quick">クイック設定</string>
+    <string name="sec_apps_list">Abyssのアプリ</string>
+    <string name="sec_system">システム</string>
+    <string name="apps_install">アプリをインストール</string>
+    <string name="apps_install_sum">署名済みの.abyssappファイルまたは配信元から</string>
+    <string name="next_entry_note">次回Abyssに入ると適用されます。</string>
+
+    <string name="sec_audio">Bluetoothとオーディオ</string>
+    <string name="sec_internet">インターネット</string>
+    <string name="sec_navigation">操作とキー</string>
+    <string name="sec_screen">画面と電源</string>
+    <string name="sec_before">開始前に</string>
+    <string name="sec_before_sum">停止する機能、引き続き使える機能、戻る方法</string>
+    <string name="sec_advanced">詳細設定</string>
+    <string name="sec_advanced_sum">状態、シェルでの調整、今後の予定</string>
+
+    <string name="app_captures">保存した曲</string>
+    <string name="app_update">ファイルから更新…</string>
+    <string name="app_update_sum">このアプリの新しいバージョンの署名済み.abyssappファイルを選択します。インストール画面で変更点を確認できます。</string>
+
+    <string name="app_music">音楽</string>
+    <string name="music_sum">microSDカードと端末ストレージのライブラリ</string>
+    <string name="music_now_title">再生を再開</string>
+    <string name="music_now">%1$s、%2$sから</string>
+    <string name="music_now_shuffle">%1$s、%2$sから · シャッフルオン</string>
+    <string name="music_now_radio_last">最後にラジオを聴いたため、再生画面にはラジオが表示されます。この曲は「音楽」から再開できます。</string>
+    <string name="music_where_title">音楽の保存場所</string>
+    <string name="music_where_body">microSDカードと端末ストレージのすべての音声ファイルをアーティスト、アルバム、フォルダ別に表示します。Androidで追加した曲は次回Abyssに入ると表示されます。</string>
+
+    <string name="sec_bt_quality">Bluetoothの音質</string>
+    <string name="sec_volume">音量</string>
+    <string name="bt_codec_title">最適なコーデック</string>
+    <string name="bt_codec_summary">Abyssが使用できる最上位のコーデックです。ヘッドホンが対応していない場合はAAC、次にSBCを試します。</string>
+    <string name="bt_codec_ldac">LDAC</string>
+    <string name="bt_codec_aac">AAC</string>
+    <string name="bt_codec_sbc">SBC</string>
+    <string name="bt_offload_title">オーディオDSP経由のBluetooth（試験的）</string>
+    <string name="bt_offload_summary">オーディオDSPがCPUに代わってBluetooth音声をエンコードし、音楽の再生中も端末をスリープさせます。この端末での動作は未確認です。音が出ない場合や途切れる場合はオフにしてください。次回AbyssでBluetoothをオンにすると適用されます。</string>
+    <string name="bt_offload_short">DSP処理</string>
+
+    <string name="net_format_short">モバイル通信時のラジオ: %1$s</string>
+
+    <string name="sec_keys">Abyssのキー</string>
+    <string name="nav_short">ホームは1画面 · ▲ + ● プレーヤー · ▲ + ▼ 戻る</string>
+
+    <string name="sec_screen_group">画面</string>
+    <string name="sec_power">電源</string>
+    <string name="battery_title">バッテリー</string>
+    <string name="battery_detail">現在%1$d %%です。Abyssで画面を消して音楽を再生したときの消費電流は%2$d mAでした。あと約%3$s時間再生できます。</string>
+    <string name="battery_detail_unlearned">現在%1$d %%です。Abyssで画面を消して音楽を約10分間再生すると、消費電流の測定が完了し、残りの再生時間が表示されます。</string>
+    <string name="screen_short">画面点灯 %1$s · 明るさ %2$d · ディープスリープ %3$s</string>
+    <string name="suspend_short_on">オン</string>
+    <string name="suspend_short_off">オフ</string>
+
+
+    <string name="sec_diag">診断</string>
+    <string name="adv_state_title">Abyssの状態</string>
+    <string name="adv_tuning_title">調整</string>
+    <string name="adv_tuning_count">シェルで設定した値の数: %1$d</string>
+    <string name="adv_tuning_none">シェルで設定した値はありません。ここに表示されていない設定はすべて初期値です。</string>
+    <string name="adv_tuning_hint">シェルからsetpropで設定します（persist.abyss.…）。Abyssに入ると値が読み込まれます。</string>
+    <string name="adv_orphan_captures">アンインストール済みアプリで保存した曲</string>
+    <string name="sec_coming_next">今後の予定</string>
+    <string name="sec_scripts_title">スクリプト</string>
+    <string name="sec_apps_title">アプリとコンテナ</string>
+</resources>

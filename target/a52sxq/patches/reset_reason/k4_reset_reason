@@ -1,0 +1,88 @@
+#!/system/bin/sh
+# k4_reset_reason - why did the phone restart last time? (target/a52sxq/patches/reset_reason)
+#
+#   adb shell su -c k4_reset_reason     prints the reason of the last reset and the raw values
+#
+# 5.4 has /proc/reset_reason (Samsung sec_debug). The 6.12 kernels do not, so every unexpected restart there looked
+# like a plain "reboot". The Samsung bootloader writes the reason into the ap_health record of the "debug" partition
+# (5.4 include/linux/samsung/debug/sec_debug_partition_type.h: offset 8 KiB, magic "APHEALTH", u32 last_rst_reason
+# after the 16-byte header; codes = enum USER_UPLOAD_CAUSE_* in sec_debug.h) and the 5.4 kernel sets it back to 0
+# after reading it (sec_debug_user_reset.c). On 6.12 this script reads it once per boot, as root, read-only (the
+# 5.4-style consume step is --consume, not used at boot until it has run on a phone):
+#   sys.k4.reset_reason=<KPON|DPON|WPON|SPON|MPON|PPON|RPON|BPON|NPON|TPON|CPON|none|unavailable>
+#   sys.k4.reset_raw=src=<proc|ap_health|none> rr=<n> pon=<hex> fault=<hex>
+#   sys.k4.reset_unexpected=1|0|unknown (1 = kernel panic, watchdog, PMIC reset, key reset, thermal, modem crash;
+#                                     unknown = a 6.12 record that says reboot/power-on/none: 6.12 does not arm the
+#                                     IMEM crash magic as 5.4 does, so the bootloader may call a hang a normal reboot)
+#   persist.sys.k4.reset_history=<epoch>:<reason>,...   newest first, up to 10 entries in 91 bytes, survives the next reset
+# and one logcat line (tag K4Reset).
+# Testing: RR_ROOT=<dir> prefixes /proc and /dev paths; --boot then prints the properties instead of setting them.
+
+BOOT=0; CONSUME=0
+for a in "$@"; do
+    case "$a" in --boot) BOOT=1 ;; --consume) CONSUME=1 ;; esac
+done
+R="$RR_ROOT"
+DEV=""
+for d in "$R/dev/block/by-name/debug" "$R/dev/block/bootdevice/by-name/debug"; do
+    [ -e "$d" ] && { DEV="$d"; break; }
+done
+OFF=8192            # SEC_DEBUG_AP_HEALTH_OFFSET
+MAGIC=48544c4145485041
+RR_OFF=$((OFF + 16))
+PON_OFF=$((OFF + 96))   # last_dcvs.pon.pon_reason (u64), then fault_reason
+
+name() { # USER_UPLOAD_CAUSE_* -> 5.4 /proc/reset_reason text
+    case "$1" in
+        1) echo SPON ;; 2) echo WPON ;; 3) echo DPON ;; 4) echo KPON ;; 5) echo MPON ;; 6) echo PPON ;;
+        7) echo RPON ;; 8) echo BPON ;; 9) echo NPON ;; 10) echo TPON ;; 11) echo CPON ;; 12) echo NPON ;;
+        0) echo none ;; *) echo unknown ;;
+    esac
+}
+num() { od -A n -t "$1" -j "$2" -N "$3" "$DEV" 2>/dev/null | tr -d ' \n'; }
+
+SRC=none; RR=""; PON=""; FAULT=""; REASON=unavailable
+P="$(cat "$R/proc/reset_reason" 2>/dev/null | head -n 1 | tr -cd 'A-Z')"
+if [ -n "$P" ]; then
+    SRC=proc; REASON="$P"
+elif [ -n "$DEV" ] && [ "$(num x8 $OFF 8)" = "$MAGIC" ]; then
+    SRC=ap_health
+    RR="$(num u4 $RR_OFF 4)"
+    PON="$(num x8 $PON_OFF 8)"
+    FAULT="$(num x8 $((PON_OFF + 8)) 8)"
+    REASON="$(name "$RR")"
+    # consume it as the 5.4 kernel does, so the next boot never reports this reset again
+    if [ "$CONSUME" = 1 ] && [ -n "$RR" ] && [ "$RR" != 0 ]; then
+        printf '\000\000\000\000' | dd of="$DEV" bs=1 seek=$RR_OFF count=4 conv=notrunc 2>/dev/null
+        [ "$(num u4 $RR_OFF 4)" = 0 ] || REASON="$REASON-uncleared"
+    fi
+fi
+case "$REASON" in
+    KPON*|DPON*|WPON*|SPON*|MPON*|PPON*|TPON*|CPON*) UNEXP=1 ;;
+    *) UNEXP=0 ;;
+esac
+[ "$SRC" = ap_health ] && [ "$UNEXP" = 0 ] && UNEXP=unknown
+hist() { # hist <old>: prepend this boot, keep 10 and at most 91 bytes (a longer value makes setprop fail: PROP_VALUE_MAX)
+    H=""
+    for e in $(echo "$(date +%s 2>/dev/null || echo 0):$REASON,$1" | tr ',' '\n' | grep -E '^[0-9]+:[A-Za-z_-]+$' | head -n 10); do
+        C="${H:+$H,}$e"
+        [ ${#C} -le 91 ] || break
+        H="$C"
+    done
+    echo "$H"
+}
+RAW="src=$SRC rr=${RR:-na} pon=${PON:-na} fault=${FAULT:-na}"
+if [ "$BOOT" = 1 ]; then
+    if [ -n "$R" ]; then
+        echo "sys.k4.reset_reason=$REASON"; echo "sys.k4.reset_raw=$RAW"; echo "sys.k4.reset_unexpected=$UNEXP"
+        echo "persist.sys.k4.reset_history=$(hist "${RR_HISTORY:-}")"
+    else
+        setprop persist.sys.k4.reset_history "$(hist "$(getprop persist.sys.k4.reset_history)")"
+        setprop sys.k4.reset_raw "$RAW"
+        setprop sys.k4.reset_unexpected "$UNEXP"
+        setprop sys.k4.reset_reason "$REASON"
+        log -t K4Reset -p "$([ $UNEXP = 1 ] && echo w || echo i)" "last reset $REASON ($RAW)"
+    fi
+else
+    echo "last reset: $REASON (unexpected=$UNEXP) $RAW"
+fi

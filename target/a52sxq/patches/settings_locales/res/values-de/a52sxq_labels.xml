@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">AOD-Helligkeit</string>
+    <string name="settings_aod_brightness_legacy_highest">Höchste Stufe (ältere Einstellung)</string>
+    <string name="sec_ext_hdr_brightness_title">Bildschirm für HDR aufhellen</string>
+    <string name="sec_ext_hdr_brightness_summary">Erhöht die Helligkeit bei HDR-Videos und HDR-Fotos. Schalte diese Option aus, um die normale Helligkeit beizubehalten.</string>
+    <string name="sec_ext_adaptive_delay_title">Verzögerung bei adaptiver Bildwiederholrate</string>
+    <string name="sec_ext_adaptive_delay_summary">%1$s nach der letzten Berührung auf 60 Hz wechseln</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Wird nur verwendet, wenn die Bildwiederholrate auf „Adaptiv“ eingestellt ist</string>
+    <string name="sec_ext_pure_black_title">Tiefschwarz im Dunkelmodus</string>
+    <string name="sec_ext_pure_black_summary">Apps mit dem dunklen Android-Design verwenden Schwarz statt Dunkelgrau. Karten und Bereiche von One UI bleiben unverändert.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI-Lautstärkeregler (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Ein schmaler, abgerundeter Regler zeigt die aktuelle Lautstärke als Zahl an.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS-Schnellzugriff (experimentell)</string>
+    <string name="sec_ext_shoal_qs_summary">Ordnet die Schnelleinstellungen wie in IchthysOS an. Das Tastenraster und die Tastenbilder von Good Lock QuickStar sowie die Layout-Einstellungen für den One UI-Schnellzugriff werden dabei ignoriert. Beim Ändern dieser Option startet die Statusleiste neu.</string>
+    <string name="sec_ext_shoal_accent_title">Akzentfarbe</string>
+    <string name="sec_ext_shoal_accent_summary">Aktive Tasten, Punkte, Sekundenanzeige und Schieberegler wie in IchthysOS in der Designfarbe anzeigen.</string>
+    <string name="sec_ext_shoal_clock_title">Uhr in der kompakten Ansicht</string>
+    <string name="sec_ext_shoal_clock_summary">Zeigt die IchthysOS-Uhr mit Sekunden auch in der kompakten Ansicht an. Beim Ändern dieser Option startet die Statusleiste neu.</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Tastenvibration</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Beim Ein- und Ausschalten sowie beim Gedrückthalten einer Taste vibrieren.</string>
+    <string name="sec_ext_shoal_slider_title">Helligkeitsregler</string>
+    <string name="sec_ext_shoal_slider_summary">Helligkeitsregler im Schnellzugriff anzeigen.</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Helligkeitsregler unter den Tasten</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Verschiebt den Helligkeitsregler unter die Tasten.</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Vibration beim Regeln der Helligkeit</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Beim Verschieben des Helligkeitsreglers vibrieren.</string>
+    <string name="sec_ext_shoal_auto_pills_title">Tasten für automatische Helligkeit</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Tasten für minimale und automatische Helligkeit neben dem Regler anzeigen.</string>
+    <string name="sec_ext_shoal_floor_title">Minimale automatische Helligkeit</string>
+    <string name="sec_ext_shoal_floor_summary">Die automatische Helligkeit unterschreitet den am Regler eingestellten Mindestwert nicht.</string>
+    <string name="sec_ext_shoal_weather_title">Wetter in der Kopfzeile</string>
+    <string name="sec_ext_shoal_weather_summary">Zeigt die Wetterlage, die aktuelle Temperatur und die Höchst- und Tiefstwerte des Tages aus der One UI-Wetter-App.</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Platz für den Mediaplayer reservieren</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Hält den Platz des angedockten Mediaplayers auch ohne Wiedergabe frei.</string>
+    <string name="sec_ext_shoal_dock_custom_title">Vierte Medientaste</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Fügt die erste benutzerdefinierte Aktion der App zum angedockten Mediaplayer hinzu.</string>
+    <string name="sec_ext_shoal_show_edit_title">Bearbeitungstaste</string>
+    <string name="sec_ext_shoal_show_edit_summary">Taste zum Bearbeiten der Schnelleinstellungen anzeigen.</string>
+    <string name="sec_ext_shoal_notes_title">Notizseite</string>
+    <string name="sec_ext_shoal_notes_summary">Zeigt links neben den Tasten eine Seite für Notizen an.</string>
+    <string name="sec_ext_slim_recents_title">Aktuelle Apps mit Slim (experimentell)</string>
+    <string name="sec_ext_slim_recents_summary">Die Taste für aktuelle Apps öffnet wie in IchthysOS einen Seitenbereich. Wischgesten öffnen weiterhin die Übersicht der aktuellen Apps von One UI.</string>
+    <string name="sec_ext_slim_recents_main_title">Slim für aktuelle Apps verwenden</string>
+    <string name="sec_ext_slim_recents_panel_category">Bereich</string>
+    <string name="sec_ext_slim_recents_gravity_title">Position des Bereichs</string>
+    <string name="sec_ext_slim_recents_scale_title">Größe des Bereichs</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kartenvorschau</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maximale Anzahl an Apps</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Eckenradius der Karten</string>
+    <string name="sec_ext_slim_recents_animation_title">Animation beim Öffnen und Schließen</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Ausgeblendete Apps</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Symbolpaket</string>
+    <string name="sec_ext_slim_recents_membar_category">Speicherleiste</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM-Leiste anzeigen</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Speichernutzung oben im Bereich anzeigen.</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Zum Schließen aller Apps gedrückt halten</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Halte die Speicherleiste gedrückt, um alle aktuellen Apps außer den Favoriten zu schließen.</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Farbe der RAM-Leiste</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Textfarbe der RAM-Anzeige</string>
+    <string name="sec_ext_slim_recents_sidebar_category">App-Seitenleiste</string>
+    <string name="sec_ext_slim_recents_sidebar_title">App-Seitenleiste anzeigen</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Zeigt bei geöffnetem Bereich ausgewählte Apps am gegenüberliegenden Bildschirmrand an. Wische eine App zur Seite, um sie beim Schließen der Übersicht zu starten.</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Apps in der Seitenleiste</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Größe der Seitenleiste</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">App-Namen ausblenden</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Zusammen mit dem Bereich öffnen</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Hintergrundfarbe der Seitenleiste</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Textfarbe der Seitenleiste</string>
+    <string name="sec_ext_slim_recents_tips_title">Tipps</string>
+    <string name="sec_ext_slim_recents_tips_summary">Drücke erneut auf die Taste für aktuelle Apps, um zur vorherigen App zu wechseln. Halte die Karte für App-Info, geteilten Bildschirm oder erzwungenen Stopp gedrückt. Halte das Symbol gedrückt, um die App als Favoriten zu markieren. Ziehe zwei Finger auf der Liste zusammen, um alle Apps zu schließen. Wenn in den Sicherheitseinstellungen „Fenster anheften“ aktiv ist, kannst du die aktuelle App über die Stecknadel anheften.</string>
+    <string name="sec_ext_gpu_driver_add_checking">Treiber wird geprüft…</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatisch</item>
+        <item>Automatisch, heller</item>
+        <item>Sehr niedrig</item>
+        <item>Niedrig</item>
+        <item>Mittel</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 Sekunde</item>
+        <item>1,5 Sekunden</item>
+        <item>2 Sekunden</item>
+        <item>2,5 Sekunden</item>
+        <item>3 Sekunden</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">Verwendeter GPU-Treiber</string>
+    <string name="sec_ext_gpu_driver_title">GPU-Treiber</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktiv)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Bei diesem Start ohne Root wird der Herstellertreiber verwendet. Deine Auswahl bleibt für Starts mit Root gespeichert.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s ausgewählt. Starte neu, um diesen Treiber zu verwenden.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Neustart erforderlich</string>
+    <string name="sec_ext_gpu_driver_restart_summary">Nach einem Neustart wird %1$s verwendet. Bis dahin bleibt %2$s aktiv.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Jetzt neu starten</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU-Treiberwechsel rückgängig gemacht</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Das Telefon konnte mit %1$s nicht vollständig starten und ist deshalb zu %2$s zurückgekehrt.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktiv, von %2$s eingebunden)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s bindet %1$s ein. Dieser Treiber wird unabhängig von der Auswahl hier verwendet. Für einen anderen Treiber deaktiviere das Modul %3$s in %2$s und starte neu.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">deine Root-Verwaltung</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (in /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Treiber des Moduls %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Hinzugefügter Treiber</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU-Treiber nicht verfügbar</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s fehlt oder ist beschädigt. Daher wird %2$s verwendet.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU-Treiber nicht installiert</string>
+    <string name="sec_ext_gpu_driver_add_title">Treiber hinzufügen…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Adreno-Treiber aus einer ZIP-Datei installieren (Treibermodul oder nur Bibliotheken)</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s hinzugefügt</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Als GPU-Treiber verwenden? Die Installation erfolgt beim nächsten Neustart. Falls das Telefon damit nicht vollständig startet, wird beim darauffolgenden Neustart wieder %1$s verwendet.</string>
+    <string name="sec_ext_gpu_driver_add_use">Verwenden</string>
+    <string name="sec_ext_gpu_driver_add_later">Später</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Treiber nicht hinzugefügt</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Kein Adreno-Treiber in dieser Datei (libGLESv2_adreno.so fehlt).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Dieser Treiber enthält nur 32-Bit-Bibliotheken (lib/). Das Telefon benötigt 64-Bit-Bibliotheken (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Treiber unvollständig. Es fehlt: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s ist keine 64-Bit-ARM-Bibliothek.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Diese Datei ist keine Adreno-Treiberbibliothek: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s enthält keine Adreno-Version (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Der Treiber ist zu groß (mehr als %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Dies ist keine ZIP-Datei.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s ist bereits in der Liste enthalten.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nicht genügend freier Speicherplatz.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Die Datei konnte nicht gelesen oder kopiert werden.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Treiber entfernen…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Treiber entfernen</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s stammt aus dem Modul %3$s von %2$s. Zum Entfernen deinstalliere oder deaktiviere das Modul in %2$s und starte neu. Stattdessen in dieser Liste ausblenden?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$s bindet %1$s aus dem Modul %3$s ein. Dieser Treiber wird unabhängig von der Auswahl hier verwendet. Zum Entfernen deinstalliere oder deaktiviere das Modul in %2$s und starte neu.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Ausblenden</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s löschen? Die Dateien werden beim nächsten Neustart gelöscht.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s löschen?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Löschen</string>
+    <string name="sec_ext_gpu_driver_cancel">Abbrechen</string>
+    <string name="sec_ext_kernel_active_title">Verwendeter Kernel</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Kein integrierter Kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ein nicht integrierter Kernel</string>
+    <string name="sec_ext_kernel_title">Kernel wechseln…</string>
+    <string name="sec_ext_kernel_summary">Integriert: %1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s – aktiv</string>
+    <string name="sec_ext_kernel_switch_title">Zu %1$s wechseln?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s erneut installieren?</string>
+    <string name="sec_ext_kernel_msg_experimental">Experimenteller Kernel. Möglicherweise startet das Telefon nicht oder einige Funktionen sind nicht verfügbar.</string>
+    <string name="sec_ext_kernel_msg_how">Das Telefon startet in TWRP neu, installiert den Kernel und startet von selbst neu (etwa eine Minute). Berühre es währenddessen nicht.</string>
+    <string name="sec_ext_kernel_msg_default">Hiermit wird der Kernel dieser ROM-Version (boot, vendor_boot und dtbo) genau so wiederhergestellt, wie ihn das ROM installiert.</string>
+    <string name="sec_ext_kernel_msg_rollback">Falls das Telefon nicht startet, öffne TWRP (ausschalten, dann bei angeschlossenem USB-Kabel Lauter und Ein/Aus gedrückt halten), tippe auf „Install“ und flashe %1$s. Die Datei bleibt dort, solange ein anderer Kernel ausgewählt ist.</string>
+    <string name="sec_ext_kernel_msg_ota">Bei einem ROM-Update bleibt %2$s erhalten. Zuerst wird die neue Version installiert, dann das darin enthaltene Paket für %2$s. Falls das fehlschlägt, startet das Telefon mit %1$s und auf dieser Seite erscheint ein Hinweis.</string>
+    <string name="sec_ext_kernel_install">Neu starten und installieren</string>
+    <string name="sec_ext_kernel_cancel">Abbrechen</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Kernel wird vorbereitet…</string>
+    <string name="sec_ext_kernel_err_title">Kernel nicht geändert</string>
+    <string name="sec_ext_kernel_err_damaged">Das integrierte Paket für %1$s ist beschädigt (Prüfsumme stimmt nicht überein). Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_err_space">Nicht genügend freier Speicherplatz für die Kernelpakete. Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_err_space_at">Nicht genügend freier Speicherplatz in %1$s (%2$d MB frei, %3$d MB erforderlich). Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_msg_lock">Die Bildschirmsperre ist aktiviert. Vor der Kernelinstallation wirst du im Wiederherstellungsmodus eventuell nach deiner PIN, deinem Muster oder deinem Passwort gefragt. Gib es dort ein, um fortzufahren.</string>
+    <string name="sec_ext_kernel_err_io">Die Installationsdateien konnten nicht vorbereitet werden. Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_err_reboot">Das Telefon konnte nicht in TWRP neu starten. Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_warn_tethering">Dieses ROM wurde mit der Tethering-Version %2$s auf %1$s nicht getestet. Hotspot und USB-Tethering funktionieren auf %1$s möglicherweise nicht. Alles andere ist nicht betroffen, und du kannst jederzeit unter Einstellungen &gt; Kernel zurückwechseln.</string>
+    <string name="sec_ext_kernel_switch_anyway">Trotzdem wechseln</string>
+    <string name="sec_ext_kernel_err_tethering">Dieses ROM kann nicht bestätigen, dass %1$s die Tethering-Version %2$s unterstützt. Behalte deinen aktuellen Kernel (%3$s). Wenn du %1$s manuell in TWRP flashst, wird diese Prüfung übersprungen und das Telefon startet möglicherweise immer wieder neu. Warte auf eine kompatible ROM-Version.</string>
+    <string name="sec_ext_kernel_done_title">Kernel installiert</string>
+    <string name="sec_ext_kernel_done_summary">%1$s ist aktiv (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Kernelwechsel nicht abgeschlossen</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s wurde nicht installiert oder ist nicht gestartet. Aktiv: %2$s (Linux %3$s). TWRP-Protokoll: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Wieder bei %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s wurde durch %1$s ersetzt, den Kernel dieser ROM-Version. Das passiert beim Flashen in TWRP (ein ROM-Update behält den ausgewählten Kernel bei). Über „Kernel wechseln…“ kannst du %2$s erneut installieren.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Beim Update auf K4_UN1CA %3$s konnte %2$s nicht erneut installiert werden (Grund: %4$s). Daher verwendet das Telefon %1$s, den Kernel dieser ROM-Version. Über „Kernel wechseln…“ kannst du %2$s erneut installieren. TWRP-Protokoll: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s ist in K4_UN1CA %3$s nicht enthalten. Daher blieb beim Update %1$s erhalten, der Kernel dieser ROM-Version.</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (Original, 2021)</item>
+        <item>V@0530.55.1 (Original, 2025)</item>
+        <item>V@0849.0 (Sept. 2025, Standard)</item>
+        <item>V@0863.1 (Dez. 2025)</item>
+    </string-array>
+</resources>

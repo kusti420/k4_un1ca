@@ -1,0 +1,12 @@
+diff --git a/smali/android/app/LoadedApk$ReceiverDispatcher$Args.smali b/smali/android/app/LoadedApk$ReceiverDispatcher$Args.smali
+--- a/smali/android/app/LoadedApk$ReceiverDispatcher$Args.smali
++++ b/smali/android/app/LoadedApk$ReceiverDispatcher$Args.smali
+@@ -418,6 +418,8 @@
+ 
+     move-result-object v0
+ 
++    if-eqz v0, :cond_7
++
+     invoke-virtual {v0}, Landroid/os/Looper;->isPerfLogEnable()Z
+ 
+     move-result v0

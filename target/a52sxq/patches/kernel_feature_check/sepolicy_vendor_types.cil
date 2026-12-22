@@ -1,4 +1,4 @@
-(allow k4kcheck sysfs_battery (dir (getattr search)))
-(allow k4kcheck sysfs_battery (file (getattr)))
-(allow k4kcheck vendor_sysfs_kgsl (dir (getattr search)))
-(allow k4kcheck vendor_sysfs_kgsl (file (read getattr open)))
+(allow kernel_check sysfs_battery (dir (getattr search)))
+(allow kernel_check sysfs_battery (file (getattr)))
+(allow kernel_check vendor_sysfs_kgsl (dir (getattr search)))
+(allow kernel_check vendor_sysfs_kgsl (file (read getattr open)))

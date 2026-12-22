@@ -1,0 +1,2 @@
+# Kernel selector package store (target/a52sxq/patches/kernel_selector/sepolicy/file_contexts)
+/(system|system/system)/etc/kernels(/.*)?       u:object_r:kernel_pkg_file:s0

@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: backport stream-stop, request ownership and unbind fixes
 
 Stopping a DeviceAsWebcam stream on the 5.4 gadget panicked the kernel:

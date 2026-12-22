@@ -43,7 +43,7 @@ print("  - camera protection stroke: 37px -> 2.2966mm, read per cutout view")
 f = one("com/android/systemui/statusbar/PowerButtonReveal.smali")
 s = open(f).read()
 PBR = "Lcom/android/systemui/statusbar/PowerButtonReveal;"
-K4 = "Lcom/android/systemui/statusbar/K4PowerKeyY;"
+K4 = "Lcom/android/systemui/statusbar/SecPowerKeyY;"
 m = re.search(r"^\.method public final setRevealAmountOnScrim\(FLcom/android/systemui/statusbar/LightRevealScrim;\)V\n.*?^\.end method\n", s, re.M | re.S)
 assert m, "setRevealAmountOnScrim"
 body = m.group(0)
@@ -55,10 +55,10 @@ if K4 not in body:
     assert loc and int(loc.group(1)) + 3 <= 16, "p0/p2 no longer 4-bit registers"
     s = s[:m.start()] + body.replace(read, hook, 1) + s[m.end():]
     open(f, "w").write(s)
-open(os.path.join(os.path.dirname(f), "K4PowerKeyY.smali"), "w").write("""\
+open(os.path.join(os.path.dirname(f), "SecPowerKeyY.smali"), "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4PowerKeyY.java"
+.source "SecPowerKeyY.java"
 
 
 # a52sxq resolution_systemui_misc patch: the Y of the power key for the light reveal, in the pixels the scrim is

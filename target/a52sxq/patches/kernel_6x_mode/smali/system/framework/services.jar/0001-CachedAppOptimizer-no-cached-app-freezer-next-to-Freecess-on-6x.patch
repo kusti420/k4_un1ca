@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kusti420 <kusti420@localhost>
+Date: Sun, 22 Nov 2026 12:00:00 +0200
+Subject: [PATCH] CachedAppOptimizer: no cached-app freezer next to Freecess on the 6.x kernel
+
+On the ROM's 5.4 kernel there is no cgroup v2 freezer, so Freezer.isFreezerSupported() is false and only
+Samsung Freecess (MARs, cgroup v1 /dev/freezer, kfreecess netlink) freezes apps. The 6.12 kernel has the
+cgroup v2 freezer, so the AOSP cached-app freezer would switch itself on as well and freeze the same apps
+through cgroup.freeze behind Freecess' back (Freecess thaws through /dev/freezer, the app stays v2-frozen).
+Samsung only runs both together in "one freezer" mode (kfreecess answer 0x60000000), which the 6.12
+freecess.ko does not negotiate by default (max_version=1 = the 5.4 answer 0x10000000).
+
+On the default path (Settings.Global cached_apps_freezer neither "enabled" nor "disabled", device_config
+activity_manager_native_boot/use_freezer true) leave mUseFreezer false while ro.boot.a52sxq.k612vb is set,
+i.e. exactly the 5.4 state. Developer options > "Suspend execution for cached apps" = Enabled still turns
+the AOSP freezer on (one-freezer experiments). Property unset (5.4 kernel): unchanged.
+---
+ smali/com/android/server/am/CachedAppOptimizer.smali | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/smali/com/android/server/am/CachedAppOptimizer.smali b/smali/com/android/server/am/CachedAppOptimizer.smali
+index b49866d..84b3fd2 100644
+--- a/smali/com/android/server/am/CachedAppOptimizer.smali
++++ b/smali/com/android/server/am/CachedAppOptimizer.smali
+@@ -5599,6 +5599,14 @@
+
+     if-eqz v0, :cond_2
+
++    const-string v0, "ro.boot.a52sxq.k612vb"
++
++    invoke-static {v0, v2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-nez v0, :cond_2
++
+     goto :goto_0
+
+     :cond_2
+--
+2.47.0

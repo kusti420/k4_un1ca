@@ -24,5 +24,7 @@ done << 'LIST'
 SecCalculator SecCalculator_12.6.00.35.apk 50aa3f9b70ee7af8e9243d826107605b358ef4af6e999e1a4b714e067e48b8d1
 ClockPackage ClockPackage_12.6.05.23.apk cba916854df8c8ab262b11e916dccde170e127bcde7c12119cdc61d24d0cb977
 Tips Tips_9.0.00.34.apk cef5d49191b994bb82a31996409afa1041ab1238b6678280a3368ab69ef8a4b4
+SamsungNotes SamsungNotes_4.4.48.15.apk 484d3dd599355789508034ba90af9a35e09f81532564a992c131710632a467ce
+VoiceRecorder VoiceRecorder_21.5.92.11.apk 4bb8e9b46be86b26ef98016370d4074d09b4c1b02abfe23fc77c2e24e29d08e3
 LIST
 unset RESTORE_APPS_DIR NAME APK SHA

@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Host test of k4-leveldb-stale: every scenario builds a fake /data under K4LDB_ROOT, runs the real script and compares
+# Host test of mp_leveldb_cleanup: every scenario builds a fake /data under MPLDB_ROOT, runs the real script and compares
 # the whole tree before/after (path, owner, type), so anything removed that should not be shows up. The tree has
 # real owners: the test re-runs itself in a user namespace (unshare --map-auto --map-root-user, needs a subuid range
 # of at least 65536) so it can chown to app uids like 10274/10293; users other than 0 have uids above 65535, so they
 # are only covered by "not an app uid of this user" cases here (multi-user removal is covered on the phone).
-# SELinux contexts come from a K4LDB_LABELS file. Nothing here is shipped.
-# Usage: run.sh [-v]   (-v: print the script's log of every scenario). K4LDB_TEST_SH=<shell> picks the shell.
+# SELinux contexts come from a MPLDB_LABELS file. Nothing here is shipped.
+# Usage: run.sh [-v]   (-v: print the script's log of every scenario). MPLDB_TEST_SH=<shell> picks the shell.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-if [ "$(id -u)" != 0 ] && [ -z "${K4LDB_IN_NS:-}" ]; then
-    K4LDB_IN_NS=1 exec unshare --map-auto --map-root-user "$BASH" "$0" "$@"
+if [ "$(id -u)" != 0 ] && [ -z "${MPLDB_IN_NS:-}" ]; then
+    MPLDB_IN_NS=1 exec unshare --map-auto --map-root-user "$BASH" "$0" "$@"
 fi
-SCRIPT="$HERE/../k4-leveldb-stale"
-SH="${K4LDB_TEST_SH:-bash}"
+SCRIPT="$HERE/../mp_leveldb_cleanup"
+SH="${MPLDB_TEST_SH:-bash}"
 VERBOSE=false
 [ "${1:-}" = -v ] && VERBOSE=true
 T="$(mktemp -d)"
@@ -77,7 +77,7 @@ snap() { (cd "$T/root" && find . -printf '%p %U %y\n' | LC_ALL=C sort); }
 # run [args]: run the script, keep before/after snapshots
 run() {
     snap > "$T/before"
-    K4LDB_ROOT="$T/root" K4LDB_LOG="$T/log" K4LDB_LABELS="$T/labels" "$SH" "$SCRIPT" "$@"
+    MPLDB_ROOT="$T/root" MPLDB_LOG="$T/log" MPLDB_LABELS="$T/labels" "$SH" "$SCRIPT" "$@"
     RC=$?
     snap > "$T/after"
     [ $RC = 0 ] && ok || bad "exit status $RC"
@@ -385,7 +385,7 @@ rm -rf "$REC/leveldb-internal"
 ldb "$REC/leveldb-internal" $OLD "$CTX_OLD"
 ldb "$R/data/media/150/.transforms/recovery/leveldb-internal" $OLD
 ldb "$R/data/media/10/.transforms/recovery/leveldb-internal" 1023
-K4LDB_WAIT=0 run late
+MPLDB_WAIT=0 run late
 unchanged
 hasnt "$REC/leveldb-internal"
 has "owner $OLD is not an app uid of user 150"
@@ -399,7 +399,7 @@ ldb "$T/unlocked/.transforms/recovery/leveldb-internal" 1023
 label "$R/data/media/11/.transforms/recovery/leveldb-internal" "$CTX_NEW"
 (sleep 2; mv "$T/unlocked/.transforms" "$R/data/media/11/.transforms") &
 start=$(date +%s)
-K4LDB_WAIT=10 run late
+MPLDB_WAIT=10 run late
 wait
 took=$(($(date +%s) - start))
 has "left alone $R/data/media/11/.transforms/recovery/leveldb-internal: owner 1023 is not an app uid of user 11"
@@ -409,7 +409,7 @@ CASE="late: gives up after the wait"
 device
 mkdir -p "$R/data/media/11/AbCdEfGh0123"
 start=$(date +%s)
-K4LDB_WAIT=3 run late
+MPLDB_WAIT=3 run late
 took=$(($(date +%s) - start))
 unchanged
 quiet
@@ -423,5 +423,5 @@ took=$(($(date +%s) - start))
 [ $took -le 1 ] && ok || bad "late run took $took s with nobody locked"
 quiet
 
-echo "k4-leveldb-stale host test ($SH): $PASS passed, $FAIL failed"
+echo "mp_leveldb_cleanup host test ($SH): $PASS passed, $FAIL failed"
 [ $FAIL = 0 ]

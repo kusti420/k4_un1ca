@@ -1,0 +1,4 @@
+id=a52sxq_hcgcd
+name=Galaxy A52s 5G: match HCGC startup to the vendor image
+author=kusti420
+description=Drop the donor HCGC service and its boot request only when the vendor image lacks the helper, as on stock A52s.

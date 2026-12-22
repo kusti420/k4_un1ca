@@ -254,11 +254,11 @@ new = """    iget p2, p2, Landroid/hardware/light/HwLightState;->color:I
 
     ushr-int/lit8 v2, p2, 0x18
 
-    if-eqz v2, :cond_unica_legacy_level
+    if-eqz v2, :cond_sec_ext_legacy_level
 
     and-int/lit16 p2, p2, 0xff
 
-    :cond_unica_legacy_level
+    :cond_sec_ext_legacy_level
     invoke-virtual {v0, p2}, Landroid/os/Parcel;->writeInt(I)V"""
 assert s.count(old) == 1, "ISehLights proxy"
 open(prx, "w").write(s.replace(old, new))
@@ -395,12 +395,27 @@ if [ -f "$WORK_DIR/system/system/bin/sbauth" ] && \
 fi
 
 # Ensure PASS support (pre-API 35)
+# PASS (SemPassStorageManager -> StorageManagerService -> vold) backs Gallery's Private album and the keep storage
+# of AASA/Moments. It needs the sec_pass_data_file label for /data/sec_pass: older bases expect it from the vendor
+# policy, One UI 9 ships it in the system_ext policy itself.
+# vold keeps the PASS secret in a keystore2 key of the StrongBox security level (every key dir with "secret" in
+# its path is "type 2"). Without a StrongBox KeyMint in the target vendor, createPassStorage() fails with -11
+# ("keystore2 ... No such security level", HARDWARE_TYPE_UNAVAILABLE), so there the type helper is made to answer
+# 1 (TEE, the level vold already uses for the FBE keys): [mov w0, #2] -> [mov w0, #1].
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
-    if ! grep -q "sec_pass_data_file" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
+    if ! grep -q "sec_pass_data_file" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts" && \
+            ! grep -qs "sec_pass_data_file" \
+                "$WORK_DIR/system_ext/etc/selinux/system_ext_file_contexts" \
+                "$WORK_DIR/system/system/system_ext/etc/selinux/system_ext_file_contexts"; then
         PATCHED=true
         SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/StorageManagerService.smali" "return" \
             'isPassSupport()Z' 'false'
+    elif ! grep -rqsi "strongbox" "$WORK_DIR/vendor/etc/vintf"; then
+        PATCHED=true
+        HEX_PATCH_ONCE "$WORK_DIR/system/system/bin/vold" \
+            "1f0500b160000054400080520200001420008052" "1f0500b160000054200080520200001420008052" || \
+            ABORT "vold: PASS secret security level anchor not found"
     fi
 fi
 

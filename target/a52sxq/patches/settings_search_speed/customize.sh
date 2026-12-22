@@ -1,8 +1,8 @@
 # UNTESTED-ON-DEVICE (settings_search proposal; dry-run with dryrun.sh). See module.prop.
-# K4SearchSpeed.smali is generated from src/com/k4/settingsintelligence/K4SearchSpeed.java
+# IndexingThrottle.smali is generated from src/com/android/settings/intelligence/search/indexing/IndexingThrottle.java
 # (javac --release 11 against android.jar + src/stubs, d8 --min-api 35, baksmali; stubs are not packaged).
 # Verify after flashing (phone unlocked): open Settings > search, type "wifi" right away -> results without the
-# ~3 s wait; logcat -d -s K4SearchSpeed SearchFragment shows "refresh start: fullIndex=false queryExistingIndex=true"
+# ~3 s wait; logcat -d -s IndexingThrottle SearchFragment shows "refresh start: fullIndex=false queryExistingIndex=true"
 # and "refresh running: querying the existing index"; when the refresh ends onEssentialIndexingFinished requeries.
 SSI="system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
 DECODE_APK "system" "$SSI" || ABORT "Failed to decode $SSI"
@@ -11,13 +11,13 @@ SSI_DIR="$APKTOOL_DIR/system/${SSI//system\//}"
 # the helper goes into the last smali dex dir (fewest method refs)
 DEX_DIR="$(find "$SSI_DIR" -mindepth 1 -maxdepth 1 -type d -name "smali_classes*" -printf "%f\n" | sort -V | tail -n 1)"
 [ -n "$DEX_DIR" ] || DEX_DIR="smali"
-mkdir -p "$SSI_DIR/$DEX_DIR/com/k4/settingsintelligence"
-cp -f "$MODPATH/smali/com/k4/settingsintelligence/K4SearchSpeed.smali" "$SSI_DIR/$DEX_DIR/com/k4/settingsintelligence/" \
-    || ABORT "Failed to copy K4SearchSpeed.smali"
+mkdir -p "$SSI_DIR/$DEX_DIR/com/android/settings/intelligence/search/indexing"
+cp -f "$MODPATH/smali/com/android/settings/intelligence/search/indexing/IndexingThrottle.smali" "$SSI_DIR/$DEX_DIR/com/android/settings/intelligence/search/indexing/" \
+    || ABORT "Failed to copy IndexingThrottle.smali"
 python3 - "$SSI_DIR" << 'PYEOF' || ABORT "Failed to patch SecSettingsIntelligence search gate"
 import glob, re, sys
 root = sys.argv[1]
-K4 = "Lcom/k4/settingsintelligence/K4SearchSpeed;"
+K4 = "Lcom/android/settings/intelligence/search/indexing/IndexingThrottle;"
 DIM = "Lcom/android/settings/intelligence/search/indexing/DatabaseIndexingManager;"
 SFP = "Lcom/android/settings/intelligence/search/SearchFeatureProvider;"
 
@@ -93,4 +93,6 @@ else:
     s = s[:m.start()] + body + s[m.end():]
 open(f, "w").write(s)
 PYEOF
+python3 "$MODPATH/refresh.py" "$SSI_DIR" || ABORT "Unexpected Settings exclusion indexing callback"
+python3 "$MODPATH/projection.py" "$SSI_DIR" || ABORT "Unexpected Settings visibility scan"
 unset SSI SSI_DIR DEX_DIR

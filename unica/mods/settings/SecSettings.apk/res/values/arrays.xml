@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string-array name="k4_gpu_driver_entries">
+    <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (stock, 2021)</item>
         <item>V@0530.55.1 (stock, 2025)</item>
         <item>V@0849.0 (Sep 2025, default)</item>
         <item>V@0863.1 (Dec 2025)</item>
     </string-array>
-    <string-array name="k4_gpu_driver_values">
+    <string-array name="sec_ext_gpu_driver_values">
         <item>530</item>
         <item>530_55</item>
         <item>849</item>

@@ -9,21 +9,21 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.wsm
 # Install the static KnoxPatch dispatcher into framework.jar. The dispatcher
 # scopes app-facing spoofing to the same packages as upstream KnoxPatch.
 DECODE_APK "system" "system/framework/framework.jar"
-mkdir -p "$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/io/mesalabs/unica"
+mkdir -p "$APKTOOL_DIR/system/framework/framework.jar/smali_classes7/com/samsung/android/core/compat"
 cp -f "$MODPATH/framework.jar/KnoxPatchHooks.smali" \
-    "$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali"
+    "$APKTOOL_DIR/system/framework/framework.jar/smali_classes7/com/samsung/android/core/compat/KnoxPatchHooks.smali"
 
 # Initialise package-scoped behavior when an application is created.
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
     'return-object p0' \
-    '    invoke-static {p1}, Lio/mesalabs/unica/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0'
+    '    invoke-static {p1}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0'
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Context;)Landroid/app/Application;' \
     'return-object p0' \
-    '    invoke-static {p3}, Lio/mesalabs/unica/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0'
+    '    invoke-static {p3}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0'
 
 # Intercept both SystemProperties overloads. SemSystemProperties delegates to
 # these methods on One UI 9, so this covers Auto Blocker, Secure Folder,
@@ -36,7 +36,7 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali_classes3/android/os/SystemProperties.smali" "replace" \
     'get(Ljava/lang/String;)Ljava/lang/String;' \
     'invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;' \
-    '    invoke-static {p0}, Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :unica_knoxpatch_get\n\n    return-object v0\n\n    :unica_knoxpatch_get\n    invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;'
+    '    invoke-static {p0}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :sec_ext_knoxpatch_get\n\n    return-object v0\n\n    :sec_ext_knoxpatch_get\n    invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;'
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali_classes3/android/os/SystemProperties.smali" "replace" \
     'get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;' \
@@ -45,7 +45,7 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali_classes3/android/os/SystemProperties.smali" "replace" \
     'get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;' \
     'invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;' \
-    '    invoke-static {p0, p1}, Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :unica_knoxpatch_get_default\n\n    return-object v0\n\n    :unica_knoxpatch_get_default\n    invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;'
+    '    invoke-static {p0, p1}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :sec_ext_knoxpatch_get_default\n\n    return-object v0\n\n    :sec_ext_knoxpatch_get_default\n    invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;'
 
 # Hide known root managers from the package query used by KnoxPatch's
 # supported third-party apps. KernelSU/SUSFS handles filesystem/process
@@ -54,14 +54,14 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/ApplicationPackageManager.smali" "replace" \
     'getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;' \
     'int-to-long v0, p2' \
-    '    invoke-static {p1}, Lio/mesalabs/unica/KnoxPatchHooks;->onPackageNameQuery(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p1\n\n    int-to-long v0, p2'
+    '    invoke-static {p1}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->onPackageNameQuery(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p1\n\n    int-to-long v0, p2'
 
 # Samsung Health expects Knox SDK to report unsupported only in its process.
 SMALI_PATCH "system" "system/framework/knoxsdk.jar" \
     "smali/com/samsung/android/knox/EnterpriseDeviceManager.smali" "replace" \
     'getAPILevel()I' \
     'invoke-static {}, Lcom/samsung/android/knox/EdmUtils;->getAPILevelForInternal()I' \
-    '    invoke-static {}, Lio/mesalabs/unica/KnoxPatchHooks;->shouldDisableKnoxSdk()Z\n\n    move-result v0\n\n    if-eqz v0, :unica_knoxpatch_edm\n\n    const/4 v0, -0x1\n\n    return v0\n\n    :unica_knoxpatch_edm\n    invoke-static {}, Lcom/samsung/android/knox/EdmUtils;->getAPILevelForInternal()I'
+    '    invoke-static {}, Lcom/samsung/android/core/compat/KnoxPatchHooks;->shouldDisableKnoxSdk()Z\n\n    move-result v0\n\n    if-eqz v0, :sec_ext_knoxpatch_edm\n\n    const/4 v0, -0x1\n\n    return v0\n\n    :sec_ext_knoxpatch_edm\n    invoke-static {}, Lcom/samsung/android/knox/EdmUtils;->getAPILevelForInternal()I'
 
 # SAK/ICD: make verifiable integrity available through both copies used by
 # One UI 9. The services.jar copy accesses the field directly; the public

@@ -70,7 +70,7 @@ for part in system product; do
         [ "$(GET_PROP "$part" "$p")" ] && SET_PROP "$part" "$p" --delete
     done
 done
-SET_PROP "system" "ro.k4.variant" "degoogled"
+SET_PROP "system" "ro.build.version.rom_variant" "degoogled"
 
 unset -f _DEGOOGLE_DELETE
 unset part p

@@ -99,8 +99,8 @@ _SETUPWIZARD_PUBLIC_ID()
     echo "$NEXT"
 }
 
-_SETUPWIZARD_ICON_ID="$(_SETUPWIZARD_PUBLIC_ID "drawable" "suw_ic_unica")" || return 1
-_SETUPWIZARD_TEXT_ID="$(_SETUPWIZARD_PUBLIC_ID "string" "disclaimer_unica_description")" || return 1
+_SETUPWIZARD_ICON_ID="$(_SETUPWIZARD_PUBLIC_ID "drawable" "suw_ic_sec_ext")" || return 1
+_SETUPWIZARD_TEXT_ID="$(_SETUPWIZARD_PUBLIC_ID "string" "disclaimer_sec_ext_description")" || return 1
 
 LOG "- Patching custom disclaimer page in /system/system/priv-app/SecSetupWizard_Global.apk"
 # Force the disclaimer step: the last gate before the "disclaimer" step is appended to the

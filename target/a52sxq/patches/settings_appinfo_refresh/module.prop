@@ -1,0 +1,4 @@
+id=a52sxq_settings_appinfo_refresh
+name=App info package updates
+author=kusti420
+description=UNTESTED-ON-DEVICE. Reuse a successful button refresh across the dashboard and button sessions during one package list notification. Keep separate sessions, retries and immediate force-stop feedback.

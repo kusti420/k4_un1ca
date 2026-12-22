@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values copied from FotaAgent res/values/dimens.xml (phone portrait). -->
+<resources>
+    <dimen name="spacing_horizontal_extra_medium">16.0dp</dimen>
+    <dimen name="spacing_horizontal_small">10.0dp</dimen>
+    <dimen name="spacing_horizontal_tiny">4.0dp</dimen>
+    <dimen name="spacing_horizontal_huge">32.0dp</dimen>
+    <dimen name="spacing_vertical_huge">24.0dp</dimen>
+    <dimen name="spacing_vertical_medium">16.0dp</dimen>
+    <dimen name="spacing_vertical_medium_small">14.0dp</dimen>
+    <dimen name="spacing_vertical_mini">8.0dp</dimen>
+    <dimen name="spacing_vertical_extra_tiny">2.0dp</dimen>
+    <dimen name="spacing_vertical_extra_small">10.0dp</dimen>
+    <dimen name="button_bottom_padding">20.0dp</dimen>
+    <dimen name="button_textsize">17.0sp</dimen>
+    <dimen name="button_min_height">52.0dp</dimen>
+    <dimen name="button_corner_radius">26.0dp</dimen>
+    <dimen name="button_single_min_width">220.0dp</dimen>
+    <dimen name="main_title_textsize">24.0sp</dimen>
+    <dimen name="main_body_warn_textsize">13.0sp</dimen>
+    <dimen name="progress_textsize">14.0sp</dimen>
+    <dimen name="progress_bar_height">4.0dp</dimen>
+    <dimen name="content_body_textsize">13.0sp</dimen>
+    <dimen name="content_title_textsize">15.0sp</dimen>
+    <dimen name="whats_new_textsize">13.0sp</dimen>
+    <dimen name="information_oneui_textsize">40.0sp</dimen>
+    <dimen name="information_oneui_title_layout_height">42.0dp</dimen>
+    <dimen name="information_body_textsize">16.0sp</dimen>
+    <dimen name="information_image_width">320.0dp</dimen>
+    <dimen name="information_image_height">380.0dp</dimen>
+    <dimen name="please_wait_dialog_textsize">14.0sp</dimen>
+    <dimen name="progress_circle_dialog_padding">24.0dp</dimen>
+    <dimen name="progress_circle_dialog_circle_size">48.0dp</dimen>
+    <dimen name="progress_circle_dialog_circle_marginend">16.0dp</dimen>
+    <dimen name="gradation_height">64.0dp</dimen>
+</resources>

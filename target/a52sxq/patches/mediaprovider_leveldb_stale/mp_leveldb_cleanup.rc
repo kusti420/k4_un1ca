@@ -1,0 +1,28 @@
+# Stale MediaProvider backup dirs (target/a52sxq/patches/mediaprovider_leveldb_stale, see mp_leveldb_cleanup).
+# Root with CAP_DAC_OVERRIDE only (to unlink files inside a dir owned by another uid); media_rw for /data/media,
+# package_info for packages.list. Confined to the mp_leveldb_cleanup domain.
+service mp_leveldb_cleanup /system/bin/sh /system/bin/mp_leveldb_cleanup ce
+    user root
+    group root media_rw package_info
+    capabilities DAC_OVERRIDE
+    seclabel u:r:mp_leveldb_cleanup:s0
+    oneshot
+    disabled
+
+service mp_leveldb_cleanup_late /system/bin/sh /system/bin/mp_leveldb_cleanup late
+    user root
+    group root media_rw package_info
+    capabilities DAC_OVERRIDE
+    seclabel u:r:mp_leveldb_cleanup:s0
+    oneshot
+    disabled
+
+# vold has just unlocked user 0's CE storage (every boot, and only after the PIN when user 0 has one); StorageManager
+# mounts emulated;0 and MediaProvider's FuseDaemon opens its backup afterwards (~1.5 s later on the test phone).
+on property:sys.user.0.ce_available=true
+    start mp_leveldb_cleanup
+
+# Every other user (Secure Folder, ...): sys.user.N.ce_available is only set for user 0, and Secure Folder is
+# unlocked ~8 s after boot completed on the test phone, so this one waits up to 2 min for a locked user.
+on property:sys.boot_completed=1
+    start mp_leveldb_cleanup_late

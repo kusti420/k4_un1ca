@@ -658,7 +658,7 @@ assert "\n    :goto_0\n" in body, "HidlFingerprintSensorConfig goto_0"
 body = body[:pm.start()] + """
     const/4 %s, 0x2
 
-    if-ne %s, %s, :cond_unica_not_udfps
+    if-ne %s, %s, :cond_sec_ext_not_udfps
 
     const/4 %s, 0x3
 
@@ -666,7 +666,7 @@ body = body[:pm.start()] + """
 
     goto :goto_0
 
-    :cond_unica_not_udfps
+    :cond_sec_ext_not_udfps
 """ % (reg, pos, reg, reg, reg, st) + body[pm.end():]
 open(f, "w").write(s[:m.start()] + body + s[m.end():])
 
@@ -781,37 +781,37 @@ s = s[:m.start()] + """.method public final isUdfpsEnrolled(I)Z
 
     iget-object v0, p0, Lcom/android/systemui/biometrics/AuthController;->mUdfpsController:Lcom/android/systemui/biometrics/UdfpsController;
 
-    if-nez v0, :unica_no_udfps
+    if-nez v0, :sec_ext_no_udfps
 
     const/4 p0, 0x0
 
     return p0
 
-    :unica_no_udfps
+    :sec_ext_no_udfps
     iget-object v0, p0, Lcom/android/systemui/biometrics/AuthController;->mUdfpsEnrolledForUser:Landroid/util/SparseBooleanArray;
 
     invoke-virtual {v0, p1}, Landroid/util/SparseBooleanArray;->get(I)Z
 
     move-result v1
 
-    if-eqz v1, :unica_ask_fpm
+    if-eqz v1, :sec_ext_ask_fpm
 
     return v1
 
-    :unica_ask_fpm
+    :sec_ext_ask_fpm
     iget-object p0, p0, Lcom/android/systemui/biometrics/AuthController;->mFingerprintManager:Landroid/hardware/fingerprint/FingerprintManager;
 
     invoke-virtual {p0, p1}, Landroid/hardware/fingerprint/FingerprintManager;->hasEnrolledTemplates(I)Z
 
     move-result p0
 
-    if-eqz p0, :unica_done
+    if-eqz p0, :sec_ext_done
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, p1, v1}, Landroid/util/SparseBooleanArray;->put(IZ)V
 
-    :unica_done
+    :sec_ext_done
     return p0
 .end method""" + s[m.end():]
 open(f, "w").write(s)
@@ -830,19 +830,19 @@ guard = """
 
     move-result v0
 
-    if-eqz v0, :unica_occlusion_ok
+    if-eqz v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mPrimaryBouncerIsOrWillBeShowing:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mOccludingAppRequestingFp:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mIsDreaming:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     const-string v0, "KeyguardFingerprint"
 
@@ -854,7 +854,7 @@ guard = """
 
     return v0
 
-    :unica_occlusion_ok
+    :sec_ext_occlusion_ok
 """
 s, n = re.subn(r"(\.method public final shouldListenForFingerprint\(Z\)Z\n\s+\.locals (?:[2-9]|\d\d+)\n)",
                lambda m: m.group(1) + guard, s)
@@ -995,7 +995,7 @@ old = """    const/4 v2, 0x2
 """
 new = """    const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_unica_not_udfps
+    if-ne v1, v2, :cond_sec_ext_not_udfps
 
     const/4 v2, 0x3
 
@@ -1003,7 +1003,7 @@ new = """    const/4 v2, 0x2
 
     goto :goto_0
 
-    :cond_unica_not_udfps
+    :cond_sec_ext_not_udfps
 """
 assert s.count(old) == 1, "HidlFingerprintSensorConfig"
 open(f, "w").write(s.replace(old, new))
@@ -1116,37 +1116,37 @@ s = s[:start] + """.method public final isUdfpsEnrolled(I)Z
 
     iget-object v0, p0, Lcom/android/systemui/biometrics/AuthController;->mUdfpsController:Lcom/android/systemui/biometrics/UdfpsController;
 
-    if-nez v0, :unica_no_udfps
+    if-nez v0, :sec_ext_no_udfps
 
     const/4 p0, 0x0
 
     return p0
 
-    :unica_no_udfps
+    :sec_ext_no_udfps
     iget-object v0, p0, Lcom/android/systemui/biometrics/AuthController;->mUdfpsEnrolledForUser:Landroid/util/SparseBooleanArray;
 
     invoke-virtual {v0, p1}, Landroid/util/SparseBooleanArray;->get(I)Z
 
     move-result v1
 
-    if-eqz v1, :unica_ask_fpm
+    if-eqz v1, :sec_ext_ask_fpm
 
     return v1
 
-    :unica_ask_fpm
+    :sec_ext_ask_fpm
     iget-object p0, p0, Lcom/android/systemui/biometrics/AuthController;->mFingerprintManager:Landroid/hardware/fingerprint/FingerprintManager;
 
     invoke-virtual {p0, p1}, Landroid/hardware/fingerprint/FingerprintManager;->hasEnrolledTemplates(I)Z
 
     move-result p0
 
-    if-eqz p0, :unica_done
+    if-eqz p0, :sec_ext_done
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, p1, v1}, Landroid/util/SparseBooleanArray;->put(IZ)V
 
-    :unica_done
+    :sec_ext_done
     return p0
 .end method""" + s[end:]
 open(f[0], "w").write(s)
@@ -1175,19 +1175,19 @@ guard = """
 
     move-result v0
 
-    if-eqz v0, :unica_occlusion_ok
+    if-eqz v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mPrimaryBouncerIsOrWillBeShowing:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mOccludingAppRequestingFp:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mIsDreaming:Z
 
-    if-nez v0, :unica_occlusion_ok
+    if-nez v0, :sec_ext_occlusion_ok
 
     const-string v0, "KeyguardFingerprint"
 
@@ -1199,7 +1199,7 @@ guard = """
 
     return v0
 
-    :unica_occlusion_ok
+    :sec_ext_occlusion_ok
 """
 s, n = re.subn(r"(\.method public final shouldListenForFingerprint\(Z\)Z\n\s+\.locals \d+\n)", lambda m: m.group(1) + guard, s)
 assert n == 1, "KeyguardSecUpdateMonitorImpl.shouldListenForFingerprint"

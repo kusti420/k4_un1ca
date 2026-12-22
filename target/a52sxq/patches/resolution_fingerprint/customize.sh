@@ -11,7 +11,7 @@ hits = glob.glob(root + "/smali*/com/android/server/biometrics/sensors/fingerpri
 assert len(hits) == 1, "SemUdfpsHelper: %d" % len(hits)
 f = hits[0]
 s = open(f).read()
-K4 = "Lcom/android/server/biometrics/sensors/fingerprint/K4DpiWidth;"
+K4 = "Lcom/android/server/biometrics/sensors/fingerprint/SemFpDpiWidth;"
 m = re.search(r"^\.method public static fetchDisplayInfo\(Landroid/content/Context;\)"
               r"Lcom/android/server/biometrics/sensors/fingerprint/SemUdfpsHelper\$DisplayInfo;\n.*?^\.end method\n", s, re.M | re.S)
 assert m, "fetchDisplayInfo"
@@ -35,12 +35,12 @@ else:
     body2 = old.sub(lambda mm: mm.group(1) + mm.group(2) + new_call, body)
     s = s[:m.start()] + body2 + s[m.end():]
     open(f, "w").write(s)
-    print("  - fetchDisplayInfo: Display.Mode.getPhysicalWidth() -> K4DpiWidth.get(display, mode)")
-dst = os.path.join(os.path.dirname(f), "K4DpiWidth.smali")
+    print("  - fetchDisplayInfo: Display.Mode.getPhysicalWidth() -> SemFpDpiWidth.get(display, mode)")
+dst = os.path.join(os.path.dirname(f), "SemFpDpiWidth.smali")
 open(dst, "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4DpiWidth.java"
+.source "SemFpDpiWidth.java"
 
 
 # a52sxq resolution_fingerprint patch: the width (rotation 0) of the pixel grid that DisplayMetrics.xdpi of a display

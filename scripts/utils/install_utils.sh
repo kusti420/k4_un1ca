@@ -87,15 +87,17 @@ PRINT_ASSERTIONS()
             echo -n "$i"
             echo -n '" || '
         done
+        echo -n '(ui_print(" "); ui_print("ERROR: this zip is for a different device. Nothing was changed on your phone; download the build made for your device."); ui_print(" "); '
         echo -n 'abort("E3004: This package is for \"'
         echo -n "$DEVICE"
-        echo    '\" devices; this is a \"" + getprop("ro.product.device") + "\".");'
+        echo    '\" devices; this is a \"" + getprop("ro.product.device") + "\"."));'
     else
         echo -n 'getprop("ro.product.device") == "'
         echo -n "$DEVICE"
-        echo -n '" || abort("E3004: This package is for \"'
+        echo -n '" || (ui_print(" "); ui_print("ERROR: this zip is for a different device. Nothing was changed on your phone; download the build made for your device."); ui_print(" "); '
+        echo -n 'abort("E3004: This package is for \"'
         echo -n "$DEVICE"
-        echo    '\" devices; this is a \"" + getprop("ro.product.device") + "\".");'
+        echo    '\" devices; this is a \"" + getprop("ro.product.device") + "\"."));'
     fi
 
     if [ ! -d "$SRC_DIR/target/$DEVICE" ]; then
@@ -142,64 +144,85 @@ PRINT_BUILD_INFO()
     fi
 }
 
+# _ONEUI_VERSION_STRING <oneui_version>: 90000 -> "9.0", 90001 -> "9.0.1"
+_ONEUI_VERSION_STRING()
+{
+    local MAJOR MINOR PATCH
+    MAJOR=$(bc -l <<< "scale=0; $1 / 10000")
+    MINOR=$(bc -l <<< "scale=0; $1 % 10000 / 100")
+    PATCH=$(bc -l <<< "scale=0; $1 % 100")
+    if [[ "$PATCH" != "0" ]]; then
+        echo "$MAJOR.$MINOR.$PATCH"
+    else
+        echo "$MAJOR.$MINOR"
+    fi
+}
+
 # PRINT_HEADER <info>
-# Returns the header text to be used in the updater-script file.
+# Returns the header text to be used in the updater-script file. Owner 2026-12-20: the version number as ASCII art,
+# the ROM name and the target device, nothing else (no credits, fingerprints or rules). Every line fits the
+# 40-column recovery console (installer-screen.py checks the whole success path).
 PRINT_HEADER()
 {
     _CHECK_NON_EMPTY_PARAM "BUILD_INFO" "$1" || return 1
 
-    local BUILD_INFO="$1"
+    local ROM_VERSION TARGET_NAME
+    ROM_VERSION="$(grep "^version" <<< "$1" | cut -d "=" -f 2 -s)"
+    TARGET_NAME="$(grep "^name" <<< "$1" | cut -d "=" -f 2 -s)"
 
-    local ROM_VERSION
-    local TARGET_NAME
-    local ONEUI_VERSION
-    local MAJOR
-    local MINOR
-    local PATCH
-    local SOURCE_FINGERPRINT
-    local TARGET_FINGERPRINT
-
-    ROM_VERSION="$(grep "^version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_NAME="$(grep "^name" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    ONEUI_VERSION="$(grep "^oneui_version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    MAJOR=$(bc -l <<< "scale=0; $ONEUI_VERSION / 10000")
-    MINOR=$(bc -l <<< "scale=0; $ONEUI_VERSION % 10000 / 100")
-    PATCH=$(bc -l <<< "scale=0; $ONEUI_VERSION % 100")
-    if [[ "$PATCH" != "0" ]]; then
-        ONEUI_VERSION="$MAJOR.$MINOR.$PATCH"
-    else
-        ONEUI_VERSION="$MAJOR.$MINOR"
-    fi
-
-    SOURCE_FINGERPRINT="$(grep "^source_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-    TARGET_FINGERPRINT="$(grep "^target_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
-
-    echo    'ui_print(" ");'
-    PRINT_SEPARATOR
-    echo -n 'ui_print("'
-    echo -n "K4_UN1CA $ROM_VERSION for $TARGET_NAME"
-    echo    '");'
-    echo    'ui_print("K4 fork by kusti420 - based on UN1CA");'
-    echo    'ui_print("UN1CA coded by salvo_giangri @XDAforums");'
-    PRINT_SEPARATOR
-    echo -n 'ui_print("'
-    echo -n "One UI version: $ONEUI_VERSION"
-    echo    '");'
-    echo -n 'ui_print("'
-    echo -n "Source: $SOURCE_FINGERPRINT"
-    echo    '");'
-    echo -n 'ui_print("'
-    echo -n "Target: $TARGET_FINGERPRINT"
-    echo    '");'
-    PRINT_SEPARATOR
+    PRINT_BIG_VERSION "$ROM_VERSION"
+    # one line: the header plus the largest key menu (4 kernels) is 12 lines, what the 9.3.230 photo showed fits
+    echo    "ui_print(\"K4_UN1CA for $TARGET_NAME\");"
 }
 
-# PRINT_SEPARATOR
-# Returns the separator text to be used in the updater-script file.
-PRINT_SEPARATOR()
+# PRINT_BIG_VERSION <version>
+# Returns ui_print() calls drawing the leading "N.N.N" of <version> as outline digits (5 rows), centred in the 40
+# columns of the recovery console. The rows are built first and measured as drawn (right-trimmed), so a row never
+# wraps; when the widest does not fit, the plain version on one line instead. The dot is 2 columns wide so a
+# three-digit patch fits (9.3.444, the widest with the 7-column 4: 39 columns); the earlier 3-column "(_)" made 9.3.230 41 columns.
+PRINT_BIG_VERSION()
 {
-    echo 'ui_print("****************************************");'
+    local VER ROW i c LINE WIDTH PAD
+    local -a ROWS=()
+    VER="$(grep -o -E "^[0-9]+(\\.[0-9]+)*" <<< "$1" || true)"
+    local -A G=(
+        [0]="  ___  @ / _ \\ @| | | |@| |_| |@ \\___/ "
+        [1]=" _ @/ |@| |@| |@|_|"
+        [2]=" ____  @|___ \\ @  __) |@ / __/ @|_____|"
+        [3]=" _____ @|___ / @  |_ \\ @ ___) |@|____/ "
+        [4]=" _ _   @| | |  @| | |_ @|_   _|@  |_|  "
+        [5]=" ____  @| ___| @|___ \\ @ ___) |@|____/ "
+        [6]="  __   @ / /_  @| '_ \\ @| (_) |@ \\___/ "
+        [7]=" _____ @|___  |@   / / @  / /  @ /_/   "
+        [8]="  ___  @ ( _ ) @ / _ \\ @| (_) |@ \\___/ "
+        [9]="  ___  @ / _ \\ @| (_) |@ \\__, |@   /_/ "
+        [.]="  @  @  @  @o "
+    )
+    WIDTH=0
+    if [ -n "$VER" ]; then
+        for ROW in 1 2 3 4 5; do
+            LINE=""
+            for (( i = 0; i < ${#VER}; i++ )); do
+                c="${VER:i:1}"
+                LINE+="$(cut -d "@" -f "$ROW" <<< "${G[$c]}")"
+            done
+            LINE="${LINE%"${LINE##*[! ]}"}"
+            ROWS+=("$LINE")
+            [ "${#LINE}" -gt "$WIDTH" ] && WIDTH=${#LINE}
+        done
+    fi
+    if [ -z "$VER" ] || [ "$WIDTH" -gt 40 ]; then
+        echo "ui_print(\"$1\");"
+        return 0
+    fi
+    PAD="$(printf "%*s" $(( (40 - WIDTH) / 2 )) "")"
+    for LINE in "${ROWS[@]}"; do
+        LINE="$PAD$LINE"
+        LINE="${LINE//\\/\\\\}"
+        echo "ui_print(\"$LINE\");"
+    done
 }
+
 
 # SIGN_IMAGE_WITH_AVB <file>
 # Signs the supplied image with avbtool if not AVB-signed already.
@@ -230,3 +253,40 @@ SIGN_IMAGE_WITH_AVB()
         EVAL "$CMD" || return 1
     fi
 }
+
+# Stage on the destination filesystem so a failed signer or copy cannot
+# truncate an existing OTA. Keep the builder's EXIT trap in the parent.
+SAVE_OTA_ZIP()
+(
+    local output=$1 stage work
+    shift
+    work=$(realpath -- "$TMP_DIR") || exit 1
+    local parent
+    parent=$(realpath -e -- "$(dirname -- "$output")") || exit 1
+    output="$parent/$(basename -- "$output")"
+    if [[ $parent == "$work" || $parent == "$work/"* || -L $output ||
+          ( -e $output && ! -f $output ) ]]; then
+        LOGE "Invalid OTA output path: $output"
+        exit 1
+    fi
+    local input
+    for input in "$@"; do
+        if [[ $output -ef $input ]]; then
+            LOGE "OTA output would overwrite input: $input"
+            exit 1
+        fi
+    done
+
+    stage=$(mktemp -d -- "$parent/.ota-XXXXXXXX") || exit 1
+    trap 'rm -rf -- "$stage"' EXIT
+    trap 'exit 1' INT TERM HUP
+    if ! $DEBUG || $ROM_IS_OFFICIAL; then
+        LOG "- Signing zip"
+        signapk -w "$PUBLIC_KEY_PATH" "$PRIVATE_KEY_PATH" "$TMP_DIR/rom.zip" "$stage/rom.zip" || exit 1
+    else
+        mv -f -- "$TMP_DIR/rom.zip" "$stage/rom.zip" || exit 1
+    fi
+
+    python3 "$SRC_DIR/scripts/internal/verify_ota_zip.py" "$stage/rom.zip" || exit 1
+    python3 -c 'import os, sys; os.replace(*sys.argv[1:])' "$stage/rom.zip" "$output" || exit 1
+)

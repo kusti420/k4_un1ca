@@ -1,0 +1,4 @@
+id=a52sxq_back_gesture_accessibility
+name=Galaxy A52s 5G: Back gesture sensitivity accessibility
+author=kusti420
+description=Keep the existing Settings seek bar delegate and its native focus, progress and boundary actions when first opening gesture sensitivity.

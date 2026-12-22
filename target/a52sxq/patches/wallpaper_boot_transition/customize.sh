@@ -19,7 +19,7 @@
 #   later   NotificationShade becomes the wallpaper target -> lock token setVisibility(true) -> commitVisibility(true)
 #           returns early (client already visible) and setVisible$1 queues nothing -> the token's SurfaceControl stays
 #           hidden until the keyguard-going-away transition shows it (09:49:58.990)
-# The hook: right before cleanUpInternal() in the abort branch, K4WallpaperAbort.onAborted(this) walks the aborted
+# The hook: right before cleanUpInternal() in the abort branch, SecWallpaperAbort.onAborted(this) walks the aborted
 # transition's participants. For every wallpaper token that no other transition holds, it commits a not-requested
 # token to hidden (what finishTransition does after a played transition) and queues a surface visibility update
 # (WindowAnimator applies it when requested == client). The next adjustWallpaperWindows then changes the client
@@ -31,7 +31,7 @@ python3 - "$APKTOOL_DIR/system/${SERVICES//system\//}" << 'PYEOF' || ABORT "Fail
 import glob, os, re, sys
 root = sys.argv[1]
 WM = "Lcom/android/server/wm/"
-K4 = WM + "K4WallpaperAbort;"
+K4 = WM + "SecWallpaperAbort;"
 CALL = "invoke-static {%s}, " + K4 + "->onAborted(" + WM + "Transition;)V"
 
 def one(rel):
@@ -100,18 +100,18 @@ hook = "    " + (CALL % this) + "\n\n"
 if hook + clean in body:
     print("  - Transition.onTransactionReady already hooked")
 else:
-    assert K4 not in body, "different K4WallpaperAbort hook present"
+    assert K4 not in body, "different SecWallpaperAbort hook present"
     s = s[:m.start()] + body.replace(clean, hook + clean, 1) + s[m.end():]
     open(f, "w").write(s)
-    print("  - Transition.onTransactionReady: aborted transition -> K4WallpaperAbort.onAborted()")
+    print("  - Transition.onTransactionReady: aborted transition -> SecWallpaperAbort.onAborted()")
 
-dst = os.path.join(os.path.dirname(f), "K4WallpaperAbort.smali")
-stale = [p for p in glob.glob(root + "/smali*/com/android/server/wm/K4WallpaperAbort.smali") if p != dst]
+dst = os.path.join(os.path.dirname(f), "SecWallpaperAbort.smali")
+stale = [p for p in glob.glob(root + "/smali*/com/android/server/wm/SecWallpaperAbort.smali") if p != dst]
 assert not stale, "stale helper copies: %s" % stale
 open(dst, "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4WallpaperAbort.java"
+.source "SecWallpaperAbort.java"
 
 
 # a52sxq wallpaper_boot_transition patch. Called (WindowManager lock held) from the aborted branch of
@@ -171,7 +171,7 @@ open(dst, "w").write("""\
 
     if-eqz v5, :cond_free
 
-    const-string v7, "K4WallpaperAbort"
+    const-string v7, "SecWallpaperAbort"
 
     const-string v8, "aborted transition: wallpaper token held by another transition, left alone"
 
@@ -222,7 +222,7 @@ open(dst, "w").write("""\
 
     move-result-object v7
 
-    const-string v8, "K4WallpaperAbort"
+    const-string v8, "SecWallpaperAbort"
 
     invoke-static {v8, v7}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -240,7 +240,7 @@ open(dst, "w").write("""\
     :catch_0
     move-exception v0
 
-    const-string v1, "K4WallpaperAbort"
+    const-string v1, "SecWallpaperAbort"
 
     const-string v2, "resync failed"
 

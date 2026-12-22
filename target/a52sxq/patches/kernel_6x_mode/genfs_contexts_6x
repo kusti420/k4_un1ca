@@ -1,0 +1,58 @@
+# SELinux labels for sysfs/proc paths that only the 6.x kernels create (target/a52sxq/patches/kernel_6x_mode).
+# One TE-style line per path, exactly as `genfscon` in a genfs_contexts file:
+#     genfscon sysfs <path> u:object_r:<type>:s0        (<path> relative to /sys; proc: relative to /proc)
+#
+# HOW TO ADD A PATH (e.g. from a 6.x avc list): append one line at the end of the right section and rebuild; nothing
+# else to touch. The path is a prefix: a directory path labels everything below it (the longest matching prefix wins),
+# a trailing "/" leaves the directory itself on its parent's label. avc lines name only the file (name=active_count),
+# not the path; to find the unlabelled wakeup sources on the phone (root):
+#     for w in /sys/class/wakeup/*; do d=$(readlink -f $w); ls -Zd $d/name | grep -q ':sysfs:' && echo ${d%/wakeup*}; done
+# and add "<that device path>/wakeup/" (without the leading /sys) with u:object_r:sysfs_wakeup:s0. Types must exist in
+# plat_sepolicy.cil or vendor_sepolicy.cil (the build checks). A path some policy part already labels aborts the
+# build: fix it there instead.
+# customize.sh turns each into CIL and appends it to /vendor/etc/selinux/vendor_sepolicy.cil (the stock A52s vendor
+# policy carries the other 835 genfscon lines). A path the 5.4 kernel does not have is never looked up there, so these
+# lines change nothing on 5.4. The build aborts when a path is already labelled by any policy part (secilc would
+# reject the duplicate at boot) or the type does not exist. '#' starts a comment.
+#
+# 2026-11-22, from the 6.12 kernel session (same list as IchthysOS on 6.12, ICHTHYS-ROM-NOTES 10): the wakeup sources
+# system_suspend / batterystats read (/sys/class/wakeup/wakeupN -> <device>/wakeup/wakeupN). 5.4 had them under
+# drivers 6.12 does not have (subsysN, qpnp-pon, hall_ic), so on 6.12 they were plain sysfs: 126 denials per boot and
+# no remoteproc / power key / alarm timer wakes in the kernel wakelock stats.
+genfscon sysfs /devices/platform/soc/4080000.remoteproc-mss/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/3700000.remoteproc-adsp/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a300000.remoteproc-cdsp/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:remoteproc-wpss@8a00000/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pmk8350@0:rtc@6100/rtc/rtc0/alarmtimer.1.auto/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pmk8350@0:pon@1300/c440000.qcom,spmi:qcom,pmk8350@0:pon@1300:pwrkey/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pmk8350@0:pon@1300/c440000.qcom,spmi:qcom,pmk8350@0:pon@1300:resin/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:hall_keys/wakeup/ u:object_r:sysfs_wakeup:s0
+# Parent RTC and fingerprint wake statistics on 6.12.
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pmk8350@0:rtc@6100/wakeup/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/0.etspi,et7xx/wakeup/ u:object_r:sysfs_wakeup:s0
+# The charger exposes wakeupN directly below its power_supply device. Only the two
+# observed IDs are covered. Keep the trailing slash to exclude sibling controls.
+genfscon sysfs /devices/platform/soc/98c000.i2c/i2c-21/21-0057/power_supply/pca9468-charger/wakeup37/ u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/98c000.i2c/i2c-21/21-0057/power_supply/pca9468-charger/wakeup38/ u:object_r:sysfs_wakeup:s0
+
+# 2026-11-22: WALT's sysctls live under /proc/sys/walt on 6.12 (5.4: /proc/sys/kernel/sched_*, vendor-labelled
+# proc_sched). Unlabelled they are plain "proc", which init may not write: launch_tuning's 6.x block writes
+# sched_up/downmigrate and input_boost/* there. Same type the 5.4 vendor policy gives the 5.4 nodes.
+genfscon proc /sys/walt u:object_r:proc_sched:s0
+# 2026-11-24: the perf HAL's WALT nodes move there on 6.x too (perf_nodes_6x); it has proc_sched file rw from the
+# vendor policy and gets the directory search from sepolicy_6x.cil. The governor nodes it and init write on 6.x,
+# /sys/devices/system/cpu/cpufreq/policyN/walt/*, need no line: the platform's /devices/system/cpu prefix already
+# labels them sysfs_devices_system_cpu, the label of the 5.4 policyN/schedutil/* nodes.
+
+# 2026-11-24: the PMIC RTC. The stock vendor policy labels it sysfs_rtc at the 5.4 SPMI path (.../spmi-0/spmi0-00/...);
+# 6.12 names the SPMI child 0-00 (the alarmtimer wakeup line above is below this very directory), so
+# /sys/class/rtc/rtc0/{date,time,since_epoch} were plain sysfs there: EACCES for the readers the vendor policy gives
+# sysfs_rtc (ONEUI9-PARITY "EACCES /sys/class/rtc/rtcN/..." new on 6.12). The longer wakeup/ line above keeps
+# sysfs_wakeup for the alarmtimer's wakeup source.
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pmk8350@0:rtc@6100/rtc/rtc0 u:object_r:sysfs_rtc:s0
+
+# CPU frequency votes and hotplug events move with msm_performance from /sys/module to /sys/kernel.
+# Reuse the stock vendor label and existing perf HAL permissions for these files.
+genfscon sysfs /kernel/msm_performance/parameters/cpu_min_freq u:object_r:vendor_sysfs_msm_perf:s0
+genfscon sysfs /kernel/msm_performance/parameters/cpu_max_freq u:object_r:vendor_sysfs_msm_perf:s0
+genfscon sysfs /kernel/msm_performance/events/cpu_hotplug u:object_r:vendor_sysfs_msm_perf:s0

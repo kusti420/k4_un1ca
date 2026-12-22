@@ -4,7 +4,7 @@
 #   meta_index.build = S948BXXS4BZIG, indexing_manager.xml:
 #     <boolean name="samsung/m3qxeea/m3q:17/CP2A.260605.016/S948BXXS4BZIG:user/release-keys" value="true" />
 #     <long name="com.android.settings" value="37" />, init_boot_date / indexing_properties from 2026-10-09 22:45
-#   prefs_index: no unica_screen_resolution row at all (the entry in sec_display_settings.xml arrived on 2026-10-10,
+#   prefs_index: no sec_ext_screen_resolution row at all (the entry in sec_display_settings.xml arrived on 2026-10-10,
 #   commit 38687034), screen_resolution (stock, disabled) and sec_high_refresh_rate with data_keywords_ex
 #   "|Motion smoothness|Motionsmoothness" only.
 # IndexDatabaseHelper.isFullIndex() / setIndexed() key the full re-index on Build.FINGERPRINT, which is the S26U's
@@ -57,3 +57,4 @@ assert hit >= 2, "keywords_sec_high_refresh_rate: only %d English definitions" %
 assert NEW in open(SS + "/res/values/strings.xml").read(), "default keywords not patched"
 PYEOF
 LOG "- Settings search: full re-index once per build (Build.DISPLAY), Motion smoothness also found by \"refresh\""
+python3 "$MODPATH/transaction.py" "$APKTOOL_DIR/$SSI" || ABORT "Unexpected Settings index transaction"

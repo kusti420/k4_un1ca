@@ -1,0 +1,4 @@
+id=a52sxq_chimera_classification
+name=Chimera classification allocations
+author=K4_UN1CA
+description=Avoid unused PID sets, repeated classification masks and enum clones during Samsung memory policy passes.

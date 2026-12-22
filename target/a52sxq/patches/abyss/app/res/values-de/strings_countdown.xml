@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">Abyss startet</string>
+    <string name="countdown_in">%1$d s</string>
+    <string name="countdown_cancel_hint">Zum Abbrechen tippen oder eine Taste drücken.</string>
+    <string name="countdown_note">Android wird beendet. Auf der Abyss-Startseite geht es mit „Back to Android“ zurück.</string>
+    <string name="countdown_cancel">Abbrechen</string>
+    <string name="countdown_close">Schließen</string>
+    <string name="countdown_a11y">Abyss startet. Verbleibende Sekunden: %1$d. Zum Abbrechen tippen oder eine Taste drücken.</string>
+</resources>

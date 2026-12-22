@@ -1,0 +1,62 @@
+package com.android.systemui.volume.oneui;
+
+import android.view.accessibility.AccessibilityNodeInfo;
+
+// Exercise the Android action handler against a spy in place of View.
+class SliderViewSpy {
+    int forwarded;
+    boolean result;
+    public boolean performAccessibilityAction(int action, SliderFocus.Bundle arguments) {
+        forwarded = action;
+        return result;
+    }
+}
+
+class SliderFocus extends SliderViewSpy {
+    static class Bundle {
+        boolean containsKey(String key) { return true; }
+        float getFloat(String key) { return 7; }
+    }
+
+    VolumeDialogSliderStateModel state;
+    SliderFocus callbacks = this;
+    boolean expanded;
+    int edits, expansions;
+    void toggleMute() { edits++; }
+    void setProgress(float value) { edits++; }
+    void onExpandClicked() { expansions++; }
+
+    // HANDLER
+
+    public static void main(String[] args) {
+        SliderFocus view = new SliderFocus();
+        Bundle argsWithProgress = new Bundle();
+        for (boolean disabled : new boolean[]{false, true}) {
+            view.state = new VolumeDialogSliderStateModel(5, disabled, 0, 10, 0, "Media");
+            for (boolean locked : new boolean[]{false, true}) {
+                OneUiExpandState.setKeyguardLocked(locked);
+                for (int action : new int[]{64, 128}) {
+                    for (boolean result : new boolean[]{true, false}) {
+                        view.forwarded = 0;
+                        view.result = result;
+                        assert view.performAccessibilityAction(action, null) == result
+                                && view.forwarded == action : "focus action " + action + " disabled=" + disabled;
+                    }
+                }
+                view.forwarded = view.edits = view.expansions = 0;
+                for (int action : new int[]{AccessibilityNodeInfo.ACTION_CLICK,
+                        AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD,
+                        android.R.id.accessibilityActionSetProgress}) {
+                    assert view.performAccessibilityAction(action, argsWithProgress) == !disabled;
+                }
+                assert view.edits == (disabled ? 0 : 4) && view.forwarded == 0;
+                view.expanded = false;
+                assert view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_EXPAND, null) == !locked;
+                view.expanded = true;
+                assert view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_COLLAPSE, null) == !locked;
+                assert view.expansions == (locked ? 0 : 2);
+            }
+        }
+        System.out.println("PASS slider focus, disabled edits and keyguard expansion");
+    }
+}

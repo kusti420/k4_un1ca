@@ -1,0 +1,1441 @@
+package com.android.systemui.samsung.quicksetting.shoal;
+
+import android.animation.ValueAnimator;
+import android.app.ActivityManager;
+import android.app.ActivityOptions;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.database.ContentObserver;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.os.UserHandle;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.android.systemui.Dependency;
+import com.android.systemui.plugins.ActivityStarter;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.concurrent.Executor;
+
+/**
+ * The Shoal media dock (IchthysOS ShoalMediaDock.kt as plain Views): a 60 dp strip below the tiles with the active media
+ * session (cover art, title, artist, previous / play-pause / next, the progress line along its bottom). It fades and
+ * expands in when a session appears and out when the last one goes (ShoalMediaDock.kt:330-335); with
+ * Settings.Secure ichthys_qs_media_dock_reserve it keeps its 60 dp while idle. Tapping it opens the full player over the
+ * tiles (ShoalMediaPlayer: seek bar, output switcher, every session); a swipe sideways dismisses a session that is not
+ * playing (it resists and springs back otherwise). The play disc shows a spinner while buffering. The secondary slots
+ * follow the media pipeline's rule (ShoalMediaMath.slot): the system's skip, else the app's custom action with its
+ * icon, else an empty kept slot when the app reserves it; ichthys_qs_media_dock_custom_action adds a fourth button with
+ * the app's first custom action.
+ *
+ * Data: MediaSessionManager.getActiveSessionsForUser (SystemUI holds MEDIA_CONTENT_CONTROL), the active-sessions
+ * listener and a MediaController.Callback on every active session, registered only while the panel listens (open)
+ * and dropped on detach. Main thread only; every callback is guarded so nothing reaches SystemUI.
+ */
+final class ShoalMediaDock extends LinearLayout {
+    // metrics (dp / sp), the reference ShoalMediaDock.kt's
+    static final float HEIGHT = 60f;
+    static final float RADIUS = 22f;
+    private static final float CONTENT_PADDING = 8f;
+    private static final float CONTENT_SPACING = 10f;
+    static final float ART_SIZE = 44f;
+    static final float ART_RADIUS = 14f;
+    private static final float SIDE_BUTTON = 36f;
+    private static final float PLAY_BUTTON = 40f;
+    static final float GLYPH = 16f;
+    static final float NOTE = 20f;
+    private static final float ICON = 18f;
+    static final float HAIRLINE = 1f;
+    private static final float TITLE_SP = 14f;
+    private static final float SUBTITLE_SP = 12f;
+    static final float DISABLED_ALPHA = 0.4f;
+    private static final float PROGRESS_HEIGHT = 2f, PROGRESS_INSET = 22f;
+    /** expandVertically / shrinkVertically with the default spring settle in about this long. */
+    private static final long APPEAR_MS = 300L;
+    static final String SETTING_RESERVE = "ichthys_qs_media_dock_reserve";
+    static final String SETTING_CUSTOM = "ichthys_qs_media_dock_custom_action";
+    /** MediaConstants.SESSION_EXTRAS_KEY_SLOT_RESERVATION_SKIP_TO_PREV / _NEXT. */
+    static final String RESERVE_PREV = "android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS";
+    static final String RESERVE_NEXT = "android.media.playback.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT";
+
+    static final int G_PREV = 0, G_NEXT = 1, G_PLAY = 2, G_PAUSE = 3, G_NOTE = 4, G_OUTPUT = 5;
+
+    private final ShoalPanelView panel;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final float density;
+    private final int touchSlop;
+    private final GradientDrawable ground = new GradientDrawable();
+    private final ArtView art;
+    private final TextView title, artist;
+    private final GlyphButton prev, playPause, next, extra;
+    private final Paint progressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private MediaSessionManager msm;
+    private boolean listening;
+    /** Every active controller we hold a callback on (the shown one is among them). */
+    private final ArrayList<MediaController> watched = new ArrayList<>();
+    private MediaController shown;
+    /** Sessions swiped away; they come back once they play (the pipeline's dismissal lasts until the next play). */
+    private final HashSet<MediaSession.Token> dismissed = new HashSet<>();
+    private boolean reserve, customButton;
+    private ContentObserver settingsObserver;
+
+    // progress line
+    private float progressFrom, progressTo = Float.NaN, progressShown = Float.NaN;
+    private long progressAt;
+    private final Runnable ticker = this::tick;
+
+    // appear / disappear
+    private ValueAnimator appear;
+    private boolean present;
+    private float presenceAlpha = 1f;
+
+    // swipe to dismiss
+    private float downX, downY, offset;
+    private boolean swiping;
+    private VelocityTracker velocity;
+    private ValueAnimator slide;
+
+    // Foreground user ownership
+    private MediaSessionManager.OnActiveSessionsChangedListener sessionsListener;
+    private BroadcastReceiver userSwitch;
+    private int mediaUser = -1;
+    private UserHandle mediaOwner;
+    private Runnable pendingRetry;
+
+    private final MediaController.Callback controllerCallback = new MediaController.Callback() {
+        @Override
+        public void onPlaybackStateChanged(PlaybackState state) {
+            guarded(ShoalMediaDock.this::pick);
+        }
+
+        @Override
+        public void onMetadataChanged(MediaMetadata metadata) {
+            guarded(ShoalMediaDock.this::pick);
+        }
+
+        @Override
+        public void onSessionDestroyed() {
+            guarded(ShoalMediaDock.this::refresh);
+        }
+    };
+
+    ShoalMediaDock(Context context, ShoalPanelView panel) {
+        super(context);
+        this.panel = panel;
+        density = context.getResources().getDisplayMetrics().density;
+        touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+        setOrientation(HORIZONTAL);
+        setGravity(Gravity.CENTER_VERTICAL);
+        int pad = px(CONTENT_PADDING);
+        setPadding(pad, 0, pad, 0);
+        ground.setShape(GradientDrawable.RECTANGLE);
+        ground.setCornerRadius(px(RADIUS));
+        setBackground(ground);
+        GradientDrawable mask = new GradientDrawable();
+        mask.setCornerRadius(px(RADIUS));
+        mask.setColor(Color.WHITE);
+        setForeground(new RippleDrawable(ColorStateList.valueOf(0x24FFFFFF), null, mask));
+        setClipToOutline(true);
+        setWillNotDraw(false);
+
+        art = new ArtView(context, panel, density);
+        addView(art, new LayoutParams(px(ART_SIZE), px(ART_SIZE)));
+
+        LinearLayout texts = new LinearLayout(context);
+        texts.setOrientation(VERTICAL);
+        texts.setGravity(Gravity.CENTER_VERTICAL);
+        title = text(context, TITLE_SP, true);
+        artist = text(context, SUBTITLE_SP, false);
+        texts.addView(title);
+        texts.addView(artist);
+        LayoutParams tlp = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
+        tlp.leftMargin = tlp.rightMargin = px(CONTENT_SPACING);
+        addView(texts, tlp);
+
+        prev = new GlyphButton(context, panel, density, G_PREV, false);
+        playPause = new GlyphButton(context, panel, density, G_PLAY, true);
+        next = new GlyphButton(context, panel, density, G_NEXT, false);
+        extra = new GlyphButton(context, panel, density, G_NOTE, false);
+        addView(prev, new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON)));
+        LayoutParams plp = new LayoutParams(px(PLAY_BUTTON), px(PLAY_BUTTON));
+        plp.leftMargin = plp.rightMargin = px(CONTENT_SPACING);
+        addView(playPause, plp);
+        addView(next, new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON)));
+        LayoutParams elp = new LayoutParams(px(SIDE_BUTTON), px(SIDE_BUTTON));
+        elp.leftMargin = px(CONTENT_SPACING);
+        addView(extra, elp);
+        extra.setVisibility(GONE);
+        // transport controls keep their order in right-to-left locales, as on the media card
+        setLayoutDirection(LAYOUT_DIRECTION_LTR);
+
+        prev.setOnClickListener(v -> guarded(() -> slot(prev)));
+        playPause.setOnClickListener(v -> guarded(() -> transport(G_PLAY)));
+        next.setOnClickListener(v -> guarded(() -> slot(next)));
+        extra.setOnClickListener(v -> guarded(() -> slot(extra)));
+        setOnClickListener(v -> guarded(this::openPlayer));
+        prev.setContentDescription(string("controls_media_button_prev", "Previous track"));
+        next.setContentDescription(string("controls_media_button_next", "Next track"));
+
+        setVisibility(GONE);
+        restyle();
+    }
+
+    private TextView text(Context context, float sp, boolean bold) {
+        TextView t = new TextView(context);
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setIncludeFontPadding(false);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        // ShoalMediaDock.kt:451-517: the Shoal text face (SemiBold title)
+        t.setTypeface(ShoalTheme.text(bold ? 600 : 400));
+        t.setTextDirection(TEXT_DIRECTION_LOCALE);
+        t.setTextAlignment(TEXT_ALIGNMENT_VIEW_START);
+        return t;
+    }
+
+    private int px(float dp) {
+        return Math.round(dp * density);
+    }
+
+    private String string(String name, String fallback) {
+        try {
+            Context c = getContext();
+            int id = c.getResources().getIdentifier(name, "string", c.getPackageName());
+            if (id != 0) return c.getString(id);
+        } catch (Throwable ignored) {
+        }
+        return fallback;
+    }
+
+    static void guarded(Runnable r) {
+        try {
+            r.run();
+        } catch (Throwable t) {
+            Log.e(ShoalQs.TAG, "media dock callback failed", t);
+        }
+    }
+
+    MediaController shownController() {
+        return ownsMedia() ? shown : null;
+    }
+
+    List<MediaController> sessions() {
+        ArrayList<MediaController> out = new ArrayList<>();
+        if (!ownsMedia()) return out;
+        if (shown != null) out.add(shown);
+        for (MediaController c : watched) {
+            if (c != shown && titleOf(c) != null && stateOf(c) != PlaybackState.STATE_NONE) out.add(c);
+        }
+        if (!ownsMedia()) out.clear();
+        return out;
+    }
+
+    // Pages can keep an earlier controller object for the same live session.
+    UserHandle ownerFor(MediaController controller) {
+        if (controller == null || !ownsMedia()) return null;
+        try {
+            Object token = controller.getSessionToken();
+            for (MediaController live : watched) {
+                if (controller == live || (token != null && token.equals(live.getSessionToken()))) {
+                    return mediaOwner;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    // --- look ------------------------------------------------------------------------------------------------------
+
+    /** ShoalMediaDock.kt:764-819 DockColors (ShoalTheme dock*). */
+    void restyle() {
+        ShoalTheme t = panel.theme;
+        ground.setColor(t.dockSurface);
+        ground.setStroke(Math.max(1, px(HAIRLINE)), t.dockHairline);
+        title.setTextColor(t.dockText);
+        artist.setTextColor(t.dockMuted);
+        art.invalidate();
+        prev.restyle();
+        playPause.restyle();
+        next.restyle();
+        extra.restyle();
+        invalidate();
+    }
+
+    /** ViewGroup dispatches to the panel first, so its colours are already reloaded here. */
+    @Override
+    protected void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        guarded(this::restyle);
+    }
+
+    /** ShoalMediaDock.kt:433-448: 2 dp along the bottom, just inside the hairline, 22 dp in from the ends. */
+    @Override
+    public void onDrawForeground(Canvas canvas) {
+        super.onDrawForeground(canvas);
+        float p = progressShown;
+        if (p != p) return;
+        float inset = px(PROGRESS_INSET), h = px(PROGRESS_HEIGHT);
+        float top = getHeight() - px(HAIRLINE) - h;
+        float w = Math.max(getWidth() - 2f * inset, 0f);
+        progressPaint.setColor(panel.theme.dockHairline);
+        canvas.drawRect(inset, top, inset + w, top + h, progressPaint);
+        progressPaint.setColor(panel.theme.dockAccentMark);
+        canvas.drawRect(inset, top, inset + w * p, top + h, progressPaint);
+    }
+
+    // --- settings --------------------------------------------------------------------------------------------------
+
+    private void readSettings() {
+        try {
+            reserve = Settings.Secure.getInt(getContext().getContentResolver(), SETTING_RESERVE, 0) != 0;
+            customButton = Settings.Secure.getInt(getContext().getContentResolver(), SETTING_CUSTOM, 0) != 0;
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: settings", t);
+        }
+    }
+
+    // --- sessions --------------------------------------------------------------------------------------------------
+
+    /** From ShoalPanelView.setListening: true while Quick Settings is open. */
+    void setListening(boolean on) {
+        if (listening == on) return;
+        listening = on;
+        if (on) {
+            // the panel builds the dock before its first loadColors(); by the first listen the palette is there
+            guarded(this::restyle);
+            try {
+                if (settingsObserver == null) {
+                    settingsObserver = new ContentObserver(main) {
+                        @Override
+                        public void onChange(boolean self) {
+                            // A queued notification can outlive a close and the next open.
+                            if (!listening || this != settingsObserver) return;
+                            guarded(() -> {
+                                readSettings();
+                                pick();
+                            });
+                        }
+                    };
+                    getContext().getContentResolver().registerContentObserver(
+                            Settings.Secure.getUriFor(SETTING_RESERVE), false, settingsObserver);
+                    getContext().getContentResolver().registerContentObserver(
+                            Settings.Secure.getUriFor(SETTING_CUSTOM), false, settingsObserver);
+                }
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: settings observer", t);
+            }
+            // Read after both registrations so a change during setup is included.
+            readSettings();
+            try {
+                if (msm == null) msm = getContext().getSystemService(MediaSessionManager.class);
+                if (msm == null) {
+                    Log.w(ShoalQs.TAG, "media dock: no MediaSessionManager");
+                    return;
+                }
+                BroadcastReceiver receiver = new BroadcastReceiver() {
+                    @Override public void onReceive(Context context, Intent intent) {
+                        if (!listening || this != userSwitch) return;
+                        guarded(ShoalMediaDock.this::refresh);
+                    }
+                };
+                getContext().registerReceiver(receiver, new IntentFilter("android.intent.action.USER_SWITCHED"),
+                        Context.RECEIVER_NOT_EXPORTED);
+                userSwitch = receiver;
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: cannot monitor user", t);
+                clearMedia();
+                return;
+            }
+            refresh();
+        } else {
+            try {
+                if (userSwitch != null) getContext().unregisterReceiver(userSwitch);
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: remove user receiver", t);
+            }
+            userSwitch = null;
+            cancelRetry();
+            stopSessions();
+            try {
+                if (settingsObserver != null) getContext().getContentResolver().unregisterContentObserver(settingsObserver);
+            } catch (Throwable ignored) {
+            }
+            settingsObserver = null;
+            clearMedia();
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        guarded(() -> setListening(false));
+        super.onDetachedFromWindow();
+    }
+
+    private static int foregroundUser() {
+        try {
+            return (Integer) ActivityManager.class.getMethod("getCurrentUser").invoke(null);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: unknown foreground user", t);
+            return -1;
+        }
+    }
+
+    private boolean ownsMedia() {
+        return listening && mediaUser >= 0 && mediaUser == foregroundUser();
+    }
+
+    private void cancelRetry() {
+        if (pendingRetry != null) main.removeCallbacks(pendingRetry);
+        pendingRetry = null;
+    }
+
+    private void stopSessions() {
+        mediaOwner = null;
+        MediaSessionManager.OnActiveSessionsChangedListener old = sessionsListener;
+        sessionsListener = null;
+        try {
+            if (old != null) msm.removeOnActiveSessionsChangedListener(old);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: remove sessions listener", t);
+        }
+    }
+
+    // Do not fade the outgoing user's content over the incoming panel.
+    private void clearMedia() {
+        shown = null;
+        unwatchAll();
+        main.removeCallbacks(ticker);
+        if (slide != null) cancelSlide();
+        if (appear != null) appear.cancel();
+        offset = 0f;
+        swiping = false;
+        setTranslationX(0f);
+        present = false;
+        setVisibility(reserve ? INVISIBLE : GONE);
+        art.setBitmap(null);
+        title.setText(null);
+        artist.setText(null);
+        setContentDescription(null);
+        for (GlyphButton button : new GlyphButton[]{prev, next, extra}) {
+            button.custom = null;
+            button.icon = null;
+            button.setContentDescription(null);
+        }
+        // Never remove a child during pre-draw. Keep the normal exit, but hide even an
+        // already-closing player immediately if the incoming user has the panel open.
+        if (listening && panel.player != null) panel.player.setVisibility(GONE);
+        ShoalMediaPlayer.close(panel);
+    }
+
+    // The public query and listener both default to the process user, even with a guest context.
+    private void refresh() {
+        refresh(true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void refresh(boolean allowRetry) {
+        cancelRetry();
+        if (!listening || msm == null || userSwitch == null) return;
+        int user = foregroundUser();
+        if (user < 0 || user != mediaUser) {
+            stopSessions();
+            clearMedia();
+            dismissed.clear();
+            mediaUser = user;
+            if (user < 0) {
+                // A failed ActivityManager lookup leaves no session listener to wake us.
+                // Retry once while open. A newer refresh or detach cancels this attempt.
+                if (allowRetry) {
+                    pendingRetry = new Runnable() {
+                        @Override public void run() {
+                            if (pendingRetry == this) guarded(() -> refresh(false));
+                        }
+                    };
+                    main.postDelayed(pendingRetry, 500);
+                }
+                return;
+            }
+        }
+        try {
+            UserHandle handle = (UserHandle) UserHandle.class.getMethod("of", int.class).invoke(null, user);
+            mediaOwner = handle;
+            if (sessionsListener == null) {
+                MediaSessionManager.OnActiveSessionsChangedListener listener =
+                        new MediaSessionManager.OnActiveSessionsChangedListener() {
+                    @Override public void onActiveSessionsChanged(List<MediaController> controllers) {
+                        if (this != sessionsListener || !listening) return;
+                        // A queued snapshot can already be stale. Requery for the current foreground user.
+                        guarded(ShoalMediaDock.this::refresh);
+                    }
+                };
+                MediaSessionManager.class.getMethod("addOnActiveSessionsChangedListener", ComponentName.class,
+                        UserHandle.class, Executor.class, MediaSessionManager.OnActiveSessionsChangedListener.class)
+                        .invoke(msm, null, handle, (Executor) main::post, listener);
+                sessionsListener = listener;
+            }
+            List<MediaController> list = (List<MediaController>) MediaSessionManager.class
+                    .getMethod("getActiveSessionsForUser", ComponentName.class, UserHandle.class)
+                    .invoke(msm, null, handle);
+            watch(list);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: user sessions", t);
+            clearMedia();
+        }
+    }
+
+    private void watch(List<MediaController> controllers) {
+        if (!listening) return;
+        unwatchAll();
+        if (controllers != null) {
+            for (int i = 0; i < controllers.size(); i++) {
+                MediaController c = controllers.get(i);
+                if (c == null) continue;
+                try {
+                    c.registerCallback(controllerCallback, main);
+                    watched.add(c);
+                } catch (Throwable t) {
+                    Log.w(ShoalQs.TAG, "media dock: registerCallback", t);
+                }
+            }
+        }
+        pick();
+    }
+
+    private void unwatchAll() {
+        for (int i = 0; i < watched.size(); i++) {
+            try {
+                watched.get(i).unregisterCallback(controllerCallback);
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: unregisterCallback", t);
+            }
+        }
+        watched.clear();
+    }
+
+    static int stateOf(MediaController c) {
+        try {
+            PlaybackState s = c.getPlaybackState();
+            return s != null ? s.getState() : PlaybackState.STATE_NONE;
+        } catch (Throwable t) {
+            return PlaybackState.STATE_NONE;
+        }
+    }
+
+    static boolean isPlaying(int s) {
+        return s == PlaybackState.STATE_PLAYING || s == PlaybackState.STATE_BUFFERING
+                || s == PlaybackState.STATE_CONNECTING || s == PlaybackState.STATE_FAST_FORWARDING
+                || s == PlaybackState.STATE_REWINDING || s == PlaybackState.STATE_SKIPPING_TO_NEXT
+                || s == PlaybackState.STATE_SKIPPING_TO_PREVIOUS || s == PlaybackState.STATE_SKIPPING_TO_QUEUE_ITEM;
+    }
+
+    static boolean isBuffering(int s) {
+        return s == PlaybackState.STATE_BUFFERING || s == PlaybackState.STATE_CONNECTING;
+    }
+
+    static CharSequence titleOf(MediaController c) {
+        try {
+            MediaMetadata m = c.getMetadata();
+            if (m == null) return null;
+            CharSequence t = m.getText(MediaMetadata.METADATA_KEY_TITLE);
+            if (TextUtils.isEmpty(t)) t = m.getText(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
+            return TextUtils.isEmpty(t) ? null : t;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private boolean isDismissed(MediaController c) {
+        try {
+            MediaSession.Token tok = c.getSessionToken();
+            if (!dismissed.contains(tok)) return false;
+            if (isPlaying(stateOf(c))) {
+                dismissed.remove(tok);      // it plays again: back in the dock
+                return false;
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** The first playing session, else the first paused one with a title (the list is in the system's priority). */
+    private void pick() {
+        if (!listening) return;
+        if (!ownsMedia()) {
+            clearMedia();
+            return;
+        }
+        MediaController best = null;
+        for (int i = 0; i < watched.size() && best == null; i++) {
+            MediaController c = watched.get(i);
+            if (isPlaying(stateOf(c)) && titleOf(c) != null && !isDismissed(c)) best = c;
+        }
+        for (int i = 0; i < watched.size() && best == null; i++) {
+            MediaController c = watched.get(i);
+            if (stateOf(c) == PlaybackState.STATE_PAUSED && titleOf(c) != null && !isDismissed(c)) best = c;
+        }
+        if (!ownsMedia()) {
+            clearMedia();
+            return;
+        }
+        shown = best;
+        bind(best);
+        ShoalMediaPlayer.sessionsChanged(panel);
+    }
+
+    private void bind(MediaController c) {
+        if (c == null) {
+            setContentDescription(null);
+            show(false);
+            if (appear == null) art.setBitmap(null);  // no outgoing animation needs the cover
+            progressShown = progressTo = Float.NaN;
+            main.removeCallbacks(ticker);
+            return;
+        }
+        MediaMetadata m = null;
+        try {
+            m = c.getMetadata();
+        } catch (Throwable ignored) {
+        }
+        CharSequence t = titleOf(c);
+        CharSequence a = subtitleOf(getContext(), c, m);
+        Bitmap b = artOf(m);
+        int state = stateOf(c);
+        PlaybackState ps = null;
+        try {
+            ps = c.getPlaybackState();
+        } catch (Throwable ignored) {
+        }
+        long actions = ps != null ? ps.getActions() : 0;
+        boolean playing = isPlaying(state);
+        Slots s = Slots.of(getContext(), c, ps, customButton);
+        float progress = progressOf(c, ps);
+        // Binder reads can straddle USER_SWITCHED, before its receiver runs here.
+        if (!ownsMedia()) {
+            clearMedia();
+            return;
+        }
+        title.setText(t);
+        artist.setText(a != null ? a : "");
+        artist.setVisibility(TextUtils.isEmpty(a) ? GONE : VISIBLE);
+        art.setBitmap(b != null && !b.isRecycled() ? b : null);
+
+        playPause.setGlyph(playing ? G_PAUSE : G_PLAY);
+        playPause.setBuffering(isBuffering(state));
+        playPause.setContentDescription(playing ? string("controls_media_button_pause", "Pause")
+                : string("controls_media_button_play", "Play"));
+        // apps that report no actions at all still get the buttons (the transport call is harmless)
+        boolean any = actions != 0;
+        playPause.setUsable(!any || (actions & (playing ? PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
+                : PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PLAY_PAUSE)) != 0);
+        s.apply(prev, G_PREV, 0, string("controls_media_button_prev", "Previous track"));
+        s.apply(next, G_NEXT, 1, string("controls_media_button_next", "Next track"));
+        if (customButton && s.extra != null) {
+            s.applyCustom(extra, s.extra);
+            extra.setVisibility(VISIBLE);
+        } else {
+            extra.setVisibility(GONE);
+        }
+        setContentDescription(TextUtils.isEmpty(a) ? t : t + ", " + a);
+        // progress line (ShoalMediaDock.kt:366-375): glides to each new report over 500 ms
+        updateProgress(progress);
+        show(true);
+    }
+
+    static CharSequence subtitleOf(Context ctx, MediaController c, MediaMetadata m) {
+        CharSequence a = null;
+        if (m != null) {
+            a = m.getText(MediaMetadata.METADATA_KEY_ARTIST);
+            if (TextUtils.isEmpty(a)) a = m.getText(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
+            if (TextUtils.isEmpty(a)) a = m.getText(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
+        }
+        if (TextUtils.isEmpty(a)) a = appLabel(ctx, c.getPackageName());
+        return a;
+    }
+
+    static Bitmap artOf(MediaMetadata m) {
+        if (m == null) return null;
+        Bitmap b = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
+        if (b == null) b = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+        if (b == null) b = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+        return b;
+    }
+
+    static CharSequence appLabel(Context ctx, String pkg) {
+        if (pkg == null) return null;
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+            return pm.getApplicationLabel(ai);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** The position fraction now (NaN: no duration). */
+    static float progressOf(MediaController c) {
+        try {
+            return progressOf(c, c.getPlaybackState());
+        } catch (Throwable t) {
+            return Float.NaN;
+        }
+    }
+
+    private static float progressOf(MediaController c, PlaybackState ps) {
+        try {
+            MediaMetadata m = c.getMetadata();
+            long dur = m != null ? m.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
+            if (ps == null || dur <= 0) return Float.NaN;
+            long pos = ShoalMediaMath.position(ps.getPosition(), ps.getLastPositionUpdateTime(),
+                    ps.getPlaybackSpeed(), ps.getState() == PlaybackState.STATE_PLAYING, SystemClock.elapsedRealtime(), dur);
+            return ShoalMediaMath.fraction(pos, dur);
+        } catch (Throwable t) {
+            return Float.NaN;
+        }
+    }
+
+    private void updateProgress(float target) {
+        long now = SystemClock.uptimeMillis();
+        if (target != target) {
+            progressShown = progressTo = Float.NaN;
+        } else if (progressTo != progressTo || progressShown != progressShown) {
+            progressShown = progressFrom = progressTo = target;
+            progressAt = now;
+        } else {
+            progressFrom = progressShown;
+            progressTo = target;
+            progressAt = now;
+        }
+        main.removeCallbacks(ticker);
+        if (target == target) main.postDelayed(ticker, 50);
+        invalidate();
+    }
+
+    private void tick() {
+        MediaController c = shown;
+        if (c == null || !listening) return;
+        if (!ownsMedia()) {
+            clearMedia();
+            return;
+        }
+        long now = SystemClock.uptimeMillis();
+        PlaybackState ps = null;
+        boolean playing;
+        try {
+            ps = c.getPlaybackState();
+            playing = ps != null && ps.getState() == PlaybackState.STATE_PLAYING;
+        } catch (Throwable t) {
+            playing = false;
+        }
+        float target = playing ? progressOf(c, ps) : progressTo;
+        if (!ownsMedia()) {
+            clearMedia();
+            return;
+        }
+        progressTo = target;
+        if (progressTo == progressTo) {
+            progressShown = ShoalMediaMath.glide(progressFrom, progressTo, now - progressAt);
+            if (now - progressAt >= ShoalMediaMath.GLIDE_MS) progressFrom = progressShown;
+            invalidate();
+        }
+        if (playing || now - progressAt < ShoalMediaMath.GLIDE_MS) main.postDelayed(ticker, playing ? 250 : 50);
+    }
+
+    // --- appear / disappear (fadeIn + expandVertically / fadeOut + shrinkVertically) --------------------------------
+
+    private void show(boolean on) {
+        if (on == present && (appear == null || !reserve)) {
+            // Metadata and state callbacks rebind controls even mid-fade. Keep the original deadline.
+            if (on) {
+                applyDockAlpha();
+            } else if (appear == null) {
+                int hidden = reserve ? INVISIBLE : GONE;
+                if (getVisibility() != hidden) setVisibility(hidden);
+            }
+            return;
+        }
+        present = on;
+        if (appear != null) appear.cancel();
+        ViewGroup.LayoutParams lp = getLayoutParams();
+        int full = px(HEIGHT);
+        if (reserve || lp == null || !isAttachedToWindow() || !isLaidOutOnce()) {
+            // reserve: the place stays; no space animation (nothing below moves)
+            if (lp != null && lp.height != full) {
+                lp.height = full;
+                setLayoutParams(lp);
+            }
+            setDockAlpha(1f);
+            setVisibility(on ? VISIBLE : reserve ? INVISIBLE : GONE);
+            return;
+        }
+        if (on) {
+            lp.height = 0;
+            setLayoutParams(lp);
+            setVisibility(VISIBLE);
+        }
+        float fromH = on ? 0f : Math.max(getHeight(), 1), toH = on ? full : 0f;
+        float fromA = on ? 0f : presenceAlpha, toA = on ? 1f : 0f;
+        appear = ValueAnimator.ofFloat(0f, 1f);
+        appear.setDuration(APPEAR_MS);
+        appear.setInterpolator(new DecelerateInterpolator(1.5f));
+        appear.addUpdateListener(an -> guarded(() -> {
+            float f = (Float) an.getAnimatedValue();
+            ViewGroup.LayoutParams p = getLayoutParams();
+            p.height = Math.round(fromH + (toH - fromH) * f);
+            setLayoutParams(p);
+            setDockAlpha(fromA + (toA - fromA) * f);
+        }));
+        appear.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator a) {
+                guarded(() -> {
+                    if (appear != a) return;
+                    appear = null;
+                    ViewGroup.LayoutParams p = getLayoutParams();
+                    p.height = full;
+                    setLayoutParams(p);
+                    setDockAlpha(1f);
+                    if (!present) {
+                        setVisibility(GONE);
+                        art.setBitmap(null);
+                    }
+                });
+            }
+        });
+        appear.start();
+    }
+
+    private boolean isLaidOutOnce() {
+        return isLaidOut() || getHeight() > 0;
+    }
+
+    /** The dock's own fade, on top of the panel's (which sets the view alpha): applied to the content children. */
+    private void setDockAlpha(float a) {
+        presenceAlpha = a;
+        applyDockAlpha();
+    }
+
+    private void applyDockAlpha() {
+        float a = presenceAlpha * ShoalMediaMath.dragAlpha(offset, getWidth());
+        for (int i = 0; i < getChildCount(); i++) {
+            View child = getChildAt(i);
+            child.setAlpha(child instanceof GlyphButton && !child.isEnabled() ? a * DISABLED_ALPHA : a);
+        }
+        ground.setAlpha(Math.round(255 * a));
+        invalidate();
+    }
+
+    // --- swipe to dismiss (ShoalMediaDock.kt:377-425) ---------------------------------------------------------------
+
+    private boolean dismissable() {
+        MediaController c = shown;
+        return c != null && !isPlaying(stateOf(c));
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent e) {
+        try {
+            return swipe(e, true);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent e) {
+        boolean handled = false;
+        try {
+            handled = swipe(e, false);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: swipe", t);
+        }
+        return handled || super.onTouchEvent(e);
+    }
+
+    private boolean swipe(MotionEvent e, boolean intercept) {
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = e.getX();
+                downY = e.getY();
+                swiping = false;
+                if (velocity != null) velocity.recycle();
+                velocity = VelocityTracker.obtain();
+                velocity.addMovement(e);
+                if (slide != null) {
+                    // A tap on a child may never reach our ACTION_UP. Restore the strip now.
+                    cancelSlide();
+                    offset = 0f;
+                    setTranslationX(0f);
+                    applyDockAlpha();
+                }
+                return false;
+            case MotionEvent.ACTION_MOVE:
+                if (velocity != null) velocity.addMovement(e);
+                float dx = e.getX() - downX, dy = e.getY() - downY;
+                if (!swiping && Math.abs(dx) > touchSlop && Math.abs(dx) > Math.abs(dy) * 1.2f) {
+                    swiping = true;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    downX = e.getX();
+                    // the press ripple must not stay on
+                    setPressed(false);
+                    return true;
+                }
+                if (swiping) {
+                    offset = ShoalMediaMath.follow(e.getX() - downX, dismissable());
+                    setTranslationX(offset);
+                    applyDockAlpha();
+                    return true;
+                }
+                return false;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                if (!swiping) return false;
+                swiping = false;
+                float v = 0f;
+                if (velocity != null) {
+                    velocity.addMovement(e);
+                    velocity.computeCurrentVelocity(1000);
+                    v = velocity.getXVelocity();
+                    velocity.recycle();
+                    velocity = null;
+                }
+                boolean gone = e.getActionMasked() == MotionEvent.ACTION_UP && dismissable()
+                        && ShoalMediaMath.dismisses(offset, v, getWidth(), density);
+                settle(gone);
+                return true;
+            default:
+                return swiping;
+        }
+    }
+
+    private void cancelSlide() {
+        ValueAnimator interrupted = slide;
+        slide = null; // cancel also calls onAnimationEnd
+        interrupted.cancel();
+    }
+
+    private void settle(boolean dismiss) {
+        // Accessibility can request another dismissal without a touch down.
+        if (slide != null) cancelSlide();
+        MediaController target = shown;
+        float from = offset;
+        float to = dismiss ? Math.signum(from) * getWidth() : 0f;
+        slide = ValueAnimator.ofFloat(from, to);
+        slide.setDuration(dismiss ? ShoalMediaMath.SLIDE_OUT_MS : 350L);
+        slide.setInterpolator(new DecelerateInterpolator(dismiss ? 1f : 2f));
+        slide.addUpdateListener(a -> guarded(() -> {
+            offset = (Float) a.getAnimatedValue();
+            setTranslationX(offset);
+            applyDockAlpha();
+        }));
+        slide.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator a) {
+                guarded(() -> {
+                    if (slide != a) return;
+                    slide = null;
+                    if (!dismiss) return;
+                    offset = 0f;
+                    setTranslationX(0f);
+                    applyDockAlpha();
+                    if (target == null || shown == null || !dismissable()) return;
+                    try {
+                        if (!java.util.Objects.equals(target.getSessionToken(), shown.getSessionToken())) return;
+                        dismissed.add(target.getSessionToken());
+                    } catch (Throwable ignored) {
+                        return;
+                    }
+                    present = false;        // the next session (or nothing) takes the place without the slide
+                    pick();
+                });
+            }
+        });
+        slide.start();
+    }
+
+    // --- actions ---------------------------------------------------------------------------------------------------
+
+    void transport(int which) {
+        if (!ownsMedia()) return;
+        MediaController c = shown;
+        if (c == null) return;
+        MediaController.TransportControls tc = c.getTransportControls();
+        if (which == G_PREV) {
+            tc.skipToPrevious();
+        } else if (which == G_NEXT) {
+            tc.skipToNext();
+        } else {
+            boolean playing = isPlaying(stateOf(c));
+            if (!ownsMedia()) return;
+            if (playing) tc.pause();
+            else tc.play();
+        }
+    }
+
+    private void slot(GlyphButton b) {
+        if (!ownsMedia()) return;
+        MediaController c = shown;
+        if (c == null) return;
+        if (b.custom != null) {
+            c.getTransportControls().sendCustomAction(b.custom, null);
+        } else if (b == prev) {
+            transport(G_PREV);
+        } else if (b == next) {
+            transport(G_NEXT);
+        }
+    }
+
+    /** The full player over the tiles (ShoalMediaDock.kt:247-284, :709-761). */
+    private void openPlayer() {
+        if (shown == null || !ownsMedia()) return;
+        if (!ShoalMediaPlayer.open(panel, this)) openApp(getContext(), shown, ownerFor(shown));
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        // ShoalMediaDock.kt:429-432: onClickLabel ichthys_qs_media_dock_open
+        info.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK,
+                ShoalPanelLabels.text("Open player")));
+        if (dismissable()) {
+            info.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_DISMISS,
+                    string("accessibility_dismiss_media", "Dismiss")));
+        }
+    }
+
+    @Override
+    public boolean performAccessibilityAction(int action, Bundle args) {
+        if (action == AccessibilityNodeInfo.ACTION_DISMISS && dismissable()) {
+            guarded(() -> settle(true));
+            return true;
+        }
+        return super.performAccessibilityAction(action, args);
+    }
+
+    private static boolean foreground(UserHandle owner) {
+        int user = foregroundUser();
+        if (owner == null || user < 0) return false;
+        try {
+            return owner.equals(UserHandle.class.getMethod("of", int.class).invoke(null, user));
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * The session's activity through SystemUI's ActivityStarter, as Samsung's Quick Settings media page does it
+     * (dismisses the keyguard first, collapses the shade); else a plain send; with no session activity, the app's
+     * launcher intent.
+     */
+    static void openApp(Context ctx, MediaController c, UserHandle owner) {
+        if (c == null || !foreground(owner)) return;
+        PendingIntent pi = null;
+        try {
+            pi = c.getSessionActivity();
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: getSessionActivity", t);
+        }
+        ActivityStarter starter = null;
+        try {
+            Dependency d = Dependency.sDependency;
+            Object o = d != null ? d.getDependencyInner(ActivityStarter.class) : null;
+            if (o instanceof ActivityStarter) starter = (ActivityStarter) o;
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: no ActivityStarter", t);
+        }
+        if (!foreground(owner)) return;
+        if (pi != null) {
+            if (starter != null) {
+                try {
+                    starter.postStartActivityDismissingKeyguard(pi, true);
+                    return;
+                } catch (Throwable t) {
+                    Log.w(ShoalQs.TAG, "media dock: ActivityStarter launch", t);
+                }
+            }
+            try {
+                ActivityOptions o = ActivityOptions.makeBasic();
+                o.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
+                if (!foreground(owner)) return;
+                pi.send(ctx, 0, null, null, null, null, o.toBundle());
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: session activity send", t);
+            }
+            return;
+        }
+        try {
+            Context scoped = (Context) Context.class.getMethod("createContextAsUser", UserHandle.class, int.class)
+                    .invoke(ctx, owner, 0);
+            Intent i = scoped.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            if (i == null || !foreground(owner)) return;
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (starter != null) starter.postStartActivityDismissingKeyguard(i, 0);
+            else scoped.startActivity(i);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: launcher intent", t);
+        }
+    }
+
+    // --- slots -----------------------------------------------------------------------------------------------------
+
+    /** What goes in the previous / next slots and the optional fourth button (ShoalMediaMath.slot). */
+    static final class Slots {
+        final long actions;
+        final List<PlaybackState.CustomAction> customs;
+        final boolean reservePrev, reserveNext;
+        final Context appContext;
+        PlaybackState.CustomAction extra;
+        private int nextCustom;
+
+        private Slots(Context ctx, MediaController c, PlaybackState ps) {
+            actions = ps != null ? ps.getActions() : 0;
+            List<PlaybackState.CustomAction> cs = null;
+            try {
+                cs = ps != null ? ps.getCustomActions() : null;
+            } catch (Throwable ignored) {
+            }
+            customs = cs != null ? cs : new ArrayList<>();
+            Bundle extras = null;
+            try {
+                extras = c.getExtras();
+            } catch (Throwable ignored) {
+            }
+            reservePrev = extras != null && extras.getBoolean(RESERVE_PREV, false);
+            reserveNext = extras != null && extras.getBoolean(RESERVE_NEXT, false);
+            Context ac = null;
+            try {
+                ac = ctx.createPackageContext(c.getPackageName(), 0);
+            } catch (Throwable ignored) {
+            }
+            appContext = ac;
+        }
+
+        static Slots of(Context ctx, MediaController c, PlaybackState ps, boolean wantExtra) {
+            Slots s = new Slots(ctx, c, ps);
+            boolean any = s.actions != 0;
+            boolean prevSkip = !any || (s.actions & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0;
+            boolean nextSkip = !any || (s.actions & PlaybackState.ACTION_SKIP_TO_NEXT) != 0;
+            int pk = ShoalMediaMath.slot(prevSkip, s.customs.size(), 0, s.reservePrev);
+            if (pk == ShoalMediaMath.SLOT_CUSTOM) s.nextCustom++;
+            int nk = ShoalMediaMath.slot(nextSkip, s.customs.size(), s.nextCustom, s.reserveNext);
+            if (nk == ShoalMediaMath.SLOT_CUSTOM) s.nextCustom++;
+            s.kinds[0] = pk;
+            s.kinds[1] = nk;
+            if (wantExtra && s.nextCustom < s.customs.size()) s.extra = s.customs.get(s.nextCustom);
+            return s;
+        }
+
+        final int[] kinds = new int[2];
+
+        /** Slot {@code i} (0 previous, 1 next) onto {@code b}. */
+        void apply(GlyphButton b, int glyph, int i, String skipLabel) {
+            int kind = kinds[i];
+            b.custom = null;
+            b.icon = null;
+            switch (kind) {
+                case ShoalMediaMath.SLOT_SKIP:
+                    b.setGlyph(glyph);
+                    b.setContentDescription(skipLabel);
+                    b.setVisibility(VISIBLE);
+                    b.setUsable(true);
+                    break;
+                case ShoalMediaMath.SLOT_CUSTOM:
+                    applyCustom(b, customs.get(i == 0 ? 0 : (kinds[0] == ShoalMediaMath.SLOT_CUSTOM ? 1 : 0)));
+                    b.setVisibility(VISIBLE);
+                    break;
+                case ShoalMediaMath.SLOT_RESERVED:
+                    b.setVisibility(INVISIBLE);     // the app keeps the place empty, nothing around moves
+                    break;
+                default:
+                    b.setGlyph(glyph);
+                    b.setContentDescription(skipLabel);
+                    b.setVisibility(VISIBLE);
+                    b.setUsable(false);
+                    break;
+            }
+            b.invalidate();
+        }
+
+        void applyCustom(GlyphButton b, PlaybackState.CustomAction a) {
+            b.custom = a.getAction();
+            Drawable d = null;
+            try {
+                if (appContext != null && a.getIcon() != 0) d = appContext.getDrawable(a.getIcon());
+            } catch (Throwable ignored) {
+            }
+            b.icon = d != null ? d.mutate() : null;
+            b.setContentDescription(a.getName());
+            b.setUsable(true);
+            b.invalidate();
+        }
+    }
+
+    // --- children --------------------------------------------------------------------------------------------------
+
+    /** The rounded cover art, centre-cropped; a note on the accent tint while the session has none. */
+    static final class ArtView extends View {
+        private final ShoalPanelView panel;
+        private final float density;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        private final Path clip = new Path();
+        private final RectF box = new RectF();
+        private final Rect src = new Rect();
+        private Bitmap bitmap;
+        float radiusDp = ART_RADIUS;
+
+        ArtView(Context context, ShoalPanelView panel, float density) {
+            super(context);
+            this.panel = panel;
+            this.density = density;
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void setBitmap(Bitmap b) {
+            if (b == bitmap) return;
+            bitmap = b;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            int w = getWidth(), h = getHeight();
+            float r = radiusDp * density;
+            box.set(0, 0, w, h);
+            Bitmap b = bitmap;
+            if (b != null && !b.isRecycled() && b.getWidth() > 0 && b.getHeight() > 0) {
+                clip.reset();
+                clip.addRoundRect(box, r, r, Path.Direction.CW);
+                int bw = b.getWidth(), bh = b.getHeight();
+                float scale = Math.max(w / (float) bw, h / (float) bh);
+                int sw = Math.round(w / scale), sh = Math.round(h / scale);
+                src.set((bw - sw) / 2, (bh - sh) / 2, (bw - sw) / 2 + sw, (bh - sh) / 2 + sh);
+                canvas.save();
+                canvas.clipPath(clip);
+                canvas.drawBitmap(b, src, box, paint);
+                canvas.restore();
+                return;
+            }
+            // ShoalMediaDock.kt:521-544 DockArt: the art ground (ichthys_accent_fill), the note in the guarded accent
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(panel.theme.dockArtGround);
+            canvas.drawRoundRect(box, r, r, paint);
+            float s = NOTE * density * (w / (ART_SIZE * density));
+            canvas.save();
+            canvas.translate((w - s) / 2f, (h - s) / 2f);
+            drawGlyph(canvas, G_NOTE, s, panel.theme.dockAccentMark, paint, clip);
+            canvas.restore();
+        }
+    }
+
+    /**
+     * A 36 dp hairline circle (previous / next / a custom action with the app's icon) or the 40 dp accent disc (play /
+     * pause, a spinner while buffering, ShoalMediaDock.kt:619-628) with a Shoal line glyph.
+     */
+    static final class GlyphButton extends View {
+        private final ShoalPanelView panel;
+        private final float density;
+        private final boolean disc;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+        private final GradientDrawable bg = new GradientDrawable();
+        private final RectF arc = new RectF();
+        private int glyph;
+        private boolean buffering;
+        String custom;
+        Drawable icon;
+
+        GlyphButton(Context context, ShoalPanelView panel, float density, int glyph, boolean disc) {
+            super(context);
+            this.panel = panel;
+            this.density = density;
+            this.glyph = glyph;
+            this.disc = disc;
+            bg.setShape(GradientDrawable.OVAL);
+            setBackground(bg);
+            GradientDrawable mask = new GradientDrawable();
+            mask.setShape(GradientDrawable.OVAL);
+            mask.setColor(Color.WHITE);
+            setForeground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, mask));
+            setClickable(true);
+            setFocusable(true);
+        }
+
+        @Override
+        public CharSequence getAccessibilityClassName() {
+            return "android.widget.Button";
+        }
+
+        /** ShoalMediaDock.kt:565-570 hairline circle (ichthys_hairline) / :604-606 disc in ichthys_accent. */
+        void restyle() {
+            if (disc) {
+                bg.setColor(panel.theme.dockAccent);
+                bg.setStroke(0, Color.TRANSPARENT);
+            } else {
+                bg.setColor(Color.TRANSPARENT);
+                bg.setStroke(Math.max(1, Math.round(HAIRLINE * density)), panel.theme.dockHairline);
+            }
+            invalidate();
+        }
+
+        void setGlyph(int g) {
+            if (g == glyph) return;
+            glyph = g;
+            invalidate();
+        }
+
+        void setBuffering(boolean b) {
+            if (b == buffering) return;
+            buffering = b;
+            invalidate();
+        }
+
+        void setUsable(boolean usable) {
+            setEnabled(usable);
+            setAlpha(usable ? 1f : DISABLED_ALPHA);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            int color = disc ? panel.theme.dockOnAccent : panel.theme.dockText;
+            if (buffering) {
+                float s = getWidth() * 0.45f;
+                arc.set((getWidth() - s) / 2f, (getHeight() - s) / 2f, (getWidth() + s) / 2f, (getHeight() + s) / 2f);
+                paint.setColor(color);
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeWidth(2f * density);
+                float sweep = (SystemClock.uptimeMillis() % 1000L) * 0.36f;
+                canvas.drawArc(arc, sweep, 270f, false, paint);
+                postInvalidateOnAnimation();
+                return;
+            }
+            if (icon != null) {
+                float s = ICON * density;
+                ShoalIcons.paint(canvas, icon, getWidth() / 2f, getHeight() / 2f, s, density, color);
+                return;
+            }
+            float s = GLYPH * density;
+            canvas.save();
+            canvas.translate((getWidth() - s) / 2f, (getHeight() - s) / 2f);
+            drawGlyph(canvas, glyph, s, color, paint, path);
+            canvas.restore();
+        }
+    }
+
+    /** The Shoal line glyphs, on a 24 unit grid (as ShoalMediaDock.kt draws them). */
+    static void drawGlyph(Canvas canvas, int glyph, float size, int color, Paint p, Path path) {
+        float u = size / 24f;
+        p.setColor(color);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        path.reset();
+        switch (glyph) {
+            case G_PREV:
+                path.moveTo(18f * u, 6f * u);
+                path.lineTo(9f * u, 12f * u);
+                path.lineTo(18f * u, 18f * u);
+                path.close();
+                path.moveTo(6f * u, 6f * u);
+                path.lineTo(6f * u, 18f * u);
+                stroke(canvas, path, p, 1.9f * u);
+                break;
+            case G_NEXT:
+                path.moveTo(6f * u, 6f * u);
+                path.lineTo(15f * u, 12f * u);
+                path.lineTo(6f * u, 18f * u);
+                path.close();
+                path.moveTo(18f * u, 6f * u);
+                path.lineTo(18f * u, 18f * u);
+                stroke(canvas, path, p, 1.9f * u);
+                break;
+            case G_PLAY:
+                path.moveTo(8.5f * u, 6f * u);
+                path.lineTo(18f * u, 12f * u);
+                path.lineTo(8.5f * u, 18f * u);
+                path.close();
+                p.setStyle(Paint.Style.FILL);
+                canvas.drawPath(path, p);
+                stroke(canvas, path, p, 2.2f * u);
+                break;
+            case G_PAUSE:
+                path.moveTo(9f * u, 6f * u);
+                path.lineTo(9f * u, 18f * u);
+                path.moveTo(15f * u, 6f * u);
+                path.lineTo(15f * u, 18f * u);
+                stroke(canvas, path, p, 2.2f * u);
+                break;
+            case G_OUTPUT:
+                // a speaker beside a phone: the output switcher
+                path.moveTo(4f * u, 9f * u);
+                path.lineTo(8f * u, 9f * u);
+                path.lineTo(12f * u, 5f * u);
+                path.lineTo(12f * u, 19f * u);
+                path.lineTo(8f * u, 15f * u);
+                path.lineTo(4f * u, 15f * u);
+                path.close();
+                path.moveTo(15.5f * u, 9f * u);
+                path.quadTo(17.5f * u, 12f * u, 15.5f * u, 15f * u);
+                path.moveTo(18f * u, 6.5f * u);
+                path.quadTo(22f * u, 12f * u, 18f * u, 17.5f * u);
+                stroke(canvas, path, p, 1.8f * u);
+                break;
+            default: // note
+                path.moveTo(9f * u, 18f * u);
+                path.lineTo(9f * u, 6f * u);
+                path.lineTo(19f * u, 4f * u);
+                path.lineTo(19f * u, 16f * u);
+                stroke(canvas, path, p, 1.8f * u);
+                canvas.drawCircle(7f * u, 18f * u, 2f * u, p);
+                canvas.drawCircle(17f * u, 16f * u, 2f * u, p);
+                break;
+        }
+    }
+
+    private static void stroke(Canvas canvas, Path path, Paint p, float width) {
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(width);
+        canvas.drawPath(path, p);
+    }
+}

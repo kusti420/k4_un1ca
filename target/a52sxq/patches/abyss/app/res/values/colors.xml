@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI port: IchthysOS maps abyss_* onto its private "Shoal" framework tokens
+     (@*android:color/ichthys_*), which do not exist in Samsung framework-res. Those tokens are
+     themselves aliases of the public Material dynamic colours (frameworks/base core/res
+     values/ichthys_tokens.xml in the IchthysOS tree), so the same public colours are used here
+     directly: light in this file, dark in values-night. -->
+<resources>
+    <color name="abyss_bg">@android:color/system_background_light</color>
+    <color name="abyss_card">@android:color/system_surface_container_low_light</color>
+    <color name="abyss_text">@android:color/system_on_surface_light</color>
+    <color name="abyss_dim">@android:color/system_on_surface_variant_light</color>
+    <color name="abyss_accent">@android:color/system_primary_light</color>
+    <color name="abyss_on_accent">@android:color/system_on_primary_light</color>
+    <color name="abyss_accent_tint">@android:color/system_secondary_container_light</color>
+    <color name="abyss_track">@android:color/system_surface_container_highest_light</color>
+    <!-- Strong outlines (segments, buttons) and hairlines (cards, row dividers). -->
+    <color name="abyss_outline">@android:color/system_outline_light</color>
+    <color name="abyss_rule">@android:color/system_outline_variant_light</color>
+    <!-- Cautions (experimental switches, "no headphones"). Light: a darker amber that keeps
+         4.5:1 on the light ground; dark: values-night. -->
+    <color name="abyss_warn">#FF9A5B00</color>
+</resources>

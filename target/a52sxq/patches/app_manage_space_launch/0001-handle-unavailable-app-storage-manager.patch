@@ -1,0 +1,25 @@
+--- a/smali/com/android/settings/applications/AppStorageSettings.smali
++++ b/smali/com/android/settings/applications/AppStorageSettings.smali
+@@ -560,7 +560,22 @@
+ 
+     const/4 v1, 0x2
+ 
++    :try_start_manage
+     invoke-virtual {p0, v0, v1}, Landroidx/fragment/app/Fragment;->startActivityForResult(Landroid/content/Intent;I)V
++    :try_end_manage
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_manage .. :try_end_manage} :missing_manage
++    .catch Ljava/lang/SecurityException; {:try_start_manage .. :try_end_manage} :missing_manage
++    goto :cond_1
++
++    :missing_manage
++    move-exception v0
++    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->requireContext()Landroid/content/Context;
++    move-result-object v0
++    const v1, 0x7f151033
++    const/4 v2, 0x0
++    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
++    move-result-object v0
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+ 
+     :cond_1
+     return-void

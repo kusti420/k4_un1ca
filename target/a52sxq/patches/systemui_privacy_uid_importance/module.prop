@@ -1,0 +1,4 @@
+id=a52sxq_systemui_privacy_uid_importance
+name=Galaxy A52s 5G: privacy indicator asks for one app's importance, not the whole process list
+author=kusti420
+description=AppOpsPrivacyItemMonitor.getUidImportance(uid) fetched the full ActivityManager.getRunningAppProcesses() list over binder on every camera/microphone/location op change and scanned it for the uid, falling back to getUidImportance(uid). AOSP calls getUidImportance(uid) directly. A SystemUI heap dump on PHONE_B_SERIAL (9.3.208, 2026-12-06) held 3300 RunningAppProcessInfo objects about 4 minutes after start. The method now calls ActivityManager.getUidImportance(uid) only (method reference already present).

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Registro de diagnóstico de red</string>
+    <string name="zzz_net_mark">Marcar problema</string>
+    <string name="zzz_net_about">Para notificar problemas con los datos móviles o la conexión Wi-Fi.\n\nAl activar esta opción, el teléfono guarda un historial rotativo de los registros de radio y del sistema, el recuento de paquetes de cada red cada segundo y los momentos en que dejaron de llegar datos. Con la pantalla encendida, también prueba la conexión cada 3 segundos. El registro permanece en el teléfono y ocupa hasta unos 100 MB. Tú decides si lo compartes o lo eliminas.\n\nSi ocurre un problema, toca de inmediato «%1$s» en los ajustes rápidos o el botón de abajo. Luego vuelve aquí para compartir el registro.\n\nEl archivo compartido oculta los números de IMEI, SIM y teléfono, los nombres de redes Wi-Fi, las direcciones MAC y las direcciones IP públicas que se detecten. Algunos detalles pueden seguir visibles, incluidos los nombres de aplicaciones y los sitios con los que se comunicó el teléfono. Comparte el archivo solo con la persona que mantiene la ROM.</string>
+    <string name="zzz_net_toggle">Registrar datos de diagnóstico de red</string>
+    <string name="zzz_net_mark_now">Marcar problema ahora</string>
+    <string name="zzz_net_turn_on">Primero activa la grabación del registro</string>
+    <string name="zzz_net_marked">Problema marcado</string>
+    <string name="zzz_net_share">Compartir registro</string>
+    <string name="zzz_net_delete_log">Eliminar registro</string>
+    <string name="zzz_net_confirm">¿Eliminar todo lo registrado hasta ahora?</string>
+    <string name="zzz_net_delete">Eliminar</string>
+    <string name="zzz_net_recording">Registro activo.</string>
+    <string name="zzz_net_off">Desactivado.</string>
+    <string name="zzz_net_status">%1$s  Guardado: %2$s\nInterrupciones: %3$d   Marcas: %4$d   Capturas de estado: %5$d</string>
+    <string name="zzz_net_empty">Aún no se ha registrado nada</string>
+    <string name="zzz_net_preparing">Preparando el registro…</string>
+    <string name="zzz_net_chooser">Compartir registro de diagnóstico de red (%1$s)</string>
+    <string name="zzz_net_failed">Error al exportar: %1$s</string>
+    <string name="zzz_net_notification">Registro de diagnóstico de red activo</string>
+    <string name="zzz_net_actions">Toca para marcar un problema, compartir el registro o desactivarlo</string>
+    <string name="zzz_net_tile_marked">Problema marcado en el registro de diagnóstico de red</string>
+    <string name="zzzzzz_net_mark_failed">No se pudo guardar la marca</string>
+</resources>

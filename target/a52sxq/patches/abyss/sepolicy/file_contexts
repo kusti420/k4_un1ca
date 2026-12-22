@@ -1,0 +1,9 @@
+# Abyss (target/a52sxq/patches/abyss/sepolicy/file_contexts)
+/(system_ext|system/system_ext)/bin/abyssd      u:object_r:abyssd_exec:s0
+/(system_ext|system/system_ext)/bin/abyss-btd   u:object_r:abyss_btd_exec:s0
+/(system_ext|system/system_ext)/bin/abyss-guard u:object_r:abyss_guard_exec:s0
+/(system_ext|system/system_ext)/etc/abyss(/.*)?     u:object_r:abyss_etc_file:s0
+/data/misc/abyss(/.*)?                          u:object_r:abyss_data_file:s0
+/dev/socket/abyss_bt                            u:object_r:abyss_btd_socket:s0
+/dev/socket/abyss_net                           u:object_r:abyss_net_socket:s0
+/dev/socket/abyss_guard                         u:object_r:abyss_guard_socket:s0

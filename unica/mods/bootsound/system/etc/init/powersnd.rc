@@ -1,9 +1,12 @@
-on property:persist.sys.unica.bootsound=true && property:service.media.powersnd=1
-    start powersound
-
-service powersound /system/bin/samsungpowersoundplay
+# Boot sound, under the stock service name: SurfaceFlinger starts powersnd itself (ctl.start, with
+# service.media.powersnd=1) when the boot animation plays. Settings > Boot sound off (persist.sys.boot_sound=false):
+# stopped as soon as init has started it; the player first waits for the audio policy (seconds), so it never plays.
+service powersnd /system/bin/samsungpowersoundplay
     class main
     user audioserver
     group system
     disabled
     oneshot
+
+on property:init.svc.powersnd=running && property:persist.sys.boot_sound=false
+    stop powersnd

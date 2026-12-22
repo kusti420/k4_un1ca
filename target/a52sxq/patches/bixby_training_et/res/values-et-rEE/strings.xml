@@ -1,0 +1,9 @@
+<resources>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_1">%1$s, what\'s the weather like tomorrow? (%1$s, milline on ilm homme?)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_2">%1$s, do I have any missed calls? (%1$s, on mul vastamata kõnesid?)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_3">%1$s, make the screen brighter. (%1$s, muuda ekraan heledamaks.)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_4">%1$s, read my messages from Clive. (%1$s, loe ette sõnumeid Clive\'st.)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_6">%1$s, create this week\'s meeting schedule. (%1$s, koosta nädalakoosolekute ajakava.)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_7">%1$s, how many steps did I take today? (%1$s, mitu sammu ma täna tegin?)</string>
+    <string name="settings_voice_wakeup_accuracy_enroll_sentence_8">%1$s, turn on the air conditioner at 10 o\'clock. (%1$s, lülita kliimaseade sisse kell 10.)</string>
+</resources>

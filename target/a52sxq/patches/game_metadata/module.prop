@@ -1,0 +1,3 @@
+id=a52sxq_game_metadata
+name=Galaxy A52s Game Optimizing Service metadata
+description=Recognize manifest games when all category hints are unset and supply an empty version name to Samsung GOS when the app omits it.

@@ -1,0 +1,40 @@
+###
+# Kernel selector: the ROM zip's install-time kernel page (AROMA-Next V26.12-RC5, theme materialize_teal_dark).
+# update-binary (this directory) writes /tmp/k4-aroma-menu.prop first: version=, s.<id>=1 (preselected) | 0 | 3 (not
+# offered: hidden), id.<n>=<id> for the n-th shown entry. The answer goes to /tmp/k4-kernel-choice; leaving the page
+# without an answer leaves the choice to the volume-key menu (twrp/keep-kernel.sh menu_choose).
+###
+ini_set("rom_name",    "One UI 9 for Galaxy A52s 5G");
+ini_set("rom_version", file_getprop("/tmp/k4-aroma-menu.prop", "version"));
+ini_set("rom_author",  "K4");
+ini_set("rom_device",  "SM-A528B (a52sxq)");
+
+fontresload("0", "ttf/Roboto-Regular.ttf;", "12");
+fontresload("1", "ttf/Roboto-Regular.ttf;", "14");
+theme("materialize_teal_dark");
+
+ini_set("text_next", "Next");
+viewbox(
+    "Welcome",
+    "<b>One UI 9 for Galaxy A52s 5G</b>\n" +
+    "Version " + file_getprop("/tmp/k4-aroma-menu.prop", "version") + "\n\n" +
+    "Choose the kernel to install on the next page.\n\n" +
+    "The kernel can be changed later in Settings.",
+    "@welcome"
+);
+
+selectbox(
+    "Kernel",
+    "Choose the kernel to install:",
+    "@customize",
+    "kernel.prop",
+    "Kernel",              "",                 2,
+    "6.12 + SUSFS (root)", "Recommended",      file_getprop("/tmp/k4-aroma-menu.prop", "s.6.12-susfs"),
+    "6.12 (no SUSFS)",     "",                 file_getprop("/tmp/k4-aroma-menu.prop", "s.6.12"),
+    "5.4 + KSU (root)",    "Not recommended",  file_getprop("/tmp/k4-aroma-menu.prop", "s.5.4"),
+    "5.4 (no root)",       "Not recommended",  file_getprop("/tmp/k4-aroma-menu.prop", "s.5.4-rootfree")
+);
+
+write("/tmp/k4-kernel-choice",
+      file_getprop("/tmp/k4-aroma-menu.prop", "id." + prop("kernel.prop", "selected.1")) + "\n");
+exit("");

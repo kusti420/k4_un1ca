@@ -102,6 +102,28 @@ system/etc/default-permissions/default-permissions-com.samsung.videoscan.xml
 "
 fi
 
+# Google Mosey (com.google.android.mosey + mosey_server): the Quick Share <-> AirDrop bridge of the S26 Ultra
+# ("Protocol X" in Quick Share). Its daemon drives a second radio on a wiphy named "wonder" that only the S26 Ultra
+# WLAN driver creates; the A52s has phy0 alone. Each time Quick Share started looking for devices, Mosey saw a
+# single-radio phone ("Disconnect Wi-Fi because DBS is not supported"), switched Wi-Fi auto-join off, disconnected the
+# network, failed with "Could not find wiphy <wonder>" and gave Wi-Fi back 3 s later: Wi-Fi dropped for ~8 s on every
+# discovery start, in the middle of Quick Share's own search. Without a system Mosey, Quick Share reports
+# isProtocolXAvailable=false and uses its normal BLE/mDNS/Wi-Fi Direct path. A Play-updated copy left in /data becomes
+# a plain user app: Quick Share only trusts a (updated) system install, and the Wi-Fi permissions are privileged.
+if [[ "$SOURCE_FIRMWARE" == "SM-S948"* ]]; then
+    SYSTEM_EXT_DEBLOAT+="
+priv-app/MoseyApp
+bin/mosey_server
+lib64/libmosey_daemon_ffi.so
+etc/init/mosey.rc
+etc/vintf/manifest/manifest_mosey.xml
+etc/permissions/privapp-permissions-com.google.android.mosey.xml
+etc/default-permissions/default-permissions-com.google.android.mosey.xml
+etc/sysconfig/preinstalled-packages-com.google.android.mosey.xml
+etc/sysconfig/hiddenapi-allowlist-mosey.xml
+"
+fi
+
 # Galaxy S26 Ultra on-device AI indexers that run on the CPU here and scale with the user's data (2026-11-02 heat hunt;
 # neither app is on stock A52s). Their callers check that the package is installed (Story, Smart Suggestions);
 # post_mods.sh deletes the matching floating features.
@@ -141,3 +163,17 @@ grep -q -x -F "$LTW_DEBLOAT_ENTRY" <<< "$SYSTEM_DEBLOAT" || ABORT "debloat: $LTW
 SYSTEM_DEBLOAT="$(grep -v -x -F "$LTW_DEBLOAT_ENTRY" <<< "$SYSTEM_DEBLOAT")"
 LOG "- Keeping the Link to Windows app (com.microsoft.appmanager)"
 unset LTW_DEBLOAT_ENTRY
+
+# Both Hearing enhancements entries otherwise redirect to Play sign-in.
+# Keep the paired donor files only on Google builds with a complete preload.
+LT_APK=system/app/LiveTranscribe/LiveTranscribe.apk
+LT_XML=system/etc/sysconfig/feature-a11y-preload.xml
+if [[ -f "$SRC_DIR/target/$TARGET_CODENAME/patches/degoogle/disable" &&
+      -s "$WORK_DIR/system/$LT_APK" && -s "$WORK_DIR/system/$LT_XML" ]] &&
+   cmp -s "$WORK_DIR/system/$LT_APK" "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/$LT_APK" &&
+   cmp -s "$WORK_DIR/system/$LT_XML" "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/$LT_XML"; then
+    SYSTEM_DEBLOAT="$(sed -e '\|^system/app/LiveTranscribe$|d' \
+        -e '\|^system/etc/sysconfig/feature-a11y-preload\.xml$|d' <<< "$SYSTEM_DEBLOAT")"
+    LOG "- Keeping Live Transcribe and Sound Notifications"
+fi
+unset LT_APK LT_XML

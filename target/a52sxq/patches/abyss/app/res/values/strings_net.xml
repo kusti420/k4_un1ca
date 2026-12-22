@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Network debug log</string>
+    <string name="zzz_net_mark">Mark problem</string>
+    <string name="zzz_net_about">For reporting mobile data or Wi-Fi problems.\n\nWhen enabled, the phone keeps a rolling record of radio and system logs, packet counts for each network every second, and times when data stopped arriving. With the screen on, it also tests the connection every 3 seconds. The log stays on the phone and uses up to about 100 MB. You choose whether to share or delete it.\n\nWhen a problem occurs, immediately tap the “%1$s” tile in Quick settings or the button below. Then come back here to share the log.\n\nThe shared file masks detected IMEIs, SIM and phone numbers, Wi-Fi names, MAC addresses and public IP addresses. Some details may still be visible, including app names and sites the phone contacted. Share the file only with the ROM maintainer.</string>
+    <string name="zzz_net_toggle">Record network debug log</string>
+    <string name="zzz_net_mark_now">Mark problem now</string>
+    <string name="zzz_net_turn_on">Turn recording on first</string>
+    <string name="zzz_net_marked">Marked</string>
+    <string name="zzz_net_share">Share log</string>
+    <string name="zzz_net_delete_log">Delete log</string>
+    <string name="zzz_net_confirm">Delete everything recorded so far?</string>
+    <string name="zzz_net_delete">Delete</string>
+    <string name="zzz_net_recording">Recording.</string>
+    <string name="zzz_net_off">Off.</string>
+    <string name="zzz_net_status">%1$s  Stored: %2$s\nStalls detected: %3$d   Marks: %4$d   Snapshots: %5$d</string>
+    <string name="zzz_net_empty">Nothing recorded yet</string>
+    <string name="zzz_net_preparing">Preparing the log…</string>
+    <string name="zzz_net_chooser">Share network debug log (%1$s)</string>
+    <string name="zzz_net_failed">Export failed: %1$s</string>
+    <string name="zzz_net_notification">Network debug log is recording</string>
+    <string name="zzz_net_actions">Tap to mark a problem, share the log or turn recording off</string>
+    <string name="zzz_net_tile_marked">Problem marked in the network debug log</string>
+    <string name="zzzzzz_net_mark_failed">Could not save the marker</string>
+</resources>

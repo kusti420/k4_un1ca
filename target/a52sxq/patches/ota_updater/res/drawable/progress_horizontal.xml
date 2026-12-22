@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FotaAgent drawable/sesl_progress_horizontal.xml (rounded 4dp track + activated bar) without the SESL nine-patch. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:gravity="center_vertical|fill_horizontal" android:height="@dimen/progress_bar_height">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/progress_track_color" />
+            <corners android:radius="2.0dp" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress" android:gravity="center_vertical|fill_horizontal" android:height="@dimen/progress_bar_height">
+        <scale android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/progress_activated_color" />
+                <corners android:radius="2.0dp" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

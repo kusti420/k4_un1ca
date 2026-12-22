@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Ağ tanılama günlüğü</string>
+    <string name="zzz_net_mark">Sorun işaretle</string>
+    <string name="zzz_net_about">Mobil veri veya Wi-Fi sorunlarını bildirmek için kullanılır.\n\nKayıt açıkken telefon, radyo ve sistem günlüklerini, her ağın saniyelik paket sayaçlarını ve veri akışının durduğu anları kaydeder. Eski kayıtların üzerine yenileri yazılır. Ekran açıkken bağlantı her 3 saniyede bir sınanır. Günlük telefonda kalır ve en fazla yaklaşık 100 MB yer kaplar. Günlüğü paylaşmaya veya silmeye siz karar verirsiniz.\n\nSorun olduğunda hemen hızlı ayarlardaki “%1$s” kutucuğuna veya aşağıdaki düğmeye dokunun. Ardından günlüğü paylaşmak için buraya dönün.\n\nPaylaşılan dosyada algılanan IMEI, SIM ve telefon numaraları, Wi-Fi adları, MAC adresleri ve genel IP adresleri maskelenir. Uygulama adları ve telefonun bağlantı kurduğu siteler gibi bazı bilgiler görünür kalabilir. Dosyayı yalnızca ROM bakımından sorumlu kişiyle paylaşın.</string>
+    <string name="zzz_net_toggle">Ağ tanılama günlüğünü kaydet</string>
+    <string name="zzz_net_mark_now">Sorunu şimdi işaretle</string>
+    <string name="zzz_net_turn_on">Önce kaydı açın</string>
+    <string name="zzz_net_marked">Sorun işaretlendi</string>
+    <string name="zzz_net_share">Günlüğü paylaş</string>
+    <string name="zzz_net_delete_log">Günlüğü sil</string>
+    <string name="zzz_net_confirm">Şimdiye kadar kaydedilen her şey silinsin mi?</string>
+    <string name="zzz_net_delete">Sil</string>
+    <string name="zzz_net_recording">Kaydediliyor.</string>
+    <string name="zzz_net_off">Kapalı.</string>
+    <string name="zzz_net_status">%1$s  Kaydedilen: %2$s\nVeri kesintileri: %3$d   İşaretler: %4$d   Durum kayıtları: %5$d</string>
+    <string name="zzz_net_empty">Henüz kayıt yok</string>
+    <string name="zzz_net_preparing">Günlük hazırlanıyor…</string>
+    <string name="zzz_net_chooser">Ağ tanılama günlüğünü paylaş (%1$s)</string>
+    <string name="zzz_net_failed">Dışa aktarılamadı: %1$s</string>
+    <string name="zzz_net_notification">Ağ tanılama günlüğü kaydediliyor</string>
+    <string name="zzz_net_actions">Sorun işaretlemek, günlüğü paylaşmak veya kaydı kapatmak için dokunun</string>
+    <string name="zzz_net_tile_marked">Sorun ağ tanılama günlüğünde işaretlendi</string>
+    <string name="zzzzzz_net_mark_failed">İşaret kaydedilemedi</string>
+</resources>

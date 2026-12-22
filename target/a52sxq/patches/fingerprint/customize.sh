@@ -41,6 +41,12 @@ for SPEC in "system|system/framework/services.jar" \
     fi
 done
 
+# Samsung's optical configuration query can run before the A52s late_start HAL registers.
+# The driver exposes the same comma-separated optical configuration via rb; Samsung's normal
+# parser then handles this specific panel, including any optional low-brightness or band fields.
+APPLY_PATCH "system" "system/framework/services.jar" \
+    "$MODPATH/0001-Use-ET713-light-when-optical-HAL-config-is-unavailable.patch" || ABORT "Failed to patch A52s optical illumination fallback"
+
 # Optical FOD illumination. On stock One UI the fingerprint HBM chain is:
 #   SurfaceFlinger "Fingerprint Indisplay Layer" -> its buffer is allocated with Samsung's private gralloc
 #   usage bit 34 -> vendor gralloc turns that into private handle flag 0x2000 (GetHandleFlags) -> the QTI
@@ -66,16 +72,16 @@ f = hits[0]
 s = open(f).read()
 cls = "Lcom/samsung/android/biometrics/app/setting/fingerprint/UdfpsMaskWindow;"
 base = "Lcom/samsung/android/biometrics/app/setting/SysUiWindow;->mBaseView:Landroid/view/View;"
-fod = f"invoke-static {{v1, v0}}, {cls}->unicaFodLayer(Landroid/view/View;Z)V"
-mask = f"invoke-static {{v0}}, {cls}->unicaSetMask(Ljava/lang/String;)V"
-if "unicaFodLayer" not in s:
+fod = f"invoke-static {{v1, v0}}, {cls}->updateFodLayer(Landroid/view/View;Z)V"
+mask = f"invoke-static {{v0}}, {cls}->setFodMask(Ljava/lang/String;)V"
+if "updateFodLayer" not in s:
     vis = "    invoke-super {p0, p1}, Lcom/samsung/android/biometrics/app/setting/SysUiWindow;->setVisibility(I)V\n"
     rem = "    invoke-super {p0}, Lcom/samsung/android/biometrics/app/setting/SysUiWindow;->removeView()V\n"
     assert s.count(vis) == 1 and s.count(rem) == 1, "UdfpsMaskWindow anchors"
     s = s.replace(vis, vis + f"""
     iget-object v1, p0, {base}
 
-    if-nez p1, :cond_unica_mask_off
+    if-nez p1, :cond_sec_ext_mask_off
 
     const-string v0, "331"
 
@@ -85,14 +91,14 @@ if "unicaFodLayer" not in s:
 
     {fod}
 
-    goto :goto_unica_mask
+    goto :goto_sec_ext_mask
 
-    :cond_unica_mask_off
+    :cond_sec_ext_mask_off
     const/4 v0, 0x0
 
     {fod}
 
-    :goto_unica_mask
+    :goto_sec_ext_mask
 """)
     s = s.replace(rem, f"""    const/4 v0, 0x0
 
@@ -114,12 +120,12 @@ if "unicaFodLayer" not in s:
 """ + s[m.end():]
     s = s.replace(".class public final " + cls, ".class public final " + cls, 1)
     s = re.sub(r"(\n# instance fields\n|\n# direct methods\n)",
-               "\n.field public static unicaFod:Landroid/view/SurfaceControl;\n\\1", s, count=1)
+               "\n.field public static sFodSurface:Landroid/view/SurfaceControl;\n\\1", s, count=1)
     s += f"""
-.method public static unicaSetMask(Ljava/lang/String;)V
+.method public static setFodMask(Ljava/lang/String;)V
     .locals 2
 
-    :try_start_unica
+    :try_start_sec_ext
     new-instance v0, Ljava/io/FileOutputStream;
 
     const-string v1, "/sys/devices/virtual/lcd/panel/mask_brightness"
@@ -133,12 +139,12 @@ if "unicaFodLayer" not in s:
     invoke-virtual {{v0, v1}}, Ljava/io/FileOutputStream;->write([B)V
 
     invoke-virtual {{v0}}, Ljava/io/FileOutputStream;->close()V
-    :try_end_unica
-    .catch Ljava/lang/Exception; {{:try_start_unica .. :try_end_unica}} :catch_unica
+    :try_end_sec_ext
+    .catch Ljava/lang/Exception; {{:try_start_sec_ext .. :try_end_sec_ext}} :catch_sec_ext
 
     return-void
 
-    :catch_unica
+    :catch_sec_ext
     move-exception v0
 
     const-string v1, "BSS_UdfpsMaskWindow"
@@ -152,11 +158,11 @@ if "unicaFodLayer" not in s:
     return-void
 .end method
 
-.method public static unicaFodLayer(Landroid/view/View;Z)V
+.method public static updateFodLayer(Landroid/view/View;Z)V
     .locals 10
 
     :try_start_fod
-    sget-object v0, {cls}->unicaFod:Landroid/view/SurfaceControl;
+    sget-object v0, {cls}->sFodSurface:Landroid/view/SurfaceControl;
 
     if-nez p1, :cond_fod_show
 
@@ -176,11 +182,11 @@ if "unicaFodLayer" not in s:
 
     const/4 v0, 0x0
 
-    sput-object v0, {cls}->unicaFod:Landroid/view/SurfaceControl;
+    sput-object v0, {cls}->sFodSurface:Landroid/view/SurfaceControl;
 
     const-string v3, "BSS_UdfpsMaskWindow"
 
-    const-string v4, "unica: fingerprint indisplay layer off"
+    const-string v4, "fingerprint indisplay layer off"
 
     invoke-static {{v3, v4}}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -215,7 +221,7 @@ if "unicaFodLayer" not in s:
 
     invoke-direct {{v3}}, Landroid/view/SurfaceControl$Builder;-><init>()V
 
-    const-string v4, "unica_fod_indisplay"
+    const-string v4, "fod_indisplay_mask"
 
     invoke-virtual {{v3, v4}}, Landroid/view/SurfaceControl$Builder;->setName(Ljava/lang/String;)Landroid/view/SurfaceControl$Builder;
 
@@ -252,11 +258,11 @@ if "unicaFodLayer" not in s:
 
     invoke-virtual {{v1}}, Landroid/view/SurfaceControl$Transaction;->apply()V
 
-    sput-object v0, {cls}->unicaFod:Landroid/view/SurfaceControl;
+    sput-object v0, {cls}->sFodSurface:Landroid/view/SurfaceControl;
 
     const-string v3, "BSS_UdfpsMaskWindow"
 
-    const-string v4, "unica: fingerprint indisplay layer on"
+    const-string v4, "fingerprint indisplay layer on"
 
     invoke-static {{v3, v4}}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_fod
@@ -296,7 +302,7 @@ hits = glob.glob(sys.argv[1] + "/smali*/com/samsung/android/biometrics/app/setti
 assert len(hits) == 1, "LightSourceView"
 f = hits[0]
 s = open(f).read()
-if ":cond_unica_fod_surface" in s:
+if ":cond_sec_ext_fod_surface" in s:
     sys.exit(0)
 anchor = ".method public final surfaceCreated(Landroid/view/SurfaceHolder;)V\n    .locals 2\n"
 assert s.count(anchor) == 1, "surfaceCreated"
@@ -309,13 +315,13 @@ s = s.replace(anchor, anchor + """
 
     move-result v1
 
-    if-nez v1, :cond_unica_fod_surface
+    if-nez v1, :cond_sec_ext_fod_surface
 
     const/4 v1, 0x1
 
-    invoke-static {v0, v1}, Lcom/samsung/android/biometrics/app/setting/fingerprint/UdfpsMaskWindow;->unicaFodLayer(Landroid/view/View;Z)V
+    invoke-static {v0, v1}, Lcom/samsung/android/biometrics/app/setting/fingerprint/UdfpsMaskWindow;->updateFodLayer(Landroid/view/View;Z)V
 
-    :cond_unica_fod_surface
+    :cond_sec_ext_fod_surface
 """)
 open(f, "w").write(s)
 PYEOF
@@ -370,7 +376,7 @@ DIMEN_FP_LOW_NOWBAR = dimen("keyguard_indication_margin_bottom_fingerprint_low_w
 # DeviceState.getInDisplayFingerprintHeight(): compute the sensor geometry on first use
 f = one("com/android/systemui/util/DeviceState.smali")
 s = open(f).read()
-if ":cond_unica_fp_height" not in s:
+if ":cond_sec_ext_fp_height" not in s:
     old = """.method public static getInDisplayFingerprintHeight()I
     .locals 1
 
@@ -384,7 +390,7 @@ if ":cond_unica_fp_height" not in s:
 
     sget v0, Lcom/android/systemui/util/DeviceState;->sInDisplayFingerprintHeight:I
 
-    if-nez v0, :cond_unica_fp_height
+    if-nez v0, :cond_sec_ext_fp_height
 
     invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
 
@@ -398,7 +404,7 @@ if ":cond_unica_fp_height" not in s:
 
     sget v0, Lcom/android/systemui/util/DeviceState;->sInDisplayFingerprintHeight:I
 
-    :cond_unica_fp_height
+    :cond_sec_ext_fp_height
     return v0
 .end method""")
     open(f, "w").write(s)
@@ -406,7 +412,7 @@ if ":cond_unica_fp_height" not in s:
 # KeyguardSecBottomAreaView.updateIndicationDimensions(): stock in-display margin for the indication area
 f = one("com/android/systemui/statusbar/phone/KeyguardSecBottomAreaView.smali")
 s = open(f).read()
-if ":cond_unica_fp_indication" not in s:
+if ":cond_sec_ext_fp_indication" not in s:
     anchor = """    const v8, %s
 
     invoke-virtual {v2, v8}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -433,23 +439,23 @@ if ":cond_unica_fp_indication" not in s:
 
     move-result v10
 
-    if-eqz v10, :cond_unica_fp_indication
+    if-eqz v10, :cond_sec_ext_fp_indication
 
     invoke-static {}, Lcom/android/systemui/util/DeviceState;->getInDisplayFingerprintHeight()I
 
     move-result v10
 
-    if-eqz v10, :cond_unica_fp_indication
+    if-eqz v10, :cond_sec_ext_fp_indication
 
     invoke-static {}, Lcom/android/systemui/util/DeviceState;->isInDisplayFpSensorPositionHigh()Z
 
     move-result v11
 
-    if-nez v11, :cond_unica_fp_indication
+    if-nez v11, :cond_sec_ext_fp_indication
 
     iget-boolean v11, v0, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView;->isNowBarVisible:Z
 
-    if-eqz v11, :cond_unica_fp_nowbar
+    if-eqz v11, :cond_sec_ext_fp_nowbar
 
     const v11, %s
 
@@ -471,30 +477,30 @@ if ":cond_unica_fp_indication" not in s:
 
     float-to-int v11, v11
 
-    goto :goto_unica_fp_add
+    goto :goto_sec_ext_fp_add
 
-    :cond_unica_fp_nowbar
+    :cond_sec_ext_fp_nowbar
     const v11, %s
 
     invoke-virtual {v2, v11}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result v11
 
-    :goto_unica_fp_add
+    :goto_sec_ext_fp_add
     add-int/2addr v10, v11
 
-    if-le v10, v8, :cond_unica_fp_indication
+    if-le v10, v8, :cond_sec_ext_fp_indication
 
     iput v10, v1, Lcom/android/systemui/statusbar/phone/KeyguardSecBottomAreaView$ConfigurationBasedDimensions;->indicationAreaBottomMargin:I
 
-    :cond_unica_fp_indication
+    :cond_sec_ext_fp_indication
 """ % (DIMEN_FP_LOW_NOWBAR, DIMEN_FP_LOW))
     open(f, "w").write(s)
 
 # KeyguardSecSecurityContainerController.updateLayoutMargins(int): bouncer bottom padding = sensor height
 f = one("com/android/keyguard/KeyguardSecSecurityContainerController.smali")
 s = open(f).read()
-if ":cond_unica_fp_bouncer" not in s:
+if ":cond_sec_ext_fp_bouncer" not in s:
     anchor = """    :cond_12
     iget p1, p0, Lcom/android/keyguard/KeyguardSecSecurityContainerController;->mNavigationBarHeight:I
 """
@@ -504,7 +510,7 @@ if ":cond_unica_fp_bouncer" not in s:
 
     move-result v6
 
-    if-eqz v6, :cond_unica_fp_bouncer
+    if-eqz v6, :cond_sec_ext_fp_bouncer
 
     invoke-static {}, Lcom/android/systemui/util/DeviceState;->getInDisplayFingerprintHeight()I
 
@@ -514,13 +520,13 @@ if ":cond_unica_fp_bouncer" not in s:
 
     move-result v7
 
-    if-nez v7, :cond_unica_fp_bouncer
+    if-nez v7, :cond_sec_ext_fp_bouncer
 
-    if-le v6, p1, :cond_unica_fp_bouncer
+    if-le v6, p1, :cond_sec_ext_fp_bouncer
 
     move p1, v6
 
-    :cond_unica_fp_bouncer
+    :cond_sec_ext_fp_bouncer
 """)
     open(f, "w").write(s)
 PYEOF

@@ -33,7 +33,8 @@ BUILD()
 
     # Copy original META-INF
     mkdir -p "$OUTPUT_PATH/build/apk"
-    cp -a "$OUTPUT_PATH/original/META-INF" "$OUTPUT_PATH/build/apk/META-INF"
+    rm -rf -- "$OUTPUT_PATH/build/apk/META-INF" || return 1
+    cp -a "$OUTPUT_PATH/original/META-INF" "$OUTPUT_PATH/build/apk/META-INF" || return 1
 
     # Build APK with --shorten-resource-paths (https://developer.android.com/tools/aapt2#optimize_options)
     EVAL "apktool b -j \"$THREAD_COUNT\" -p \"$FRAMEWORK_DIR\" -srp \"$OUTPUT_PATH\"" || exit 1

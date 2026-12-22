@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">سطوع شاشة AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">الأعلى (إعداد سابق)</string>
+    <string name="sec_ext_hdr_brightness_title">زيادة سطوع الشاشة لمحتوى HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">يزداد سطوع الشاشة أثناء عرض صور وفيديوهات HDR. أوقف هذا الخيار للحفاظ على السطوع المعتاد.</string>
+    <string name="sec_ext_adaptive_delay_title">مهلة سلاسة الحركة التكيفية</string>
+    <string name="sec_ext_adaptive_delay_summary">التبديل إلى 60 هرتز بعد آخر لمسة بمهلة قدرها %1$s</string>
+    <string name="sec_ext_adaptive_delay_summary_off">يُستخدم فقط عند ضبط سلاسة الحركة على «تكيفي»</string>
+    <string name="sec_ext_pure_black_title">الأسود الخالص في الوضع الداكن</string>
+    <string name="sec_ext_pure_black_summary">استخدام الأسود الخالص بدلاً من الرمادي الداكن في التطبيقات التي تتبع المظهر الداكن لنظام Android. لا تتغير بطاقات One UI ولوحاته.</string>
+    <string name="sec_ext_oneui6_volume_title">شريط تمرير درجة الصوت في One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">عرض مستوى الصوت الحالي بالأرقام على شريط رفيع بحواف مستديرة.</string>
+    <string name="sec_ext_shoal_qs_title">لوحة IchthysOS السريعة (تجريبية)</string>
+    <string name="sec_ext_shoal_qs_summary">عرض أزرار الضبط السريع بتخطيط IchthysOS. عند التفعيل لن تُطبّق إعدادات شبكة الأزرار وصورها في QuickStar من Good Lock ولا إعدادات تخطيط اللوحة السريعة في One UI. يُعاد تشغيل شريط الحالة عند تغيير هذا الخيار.</string>
+    <string name="sec_ext_shoal_accent_title">لون التمييز</string>
+    <string name="sec_ext_shoal_accent_summary">استخدام لون السمة للأزرار النشطة والنقاط وثواني الساعة وأشرطة التمرير كما في IchthysOS.</string>
+    <string name="sec_ext_shoal_clock_title">الساعة في اللوحة المطوية</string>
+    <string name="sec_ext_shoal_clock_summary">عرض ساعة IchthysOS بالثواني حتى عند طي اللوحة. يُعاد تشغيل شريط الحالة عند تغيير هذا الخيار.</string>
+    <string name="sec_ext_shoal_tile_haptic_title">الاهتزاز عند استخدام الأزرار</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">الاهتزاز عند تشغيل زر أو إيقافه أو الضغط عليه مطولاً.</string>
+    <string name="sec_ext_shoal_slider_title">شريط السطوع</string>
+    <string name="sec_ext_shoal_slider_summary">عرض شريط السطوع في اللوحة السريعة.</string>
+    <string name="sec_ext_shoal_slider_bottom_title">شريط السطوع أسفل الأزرار</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">نقل شريط السطوع إلى أسفل الأزرار.</string>
+    <string name="sec_ext_shoal_slider_haptic_title">الاهتزاز عند ضبط السطوع</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">الاهتزاز أثناء سحب شريط السطوع.</string>
+    <string name="sec_ext_shoal_auto_pills_title">أزرار السطوع التلقائي</string>
+    <string name="sec_ext_shoal_auto_pills_summary">عرض زر الحد الأدنى للسطوع وزر السطوع التلقائي بجانب الشريط.</string>
+    <string name="sec_ext_shoal_floor_title">الحد الأدنى للسطوع التلقائي</string>
+    <string name="sec_ext_shoal_floor_summary">لن ينخفض السطوع التلقائي عن الحد الأدنى الذي تحدده على الشريط.</string>
+    <string name="sec_ext_shoal_weather_title">الطقس في رأس اللوحة</string>
+    <string name="sec_ext_shoal_weather_summary">عرض حالة الطقس ودرجة الحرارة والدرجتين العظمى والصغرى لليوم من تطبيق الطقس في One UI.</string>
+    <string name="sec_ext_shoal_dock_reserve_title">حجز مكان مشغّل الوسائط</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">الاحتفاظ بمساحة مشغّل الوسائط المثبّت حتى عند توقف التشغيل.</string>
+    <string name="sec_ext_shoal_dock_custom_title">زر الوسائط الرابع</string>
+    <string name="sec_ext_shoal_dock_custom_summary">إضافة أول إجراء مخصص في التطبيق إلى مشغّل الوسائط المثبّت.</string>
+    <string name="sec_ext_shoal_show_edit_title">زر التعديل</string>
+    <string name="sec_ext_shoal_show_edit_summary">عرض الزر الذي يفتح محرر أزرار الضبط السريع.</string>
+    <string name="sec_ext_shoal_notes_title">صفحة الملاحظات</string>
+    <string name="sec_ext_shoal_notes_summary">عرض صفحة ملاحظات على يسار الأزرار.</string>
+    <string name="sec_ext_slim_recents_title">لوحة Slim للتطبيقات الأخيرة (تجريبية)</string>
+    <string name="sec_ext_slim_recents_summary">يفتح زر التطبيقات الأخيرة لوحة جانبية كما في IchthysOS بدلاً من شاشة التطبيقات الأخيرة في One UI. تظل إيماءات السحب تفتح شاشة One UI.</string>
+    <string name="sec_ext_slim_recents_main_title">استخدام لوحة Slim للتطبيقات الأخيرة</string>
+    <string name="sec_ext_slim_recents_panel_category">اللوحة</string>
+    <string name="sec_ext_slim_recents_gravity_title">موضع اللوحة</string>
+    <string name="sec_ext_slim_recents_scale_title">حجم اللوحة</string>
+    <string name="sec_ext_slim_recents_expanded_title">مصغرات البطاقات</string>
+    <string name="sec_ext_slim_recents_max_apps_title">الحد الأقصى لعدد التطبيقات</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">نصف قطر زوايا البطاقات</string>
+    <string name="sec_ext_slim_recents_animation_title">حركة الفتح والإغلاق</string>
+    <string name="sec_ext_slim_recents_blacklist_title">التطبيقات المخفية</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">حزمة الرموز</string>
+    <string name="sec_ext_slim_recents_membar_category">شريط الذاكرة</string>
+    <string name="sec_ext_slim_recents_mem_display_title">عرض شريط ذاكرة RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">عرض شريط استخدام الذاكرة أعلى اللوحة.</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">الضغط مطولاً لإغلاق الكل</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">اضغط مطولاً على شريط الذاكرة لإغلاق جميع التطبيقات الأخيرة باستثناء المفضلة.</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">لون شريط ذاكرة RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">لون نص ذاكرة RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">الشريط الجانبي للتطبيقات</string>
+    <string name="sec_ext_slim_recents_sidebar_title">عرض الشريط الجانبي للتطبيقات</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">عرض التطبيقات التي تختارها في عمود على الحافة المقابلة للشاشة عند فتح اللوحة. اسحب التطبيق بسرعة إلى الجانب لتشغيله عند إغلاق قائمة التطبيقات الأخيرة.</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">تطبيقات الشريط الجانبي</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">حجم الشريط الجانبي</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">إخفاء أسماء التطبيقات</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">الفتح مع اللوحة</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">لون خلفية الشريط الجانبي</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">لون نص الشريط الجانبي</string>
+    <string name="sec_ext_slim_recents_tips_title">تلميحات</string>
+    <string name="sec_ext_slim_recents_tips_summary">اضغط مجدداً على زر التطبيقات الأخيرة للعودة إلى التطبيق السابق. اضغط مطولاً على البطاقة لعرض معلومات التطبيق أو تقسيم الشاشة أو فرض الإيقاف، وعلى رمز التطبيق لإضافته إلى المفضلة. ضمّ إصبعين على القائمة لإغلاق كل التطبيقات. إذا فعّلت تثبيت النوافذ في إعدادات الحماية، يمكنك تثبيت التطبيق الحالي باستخدام رمز الدبوس.</string>
+    <string name="sec_ext_gpu_driver_add_checking">جارٍ التحقق من برنامج التشغيل…</string>
+    <string name="sec_ext_kernel_list_title">النواة</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>تلقائي</item>
+        <item>تلقائي بسطوع أعلى</item>
+        <item>الأدنى</item>
+        <item>منخفض</item>
+        <item>متوسط</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>ثانية واحدة</item>
+        <item>1.5 ثانية</item>
+        <item>ثانيتان</item>
+        <item>2.5 ثانية</item>
+        <item>3 ثوانٍ</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">برنامج تشغيل الرسومات المستخدم</string>
+    <string name="sec_ext_gpu_driver_title">برنامج تشغيل الرسومات</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (قيد الاستخدام)</string>
+    <string name="sec_ext_gpu_driver_rootfree">يستخدم هذا الإقلاع برنامج تشغيل الشركة المصنّعة لعدم توفر صلاحيات الروت. حُفظ اختيارك للإقلاع بصلاحيات الروت.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">تم اختيار %1$s. أعد التشغيل لاستخدامه.</string>
+    <string name="sec_ext_gpu_driver_restart_title">إعادة التشغيل مطلوبة</string>
+    <string name="sec_ext_gpu_driver_restart_summary">سيُستخدم %1$s بعد إعادة التشغيل. وسيظل %2$s مستخدماً حتى ذلك الحين.</string>
+    <string name="sec_ext_gpu_driver_restart_button">إعادة التشغيل الآن</string>
+    <string name="sec_ext_gpu_driver_failed_title">تم التراجع عن تغيير برنامج تشغيل الرسومات</string>
+    <string name="sec_ext_gpu_driver_failed_summary">لم يكتمل تشغيل الهاتف باستخدام %1$s، فعاد إلى %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">موافق</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (قيد الاستخدام، ثبّته %2$s كنظام ملفات)</string>
+    <string name="sec_ext_gpu_driver_locked">يربط %2$s برنامج التشغيل %1$s بالنظام، لذا يُستخدم مهما كان اختيارك هنا. لاستخدام برنامج آخر، عطّل الوحدة %3$s في %2$s وأعد التشغيل.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">مدير صلاحيات الروت</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (في ‎/vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">برنامج تشغيل الوحدة %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">برنامج تشغيل مضاف</string>
+    <string name="sec_ext_gpu_driver_missing_title">برنامج تشغيل الرسومات غير متاح</string>
+    <string name="sec_ext_gpu_driver_missing_summary">ملفات %1$s مفقودة أو تالفة، لذا يُستخدم %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">لم يتم تثبيت برنامج تشغيل الرسومات</string>
+    <string name="sec_ext_gpu_driver_add_title">إضافة برنامج تشغيل…</string>
+    <string name="sec_ext_gpu_driver_add_summary">تثبيت برنامج تشغيل Adreno من ملف ZIP يحتوي على وحدة برنامج التشغيل أو المكتبات فقط.</string>
+    <string name="sec_ext_gpu_driver_add_done_title">تمت إضافة %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">هل تريد استخدامه لتشغيل الرسومات؟ سيُثبّت عند إعادة التشغيل التالية. إذا لم يكتمل تشغيل الهاتف باستخدامه، فسيعود إلى %1$s عند إعادة التشغيل التي تليها.</string>
+    <string name="sec_ext_gpu_driver_add_use">استخدامه</string>
+    <string name="sec_ext_gpu_driver_add_later">لاحقاً</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">لم تتم إضافة برنامج التشغيل</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">لا يحتوي الملف على برنامج تشغيل Adreno (ملف libGLESv2_adreno.so غير موجود).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">يحتوي برنامج التشغيل على مكتبات 32 بت فقط (‎lib/‎). يحتاج الهاتف إلى مكتبات 64 بت (‎lib64/‎).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">برنامج التشغيل غير مكتمل. الملف المفقود: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">الملف %1$s ليس مكتبة ARM بمعمارية 64 بت.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">هذا الملف ليس مكتبة لبرنامج تشغيل Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">الملف %1$s لا يحتوي على رقم إصدار Adreno ‏(V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">حجم برنامج التشغيل كبير جداً (أكثر من %1$s ميغابايت).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">هذا ليس ملف ZIP.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">‏%1$s موجود في القائمة بالفعل.</string>
+    <string name="sec_ext_gpu_driver_err_space">مساحة التخزين المتاحة غير كافية.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">تعذرت قراءة الملف أو نسخه.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">إزالة برنامج تشغيل…</string>
+    <string name="sec_ext_gpu_driver_remove_title">إزالة برنامج تشغيل</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">مصدر %1$s هو الوحدة %3$s في %2$s. لإزالته، ألغِ تثبيت الوحدة أو عطّلها في %2$s ثم أعد التشغيل. هل تريد إخفاءه من هذه القائمة بدلاً من ذلك؟</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">يربط %2$s برنامج التشغيل %1$s بالنظام من الوحدة %3$s ويُستخدم مهما كان اختيارك هنا. لإزالته، ألغِ تثبيت الوحدة أو عطّلها في %2$s ثم أعد التشغيل.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">إخفاء</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">هل تريد حذف %1$s؟ ستُحذف ملفاته عند إعادة التشغيل التالية.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">هل تريد حذف %1$s؟</string>
+    <string name="sec_ext_gpu_driver_remove_delete">حذف</string>
+    <string name="sec_ext_gpu_driver_cancel">إلغاء</string>
+    <string name="sec_ext_kernel_active_title">النواة المستخدمة</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">نواة غير مضمّنة\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">نواة غير مضمّنة</string>
+    <string name="sec_ext_kernel_title">تغيير النواة…</string>
+    <string name="sec_ext_kernel_summary">النواة المضمّنة: %1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s (قيد التشغيل)</string>
+    <string name="sec_ext_kernel_switch_title">هل تريد التبديل إلى %1$s؟</string>
+    <string name="sec_ext_kernel_reinstall_title">هل تريد إعادة تثبيت %1$s؟</string>
+    <string name="sec_ext_kernel_msg_experimental">نواة تجريبية. قد يتعذر تشغيل الهاتف أو قد لا تعمل بعض الميزات.</string>
+    <string name="sec_ext_kernel_msg_how">سيُعاد تشغيل الهاتف في TWRP لتثبيت النواة، ثم يُعاد تشغيله تلقائياً. يستغرق ذلك نحو دقيقة. لا تلمس الهاتف أثناء ذلك.</string>
+    <string name="sec_ext_kernel_msg_default">ستُكتب نواة هذا الإصدار من النظام من جديد (boot وvendor_boot وdtbo) كما يثبّتها النظام تماماً.</string>
+    <string name="sec_ext_kernel_msg_rollback">إذا لم يبدأ تشغيل الهاتف، فأوقف تشغيله ثم اضغط مطولاً على زري رفع الصوت والتشغيل مع توصيل كابل USB لفتح TWRP. اضغط على Install وثبّت %1$s. يبقى الملف في مكانه ما دامت نواة أخرى محددة.</string>
+    <string name="sec_ext_kernel_msg_ota">يحتفظ تحديث النظام بالنواة %2$s. يثبّت الإصدار الجديد أولاً، ثم يثبّت حزمة %2$s المضمّنة فيه. إذا فشلت العملية، سيبدأ تشغيل الهاتف بالنواة %1$s وتظهر رسالة في هذه الصفحة.</string>
+    <string name="sec_ext_kernel_install">إعادة التشغيل والتثبيت</string>
+    <string name="sec_ext_kernel_cancel">إلغاء</string>
+    <string name="sec_ext_kernel_ok">موافق</string>
+    <string name="sec_ext_kernel_preparing">جارٍ تحضير النواة…</string>
+    <string name="sec_ext_kernel_err_title">لم تتغير النواة</string>
+    <string name="sec_ext_kernel_err_damaged">الحزمة المضمّنة للنواة %1$s تالفة (عدم تطابق المجموع الاختباري). لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_err_space">المساحة المتاحة غير كافية لحزم النواة. لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_err_space_at">المساحة غير كافية في %1$s (المتاح %2$d ميغابايت والمطلوب %3$d ميغابايت). لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_msg_lock">قفل الشاشة مفعّل. قد يُطلب منك إدخال رمز PIN أو النمط أو كلمة المرور في وضع الاسترداد قبل تثبيت النواة. أدخله هناك للمتابعة.</string>
+    <string name="sec_ext_kernel_err_io">تعذّر تحضير ملفات التثبيت. لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_err_reboot">تعذّرت إعادة تشغيل الهاتف في TWRP. لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_warn_tethering">لم يتم اختبار هذا الروم مع إصدار Tethering %2$s على %1$s. قد لا تعمل نقطة الاتصال وربط USB على %1$s. لا يتأثر أي شيء آخر، ويمكنك الرجوع في أي وقت من الإعدادات &gt; النواة.</string>
+    <string name="sec_ext_kernel_switch_anyway">التبديل على أي حال</string>
+    <string name="sec_ext_kernel_err_tethering">يتعذّر على هذا النظام تأكيد دعم %1$s للإصدار %2$s من ميزة مشاركة الإنترنت. احتفظ بالنواة الحالية (%3$s). يتجاوز تثبيت %1$s يدوياً في TWRP هذا الفحص وقد يؤدي إلى إعادة التشغيل باستمرار. انتظر إصداراً متوافقاً من النظام.</string>
+    <string name="sec_ext_kernel_done_title">تم تثبيت النواة</string>
+    <string name="sec_ext_kernel_done_summary">النواة %1$s قيد التشغيل (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">لم يكتمل تبديل النواة</string>
+    <string name="sec_ext_kernel_failed_summary">تعذّر تثبيت %1$s أو تشغيلها. النواة قيد التشغيل: %2$s ‏(Linux %3$s). سجل TWRP: ‎/cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">تمت العودة إلى %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">أدّى التثبيت عبر TWRP إلى استبدال %2$s بالنواة %1$s الخاصة بإصدار النظام هذا. يحتفظ تحديث النظام بالنواة المحددة. لإعادة تثبيت %2$s، اختر «تغيير النواة…».</string>
+    <string name="sec_ext_kernel_not_kept_summary">تعذّرت إعادة تثبيت %2$s عند التحديث إلى K4_UN1CA %3$s (السبب: %4$s)، لذا يستخدم الهاتف النواة %1$s الخاصة بإصدار النظام هذا. لإعادة تثبيت %2$s، اختر «تغيير النواة…». سجل TWRP: ‎/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">النواة %2$s غير مضمّنة في K4_UN1CA %3$s، لذا أبقى التحديث على النواة %1$s الخاصة بإصدار النظام هذا.</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (أصلي, 2021)</item>
+        <item>V@0530.55.1 (أصلي, 2025)</item>
+        <item>V@0849.0 (سبتمبر 2025، افتراضي)</item>
+        <item>V@0863.1 (ديسمبر 2025)</item>
+    </string-array>
+</resources>

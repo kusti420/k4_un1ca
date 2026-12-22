@@ -36,6 +36,10 @@ if [ -z "$DEX2OAT" ]; then
         fi
     done
 fi
+# Fallback: the ART module's own dex2oat64 under qemu-aarch64 (art_dex2oat64 -> art_profman.sh)
+if [ -z "$DEX2OAT" ] && command -v qemu-aarch64 &> /dev/null; then
+    DEX2OAT="$SRC_DIR/scripts/internal/art_dex2oat64"
+fi
 if [ -z "$DEX2OAT" ] || [ ! -x "$DEX2OAT" ]; then
     LOGW "dex2oat not found (set DEX2OAT), the rebuilt dex files are not verified"
     exit 0

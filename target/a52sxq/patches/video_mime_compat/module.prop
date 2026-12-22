@@ -1,0 +1,4 @@
+id=a52sxq_video_mime_compat
+name=Galaxy A52s local MPEG-2 video file associations
+author=kusti420
+description=Offer Samsung Video Player for local video/mp2t files and identify the .m2p program-stream extension as video/mp2p.

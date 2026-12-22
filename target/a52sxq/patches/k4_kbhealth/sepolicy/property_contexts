@@ -1,0 +1,2 @@
+# Keybox health reporter (target/a52sxq/patches/k4_kbhealth/sepolicy/property_contexts)
+sys.k4.kbhealth.        u:object_r:kbhealth_prop:s0 prefix string

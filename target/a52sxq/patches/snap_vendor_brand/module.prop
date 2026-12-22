@@ -1,0 +1,4 @@
+id=a52sxq_snap_vendor_brand
+name=SNAP device check reads the vendor brand
+author=K4_UN1CA
+description=libsnap_aidl requires ro.product.manufacturer == "samsung"; attestation modules that spoof the manufacturer (rkp_mfr_auto: Xiaomi) made it report "Unsupported Device" and front Portrait crashed (SIGSEGV in libsrib_CNNInterface). It now reads ro.product.vendor.brand (same length, always samsung on this device).

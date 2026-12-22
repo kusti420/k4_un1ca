@@ -1,20 +1,18 @@
 SKIPUNZIP=1
-# See module.prop. The parser takes the FIRST search dir (/product/etc, /odm/etc, /vendor/etc, /system/etc) where a
-# media_codecs_c2.xml / media_codecs_performance_c2.xml exists: refuse to shadow one that another partition ships.
-for f in media_codecs_c2.xml media_codecs_performance_c2.xml; do
-    for d in odm/etc vendor/etc system/system/etc; do
-        [ -e "$WORK_DIR/$d/$f" ] && ABORT "codec_av1_sw_off: $d/$f exists, /product/etc/$f would shadow it"
-    done
-done
-[ -e "$WORK_DIR/product/etc/media_codecs_performance_c2.xml" ] && \
-    ABORT "codec_av1_sw_off: product/etc/media_codecs_performance_c2.xml exists (not ours)"
-if [ -e "$WORK_DIR/product/etc/media_codecs_c2.xml" ] && \
-        ! grep -q "codec_av1_sw_off" "$WORK_DIR/product/etc/media_codecs_c2.xml"; then
-    ABORT "codec_av1_sw_off: product/etc/media_codecs_c2.xml exists and is not ours"
+# A full product image no longer contains our old override. For reused work
+# directories remove only the exact old file, including its packaging metadata.
+av1_xml="$WORK_DIR/product/etc/media_codecs_c2.xml"
+if [ -e "$av1_xml" ] || [ -L "$av1_xml" ]; then
+    [ ! -L "$av1_xml" ] && [ -f "$av1_xml" ] && \
+        echo "5044f545b3529560dfc3fb620b4623f85db9ffbdf7206e3dfd462754c5dc1552  $av1_xml" | sha256sum --check --status || \
+        ABORT "codec_av1_sw_off: unknown product codec override, check native AVIF availability"
+    DELETE_FROM_WORK_DIR "product" "etc/media_codecs_c2.xml" || ABORT "Cannot remove old software AV1 override"
+    [ ! -e "$av1_xml" ] || ABORT "Old software AV1 override remains"
 fi
-[ -d "$WORK_DIR/product/etc" ] || ABORT "codec_av1_sw_off: no product/etc in the work dir"
-ls "$WORK_DIR"/system/system/apex/com.google.android.media.swcodec*.apex > /dev/null 2>&1 || \
-    ABORT "codec_av1_sw_off: no Google swcodec APEX in system/apex (the AV1 decoders this disables come from it)"
-EVAL "cp -f \"$MODPATH/media_codecs_c2.xml\" \"$WORK_DIR/product/etc/media_codecs_c2.xml\""
-SET_METADATA "product" "etc/media_codecs_c2.xml" 0 0 644 "u:object_r:system_file:s0"
-LOG "- Software AV1 decoders (c2.android.av1*, swcodec APEX) hidden from the codec list: /product/etc/media_codecs_c2.xml"
+unset av1_xml
+ls "$WORK_DIR"/system/system/apex/com.google.android.media.swcodec*.apex >/dev/null 2>&1 || \
+    ABORT "codec_av1_sw_off: no Google swcodec APEX in system/apex"
+DECODE_APK "system" "system/framework/framework.jar"
+python3 -I "$MODPATH/discovery.py" "$APKTOOL_DIR/system/framework/framework.jar" || \
+    ABORT "codec_av1_sw_off: unexpected framework codec discovery implementation"
+LOG "- Preserve native AVIF and filter software AV1 from Java video discovery"

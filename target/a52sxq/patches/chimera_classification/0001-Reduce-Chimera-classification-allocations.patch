@@ -1,0 +1,90 @@
+Subject: [PATCH] Reduce temporary allocations in Chimera policy passes
+
+--- a/smali/com/android/server/chimera/ChimeraAppManager.smali
++++ b/smali/com/android/server/chimera/ChimeraAppManager.smali
+@@ -1117,6 +1117,18 @@
+ 
+     move-result-object v1
+ 
++    const/16 v9, 0xec0
++
++    const v10, 0x2800c
++
++    const v11, 0xb55030
++
++    const/4 v12, 0x3
++
++    filled-new-array {v11, v9, v10, v12}, [I
++
++    move-result-object v29
++
+     :goto_10
+     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+ 
+@@ -1143,8 +1155,6 @@
+     iget v9, v2, Lcom/android/server/chimera/ChimeraAppInfo;->appType:I
+ 
+     iget-object v10, v2, Lcom/android/server/chimera/ChimeraAppInfo;->packageName:Ljava/lang/String;
+-
+-    invoke-virtual {v2}, Lcom/android/server/chimera/ChimeraAppInfo;->getPidList()Ljava/util/Set;
+ 
+     if-eqz v10, :cond_2a
+ 
+@@ -1486,17 +1496,9 @@
+ 
+     iput v8, v2, Lcom/android/server/chimera/ChimeraAppInfo;->appType:I
+ 
+-    const/16 v9, 0xec0
+-
+-    const v10, 0x2800c
+-
+-    const v11, 0xb55030
+-
+     const/4 v12, 0x3
+ 
+-    filled-new-array {v11, v9, v10, v12}, [I
+-
+-    move-result-object v9
++    move-object/from16 v9, v29
+ 
+     move/from16 v11, p2
+ 
+--- a/smali/com/android/server/chimera/AggressivePolicyHandler.smali
++++ b/smali/com/android/server/chimera/AggressivePolicyHandler.smali
+@@ -1770,9 +1770,7 @@
+     move v9, v4
+ 
+     :goto_15
+-    invoke-static {}, Lcom/android/server/chimera/SkipReasonLogger$Reason;->values()[Lcom/android/server/chimera/SkipReasonLogger$Reason;
+-
+-    move-result-object v10
++    iget-object v10, v8, Lcom/android/server/chimera/SkipReasonLogger;->mSkippedPids:[Ljava/util/Set;
+ 
+     array-length v10, v10
+ 
+--- a/smali/com/android/server/chimera/PolicyHandler.smali
++++ b/smali/com/android/server/chimera/PolicyHandler.smali
+@@ -5309,9 +5309,7 @@
+     move v5, v6
+ 
+     :goto_4
+-    invoke-static {}, Lcom/android/server/chimera/SkipReasonLogger$Reason;->values()[Lcom/android/server/chimera/SkipReasonLogger$Reason;
+-
+-    move-result-object v11
++    iget-object v11, v4, Lcom/android/server/chimera/SkipReasonLogger;->mSkippedPids:[Ljava/util/Set;
+ 
+     array-length v11, v11
+ 
+--- a/smali/com/android/server/chimera/SkipReasonLogger.smali
++++ b/smali/com/android/server/chimera/SkipReasonLogger.smali
+@@ -30,9 +30,7 @@
+     const/4 p1, 0x0
+ 
+     :goto_0
+-    invoke-static {}, Lcom/android/server/chimera/SkipReasonLogger$Reason;->values()[Lcom/android/server/chimera/SkipReasonLogger$Reason;
+-
+-    move-result-object v0
++    iget-object v0, p0, Lcom/android/server/chimera/SkipReasonLogger;->mSkippedPids:[Ljava/util/Set;
+ 
+     array-length v0, v0
+ 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">Abyss を起動します</string>
+    <string name="countdown_in">%1$d 秒</string>
+    <string name="countdown_cancel_hint">画面をタップするか、いずれかのキーを押すとキャンセルできます。</string>
+    <string name="countdown_note">Android は停止します。戻るには Abyss のホーム画面で「Back to Android」を選択します。</string>
+    <string name="countdown_cancel">キャンセル</string>
+    <string name="countdown_close">閉じる</string>
+    <string name="countdown_a11y">あと %1$d 秒で Abyss を起動します。画面をタップするか、いずれかのキーを押すとキャンセルできます。</string>
+</resources>

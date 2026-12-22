@@ -1,0 +1,83 @@
+# 6.x kernel mode (target/a52sxq/patches/kernel_6x_mode, see module.prop). Everything here keys on
+# ro.boot.a52sxq.k612vb=1 (the 6.12 package's vendor command line); without it (the ROM's 5.4 kernel) nothing runs.
+on early-init && property:ro.boot.a52sxq.k612vb=1
+    # The 5.4 kernel has SUSPEND_SKIP_SYNC=y; 6.12 syncs every filesystem before every suspend (thousands per night).
+    # init.rc's own "on boot && property:suspend.disable_sync_on_suspend=true" writes /sys/power/sync_on_suspend 0.
+    setprop suspend.disable_sync_on_suspend true
+    # fuse-bpf (MediaProvider's BPF passthrough on /sdcard): the 5.4 kernel cannot run it, so this ROM never ran with
+    # it; keep it off on 6.x as well until it is tested (MTP, large copies, file managers). vold decides once per boot:
+    # ro.fuse.bpf.is_running > persist.sys.fuse.bpf.override > ro.fuse.bpf.enabled > /sys/fs/fuse/features/fuse_bpf,
+    # so a tester turns it on with: setprop persist.sys.fuse.bpf.override true, reboot.
+    setprop ro.fuse.bpf.enabled false
+
+# Bluetooth media audio: software A2DP. A2DP offload (audio HAL -> ADSP encoder -> SLIMBUS_7 -> BT SoC) has never
+# produced sound on the 6.12 kernel, SCO calls work. persist.bluetooth.a2dp_offload.disabled=true is One UI's own switch
+# for the path its Bluetooth app already uses for dual audio / multi sound: on every codec/device update the app
+# (A2dpServiceHelper.updateBtDevToAudio) then takes the software branch - native setOffloadMode(0), AudioManager
+# updateBluetoothDevice(.., offload 0), so the audio policy opens the "bluetooth" module (audio.bluetooth.default.so ->
+# vendor.samsung.hardware.bluetooth.audio@2.1 A2dpSoftwareAudioProvider) instead of the primary module's offload port -
+# and the native stack, which reads it when Bluetooth starts, opens an A2DP_SOFTWARE_ENCODING session and encodes
+# itself (SBC, AAC, LDAC, Samsung SSC via libScalable_Encoder.so, ...). Voice (SCO through the primary HAL) is not
+# touched. Same as Developer options > "Disable Bluetooth A2DP hardware offload". On the 5.4 kernel
+# a52sxq_vendor_props.rc sets it to the vendor's false at the same two points (5.4-only actions), which also puts the
+# value this writes to /data back before anything reads it.
+on init && property:ro.boot.a52sxq.k612vb=1
+    setprop persist.bluetooth.a2dp_offload.disabled true
+
+# again once /data's persistent properties are loaded (a stored false from a 5.4 boot would otherwise win)
+on property:ro.persistent_properties.ready=true && property:ro.boot.a52sxq.k612vb=1
+    setprop persist.bluetooth.a2dp_offload.disabled true
+
+# HYPER's CoreNumPrimeMax writes this file directly as uid system. The other
+# core-count votes go through Qualcomm's root perf HAL. Keep the kernel's 0644.
+on early-boot && property:ro.boot.a52sxq.k612vb=1
+    chown system root /sys/devices/system/cpu/cpu7/core_ctl/max_cpus
+
+# The first-stage sched-walt module creates its core_ctl files from deferred work.
+# Retry after the vendor boot script finishes its own core_ctl configuration.
+on property:vendor.post_boot.parsed=1 && property:ro.boot.a52sxq.k612vb=1
+    chown system root /sys/devices/system/cpu/cpu7/core_ctl/max_cpus
+
+# Performance HAL nodes. The Qualcomm perf HAL (perf-hal-2-2) and Samsung's HYPER HAL take their sysfs / proc node
+# paths from /vendor/etc/perf/targetresourceconfigs.xml and /vendor/etc/hyper/config_chipset.json, which name the 5.4
+# kernel's nodes: WALT's sysctls in /proc/sys/kernel and the governor directory "schedutil". On 6.x those are
+# /proc/sys/walt and policyN/walt (launch_tuning selects the walt governor there), so e.g. the sched_boost of every
+# app-launch and scroll boost, the busy hysteresis and the governor's pl / down_rate_limit_us boosts went to nodes
+# that do not exist or to the kernel's accept-and-ignore compat files. The build writes variants with the 6.x paths
+# (customize.sh section 4, perf_nodes_6x); bind them over the stock files before the two HALs start (class hal, at
+# "on boot"; early-boot comes first and already has the persistent properties, as the GPU driver selector relies on).
+# HYPER's DDR floor (DDRMinFreq / DDRMaxFreq: app launch, app switch, activity start, rotation) is the 5.4 devfreq
+# node soc:qcom,cpu4-cpu-ddr-latfloor/{min,max}_freq in MB/s; on 6.x the same monitor is
+# bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/{min,max}_freq in kHz (the variants carry path and formula). The vendor
+# rc makes the 5.4 nodes group-writable for the HAL (user system); the same modes for the 6.x nodes here.
+#
+# THE SWITCH. This whole 6.x performance block (these binds, and launch_tuning's WALT sysctl / walt governor action) is
+# ON by default again since 2026-11-27 (it was off from 11-25 until the walt governor had run under Android): without
+# it a 6.x phone runs the upstream PELT schedutil with none of Samsung's tunables, where 5.4 runs WALT with them
+# (testers measured ~1.8 W vs ~1.3 W on 5.4 watching video and turned it on by hand). The action in launch_tuning
+# re-runs after a framework restart too: post_boot runs again on the second sys.boot_completed=1 and sets
+# vendor.post_boot.parsed=1 again, and init fires property triggers on every set, also with an unchanged value.
+# To test with this block disabled, run setprop persist.sys.a52sxq.k6x_perf off as root and reboot.
+# At zygote-start the persistent properties have loaded. The fallback below selects on when unset.
+# Both the early-boot mounts and the launch_tuning governor writes require the exact value on.
+on zygote-start && property:ro.boot.a52sxq.k612vb=1
+    setprop sys.a52sxq.k6x_perf ${persist.sys.a52sxq.k6x_perf:-on}
+
+on early-boot && property:ro.boot.a52sxq.k612vb=1 && property:sys.a52sxq.k6x_perf=on
+    mount none /vendor/etc/k6x/perf/targetresourceconfigs.xml /vendor/etc/perf/targetresourceconfigs.xml bind
+    mount none /vendor/etc/k6x/perf/commonsysnodesconfigs.xml /vendor/etc/perf/commonsysnodesconfigs.xml bind
+    mount none /vendor/etc/k6x/hyper/config_chipset.json /vendor/etc/hyper/config_chipset.json bind
+    mount none /vendor/etc/k6x/hyper/config_vendor.json /vendor/etc/hyper/config_vendor.json bind
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/min_freq
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/max_freq
+    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/min_freq
+    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/max_freq
+
+# debugfs: no action here on purpose. The vendor's init.qcom.rc and init.qti.kernel.rc used to run "mount debugfs
+# debugfs /sys/kernel/debug" at early-init. That only ever succeeded on a 6.x kernel (the 5.4 kernel has no
+# CONFIG_DEBUG_FS), and there this user build kept debugfs mounted read-write. Builds up to 9.3.174 tried to unmount
+# it at sys.boot_completed; that fails with EBUSY, because by then about 50 processes hold
+# /sys/kernel/debug/tracing/trace_marker (the tracefs automount inside debugfs), and init has no lazy unmount. The
+# build now takes the mount out of both vendor files (customize.sh, section 3), so it is never mounted and tracing
+# uses /sys/kernel/tracing, exactly as on 5.4. Kernel bring-up that needs debugfs mounts it by hand, as root, for
+# that boot:   mount -t debugfs debugfs /sys/kernel/debug

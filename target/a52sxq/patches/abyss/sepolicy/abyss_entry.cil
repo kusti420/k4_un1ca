@@ -1,0 +1,14 @@
+; Entry app org.ichthys.abyss (abyss_entry.te). @DOMAIN@ is replaced by ../sepolicy.sh with each domain in
+; ABYSS_ENTRY_DOMAINS (default system_app: sharedUserId android.uid.system + the ROM platform key, as on IchthysOS).
+(allow @DOMAIN@ abyss_prop (property_service (set)))
+(allow @DOMAIN@ abyss_prop (file (read getattr map open)))
+(allow @DOMAIN@ abyss_state_prop (file (read getattr map open)))
+(allow @DOMAIN@ abyss_config_prop (property_service (set)))
+(allow @DOMAIN@ abyss_config_prop (file (read getattr map open)))
+(allow @DOMAIN@ abyss_after_leave_prop (property_service (set)))
+(allow @DOMAIN@ abyss_after_leave_prop (file (read getattr map open)))
+(allow @DOMAIN@ abyss_brightness_prop (file (read getattr map open)))
+(allow @DOMAIN@ abyss_data_file (dir (read write create getattr setattr rename open add_name remove_name search rmdir)))
+(allow @DOMAIN@ abyss_data_file (file (read write create getattr setattr unlink rename open lock)))
+(allow @DOMAIN@ abyss_etc_file (dir (getattr open read search)))
+(allow @DOMAIN@ abyss_etc_file (file (getattr open read)))

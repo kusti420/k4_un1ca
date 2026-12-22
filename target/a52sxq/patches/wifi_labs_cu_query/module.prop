@@ -1,0 +1,4 @@
+id=a52sxq_wifi_labs_cu_query
+name=Galaxy A52s 5G: channel-utilization query no longer crashes the Wi-Fi firmware
+author=kusti420
+description=Connectivity labs > Connection information polls SemWifiManager.getChannelUtilization()/getChannelUtilizationExtended() every 3 s. The vendor supplicant turns that into OEM data command 13 (GET_CU), which the A52s WCN6750 firmware does not answer: on PHONE_B_SERIAL (9.3.209, kernel 6.12.81, 2026-12-08) the firmware hung 330 ms after each request ("Received firmware hang event", "Timedout while retrieving oem get data", driver SSR), ping loss was 98 % while the screen was open and the saved network ended up NETWORK_SELECTION_DISABLED_BY_WRONG_PASSWORD. SemSupplicantStaIfaceHal now returns the existing "not available" values (-1 / "-1") without sending the request, so the screen shows no channel utilization, as before, and the link stays up.

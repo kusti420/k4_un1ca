@@ -1,12 +1,12 @@
-# See module.prop. smali/com/k4/homeclock/*.smali is generated from src/ (src/build.sh: javac + d8 + baksmali, stubs in src/stubs).
+# See module.prop. smali/com/samsung/android/wallpaper/live/homeclock/*.smali is generated from src/ (src/build.sh: javac + d8 + baksmali, stubs in src/stubs).
 SPRITE="system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
 DECODE_APK "system" "$SPRITE" || ABORT "Failed to decode $SPRITE"
-LOG "- Home-screen depth clock in the layered wallpaper engine (off unless persist.sys.k4.home_depth_clock=1)"
+LOG "- Home-screen depth clock in the layered wallpaper engine (off unless persist.sys.home_depth_clock=1)"
 python3 - "$APKTOOL_DIR/system/${SPRITE//system\//}" "$SRC_DIR/target/a52sxq/patches/home_depth_clock/smali" << 'PYEOF' || ABORT "Failed to apply the home depth clock"
 import glob, os, re, shutil, sys
 root, helpers = sys.argv[1], sys.argv[2]
 SRC_B = "Lcom/samsung/android/wallpaper/live/unified/engines/layered/source/b;"
-HDC = "Lcom/k4/homeclock/HomeDepthClock;"
+HDC = "Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;"
 
 def one(pattern):
     hits = glob.glob(root + "/smali*/" + pattern)
@@ -86,12 +86,12 @@ for sig, call in ((".method public final onCreate(Landroid/view/SurfaceHolder;)V
 open(f, "w").write(s)
 
 # 4. helper classes into the last dex
-for old in glob.glob(root + "/smali*/com/k4/homeclock"):
+for old in glob.glob(root + "/smali*/com/samsung/android/wallpaper/live/homeclock"):
     shutil.rmtree(old)
 dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
-dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/k4/homeclock")
-shutil.copytree(os.path.join(helpers, "com/k4/homeclock"), dst)
+dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/samsung/android/wallpaper/live/homeclock")
+shutil.copytree(os.path.join(helpers, "com/samsung/android/wallpaper/live/homeclock"), dst)
 print("  - %d helper classes -> %s" % (len(os.listdir(dst)), os.path.relpath(dst, root)))
 
 # 5. AodClockNode loads Samsung's AOD lock-screen clock plugin in-process (AodHost). The permissions LockStar holds for

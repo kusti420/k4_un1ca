@@ -44,3 +44,44 @@ v530_55  stock Samsung, SM-A528B A528BXXSBGYI3 (vendor A528BXXSBGYI3, security p
       libVkLayer_q3dtools +1 added); FWK4 consumers (libC2D2, libc2d30_bltlib, camera OpenCL users, gralloc's
       libadreno_utils dlsyms, composer) still resolve. libgsl issues the same 51 kgsl ioctl codes as the FWK4 libgsl.
       Vulkan: same 89 extensions as V@0530.0 (Vulkan 1.1, not 1.3).
+
+v762  REMOVED 2026-11-15 (shipped only in 9.3.129-9.3.130). On the A52s Adreno 642L the 762.45 GL driver reached
+      boot_completed but crashed/restarted system_server during the 150 s trial-settle window (RescueParty warm
+      reboot), so the failsafe reverted to V@0530 every time; adding the 6 v863 helper libraries (9.3.130, full
+      23-file set) fixed the init-time mismatch but not the GL driver's own instability on this GPU. The packaged
+      set is preserved for a later revisit on branches fix/t6-gpu762 (17-file) and gpu762-full-23file (23-file,
+      commit 46192845); see /mnt/B1/OneUi9/scratch/hardening/task6/gpu762/REVISIT.md. Original provenance, for the
+      record:
+      added 2026-11-15. "GPU Driver", module.prop version=762863 versionCode=v4, description "762.45GL&863.1VK",
+      author=@Android System@Picmo@Sudami@Meouki@Pablo. A MIXED community Magisk pack: the OpenGL driver is
+      V@0762.45 (libGLESv2_adreno.so "...V@0762.45..."), the Vulkan driver (lib64/hw/vulkan.adreno.so) is 863.1.
+      source: community Telegram pack, zip "762&863_A6xx_lib64only.zip", 53941372 bytes,
+      sha256 4e184318bb7c6cad7ec162bb484093fd4855cb678297a4c420d4054e4c42cacb (archive on the build PC in /mnt/B1/OneUi9/adreno_sources/).
+      NOTE: community-repacked proprietary blobs, UNVERIFIED PROVENANCE, lib64-only (no 32-bit; consistent with the
+      other sets - no 32-bit process uses the GPU). The pack's installer scripts were vetted (standard Magisk
+      installer + set_perm + shader-cache clear, nothing malicious) but the blobs themselves cannot be attested.
+      v762/ = 17 files. 16 are the real Adreno userspace libraries taken verbatim from the pack's system/vendor/
+      (the v849/v863 file names the pack also ships): lib64/egl/{eglSubDriverAndroid,libEGL_adreno,libGLESv1_CM_adreno,
+      libGLESv2_adreno,libVkLayer_ADRENO_qprofiler,libq3dtools_adreno,libq3dtools_esx}.so, lib64/hw/vulkan.adreno.so,
+      lib64/{libCB,libadreno_app_profiles,libadreno_utils,libgsl,libkernelmanager,libllvm-glnext,libllvm-qcom,
+      libllvm-qgl}.so. The 17th, firmware/a660_sqe.fw, is NOT from the pack (see FIRMWARE below).
+      EXCLUDED from the pack (not shipped in v762/): the wrong-GPU firmware a630_sqe.fw / a650_sqe.fw (this phone is
+      Adreno 642L, which uses a660 - see FIRMWARE); the "not*"-prefixed ELFs (notadreno_utils/notgsl/notllvm-glnext/
+      notllvm-qgl.so - non-standard names the Android linker never loads, i.e. packaging backups of the other driver
+      variant); libOpenCL.so / libOpenCL_adreno.so and qgl_config.txt (pack extras; v849/v863 ship no OpenCL either,
+      OpenCL falls back to stock).
+      NOT PRESENT IN THE PACK, so v762 does NOT override them and the stock V@0530.0 /vendor copies stay in place:
+      libadreno_compiler_cl.so, libdmabufheap.so, libgame_enhance.so, libgpu_tonemapper.so, libgpudataproducer.so,
+      libkcl.so (6 libraries that v849/v863 do ship). This is a subset set, the way v530_55 is a subset; the selector
+      supports it (customize.sh copies and binds exactly the files present, each over its stock counterpart or onto
+      the sphal egl/ path). RISK: the 762 GL driver then runs against the 2021 stock V@0530.0 libkcl / libgpu_tonemapper
+      / etc.; if that mismatch stops the GPU initialising, the trial boot never settles and the device auto-reverts to
+      the stock V@0530 (no brick). If the owner wants to eliminate that risk, the 6 missing libraries can be copied in
+      from v863/ and the set re-pinned (then v762 becomes a 23-file set like v849/v863, with 762 GL libs over 863
+      helper libs).
+      FIRMWARE: v762/vendor/firmware/a660_sqe.fw is copied from v863/ (sha256 01cacafc..., byte-identical to v849 and
+      v863). The pack ships a630_sqe.fw + a650_sqe.fw only, which are the Adreno 630 / 650 command-processor microcode -
+      wrong GPU for the 642L A52s, and the selector binds only a660_sqe.fw (customize.sh aborts on any other firmware),
+      so the pack's firmware could not be used. 01cacafc is the microcode the default V@0849 and V@0863 have run on this
+      exact phone since 9.3.106, so it is the proven-good a660 SQE to pair with this newer-than-stock driver. Alternative
+      (if 01cacafc ever misbehaves with 762): ship no firmware, leaving the phone's own stock a660 (f911a4ba...) bound.

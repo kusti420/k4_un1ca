@@ -1,0 +1,4 @@
+id=a52sxq_ota_updater
+name=Galaxy A52s 5G: OTA updates from the release bucket (Settings > K4_UN1CA Settings > Software update)
+author=kusti420
+description=Adds the SystemUpdater priv-app (com.android.systemupdater). It reads ota.json from the public R2 bucket, which holds exactly one build, offers that build when it is newer than the running one, downloads it to /data/ota_package (resumable, SHA-256 checked) and installs it through TWRP with an openrecoveryscript that first resets Samsung's "boot to recovery" param flag, then installs and reboots. A daily job notifies about new builds. The UI copies Samsung's One UI 9 Software update app (FotaAgent): One UI blob animation on the check / up-to-date screens, hero image with What's new, Update information and Caution on the download / install screens, progress bar with time left, pill buttons, and FotaAgent's images, font and strings (res/).

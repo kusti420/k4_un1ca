@@ -1,3 +1,6 @@
+# Check the actual staged bind targets before packaging vendor.
+python3 -I "$MODPATH/verify.py" "$WORK_DIR/vendor" || ABORT "WPSS firmware layout mismatch"
+
 DELETE_FROM_WORK_DIR "vendor" "firmware/ipa_fws.b00"
 DELETE_FROM_WORK_DIR "vendor" "firmware/ipa_fws.b01"
 DELETE_FROM_WORK_DIR "vendor" "firmware/ipa_fws.b02"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates smali/com/k4/settings/homeclock/*.smali from src/ (javac + d8 + baksmali). src/stubs mirror the few
+# Regenerates smali/com/samsung/android/settings/homeclock/*.smali from src/ (javac + d8 + baksmali). src/stubs mirror the few
 # SecSettings classes used (same names and signatures as the decoded apk; ../settings.sh checks each of them).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

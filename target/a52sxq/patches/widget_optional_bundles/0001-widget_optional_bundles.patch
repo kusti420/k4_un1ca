@@ -1,0 +1,17 @@
+--- a/smali/com/android/server/appwidget/AppWidgetXmlUtil.smali
++++ b/smali/com/android/server/appwidget/AppWidgetXmlUtil.smali
+@@ -261,7 +261,13 @@
+     const/4 v1, 0x0
+ 
+     :try_start_0
+-    invoke-interface {p0, v1, p1}, Lcom/android/modules/utils/TypedXmlPullParser;->getAttributeBytesBase64(Ljava/lang/String;Ljava/lang/String;)[B
++    invoke-interface {p0, v1, p1}, Lcom/android/modules/utils/TypedXmlPullParser;->getAttributeIndex(Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v2
++
++    if-ltz v2, :cond_2
++
++    invoke-interface {p0, v2}, Lcom/android/modules/utils/TypedXmlPullParser;->getAttributeBytesBase64(I)[B
+ 
+     move-result-object p0
+ 

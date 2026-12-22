@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigate_up">Zurück</string>
+
+    <string name="state_plays_label">Wiedergabe</string>
+    <string name="state_out_label">Ausgabe</string>
+    <string name="state_battery_label">Akku</string>
+    <string name="state_plays_radio">%1$s (Radio)</string>
+    <string name="state_plays_song">%1$s</string>
+    <string name="state_plays_nothing">Noch nichts abgespielt</string>
+    <string name="state_out_wired">Kabelkopfhörer</string>
+    <string name="state_out_bt">%1$s (Bluetooth: Home › Connect)</string>
+    <string name="state_out_none">Nichts angeschlossen. Kopple Bluetooth-Kopfhörer unter „Bluetooth &amp; Audio“.</string>
+    <string name="state_battery">%1$d %%</string>
+    <string name="state_battery_hours">%1$d %% · ca. %2$s Std. Musik</string>
+    <string name="state_battery_unknown">Unbekannt</string>
+    <string name="enter_more">Was pausiert und was weiterläuft ›</string>
+    <string name="enter_note">Anrufe, SMS und Wecker warten bis zu deiner Rückkehr. Wähle im Seitenmenü „Back to Android“ oder halte die Ein/Aus-Taste 10 Sekunden gedrückt.</string>
+
+    <string name="sec_quick">Schnelleinstellungen</string>
+    <string name="sec_apps_list">Apps in Abyss</string>
+    <string name="sec_system">System</string>
+    <string name="apps_install">Apps installieren</string>
+    <string name="apps_install_sum">Aus einer signierten .abyssapp-Datei oder einer Quelle</string>
+    <string name="next_entry_note">Gilt beim nächsten Start von Abyss.</string>
+
+    <string name="sec_audio">Bluetooth &amp; Audio</string>
+    <string name="sec_internet">Internet</string>
+    <string name="sec_navigation">Navigation &amp; Tasten</string>
+    <string name="sec_screen">Bildschirm &amp; Energie</string>
+    <string name="sec_before">Vor dem Start</string>
+    <string name="sec_before_sum">Was pausiert, was weiterläuft und wie du zurückkommst</string>
+    <string name="sec_advanced">Erweitert</string>
+    <string name="sec_advanced_sum">Status, Shell-Einstellungen und Ausblick</string>
+
+    <string name="app_captures">Gespeicherte Titel</string>
+    <string name="app_update">Aus Datei aktualisieren…</string>
+    <string name="app_update_sum">Wähle eine neuere signierte .abyssapp-Datei dieser App. Vor der Installation siehst du die Änderungen.</string>
+
+    <string name="app_music">Musik</string>
+    <string name="music_sum">Deine Musik auf der microSD-Karte und im Telefonspeicher</string>
+    <string name="music_now_title">Weiter mit</string>
+    <string name="music_now">%1$s, bei %2$s</string>
+    <string name="music_now_shuffle">%1$s, bei %2$s · Zufallswiedergabe an</string>
+    <string name="music_now_radio_last">Zuletzt lief das Radio. Daher öffnet sich die Wiedergabe mit dem Radio. Dieser Titel wartet unter „Musik“.</string>
+    <string name="music_where_title">Woher die Musik kommt</string>
+    <string name="music_where_body">Alle Audiodateien auf der microSD-Karte und im Telefonspeicher, nach Interpret, Album und Ordner. In Android hinzugefügte Titel erscheinen beim nächsten Start von Abyss.</string>
+
+    <string name="sec_bt_quality">Ton über Bluetooth</string>
+    <string name="sec_volume">Lautstärke</string>
+    <string name="bt_codec_title">Bester Codec</string>
+    <string name="bt_codec_summary">Der beste Codec, den Abyss nutzen darf. Unterstützen die Kopfhörer ihn nicht, versucht Abyss zuerst AAC, dann SBC.</string>
+    <string name="bt_codec_ldac">LDAC</string>
+    <string name="bt_codec_aac">AAC</string>
+    <string name="bt_codec_sbc">SBC</string>
+    <string name="bt_offload_title">Bluetooth über Audio-DSP (experimentell)</string>
+    <string name="bt_offload_summary">Der Audio-DSP kodiert den Bluetooth-Ton anstelle der CPU. So kann das Telefon bei der Wiedergabe in den Ruhezustand wechseln. Auf diesem Gerät noch nicht bestätigt. Bei Tonaussetzern oder Ruckeln ausschalten. Gilt, wenn du Bluetooth in Abyss das nächste Mal einschaltest.</string>
+    <string name="bt_offload_short">Audio über DSP</string>
+
+    <string name="net_format_short">Radio über Mobilfunk: %1$s</string>
+
+    <string name="sec_keys">Tasten in Abyss</string>
+    <string name="nav_short">Ein Startbildschirm · ▲ + ● Player · ▲ + ▼ zurück</string>
+
+    <string name="sec_screen_group">Bildschirm</string>
+    <string name="sec_power">Energie</string>
+    <string name="battery_title">Akku</string>
+    <string name="battery_detail">Aktuell %1$d %%. Abyss hat bei ausgeschaltetem Bildschirm und laufender Musik %2$d mA gemessen. Das reicht für etwa %3$s Std. Musik.</string>
+    <string name="battery_detail_unlearned">Aktuell %1$d %%. Die restliche Spielzeit erscheint, sobald Abyss den Verbrauch bei ausgeschaltetem Bildschirm und laufender Musik gemessen hat (nach etwa 10 Minuten).</string>
+    <string name="screen_short">Bildschirm an %1$s · Helligkeit %2$d · Tiefschlaf %3$s</string>
+    <string name="suspend_short_on">an</string>
+    <string name="suspend_short_off">aus</string>
+
+
+    <string name="sec_diag">Diagnose</string>
+    <string name="adv_state_title">Abyss-Status</string>
+    <string name="adv_tuning_title">Feineinstellungen</string>
+    <string name="adv_tuning_count">Per Shell gesetzte Werte: %1$d</string>
+    <string name="adv_tuning_none">Keine Shell-Einstellungen. Für alle hier nicht aufgeführten Optionen gelten die Standardwerte.</string>
+    <string name="adv_tuning_hint">Mit setprop in der Shell festlegen (persist.abyss.…). Abyss liest die Werte beim Start.</string>
+    <string name="adv_orphan_captures">Gespeicherte Titel deinstallierter Apps</string>
+    <string name="sec_coming_next">Ausblick</string>
+    <string name="sec_scripts_title">Skripte</string>
+    <string name="sec_apps_title">Apps &amp; Container</string>
+</resources>

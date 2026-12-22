@@ -1,0 +1,42 @@
+--- a/smali_classes3/com/samsung/android/settings/accessibility/hearing/controllers/AbstractSoundBalancePreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/accessibility/hearing/controllers/AbstractSoundBalancePreferenceController.smali
+@@ -70,9 +70,15 @@
+ 
+     sub-int/2addr v0, v1
+ 
++    # Report the relative slider position with existing localized percent labels.
++    sub-int/2addr p1, v1
++    mul-int/lit8 p1, p1, 0x64
++    div-int/lit8 v1, v0, 0x2
++    add-int/2addr p1, v1
++    div-int/2addr p1, v0
++    rsub-int/lit8 v0, p1, 0x64
++
+     iget-object v1, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+-
+-    sub-int/2addr v0, p1
+ 
+     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+@@ -673,11 +679,20 @@
+ 
+     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
++    # Keep display within the slider range for restored data and preserve each valid notch.
++    const/high16 v0, -0x40800000    # -1.0f
++    invoke-static {p0, v0}, Ljava/lang/Math;->max(FF)F
++    move-result p0
++    const/high16 v0, 0x3f800000     # 1.0f
++    invoke-static {p0, v0}, Ljava/lang/Math;->min(FF)F
++    move-result p0
++
+     const/high16 v0, 0x42c80000    # 100.0f
+ 
+     mul-float/2addr p0, v0
+ 
+-    float-to-int p0, p0
++    invoke-static {p0}, Ljava/lang/Math;->round(F)I
++    move-result p0
+ 
+     add-int/lit8 p0, p0, 0x64
+ 

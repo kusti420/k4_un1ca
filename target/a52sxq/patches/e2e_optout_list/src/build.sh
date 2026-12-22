@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../smali/com/k4/e2e/K4E2E.smali from K4E2E.java (javac + d8 + baksmali).
+# Regenerates ../smali/com/android/server/wm/SecEdgeToEdgeOptOut.smali from SecEdgeToEdgeOptOut.java (javac + d8 + baksmali).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC_DIR="${SRC_DIR:-$(cd "$HERE/../../../../.." && pwd)}"

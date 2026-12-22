@@ -17,7 +17,7 @@ index 7acb565..0f07b04 100644
  
 +    sget-boolean v2, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharing:Z
 +
-+    if-ne v2, v5, :unica_wifisharing_lite_end
++    if-ne v2, v5, :sec_ext_wifisharing_lite_end
 +
 +    sput-boolean v5, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharingLite:Z
 +
@@ -25,7 +25,7 @@ index 7acb565..0f07b04 100644
 +
 +    invoke-virtual {p0, v2}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->addMHSDumpLog(Ljava/lang/String;)V
 +
-+    :unica_wifisharing_lite_end
++    :sec_ext_wifisharing_lite_end
      invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->isKoreaModelForWifiSharingLite()Z
  
      move-result v2

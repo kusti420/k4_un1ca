@@ -11,6 +11,12 @@
 LOG_STEP_IN "- Re-declaring vendor props that A17 init rejects from /vendor"
 RC="$WORK_DIR/system/system/etc/init/a52sxq_vendor_props.rc"
 RC_LINES=""
+# persist.bluetooth.a2dp_offload.disabled is the A2DP offload/software switch (Bluetooth app updateBtDevToAudio, native
+# stack at Bluetooth start). Keep the 5.4 choice separate from the live value,
+# which kernel_6x_mode must force to software on every 6.x boot. Older builds
+# left the same value after a 6.x boot as an explicit software selection.
+# On first upgrade retain the old 5.4 default until a choice is saved.
+RC_LINES_54=""
 # A2DP offload: ro.bluetooth.a2dp_offload.supported / persist.bluetooth.a2dp_offload.* carry the A17 label
 # bluetooth_a2dp_offload_prop, which vendor_init may not set either. Without them the native Bluetooth stack
 # runs the software A2DP path ("IsCodecOffloadingEnabled: offload mode - false"), for which the A52s audio
@@ -26,6 +32,10 @@ for p in persist.vendor.bt.a2dp_offload_cap persist.vendor.cne.feature ro.build.
     done
     if [ ! "$v" ]; then
         LOG "  - $p not found in the target vendor props, skipping"
+    elif [ "$p" = persist.bluetooth.a2dp_offload.disabled ]; then
+        [ "$v" = false ] || ABORT "vendor_props: review changed 5.4 A2DP default"
+        RC_LINES_54="$RC_LINES_54    setprop $p $v"$'\n'
+        LOG "  - Setting \"$p\" to \"$v\" from a52sxq_vendor_props.rc (5.4 kernel only)"
     elif [[ "$p" == *.vendor.* ]] || [[ "$p" == vendor.* ]] || [[ "$p" == persist.* ]]; then
         RC_LINES="$RC_LINES    setprop $p $v"$'\n'
         LOG "  - Setting \"$p\" to \"$v\" from a52sxq_vendor_props.rc"
@@ -39,16 +49,33 @@ if [ "$RC_LINES" ]; then
         echo "# set their A17 property labels) or that /system/build.prop cannot carry. See the a52sxq_vendor_props patch."
         echo "on init"
         printf "%s" "$RC_LINES"
-        echo "    setprop k4.vendor_props.applied init"
         echo ""
         echo "# persist.* values set before the persistent properties are loaded are not written back; apply again afterwards"
         echo "on property:ro.persistent_properties.ready=true"
         printf "%s" "$RC_LINES"
-        echo "    setprop k4.vendor_props.applied persist"
+        if [ "$RC_LINES_54" ]; then
+            echo ""
+            echo "# The ROM's 5.4 kernel only (ro.boot.a52sxq.k612vb unset; target/a52sxq/patches/kernel_6x_mode sets software A2DP on 6.x)"
+            echo "on init && property:ro.boot.a52sxq.k612vb="
+            printf "%s" "$RC_LINES_54"
+            echo ""
+            echo "on property:ro.persistent_properties.ready=true && property:ro.boot.a52sxq.k612vb="
+            cat <<'A2DP'
+    setprop persist.bluetooth.a2dp_offload.disabled ${persist.sys.a2dp_54_disabled:-false}
+
+# Save only after the boot override has settled, never during 6.x.
+on property:sys.boot_completed=1 && property:persist.bluetooth.a2dp_offload.disabled=* && property:ro.boot.a52sxq.k612vb=
+    setprop persist.sys.a2dp_54_disabled ${persist.bluetooth.a2dp_offload.disabled}
+A2DP
+        fi
     } > "$RC"
     SET_METADATA "system" "system/etc/init/a52sxq_vendor_props.rc" 0 0 644 "u:object_r:system_file:s0"
+    # the offload switch must only ever be set by the gated actions
+    [ "$(grep -c "setprop persist.bluetooth.a2dp_offload.disabled " "$RC")" = "$([ "$RC_LINES_54" ] && echo 2 || echo 0)" ] && \
+        [ "$(grep -c "property:ro.boot.a52sxq.k612vb=$" "$RC")" = "$([ "$RC_LINES_54" ] && echo 3 || echo 0)" ] || \
+        ABORT "vendor_props: persist.bluetooth.a2dp_offload.disabled is not confined to the 5.4-only actions"
 fi
-unset RC RC_LINES p v f
+unset RC RC_LINES RC_LINES_54 p v f
 LOG_STEP_OUT
 
 # S26 Ultra SurfaceFlinger computes the density from ro.sf.init.lcd_density (native-resolution density, used for its

@@ -13,13 +13,13 @@
 #     ~300 ms before goToSleep (key hold + the 170 ms double-press window of the side key);
 #   - SystemUI: KeyguardService$2.onStartedGoingToSleep (binder thread) for every other sleep reason (timeout,
 #     double tap to sleep), ~230 ms before the read.
-# Both call K4LockStarPrewarm.prewarm(Context, String), which spawns one background thread (never more than one in
+# Both call SecLockStarPrewarm.prewarm(Context, String), which spawns one background thread (never more than one in
 # flight per process) that acquires and closes an unstable client for that authority if aod_mode != 0. With LockStar
 # running already the acquire is a single binder call; without LockStar (or before first unlock) it returns null.
 # SystemUI smali_classes3 is untouched (the hook is in classes2, the helper in the last dex).
 SYSTEMUI="priv-app/SystemUI/SystemUI.apk"
 SERVICES="system/framework/services.jar"
-HELPER="$SRC_DIR/target/a52sxq/patches/lockstar_aod_prewarm/K4LockStarPrewarm.smali"
+HELPER="$SRC_DIR/target/a52sxq/patches/lockstar_aod_prewarm/SecLockStarPrewarm.smali"
 
 LOG "- AOD start: warm Good Lock LockStar's provider at power key / sleep start"
 
@@ -29,28 +29,39 @@ DECODE_APK "system" "$SERVICES" || ABORT "Failed to decode $SERVICES"
 python3 - "$APKTOOL_DIR/system_ext/$SYSTEMUI" "$APKTOOL_DIR/system/${SERVICES//system\//}" "$HELPER" << 'PYEOF' || ABORT "Failed to apply lockstar_aod_prewarm"
 import glob, os, re, sys
 sysui, services, helper_src = sys.argv[1:4]
-MARK = "# k4 lockstar_aod_prewarm"
-CALL = "Lcom/k4/lockstar/K4LockStarPrewarm;->prewarm(Landroid/content/Context;Ljava/lang/String;)V"
+MARK = "# rom lockstar_aod_prewarm"
+# One helper source, installed under a different class in each process: the services.jar copy as
+# com.android.server.policy.SecLockStarPrewarm (next to PhoneWindowManager), the SystemUI copy as
+# com.android.systemui.lockstar.LockStarPrewarm (SystemUI's own lockstar package).
+SERVICES_CLS = "Lcom/android/server/policy/SecLockStarPrewarm;"
+SYSUI_CLS = "Lcom/android/systemui/lockstar/LockStarPrewarm;"
+PREWARM = "->prewarm(Landroid/content/Context;Ljava/lang/String;)V"
 helper = open(helper_src).read()
-assert "\n.class public final Lcom/k4/lockstar/K4LockStarPrewarm;\n" in helper
+assert "\n.class public final %s\n" % SERVICES_CLS in helper and '\n.source "SecLockStarPrewarm.java"\n' in helper
+
+def helper_for(cls):
+    name = cls[1:-1].rsplit("/", 1)[1]
+    return helper.replace(SERVICES_CLS, cls).replace('"SecLockStarPrewarm', '"' + name)
 
 def one(root, rel):
     hits = glob.glob(root + "/smali*/" + rel)
     assert len(hits) == 1, (rel, hits)
     return hits[0]
 
-def install_helper(root):
+def install_helper(root, cls):
     dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),
                   key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
     assert dirs, "no smali_classesN in " + root
-    dst = dirs[-1] + "/com/k4/lockstar/K4LockStarPrewarm.smali"
-    stale = [f for f in glob.glob(root + "/smali*/com/k4/lockstar/K4LockStarPrewarm.smali") if f != dst]
+    rel = cls[1:-1] + ".smali"
+    assert not glob.glob(root + "/smali*/" + rel) or len(glob.glob(root + "/smali*/" + rel)) == 1, rel
+    dst = dirs[-1] + "/" + rel
+    stale = [f for f in glob.glob(root + "/smali*/" + rel) if f != dst]
     assert not stale, stale
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    open(dst, "w").write(helper)
+    open(dst, "w").write(helper_for(cls))
     print("  - helper in %s/%s" % (os.path.basename(root), os.path.basename(dirs[-1])))
 
-def hook(path, sig, locals_, inject, what):
+def hook(path, sig, locals_, inject, what, call):
     s = open(path).read()
     m = list(re.finditer(r"^" + re.escape(sig) + r"\n.*?^\.end method\n", s, re.M | re.S))
     assert len(m) == 1, "%s: %d" % (sig, len(m))
@@ -60,7 +71,7 @@ def hook(path, sig, locals_, inject, what):
         return
     head = sig + "\n" + locals_ + "\n"
     assert body.startswith(head), "%s: unexpected .locals" % what
-    assert body.count(CALL) == 0
+    assert body.count(call) == 0
     new = head + "\n    " + MARK + "\n" + inject + body[len(head):]
     open(path, "w").write(s[:m[0].start()] + new + s[m[0].end():])
     print("  - hooked %s" % what)
@@ -72,9 +83,9 @@ assert "->this$0:Lcom/android/systemui/keyguard/KeyguardService;" in body
 hook(f, ".method public final onStartedGoingToSleep(I)V", "    .locals 8",
      "    iget-object v0, p0, Lcom/android/systemui/keyguard/KeyguardService$2;->this$0:Lcom/android/systemui/keyguard/KeyguardService;\n\n"
      "    const-string v1, \"sysui sleep\"\n\n"
-     "    invoke-static {v0, v1}, " + CALL + "\n",
-     "SystemUI KeyguardService$2.onStartedGoingToSleep")
-install_helper(sysui)
+     "    invoke-static {v0, v1}, " + SYSUI_CLS + PREWARM + "\n",
+     "SystemUI KeyguardService$2.onStartedGoingToSleep", SYSUI_CLS + PREWARM)
+install_helper(sysui, SYSUI_CLS)
 
 # system_server: power key down while interactive (p2). The stock body starts with
 # "iget-object v0, p0, ...->mPowerKeyWakeLock", so v0/v1 are free here.
@@ -89,13 +100,13 @@ if MARK not in pm[0].group(0):
     assert "invoke-virtual {v0, p2}, Lcom/android/server/wm/WindowManagerService;->onPowerKeyDown(Z)V" in pm[0].group(0), \
            "p2 is no longer the interactive flag passed to onPowerKeyDown"
 hook(f, sig, "    .locals 8",
-     "    if-eqz p2, :k4_prewarm_skip\n\n"
+     "    if-eqz p2, :prewarm_skip\n\n"
      "    iget-object v0, p0, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;\n\n"
      "    const-string v1, \"power key\"\n\n"
-     "    invoke-static {v0, v1}, " + CALL + "\n\n"
-     "    :k4_prewarm_skip\n",
-     "services PhoneWindowManager.interceptPowerKeyDown")
-install_helper(services)
+     "    invoke-static {v0, v1}, " + SERVICES_CLS + PREWARM + "\n\n"
+     "    :prewarm_skip\n",
+     "services PhoneWindowManager.interceptPowerKeyDown", SERVICES_CLS + PREWARM)
+install_helper(services, SERVICES_CLS)
 PYEOF
 
 unset SYSTEMUI SERVICES HELPER

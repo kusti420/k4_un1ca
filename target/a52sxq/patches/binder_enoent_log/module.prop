@@ -1,0 +1,4 @@
+id=a52sxq_binder_enoent_log
+name=Quiet BinderCallsStats ENOENT
+author=K4_UN1CA
+description=Skip the BinderCallsStats IO error stack trace when a calling process cmdline is already gone (ENOENT); other IO errors still log.

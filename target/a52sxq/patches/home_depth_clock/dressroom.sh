@@ -1,6 +1,6 @@
 # Home screen depth clock inside Wallpaper & style (DressRoom): the Home "Set as wallpaper" editor shows Samsung's own
 # lock clock item (guide box, drag, resize, tap -> clock panel) behind the cut-out subject, with a "Clock" entry in the
-# editor's menu. See dressroom/src/com/k4/dressroom/HomeClock.java for what each hook does. Sourced from customize.sh.
+# editor's menu. See dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java for what each hook does. Sourced from customize.sh.
 # Built on the DressRoom the phone runs from the Galaxy Store (3.0.10.38, prebuilts/samsung_store_apps): a Store copy
 # in /data/app would shadow a patched system APK, so the patched one ships as the system priv-app with a versionCode
 # above the Store's (DRESSROOM_VERSION_CODE); PackageManager drops the /data update at boot (same version line, no
@@ -21,7 +21,7 @@ python3 - "$APKTOOL_DIR/system/${DRESSROOM//system\//}" "$DRESSROOM_SRC/smali" "
     "$DRESSROOM_VERSION_CODE" << 'PYEOF' || ABORT "Failed to add the home clock to DressRoom"
 import glob, os, re, shutil, sys
 root, helpers, res, version_code = sys.argv[1:5]
-HC = "Lcom/k4/dressroom/HomeClock;"
+HC = "Lcom/samsung/android/app/dressroom/homeclock/HomeClock;"
 
 def by_text(text, sub="smali*"):
     hits = [f for f in glob.glob(root + "/%s/**/*.smali" % sub, recursive=True) if text in open(f).read()]
@@ -289,7 +289,7 @@ yb = open(glob.glob(root + "/smali*/yc/b0.smali")[0]).read()
 assert re.search(r"^\.method public static b\(Lcom/samsung/android/lockscreen/editor/item/domain/entity/item/clock/ClockData;\)%s$" % re.escape(WCB), yb, re.M), "yc.b0.b (bundle from ClockData)"
 
 # 5c. Home editor zoom-out + rotation (EditXf): CropImageView touch / pinch, MaskImageView draw, SaveImageMaker save
-XF = "Lcom/k4/dressroom/EditXf;"
+XF = "Lcom/samsung/android/app/dressroom/homeclock/EditXf;"
 W = "com/samsung/android/app/dressroom/presentation/preview/widget/"
 def one(path):
     hits = glob.glob(root + "/smali*/" + path)
@@ -343,7 +343,7 @@ def hdraw(body):
     a = "    :try_start_0\n    invoke-super {p0, p1}, Landroid/widget/ImageView;->onDraw(Landroid/graphics/Canvas;)V\n    :try_end_0\n"
     assert body.count(a) == 1 and "    :goto_0\n    invoke-virtual {p1, v3}, Landroid/graphics/Canvas;->restoreToCount(I)V\n\n    sget-boolean v0," in body, "MaskImageView.onDraw: super call"
     return body.replace(a, "    :try_start_0\n    invoke-static {p0, p1}, %s->draw(Landroid/view/View;Landroid/graphics/Canvas;)Z\n\n    move-result v0\n\n"
-                        "    if-nez v0, :k4_drawn\n\n    invoke-super {p0, p1}, Landroid/widget/ImageView;->onDraw(Landroid/graphics/Canvas;)V\n\n    :k4_drawn\n    :try_end_0\n" % XF, 1)
+                        "    if-nez v0, :sec_ext_drawn\n\n    invoke-super {p0, p1}, Landroid/widget/ImageView;->onDraw(Landroid/graphics/Canvas;)V\n\n    :sec_ext_drawn\n    :try_end_0\n" % XF, 1)
 xpatch(f, "public onDraw(Landroid/graphics/Canvas;)V", hdraw, "MaskImageView.onDraw -> EditXf.draw")
 f = by_text('"makeBackgroundImage"')
 s = open(f).read()
@@ -410,7 +410,7 @@ xpatch(f, "public final j(Landroid/graphics/Region;)V", at_start(
 
 # 5d. frame size (FrameSize): the save's frame layer crops (SaveImageMaker.g(plate, (port, land) margins)) for the
 # kept frame size; the hole / minimum zoom / picture bounds of the frame views are set through CropImageView's own setters
-FS = "Lcom/k4/dressroom/FrameSize;"
+FS = "Lcom/samsung/android/app/dressroom/homeclock/FrameSize;"
 f = by_text('"makeBackgroundImage"')
 def xpatch_fs(body):
     body = body.replace("    .locals %d\n\n" % nlocals(body), "    .locals %d\n\n    invoke-static {p2}, %s->saveRatios(Ljava/lang/Object;)Ljava/lang/Object;\n\n"
@@ -476,12 +476,12 @@ for sig in ("public final setMFrameBounds(Landroid/graphics/RectF;)V", "public f
     assert re.search(r"^\.method %s$" % re.escape(sig), ci, re.M), "CropImageView " + sig
 
 # 6. helper classes into the last dex, menu icon resources
-for old in glob.glob(root + "/smali*/com/k4/dressroom"):
+for old in glob.glob(root + "/smali*/com/samsung/android/app/dressroom/homeclock"):
     shutil.rmtree(old)
 dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"smali_classes\d+", os.path.basename(d))),
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
-dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/k4/dressroom")
-shutil.copytree(os.path.join(helpers, "com/k4/dressroom"), dst)
+dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/samsung/android/app/dressroom/homeclock")
+shutil.copytree(os.path.join(helpers, "com/samsung/android/app/dressroom/homeclock"), dst)
 print("  - %d helper classes -> %s" % (len(os.listdir(dst)), os.path.relpath(dst, root)))
 for name in os.listdir(os.path.join(res, "drawable")):
     shutil.copyfile(os.path.join(res, "drawable", name), os.path.join(root, "res/drawable", name))

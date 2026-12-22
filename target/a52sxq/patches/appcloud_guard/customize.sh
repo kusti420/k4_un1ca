@@ -3,7 +3,7 @@ SKIPUNZIP=1
 #  1. build time: keep PackageManager from ever scanning the stock /prism OOBE app pushers (AppCloud, Ignite,
 #     App Center, My Apps, SFR Jeux, App Starter, Facebook/Instagram stubs) and strip every grant the source
 #     firmware hands them by package name;
-#  2. boot time: /system/bin/k4-appcloud-guard removes what an earlier ROM / the stock firmware left in /data.
+#  2. boot time: /system/bin/appcloud_guard removes what an earlier ROM / the stock firmware left in /data.
 
 # --- 1a. /system/etc/skipping_apk_exceptions.xml ------------------------------------------------------------
 # services.jar PmLifecycleImpl.onInitPreparing() builds the "SkippingApks" list from the CSC's
@@ -59,7 +59,7 @@ for n in names:
         continue
     rows.append('    <exception name="%s" />' % n)   # no product= attribute: skipped on every product
 if rows:
-    block = "\n    <!-- K4: stock /prism OOBE app pushers, never scanned (target/a52sxq/patches/appcloud_guard) -->\n" + "\n".join(rows) + "\n\n</exceptions>"
+    block = "\n    <!-- stock /prism OOBE app pushers, never scanned (target/a52sxq/patches/appcloud_guard) -->\n" + "\n".join(rows) + "\n\n</exceptions>"
     src = src.replace("\n</exceptions>", block, 1)
     open(path, "w").write(src)
 print("  - %d /prism pusher APK names added to the PackageManager skip list" % len(rows))
@@ -168,22 +168,22 @@ if [ -f "$APPCLOUD_OMC_GRANTS" ] && grep -q 'package name="com.LogiaGroup.LogiaD
 fi
 
 # --- 2. boot-time guard ---------------------------------------------------------------------------------------
-EVAL "cp -f \"$MODPATH/k4-appcloud-guard\" \"$WORK_DIR/system/system/bin/k4-appcloud-guard\""
-SET_METADATA "system" "system/bin/k4-appcloud-guard" 0 2000 755 "u:object_r:system_file:s0"
-cat > "$WORK_DIR/system/system/etc/init/k4_appcloud_guard.rc" << 'RCEOF'
+EVAL "cp -f \"$MODPATH/appcloud_guard\" \"$WORK_DIR/system/system/bin/appcloud_guard\""
+SET_METADATA "system" "system/bin/appcloud_guard" 0 2000 755 "u:object_r:system_file:s0"
+cat > "$WORK_DIR/system/system/etc/init/appcloud_guard.rc" << 'RCEOF'
 # OOBE app pusher removal (target/a52sxq/patches/appcloud_guard)
 on property:sys.boot_completed=1
-    start k4_appcloud_guard
+    start appcloud_guard
 
-service k4_appcloud_guard /system/bin/sh /system/bin/k4-appcloud-guard
+service appcloud_guard /system/bin/sh /system/bin/appcloud_guard
     user root
     group root
     seclabel u:r:shell:s0
     oneshot
     disabled
 RCEOF
-SET_METADATA "system" "system/etc/init/k4_appcloud_guard.rc" 0 0 644 "u:object_r:system_file:s0"
-LOG "- Stock /prism OOBE app pushers (AppCloud, Ignite, App Center, My Apps, SFR Jeux, App Starter, Facebook/Instagram stubs) are removed for the user at boot (k4-appcloud-guard)"
+SET_METADATA "system" "system/etc/init/appcloud_guard.rc" 0 0 644 "u:object_r:system_file:s0"
+LOG "- Stock /prism OOBE app pushers (AppCloud, Ignite, App Center, My Apps, SFR Jeux, App Starter, Facebook/Instagram stubs) are removed for the user at boot (appcloud_guard)"
 
 unset -f _APPCLOUD_STRIP
 unset APPCLOUD_SKIP_APKS APPCLOUD_SKIP_XML APPCLOUD_PKGS APPCLOUD_PKG_RE APPCLOUD_OMC_GRANTS

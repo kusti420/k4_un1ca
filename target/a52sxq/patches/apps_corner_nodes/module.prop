@@ -1,0 +1,4 @@
+id=a52sxq_apps_corner_nodes
+name=Galaxy A52s 5G: reuse parsed Settings corner geometry
+author=kusti420
+description=Avoid five format calls and path parsing for repeated standard corners. Preserve per-drawable nodes, transforms and first-draw sizing.

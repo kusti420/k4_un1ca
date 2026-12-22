@@ -78,10 +78,61 @@ if [ ! -f "$SRC_DIR/target/a52sxq/patches/remaster_models/disable" ]; then
 fi
 
 # Home screen depth clock switch (target/a52sxq/patches/home_depth_clock): added here, not from the patch, because
-# res/xml/unica_ui_settings.xml only exists once unica/mods/settings has run
+# res/xml/sec_ext_ui_settings.xml only exists once unica/mods/settings has run
 if [ ! -f "$SRC_DIR/target/a52sxq/patches/home_depth_clock/disable" ]; then
     # shellcheck source=/dev/null
     source "$SRC_DIR/target/a52sxq/patches/home_depth_clock/settings.sh"
+fi
+
+# Abyss row in K4_UN1CA Settings (target/a52sxq/patches/abyss): here for the same reason, the page exists only after
+# unica/mods/settings
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/abyss/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/abyss/settings_entry.sh"
+fi
+
+# IchthysOS quick panel switch in UN1CA UI settings (target/a52sxq/patches/qs_ichthys_style): here for the same reason
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/qs_ichthys_style/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/qs_ichthys_style/settings.sh"
+fi
+
+# Slim recents switch in UN1CA UI settings (target/a52sxq/patches/recents_style): here for the same reason
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/recents_style/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/recents_style/settings.sh"
+fi
+
+# One UI 6 volume panel switch in UN1CA UI settings (target/a52sxq/patches/volume_ichthys): here for the same
+# reason; a standalone switch, its row is appended to the end of the page
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/volume_ichthys/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/volume_ichthys/settings.sh"
+fi
+
+# Stronger RAM compression (zstd) switch in UN1CA UI settings (target/a52sxq/patches/launch_tuning): here for the same reason
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/launch_tuning/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/launch_tuning/settings.sh"
+fi
+
+# Groups the rows of the K4_UN1CA UI settings page: after every settings.sh above
+# shellcheck source=/dev/null
+source "$SRC_DIR/target/a52sxq/settings_layout.sh"
+
+# Advanced diagnostics needs the final K4 settings page and status icon row.
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/advanced_diagnostics/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/advanced_diagnostics/settings.sh"
+fi
+
+# Kernel selector packages (target/a52sxq/patches/kernel_selector): here, not from the patch, because unica/patches/proca,
+# unica/patches/legacy and unica/mods/erofs rewrite work_dir/kernel/boot.img and vendor_boot.img after the device
+# patches; the "back to 5.4" package must hold the images the ROM zip installs. Nothing after this point touches
+# work_dir/kernel (create_target_files_zip.sh only AVB-signs, and skips the images signed here).
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/kernel_selector/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/kernel_selector/package.sh"
 fi
 
 # hal3_mass SamsungCamera fixes (target/a52sxq/patches/camera_stability): applied here, not from the patch, because the
@@ -90,6 +141,14 @@ if [ ! -f "$SRC_DIR/target/a52sxq/patches/camera_stability/disable" ] && \
         $TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR && ! $SOURCE_CAMERA_SUPPORT_MASS_APP_FLAVOR; then
     # shellcheck source=/dev/null
     source "$SRC_DIR/target/a52sxq/patches/camera_stability/apply.sh"
+fi
+
+# hal3_mass SamsungCamera: black layer behind the window for its blurred panels (target/a52sxq/patches/
+# camera_blur_backdrop), applied here for the same reason as camera_stability
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/camera_blur_backdrop/disable" ] && \
+        $TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR && ! $SOURCE_CAMERA_SUPPORT_MASS_APP_FLAVOR; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/camera_blur_backdrop/apply.sh"
 fi
 
 # Google APEXes byte-identical to the source firmware (target/a52sxq/patches/play_system_updates): checked here, after
@@ -107,7 +166,7 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_DEFAULT_FONT_S
 
 # Guard: every SELinux type named in plat_property_contexts must be a member of the property_type attribute, or init
 # cannot create that property's file ("Failed to initialize property area", init abort, bootloop - 9.3.94 shipped
-# k4_tethering_prop without it). Catches any patch that declares a *_prop type and forgets the attribute.
+# tethering_gap_prop without it). Catches any patch that declares a *_prop type and forgets the attribute.
 PPC="$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
 PCIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 if [ -f "$PPC" ] && [ -f "$PCIL" ]; then
@@ -134,11 +193,30 @@ grep -q '^</SecFloatingFeatureSet>$' "$FFX" || ABORT "post_mods: floating_featur
 if command -v xmllint > /dev/null 2>&1; then
     xmllint --noout "$FFX" 2> /dev/null || ABORT "post_mods: floating_feature.xml is not well-formed XML"
 fi
-for k in SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_MODE SEC_FLOATING_FEATURE_SETTINGS_ENABLE_EU_BATTERY_REGULATORY_WITHOUT_IC; do
-    grep -q "^    <$k>" "$FFX" || ABORT "post_mods: floating_feature.xml lost $k"
-done
+# Require the exact A52s values from sff.sh. Count XML elements independently
+# of indentation so a second value cannot shadow the validated one.
+python3 - "$FFX" <<'PYEOF' || ABORT "post_mods: invalid required floating features"
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+path = Path(sys.argv[1])
+data = path.read_bytes()
+root = ET.fromstring(data)
+if root.tag != "SecFloatingFeatureSet":
+    sys.exit("Unexpected floating feature root")
+for key, expected in (
+    ("SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_MODE", "2"),
+    ("SEC_FLOATING_FEATURE_SETTINGS_ENABLE_EU_BATTERY_REGULATORY_WITHOUT_IC", "TRUE"),
+):
+    matches = list(root.iter(key))
+    if (len(matches) != 1 or matches[0] not in root or len(matches[0])
+            or matches[0].text != expected
+            or f"    <{key}>{expected}</{key}>".encode() not in data.splitlines()):
+        sys.exit(f"Expected exactly one {key} with value {expected}")
+PYEOF
 LOG "- floating_feature.xml: $FFN features, well-formed"
-unset FFX FFN k
+unset FFX FFN
 
 # About phone device picture: the phone's own product code instead of unica/mods/device_image's S26 Ultra one
 source "$SRC_DIR/target/$TARGET_CODENAME/post_mods.d/device_image_a52s.sh"

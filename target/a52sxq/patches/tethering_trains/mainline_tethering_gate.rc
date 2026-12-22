@@ -1,0 +1,14 @@
+# Tethering train gate (target/a52sxq/patches/tethering_trains, see tethering_gate). On an update boot this file's
+# action runs after the evidence capture in a52sxq_mainline.rc (same trigger, that file sorts first) and before
+# netbpfload.rc's load-bpf-programs action starts the loader. Blocking, ~0.2 s, update boots only.
+# 5.4 kernel only (ro.boot.a52sxq.k612vb unset, see target/a52sxq/patches/kernel_6x_mode): a 6.x kernel boots Google's
+# own loader with the train's own objects, so every train is supported there and nothing may be reverted.
+on load-bpf-programs && property:apexd.packages.updated=true && property:ro.boot.a52sxq.k612vb=
+    exec u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/tethering_gate
+
+# A gap was found: take the stock revert path instead of the crash loop. init may set sys.init.* itself; apexd
+# (ApexdLifecycle::WaitForBootStatus) polls sys.init.updatable_crashing every 10 s while a staged session is active,
+# logs "Native process 'netd' is crashing. Attempting a revert", reverts the session and reboots.
+on property:sys.tethering_gap=*
+    setprop sys.init.updatable_crashing_process_name netd
+    setprop sys.init.updatable_crashing 1

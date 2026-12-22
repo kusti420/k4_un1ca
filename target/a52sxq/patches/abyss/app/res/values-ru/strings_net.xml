@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Журнал диагностики сети</string>
+    <string name="zzz_net_mark">Отметить сбой</string>
+    <string name="zzz_net_about">Для сообщений о проблемах с мобильным интернетом или Wi-Fi.\n\nПри включённой записи телефон ведёт циклический журнал работы радиомодуля и системы, ежесекундно сохраняет счётчики пакетов каждой сети и отмечает моменты, когда данные перестают поступать. При включённом экране соединение проверяется каждые 3 секунды. Журнал хранится на телефоне и занимает до 100 МБ. Вы решаете, отправить его или удалить.\n\nПри сбое сразу нажмите плитку «%1$s» в быстрых настройках или кнопку ниже. Затем вернитесь сюда, чтобы отправить журнал.\n\nВ отправляемом файле маскируются обнаруженные IMEI, номера SIM-карт и телефонов, имена сетей Wi-Fi, MAC-адреса и публичные IP-адреса. Некоторые сведения могут остаться видимыми, в том числе названия приложений и сайты, с которыми связывался телефон. Отправляйте файл только разработчику, который поддерживает эту прошивку (ROM).</string>
+    <string name="zzz_net_toggle">Вести журнал диагностики сети</string>
+    <string name="zzz_net_mark_now">Отметить сбой сейчас</string>
+    <string name="zzz_net_turn_on">Сначала включите запись</string>
+    <string name="zzz_net_marked">Сбой отмечен</string>
+    <string name="zzz_net_share">Отправить журнал</string>
+    <string name="zzz_net_delete_log">Удалить журнал</string>
+    <string name="zzz_net_confirm">Удалить все записи журнала?</string>
+    <string name="zzz_net_delete">Удалить</string>
+    <string name="zzz_net_recording">Идёт запись.</string>
+    <string name="zzz_net_off">Запись выключена.</string>
+    <string name="zzz_net_status">%1$s  Сохранено: %2$s\nОстановок передачи данных: %3$d   Отметок: %4$d   Снимков состояния: %5$d</string>
+    <string name="zzz_net_empty">Записей пока нет</string>
+    <string name="zzz_net_preparing">Подготовка журнала…</string>
+    <string name="zzz_net_chooser">Отправить журнал диагностики сети (%1$s)</string>
+    <string name="zzz_net_failed">Ошибка экспорта: %1$s</string>
+    <string name="zzz_net_notification">Идёт запись журнала диагностики сети</string>
+    <string name="zzz_net_actions">Нажмите, чтобы отметить сбой, отправить журнал или остановить запись</string>
+    <string name="zzz_net_tile_marked">Сбой отмечен в журнале диагностики сети</string>
+    <string name="zzzzzz_net_mark_failed">Не удалось сохранить метку</string>
+</resources>

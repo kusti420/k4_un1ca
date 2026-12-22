@@ -1,0 +1,76 @@
+--- a/smali_classes3/com/samsung/android/settings/flipfont/FontListAdapter.smali
++++ b/smali_classes3/com/samsung/android/settings/flipfont/FontListAdapter.smali
+@@ -690,7 +690,10 @@
+ .end method
+ 
+ .method public final loadTypefaces()V
+-    .locals 4
++    .locals 5
++
++    new-instance v4, Ljava/util/ArrayList;
++    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+ 
+     iget-object v0, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->downloadFontString:Ljava/lang/String;
+ 
+@@ -772,15 +775,13 @@
+     iput-boolean v1, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->mDownloadFontEnabled:Z
+ 
+     :cond_1
+-    iget-object v1, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->mTypefaces:Ljava/util/ArrayList;
+-
+     const-string v2, "/system/fonts/DroidSans.ttf"
+ 
+     invoke-static {v2}, Landroid/graphics/Typeface;->createFromFile(Ljava/lang/String;)Landroid/graphics/Typeface;
+ 
+     move-result-object v2
+ 
+-    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++    invoke-virtual {v4, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+     const/4 v1, 0x1
+ 
+@@ -838,9 +839,7 @@
+     goto :goto_0
+ 
+     :cond_2
+-    iget-object v3, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->mTypefaces:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++    invoke-virtual {v4, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+     add-int/lit8 v1, v1, 0x1
+ 
+@@ -851,16 +850,28 @@
+ 
+     if-eqz v1, :cond_4
+ 
+-    iget-object v1, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->mTypefaces:Ljava/util/ArrayList;
+-
+     invoke-virtual {p0, v0, v0}, Lcom/samsung/android/settings/flipfont/FontListAdapter;->getFont(Ljava/lang/String;Ljava/lang/String;)Landroid/graphics/Typeface;
+ 
+-    move-result-object p0
+-
+-    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++    move-result-object v1
++
++    invoke-virtual {v4, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+     :cond_4
++    # Readers synchronize on the existing collection. Publish the entire new snapshot there.
++    iget-object v0, p0, Lcom/samsung/android/settings/flipfont/FontListAdapter;->mTypefaces:Ljava/util/ArrayList;
++    monitor-enter v0
++    :try_publish
++    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
++    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
++    monitor-exit v0
++    :end_publish
++    .catchall {:try_publish .. :end_publish} :publish_failed
+     return-void
++
++    :publish_failed
++    move-exception v1
++    monitor-exit v0
++    throw v1
+ .end method
+ 
+ .method public final onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V

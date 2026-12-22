@@ -5,9 +5,12 @@ find "$WORK_DIR/product" -type d -name "oat" -print0 | xargs -0 -I "{}" -P "$(np
     bash -c 'source "$SRC_DIR/scripts/utils/module_utils.sh"; DELETE_FROM_WORK_DIR "product" "${1//$WORK_DIR\/product\//}"' "bash" "{}"
 find "$WORK_DIR/system" -type d -name "oat" -print0 | xargs -0 -I "{}" -P "$(nproc)" \
     bash -c 'source "$SRC_DIR/scripts/utils/module_utils.sh"; DELETE_FROM_WORK_DIR "system" "${1//$WORK_DIR\/system\//}"' "bash" "{}"
-# Keep system/etc/boot-image.{prof,bprof}: with the preopted boot image gone, odrefresh compiles the boot
-# classpath on device with speed-profile, and without the framework profile it only gets ART's small core
-# profile, leaving framework.jar & co. (nearly) uncompiled: everything then runs in the interpreter/JIT.
+# The source firmware's boot image and odex files were compiled from its unpatched jars (and for its CPU and GC):
+# scripts/internal/build_boot_image.sh compiles new ones from the final jars at the end of the build, the apps' ones
+# included (boot_image/preopt_apps.sh).
+# Keep system/etc/boot-image.{prof,bprof}: both that step and odrefresh (which compiles the boot classpath on device
+# once an ART module update is installed) use speed-profile, and without the framework profile they only get ART's
+# small core profile, leaving framework.jar & co. (nearly) uncompiled: everything then runs in the interpreter/JIT.
 DELETE_FROM_WORK_DIR "system" "system/framework/arm"
 DELETE_FROM_WORK_DIR "system" "system/framework/arm64"
 find "$WORK_DIR/system/system/framework" -type f -name "*.vdex" -print0 | xargs -0 -I "{}" -P "$(nproc)" \

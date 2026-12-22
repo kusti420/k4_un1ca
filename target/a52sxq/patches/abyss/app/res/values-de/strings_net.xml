@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzz_net_title">Netzwerkprotokoll</string>
+    <string name="zzz_net_mark">Problem markieren</string>
+    <string name="zzz_net_about">Zum Melden von Problemen mit mobilen Daten oder Wi-Fi.\n\nBei aktivierter Aufzeichnung speichert das Telefon fortlaufend Funk- und Systemprotokolle, jede Sekunde die Paketzähler der einzelnen Netzwerke und die Zeitpunkte, zu denen keine Daten mehr ankamen. Bei eingeschaltetem Bildschirm wird die Verbindung alle 3 Sekunden geprüft. Das Protokoll bleibt auf dem Telefon und belegt bis zu etwa 100 MB. Du entscheidest, ob du es teilst oder löschst.\n\nTippe bei einem Problem sofort in den Schnelleinstellungen auf die Kachel „%1$s“ oder unten auf die Schaltfläche. Kehre dann hierher zurück, um das Protokoll zu teilen.\n\nIn der geteilten Datei werden erkannte IMEI-, SIM- und Telefonnummern, Wi-Fi-Namen, MAC-Adressen und öffentliche IP-Adressen maskiert. Einige Angaben können sichtbar bleiben, darunter App-Namen und kontaktierte Websites. Teile die Datei nur mit der für die ROM-Pflege zuständigen Person.</string>
+    <string name="zzz_net_toggle">Netzwerkprotokoll aufzeichnen</string>
+    <string name="zzz_net_mark_now">Problem jetzt markieren</string>
+    <string name="zzz_net_turn_on">Aktiviere zuerst die Aufzeichnung</string>
+    <string name="zzz_net_marked">Markiert</string>
+    <string name="zzz_net_share">Protokoll teilen</string>
+    <string name="zzz_net_delete_log">Protokoll löschen</string>
+    <string name="zzz_net_confirm">Alle bisherigen Aufzeichnungen löschen?</string>
+    <string name="zzz_net_delete">Löschen</string>
+    <string name="zzz_net_recording">Aufzeichnung läuft.</string>
+    <string name="zzz_net_off">Aus.</string>
+    <string name="zzz_net_status">%1$s  Gespeichert: %2$s\nDatenpausen: %3$d   Markierungen: %4$d   Momentaufnahmen: %5$d</string>
+    <string name="zzz_net_empty">Noch keine Aufzeichnungen</string>
+    <string name="zzz_net_preparing">Protokoll wird vorbereitet…</string>
+    <string name="zzz_net_chooser">Netzwerkprotokoll teilen (%1$s)</string>
+    <string name="zzz_net_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="zzz_net_notification">Netzwerkprotokoll wird aufgezeichnet</string>
+    <string name="zzz_net_actions">Tippen, um ein Problem zu markieren, das Protokoll zu teilen oder die Aufzeichnung zu beenden</string>
+    <string name="zzz_net_tile_marked">Problem im Netzwerkprotokoll markiert</string>
+    <string name="zzzzzz_net_mark_failed">Markierung konnte nicht gespeichert werden</string>
+</resources>

@@ -1,0 +1,3 @@
+id=gametools_monitor_focus
+name=Game Booster: no FPS monitor after leaving the game
+description=Game Booster creates its performance monitor about 2.5 s after the game takes focus. If the game was already left, the overlay stayed on top of other apps. Only create it while a game is in the foreground.

@@ -1,0 +1,4 @@
+id=a52sxq_ike_single_address
+name=Galaxy A52s 5G IKEv2 host routes
+author=kusti420
+description=Install an IPv4 or IPv6 host route when a negotiated traffic selector contains a single address.

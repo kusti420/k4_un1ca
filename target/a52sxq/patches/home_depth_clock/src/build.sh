@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates ../smali/com/k4/homeclock/*.smali from the Java sources here (javac + d8 + baksmali).
+# Regenerates ../smali/com/samsung/android/wallpaper/live/homeclock/*.smali from the Java sources here (javac + d8 + baksmali).
 # The stubs (stubs/) mirror the obfuscated SpriteWallpaper 2.8.78.0 classes the code links against; they are not shipped.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

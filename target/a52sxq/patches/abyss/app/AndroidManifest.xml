@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 IchthysOS
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- One UI 9 port of device/samsung/sm7325-common/abyss/entry/AndroidManifest.xml (IchthysOS).
+     Same package, same uid (android.uid.system; the ROM platform key, unica/patches/signature),
+     same components. Differences: no Settings home page tile (IA_SETTINGS + IchthysOS group_key;
+     the row lives in Settings > K4_UN1CA Settings, ../settings_entry.sh), explicit uses-sdk and
+     compileSdk attributes (@SDK@ / @RELEASE@ are filled in by install.sh from the ROM build
+     props). The power menu countdown activity stays, but nothing on One UI starts it yet.
+
+     system uid: SELinux system_app must be allowed to set sys.abyss.request and persist.abyss.*
+     and to read/write /data/misc/abyss (IchthysOS abyss_entry.te; the sepolicy part of this
+     patch). Privileged permissions are allowlisted in privapp-permissions-org.ichthys.abyss.xml. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ichthys.abyss"
+    android:sharedUserId="android.uid.system"
+    android:compileSdkVersion="@SDK@"
+    android:compileSdkVersionCodename="@RELEASE@"
+    platformBuildVersionCode="@SDK@"
+    platformBuildVersionName="@RELEASE@">
+
+    <!-- Go dark before entering (GoDark): double-tap-to-wake is Settings.Secure; airplane mode
+         through ConnectivityManager.setAirplaneMode. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- Paired Bluetooth headphones in the Settings section. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Wi-Fi hand-over (WifiHandoff): saved networks with passphrases
+         (getPrivilegedConfiguredNetworks: READ_WIFI_CREDENTIAL + ACCESS_WIFI_STATE + scan-result
+         access), the current connection and scan results (location / nearby devices), the
+         country code, the Wi-Fi network's LinkProperties; GoDark switches Wi-Fi off and back on
+         when it stays on in airplane mode (CHANGE_WIFI_STATE). -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.READ_WIFI_CREDENTIAL" />
+    <!-- No Abyss during a call (Enter.inCall): TelecomManager.isInCall (READ_PRIVILEGED_PHONE_STATE
+         or READ_PHONE_STATE), isInEmergencyCall (MODIFY_PHONE_STATE), TelephonyManager
+         getCallState (READ_PHONE_STATE). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_PHONE_STATE" />
+    <!-- Put radios and double-tap wake back after Abyss (BootReceiver). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Starting Abyss from outside this app (EnterCountdownActivity): the power menu's "Abyss"
+         item. Signature: only platform-signed callers (SystemUI declares it), never a
+         third-party app. -->
+    <permission
+        android:name="org.ichthys.abyss.permission.ENTER"
+        android:protectionLevel="signature" />
+
+    <!-- NetLog uses the existing system UID. Do not request READ_LOGS again here.
+         Recording is opt-in with a foreground notification. The path probe opens sockets. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_abyss"
+        android:label="@string/app_name"
+        android:theme="@style/AbyssTheme">
+
+        <!-- Device Care runs under the same UID. Keep session details private. -->
+        <provider android:name=".BatteryProvider" android:authorities="org.ichthys.abyss.energy" android:exported="false" />
+        <activity android:name=".BatteryActivity" android:exported="false"
+            android:label="@string/zzzz_energy_title" />
+
+        <!-- The Abyss control center. Opened from Settings > K4_UN1CA Settings > Abyss (explicit
+             intent, ../settings_entry.sh) and from the launcher. -->
+        <activity
+            android:name=".EntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Restores what GoDark switched off; clears a stale after_leave. Never opens anything.
+             Not exported: (LOCKED_)BOOT_COMPLETED come from system_server, and the system uid
+             reaches unexported components (ActivityManager.canAccessUnexportedComponents), so
+             no other app can send it a fake one. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- The control center's sections (Playback & Bluetooth, Internet, ...; Sections.java).
+             Not exported: reached only from EntryActivity. -->
+        <activity
+            android:name=".SectionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <!-- Modules (impl-radio-module): Settings › Abyss › Modules. Not exported: reached only
+             from the control center; the install sheet only from ModulesActivity's own SAF
+             picker result, so no other app can push an install. -->
+        <activity
+            android:name=".ModulesActivity"
+            android:exported="false"
+            android:label="@string/mod_title" />
+        <activity
+            android:name=".ModuleInstallActivity"
+            android:exported="false"
+            android:label="@string/mod_title" />
+        <activity
+            android:name=".ModuleSettingsActivity"
+            android:exported="false"
+            android:label="@string/mod_title" />
+        <!-- Power menu "Abyss" (SystemUI GlobalActionsDialogLite): 3 s countdown, any key or tap
+             cancels, then the same enter path as the control center. Own task, out of recents,
+             gone when left (a stop during the countdown cancels). -->
+        <activity
+            android:name=".EnterCountdownActivity"
+            android:exported="true"
+            android:permission="org.ichthys.abyss.permission.ENTER"
+            android:taskAffinity="org.ichthys.abyss.countdown"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="org.ichthys.abyss.action.ENTER_COUNTDOWN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Quick-settings tile "Mark problem": a tap logs "K4MARK: mark" for a log keeper (MarkTile). -->
+        <service
+            android:name=".MarkTile"
+            android:exported="true"
+            android:icon="@drawable/zz_mark_tile"
+            android:label="@string/zzz_net_mark"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <!-- Network debug log (NetLog): its screen (also the tile's long-press target), recorder, boot resume and
+             the read-only provider the shared zip is opened through. -->
+        <activity
+            android:name=".NetLogActivity"
+            android:exported="true"
+            android:label="@string/zzz_net_title"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".NetLogService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-enabled network diagnostics recorder" />
+        </service>
+        <receiver
+            android:name=".NetLogBoot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name=".NetLogProvider"
+            android:authorities="org.ichthys.abyss.netlog"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <!-- uid system may not grant URI access (UriGrantsManagerService), so without One UI's exemption the
+                 receiving app gets an empty file. -->
+            <meta-data
+                android:name="com.samsung.android.exempt.GRANT_URI_PERMISSION"
+                android:value="true" />
+        </provider>
+    </application>
+</manifest>

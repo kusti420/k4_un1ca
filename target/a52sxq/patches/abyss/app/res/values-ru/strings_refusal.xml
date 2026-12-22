@@ -1,0 +1,16 @@
+<resources>
+    <string name="zzzzz_refusal_duplicate">В архиве два файла с именем «%1$s».</string>
+    <string name="zzzzz_refusal_count">Слишком много файлов (не более %1$s).</string>
+    <string name="zzzzz_refusal_size">Размер архива превышает 4 MiB.</string>
+    <string name="zzzzz_refusal_unsigned">Архив не подписан. Отсутствует SIGNATURE.</string>
+    <string name="zzzzz_refusal_header">SIGNATURE не является подписью приложения Abyss (#abyss-tree v1).</string>
+    <string name="zzzzz_refusal_line">Неверный формат строки %1$s в SIGNATURE.</string>
+    <string name="zzzzz_refusal_order">В SIGNATURE нарушен порядок файлов.</string>
+    <string name="zzzzz_refusal_missing">Файл «%1$s» подписан, но отсутствует в архиве.</string>
+    <string name="zzzzz_refusal_changed">Файл «%1$s» изменён после подписания.</string>
+    <string name="zzzzz_refusal_unlisted">Файл «%1$s» есть в архиве, но не подписан.</string>
+    <string name="zzzzz_refusal_limits">Архив слишком большой (не более %1$s файлов и 4 MiB).</string>
+    <string name="zzzzz_refusal_signature">Недействительная подпись — %1$s.</string>
+    <string name="zzzzz_refusal_path">Недопустимое имя файла «%1$s».</string>
+    <string name="zzzzz_refusal_file">Размер файла «%1$s» превышает 1 MiB.</string>
+</resources>

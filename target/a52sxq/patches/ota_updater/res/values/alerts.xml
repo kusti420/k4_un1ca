@@ -1,0 +1,14 @@
+<resources>
+    <string name="ota_alert_available">System update available</string>
+    <string name="ota_alert_version">Version %1$s (%2$d MB)</string>
+    <string name="ota_alert_channel">System updates</string>
+    <string name="ota_alert_preparing">Preparing download</string>
+    <string name="ota_alert_retry">Download interrupted. Retrying in 30 seconds</string>
+    <string name="ota_alert_stopped">Update download stopped</string>
+    <string name="ota_alert_ready">Update %1$s ready</string>
+    <string name="ota_alert_install">Tap to install and restart</string>
+    <string name="ota_alert_verifying">Verifying update</string>
+    <string name="ota_alert_downloading">Downloading update</string>
+    <string name="ota_alert_progress">%1$d%%  (%2$d / %3$d MB)</string>
+    <string name="ota_alert_space">Free up %1$d MB. Required: %2$d MB, available: %3$d MB.</string>
+</resources>

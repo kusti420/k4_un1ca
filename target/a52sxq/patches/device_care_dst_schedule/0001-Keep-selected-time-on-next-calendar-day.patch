@@ -1,0 +1,105 @@
+--- a/smali/ck/b.smali
++++ b/smali/ck/b.smali
+@@ -4044,7 +4044,7 @@
+ .end method
+ 
+ .method public z()Ljava/util/Calendar;
+-    .locals 5
++    .locals 8
+ 
+     iget-object p0, p0, Lck/b;->c:Ljava/lang/Object;
+ 
+@@ -4073,39 +4073,69 @@
+ 
+     invoke-interface {p0}, Lli/a;->o()I
+ 
++    move-result v5
++
++    invoke-virtual {v0, v3, v5}, Ljava/util/Calendar;->set(II)V
++
++    const/16 v3, 0xc
++
++    invoke-interface {p0}, Lli/a;->g()I
++
++    move-result v6
++
++    invoke-virtual {v0, v3, v6}, Ljava/util/Calendar;->set(II)V
++
++    const/16 v3, 0xd
++
++    invoke-interface {p0}, Lli/a;->n()I
++
++    move-result v7
++
++    invoke-virtual {v0, v3, v7}, Ljava/util/Calendar;->set(II)V
++
++    invoke-virtual {v0}, Ljava/util/Calendar;->getTimeInMillis()J
++
++    move-result-wide v3
++
++    cmp-long p0, v3, v1
++
++    if-gtz p0, :cond_1
++
++    const/16 v3, 0xb
++    invoke-virtual {v0, v3}, Ljava/util/Calendar;->get(I)I
+     move-result v4
+-
+-    invoke-virtual {v0, v3, v4}, Ljava/util/Calendar;->set(II)V
+-
++    if-ne v4, v5, :normalized_today
+     const/16 v3, 0xc
+-
+-    invoke-interface {p0}, Lli/a;->g()I
+-
++    invoke-virtual {v0, v3}, Ljava/util/Calendar;->get(I)I
+     move-result v4
+-
+-    invoke-virtual {v0, v3, v4}, Ljava/util/Calendar;->set(II)V
+-
++    if-ne v4, v6, :normalized_today
+     const/16 v3, 0xd
+-
+-    invoke-interface {p0}, Lli/a;->n()I
+-
+-    move-result p0
+-
+-    invoke-virtual {v0, v3, p0}, Ljava/util/Calendar;->set(II)V
+-
+-    invoke-virtual {v0}, Ljava/util/Calendar;->getTimeInMillis()J
+-
+-    move-result-wide v3
+-
+-    cmp-long p0, v3, v1
+-
+-    if-gtz p0, :cond_1
+-
++    invoke-virtual {v0, v3}, Ljava/util/Calendar;->get(I)I
++    move-result v4
++    if-ne v4, v7, :normalized_today
++    const/4 v4, 0x0
++    goto :next_day
++
++    :normalized_today
++    const/4 v4, 0x1
++
++    :next_day
+     const/4 p0, 0x5
+ 
+     const/4 v1, 0x1
+ 
+     invoke-virtual {v0, p0, v1}, Ljava/util/Calendar;->add(II)V
++
++    if-eqz v4, :cond_1
++
++    # A missing local time today may have normalized to a different hour or minute.
++    # Tomorrow is a distinct calendar date. Apply its requested wall-clock fields afresh.
++    const/16 v3, 0xb
++    invoke-virtual {v0, v3, v5}, Ljava/util/Calendar;->set(II)V
++    const/16 v3, 0xc
++    invoke-virtual {v0, v3, v6}, Ljava/util/Calendar;->set(II)V
++    const/16 v3, 0xd
++    invoke-virtual {v0, v3, v7}, Ljava/util/Calendar;->set(II)V
+ 
+     :cond_1
+     return-object v0

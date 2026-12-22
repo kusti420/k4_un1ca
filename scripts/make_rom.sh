@@ -11,6 +11,8 @@ BUILD_TARGET_FILES=true
 BUILD_FLASHABLE_ZIP=false
 
 START_TIME="$(date +%s)"
+# Time the top-level stages in this shell. Child scripts retain their own indentation.
+ROM_TIMING_LEVEL="${INDENT_LEVEL:-0}"
 
 SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
@@ -151,7 +153,7 @@ if $BUILD_ROM; then
 
     if [ -d "$APKTOOL_DIR" ]; then
         LOG_STEP_IN true "Checking smali invoke register counts"
-        python3 "$SRC_DIR/scripts/internal/check_smali_invokes.py" "$APKTOOL_DIR" || exit 1
+        python3 "$SRC_DIR/scripts/internal/check_smali_invokes.py" --cache "$OUT_DIR/smali-invokes.json" "$APKTOOL_DIR" || exit 1
         LOG_STEP_OUT
     fi
 
@@ -190,6 +192,12 @@ if $BUILD_ROM; then
     "$SRC_DIR/scripts/internal/regen_app_profiles.sh" || exit 1
     LOG_STEP_OUT
 
+    # Last step that reads the work dir's jars/APKs/APEXes/props: every boot classpath jar, system_server jar and app
+    # is final here, and the apps are preopted against the boot image this step has just built
+    LOG_STEP_IN true "Compiling the boot image, system_server jars and apps"
+    "$SRC_DIR/scripts/internal/build_boot_image.sh" || exit 1
+    LOG_STEP_OUT
+
     echo -n "$WORK_DIR_HASH" > "$WORK_DIR/.completed"
 
     if [ -s "$OUT_DIR/skipped_patches.txt" ]; then
@@ -199,8 +207,8 @@ fi
 
 if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     ZIP_FILE_NAME="${TARGET_CODENAME}_"
-    if [ "$(GET_PROP "system" "ro.unica.version")" ]; then
-        ZIP_FILE_NAME+="$(GET_PROP "system" "ro.unica.version")"
+    if [ "$(GET_PROP "system" "ro.build.version.rom")" ]; then
+        ZIP_FILE_NAME+="$(GET_PROP "system" "ro.build.version.rom")"
     else
         ZIP_FILE_NAME+="$ROM_VERSION"
     fi
@@ -213,6 +221,12 @@ if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     fi
     if [ ! -f "$OUT_DIR/$ZIP_FILE_NAME" ]; then
         LOG_STEP_IN true "Creating target-files zip"
+        # A combined build immediately extracts this intermediate for OTA generation.
+        # Store its entries to avoid a compression/decompression pass. Standalone
+        # target-files builds use Deflate for smaller archives.
+        if $BUILD_FLASHABLE_ZIP; then
+            export TARGET_FILES_COMPRESSION="${TARGET_FILES_COMPRESSION:-store}"
+        fi
         "$SRC_DIR/scripts/internal/create_target_files_zip.sh" "$OUT_DIR/$ZIP_FILE_NAME" || exit 1
         LOG_STEP_OUT
     else

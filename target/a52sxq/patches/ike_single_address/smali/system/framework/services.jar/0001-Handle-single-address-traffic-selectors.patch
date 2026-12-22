@@ -1,0 +1,52 @@
+Subject: [PATCH] Handle single-address IKEv2 traffic selectors
+
+diff --git a/smali/com/android/server/connectivity/VpnIkev2Utils.smali b/smali/com/android/server/connectivity/VpnIkev2Utils.smali
+--- a/smali/com/android/server/connectivity/VpnIkev2Utils.smali
++++ b/smali/com/android/server/connectivity/VpnIkev2Utils.smali
+@@ -28,18 +28,44 @@
+ 
+     check-cast v1, Landroid/net/ipsec/ike/IkeTrafficSelector;
+ 
+-    new-instance v2, Lcom/android/net/module/util/IpRange;
+-
+     iget-object v3, v1, Landroid/net/ipsec/ike/IkeTrafficSelector;->startingAddress:Ljava/net/InetAddress;
+ 
+     iget-object v1, v1, Landroid/net/ipsec/ike/IkeTrafficSelector;->endingAddress:Ljava/net/InetAddress;
+ 
++    invoke-virtual {v3, v1}, Ljava/net/InetAddress;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :range_selector
++
++    invoke-virtual {v3}, Ljava/net/InetAddress;->getAddress()[B
++
++    move-result-object v1
++
++    array-length v2, v1
++
++    mul-int/lit8 v2, v2, 0x8
++
++    new-instance v3, Landroid/net/IpPrefix;
++
++    invoke-direct {v3, v1, v2}, Landroid/net/IpPrefix;-><init>([BI)V
++
++    invoke-static {v3}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v1
++
++    goto :prefix_list
++
++    :range_selector
++    new-instance v2, Lcom/android/net/module/util/IpRange;
++
+     invoke-direct {v2, v3, v1}, Lcom/android/net/module/util/IpRange;-><init>(Ljava/net/InetAddress;Ljava/net/InetAddress;)V
+ 
+     invoke-virtual {v2}, Lcom/android/net/module/util/IpRange;->asIpPrefixes()Ljava/util/List;
+ 
+     move-result-object v1
+ 
++    :prefix_list
+     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object v1

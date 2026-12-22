@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="countdown_title">Запуск Abyss</string>
+    <string name="countdown_in">%1$d с</string>
+    <string name="countdown_cancel_hint">Для отмены коснитесь экрана или нажмите любую клавишу.</string>
+    <string name="countdown_note">Android выключится. Для возврата выберите «Back to Android» на главном экране Abyss.</string>
+    <string name="countdown_cancel">Отмена</string>
+    <string name="countdown_close">Закрыть</string>
+    <string name="countdown_a11y">Запуск Abyss. Осталось секунд: %1$d. Для отмены коснитесь экрана или нажмите любую клавишу.</string>
+</resources>

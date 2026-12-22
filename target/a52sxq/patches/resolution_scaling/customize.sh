@@ -31,9 +31,9 @@ assert len(hits) == 1, "DisplayContent: %d" % len(hits)
 f = hits[0]
 s = open(f).read()
 DC = "Lcom/android/server/wm/DisplayContent;"
-K4 = "Lcom/android/server/wm/K4ForcedSizeDpi;"
-dst = os.path.join(os.path.dirname(f), "K4ForcedSizeDpi.smali")
-stale = [p for p in glob.glob(root + "/smali*/com/android/server/wm/K4ForcedSizeDpi.smali") if p != dst]
+K4 = "Lcom/android/server/wm/SecForcedSizeDpi;"
+dst = os.path.join(os.path.dirname(f), "SecForcedSizeDpi.smali")
+stale = [p for p in glob.glob(root + "/smali*/com/android/server/wm/SecForcedSizeDpi.smali") if p != dst]
 assert not stale, "stale helper copies: %s" % stale
 
 # the fields the helper reads, with the types it assumes
@@ -59,18 +59,18 @@ hook = ("    invoke-static {p0, p1, p4}, %s->x(%sIF)F\n\n"
 if hook + head in body:
     print("  - updateBaseDisplayMetrics already patched")
 else:
-    assert K4 not in body, "different K4ForcedSizeDpi hook present"
+    assert K4 not in body, "different SecForcedSizeDpi hook present"
     # nothing between the method start and the stores may have written p1/p2/p4/p5
     pre = body[:body.index(head)]
     assert not re.search(r"\b(move|const|iget|sget|invoke|move-result)\S* (p1|p2|p4|p5)\b", pre), "arguments overwritten before the stores"
     s = s[:m.start()] + body.replace(head, hook + head, 1) + s[m.end():]
     open(f, "w").write(s)
-    print("  - updateBaseDisplayMetrics: dpi arguments through K4ForcedSizeDpi")
+    print("  - updateBaseDisplayMetrics: dpi arguments through SecForcedSizeDpi")
 
 open(dst, "w").write("""\
 .class public final %(K4)s
 .super Ljava/lang/Object;
-.source "K4ForcedSizeDpi.java"
+.source "SecForcedSizeDpi.java"
 
 
 # a52sxq resolution_scaling patch: the physical dpi DisplayContent.updateBaseDisplayMetrics() stores for a display.
@@ -169,3 +169,7 @@ open(dst, "w").write("""\
 print("  - helper %s" % os.path.relpath(dst, root))
 PYEOF
 unset SERVICES
+
+# Preserve the SoundAssistant APK and original VolumeStar pixel preference.
+DECODE_APK "system" "system/framework/framework.jar" || ABORT "Failed to decode framework.jar"
+python3 "$SRC_DIR/target/a52sxq/patches/resolution_scaling/position.py" "$APKTOOL_DIR/system/framework/framework.jar" || ABORT "Unexpected VolumeStar preference dispatch"

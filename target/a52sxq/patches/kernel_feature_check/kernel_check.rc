@@ -1,0 +1,13 @@
+# Kernel compatibility check (target/a52sxq/patches/kernel_feature_check): once per boot, after boot_completed,
+# /system/bin/kernel_check --boot logs one line (logcat tag KernelCheck) and sets sys.kernel_check.ok / .missing /
+# .minor / .id. Read-only probes of /proc, /sys and /config in its own domain kernel_check (plat_sepolicy.cil).
+service kernel_check /system/bin/sh /system/bin/kernel_check --boot
+    user system
+    group system
+    seclabel u:r:kernel_check:s0
+    priority 10
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start kernel_check

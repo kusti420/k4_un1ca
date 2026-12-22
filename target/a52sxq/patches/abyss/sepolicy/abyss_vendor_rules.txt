@@ -1,0 +1,26 @@
+# Rules on types that the STOCK VENDOR policy declares (vendor_sepolicy.cil), one per line:
+#   required <rule>   the build aborts when the type (3rd word of the rule) is missing: review the port
+#   optional <rule>   skipped when the type is missing (the node then carries a type abyss.cil already covers)
+# Vendor-own types are not versioned, so they are named as they are (like vendor_firmware_file in adreno_driver).
+# IchthysOS reaches these through the product-public attribute abyss_vendor_audio_client + vendor policy; here all
+# CIL is compiled together on the phone, so abyssd is named directly.
+# /proc/asound/cards, /proc/asound/card0/state (vendor genfscon)
+required (allow abyssd vendor_proc_audiod (file (ioctl read getattr lock map open watch watch_reads)))
+# /dev/snd/controlC0 on Qualcomm lahaina vendor policy; the stock A52s vendor has no such type (audio_device)
+optional (allow abyssd vendor_aid_audio_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
+# /sys/class/power_supply/battery -> .../samsung_mobile_device:battery/power_supply/battery (vendor genfscon).
+# sysfs_battery is a Samsung VENDOR type here (product public on IchthysOS).
+required (allow abyssd sysfs_battery (dir (ioctl read getattr lock open watch watch_reads search)))
+required (allow abyssd sysfs_battery (file (ioctl read getattr lock map open watch watch_reads)))
+required (allow abyssd sysfs_battery (lnk_file (ioctl read getattr lock map open watch watch_reads)))
+# Backlight (abyss_backlight.te): init writes panel0-backlight/brightness for abyssd. The stock vendor policy
+# already gives init rw + setattr on the files; only the dir search is added.
+required (allow init vendor_sysfs_graphics (dir (search)))
+required (allow init vendor_sysfs_graphics (file (ioctl read write getattr lock append map open watch watch_reads)))
+# Abyss BT reads One UI's encrypted bt_config LinkKey through libvkmanager.so, which hwbinders to the VaultKeeper HAL
+# (vendor.samsung.hardware.security.vaultkeeper@2.0, served by vaultkeeperd). Same two rules the stock bluetooth domain
+# has. Without them abyss-btd falls back to the encrypted file and the headset won't connect (no crash).
+required (allow abyss_btd hal_vaultkeeper_server_hwservice (hwservice_manager (find)))
+required (allow abyss_btd vaultkeeperd (binder (call transfer)))
+# /sys/power/volkey_wakeup (radio:system 0660)
+required (allow abyss_wake sysfs_ss_writable (file (read getattr open)))

@@ -1,0 +1,49 @@
+1	matched	#11257 unexpected_reboot matched a boot without intervening shutdown near #11258. Compare idle and hotspot runs before attributing the restart to Router.
+2	no data	wake_timeout needs a timestamped wake request and screen state through 2000 ms. Pair with charging and thermal state to distinguish a hot but interactive phone.
+3	no data	unexpected_reboot needs boot and shutdown boundaries bracketing the IKEv2 start. Compare with a successful connection on the same build.
+4	not phone observable	A 6.12 loop before SystemUI starts needs external boot milestones and retained kernel panic or panel errors. Compare the aftermarket panel with a stock panel.
+5	not phone observable	Before first usable boot, compare installer outcome, kernel startup and boot completion against display readiness to distinguish a loop from a dark panel.
+6	no data	wake_timeout needs lock-screen camera launch, wake request and screen state after 2000 ms on 5.4. Compare with an unlocked camera launch.
+7	not phone observable	Android capture cannot run while trapped in recovery. Compare the recovery boot target and kernel-switch result with the intended normal boot.
+8	no rule	Add split-screen input-to-frame checks for each pane and the responding shade. Bound response time against a working split-screen control.
+9	matched	#11343 sim_loss matched sustained SIM absence near #11344–45 at 852003 ms. Compare slot readiness after restart without collecting IMEI or inferring its loss.
+10	no rule	wifi_loss and sleep_blocked need timed link state through 30 s and suspend progress through 60 s of screen-off time. Exclude charging, calls and hotspot. #10252 has timed loss through wake. The old rule lacked this condition.
+11	no data	wifi_loss needs an associated control and Wi-Fi switch and transport state for 30 s after opening Connection information. Check shorter outages separately.
+12	no data	wifi_loss needs Wi-Fi on and transport absent for 30 s, with airplane, hotspot and Abyss state. Compare recovery before and after restart.
+13	no data	mobile_loss needs prior cellular connectivity and a 30 s disconnection with exception states. For a connected but slow link add a cellular-only transfer control.
+14	not phone observable	Confirm received uplink audio at the far endpoint with a synthetic tone and synchronized call interval. Local call state cannot establish audibility.
+15	no data	status_icons needs affected row bounds, visibility, repeated samples and a matched Theme Park layout. Preserve intended hidden slots and check plugin overrides.
+16	no rule	Add a Settings row count assertion after RegiStar changes. Compare stable row identifiers against a matched single-entry control after reopening.
+17	no rule	Compare rendered theme colors in both screen halves after Theme Park applies a known palette. Use a fixed test screen and exclude intentionally different regions.
+18	no rule	Observe a shade expansion request, expanded panel bounds and interactive controls through animation completion. Repeat after collapse to detect intermittent loss.
+19	no data	package_version needs the Device Care installation source and version before Store update, after update and after reboot. Verify charging-switch presence at each stage.
+20	no rule	Check Bixby launch reaches its usable screen instead of an availability warning. Compare matched region, locale and setup state without retaining account details.
+21	no rule	Check Auto Blocker opens with usable controls and no unsupported-device state. Compare Indonesian and control locales using stable identifiers.
+22	no data	crash needs a sanitized exit category tied to a controlled banking-app launch outside the four exported hosts. Distinguish crashes from intentional exits.
+23	no rule	Compare power-menu lock indication with authentication requirement and actual shutdown decision on a locked test device. Record decision flags only.
+24	no rule	Compare clean and restored synthetic transfers. Verify scoped read, byte counts and exact equality at reopen and recipient. Keep no attachment data.
+25	no rule	Decode the saved Gallery AI edit of a nonblack test image and check luminance distribution against a known-good edit after reopening.
+26	no rule	Decode Remaster output from a fixed color target and reject an all-black frame. A package version check cannot assess the resulting pixels.
+27	no data	crash needs a camera exit record aligned to dual recording with separate saves enabled. Compare combined saves and independently validate both output streams.
+28	no rule	Require Game Booster and monitor counters to be populated and refresh during a known workload. Compare with their idle readings.
+29	no rule	Trace a synthetic touchpad gesture through DeX pointer movement and click delivery on the target display. Radio restoration cannot verify pointer response.
+30	no rule	Check applied Dolby effect state and mode-dependent output on a fixed test signal and audio route. Compare with bypass and a working build.
+31	no rule	Follow-up #10056 concerns detection. On a synthetic panel compare per-request callback counts and confirmed saved outcomes with the detection setting on and off. Retain no screen content.
+32	no data	share_empty needs recipient-side byte counts after opening each of two consecutive grants from the affected log sender. A nonempty local ZIP proves only creation.
+33	no rule	Compare the staged Google Play system update version, activation result and rollback state after restart. A reboot or restored radios cannot prove activation.
+34	no rule	Compare battery-protection mode and widget binding before the dark-screen incident and after recovery. Exclude deliberate user removal.
+35	no rule	Track lock-screen card and Now bar bounds across repeated Spanish-locale transitions. Compare settled positions and motion against an equivalent working layout.
+36	no rule	Require an online, usable Galaxy Store control and one unambiguous catalog or unsupported-device result. Sign-in, disclaimer and conflicting signals are incomplete.
+37	no rule	Compare the requested 6.12 SUSFS to 5.4 switch with recovery result, next running kernel and Settings completion message. Flag inconsistent outcomes.
+38	not phone observable	The installer stops in TWRP before Android runs. Replay the 223 kernel guard with the actual packaged manifest and sanitized recovery rejection code.
+39	not phone observable	Use recovery mount results and installer stage markers to distinguish an inaccessible data partition from a missing SD-card package.
+40	not phone observable	Compare recovery decryption status and data mount outcome across matching encryption and recovery versions. Do not retain credentials or wipe evidence.
+41	no rule	Track GPU frequency residency, requested limits and thermal constraints during idle and load. Compare time pinned at 450 MHz against a matched control.
+42	no rule	Compare charge current and negotiated power with display on and off at equal battery level, temperature, charger and charging-switch state.
+43	no rule	Measure notification delivery to first frame and force-stop request to completion separately. Compare repeated matched workloads and frame deadlines.
+44	no rule	Measure shade gesture to first drawn frame and missed frame deadlines during expansion with matched notification count and refresh mode.
+45	no rule	Align active scrolling with actual display mode and requested refresh rate. Check sustained 60 Hz fallback against power, thermal and app limits.
+46	no rule	Compare repeated launch and frame-time distributions before and after 212 on matched setups. Separate cold launches, warm launches and steady interactions.
+47	no rule	Measure App info request to first interactive frame for the same target app and launch state. Compare with controlled timings from the prior build.
+48	no data	sleep_blocked needs screen-off suspend evidence through 60 s without charging, calls or hotspot. Compare discharge and thermal trends separately when suspend succeeds.
+49	no rule	Compare four- and five-contact test gestures with delivered pointer counts, cancellations and game responses. Discard coordinates and compare with a working touch profile.
