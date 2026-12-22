@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: gadget: uvc: let the application close the node before unbind unregisters it
 
 Switching USB from webcam to MTP while the host streams (svc usb setFunctions mtp) left

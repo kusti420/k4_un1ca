@@ -59,6 +59,15 @@ final class ShoalSteps {
         return !on ? MODE_OFF : scheduled ? MODE_SCHEDULED : MODE_ON;
     }
 
+    /**
+     * The Eye comfort pill's text in the Brightness row: names the schedule, never "auto". The row's own auto pill is
+     * auto brightness; "auto" beside Samsung's sun-shaped Eye comfort glyph read as that control, so a tap meant for
+     * auto brightness toggled Eye comfort (owner report, 9.3.236). English key for ShoalBrightnessLabels.text.
+     */
+    static String nightPillText(int mode) {
+        return mode == MODE_SCHEDULED ? "Scheduled" : null;
+    }
+
     /** Dark theme tap cycle (:157-165): Off -> On -> Scheduled -> Off. */
     static int nextNightMode(int mode) {
         return mode == MODE_OFF ? MODE_ON : mode == MODE_ON ? MODE_SCHEDULED : MODE_OFF;

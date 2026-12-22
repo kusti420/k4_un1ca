@@ -23,7 +23,7 @@ Signer:   CN=ReSukiSU, O=ReSukiSU, L=Shantou, ST=Guangdong, C=CN; cert SHA-256 d
   file: bone-machine_k4caps_gpufix_a52sxq.zip sha256 07f7fbeac5be403b2fa426dcf4688e1ac584d220a13eb0a892cdd6998079d626
 
 2026-10-08 (evening): rebuilt with k4-patches 0005 (CONFIG_DEBUG_INFO_BTF; link-vmlinux.sh pahole --btf_features_strict=var so only BTF kinds 5.4 understands are emitted).
-  Exposes /sys/kernel/btf/vmlinux -> Android 17 BpfLoader loads cputimeinstate/timeInState.bpf (per-UID CPU time / battery usage per app). Device-tested on R5CTA0ESFTF: boots, timeInState loads, per-app cpu power non-zero.
+  Exposes /sys/kernel/btf/vmlinux -> Android 17 BpfLoader loads cputimeinstate/timeInState.bpf (per-UID CPU time / battery usage per app). Device-tested on PHONE_A_SERIAL: boots, timeInState loads, per-app cpu power non-zero.
   file: bone-machine_k4btf_a52sxq.zip sha256 ca625587a1722edffb0d1f47ed0dcf40cdb0ddd855e80941bf18027d1e42c039
 
 2026-10-10: manager updated to 35222 (kernel driver stays 35203; verified on device: KernelSU "Working", 0 errors)
@@ -38,7 +38,7 @@ Signer:   same as 35203, cert SHA-256 d3469712b6214462764a1d8d3e5cbe1d6819a0b629
   0007 ksu: hook native newfstatat and statx for sucompat (64-bit stat() was unhooked -> "su: not found" for granted apps)
 File:     bone-machine_k4btf_ringbuf_su_a52sxq.zip
 SHA-256:  885b9b082e747d3470ea6eaed25c6781edadb3d3e3b26134afa2d627951caee2
-Verified on R5CTA0ESFTF: boots, Wi-Fi/NFC/cameras/audio/touch/FP, rbtest 24/24 PASS, su -c id -> uid=0 (ksu:s0), BTF timeInState loads.
+Verified on PHONE_A_SERIAL: boots, Wi-Fi/NFC/cameras/audio/touch/FP, rbtest 24/24 PASS, su -c id -> uid=0 (ksu:s0), BTF timeInState loads.
 
 2026-10-18: kernel used by every build since 9.3.4x (kernel_bone_machine pins it): k4 patches 0001-0016
   0008 battery pass_through node (One UI "pause USB PD" charging)

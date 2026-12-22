@@ -9,9 +9,13 @@
 # last touch. Idle timer: once nothing has been drawn for that long the scheduler drops to the policy minimum.
 # So the panel switches at most once up per touch session and once down after it, instead of per gesture.
 #
-# While Samsung requests passive mode, hold Adaptive at the physical high-speed maximum
-# through both idle and touch. Slot 8 yields to higher constraints and stays out of
-# app render votes. Outside those flicker-sensitive conditions the delay still applies.
+# Low-brightness hold: this panel has separate factory gamma per refresh rate, and below the device's own
+# low-brightness threshold (RefreshRateConfig BrightnessThreshold low, TARGET_LCD_CONFIG_SEAMLESS_BRT, read by
+# RefreshRateController.getBrightnessZone(); calibrator: brightness 1 -> 60 Hz 44% darker and redder, 8 -> 12%
+# darker, 30+ equal) every 60 <-> 120 Hz switch is a visible colour flash. While Adaptive is on and the brightness
+# the framework drives the panel with (RefreshRateController.mBrightness, manual and auto alike) is in that zone,
+# the Adaptive mode vote itself (PRIORITY_REFRESH_RATE_MODE, 14, above every app request) becomes the single rate
+# [max, max] and the idle vote stays off. Unknown brightness (-1) or no threshold keeps stock Adaptive.
 # When Adaptive drops to 60 Hz is NOT decided by these two timers but by a system_server vote (SecAdaptiveTouchVote,
 # below): any frame resets the idle timer, and frames without layer votes would otherwise pick 120 Hz again. That
 # delay is user-selectable (Settings > Display > "Adaptive smoothness delay", ADAPTIVE_IDLE_CHOICES_MS, default
@@ -314,17 +318,24 @@ anchor = re.findall(r"\n    invoke-virtual \{p1, v0\}, Ljava/util/concurrent/ato
 assert len(anchor) == 1, "mode vote anchor: %d" % len(anchor)
 body = body.replace(anchor[0], "    invoke-static {p0, v0}, %s->onRefreshRateMode(%sI)V\n\n" % (K4, RRC) + anchor[0], 1)
 s = s[:m.start()] + body + s[m.end():]
-# Passive can change without a touch or mode change. Recompute the same votes
-# after the atomic transition. v0 is dead here (the log call just consumed it).
-m = re.search(r"^\.method public updatePassiveLocked\(\)V\n.*?^\.end method", s, re.M | re.S)
-assert m and "->mPassive:Ljava/util/concurrent/atomic/AtomicBoolean;" in m.group()
-notify = "    invoke-virtual {p0}, " + RRC + "->notifyRefreshRateModeLocked()V"
-assert m.group().count(notify) == 1 and "->d(Ljava/lang/String;Ljava/lang/String;)I\n\n" + notify in m.group()
-hook = ("    iget-object v0, p0, " + RRC + "->mRefreshRateMode:Ljava/util/concurrent/atomic/AtomicInteger;\n\n"
-        "    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I\n\n"
-        "    move-result v0\n\n"
-        "    invoke-static {p0, v0}, " + K4 + "->onRefreshRateMode(" + RRC + "I)V\n\n")
-s = s[:m.start()] + m.group().replace(notify, hook + notify) + s[m.end():]
+# The Adaptive mode vote (slot 14) has one writer: SecAdaptiveTouchVote.writeModeVote(), fed with the vote Samsung
+# just built, so the low-brightness hold replaces it in the same place Samsung puts it.
+m = re.search(r"^\.method public final updateRefreshRateModeLocked\(Z\)V\n.*?^\.end method\n", s, re.M | re.S)
+write14 = ("    const/16 v3, 0xe\n\n    invoke-virtual {p1, v2, v3, v0}, Lcom/android/server/display/mode/VotesStorage;"
+           "->updateVote(IILcom/android/server/display/mode/Vote;)V\n")
+assert m.group().count(write14) == 1 and m.group().count("->updateVote(") == 1, "mode vote write"
+assert "    const/4 v2, -0x1\n" in m.group() and "    sget-object p1, " + RRC + "->mVotesStorage:" in m.group()
+s = s[:m.start()] + m.group().replace(write14, "    invoke-static {p0, v0}, %s->writeModeVote(%sLcom/android/server/display/mode/Vote;)V\n" % (K4, RRC)) + s[m.end():]
+# Brightness zone changes reach updatePassiveLocked() (RefreshRateModeManager.onChanged -> updateFlickerRefreshRateVotes);
+# re-evaluate the hold there, before any of Samsung's passive early exits (switching type, always-respect-app-request).
+m = re.search(r"^\.method public updatePassiveLocked\(\)V\n    \.locals \d+\n", s, re.M)
+assert m and len(re.findall(r"^\.method public updatePassiveLocked\(\)V$", s, re.M)) == 1, "updatePassiveLocked"
+s = s[:m.end()] + "\n    invoke-static {p0}, %s->onBrightness(%s)V\n" % (K4, RRC) + s[m.end():]
+for need in (".field public static final mBrightness:Ljava/util/concurrent/atomic/AtomicInteger;",
+             ".method public final getBrightnessZone(I)I", ".field public final mRefreshRateMode:Ljava/util/concurrent/atomic/AtomicInteger;"):
+    assert need in s, need
+assert re.search(r"iget (v\d+), p0, Lcom/samsung/android/hardware/display/RefreshRateConfig\$BrightnessThreshold;->mLowBrightnessThreshold:I\n\n"
+                 r"    if-le \1, p1, :cond_\w+\n\n    const/4 p0, 0x1\n", s), "getBrightnessZone: zone 1 = below the low threshold"
 open(rrc, "w").write(s)
 
 # 2. PowerManagerService.userActivityNoUpdateLocked(PowerGroup, ...): every time it sends the INTERACTION power boost
@@ -396,7 +407,11 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
 .field public static volatile sIdleVote:Lcom/android/server/display/mode/Vote;
 
-.field public static volatile sPassiveVote:Lcom/android/server/display/mode/Vote;
+.field public static volatile sHold:Z
+
+.field public static volatile sModeKnown:Z
+
+.field public static volatile sModeVote:Lcom/android/server/display/mode/Vote;
 
 .field public static volatile sTouchVote:Lcom/android/server/display/mode/Vote;
 
@@ -527,8 +542,6 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     const/4 v0, 0x0
 
-    const/4 v3, 0x0
-
     const/4 v2, 0x0
 
     const/4 v1, 0x1
@@ -541,25 +554,6 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     move-result-object v0
 
-    iget-object v1, p0, %(RRC)s->mPassive:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
-
-    move-result v1
-
-    if-eqz v1, :adaptive_min
-
-    invoke-virtual {v0}, %(SR)s->max()I
-
-    move-result v1
-
-    int-to-float v1, v1
-
-    invoke-static {v1, v1}, Lcom/android/server/display/mode/Vote;->forPhysicalRefreshRates(FF)Lcom/android/server/display/mode/CombinedVote;
-
-    move-result-object v3
-
-    :adaptive_min
     invoke-virtual {v0}, %(SR)s->min()I
 
     move-result v0
@@ -610,7 +604,11 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
     goto :goto_0
 
     :cond_1
-    sput-object v3, %(K4)s->sPassiveVote:Lcom/android/server/display/mode/Vote;
+    invoke-static {p0, p1}, %(K4)s->holdFor(%(RRC)sI)Z
+
+    move-result v3
+
+    sput-boolean v3, %(K4)s->sHold:Z
 
     sput-object v0, %(K4)s->sIdleVote:Lcom/android/server/display/mode/Vote;
 
@@ -619,6 +617,131 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
     invoke-static {}, %(K4)s->onUserActivity()V
 
     :cond_0
+    return-void
+.end method
+
+# Low-brightness hold, true only for Adaptive (1) on the main display while the brightness the framework drives the
+# panel with is known (>= 0) and in Samsung's low-brightness zone (getBrightnessZone() == 1: below the device's
+# BrightnessThreshold low value). An unknown brightness or a missing threshold (-1) never holds.
+.method public static holdFor(%(RRC)sI)Z
+    .locals 2
+
+    iget-boolean v0, p0, %(RRC)s->mIsExtraBuiltinScreen:Z
+
+    if-nez v0, :no_hold
+
+    const/4 v1, 0x1
+
+    if-ne p1, v1, :no_hold
+
+    sget-object v0, %(RRC)s->mBrightness:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v0
+
+    if-ltz v0, :no_hold
+
+    invoke-virtual {p0, v0}, %(RRC)s->getBrightnessZone(I)I
+
+    move-result v0
+
+    if-ne v0, v1, :no_hold
+
+    return v1
+
+    :no_hold
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+# RefreshRateController.updatePassiveLocked() entry (brightness zone change, mode change): flip the hold and rewrite
+# the mode vote and slot 8 only when it changed
+.method public static onBrightness(%(RRC)s)V
+    .locals 2
+
+    iget-boolean v0, p0, %(RRC)s->mIsExtraBuiltinScreen:Z
+
+    if-nez v0, :done
+
+    sget-boolean v0, %(K4)s->sModeKnown:Z
+
+    if-eqz v0, :done
+
+    iget-object v0, p0, %(RRC)s->mRefreshRateMode:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v0
+
+    invoke-static {p0, v0}, %(K4)s->holdFor(%(RRC)sI)Z
+
+    move-result v0
+
+    sget-boolean v1, %(K4)s->sHold:Z
+
+    if-eq v0, v1, :done
+
+    sput-boolean v0, %(K4)s->sHold:Z
+
+    sget-object v1, %(K4)s->sModeVote:Lcom/android/server/display/mode/Vote;
+
+    invoke-static {p0, v1}, %(K4)s->writeModeVote(%(RRC)sLcom/android/server/display/mode/Vote;)V
+
+    invoke-static {}, %(K4)s->onUserActivity()V
+
+    :done
+    return-void
+.end method
+
+# The only writer of the global PRIORITY_REFRESH_RATE_MODE (14) slot: Samsung's vote (p1), or while the hold stands
+# the physical single rate [high-speed max] (render range untouched), so no app request (9-11) can move the panel to 60
+.method public static writeModeVote(%(RRC)sLcom/android/server/display/mode/Vote;)V
+    .locals 3
+
+    iget-boolean v0, p0, %(RRC)s->mIsExtraBuiltinScreen:Z
+
+    if-nez v0, :write
+
+    sput-object p1, %(K4)s->sModeVote:Lcom/android/server/display/mode/Vote;
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, %(K4)s->sModeKnown:Z
+
+    sget-boolean v0, %(K4)s->sHold:Z
+
+    if-eqz v0, :write
+
+    iget-object v0, p0, %(RRC)s->mConfig:%(CFG)s
+
+    invoke-virtual {v0}, %(HS)s
+
+    move-result-object v0
+
+    invoke-virtual {v0}, %(SR)s->max()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-static {v0, v0}, Lcom/android/server/display/mode/Vote;->forPhysicalRefreshRates(FF)Lcom/android/server/display/mode/CombinedVote;
+
+    move-result-object p1
+
+    :write
+    sget-object v0, %(RRC)s->mVotesStorage:Lcom/android/server/display/mode/VotesStorage;
+
+    if-eqz v0, :done
+
+    const/4 v1, -0x1
+
+    const/16 v2, 0xe
+
+    invoke-virtual {v0, v1, v2, p1}, Lcom/android/server/display/mode/VotesStorage;->updateVote(IILcom/android/server/display/mode/Vote;)V
+
+    :done
     return-void
 .end method
 
@@ -640,13 +763,13 @@ open(root + "/smali_classes2/com/android/server/display/mode/SecAdaptiveTouchVot
 
     if-nez v1, :cond_1
 
-    sget-object v1, %(K4)s->sPassiveVote:Lcom/android/server/display/mode/Vote;
-
-    if-nez v1, :cond_0
-
     move-object v1, v3
 
     if-eqz p0, :cond_0
+
+    sget-boolean p0, %(K4)s->sHold:Z
+
+    if-nez p0, :cond_0
 
     sget-object v1, %(K4)s->sIdleVote:Lcom/android/server/display/mode/Vote;
 

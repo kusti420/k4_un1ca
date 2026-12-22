@@ -17,9 +17,16 @@ controls = ['Color temperature', 'Schedule settings', 'Extra dim', 'Intensity',
 for source, labels in [(slider, shared + spoken), (dialogs, shared + controls)]:
     code = ''.join(line for line in source.splitlines() if not line.strip().startswith(('*', '/')))
     for label in labels:
+        if source is slider and label == 'auto':
+            continue  # checked below: the slider shows no "auto" text
         literal = '"' + label + '"'
         assert code.count(literal) == source.count('ShoalBrightnessLabels.text(' + literal + ')') > 0, label
 assert slider.count('ShoalBrightnessLabels.text("On")') == 2
+# The Eye comfort pill sits beside the auto-brightness pill: its text comes from ShoalSteps.nightPillText (StepsTest),
+# never an "auto" literal, which read as auto brightness (9.3.236 owner report).
+slider_code = ''.join(line for line in slider.splitlines() if not line.strip().startswith(('*', '/')))
+assert '"auto"' not in slider_code, 'Eye comfort pill labelled "auto"'
+assert 'ShoalSteps.nightPillText(nightMode)' in slider_code
 assert slider.count('ShoalBrightnessLabels.text("Off")') == 2
 for switch, name in [('onOff', 'title'), ('keep', 'keepLabel'), ('shortcut', 'shortcutLabel')]:
     assert f'{switch}.setContentDescription({name});' in dialogs

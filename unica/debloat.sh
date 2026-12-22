@@ -129,12 +129,12 @@ system/app/PlayAutoInstallConfig
 "
 
 # HwModuleTest
+# HMT (*#0*#), FactoryCameraFB (*#34971539#, *#7412365#) and WlanTest (*#232338#) stay: the phone's
+# CSC keystring tables route these codes to them and the donor apps run on the A52s
+# (target/a52sxq/tests/dialer_codes_test.py).
 SYSTEM_DEBLOAT+="
 system/app/Cameralyzer
 system/app/FactoryAirCommandManager
-system/app/FactoryCameraFB
-system/app/HMT
-system/app/WlanTest
 system/etc/default-permissions/default-permissions-com.sec.factory.cameralyzer.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.providers.factory.xml
 system/etc/permissions/privapp-permissions-com.sec.facatfunction.xml

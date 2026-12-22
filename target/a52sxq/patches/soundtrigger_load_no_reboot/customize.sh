@@ -1,4 +1,4 @@
-# See module.prop. Tester log: /home/kusti420/Downloads/Telegram Desktop/logsrecentes.txt (2026-10-20 08:19:58-08:20:03)
+# See module.prop. Tester log: /home/user/Downloads/Telegram Desktop/logsrecentes.txt (2026-10-20 08:19:58-08:20:03)
 # SoundTriggerLoadRetry*.smali are generated from src/ by src/build.sh (javac --release 11 against android-36 android.jar +
 # src/stubs, d8 --min-api 36, baksmali); rerun it when SoundTriggerLoadRetry.java changes. soundtrigger_no_hal_reboot (runs
 # after this patch) hooks SoundTriggerLoadRetry.halError/callbackError into the enforcer's reboot paths.

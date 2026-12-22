@@ -34,7 +34,7 @@
 .method static dimLevel(I)I
     .registers 3
 
-    .line 76
+    .line 85
     const/4 v0, 0x0
 
     const/16 v1, 0x64
@@ -55,7 +55,7 @@
 .method static dimPercent(I)I
     .registers 3
 
-    .line 71
+    .line 80
     const/4 v0, 0x0
 
     const/16 v1, 0x64
@@ -76,7 +76,7 @@
 .method static nextNightMode(I)I
     .registers 2
 
-    .line 64
+    .line 73
     const/4 v0, 0x1
 
     if-nez p0, :cond_4
@@ -119,6 +119,25 @@
 
     :goto_9
     return p0
+.end method
+
+.method static nightPillText(I)Ljava/lang/String;
+    .registers 2
+
+    .line 68
+    const/4 v0, 0x2
+
+    if-ne p0, v0, :cond_6
+
+    const-string p0, "Scheduled"
+
+    goto :goto_7
+
+    :cond_6
+    const/4 p0, 0x0
+
+    :goto_7
+    return-object p0
 .end method
 
 .method static quantize(IIII)I

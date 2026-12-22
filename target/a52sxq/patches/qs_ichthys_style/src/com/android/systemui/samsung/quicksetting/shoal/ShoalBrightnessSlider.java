@@ -39,7 +39,7 @@ import java.util.Collections;
  * The Shoal brightness block (IchthysOS ShoalBrightnessSlider.kt + BrightnessSlider.kt as plain Views), :200-472:
  * <ul>
  * <li>a label row: "Brightness", the value in the mono face, then the glyph pills: Night Light (One UI's Eye comfort
- * shield: tap toggles the master, "auto" while scheduled, long press its dialog), the auto-brightness floor
+ * shield: tap toggles the master, "Scheduled" while scheduled, long press its dialog), the auto-brightness floor
  * ("NN%" while on, usable only in auto mode) and auto brightness; the floor and auto pills follow crDroid's
  * qs_show_auto_brightness (Settings.Secure, unset = on);</li>
  * <li>a 56 dp track (card surface + hairline; corners by crDroid's qs_brightness_slider_shape) filled with the accent
@@ -582,7 +582,8 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         }
         night.active = nightMode != ShoalSteps.MODE_OFF;
         night.iconLit = nightTinted;
-        night.text = nightMode == ShoalSteps.MODE_SCHEDULED ? ShoalBrightnessLabels.text("auto") : null;
+        String nightText = ShoalSteps.nightPillText(nightMode);
+        night.text = nightText == null ? null : ShoalBrightnessLabels.text(nightText);
         CharSequence name = nightTile != null && nightTile.getTileLabel() != null ? nightTile.getTileLabel()
                 : string(getContext(), "quick_settings_eyecomfortshield_detail_title", ShoalBrightnessLabels.text("Eye comfort shield"));
         String st = nightMode == ShoalSteps.MODE_SCHEDULED

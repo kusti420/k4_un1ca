@@ -55,6 +55,14 @@ public final class StepsTest {
         eq(ShoalSteps.nextNightMode(ShoalSteps.MODE_OFF), ShoalSteps.MODE_ON, "cycle off -> on");
         eq(ShoalSteps.nextNightMode(ShoalSteps.MODE_ON), ShoalSteps.MODE_SCHEDULED, "cycle on -> scheduled");
         eq(ShoalSteps.nextNightMode(ShoalSteps.MODE_SCHEDULED), ShoalSteps.MODE_OFF, "cycle scheduled -> off");
+        // The Eye comfort pill never reads like the row's auto-brightness pill
+        for (int m : new int[]{ShoalSteps.MODE_OFF, ShoalSteps.MODE_ON, ShoalSteps.MODE_SCHEDULED}) {
+            String t = ShoalSteps.nightPillText(m);
+            eq(t != null && (t.toLowerCase().contains("auto") || t.toLowerCase().contains("adaptive")), false,
+                    "Eye comfort pill text in mode " + m + " is not an auto-brightness word");
+        }
+        eq(ShoalSteps.nightPillText(ShoalSteps.MODE_SCHEDULED), "Scheduled", "scheduled names the schedule");
+        eq(ShoalSteps.nightPillText(ShoalSteps.MODE_ON), null, "on: glyph only");
         // Extra dim: intensity = 100 - level, and back
         eq(ShoalSteps.dimPercent(0), 100, "level 0 = 100 %");
         eq(ShoalSteps.dimPercent(30), 70, "level 30 = 70 %");

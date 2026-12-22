@@ -8,12 +8,12 @@
   INSTALL techpack/datarmnet/core/rmnet_core.ko
   INSTALL techpack/datarmnet/core/rmnet_ctl.ko
   DEPMOD  5.4.302-bone-machine-qgki
-make: Leaving directory '/home/kusti420/git/kernel_a52sxq_bone'
+make: Leaving directory '/home/user/git/kernel_a52sxq_bone'
 [0;36m[1m[INFO][0m  Kernel version: 5.4.302-bone-machine-qgki
 [0;36m[1m[INFO][0m  Found 84 kernel modules
-depmod: WARNING: could not open modules.order at /home/kusti420/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
-depmod: WARNING: could not open modules.builtin at /home/kusti420/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
-depmod: WARNING: could not open modules.builtin.modinfo at /home/kusti420/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
+depmod: WARNING: could not open modules.order at /home/user/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
+depmod: WARNING: could not open modules.builtin at /home/user/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /home/user/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/out/flat_modules/lib/modules/5.4.302-bone-machine-qgki: No such file or directory
 [0;32m[1m[OK][0m    Modules installed, stripped, and metadata generated: 84 files
 [0;36m[1m[INFO][0m  Creating flashable zip: bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip...
 [0;36m[1m[INFO][0m  Repacking boot.img...
@@ -89,7 +89,7 @@ CMDLINE         [console=null androidboot.hardware=qcom androidboot.memcg=1 lpm_
   adding: images/vendor_boot.img (deflated 8%)
   adding: images/dtbo.img (deflated 80%)
   adding: images/boot.img (deflated 56%)
-[0;32m[1m[OK][0m    Flashable zip created: /home/kusti420/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip
+[0;32m[1m[OK][0m    Flashable zip created: /home/user/toolchains/k4-kernel-cache/src/android_kernel_samsung_sm7325_a52s_5g/bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip
 
 [0;32m[1m══════════════════════════════════════════════[0m
 [0;32m[1m  Build complete![0m
@@ -100,7 +100,7 @@ CMDLINE         [console=null androidboot.hardware=qcom androidboot.memcg=1 lpm_
   Date:       2026-11-03
   Output:     bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip
 [0;32m[1m══════════════════════════════════════════════[0m
-make: Entering directory '/home/kusti420/git/kernel_a52sxq_bone'
+make: Entering directory '/home/user/git/kernel_a52sxq_bone'
   GEN     Makefile
   HOSTCC  scripts/basic/fixdep
   HOSTCC  scripts/kconfig/conf.o
@@ -116,5 +116,5 @@ mm/Kconfig:980:warning: no new line at end of file
 #
 # configuration written to .config
 #
-make: Leaving directory '/home/kusti420/git/kernel_a52sxq_bone'
-[1;36m[k4][0m Done: /home/kusti420/git/kernel_a52sxq_bone/bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip
+make: Leaving directory '/home/user/git/kernel_a52sxq_bone'
+[1;36m[k4][0m Done: /home/user/git/kernel_a52sxq_bone/bone-machine_2026-11-03_One-UI_ReSukiSU-v4.2.0-rc3_a52sxq.zip

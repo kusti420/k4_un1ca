@@ -26,7 +26,7 @@ Our own binary (its sha256 is pinned in ../customize.sh: a rebuilt copy must upd
   slot that already holds a mapping is replaced only once the pipe is idle (waits at most 500 ms, then -16), so a
   worker never runs on unmapped memory. NOT yet run on a phone.
   Previous copy: sha256 `a7fb6df755ecf547cbdb47a5e250ccec3ee2ff1dbedd46870ec737c2198ecdda`, 110456 bytes, built 2026-10-16 with
-  `build.sh`, shipped up to 9.3.72 (runs on R5CTA0ESFTF in hal_mpp_default): the previous copy plus no FastRPC CPU latency vote. The executable exports `remote_handle64_control`
+  `build.sh`, shipped up to 9.3.72 (runs on PHONE_A_SERIAL in hal_mpp_default): the previous copy plus no FastRPC CPU latency vote. The executable exports `remote_handle64_control`
   (build.sh `--export-dynamic-symbol`), so libSnpeHtpV68Stub.so's burst-profile request DSPRPC_CONTROL_LATENCY (100 us)
   lands there and is dropped; libcdsprpc's release of that vote (FASTRPC_IOCTL_CONTROL cmd 12, enable 0) made this 5.4
   kernel call dev_pm_qos_update_request(-1): WARN at drivers/base/power/qos.c:158 and a 0 us resume latency constraint
@@ -56,7 +56,7 @@ Our own binary (its sha256 is pinned in ../customize.sh: a rebuilt copy must upd
   adds bridging of repeated source frames: an isolated repeat (mean abs difference of the prepared luma tensors < 0.15)
   is held back and the next frame is interpolated against the frame before the repeat in 2 x factor steps, so 24/25/27
   -> 30 fps conversions no longer freeze for `factor` frames. Verified on the PC (bridge frames byte-identical to the
-  engine at t = k/8) and on R5CTA0ESFTF through a private instance with the real player (user's clip, full length:
+  engine at t = k/8) and on PHONE_A_SERIAL through a private instance with the real player (user's clip, full length:
   277 duplicate outputs -> 0, same output count and time stamps, intervals no worse); NOT yet run inside the ROM.
   Details: DEDUP and PERF sections of `/mnt/B1/OneUi9/scratch/htpre/NOTES.md`, test scripts in `.../htpre/perf`.
   Switches, read at the start of every hold (no daemon restart): `persist.sys.slowmo_dedup` (0 = no bridging),

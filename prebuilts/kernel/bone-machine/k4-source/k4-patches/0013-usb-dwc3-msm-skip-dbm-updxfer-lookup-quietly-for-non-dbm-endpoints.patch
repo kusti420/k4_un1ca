@@ -1,4 +1,4 @@
-From: kusti420 <virtuaalnepannkook@gmail.com>
+From: kusti420 <owner@example.invalid>
 Subject: [PATCH] usb: dwc3-msm: don't log the DBM update-transfer lookup for non-DBM endpoints
 
 dwc3_stop_active_transfer() notifies DWC3_CONTROLLER_NOTIFY_DISABLE_UPDXFER on
