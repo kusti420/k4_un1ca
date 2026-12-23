@@ -3,7 +3,7 @@
 # Installed by target/a52sxq/patches/apex_dm_relabel, run by init at post-fs-data (after apexd.status=activated,
 # blocking, before zygote-start) and again in the background at apexd.status=ready (around zygote-start) and
 # sys.boot_completed=1, for an "add" uevent that lands after the first run. Idempotent and cheap: a clean run is one
-# grep, a few readlinks, two ls -Z and a 0.1 s sleep. $1 = the trigger, only used in the kmsg line.
+# grep, a few readlinks, two ls -Z and a 0.1 s sleep. $2 = the trigger, only used in the kmsg line.
 #
 # Root cause (kernel, < 5.15): the dm KOBJ_ADD uevent is sent by add_disk() inside dm_create(), before dev_create()
 # inserts the device into the name hash (fixed upstream by 89f871af1b26 "dm: delay registering the gendisk", 5.15).
@@ -20,8 +20,15 @@
 # resume) after "add"; ueventd creates the /dev/block/mapper/<name>.apex link on that "change". So a node whose
 # mapper link exists has had its "add" processed and its label is final - wait for every APEX node's link (bounded),
 # then check the labels. Without the links in time it logs loudly and falls back to the timed check alone.
+#
+# Our 6.12 kernels (all variants) insert the name before the "add" event, so there is nothing to repair. The kernel can be
+# switched at any time, so this is decided on every run, by the marker in that kernel's own vendor_boot
+# (ro.boot.a52sxq.k612vb=1, passed by the rc file as $1). Not by uname: SUSFS lets a user fake the release, and a 5.4 kernel
+# that says 6.12 would lose the repair and loop. Anything but 1, also a foreign 6.x kernel, runs in full.
+[ "$1" = 1 ] && exit 0
+
 LIST=/apex/apex-info-list.xml
-PHASE="${1:-post-fs-data}"
+PHASE="${2:-post-fs-data}"
 log() { echo "apex_dm_relabel ($PHASE): $*" > /dev/kmsg; }
 [ -f "$LIST" ] || { log "no $LIST"; exit 0; }
 NODES="$(grep -o 'modulePath="/dev/block/dm-[0-9]*"' "$LIST" | sed 's/^modulePath="//; s/"$//' | sort -u)"

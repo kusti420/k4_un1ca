@@ -62,7 +62,12 @@ import java.util.*;
 @SuppressWarnings({"unchecked","rawtypes"})
 class Batch {
     static final int WAIT_MS=300, SOFT=0;
-    static String TAG="", FAS="", fault;
+    static String TAG="", FAS="", UNRESTRICTED="k4:", fault;
+    static Context context(SemAppRestrictionManager m){return new Context();}
+    static class Settings { static class Global {
+        static Map<String,String> map=new HashMap<>();
+        static String getString(Resolver r,String n){return map.get(n);}
+        static boolean putString(Resolver r,String n,String v){map.put(n,v);return true;} } }
     static int time, adds, reads;
     static Set<String> exempt, inserted;
     static class Context {
@@ -92,12 +97,15 @@ class Batch {
             if(fault.equals("edit")) return new RestrictionInfo(2);
             return new RestrictionInfo(0);
         }
+        // As services.jar: canRestrict(deep sleep) also applies the protections; canRestrictWithReason answers
+        // only for deep sleep, with the objections as bits.
         boolean canRestrict(int t,String p,int uid){
-            return p.equals("stock") || (inserted.contains(p) && !(p.equals("app") && fault.startsWith("timeout")));
+            boolean tracked = p.equals("stock") || (inserted.contains(p) && !(p.equals("app") && fault.startsWith("timeout")));
+            return tracked && !(t==0 && p.equals("app") && fault.equals("veto"));
         }
         long canRestrictWithReason(int t,String p,int uid){
             if (p.equals("app") && fault.equals("throw")) throw new SecurityException();
-            return p.equals("app") && fault.equals("veto") ? 1:0;
+            return t==0 && p.equals("app") && fault.equals("veto") ? 1:0;
         }
     }
     static String protection(Context c,String p,int uid){return null;}
@@ -207,3 +215,5 @@ assert apply().returncode!=0
 PY
 grep -q -- 'method public static finish(' "smali/$src.smali"
 echo 'Device Care: batch replay and hook guards passed'
+bash test/unrestricted.sh
+bash test/protected.sh

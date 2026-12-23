@@ -1,11 +1,14 @@
 package com.android.systemui.samsung.quicksetting.shoal;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Layout;
 import android.text.TextPaint;
 import android.util.TypedValue;
@@ -241,6 +244,8 @@ final class ShoalDialogKit {
 
         private void show() {
             valueText.setText(format.of(value));
+            // on the view, not only in the node: the change is then told to TalkBack
+            track.setStateDescription(format.of(value));
             track.invalidate();
         }
 
@@ -419,10 +424,20 @@ final class ShoalDialogKit {
         return sw;
     }
 
+    /** The dialog theme's background, the card's where the theme names none. */
+    private static int ground(Context c, ShoalTheme t) {
+        TypedValue v = new TypedValue();
+        if (c.getTheme().resolveAttribute(android.R.attr.colorBackgroundFloating, v, true)
+                && v.type >= TypedValue.TYPE_FIRST_COLOR_INT && v.type <= TypedValue.TYPE_LAST_COLOR_INT) return v.data;
+        return t.notesCard;
+    }
+
     /** A text link (accent, 14 sp medium), e.g. "Schedule settings". */
     static TextView link(LinearLayout parent, ShoalTheme t, CharSequence label, View.OnClickListener l) {
         Context c = parent.getContext();
-        TextView v = text(c, label, 14f, t.accent, true);
+        // the panel's tile accent is a fill colour: as text on the dialog's ground it needs its readable tone
+        // 4.6, so that 4.5 still holds where the window draws a surface tone one step off the theme attribute
+        TextView v = text(c, label, 14f, ShoalColor.readable(t.accent, 4.6, ground(c, t), t.notesCard), true);
         v.setMinHeight(Math.round(dp(c, 48f)));
         v.setGravity(Gravity.CENTER_VERTICAL);
         int h = Math.round(dp(c, 4f));
@@ -438,6 +453,26 @@ final class ShoalDialogKit {
         parent.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return v;
+    }
+
+    /**
+     * Runs {@code again} when the density, the text size or the language changes under an open dialog: its views
+     * hold pixels, text sizes and strings of the old configuration. Posted, as a ViewGroup's children must not change
+     * while it dispatches the configuration.
+     */
+    static void onScreenChange(LinearLayout parent, Runnable again) {
+        parent.addView(new View(parent.getContext()) {
+            private final Configuration shown = new Configuration(getResources().getConfiguration());
+
+            @Override
+            protected void onConfigurationChanged(Configuration now) {
+                super.onConfigurationChanged(now);
+                if (now.densityDpi == shown.densityDpi && now.fontScale == shown.fontScale
+                        && now.getLocales().equals(shown.getLocales())) return;
+                shown.setTo(now);
+                new Handler(Looper.getMainLooper()).post(again);
+            }
+        }, new LinearLayout.LayoutParams(0, 0));
     }
 
     static void gap(LinearLayout parent, float dp) {

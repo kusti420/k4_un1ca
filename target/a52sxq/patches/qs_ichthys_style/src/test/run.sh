@@ -80,13 +80,17 @@ python3 -B "$HERE/replay/tile-bind.py" >&2
 python3 -B "$HERE/replay/tile-switch.py" >&2
 python3 -B "$HERE/replay/tile-provider.py" >&2
 python3 -B "$HERE/replay/dialog-wrap.py" >&2
+python3 -B "$HERE/replay/internet-rows.py" >&2
 python3 -B "$HERE/replay/catalog.py" "$HERE/../$PKG/ShoalEditTiles.java" >&2
 python3 -B "$HERE/replay/editor-store.py" >&2
 python3 -B "$HERE/replay/notes-copy.py" >&2
+python3 -B "$HERE/replay/notes-draft.py" >&2
 python3 -B "$HERE/replay/notes_span_touch.py" >&2
 python3 -B "$HERE/replay/guard.py" >&2
 python3 -B "$HERE/replay/slider-auto.py" >&2
 python3 -B "$HERE/replay/brightness-queue.py" >&2
+python3 -B "$HERE/replay/media-user.py" >&2
+python3 -B "$HERE/replay/media-player-tick.py" >&2
 # MotionTest exercises both ramps. Check the actual drawable wiring as well.
 python3 - "$HERE/../$PKG/ShoalPanelView.java" <<'PY'
 from pathlib import Path
@@ -100,3 +104,4 @@ for line in ("float content = ShoalMotion.contentAlpha(e, s);", "scroll.setAlpha
 if source.count("sheetGround.setAlpha(") != 1:
     sys.exit("Multiple sheet alpha owners")
 PY
+bash "$HERE/render/check.sh" >&2

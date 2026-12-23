@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 1923
+    .line 2128
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;->val$end:Ljava/lang/Runnable;
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
@@ -51,19 +51,19 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 1928
+    .line 2133
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;->cancelled:Z
 
-    .line 1929
+    .line 2134
     return-void
 .end method
 
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 1933
+    .line 2138
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fgeteditFade(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Landroid/animation/ValueAnimator;
@@ -78,7 +78,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$fputeditFade(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/animation/ValueAnimator;)V
 
-    .line 1934
+    .line 2139
     :cond_e
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;->cancelled:Z
 
@@ -88,7 +88,7 @@
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->-$$Nest$smguarded(Ljava/lang/Runnable;)V
 
-    .line 1935
+    .line 2140
     :cond_17
     return-void
 .end method

@@ -28,10 +28,10 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 3
 
-    .line 606
+    .line 647
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 602
+    .line 643
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x2
@@ -40,7 +40,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mPaint:Landroid/graphics/Paint;
 
-    .line 603
+    .line 644
     new-instance p1, Landroid/graphics/Rect;
 
     invoke-direct {p1}, Landroid/graphics/Rect;-><init>()V
@@ -53,7 +53,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mDst:Landroid/graphics/Rect;
 
-    .line 607
+    .line 648
     return-void
 .end method
 
@@ -62,11 +62,11 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 8
 
-    .line 618
+    .line 659
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mBitmap:Landroid/graphics/Bitmap;
 
-    .line 619
+    .line 660
     if-eqz v0, :cond_62
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
@@ -95,7 +95,7 @@
 
     goto :goto_62
 
-    .line 621
+    .line 662
     :cond_1d
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
 
@@ -113,7 +113,7 @@
 
     return-void
 
-    .line 622
+    .line 663
     :cond_2c
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -135,7 +135,7 @@
 
     move-result-object v1
 
-    .line 623
+    .line 664
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mSrc:Landroid/graphics/Rect;
 
     const/4 v3, 0x0
@@ -148,7 +148,7 @@
 
     invoke-virtual {v2, v3, v3, v4, v1}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 624
+    .line 665
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mDst:Landroid/graphics/Rect;
 
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->getWidth()I
@@ -161,7 +161,7 @@
 
     invoke-virtual {v1, v3, v3, v2, v4}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 625
+    .line 666
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mSrc:Landroid/graphics/Rect;
 
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mDst:Landroid/graphics/Rect;
@@ -172,24 +172,24 @@
     :try_end_61
     .catchall {:try_start_0 .. :try_end_61} :catchall_63
 
-    .line 628
+    .line 669
     goto :goto_67
 
-    .line 619
+    .line 660
     :cond_62
     :goto_62
     return-void
 
-    .line 626
+    .line 667
     :catchall_63
     move-exception p1
 
-    .line 627
+    .line 668
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mBitmap:Landroid/graphics/Bitmap;
 
-    .line 629
+    .line 670
     :goto_67
     return-void
 .end method
@@ -197,18 +197,18 @@
 .method protected onMeasure(II)V
     .registers 3
 
-    .line 611
+    .line 652
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p1
 
-    .line 612
+    .line 653
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimLogic;->thumbHeight(I)I
 
     move-result p2
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->setMeasuredDimension(II)V
 
-    .line 613
+    .line 654
     return-void
 .end method

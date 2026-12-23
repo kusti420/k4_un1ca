@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">ネットワーク：ホームネットワーク上の%1$sのみ。返されるリンクは同じアドレスを指す必要があります。</string>
+    <string name="zzzzzzz_why_net">ネットワーク：インターネット上の%1$sのみ。返されるリンクは同じアドレスを指す必要があります。</string>
+    <string name="zzzzzzz_why_bursts">再生中のAbyssでのWi-Fi：常時ではなく、ときどき短時間（15秒～数分）接続します。</string>
+    <string name="zzzzzzz_why_continuous">再生中はAbyssでWi-Fiを常時使用：ライブ配信はWi-Fiを接続したままにするため、本体の音楽より電池を消費します。</string>
+    <string name="zzzzzzz_why_media">イヤホンで音声を再生します。</string>
+    <string name="zzzzzzz_why_loads">モジュールのリストを開くと、AbyssでWi-Fiを一時的に使用します。</string>
+    <string name="zzzzzzz_why_captures">音量小ボタンと電源ボタンを押すと、再生中の曲を保存します（「保存した曲」）。</string>
+    <string name="zzzzzzz_why_pure">独自のコードは実行しません。画面の表示と音声の再生はAbyssが行います。ファイル、他のモジュール、鍵は読み取れません。</string>
+    <string name="zzzzzzz_why_needed">%1$sは必須です</string>
+    <string name="zzzzzzz_why_text">%1$sはテキストで入力してください</string>
+    <string name="zzzzzzz_why_length">%1$s：%2$s～%3$s文字</string>
+    <string name="zzzzzzz_why_look">%1$sの形式が正しくありません</string>
+    <string name="zzzzzzz_why_number">%1$sは数値で入力してください</string>
+    <string name="zzzzzzz_why_whole">%1$sは整数で入力してください</string>
+    <string name="zzzzzzz_why_range">%1$sは%2$s～%3$sにしてください</string>
+    <string name="zzzzzzz_why_range_unit">%1$sは%2$s～%3$s %4$sにしてください</string>
+    <string name="zzzzzzz_why_on_off">%1$sはオンかオフにしてください</string>
+    <string name="zzzzzzz_why_choice">%1$s：選択肢にない値です</string>
+    <string name="zzzzzzz_why_choice_list">%1$sは選択肢のリストにしてください</string>
+    <string name="zzzzzzz_why_pick_min">%1$s：%2$s個以上選択してください</string>
+    <string name="zzzzzzz_why_pick_max">%1$s：選択できるのは%2$s個までです</string>
+</resources>

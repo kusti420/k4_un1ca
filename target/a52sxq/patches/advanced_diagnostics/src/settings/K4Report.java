@@ -1,5 +1,6 @@
 package com.samsung.android.settings.extended.ui;
 
+import com.android.systemui.k4.K4Words;
 import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
 import android.content.Context;
@@ -52,13 +53,8 @@ public final class K4Report {
             + "|check=(bad_counts|no_eligible|ancestor_hidden|zero_budget|none_visible|hidden_or_clipped|overflow_or_dot|ok)"
             + "|(children|screen|boxes)=(none|[-0-9,;]{1,8192})"
             + "|callers=(unknown|((android|com[.]android[.]systemui)[.][A-Za-z0-9_.$<>-]+@-?[0-9]{1,10},?){1,4})");
-    private static final Pattern EVENT_KEY = Pattern.compile(
-            "(off_)?(baseline|reboot|recorder|standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|data_cause|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|(radio|svc|ps|rej|pdn|rat|vrat)[01]|data_slot|data_on|screen|wake|call|battery|charging|thermal|font_scale|rotation|"
-            + "tuning|touch_sensitivity|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|"
-            + "hotspot|update|watch|status_icons)");
-    private static final Pattern EVENT_VALUE = Pattern.compile(
-            "on|off|connected|disconnected|present|absent|interactive|active|idle|low|normal|same|changed|"
-            + "good|bad|begin|end|ok|recovering|stuck|in|out|emergency|suspended|unavailable|none|cause_[0-9]{1,6}|[2-5]g|wifi|unknown|[0-6]");
+    private static final Pattern EVENT_KEY = Pattern.compile("(off_)?(" + K4Words.KEY + ")");
+    private static final Pattern EVENT_VALUE = Pattern.compile(K4Words.VALUE);
     private static final String[] KEYS = {
         "rom_release", "rom_commit", "sdk", "boot_count", "elapsed_seconds", "font_scale",
         "density_dpi", "language", "rtl", "power_saver", "thermal_status", "memory",
@@ -184,71 +180,104 @@ public final class K4Report {
 
     // The local collectors already restrict each source to fixed labels and numeric fields.
     // Keep unavailable evidence independent so a denied service cannot erase another section.
-    private static String local(Context c, boolean boot) {
+    private static String local(Context c, boolean boot, int[] dropped) {
         try {
             String text = boot ? K4Boot.summary(c) : K4State.summary(c);
-            if (text == null || text.isEmpty() || text.length() > (boot ? 32768 : 12288) || !text.endsWith("\n")) return null;
-            for (String line : text.split("\n")) {
-                if (boot && (line.startsWith("boot_device_") || line.startsWith("previous_boot_device_"))) {
-                    if (!line.matches("[a-z0-9_]+=[a-zA-Z0-9._,: /-]+")) return null;
-                } else if (!line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+")) return null;
+            if (text == null || text.isEmpty() || text.length() > (boot ? 32768 : 12288)) return null;
+            StringBuilder kept = new StringBuilder();
+            String[] lines = text.split("\n", -1);
+            for (int i = 0; i < lines.length - 1; i++) {
+                if (plain(lines[i], boot)) kept.append(lines[i]).append('\n');
+                else dropped[0]++;
             }
-            return text;
+            if (!lines[lines.length - 1].isEmpty()) dropped[0]++;   // cut off
+            return kept.length() > 0 ? kept.toString() : null;
         } catch (RuntimeException | LinkageError failure) {
             return null;
         }
     }
 
-    private static final Pattern RADIO = Pattern.compile("[a-z0-9_]+=[a-z0-9_,]+|"
-            + "[0-9]{1,13}\\t[a-z0-9_]+( (dir|slot|error|cause|reason|step|errno)=[A-Za-z0-9_-]+){0,4}");
+    private static boolean plain(String line, boolean boot) {
+        if (boot && (line.startsWith("boot_device_") || line.startsWith("previous_boot_device_")))
+            return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,: /-]+");
+        if (boot && line.startsWith("reset_cause="))
+            return line.matches("reset_cause=[a-zA-Z0-9_,:.=()-]+");
+        return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+");
+    }
 
-    private static String radio(Context c) {
+    private static final Pattern RADIO = Pattern.compile("[a-z0-9_]+=[a-z0-9_,]+|"
+            + "[0-9]{1,13}\\t[a-z0-9_]+( (dir|slot|error|cause|reason|state|step|errno)=[A-Za-z0-9_-]+){0,4}");
+
+    private static String radio(Context c, int[] dropped) {
         try {
             String text = K4Radio.summary(c);
-            if (text == null || text.isEmpty() || text.length() > 65536 || !text.endsWith("\n")) return null;
-            for (String line : text.split("\n")) if (!RADIO.matcher(line).matches()) return null;
-            return text;
+            if (text == null || text.isEmpty() || text.length() > 65536) return null;
+            StringBuilder kept = new StringBuilder();
+            String[] lines = text.split("\n", -1);
+            for (int i = 0; i < lines.length - 1; i++) {
+                if (RADIO.matcher(lines[i]).matches()) kept.append(lines[i]).append('\n');
+                else dropped[0]++;
+            }
+            if (!lines[lines.length - 1].isEmpty()) dropped[0]++;
+            return kept.length() > 0 ? kept.toString() : null;
         } catch (RuntimeException | LinkageError failure) { return null; }
     }
 
-    private static String timeline(String text, boolean rules) {
+    private static String anr(Context c) {
+        try { return K4Anr.report(c); }
+        catch (RuntimeException | LinkageError failure) { return "K4ANR v1\nstatus=unavailable\n"; }
+    }
+
+    // One line the report does not know costs that line. Only the number of them leaves the phone.
+    private static String timeline(String text, boolean rules, StringBuilder kept, int[] dropped) {
         if (text == null) return UNKNOWN;
         if (text.isEmpty()) return "empty";
-        if (text.length() > 65536 || !text.endsWith("\n")) return "invalid";
-        for (String line : text.substring(0, text.length()-1).split("\n", -1)) {
-            String[] f = line.split("\t", -1);
-            if (f.length != 4 || !f[0].matches("[0-9]{1,16}") ||
-                    !f[3].matches("unknown|user|settings|samsung|patch|system")) return "invalid";
-            if (!rules && f[1].matches("call_window|owner_foreground|camera_other|user_switch|call_phase|audio_mode|mic_mute|comm_route|audio_gap")
-                    && !"unknown".equals(f[3])) return "invalid";
-            if (rules) {
-                if (!K4RuleIds.valid(f[1]) || !f[2].matches("info|warn|error|critical")) return "invalid";
-            } else if ("call_phase".equals(f[1])) {
-                if (!f[2].matches("idle|ringing|offhook|unknown")) return "invalid";
-            } else if ("audio_mode".equals(f[1])) {
-                if (!f[2].matches("normal|ringtone|call|communication|other|unknown")) return "invalid";
-            } else if ("mic_mute".equals(f[1])) {
-                if (!f[2].matches("on|off|unknown")) return "invalid";
-            } else if ("comm_route".equals(f[1])) {
-                if (!f[2].matches("earpiece|speaker|wired|bluetooth|usb|other|none|unknown")) return "invalid";
-            } else if ("audio_gap".equals(f[1])) {
-                if (!f[2].matches("dropped|unknown")) return "invalid";
-            } else if ("owner_foreground".equals(f[1]) || "call_window".equals(f[1])) {
-                if (!f[2].matches("on|off|unknown")) return "invalid";
-            } else if ("camera_other".equals(f[1]) || "camera".equals(f[1])) {
-                if (!f[2].matches("active|idle|observed_end|unknown") ||
-                        ("observed_end".equals(f[2]) && !"unknown".equals(f[3]))) return "invalid";
-            } else if ("user_switch".equals(f[1])) {
-                if (!"changed".equals(f[2])) return "invalid";
-            } else if (!EVENT_KEY.matcher(f[1]).matches() || !(f[1].startsWith("off_")
-                    ? f[2].matches("[0-9]{1,10}") : EVENT_VALUE.matcher(f[2]).matches())) return "invalid";
+        if (text.length() > 65536) return "invalid";
+        String[] lines = text.split("\n", -1);
+        for (int i = 0; i < lines.length - 1; i++) {
+            if (known(lines[i], rules)) kept.append(lines[i]).append('\n');
+            else dropped[0]++;
         }
-        return "received";
+        if (!lines[lines.length - 1].isEmpty()) dropped[0]++;   // cut off
+        return kept.length() > 0 ? "received" : "invalid";
+    }
+
+    private static boolean known(String line, boolean rules) {
+        String[] f = line.split("\t", -1);
+        if (f.length != 4 || !f[0].matches("[0-9]{1,16}") ||
+                !f[3].matches("unknown|user|settings|samsung|patch|system")) return false;
+        if (!rules && f[1].matches(K4Words.SCOPE_KEYS)
+                && !"unknown".equals(f[3])) return false;
+        if (rules) {
+            if (!K4RuleIds.valid(f[1]) || !f[2].matches("info|warn|error|critical")) return false;
+        } else if ("call_phase".equals(f[1])) {
+            if (!f[2].matches(K4Words.CALL_PHASE)) return false;
+        } else if ("audio_mode".equals(f[1])) {
+            if (!f[2].matches(K4Words.AUDIO_MODE)) return false;
+        } else if ("mic_mute".equals(f[1])) {
+            if (!f[2].matches(K4Words.MIC_MUTE)) return false;
+        } else if ("comm_route".equals(f[1])) {
+            if (!f[2].matches(K4Words.COMM_ROUTE)) return false;
+        } else if ("audio_gap".equals(f[1])) {
+            if (!f[2].matches(K4Words.AUDIO_GAP)) return false;
+        } else if ("owner_foreground".equals(f[1]) || "call_window".equals(f[1])) {
+            if (!f[2].matches(K4Words.FLAG)) return false;
+        } else if ("camera_other".equals(f[1]) || "camera".equals(f[1])) {
+            if (!f[2].matches(K4Words.CAMERA + "|idle") ||
+                    ("observed_end".equals(f[2]) && !"unknown".equals(f[3]))) return false;
+        } else if ("user_switch".equals(f[1])) {
+            if (!f[2].matches(K4Words.USER_SWITCH)) return false;
+        } else if (f[1].matches(K4Words.COUNT_KEYS)) {
+            return f[2].matches("[0-9]{1,10}");
+        } else if (!EVENT_KEY.matcher(f[1]).matches() || !(f[1].startsWith("off_")
+                ? f[2].matches("[0-9]{1,10}") : EVENT_VALUE.matcher(f[2]).matches())) return false;
+        return true;
     }
 
     private static void write(Context c, Path pending, StringBuilder notice) throws IOException {
         String trace = null, incident = null, events = null, rules = null, previous = null, previousStart = null;
         int eventsLost = -1, rulesLost = -1;
+        String helpers = "";
         String status;
         try {
             Bundle response = request(c, "snapshot");
@@ -256,6 +285,10 @@ public final class K4Report {
                 trace = response.getString("trace");
                 incident = response.getString("incident");
                 events = response.getString("events");
+                for (String key : new String[]{"export_wifi_fw","export_wifi_dp"}) {
+                    String value = response.getString(key);
+                    if (value != null && value.matches("[a-z]{1,20}")) helpers += key+"="+value+"\n";
+                }
                 rules = response.getString("rules");
                 eventsLost = response.getInt("events_lost",-1);
                 rulesLost = response.getInt("rules_lost",-1);
@@ -283,10 +316,15 @@ public final class K4Report {
             notice.append("Some events were skipped or overwritten. The report is partial.");
         }
         text.append("incident=").append(saved).append('\n');
-        String boot = local(c,true), state = local(c,false), radio = radio(c);
-        String eventStatus = timeline(events,false), ruleStatus = timeline(rules,true);
+        // boot, state, radio, events, rules, events_previous: lines the filters refused.
+        String[] sections = {"boot","state","radio","events","rules","events_previous"};
+        int[][] dropped = new int[sections.length][1];
+        String boot = local(c,true,dropped[0]), state = local(c,false,dropped[1]),
+                radio = radio(c,dropped[2]), anr = anr(c);
+        StringBuilder keptEvents = new StringBuilder(), keptRules = new StringBuilder(), keptPrevious = new StringBuilder();
+        String eventStatus = timeline(events,false,keptEvents,dropped[3]), ruleStatus = timeline(rules,true,keptRules,dropped[4]);
         // The last recorded boot's persisted timeline: its own file, because elapsed time restarts at boot.
-        String previousStatus = previous == null ? "none" : timeline(previous,false);
+        String previousStatus = previous == null ? "none" : timeline(previous,false,keptPrevious,dropped[5]);
         long start = -1;
         try { if (previousStart != null && previousStart.matches("[0-9]{1,12}")) start = Long.parseLong(previousStart); }
         catch (NumberFormatException ignored) { start = -1; }
@@ -301,7 +339,13 @@ public final class K4Report {
         if (previous != null) text.append("events_previous=").append(previousStatus).append('\n')
             .append("events_previous_boot_utc_minute=").append(start < 0 ? UNKNOWN : Long.toString(start - start % 60)).append('\n')
             .append("events_previous_scope=last_recorded_boot\n");
-        if (eventsLost != 0 || (rules != null && rulesLost != 0) ||
+        boolean refused = false;
+        for (int i = 0; i < sections.length; i++) {
+            if (dropped[i][0] == 0) continue;
+            text.append(sections[i]).append("_dropped=").append(dropped[i][0]).append('\n');
+            refused = true;
+        }
+        if (refused || eventsLost != 0 || (rules != null && rulesLost != 0) ||
                 boot == null || state == null || !"received".equals(eventStatus) || "invalid".equals(ruleStatus)) {
             notice.append(" Some diagnostic sections are incomplete. See summary.txt.");
         }
@@ -315,6 +359,7 @@ public final class K4Report {
                 }
             }
         }
+        text.append(helpers);
         for (String key : KEYS) text.append(key).append('=').append(read(c, key)).append('\n');
         text.append(K4DeviceFacts.summary(c));
         text.append("Values describe export time. SystemUI history is bounded and may have gaps or losses.\n")
@@ -330,9 +375,10 @@ public final class K4Report {
             if (boot != null) writeEntry(zip,"boot.txt",boot);
             if (state != null) writeEntry(zip,"state.txt",state);
             if (radio != null) writeEntry(zip,"radio.txt",radio);
-            if ("received".equals(eventStatus)) writeEntry(zip,"events.txt",events);
-            if ("received".equals(ruleStatus)) writeEntry(zip,"rules.txt",rules);
-            if ("received".equals(previousStatus)) writeEntry(zip,"events_previous.txt",previous);
+            writeEntry(zip,"anr.txt",anr);
+            if ("received".equals(eventStatus)) writeEntry(zip,"events.txt",keptEvents.toString());
+            if ("received".equals(ruleStatus)) writeEntry(zip,"rules.txt",keptRules.toString());
+            if ("received".equals(previousStatus)) writeEntry(zip,"events_previous.txt",keptPrevious.toString());
         }
     }
 

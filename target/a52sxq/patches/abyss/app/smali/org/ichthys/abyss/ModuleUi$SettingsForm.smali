@@ -1020,7 +1020,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_5a
+    if-eqz v3, :cond_64
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1067,50 +1067,60 @@
     :goto_38
     iget-object v5, v3, Lorg/ichthys/abyss/ModuleUi$SettingsForm$Field;->s:Lorg/ichthys/abyss/ModuleSpec$Setting;
 
-    invoke-virtual {v5, v4}, Lorg/ichthys/abyss/ModuleSpec$Setting;->check(Ljava/lang/Object;)Ljava/lang/String;
+    iget-object v6, v3, Lorg/ichthys/abyss/ModuleUi$SettingsForm$Field;->error:Landroid/widget/TextView;
+
+    invoke-virtual {v6}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lorg/ichthys/abyss/ModuleUi;->words(Landroid/content/Context;)Lorg/ichthys/abyss/ModuleSpec$Words;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v4, v6}, Lorg/ichthys/abyss/ModuleSpec$Setting;->check(Ljava/lang/Object;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/lang/String;
 
     move-result-object v4
 
     iget-object v5, v3, Lorg/ichthys/abyss/ModuleUi$SettingsForm$Field;->error:Landroid/widget/TextView;
 
-    if-nez v4, :cond_45
+    if-nez v4, :cond_4f
 
     const-string v6, ""
 
-    goto :goto_46
+    goto :goto_50
 
-    :cond_45
+    :cond_4f
     move-object v6, v4
 
-    :goto_46
+    :goto_50
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     iget-object v3, v3, Lorg/ichthys/abyss/ModuleUi$SettingsForm$Field;->error:Landroid/widget/TextView;
 
     const/4 v5, 0x0
 
-    if-nez v4, :cond_51
+    if-nez v4, :cond_5b
 
     const/16 v6, 0x8
 
-    goto :goto_52
+    goto :goto_5c
 
-    :cond_51
+    :cond_5b
     move v6, v5
 
-    :goto_52
+    :goto_5c
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    if-nez v4, :cond_58
+    if-nez v4, :cond_62
 
     move v5, v1
 
-    :cond_58
+    :cond_62
     and-int/2addr v2, v5
 
     goto :goto_c
 
-    :cond_5a
+    :cond_64
     return v2
 .end method
 

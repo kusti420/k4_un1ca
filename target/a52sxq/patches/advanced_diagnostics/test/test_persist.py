@@ -4,6 +4,7 @@ The restart check runs the real K4Events in two separate JVMs that share one fil
 directory, with no stop in between, exactly like a process death. Set K4_EVENTS_SRC
 to an older K4Events.java to see it fail on the in-memory-only recorder.
 """
+import limits
 import os
 import subprocess
 import sys
@@ -110,6 +111,17 @@ public class PersistTest {
         assert resumed.open("cc",360).isEmpty();
         assert resumed.previous().equals(off+on) && resumed.previousStart()==240;
         assert !Files.exists(root.resolve("boot.next"));
+        // Lines wait for a late open, bounded to one segment of whole lines.
+        K4Persist waiting=new K4Persist(new File(dir,"boot"));
+        waiting.open("dd",480);
+        assert !waiting.ready();
+        for(int i=0;i<30000;i++) waiting.append(line(50000+i,"off_watch","7"));
+        assert !waiting.flush(1,true) && waiting.dirty() && waiting.dropped==1 && waiting.syncs==0;
+        java.lang.reflect.Field kept=K4Persist.class.getDeclaredField("pending"); kept.setAccessible(true);
+        String text=kept.get(waiting).toString();
+        assert text.length()<=K4Persist.SEGMENT && text.length()>K4Persist.SEGMENT-64
+            && text.matches("(?s)[0-9]{5}\\toff_watch.*") && text.endsWith(line(79999,"off_watch","7"));
+        waiting.clear(); assert !waiting.dirty();
         recovered.clear();
         System.out.println("PASS failed segment and boot rotation, restart and recovery");
         System.out.println("PASS persist ring, throttle, truncation, rotation, previous boot, clear");
@@ -166,6 +178,34 @@ public class Restart {
             System.out.println("before restart: "+K4Events.command("snapshot").get("events").replace("\n","|"));
             return;                            // process dies here, no stop
         }
+        if (a[0].equals("late")) {
+            // Storage fails when SystemUI starts and works later: nothing of this boot may be lost.
+            File dir=cur.getParentFile(), saved=new File(dir.getPath()+".saved");
+            assert dir.renameTo(saved) && dir.createNewFile();
+            SystemClock.now=20000;
+            K4Events.init(c);
+            drain();
+            K4Network.Sink s=K4Network.live;
+            SystemClock.now=21000; s.event("wifi","off");
+            SystemClock.now=22000; s.event("screen","off");
+            drain();
+            assert K4Events.command("previous").isEmpty();
+            assert dir.delete() && saved.renameTo(dir);
+            SystemClock.now=23000; s.event("screen","on");
+            SystemClock.now=24000; s.event("screen","off");
+            drain();
+            String disk=java.nio.file.Files.readString(cur.toPath());
+            String events=K4Events.command("snapshot").get("events");
+            System.out.println("late storage: "+disk.replace("\n","|"));
+            for (String line : new String[]{"3000\twifi_network\tdisconnected","21000\twifi\toff","22000\tscreen\toff","24000\tscreen\toff"}) {
+                assert disk.indexOf(line)>=0 && disk.indexOf(line)==disk.lastIndexOf(line) : "disk: "+line;
+                assert events.indexOf(line)>=0 && events.indexOf(line)==events.lastIndexOf(line) : "memory: "+line;
+            }
+            assert events.indexOf("3000\twifi_network")<events.indexOf("20000\trecorder\tbegin")
+                && events.indexOf("20000\trecorder\tbegin")<events.indexOf("21000\twifi") : events;
+            System.out.println("PASS storage that opens late keeps the whole boot");
+            return;
+        }
         SystemClock.now=9000;
         K4Events.init(c);
         drain();
@@ -192,8 +232,8 @@ def compile_stubs(work, events_src):
     restart = Path(work) / 'Restart.java'
     restart.write_text(RESTART)
     src = Path(__file__).resolve().parents[1] / 'src/ui'
-    extra = [src / 'K4Persist.java'] if (src / 'K4Persist.java').exists() else []
-    subprocess.run(['javac', '--release', '11', '-d', work, *paths, restart, events_src,
+    extra = [src / name for name in ('K4Persist.java', 'K4Moments.java') if (src / name).exists()]
+    limits.run(['javac', '--release', '11', '-sourcepath', Path(__file__).resolve().parents[1]/'src/shared', '-implicit:none', '-d', work, *paths, restart, events_src,
                     src / 'K4Baseline.java', *extra], check=True)
 
 
@@ -203,22 +243,22 @@ def run():
     with tempfile.TemporaryDirectory() as work:
         unit = Path(work) / 'PersistTest.java'
         unit.write_text(UNIT)
-        subprocess.run(['javac', '--release', '11', '-d', work, unit,
+        limits.run(['javac', '--release', '11', '-d', work, unit,
                         Path(__file__).with_name('PersistTail.java'), src / 'K4Persist.java'], check=True)
-        subprocess.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.PersistTail',
+        limits.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.PersistTail',
                         Path(work) / 'tail'], check=True)
         ring = Path(work) / 'ring'
-        subprocess.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.PersistTest', ring], check=True)
+        limits.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.PersistTest', ring], check=True)
     with tempfile.TemporaryDirectory() as work:
         compile_stubs(work, events_src)
         files = Path(work) / 'files'
         files.mkdir()
         race = Path(work) / 'race'
         race.mkdir()
-        subprocess.run(['java', '-ea', '-Dk4dir=' + str(race), '-cp', work,
+        limits.run(['java', '-ea', '-Dk4dir=' + str(race), '-cp', work,
                         'com.android.systemui.k4.Restart', 'race'], check=True, timeout=60)
-        for phase in ('before', 'after'):
-            subprocess.run(['java', '-ea', '-Dk4dir=' + str(files), '-cp', work,
+        for phase in ('before', 'after', 'late'):
+            limits.run(['java', '-ea', '-Dk4dir=' + str(files), '-cp', work,
                             'com.android.systemui.k4.Restart', phase], check=True)
 
 

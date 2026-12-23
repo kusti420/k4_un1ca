@@ -24,17 +24,17 @@
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 3
 
-    .line 26
+    .line 28
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/TogglePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 27
+    .line 29
     return-void
 .end method
 
 .method private info()Landroid/content/om/OverlayInfo;
     .registers 5
 
-    .line 31
+    .line 33
     const/4 v0, 0x0
 
     :try_start_1
@@ -48,12 +48,12 @@
 
     check-cast v1, Landroid/content/om/OverlayManager;
 
-    .line 32
+    .line 34
     if-nez v1, :cond_e
 
     return-object v0
 
-    .line 33
+    .line 35
     :cond_e
     const-string v2, "com.android.systemui.theme.oneui6volume"
 
@@ -69,11 +69,11 @@
 
     return-object v0
 
-    .line 34
+    .line 36
     :catch_19
     move-exception v1
 
-    .line 35
+    .line 37
     return-object v0
 .end method
 
@@ -82,33 +82,47 @@
 .method public getAvailabilityStatus()I
     .registers 2
 
-    .line 41
+    .line 43
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a
+
+    const/4 v0, 0x4
+
+    return v0
+
+    .line 44
+    :cond_a
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->info()Landroid/content/om/OverlayInfo;
 
     move-result-object v0
 
-    if-eqz v0, :cond_8
+    if-eqz v0, :cond_12
 
     const/4 v0, 0x0
 
-    goto :goto_9
+    goto :goto_13
 
-    :cond_8
+    :cond_12
     const/4 v0, 0x3
 
-    :goto_9
+    :goto_13
     return v0
 .end method
 
 .method public isChecked()Z
     .registers 3
 
-    .line 46
+    .line 49
     const-class v0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;
 
     monitor-enter v0
 
-    .line 47
+    .line 50
     :try_start_3
     sget-boolean v1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sRunning:Z
 
@@ -120,18 +134,18 @@
 
     return v1
 
-    .line 48
+    .line 51
     :cond_b
     monitor-exit v0
     :try_end_c
     .catchall {:try_start_3 .. :try_end_c} :catchall_1c
 
-    .line 49
+    .line 52
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->info()Landroid/content/om/OverlayInfo;
 
     move-result-object v0
 
-    .line 50
+    .line 53
     if-eqz v0, :cond_1a
 
     invoke-virtual {v0}, Landroid/content/om/OverlayInfo;->isEnabled()Z
@@ -150,7 +164,7 @@
     :goto_1b
     return v0
 
-    .line 48
+    .line 51
     :catchall_1c
     move-exception v1
 
@@ -165,7 +179,7 @@
 .method public run()V
     .registers 6
 
-    .line 71
+    .line 75
     nop
 
     :goto_1
@@ -173,19 +187,19 @@
 
     monitor-enter v0
 
-    .line 72
+    .line 76
     :try_start_4
     sget-boolean v1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sWant:Z
 
-    .line 73
+    .line 77
     sget v2, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sSeq:I
 
-    .line 74
+    .line 78
     monitor-exit v0
     :try_end_9
-    .catchall {:try_start_4 .. :try_end_9} :catchall_36
+    .catchall {:try_start_4 .. :try_end_9} :catchall_3e
 
-    .line 76
+    .line 80
     :try_start_9
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->mContext:Landroid/content/Context;
 
@@ -197,7 +211,15 @@
 
     check-cast v0, Landroid/content/om/OverlayManager;
 
-    .line 77
+    .line 81
+    iget-object v3, p0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->mContext:Landroid/content/Context;
+
+    invoke-static {v3}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_24
+
     const-string v3, "com.android.systemui.theme.oneui6volume"
 
     invoke-static {}, Landroid/os/Process;->myUserHandle()Landroid/os/UserHandle;
@@ -205,118 +227,128 @@
     move-result-object v4
 
     invoke-virtual {v0, v3, v1, v4}, Landroid/content/om/OverlayManager;->setEnabled(Ljava/lang/String;ZLandroid/os/UserHandle;)V
-    :try_end_1c
-    .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_1c} :catch_1d
+    :try_end_24
+    .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_24} :catch_25
 
-    .line 80
-    goto :goto_25
+    .line 84
+    :cond_24
+    goto :goto_2d
 
-    .line 78
-    :catch_1d
+    .line 82
+    :catch_25
     move-exception v0
 
-    .line 79
+    .line 83
     const-string v1, "OneUi6Volume"
 
     const-string v3, "Could not switch the One UI 6 volume overlay"
 
     invoke-static {v1, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 81
-    :goto_25
+    .line 85
+    :goto_2d
     const-class v1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;
 
     monitor-enter v1
 
-    .line 82
-    :try_start_28
+    .line 86
+    :try_start_30
     sget v0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sSeq:I
 
-    if-ne v0, v2, :cond_31
+    if-ne v0, v2, :cond_39
 
-    .line 83
+    .line 87
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sRunning:Z
 
-    .line 84
+    .line 88
     monitor-exit v1
 
     return-void
 
-    .line 86
-    :cond_31
+    .line 90
+    :cond_39
     monitor-exit v1
 
-    .line 87
+    .line 91
     goto :goto_1
 
-    .line 86
-    :catchall_33
+    .line 90
+    :catchall_3b
     move-exception v0
 
     monitor-exit v1
-    :try_end_35
-    .catchall {:try_start_28 .. :try_end_35} :catchall_33
+    :try_end_3d
+    .catchall {:try_start_30 .. :try_end_3d} :catchall_3b
 
     throw v0
 
-    .line 74
-    :catchall_36
+    .line 78
+    :catchall_3e
     move-exception v1
 
-    :try_start_37
+    :try_start_3f
     monitor-exit v0
-    :try_end_38
-    .catchall {:try_start_37 .. :try_end_38} :catchall_36
+    :try_end_40
+    .catchall {:try_start_3f .. :try_end_40} :catchall_3e
 
     throw v1
 .end method
 
 .method public setChecked(Z)Z
-    .registers 4
+    .registers 5
 
-    .line 56
+    .line 58
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_a
+
+    return v1
+
+    .line 60
+    :cond_a
     const-class v0, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;
 
     monitor-enter v0
 
-    .line 57
-    :try_start_3
+    .line 61
+    :try_start_d
     sput-boolean p1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sWant:Z
 
-    .line 58
+    .line 62
     sget p1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sSeq:I
 
-    const/4 v1, 0x1
+    const/4 v2, 0x1
 
-    add-int/2addr p1, v1
+    add-int/2addr p1, v2
 
     sput p1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sSeq:I
 
-    .line 59
+    .line 63
     sget-boolean p1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sRunning:Z
 
-    if-nez p1, :cond_11
+    if-nez p1, :cond_1a
 
-    move p1, v1
+    move v1, v2
 
-    goto :goto_12
+    .line 64
+    :cond_1a
+    sput-boolean v2, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sRunning:Z
 
-    :cond_11
-    const/4 p1, 0x0
-
-    .line 60
-    :goto_12
-    sput-boolean v1, Lcom/samsung/android/settings/extended/ui/OneUi6VolumeController;->sRunning:Z
-
-    .line 61
+    .line 65
     monitor-exit v0
-    :try_end_15
-    .catchall {:try_start_3 .. :try_end_15} :catchall_22
+    :try_end_1d
+    .catchall {:try_start_d .. :try_end_1d} :catchall_2a
 
-    .line 62
-    if-eqz p1, :cond_21
+    .line 66
+    if-eqz v1, :cond_29
 
     new-instance p1, Ljava/lang/Thread;
 
@@ -326,18 +358,18 @@
 
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
-    .line 63
-    :cond_21
-    return v1
+    .line 67
+    :cond_29
+    return v2
 
-    .line 61
-    :catchall_22
+    .line 65
+    :catchall_2a
     move-exception p1
 
-    :try_start_23
+    :try_start_2b
     monitor-exit v0
-    :try_end_24
-    .catchall {:try_start_23 .. :try_end_24} :catchall_22
+    :try_end_2c
+    .catchall {:try_start_2b .. :try_end_2c} :catchall_2a
 
     throw p1
 .end method

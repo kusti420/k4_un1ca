@@ -14,7 +14,7 @@
     <string name="state_battery_hours">%1$d %% · environ %2$s h de musique</string>
     <string name="state_battery_unknown">Inconnu</string>
     <string name="enter_more">Ce qui s\'arrête et ce qui continue ›</string>
-    <string name="enter_note">Appels, SMS et alarmes attendent votre retour. Pour revenir : Back to Android dans le menu latéral, ou maintenez la touche Marche/Arrêt 10 secondes.</string>
+    <string name="enter_note">Dans Abyss, appels et SMS n’arrivent pas et les alarmes ne sonnent pas. Pour revenir : Back to Android dans le menu latéral, ou maintenez la touche Marche/Arrêt 10 secondes.</string>
     <string name="sec_quick">Raccourcis</string>
     <string name="sec_apps_list">Applis dans Abyss</string>
     <string name="sec_system">Système</string>

@@ -15,7 +15,7 @@
     <string name="state_battery_hours">%1$d %% · 音楽再生は約%2$s時間</string>
     <string name="state_battery_unknown">不明</string>
     <string name="enter_more">停止する機能と引き続き使える機能 ›</string>
-    <string name="enter_note">Androidに戻るまで通話、SMS、アラームは保留されます。戻るにはサイドメニューの「Back to Android」を選ぶか、電源キーを10秒間長押ししてください。</string>
+    <string name="enter_note">Abyss では通話と SMS は届かず、アラームも鳴りません。戻るにはサイドメニューの「Back to Android」を選ぶか、電源キーを10秒間長押ししてください。</string>
 
     <string name="sec_quick">クイック設定</string>
     <string name="sec_apps_list">Abyssのアプリ</string>

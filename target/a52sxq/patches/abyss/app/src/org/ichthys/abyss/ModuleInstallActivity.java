@@ -233,7 +233,7 @@ public final class ModuleInstallActivity extends Activity {
         mPerms.removeAllViews();
         Map<String, Object> vals = mForm == null ? new LinkedHashMap<>() : mForm.values();
         boolean first = true;
-        for (ModuleSpec.Permission p : mSpec.permissions(vals)) {
+        for (ModuleSpec.Permission p : mSpec.permissions(vals, ModuleUi.words(this))) {
             ModuleUi.body(mPerms, "· " + p.words).setPadding(0, first ? 0 : ModuleUi.dp(this,
                     4), 0, 0);
             first = false;

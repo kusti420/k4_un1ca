@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/k4/K4Watch$Read;
+.implements Landroid/media/AudioManager$OnModeChangedListener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final get()Ljava/lang/String;
-    .registers 2
+.method public final onModeChanged(I)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda13;->f$0:Lcom/android/systemui/k4/K4Watch$Session;
 
-    invoke-virtual {v0}, Lcom/android/systemui/k4/K4Watch$Session;->lambda$settings$0$com-android-systemui-k4-K4Watch$Session()Ljava/lang/String;
+    invoke-virtual {v0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->lambda$listen$0$com-android-systemui-k4-K4Watch$Session(I)V
 
-    move-result-object v0
-
-    return-object v0
+    return-void
 .end method

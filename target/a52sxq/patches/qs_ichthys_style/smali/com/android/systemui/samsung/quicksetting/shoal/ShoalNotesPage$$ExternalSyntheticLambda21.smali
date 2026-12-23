@@ -3,46 +3,42 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-.field public final synthetic f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
-
-.field public final synthetic f$2:I
+.field public final synthetic f$1:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;I)V
-    .registers 4
+.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Z)V
+    .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
-
-    iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$2:I
+    iput-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$1:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
-    .registers 5
+.method public final get()I
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+    iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$1:Z
 
-    iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda21;->f$2:I
+    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$actionsRow$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage(Z)I
 
-    invoke-virtual {v0, v1, v2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$actionsRow$1$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;ILandroid/view/View;)V
+    move-result v0
 
-    return-void
+    return v0
 .end method

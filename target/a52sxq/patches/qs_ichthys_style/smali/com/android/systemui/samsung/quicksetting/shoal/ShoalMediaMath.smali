@@ -68,9 +68,11 @@
     .line 78
     cmp-long v0, v2, v0
 
-    if-lez v0, :cond_31
+    if-lez v0, :cond_33
 
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v0
 
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -94,11 +96,13 @@
 
     move-result-object p0
 
-    goto :goto_45
+    goto :goto_49
 
     .line 79
-    :cond_31
-    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    :cond_33
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v0
 
     invoke-static {v6, v7}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -119,7 +123,7 @@
     move-result-object p0
 
     .line 78
-    :goto_45
+    :goto_49
     return-object p0
 .end method
 

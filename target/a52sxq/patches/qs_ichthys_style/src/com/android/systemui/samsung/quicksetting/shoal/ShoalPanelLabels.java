@@ -70,6 +70,8 @@ final class ShoalPanelLabels {
                 return choose(english, "✓  Bitti", "✓  完了", "✓  تم", "✓  Fertig", "✓  Hecho", "✓  Готово", "✓  Terminé");
             case "Could not save. Try again.":
                 return choose(english, "Kaydedilemedi. Tekrar deneyin.", "保存できませんでした。もう一度お試しください。", "تعذر الحفظ. حاول مجددًا.", "Speichern fehlgeschlagen. Erneut versuchen.", "No se pudo guardar. Inténtalo otra vez.", "Не удалось сохранить. Повторите попытку.", "Échec de l’enregistrement. Réessayez.");
+            case "Finish this note first":
+                return choose(english, "Önce bu notu bitirin", "先にこのメモを完了してください", "أكمل هذه الملاحظة أولًا", "Zuerst diese Notiz abschließen", "Primero termina esta nota", "Сначала завершите эту заметку", "Terminez d’abord cette note");
             case "No color":
                 return choose(english, "Renksiz", "色なし", "بدون لون", "Keine Farbe", "Sin color", "Без цвета", "Sans couleur");
             case "Removed “%1$s”":

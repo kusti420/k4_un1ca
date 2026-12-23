@@ -13,6 +13,8 @@ cp -a "$(dirname "$0")/../res/." "$MODPATH/res/"
 printf '<config>\n</config>\n' > "$etc/sysconfig/allowed-system-preload-apps.xml"
 printf '(type %s)\n' platform_app platform_app_36 priv_app ota_package_file cache_recovery_file cache_file \
     > "$etc/selinux/plat_sepolicy.cil"
+printf '%s type=app_data_file levelFrom=user\n' "user=_app minTargetSdkVersion=37 seinfo=platform domain=platform_app" \
+    "user=_app seinfo=platform domain=platform_app_36" > "$etc/selinux/plat_seapp_contexts"
 ABORT() { echo "$*" >&2; exit 1; }
 GET_PROP() { echo 36; }
 DECODE_APK() { :; }
@@ -21,6 +23,9 @@ EVAL() { eval "$1"; }
 SET_METADATA() { echo "$*" >> "$tmp/metadata"; }
 
 source "$(dirname "$0")/../customize.sh"
+! grep -qE '^\(allow (priv_app|platform_app) ' "$etc/selinux/plat_sepolicy.cil" ||
+    ABORT "rules for a domain the updater never runs in"
+[ "$(grep -c '^(allow platform_app_36 ' "$etc/selinux/plat_sepolicy.cil")" = 5 ] || ABORT "updater rules missing"
 python3 - "$tmp" <<'PY'
 from pathlib import Path
 import copy
@@ -74,7 +79,7 @@ def compare(doc, expected):
     if diff:
         raise ValueError("missing, extra or incompatible: " + str(sorted(diff)))
 
-for file, count in (("strings.xml", 57), ("alerts.xml", 12)):
+for file, count in (("strings.xml", 57), ("alerts.xml", 21)):
     base = ET.parse(res / "values" / file)
     expected = catalog(base)
     assert len(expected) == count, file

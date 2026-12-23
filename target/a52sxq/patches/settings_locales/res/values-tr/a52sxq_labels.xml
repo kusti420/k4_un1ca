@@ -12,7 +12,7 @@
     <string name="sec_ext_oneui6_volume_title">One UI ses kaydırıcısı (IchthysOS)</string>
     <string name="sec_ext_oneui6_volume_summary">Geçerli ses düzeyini yuvarlak uçlu ince bir çubukta sayıyla gösterir.</string>
     <string name="sec_ext_shoal_qs_title">IchthysOS hızlı paneli (deneysel)</string>
-    <string name="sec_ext_shoal_qs_summary">Hızlı ayar düğmelerini IchthysOS düzeninde gösterir. Açıkken Good Lock QuickStar düğme ızgarası ve simgeleri ile One UI hızlı panel düzeni ayarları uygulanmaz. Bu ayar değiştiğinde durum çubuğu yeniden başlar.</string>
+    <string name="sec_ext_shoal_qs_summary">Hızlı ayar düğmelerini IchthysOS düzeninde gösterir. QuickStar düğme ızgarası ve simgeleri ile One UI hızlı panel düzeni ayarları uygulanmaz. Değiştirince durum çubuğu yeniden başlar.</string>
     <string name="sec_ext_shoal_accent_title">Vurgu rengi</string>
     <string name="sec_ext_shoal_accent_summary">Etkin düğmeler, noktalar, saatin saniyeleri ve kaydırıcılar IchthysOS sistemindeki gibi tema renginde gösterilir.</string>
     <string name="sec_ext_shoal_clock_title">Daraltılmış panelde saat</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">Yan çubuk arka plan rengi</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">Yan çubuk metin rengi</string>
     <string name="sec_ext_slim_recents_tips_title">İpuçları</string>
-    <string name="sec_ext_slim_recents_tips_summary">Önceki uygulamaya geçmek için Son uygulamalar düğmesine tekrar basın. Uygulama bilgileri, bölünmüş ekran ve zorla durdurma için kartı, favorilere eklemek için simgesini basılı tutun. Tüm uygulamaları kapatmak için listede iki parmağınızı birbirine yaklaştırın. Güvenlik ayarlarında Pencereleri sabitle açıksa geçerli uygulamayı raptiye simgesiyle sabitleyebilirsiniz.</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Önceki uygulama</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Önceki uygulamaya geçmek için Son uygulamalar düğmesine tekrar basın.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kart seçenekleri</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Uygulama bilgileri, bölünmüş ekran ve zorla durdurma için kartı, favorilere eklemek için ise simgesini basılı tutun.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Tümünü kapat</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Tüm uygulamaları kapatmak için listede iki parmağınızı birbirine yaklaştırın.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Uygulama sabitleme</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Güvenlik ayarlarında Pencereleri sabitle açıksa geçerli uygulamayı kartındaki raptiye simgesiyle sabitleyebilirsiniz.</string>
     <string name="sec_ext_gpu_driver_add_checking">Sürücü kontrol ediliyor…</string>
     <string name="sec_ext_kernel_list_title">Çekirdek</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (/vendor içinde)</string>
     <string name="sec_ext_gpu_driver_label_module">%1$s modülünün sürücüsü</string>
     <string name="sec_ext_gpu_driver_label_added">Eklenen sürücü</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (eklendi: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (%2$s modülü)</string>
     <string name="sec_ext_gpu_driver_missing_title">GPU sürücüsü kullanılamıyor</string>
     <string name="sec_ext_gpu_driver_missing_summary">%1$s eksik veya hasarlı olduğu için %2$s kullanılıyor.</string>
     <string name="sec_ext_gpu_driver_rejected_title">GPU sürücüsü yüklenmedi</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">%1$s çekirdeğine geçilsin mi?</string>
     <string name="sec_ext_kernel_reinstall_title">%1$s yeniden yüklensin mi?</string>
     <string name="sec_ext_kernel_msg_experimental">Deneysel çekirdek. Telefon açılmayabilir veya bazı özellikler çalışmayabilir.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, eski çekirdek, bu ROM ile derlendi. Root dahildir (SUSFS root gizleme ile ReSukiSU). Bazı yeni Google Play sistem güncellemeleri bununla çalışmaz.</string>
+    <string name="sec_ext_kernel_notes_6_12">Root (ReSukiSU) modül olarak yüklenen Linux 6.12, SUSFS root gizleme yok. Bazı telefonlarda rastgele yeniden başlatmalar bildirildi; çözüm henüz doğrulanmadı.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, bu ROM’un varsayılan olarak yüklediği çekirdek. Root (ReSukiSU) ve SUSFS root gizleme yerleşiktir. Bazı telefonlarda rastgele yeniden başlatmalar bildirildi; çözüm henüz doğrulanmadı.</string>
     <string name="sec_ext_kernel_msg_how">Telefon TWRP ile yeniden başlatılır, çekirdek yüklenir ve telefon kendiliğinden yeniden başlar. Bu yaklaşık bir dakika sürer. Bu sırada telefona dokunmayın.</string>
     <string name="sec_ext_kernel_msg_default">Bu ROM sürümünün çekirdeği (boot, vendor_boot ve dtbo) ROM tarafından yüklendiği şekliyle geri yazılır.</string>
     <string name="sec_ext_kernel_msg_rollback">Telefon açılmazsa TWRP ekranını açın (telefonu kapatın ve USB kablosu bağlıyken Ses açma ve Güç tuşlarını basılı tutun). Install seçeneğine dokunup %1$s paketini yükleyin. Başka bir çekirdek seçiliyken paket orada kalır.</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">%1$s içinde yeterli alan yok (%2$d MB boş, %3$d MB gerekli). Hiçbir değişiklik yapılmadı.</string>
     <string name="sec_ext_kernel_msg_lock">Telefonunuzda ekran kilidi var. Kurtarma ortamı çekirdeği yüklemeden önce PIN, desen veya parola isteyebilir. Devam etmek için orada girin.</string>
     <string name="sec_ext_kernel_err_io">Yükleme dosyaları hazırlanamadı. Hiçbir değişiklik yapılmadı.</string>
+    <string name="sec_ext_kernel_err_queued">Başka bir recovery işlemi zaten bekliyor. İşlemin çalışması için telefonu recovery modunda yeniden başlatın, ardından tekrar deneyin. İşlemi siz başlatmadıysanız önce verilerinizi yedekleyin, çünkü verileri silebilir.</string>
     <string name="sec_ext_kernel_err_reboot">Telefon TWRP ile yeniden başlatılamadı. Hiçbir değişiklik yapılmadı.</string>
     <string name="sec_ext_kernel_warn_tethering">Bu ROM, %1$s üzerinde Tethering %2$s sürümüyle test edilmedi. %1$s üzerinde hotspot ve USB tethering çalışmayabilir. Diğer her şey etkilenmez; istediğin zaman Ayarlar &gt; Kernel bölümünden geri dönebilirsin.</string>
     <string name="sec_ext_kernel_switch_anyway">Yine de değiştir</string>
     <string name="sec_ext_kernel_err_tethering">Bu ROM, %1$s çekirdeğinin %2$s Tethering sürümünü desteklediğini doğrulayamıyor. Geçerli çekirdeğinizi (%3$s) koruyun. %1$s çekirdeğini TWRP ile elle yüklemek bu denetimi atlar ve telefonun sürekli yeniden başlamasına neden olabilir. Uyumlu bir ROM sürümünü bekleyin.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s, bir Google Play sistem güncellemesiyle yüklenen %2$s Tethering sürümünü çalıştıramıyor: telefon açılmazdı. Geçerli çekirdeğiniz (%3$s) korunuyor.</string>
     <string name="sec_ext_kernel_done_title">Çekirdek yüklendi</string>
     <string name="sec_ext_kernel_done_summary">%1$s çalışıyor (Linux %2$s).</string>
     <string name="sec_ext_kernel_failed_title">Çekirdek değişikliği tamamlanamadı</string>

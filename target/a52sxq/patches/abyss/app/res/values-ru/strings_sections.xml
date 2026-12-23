@@ -15,7 +15,7 @@
     <string name="state_battery_hours">%1$d %% · около %2$s ч музыки</string>
     <string name="state_battery_unknown">Неизвестно</string>
     <string name="enter_more">Что остановится и что продолжит работать ›</string>
-    <string name="enter_note">Вызовы, SMS и будильники будут отложены до вашего возвращения. Чтобы вернуться, выберите «Back to Android» в боковом меню или удерживайте кнопку питания 10 секунд.</string>
+    <string name="enter_note">В Abyss вызовы и SMS не поступают на телефон, а будильники не звонят. Чтобы вернуться, выберите «Back to Android» в боковом меню или удерживайте кнопку питания 10 секунд.</string>
 
     <string name="sec_quick">Быстрые настройки</string>
     <string name="sec_apps_list">Приложения в Abyss</string>

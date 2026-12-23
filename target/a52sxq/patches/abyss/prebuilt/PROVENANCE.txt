@@ -76,3 +76,14 @@ Recipe: ~/agents/abyss-usb238-scratch/recipe (copy of hub/review/234/abyss/nativ
 rom_commit daa4fd63 and the runtime APEX pin changed). It first rebuilt 78d7157 to the shipped ba33a178... exactly.
 ABYSS_REPO=~/agents/worktrees/abyss-usb238 RUN_TESTS=1 bash build.sh 3f2198a NEW_PREFIX, then again with
 RUN_TESTS= ; both outputs identical. Rust 1.95.0, NDK 27.2.12479018 API 35, locked offline.
+
+Music cache fix (abyssd only), on ROM branch fix/mem239-abyss-rom.
+Native fix/mem239-abyss@e335a7e8ea1b5b70a3dce4f4ff01ded4b5361b6d, two commits on 3f2198a.
+Daemon SHA-256 00d62513aabe36a7916083e7e7fdad516f67e4c7b6e73cdd83883cabb2efa038.
+Same recipe (copy in ~/agents/scratch-disk/mem239/abyss/recipe). It first rebuilt 3f2198a to the shipped 65bf403f...
+exactly, then e335a7e twice with identical output. 332 daemon tests pass under qemu.
+
+2026-12-23 build for 9.3.241, supersedes only system_ext/bin/abyssd above.
+Native source fix/abyss-start-queue at 9be3b10b803d881d7af1f4977bac4ed6c72fd513.
+Shows the saved library before the music storage is read, keeps the index and the tag cache while the storage is
+absent and over a reboot, skips missing tracks. Two builds gave the same file; 348 of 348 arm64 host tests pass.

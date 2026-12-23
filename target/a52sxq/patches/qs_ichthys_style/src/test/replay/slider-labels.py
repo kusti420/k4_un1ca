@@ -39,7 +39,9 @@ class Probe {
     Context getContext() { return new Context(); }
     CharSequence label, title, autoLabel, speech;
     Locale labelLocale;
-    int nightUpdates;
+    int nightUpdates, stateUpdates, pillUpdates, lastLabelPercent;
+    void updateState() { stateUpdates++; }
+    void updatePills() { pillUpdates++; }
     void setContentDescription(CharSequence text) { speech = text; }
     void applyNight() { nightUpdates++; }
     String string(Context c, String key, String fallback) {
@@ -52,8 +54,12 @@ class Probe {
         int changes = 0;
         for (String tag : "en-US tr-TR ja-JP ar-EG de-AT es-MX ru-RU fr-FR it-IT en-GB".split(" ")) {
             Locale.setDefault(Locale.forLanguageTag(tag));
+            instance.lastLabelPercent = 62;
             instance.refreshLabels();
             instance.refreshLabels();
+            // a language change also rewrites the percent: the spoken state, the floor pill and the drawn value
+            if (instance.stateUpdates != changes || instance.pillUpdates != changes
+                    || instance.lastLabelPercent != (changes == 0 ? 62 : -1)) throw new AssertionError("percent " + tag);
             if (!instance.speech.equals("stock-" + Locale.getDefault())
                     || !instance.title.equals(ShoalBrightnessLabels.text("Brightness"))
                     || !instance.autoLabel.equals(ShoalBrightnessLabels.text("Adaptive brightness"))

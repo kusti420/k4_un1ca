@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 703
+    .line 709
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -59,7 +59,7 @@
 .method static synthetic lambda$finished$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;I)V
     .registers 5
 
-    .line 729
+    .line 735
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->isAttachedToWindow()Z
 
     move-result v0
@@ -72,7 +72,7 @@
 
     if-eqz p1, :cond_1d
 
-    .line 730
+    .line 736
     const-string p1, "reduce_bright_colors_level"
 
     invoke-static {p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalSteps;->dimLevel(I)I
@@ -89,7 +89,7 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setValue(I)V
 
-    .line 732
+    .line 738
     :cond_1d
     return-void
 .end method
@@ -99,7 +99,7 @@
 .method public changed(I)V
     .registers 5
 
-    .line 714
+    .line 720
     const-string v0, "ShoalQs"
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -112,7 +112,7 @@
 
     return-void
 
-    .line 716
+    .line 722
     :cond_b
     :try_start_b
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$cr:Landroid/content/ContentResolver;
@@ -129,27 +129,27 @@
 
     if-nez p1, :cond_1e
 
-    .line 717
+    .line 723
     const-string p1, "extra dim level rejected"
 
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_1e
     .catchall {:try_start_b .. :try_end_1e} :catchall_1f
 
-    .line 721
+    .line 727
     :cond_1e
     goto :goto_25
 
-    .line 719
+    .line 725
     :catchall_1f
     move-exception p1
 
-    .line 720
+    .line 726
     const-string v1, "extra dim level"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 722
+    .line 728
     :goto_25
     return-void
 .end method
@@ -157,10 +157,10 @@
 .method public finished(I)V
     .registers 7
 
-    .line 727
+    .line 733
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->initial:I
 
-    .line 728
+    .line 734
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
@@ -175,14 +175,14 @@
 
     invoke-virtual {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->post(Ljava/lang/Runnable;)Z
 
-    .line 733
+    .line 739
     return-void
 .end method
 
 .method public started()V
     .registers 4
 
-    .line 708
+    .line 714
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value()I
@@ -191,7 +191,7 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->initial:I
 
-    .line 709
+    .line 715
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
@@ -218,7 +218,7 @@
 
     invoke-static {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->click(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
 
-    .line 710
+    .line 716
     :cond_22
     return-void
 .end method

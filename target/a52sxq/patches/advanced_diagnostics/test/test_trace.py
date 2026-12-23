@@ -3,6 +3,7 @@
 python3 -B test/test_trace.py [--root path/to/advanced_diagnostics]
 The fakes simulate view geometry and handler dispatch, not Android rendering or Binder IPC.
 """
+import limits
 import argparse
 from pathlib import Path
 import subprocess
@@ -680,12 +681,12 @@ class Recorder(unittest.TestCase):
             path.write_text(f'package {package};\n{body}')
         (cls.work / 'Driver.java').write_text(HARNESS)
         src = ROOT / 'src'
-        subprocess.run(['javac', '--release', '11', '-nowarn', '-d', cls.work, *cls.work.rglob('*.java'),
+        limits.run(['javac', '--release', '11', '-nowarn', '-d', cls.work, *cls.work.rglob('*.java'),
                         *sorted((src / 'stubs').glob('StatusIcon*.java')), *(src / 'ui' / f'{name}.java' for name in ('Geometry','History','K4Trace','K4Diagnostics'))],
                        check=True, timeout=30)
 
     def exercise(self, name):
-        subprocess.run(['java', '-cp', self.work, 'com.android.systemui.k4.Driver', name],
+        limits.run(['java', '-cp', self.work, 'com.android.systemui.k4.Driver', name],
                        check=True, timeout=20)
 
     def test_clock_pair(self):

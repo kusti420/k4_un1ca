@@ -7,3 +7,4 @@ trap 'rm -rf "$TMP"' EXIT
 javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../src/com/samsung/android/server/util/SecManagerPathRule.java" $(find "$HERE/com" -name '*.java')
 java -cp "$TMP" com.samsung.android.server.util.SecManagerPathRuleTest
 python3 "$HERE/defaults.py"
+python3 -B "$HERE/users.py"

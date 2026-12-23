@@ -75,6 +75,7 @@
         android:allowBackup="false"
         android:icon="@drawable/ic_abyss"
         android:label="@string/app_name"
+        android:supportsRtl="true"
         android:theme="@style/AbyssTheme">
 
         <!-- Device Care runs under the same UID. Keep session details private. -->

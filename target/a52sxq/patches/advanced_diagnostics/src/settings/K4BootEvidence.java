@@ -68,9 +68,17 @@ final class K4BootEvidence {
                 ? v.replace(' ', ',') : "invalid";
     }
 
+    /** persist.sys.bootreset_history: "seconds:REASON" per boot, newest first. */
+    static String resetHistory(String v) {
+        if (v == null || v.isEmpty()) return "unknown";
+        return v.length() <= 91 && v.matches("[0-9]{1,10}:[A-Za-z_-]+(,[0-9]{1,10}:[A-Za-z_-]+){0,9}") ? v : "unreadable";
+    }
+
     /** sys.k4.reset_cause, the bootloader's summary of the last abnormal reset. */
     static String cause(String v) {
-        if (v == null || !v.matches("rwc=[0-9]{1,10} new=[01] [A-Za-z0-9_=|:./ -]{1,91}")) return "unknown";
+        // "unreadable" is a cause that was there and failed the filter: not the same as none.
+        if (v == null || v.isEmpty() || "unavailable".equals(v)) return "unknown";
+        if (!v.matches("rwc=[0-9]{1,10} new=[01] [A-Za-z0-9_=|:.() /-]{1,91}")) return "unreadable";
         // The text is the bootloader's: withhold anything shaped like a number someone owns or an address.
         int summary = v.indexOf(' ', v.indexOf(" new=") + 1) + 1;
         if (PERSONAL.matcher(v.substring(summary)).find())

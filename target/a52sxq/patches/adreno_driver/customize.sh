@@ -29,7 +29,8 @@ SKIPUNZIP=1
 # persist.sys.gpudrv.failed records the driver and the trial is set to "failed". sys.gpudrv.active reports what this
 # boot actually uses. Escapes that need no root: persist.sys.safemode=1 (Android safe mode) runs the stock driver for
 # that boot; `setprop persist.sys.gpudrv.reset 1` (settable from adb shell) resets to the stock driver next boot.
-# One exception: a confirmed user restart of a first trial may retry it once, with the full settle window.
+# One exception: a first trial ended by an orderly restart, power off or restart to recovery that the user asked for is
+# tried once more, with the full settle window.
 # History: V@0849 was the default from 9.1.25 (2026-10-09) to 9.3.63; the stock V@0530 from 9.3.64 (2026-10-21, at
 # the testers' request) to 9.3.105; V@0849 again since 9.3.106 (owner decision after the 2026-10-20 benchmarks and the
 # 2026-11-04 battery review: +5 % GL / +8 % Vulkan graphics, -8 % light-load scroll power, same clocks and heat).
@@ -189,7 +190,16 @@ GPU_RC_TEXT="$(
     echo "    mkdir /data/gpudrv 0751 root system"
     echo "    mkdir /data/gpudrv/store 0755 root root"
     echo "    mkdir /data/gpudrv/incoming 0770 system system"
-    echo "    exec u:r:gpudrv:s0 root system -- /system/bin/timeout 180 /system/bin/sh /system/bin/gpudrv boot $GPU_STOCK"
+    # The properties gpudrv boot reads, expanded by init (no getprop fork each). Every default is non-empty: init
+    # does not run a command with an empty one. __unset__ = gpudrv's UNSET.
+    boot_args=""
+    for p in ro.boot.a52sxq.rootfree ro.gpudrv.default ro.gpudrv.drivers persist.sys.safemode sys.gpudrv.scan \
+        sys.gpudrv.why persist.sys.gpudrv.driver persist.sys.gpudrv.trial persist.sys.gpudrv.clean_restart \
+        persist.sys.gpudrv.failed persist.sys.gpudrv.prev persist.sys.gpudrv.reset persist.sys.gpudrv.deferred \
+        persist.sys.gpudrv.vendor_seen; do
+        boot_args="$boot_args $p=\${$p:-__unset__}"
+    done
+    echo "    exec u:r:gpudrv:s0 root system -- /system/bin/timeout 180 /system/bin/sh /system/bin/gpudrv boot $GPU_STOCK$boot_args"
     echo
     echo "# A newly selected user driver is on trial: the trial becomes ok only once the device has run 150 s past"
     echo "# boot_completed with no system_server restart (gpudrv settle). A reboot or a system_server crash"
@@ -207,7 +217,17 @@ GPU_RC_TEXT="$(
     echo
     # ShutdownThread publishes "1" + the reboot reason. Match the shutdown
     # event itself as well, so a request that never reaches init is insufficient.
+    # 1userrequested = restart, 0userrequested = power off, 1recovery(-update) = recovery, how a ROM update starts.
     echo "on shutdown && property:ro.gpudrv.rootfree=0 && property:sys.shutdown.requested=1userrequested && property:sys.system_server.start_count=1 && property:sys.boot_completed=1 && property:persist.sys.gpudrv.trial=testing && property:sys.gpudrv.can_retry=1"
+    echo '    setprop persist.sys.gpudrv.clean_restart ${sys.gpudrv.active}'
+    echo
+    echo "on shutdown && property:ro.gpudrv.rootfree=0 && property:sys.shutdown.requested=0userrequested && property:sys.system_server.start_count=1 && property:sys.boot_completed=1 && property:persist.sys.gpudrv.trial=testing && property:sys.gpudrv.can_retry=1"
+    echo '    setprop persist.sys.gpudrv.clean_restart ${sys.gpudrv.active}'
+    echo
+    echo "on shutdown && property:ro.gpudrv.rootfree=0 && property:sys.shutdown.requested=1recovery && property:sys.system_server.start_count=1 && property:sys.boot_completed=1 && property:persist.sys.gpudrv.trial=testing && property:sys.gpudrv.can_retry=1"
+    echo '    setprop persist.sys.gpudrv.clean_restart ${sys.gpudrv.active}'
+    echo
+    echo "on shutdown && property:ro.gpudrv.rootfree=0 && property:sys.shutdown.requested=1recovery-update && property:sys.system_server.start_count=1 && property:sys.boot_completed=1 && property:persist.sys.gpudrv.trial=testing && property:sys.gpudrv.can_retry=1"
     echo '    setprop persist.sys.gpudrv.clean_restart ${sys.gpudrv.active}'
     echo
     echo "# One-time cleanup: gpudrv boot moved the stored drivers out of the data directory of builds up to 9.3.119 and"

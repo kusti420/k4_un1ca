@@ -2164,9 +2164,22 @@ fi
 # SEC_PRODUCT_FEATURE_WLAN_SUPPORT_MOBILEAP_POWER_SAVEMODE
 if $SOURCE_WLAN_SUPPORT_MOBILEAP_POWER_SAVEMODE; then
     if ! $TARGET_WLAN_SUPPORT_MOBILEAP_POWER_SAVEMODE && [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "37" ]; then
-        # TODO One UI 9 port; hotspot power save stays enabled meanwhile
-        LOGW "Deferred: MOBILEAP_POWER_SAVEMODE removal on One UI 9"
-        echo "/system/system/framework/semwifi-service.jar wifi/power_savemode (deferred)" >> "$OUT_DIR/skipped_patches.txt"
+        # The API 37 jar does not take the donor patch below. Close its two gates instead: without them
+        # SemWifiApPowerSaveImpl never registers, so no power save state runs with the screen off.
+        # Feature 3 is power save; 1 and 2 stay as the source has them.
+        SMALI_PATCH "system" "system/framework/semwifi-service.jar" \
+            "smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali" "replace" \
+            "supportThisSoftApFeature(I)Z" \
+            "if-eq p1, v1, :cond_0" \
+            "nop"
+        SMALI_PATCH "system" "system/framework/semwifi-service.jar" \
+            "smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali" "return" \
+            "supportSoftApPowerSave()Z" \
+            "false"
+        SMALI_PATCH "system" "system/framework/semwifi-service.jar" \
+            "smali/com/samsung/android/server/wifi/ap/SemSoftApConfiguration.smali" "replaceall" \
+            "SPF_POWER_SAVEMODE=true" \
+            "SPF_POWER_SAVEMODE=false"
     elif ! $TARGET_WLAN_SUPPORT_MOBILEAP_POWER_SAVEMODE; then
         APPLY_PATCH "system" "system/framework/semwifi-service.jar" \
             "$MODPATH/wifi/power_savemode/semwifi-service.jar/0001-Disable-MOBILEAP_POWER_SAVEMODE-support.patch"

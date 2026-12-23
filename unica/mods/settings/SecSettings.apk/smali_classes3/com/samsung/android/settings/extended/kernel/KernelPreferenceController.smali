@@ -35,7 +35,7 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 38
+    .line 40
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
@@ -48,7 +48,7 @@
 .method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .registers 3
 
-    .line 99
+    .line 122
     invoke-direct {p0, p1, p2}, Lcom/android/settings/core/BasePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     return-void
@@ -57,14 +57,14 @@
 .method static label(Lcom/samsung/android/settings/extended/kernel/KernelModel;Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 207
+    .line 230
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->entry(Ljava/lang/String;)Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object p0
 
     if-eqz p0, :cond_9
 
-    .line 208
+    .line 231
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->label:Ljava/lang/String;
 
     return-object p0
@@ -76,7 +76,7 @@
 .method static synthetic lambda$refresh$0(Lcom/samsung/android/settings/extended/kernel/KernelModel;)V
     .registers 8
 
-    .line 192
+    .line 215
     const-string v0, "KernelSelector"
 
     .line 0
@@ -84,7 +84,7 @@
 
     const/4 v2, 0x0
 
-    .line 192
+    .line 215
     :try_start_5
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
 
@@ -122,12 +122,12 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 193
+    .line 216
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->keepStatus()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 194
+    .line 217
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -136,13 +136,13 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 195
+    .line 218
     :cond_3d
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->housekeeping()Ljava/util/List;
 
     move-result-object p0
 
-    .line 196
+    .line 219
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -167,7 +167,7 @@
 
     goto :goto_45
 
-    .line 200
+    .line 223
     :cond_55
     sget-object p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->sHousekeeping:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -183,7 +183,7 @@
     :catch_5d
     move-exception p0
 
-    .line 198
+    .line 221
     :try_start_5e
     const-string v1, "housekeeping"
 
@@ -191,7 +191,7 @@
     :try_end_63
     .catchall {:try_start_5e .. :try_end_63} :catchall_5b
 
-    .line 200
+    .line 223
     sget-object p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->sHousekeeping:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {p0, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
@@ -203,14 +203,14 @@
 
     invoke-virtual {v0, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 201
+    .line 224
     throw p0
 .end method
 
 .method static load(Landroid/content/Context;)Lcom/samsung/android/settings/extended/kernel/KernelModel;
     .registers 10
 
-    .line 82
+    .line 105
     :try_start_0
     invoke-static {}, Landroid/system/Os;->uname()Landroid/system/StructUtsname;
 
@@ -222,7 +222,7 @@
 
     goto :goto_f
 
-    .line 84
+    .line 107
     :catch_7
     const-string v0, "os.version"
 
@@ -235,12 +235,12 @@
     :goto_f
     move-object v4, v0
 
-    .line 86
+    .line 109
     invoke-static {}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->bootId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 88
+    .line 111
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -276,7 +276,7 @@
     :cond_35
     move-object v5, v0
 
-    .line 89
+    .line 112
     new-instance v1, Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
     new-instance v2, Ljava/io/File;
@@ -315,7 +315,7 @@
 .method private model()Lcom/samsung/android/settings/extended/kernel/KernelModel;
     .registers 2
 
-    .line 103
+    .line 126
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mModel:Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
     if-nez v0, :cond_c
@@ -328,7 +328,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mModel:Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
-    .line 104
+    .line 127
     :cond_c
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mModel:Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
@@ -338,7 +338,7 @@
 .method private refresh()V
     .registers 10
 
-    .line 141
+    .line 164
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mPref:Landroidx/preference/Preference;
 
     if-eqz v0, :cond_19e
@@ -351,25 +351,25 @@
 
     goto/16 :goto_19e
 
-    .line 142
+    .line 165
     :cond_c
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->model()Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
     move-result-object v0
 
-    .line 143
+    .line 166
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->running()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v1
 
-    .line 144
+    .line 167
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mActive:Landroidx/preference/Preference;
 
     if-eqz v2, :cond_3c
 
     if-eqz v1, :cond_2b
 
-    .line 145
+    .line 168
     iget-object v3, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->label:Ljava/lang/String;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->release()Ljava/lang/String;
@@ -388,7 +388,7 @@
 
     goto :goto_39
 
-    .line 146
+    .line 169
     :cond_2b
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->release()Ljava/lang/String;
 
@@ -404,17 +404,17 @@
 
     move-result-object v3
 
-    .line 145
+    .line 168
     :goto_39
     invoke-virtual {v2, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 148
+    .line 171
     :cond_3c
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 150
+    .line 173
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->choices()Ljava/util/List;
 
     move-result-object v3
@@ -446,7 +446,7 @@
 
     goto :goto_49
 
-    .line 151
+    .line 174
     :cond_60
     iget-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mPref:Landroidx/preference/Preference;
 
@@ -462,7 +462,7 @@
 
     invoke-virtual {v3, v2}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 153
+    .line 176
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const/4 v3, 0x1
@@ -471,14 +471,14 @@
 
     if-eqz v2, :cond_187
 
-    .line 154
+    .line 177
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->status()Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
 
     move-result-object v2
 
     if-eqz v1, :cond_7e
 
-    .line 155
+    .line 178
     iget-object v1, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->label:Ljava/lang/String;
 
     goto :goto_86
@@ -492,7 +492,7 @@
 
     move-result-object v1
 
-    .line 156
+    .line 179
     :goto_86
     iget v5, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->kind:I
 
@@ -512,7 +512,7 @@
 
     if-eq v5, v6, :cond_9d
 
-    .line 180
+    .line 203
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {v1, v4}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
@@ -521,7 +521,7 @@
 
     goto/16 :goto_16e
 
-    .line 173
+    .line 196
     :cond_9d
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -535,7 +535,7 @@
 
     invoke-virtual {v5, v6}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 174
+    .line 197
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const-string v6, "unavailable"
@@ -548,7 +548,7 @@
 
     if-eqz v6, :cond_c9
 
-    .line 175
+    .line 198
     iget-object v6, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
 
     invoke-static {v0, v6}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->label(Lcom/samsung/android/settings/extended/kernel/KernelModel;Ljava/lang/String;)Ljava/lang/String;
@@ -569,7 +569,7 @@
 
     goto :goto_dd
 
-    .line 176
+    .line 199
     :cond_c9
     iget-object v6, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
 
@@ -591,11 +591,11 @@
 
     move-result-object v1
 
-    .line 174
+    .line 197
     :goto_dd
     invoke-virtual {v5, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 177
+    .line 200
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v5, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->MEDIUM:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
@@ -604,7 +604,7 @@
 
     goto/16 :goto_16e
 
-    .line 168
+    .line 191
     :cond_e9
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -618,7 +618,7 @@
 
     invoke-virtual {v5, v6}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 169
+    .line 192
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     iget-object v6, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
@@ -639,7 +639,7 @@
 
     invoke-virtual {v5, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 170
+    .line 193
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v5, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->MEDIUM:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
@@ -648,7 +648,7 @@
 
     goto :goto_16e
 
-    .line 163
+    .line 186
     :cond_113
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -662,7 +662,7 @@
 
     invoke-virtual {v5, v6}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 164
+    .line 187
     iget-object v5, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     iget-object v6, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
@@ -687,7 +687,7 @@
 
     invoke-virtual {v5, v1}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 165
+    .line 188
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v5, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->MEDIUM:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
@@ -696,7 +696,7 @@
 
     goto :goto_16e
 
-    .line 158
+    .line 181
     :cond_141
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
@@ -710,7 +710,7 @@
 
     invoke-virtual {v1, v5}, Lcom/android/settingslib/widget/BannerMessagePreference;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 159
+    .line 182
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     iget-object v5, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;->id:Ljava/lang/String;
@@ -735,7 +735,7 @@
 
     invoke-virtual {v1, v5}, Lcom/android/settingslib/widget/BannerMessagePreference;->setSummary(Ljava/lang/CharSequence;)V
 
-    .line 160
+    .line 183
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     sget-object v5, Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;->LOW:Lcom/android/settingslib/widget/BannerMessagePreference$AttentionLevel;
@@ -745,7 +745,7 @@
     :goto_16e
     if-eqz v2, :cond_187
 
-    .line 184
+    .line 207
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     const-string v2, "sec_ext_kernel_ok"
@@ -758,17 +758,17 @@
 
     invoke-virtual {v1, v2}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonText(Ljava/lang/CharSequence;)V
 
-    .line 185
+    .line 208
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {v1, v3}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonVisible(Z)V
 
-    .line 186
+    .line 209
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {p0, v3}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
-    .line 189
+    .line 212
     :cond_187
     sget-object p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->sHousekeeping:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -778,7 +778,7 @@
 
     if-eqz p0, :cond_19e
 
-    .line 190
+    .line 213
     new-instance p0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController$$ExternalSyntheticLambda0;
@@ -789,7 +789,7 @@
 
     invoke-direct {p0, v1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 202
+    .line 225
     invoke-virtual {p0}, Ljava/lang/Thread;->start()V
 
     :cond_19e
@@ -800,7 +800,7 @@
 .method private varargs string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 4
 
-    .line 212
+    .line 235
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mContext:Landroid/content/Context;
 
     const-string v0, "string"
@@ -821,10 +821,10 @@
 .method public displayPreference(Landroidx/preference/PreferenceScreen;)V
     .registers 4
 
-    .line 115
+    .line 138
     invoke-super {p0, p1}, Lcom/android/settings/core/BasePreferenceController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
 
-    .line 116
+    .line 139
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->getPreferenceKey()Ljava/lang/String;
 
     move-result-object v0
@@ -835,7 +835,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mPref:Landroidx/preference/Preference;
 
-    .line 117
+    .line 140
     const-string v0, "sec_ext_kernel_active"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -844,7 +844,7 @@
 
     iput-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mActive:Landroidx/preference/Preference;
 
-    .line 118
+    .line 141
     const-string v0, "sec_ext_kernel_banner"
 
     invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -855,7 +855,7 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
-    .line 119
+    .line 142
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->getAvailabilityStatus()I
 
     move-result p1
@@ -871,7 +871,7 @@
     :cond_28
     move p1, v0
 
-    .line 120
+    .line 143
     :goto_29
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mActive:Landroidx/preference/Preference;
 
@@ -879,21 +879,21 @@
 
     invoke-virtual {v1, p1}, Landroidx/preference/Preference;->setVisible(Z)V
 
-    .line 121
+    .line 144
     :cond_30
     iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     if-eqz p1, :cond_46
 
-    .line 122
+    .line 145
     invoke-virtual {p1, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setVisible(Z)V
 
-    .line 123
+    .line 146
     iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     invoke-virtual {p1, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setNegativeButtonVisible(Z)V
 
-    .line 124
+    .line 147
     iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mBanner:Lcom/android/settingslib/widget/BannerMessagePreference;
 
     new-instance v0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController$$ExternalSyntheticLambda1;
@@ -902,7 +902,7 @@
 
     invoke-virtual {p1, v0}, Lcom/android/settingslib/widget/BannerMessagePreference;->setPositiveButtonOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 130
+    .line 153
     :cond_46
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->refresh()V
 
@@ -912,7 +912,7 @@
 .method public getAvailabilityStatus()I
     .registers 2
 
-    .line 109
+    .line 132
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mContext:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
@@ -925,7 +925,7 @@
 
     return p0
 
-    .line 110
+    .line 133
     :cond_a
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->model()Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
@@ -1043,7 +1043,7 @@
 .method synthetic lambda$displayPreference$0$com-samsung-android-settings-extended-kernel-KernelPreferenceController(Landroid/view/View;)V
     .registers 2
 
-    .line 125
+    .line 148
     iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mContext:Landroid/content/Context;
 
     invoke-static {p1}, Lcom/samsung/android/settings/extended/OwnerOnly;->isOwner(Landroid/content/Context;)Z
@@ -1054,7 +1054,7 @@
 
     return-void
 
-    .line 126
+    .line 149
     :cond_9
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->model()Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
@@ -1062,7 +1062,7 @@
 
     invoke-virtual {p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->acknowledge()V
 
-    .line 127
+    .line 150
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->refresh()V
 
     return-void
@@ -1071,7 +1071,7 @@
 .method public needUserInteraction(Ljava/lang/Object;)Lcom/samsung/android/settings/cube/Controllable$ControllableType;
     .registers 2
 
-    .line 232
+    .line 255
     sget-object p0, Lcom/samsung/android/settings/cube/Controllable$ControllableType;->NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;
 
     return-object p0
@@ -1096,15 +1096,15 @@
 .method public updateState(Landroidx/preference/Preference;)V
     .registers 2
 
-    .line 135
+    .line 158
     invoke-super {p0, p1}, Lcom/android/settings/core/BasePreferenceController;->updateState(Landroidx/preference/Preference;)V
 
     const/4 p1, 0x0
 
-    .line 136
+    .line 159
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->mModel:Lcom/samsung/android/settings/extended/kernel/KernelModel;
 
-    .line 137
+    .line 160
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelPreferenceController;->refresh()V
 
     return-void

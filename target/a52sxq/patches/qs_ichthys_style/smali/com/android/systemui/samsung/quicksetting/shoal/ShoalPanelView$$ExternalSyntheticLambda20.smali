@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda20;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$start$2$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Ljava/lang/Object;)V
+    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$start$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Ljava/lang/Object;)V
 
     return-void
 .end method

@@ -122,21 +122,21 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;IIILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
     .registers 16
 
-    .line 183
+    .line 186
     invoke-direct {p0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 178
+    .line 181
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->enabledSlider:Z
 
-    .line 184
+    .line 187
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->t:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 185
+    .line 188
     iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->min:I
 
-    .line 186
+    .line 189
     add-int/lit8 v1, p4, 0x1
 
     invoke-static {p5, v1}, Ljava/lang/Math;->max(II)I
@@ -145,38 +145,38 @@
 
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->max:I
 
-    .line 187
+    .line 190
     invoke-static {p6, v0}, Ljava/lang/Math;->max(II)I
 
     move-result p5
 
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->step:I
 
-    .line 188
+    .line 191
     iput-object p7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->format:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;
 
-    .line 189
+    .line 192
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->label:Ljava/lang/CharSequence;
 
-    .line 190
+    .line 193
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setOrientation(I)V
 
-    .line 191
+    .line 194
     new-instance p5, Landroid/widget/LinearLayout;
 
     invoke-direct {p5, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 192
+    .line 195
     const/4 p6, 0x0
 
     invoke-virtual {p5, p6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 193
+    .line 196
     const/16 p7, 0x10
 
     invoke-virtual {p5, p7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 194
+    .line 197
     const/high16 p7, 0x40800000    # 4.0f
 
     invoke-static {p1, p7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->dp(Landroid/content/Context;F)F
@@ -187,10 +187,10 @@
 
     move-result p7
 
-    .line 195
+    .line 198
     invoke-virtual {p5, p7, p6, p7, p6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 196
+    .line 199
     const/high16 v1, 0x41600000    # 14.0f
 
     iget v2, p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->text:I
@@ -199,7 +199,7 @@
 
     move-result-object p3
 
-    .line 197
+    .line 200
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x2
@@ -210,7 +210,7 @@
 
     invoke-virtual {p5, p3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 198
+    .line 201
     const/high16 p3, 0x41500000    # 13.0f
 
     iget v0, p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->muted:I
@@ -223,7 +223,7 @@
 
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->valueText:Landroid/widget/TextView;
 
-    .line 199
+    .line 202
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->valueText:Landroid/widget/TextView;
 
     const/16 v0, 0x190
@@ -234,12 +234,12 @@
 
     invoke-virtual {p3, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 200
+    .line 203
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p3, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 201
+    .line 204
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-static {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->dp(Landroid/content/Context;F)F
@@ -252,22 +252,22 @@
 
     invoke-virtual {p3, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 202
+    .line 205
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->valueText:Landroid/widget/TextView;
 
     invoke-virtual {p5, v0, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 203
+    .line 206
     invoke-virtual {p0, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->addView(Landroid/view/View;)V
 
-    .line 204
+    .line 207
     new-instance p3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
     invoke-direct {p3, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;Landroid/content/Context;)V
 
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
-    .line 205
+    .line 208
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 p5, 0x42600000    # 56.0f
@@ -284,7 +284,7 @@
 
     invoke-direct {p3, v0, p5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 206
+    .line 209
     const/high16 p5, 0x41200000    # 10.0f
 
     invoke-static {p1, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->dp(Landroid/content/Context;F)F
@@ -297,29 +297,29 @@
 
     iput v4, p3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 207
+    .line 210
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
     invoke-virtual {p0, v4, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 208
+    .line 211
     if-nez p8, :cond_aa
 
     if-eqz p9, :cond_f9
 
-    .line 209
+    .line 212
     :cond_aa
     new-instance p3, Landroid/widget/LinearLayout;
 
     invoke-direct {p3, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 210
+    .line 213
     invoke-virtual {p3, p6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 211
+    .line 214
     invoke-virtual {p3, p7, p6, p7, p6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 212
+    .line 215
     if-eqz p8, :cond_b8
 
     goto :goto_b9
@@ -336,17 +336,17 @@
 
     move-result-object p8
 
-    .line 213
+    .line 216
     invoke-virtual {p8, p6, p6, p7, p6}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 214
+    .line 217
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v4, p6, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {p3, p8, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 215
+    .line 218
     if-eqz p9, :cond_cf
 
     goto :goto_d0
@@ -361,27 +361,27 @@
 
     move-result-object p2
 
-    .line 216
+    .line 219
     invoke-virtual {p2, p7, p6, p6, p6}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 217
+    .line 220
     const p7, 0x800005
 
     invoke-virtual {p2, p7}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 218
+    .line 221
     new-instance p7, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p7, p6, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {p3, p2, p7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 219
+    .line 222
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v0, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 220
+    .line 223
     invoke-static {p1, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->dp(Landroid/content/Context;F)F
 
     move-result p1
@@ -392,21 +392,21 @@
 
     iput p1, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 221
+    .line 224
     invoke-virtual {p0, p3, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 223
+    .line 226
     :cond_f9
     invoke-virtual {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setValue(I)V
 
-    .line 224
+    .line 227
     return-void
 .end method
 
 .method private show()V
     .registers 4
 
-    .line 243
+    .line 246
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->valueText:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->format:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;
@@ -419,19 +419,32 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 244
+    .line 248
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
+
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->format:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;
+
+    iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value:I
+
+    invoke-interface {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;->of(I)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;->setStateDescription(Ljava/lang/CharSequence;)V
+
+    .line 249
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;->invalidate()V
 
-    .line 245
+    .line 250
     return-void
 .end method
 
 .method private update(ILandroid/view/View;)V
     .registers 7
 
-    .line 248
+    .line 253
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->min:I
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->max:I
@@ -442,19 +455,19 @@
 
     move-result p1
 
-    .line 249
+    .line 254
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value:I
 
-    .line 250
+    .line 255
     if-ne p1, v0, :cond_f
 
     return-void
 
-    .line 251
+    .line 256
     :cond_f
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value:I
 
-    .line 252
+    .line 257
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->min:I
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->max:I
@@ -467,7 +480,7 @@
 
     if-eqz v0, :cond_24
 
-    .line 254
+    .line 259
     const/16 v0, 0x1b
 
     :try_start_1f
@@ -475,19 +488,19 @@
     :try_end_22
     .catchall {:try_start_1f .. :try_end_22} :catchall_23
 
-    .line 256
+    .line 261
     goto :goto_24
 
-    .line 255
+    .line 260
     :catchall_23
     move-exception p2
 
-    .line 258
+    .line 263
     :cond_24
     :goto_24
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->show()V
 
-    .line 259
+    .line 264
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Listener;
 
     if-eqz p2, :cond_30
@@ -496,7 +509,7 @@
 
     invoke-interface {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Listener;->changed(I)V
 
-    .line 260
+    .line 265
     :cond_30
     return-void
 .end method
@@ -506,10 +519,10 @@
 .method setSliderEnabled(Z)V
     .registers 3
 
-    .line 238
+    .line 241
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->enabledSlider:Z
 
-    .line 239
+    .line 242
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
     if-eqz p1, :cond_9
@@ -524,14 +537,14 @@
     :goto_b
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;->setAlpha(F)V
 
-    .line 240
+    .line 243
     return-void
 .end method
 
 .method setValue(I)V
     .registers 4
 
-    .line 232
+    .line 235
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->track:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;->-$$Nest$fgetdragging(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Track;)Z
@@ -542,7 +555,7 @@
 
     return-void
 
-    .line 233
+    .line 236
     :cond_9
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->min:I
 
@@ -558,17 +571,17 @@
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value:I
 
-    .line 234
+    .line 237
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->show()V
 
-    .line 235
+    .line 238
     return-void
 .end method
 
 .method value()I
     .registers 2
 
-    .line 227
+    .line 230
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value:I
 
     return v0

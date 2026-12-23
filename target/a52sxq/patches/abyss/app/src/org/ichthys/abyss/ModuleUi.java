@@ -50,6 +50,60 @@ import java.util.Map;
  * outlines not fills). Kept out of center.xml so the Modules pages add no shared layout.
  */
 final class ModuleUi {
+    /** ModuleSpec's permission and setting reasons in the phone's language. */
+    static ModuleSpec.Words words(Context c) {
+        return (template, args) -> say(c, template, args);
+    }
+
+    private static String say(Context c, String template, Object[] args) {
+        switch (template) {
+            case ModuleSpec.NET_LAN:
+                return c.getString(R.string.zzzzzzz_why_net_lan, args);
+            case ModuleSpec.NET:
+                return c.getString(R.string.zzzzzzz_why_net, args);
+            case ModuleSpec.BURSTS:
+                return c.getString(R.string.zzzzzzz_why_bursts, args);
+            case ModuleSpec.CONTINUOUS:
+                return c.getString(R.string.zzzzzzz_why_continuous, args);
+            case ModuleSpec.MEDIA:
+                return c.getString(R.string.zzzzzzz_why_media, args);
+            case ModuleSpec.LOADS:
+                return c.getString(R.string.zzzzzzz_why_loads, args);
+            case ModuleSpec.CAPTURES:
+                return c.getString(R.string.zzzzzzz_why_captures, args);
+            case ModuleSpec.PURE:
+                return c.getString(R.string.zzzzzzz_why_pure, args);
+            case ModuleSpec.NEEDED:
+                return c.getString(R.string.zzzzzzz_why_needed, args);
+            case ModuleSpec.TEXT:
+                return c.getString(R.string.zzzzzzz_why_text, args);
+            case ModuleSpec.LENGTH:
+                return c.getString(R.string.zzzzzzz_why_length, args);
+            case ModuleSpec.LOOK:
+                return c.getString(R.string.zzzzzzz_why_look, args);
+            case ModuleSpec.NUMBER:
+                return c.getString(R.string.zzzzzzz_why_number, args);
+            case ModuleSpec.WHOLE:
+                return c.getString(R.string.zzzzzzz_why_whole, args);
+            case ModuleSpec.RANGE:
+                return c.getString(R.string.zzzzzzz_why_range, args);
+            case ModuleSpec.RANGE_UNIT:
+                return c.getString(R.string.zzzzzzz_why_range_unit, args);
+            case ModuleSpec.ON_OFF:
+                return c.getString(R.string.zzzzzzz_why_on_off, args);
+            case ModuleSpec.CHOICE:
+                return c.getString(R.string.zzzzzzz_why_choice, args);
+            case ModuleSpec.CHOICE_LIST:
+                return c.getString(R.string.zzzzzzz_why_choice_list, args);
+            case ModuleSpec.PICK_MIN:
+                return c.getString(R.string.zzzzzzz_why_pick_min, args);
+            case ModuleSpec.PICK_MAX:
+                return c.getString(R.string.zzzzzzz_why_pick_max, args);
+            default:
+                return String.format(java.util.Locale.ROOT, template, args);
+        }
+    }
+
     private ModuleUi() {
     }
 
@@ -487,7 +541,7 @@ final class ModuleUi {
                     continue;
                 }
                 Object v = vals.containsKey(f.s.key) ? vals.get(f.s.key) : f.s.def;
-                String bad = f.s.check(v);
+                String bad = f.s.check(v, words(f.error.getContext()));
                 f.error.setText(bad == null ? "" : bad);
                 f.error.setVisibility(bad == null ? View.GONE : View.VISIBLE);
                 ok &= bad == null;

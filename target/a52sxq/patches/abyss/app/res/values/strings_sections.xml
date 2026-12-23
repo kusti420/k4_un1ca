@@ -19,7 +19,7 @@
     <string name="state_battery_hours">%1$d %% · about %2$s h of music</string>
     <string name="state_battery_unknown">Unknown</string>
     <string name="enter_more">What stops and what keeps going ›</string>
-    <string name="enter_note">Calls, texts and alarms wait until you are back. To come back: Back to Android in the side menu, or hold the power key for 10 seconds.</string>
+    <string name="enter_note">In Abyss, calls and texts do not reach the phone and alarms do not ring. To come back: Back to Android in the side menu, or hold the power key for 10 seconds.</string>
 
     <!-- Top page: groups -->
     <string name="sec_quick">Quick settings</string>

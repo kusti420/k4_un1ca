@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """A mobile data drop must carry Android's fail cause, and nothing else from the data connection."""
+import limits
 import subprocess, sys, tempfile
 from pathlib import Path
 from test_network import FAKES
@@ -10,12 +11,14 @@ TEST = '''package com.android.systemui.k4;
 import android.content.*; import android.net.*; import android.net.wifi.*; import android.os.*; import android.telephony.*;
 import android.telephony.data.ApnSetting; import java.util.*;
 public class Cause{
- static TelephonyManager t; static Context c; static List<String> events=new ArrayList<>(); static int failed;
+ static TelephonyManager t; static Context c; static List<String> events=new ArrayList<>(),timed=new ArrayList<>(); static int failed;
  static void check(String n,boolean ok){System.out.println((ok?"ok   ":"FAIL ")+n+(ok?"":" "+events)); if(!ok)failed++;}
  static K4Network start(boolean deny){
   c=new Context(); t=new TelephonyManager(); t.denyPrecise=deny;
   for(Object svc:new Object[]{t,new SubscriptionManager(),new ConnectivityManager(),new PowerManager(),new WifiManager()})c.services.put(svc.getClass(),svc);
-  events.clear(); K4Network r=new K4Network(c,(k,v)->events.add(k+"="+v)); r.start(); return r;}
+  events.clear(); K4Network r=new K4Network(c,new K4Network.Sink(){
+   public void event(String k,String v){events.add(k+"="+v);}
+   public void moment(String k,String v){if(k.equals("data_cause"))timed.add(v);}}); r.start(); return r;}
  static void pdn(int state,int cause,int types){ if(t.precise!=null) t.precise.onPreciseDataConnectionStateChanged(
    new PreciseDataConnectionState(state,cause,new ApnSetting(types)));}
  static long causes(){return events.stream().filter(e->e.startsWith("data_cause=")).count();}
@@ -30,6 +33,7 @@ public class Cause{
   check("nothing personal",!events.toString().matches("(?s).*(secret|244051|893580|358401|10\\\\.23).*"));
   c.fire("off",0); events.clear(); pdn(2,0,17); pdn(0,65540,17); pdn(2,0,17);
   check("dark: nothing written",causes()==0);
+  check("dark: the cause is timed at once",timed.contains("cause_65540"));
   c.fire("on",0); check("dark drop reported at wake",events.contains("data_cause=cause_65540"));
   r.stop(); check("listener removed",t.precise==null);
   r=start(false); SubscriptionManager sm=c.getSystemService(SubscriptionManager.class);
@@ -50,6 +54,6 @@ with tempfile.TemporaryDirectory() as root:
         f.write_text('package ' + key.rsplit('.', 1)[0] + ';\n' + body)
     (work / 'Cause.java').write_text(TEST)
     ui = Path(__file__).resolve().parent.parent / 'src/ui'
-    subprocess.run(['javac', '--release', '11', '-d', work, *work.rglob('*.java'), ui / 'K4Network.java',
+    limits.run(['javac', '--release', '11', '-d', work, *work.rglob('*.java'), ui / 'K4Network.java',
                     ui / 'K4Rules.java', ui / 'K4Catalog.java'], check=True)
-    sys.exit(subprocess.run(['java', '-cp', work, 'com.android.systemui.k4.Cause']).returncode)
+    sys.exit(limits.run(['java', '-cp', work, 'com.android.systemui.k4.Cause']).returncode)

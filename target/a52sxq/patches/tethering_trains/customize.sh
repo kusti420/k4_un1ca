@@ -32,6 +32,11 @@ else
     grep -q -x -F "(type apex_dm_relabel)" "$TT_CIL" || \
         ABORT "tethering_trains: domain apex_dm_relabel is not in plat_sepolicy.cil (patch apex_dm_relabel must be enabled; it runs before this one)"
     EVAL "cp -f \"$MODPATH/tethering_gate\" \"$TT_SYS/bin/tethering_gate\"" || ABORT "tethering_trains: gate copy failed"
+    (cd "$MODPATH/bpfcheck" && sha256sum --quiet --strict -c SHA256SUMS) || \
+        ABORT "tethering_trains: a52_bpfcheck differs from its source - run bpfcheck/build.sh"
+    # Settings > Kernel and the ROM zip judge a module no list has with it (bpfcheck/a52_bpfcheck.c)
+    EVAL "cp -f \"$MODPATH/a52_bpfcheck\" \"$TT_SYS/bin/a52_bpfcheck\"" || ABORT "tethering_trains: checker copy failed"
+    SET_METADATA "system" "system/bin/a52_bpfcheck" 0 2000 755 "u:object_r:system_file:s0"
     SET_METADATA "system" "system/bin/tethering_gate" 0 2000 755 "u:object_r:system_file:s0"
     EVAL "cp -f \"$MODPATH/mainline_tethering_gate.rc\" \"$TT_SYS/etc/init/mainline_tethering_gate.rc\"" || ABORT "tethering_trains: rc copy failed"
     SET_METADATA "system" "system/etc/init/mainline_tethering_gate.rc" 0 0 644 "u:object_r:system_file:s0"

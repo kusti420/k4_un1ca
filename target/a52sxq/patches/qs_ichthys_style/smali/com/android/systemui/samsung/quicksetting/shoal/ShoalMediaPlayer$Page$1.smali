@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 289
+    .line 321
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;
 
     invoke-direct {p0}, Landroid/media/session/MediaController$Callback;-><init>()V
@@ -43,7 +43,7 @@
 .method public onMetadataChanged(Landroid/media/MediaMetadata;)V
     .registers 3
 
-    .line 297
+    .line 329
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -54,14 +54,14 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 298
+    .line 330
     return-void
 .end method
 
 .method public onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V
     .registers 3
 
-    .line 292
+    .line 324
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -72,6 +72,6 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 293
+    .line 325
     return-void
 .end method

@@ -19,7 +19,8 @@ import com.android.settings.core.TogglePreferenceController;
  * <li>sec_ext_shoal_slider: Settings.Secure qs_show_brightness_slider, on = 1 (when expanded), off = 0 (never).</li>
  * <li>sec_ext_shoal_slider_bottom: Settings.Secure qs_brightness_slider_position, on = 1 (below the tiles).</li>
  * <li>sec_ext_shoal_auto_pills: Settings.Secure qs_show_auto_brightness (unset = on).</li>
- * <li>sec_ext_shoal_floor: Settings.System auto_brightness_min_floor_enabled (unset = off).</li>
+ * <li>sec_ext_shoal_floor: Settings.System auto_brightness_min_floor_enabled (unset = off). Offered only while the
+ * panel is on and its slider has stored a minimum: without both the switch changes nothing (K4AutoBrightnessFloor).</li>
  * <li>sec_ext_shoal_weather: Settings.Secure ichthys_qs_header_weather (unset = on).</li>
  * <li>sec_ext_shoal_dock_reserve / sec_ext_shoal_dock_custom: Settings.Secure ichthys_qs_media_dock_reserve /
  * ichthys_qs_media_dock_custom_action (unset = off).</li>
@@ -66,8 +67,24 @@ public class ShoalQsOptionController extends TogglePreferenceController {
     @Override
     public int getAvailabilityStatus() {
         if (row == null) return 3;      // UNSUPPORTED_ON_DEVICE
+        if (FLOOR_ROW.equals(row[0]) && !floorUsable()) return 2; // CONDITIONALLY_UNAVAILABLE
         // the clock choice is a device property: only the owner's (the Secure/System options are each user's own)
         return Integer.parseInt(row[1]) == PROP && !OwnerOnly.isOwner(mContext) ? 4 : 0; // DISABLED_FOR_USER : AVAILABLE
+    }
+
+    private static final String FLOOR_ROW = "sec_ext_shoal_floor";
+
+    /** The panel is wanted (ShoalQs: the property, unless ShoalGuard turned it off) and a minimum is stored. */
+    private boolean floorUsable() {
+        try {
+            ContentResolver cr = mContext.getContentResolver();
+            if (!"shoal".equals(SemSystemProperties.get("persist.sys.qs_panel_style"))
+                    || "1".equals(android.provider.Settings.Global.getString(cr, "k4_shoal_forced_off"))) return false;
+            String v = android.provider.Settings.System.getString(cr, "auto_brightness_min_floor");
+            return v != null && Float.parseFloat(v) > 0f;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** "1" / "0" / null (unset) as stored. */
@@ -101,6 +118,8 @@ public class ShoalQsOptionController extends TogglePreferenceController {
     @Override
     public boolean setChecked(boolean checked) {
         if (row == null) return false;
+        // The panel can be switched off on the screen this row is still shown on.
+        if (checked && FLOOR_ROW.equals(row[0]) && !floorUsable()) return false;
         String v = checked ? row[4] : row[5];
         try {
             int store = Integer.parseInt(row[1]);

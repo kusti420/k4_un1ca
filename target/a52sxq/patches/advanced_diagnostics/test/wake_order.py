@@ -1,4 +1,5 @@
 """Drive the real network, sink and lab rules with both main-thread broadcast orders."""
+import limits
 from pathlib import Path
 import subprocess
 import tempfile
@@ -66,7 +67,7 @@ def check(stubs, src):
     data = {**FAKES, **stubs}
     data.pop('com.android.systemui.k4.Mock')
     name='android.content.Context'
-    data[name]=sub(FAKES[name],'if(flags!=4', 'if(fail)throw new IllegalStateException(); if(flags!=4')[:-1]+'''
+    data[name]=sub(FAKES[name],'boolean card=f.actions', 'if(fail)throw new IllegalStateException(); boolean card=f.actions')[:-1]+'''
         public boolean fail;
         public static final int MODE_PRIVATE=0;
         public SharedPreferences prefs=new SharedPreferences();
@@ -85,6 +86,6 @@ def check(stubs, src):
             path=Path(work)/(cls+'.java')
             path.write_text(f'package {package};\n{body}')
             paths.append(path)
-        subprocess.run(['javac','--release','11','-d',work,*paths,
-                        *(src/(part+'.java') for part in ('K4Events','K4Baseline','K4Network','K4Rules','K4Persist'))],check=True)
-        subprocess.run(['java','-ea','-Dk4dir='+work+'/files','-cp',work,'com.android.systemui.k4.Wake'],check=True)
+        limits.run(['javac','--release','11','-sourcepath',Path(__file__).resolve().parents[1]/'src/shared','-implicit:none','-d',work,*paths,
+                        *(src/(part+'.java') for part in ('K4Events','K4Baseline','K4Network','K4Rules','K4Persist','K4Moments'))],check=True)
+        limits.run(['java','-ea','-Dk4dir='+work+'/files','-cp',work,'com.android.systemui.k4.Wake'],check=True)

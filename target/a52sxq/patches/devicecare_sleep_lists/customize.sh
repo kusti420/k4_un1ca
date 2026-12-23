@@ -79,3 +79,96 @@ s = s[:start] + body + s[end:]
 open(f[0], "w").write(s)
 PYEOF
 unset DEVICECARE DST JC
+
+# Apps Samsung protects from deep sleep (mars_list adjust restriction 21 and the server's exception list): the longer Add
+# lists ask canRestrictWithReason, which answers 0 for them. The refusal and the one-time release of apps added that way
+# belong to MARs (services.jar, src/services/).
+SERVICES="system/framework/services.jar"
+DECODE_APK "system" "$SERVICES" || ABORT "Failed to decode $SERVICES"
+LOG "- MARs: protected apps cannot be deep slept by hand"
+python3 - "$APKTOOL_DIR/system/framework/services.jar" "$SRC_DIR/target/a52sxq/patches/devicecare_sleep_lists/smali-services" << 'PYSERVICES' || ABORT "Failed to apply the deep sleep guard"
+import glob, os, re, shutil, sys
+root, helpers = sys.argv[1:]
+G = "Lcom/android/server/am/K4DeepSleepGuard;"
+
+def one(cls):
+    hits = glob.glob(root + "/smali*/" + cls + ".smali")
+    assert len(hits) == 1, "%s: %d" % (cls, len(hits))
+    return hits[0]
+
+# every services.jar member the guard links to must be there, public, with this descriptor
+helper = os.path.join(helpers, "com/android/server/am/K4DeepSleepGuard.smali")
+text = open(helper).read()
+refs = set(re.findall(r"L(com/android/server/[\w/$]+);->([\w$]+)(:\S+|\(\S*)", text))
+assert len(refs) >= 10, "guard references: %d" % len(refs)
+for cls, name, desc in refs:
+    if cls.endswith("/K4DeepSleepGuard"):
+        continue
+    kind = "method" if desc.startswith("(") else "field"
+    found = re.search(r"^\.%s public [\w -]*?%s%s($| )" % (kind, re.escape(name), re.escape(desc)), open(one(cls)).read(), re.M)
+    assert found, "%s;->%s%s is gone or not public" % (cls, name, desc)
+
+def method(path, sig):
+    s = open(path).read()
+    heads = re.findall(r"^\.method [^\n]*\b%s$" % re.escape(sig), s, re.M)
+    assert len(heads) == 1, "%s: %d" % (sig, len(heads))
+    start = s.index(heads[0] + "\n")
+    end = s.index(".end method", start)
+    body = s[start:end]
+    return s, start, end, body
+
+def at_top(path, sig, locals_, hook):
+    s, start, end, body = method(path, sig)
+    head = "%s\n    .locals %d\n\n" % (body.split("\n", 1)[0], locals_)
+    assert body.startswith(head), sig + ": unexpected layout"
+    if body.startswith(head + hook):
+        return
+    assert "K4DeepSleepGuard" not in body, sig + ": unexpected hook"
+    open(path, "w").write(s[:start] + head + hook + "\n" + body[len(head):] + s[end:])
+
+at_top(one("com/android/server/am/ActivityManagerService"), "canRestrictWithReason(ILjava/lang/String;I)J", 10,
+       "    invoke-static {p1, p2, p3}, " + G + "->reason(ILjava/lang/String;I)J\n\n"
+       "    move-result-wide v0\n\n"
+       "    const-wide/16 v2, 0x0\n\n"
+       "    cmp-long p0, v0, v2\n\n"
+       "    if-eqz p0, :k4_stock\n\n"
+       "    return-wide v0\n\n"
+       "    :k4_stock\n")
+at_top(one("com/android/server/am/MARsPolicyManager"), "disablePackageList(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;", 13,
+       "    invoke-static {p1, p2}, " + G + "->allowed(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;\n\n"
+       "    move-result-object p2\n")
+
+# Every write of the doze allowlist voids "Device Care owes this app Unrestricted back".
+idle = one("com/android/server/DeviceIdleController")
+for sig, locals_, arg in (("removePowerSaveWhitelistAppInternal(Ljava/lang/String;ILcom/android/server/DeviceIdleController$TargetPkg;)Z", 8, "Ljava/lang/String;"),
+                          ("addPowerSaveWhitelistAppsInternal(Ljava/util/List;ILcom/android/server/DeviceIdleController$TargetPkg;)I", 13, "Ljava/util/List;")):
+    at_top(idle, sig, locals_,
+           "    invoke-virtual {p0}, Lcom/android/server/SystemService;->getContext()Landroid/content/Context;\n\n"
+           "    move-result-object v0\n\n"
+           "    invoke-static {v0, p1}, " + G + "->forgetUnrestricted(Landroid/content/Context;" + arg + ")V\n")
+
+s, start, end, body = method(one("com/android/server/am/mars/MARsUtils"), "updateMARsTargetPackages(Ljava/util/ArrayList;)V")
+assert len(re.findall(r"^    return-void$", body, re.M)) == 1, "updateMARsTargetPackages: not one return"
+FREE = "    invoke-static {}, " + G + "->freeOnce()V\n\n    return-void\n"
+if FREE not in body:
+    assert "K4DeepSleepGuard" not in body, "updateMARsTargetPackages: unexpected hook"
+    body = body.replace("\n    return-void\n", "\n" + FREE)
+open(one("com/android/server/am/mars/MARsUtils"), "w").write(s[:start] + body + s[end:])
+
+# The server's exception list arrives after the boot load: release again when it has (success path only).
+path = one("com/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep")
+s, start, end, body = method(path, "setSCPMPolicy(Landroid/os/ParcelFileDescriptor;)V")
+assert len(re.findall(r"^    return-void$", body, re.M)) == 2, "setSCPMPolicy: not two returns"
+if FREE not in body:
+    assert "K4DeepSleepGuard" not in body, "setSCPMPolicy: unexpected hook"
+    body = body.replace("\n    return-void\n", "\n" + FREE, 1)
+    open(path, "w").write(s[:start] + body + s[end:])
+
+# the guard goes into the last dex (classes.dex has no room to spare)
+dirs = sorted((d for d in glob.glob(root + "/smali_classes*") if os.path.isdir(d)),
+              key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
+dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/android/server/am")
+os.makedirs(dst, exist_ok=True)
+shutil.copyfile(helper, os.path.join(dst, "K4DeepSleepGuard.smali"))
+PYSERVICES
+unset SERVICES

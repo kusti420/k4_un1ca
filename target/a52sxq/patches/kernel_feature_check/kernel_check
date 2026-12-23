@@ -192,10 +192,23 @@ result pd_disable "$(st $RC)" feat "Fast charging off still charges at 25 W on U
 # kernel patch 0001: capabilities 38-40. The ROM is built for this kernel, so zygote_next_kernel54 (the 0-37 clamp of
 # zygote_next's cap drop) is NOT applied: on a kernel without caps 38-40 the zygote-child aborts (PR_CAPBSET_READ 38
 # -> EINVAL -> panic) and system_server hangs in startNativeChildZygote until the watchdog.
-CAP="$(cat "$R/proc/sys/kernel/cap_last_cap" 2> /dev/null)"
+# Source: this process's own bounding set. The kernel fills it with exactly its valid capabilities and init drops none for
+# this service, so an unbroken mask of n bits means the last one is n-1. A mask with holes (a debugging shell) says
+# nothing: then /proc/sys/kernel/cap_last_cap, whose generic proc label the boot check's domain may not read.
+CAP=""
+B="$(sed -n 's/^CapBnd:[[:space:]]*0*//p' "$R/proc/self/status" 2> /dev/null)"
+F="${B#[137]}"
+case "$F" in
+    "" | *[!f]*) ;;
+    *)
+        CAP=$((${#F} * 4 - 1))
+        case "$B" in 1*) CAP=$((CAP + 1)) ;; 3*) CAP=$((CAP + 2)) ;; 7*) CAP=$((CAP + 3)) ;; esac
+        [ "$CAP" -ge 37 ] || CAP="" ;;  # fewer than any supported kernel has: a reduced set
+esac
+[ -n "$CAP" ] || CAP="$(cat "$R/proc/sys/kernel/cap_last_cap" 2> /dev/null)"
 case "$CAP" in ''|*[!0-9]*) RC=2 ;; *) [ "$CAP" -ge 40 ] && RC=0 || RC=1 ;; esac
 result caps "$(st $RC)" crit "no CAP_PERFMON/CAP_BPF/CAP_CHECKPOINT_RESTORE: zygote_next child aborts, system_server watchdog" \
-    "/proc/sys/kernel/cap_last_cap=${CAP:-?} (want 40)"
+    "last capability ${CAP:-?} (want 40)"
 [ "$RC" = 0 ] && TAGS="caps${TAGS:+, $TAGS}"
 
 # KernelSU (ReSukiSU, manager preinstalled by knox_kernel_compat; 0007 adds the native newfstatat/statx su hooks,

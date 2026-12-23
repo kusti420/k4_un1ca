@@ -9,7 +9,7 @@ EVAL "cp -f \"$SRC/apex_dm_relabel.rc\" \"$SYS/etc/init/apex_dm_relabel.rc\"" ||
 SET_METADATA "system" "system/etc/init/apex_dm_relabel.rc" 0 0 644 "u:object_r:system_file:s0"
 
 # SELinux: a small enforcing domain that may only read the APEX list, list /dev/block/mapper and read its *.apex links,
-# stat dm nodes and write dm uevent files.
+# stat dm nodes and write dm uevent files. The kernel marker comes from init as an argument, which needs no rule.
 # init compiles the split policy at boot, so a rule naming a type that does not exist would stop the boot.
 [ -f "$CIL" ] || ABORT "apex_dm_relabel: plat_sepolicy.cil not found"
 if ! grep -q -x -F "(type apex_dm_relabel)" "$CIL"; then

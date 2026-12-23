@@ -38,13 +38,13 @@
         }
     .end annotation
 
-    .line 1849
+    .line 1947
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 1850
+    .line 1948
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1847
+    .line 1945
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -53,15 +53,15 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->p:Landroid/graphics/Paint;
 
-    .line 1851
+    .line 1949
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->fraction:F
 
-    .line 1852
+    .line 1950
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->setImportantForAccessibility(I)V
 
-    .line 1853
+    .line 1951
     return-void
 .end method
 
@@ -70,7 +70,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 12
 
-    .line 1857
+    .line 1955
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->p:Landroid/graphics/Paint;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -83,7 +83,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1858
+    .line 1956
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->getWidth()I
 
     move-result v0
@@ -100,7 +100,7 @@
 
     int-to-float v6, v1
 
-    .line 1859
+    .line 1957
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Bar;->getLayoutDirection()I
 
     move-result v1
@@ -114,7 +114,7 @@
     :cond_22
     const/4 v2, 0x0
 
-    .line 1860
+    .line 1958
     :goto_23
     if-eqz v2, :cond_2c
 
@@ -134,7 +134,7 @@
     :goto_2d
     move v3, v1
 
-    .line 1861
+    .line 1959
     add-float v5, v3, v0
 
     const/high16 v0, 0x40000000    # 2.0f
@@ -151,6 +151,6 @@
 
     invoke-virtual/range {v2 .. v9}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 1862
+    .line 1960
     return-void
 .end method

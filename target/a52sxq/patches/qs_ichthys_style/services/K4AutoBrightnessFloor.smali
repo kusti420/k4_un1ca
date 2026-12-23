@@ -9,11 +9,19 @@
 
 
 # static fields
+.field private static final FORCED_OFF:Ljava/lang/String; = "k4_shoal_forced_off"
+
 .field static final KEY:Ljava/lang/String; = "auto_brightness_min_floor"
 
 .field static final KEY_ENABLED:Ljava/lang/String; = "auto_brightness_min_floor_enabled"
 
+.field private static final PROP_STYLE:Ljava/lang/String; = "persist.sys.qs_panel_style"
+
+.field private static final RESTART_KEY:Ljava/lang/String; = "k4_qs_style_restart"
+
 .field private static final RETRY_MS:J = 0x3e8L
+
+.field private static final STYLE_ON:Ljava/lang/String; = "shoal"
 
 .field private static final TAG:Ljava/lang/String; = "K4AutoBrightnessFloor"
 
@@ -61,50 +69,66 @@
 .method private constructor <init>(Lcom/android/server/display/AutomaticBrightnessController;Landroid/content/ContentResolver;)V
     .registers 4
 
-    .line 50
+    .line 58
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
 
-    .line 41
+    .line 49
     const/4 v0, -0x2
 
     iput v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mUserId:I
 
-    .line 51
+    .line 59
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mAbc:Ljava/lang/ref/WeakReference;
 
-    .line 52
+    .line 60
     iput-object p2, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mResolver:Landroid/content/ContentResolver;
 
-    .line 53
+    .line 61
     return-void
 .end method
 
 .method public static apply(Lcom/android/server/display/AutomaticBrightnessController;Lcom/android/server/display/BrightnessRangeController;F)F
-    .registers 4
+    .registers 6
 
-    .line 58
+    .line 66
     :try_start_0
     invoke-static {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->watch(Lcom/android/server/display/AutomaticBrightnessController;)F
 
     move-result p0
 
-    .line 59
+    .line 68
     const/4 v0, 0x0
 
     cmpl-float v0, p0, v0
 
-    if-gtz v0, :cond_a
+    if-lez v0, :cond_27
 
-    return p2
+    const-string v0, "shoal"
 
-    .line 60
-    :cond_a
+    const-string v1, "persist.sys.qs_panel_style"
+
+    const-string v2, ""
+
+    invoke-static {v1, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1a
+
+    goto :goto_27
+
+    .line 69
+    :cond_1a
     iget-object v0, p1, Lcom/android/server/display/BrightnessRangeController;->mHbmController:Lcom/android/server/display/HighBrightnessModeController;
 
     iget v0, v0, Lcom/android/server/display/HighBrightnessModeController;->mBrightnessMin:F
@@ -116,23 +140,28 @@
     invoke-static {p0, p2, v0, p1}, Lcom/android/server/display/K4AutoBrightnessFloor;->clamp(FFFF)F
 
     move-result p0
-    :try_end_16
-    .catchall {:try_start_0 .. :try_end_16} :catchall_17
+    :try_end_26
+    .catchall {:try_start_0 .. :try_end_26} :catchall_28
 
     return p0
 
-    .line 61
-    :catchall_17
+    .line 68
+    :cond_27
+    :goto_27
+    return p2
+
+    .line 70
+    :catchall_28
     move-exception p0
 
-    .line 62
+    .line 71
     return p2
 .end method
 
 .method static clamp(FFFF)F
     .registers 5
 
-    .line 195
+    .line 211
     const/4 v0, 0x0
 
     cmpl-float v0, p0, v0
@@ -159,7 +188,7 @@
 
     goto :goto_29
 
-    .line 196
+    .line 212
     :cond_18
     cmpg-float v0, p0, p2
 
@@ -176,7 +205,7 @@
 
     move p0, p3
 
-    .line 197
+    .line 213
     :cond_23
     :goto_23
     cmpg-float p2, p1, p0
@@ -188,7 +217,7 @@
     :cond_28
     return p1
 
-    .line 195
+    .line 211
     :cond_29
     :goto_29
     return p1
@@ -197,7 +226,7 @@
 .method static floor(ZFFFF)F
     .registers 5
 
-    .line 201
+    .line 217
     invoke-static {p0, p1}, Lcom/android/server/display/K4AutoBrightnessFloor;->sanitize(ZF)F
 
     move-result p0
@@ -209,16 +238,85 @@
     return p0
 .end method
 
+.method private query(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .registers 8
+
+    .line 135
+    new-instance v0, Landroid/os/Bundle;
+
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+
+    .line 136
+    const-string v1, "_user"
+
+    iget v2, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mUserId:I
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+
+    .line 138
+    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+
+    move-result-wide v1
+
+    .line 140
+    :try_start_10
+    iget-object v3, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mResolver:Landroid/content/ContentResolver;
+
+    invoke-virtual {v3, p1, p2, p3, v0}, Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
+
+    move-result-object p1
+
+    .line 141
+    if-eqz p1, :cond_22
+
+    .line 142
+    const-string p2, "value"
+
+    invoke-virtual {p1, p2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+    :try_end_1e
+    .catchall {:try_start_10 .. :try_end_1e} :catchall_2a
+
+    .line 144
+    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+
+    .line 142
+    return-object p1
+
+    .line 141
+    :cond_22
+    :try_start_22
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const-string p2, "Settings unavailable"
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+    :try_end_2a
+    .catchall {:try_start_22 .. :try_end_2a} :catchall_2a
+
+    .line 144
+    :catchall_2a
+    move-exception p1
+
+    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+
+    .line 145
+    throw p1
+.end method
+
 .method private read()V
     .registers 5
 
-    .line 147
+    .line 163
     :try_start_0
     invoke-direct {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->readFloor()F
 
     move-result v0
 
-    .line 148
+    .line 164
     iget-boolean v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mReadOk:Z
 
     if-eqz v1, :cond_e
@@ -252,30 +350,30 @@
 
     invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 149
+    .line 165
     :cond_26
     iput v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mFloor:F
 
-    .line 150
+    .line 166
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mReadOk:Z
     :try_end_2b
     .catchall {:try_start_0 .. :try_end_2b} :catchall_2c
 
-    .line 154
+    .line 170
     goto :goto_39
 
-    .line 151
+    .line 167
     :catchall_2c
     move-exception v0
 
-    .line 152
+    .line 168
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mReadOk:Z
 
-    .line 153
+    .line 169
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -286,84 +384,108 @@
 
     iput-wide v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mNextTry:J
 
-    .line 155
+    .line 171
     :goto_39
     return-void
 .end method
 
 .method private readFloor()F
-    .registers 4
+    .registers 6
 
-    .line 135
-    const/4 v0, 0x0
+    .line 150
+    const-string v0, "k4_shoal_forced_off"
 
-    :try_start_1
-    const-string v1, "auto_brightness_min_floor_enabled"
+    const/4 v1, 0x0
 
-    invoke-direct {p0, v1}, Lcom/android/server/display/K4AutoBrightnessFloor;->setting(Ljava/lang/String;)Ljava/lang/String;
+    :try_start_3
+    const-string v2, "auto_brightness_min_floor_enabled"
 
-    move-result-object v1
+    invoke-direct {p0, v2}, Lcom/android/server/display/K4AutoBrightnessFloor;->setting(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 136
-    if-eqz v1, :cond_24
+    move-result-object v2
 
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    .line 151
+    if-eqz v2, :cond_39
 
-    move-result v1
+    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
-    if-nez v1, :cond_10
+    move-result v2
 
-    goto :goto_24
+    if-nez v2, :cond_12
 
-    .line 137
-    :cond_10
-    const-string v1, "auto_brightness_min_floor"
+    goto :goto_39
 
-    invoke-direct {p0, v1}, Lcom/android/server/display/K4AutoBrightnessFloor;->setting(Ljava/lang/String;)Ljava/lang/String;
+    .line 152
+    :cond_12
+    const-string v2, "1"
 
-    move-result-object v1
+    invoke-static {v0}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
-    .line 138
-    if-nez v1, :cond_19
+    move-result-object v3
 
-    :goto_18
-    goto :goto_23
+    const-string v4, "GET_global"
 
-    :cond_19
-    invoke-static {v1}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
+    invoke-direct {p0, v3, v4, v0}, Lcom/android/server/display/K4AutoBrightnessFloor;->query(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result v1
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_25
+
+    return v1
+
+    .line 153
+    :cond_25
+    const-string v0, "auto_brightness_min_floor"
+
+    invoke-direct {p0, v0}, Lcom/android/server/display/K4AutoBrightnessFloor;->setting(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 154
+    if-nez v0, :cond_2e
+
+    :goto_2d
+    goto :goto_38
+
+    :cond_2e
+    invoke-static {v0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
+
+    move-result v0
 
     const/4 v2, 0x1
 
-    invoke-static {v2, v1}, Lcom/android/server/display/K4AutoBrightnessFloor;->sanitize(ZF)F
+    invoke-static {v2, v0}, Lcom/android/server/display/K4AutoBrightnessFloor;->sanitize(ZF)F
 
-    move-result v0
-    :try_end_22
-    .catch Ljava/lang/NumberFormatException; {:try_start_1 .. :try_end_22} :catch_25
+    move-result v1
+    :try_end_37
+    .catch Ljava/lang/NumberFormatException; {:try_start_3 .. :try_end_37} :catch_3a
 
-    goto :goto_18
+    goto :goto_2d
 
-    :goto_23
-    return v0
+    :goto_38
+    return v1
 
-    .line 136
-    :cond_24
-    :goto_24
-    return v0
+    .line 151
+    :cond_39
+    :goto_39
+    return v1
 
-    .line 139
-    :catch_25
-    move-exception v1
+    .line 155
+    :catch_3a
+    move-exception v0
 
-    .line 140
-    return v0
+    .line 156
+    return v1
 .end method
 
 .method static sanitize(ZF)F
     .registers 3
 
-    .line 189
+    .line 205
     const/4 v0, 0x0
 
     if-eqz p0, :cond_18
@@ -376,7 +498,7 @@
 
     goto :goto_18
 
-    .line 190
+    .line 206
     :cond_a
     cmpg-float p0, p1, v0
 
@@ -399,91 +521,33 @@
     :goto_17
     return p1
 
-    .line 189
+    .line 205
     :cond_18
     :goto_18
     return v0
 .end method
 
 .method private setting(Ljava/lang/String;)Ljava/lang/String;
-    .registers 8
+    .registers 4
 
-    .line 120
-    new-instance v0, Landroid/os/Bundle;
-
-    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
-
-    .line 121
-    const-string v1, "_user"
-
-    iget v2, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mUserId:I
-
-    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
-
-    .line 123
-    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
-
-    move-result-wide v1
-
-    .line 125
-    :try_start_10
-    iget-object v3, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mResolver:Landroid/content/ContentResolver;
-
+    .line 131
     invoke-static {p1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
-    move-result-object v4
+    move-result-object v0
 
-    const-string v5, "GET_system"
+    const-string v1, "GET_system"
 
-    invoke-virtual {v3, v4, v5, p1, v0}, Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
-
-    move-result-object p1
-
-    .line 126
-    if-eqz p1, :cond_28
-
-    .line 127
-    const-string v0, "value"
-
-    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v0, v1, p1}, Lcom/android/server/display/K4AutoBrightnessFloor;->query(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
-    :try_end_24
-    .catchall {:try_start_10 .. :try_end_24} :catchall_30
 
-    .line 129
-    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 127
     return-object p1
-
-    .line 126
-    :cond_28
-    :try_start_28
-    new-instance p1, Ljava/lang/IllegalStateException;
-
-    const-string v0, "Settings unavailable"
-
-    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p1
-    :try_end_30
-    .catchall {:try_start_28 .. :try_end_30} :catchall_30
-
-    .line 129
-    :catchall_30
-    move-exception p1
-
-    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
-
-    .line 130
-    throw p1
 .end method
 
 .method private static state(Lcom/android/server/display/AutomaticBrightnessController;)Lcom/android/server/display/K4AutoBrightnessFloor;
     .registers 3
 
-    .line 67
+    .line 76
     sget-object v0, Lcom/android/server/display/K4AutoBrightnessFloor;->sWatched:Ljava/util/WeakHashMap;
 
     if-nez v0, :cond_b
@@ -494,7 +558,7 @@
 
     sput-object v0, Lcom/android/server/display/K4AutoBrightnessFloor;->sWatched:Ljava/util/WeakHashMap;
 
-    .line 68
+    .line 77
     :cond_b
     sget-object v0, Lcom/android/server/display/K4AutoBrightnessFloor;->sWatched:Ljava/util/WeakHashMap;
 
@@ -504,10 +568,10 @@
 
     check-cast v0, Lcom/android/server/display/K4AutoBrightnessFloor;
 
-    .line 69
+    .line 78
     if-nez v0, :cond_25
 
-    .line 70
+    .line 79
     new-instance v0, Lcom/android/server/display/K4AutoBrightnessFloor;
 
     iget-object v1, p0, Lcom/android/server/display/AutomaticBrightnessController;->mContext:Landroid/content/Context;
@@ -518,12 +582,12 @@
 
     invoke-direct {v0, p0, v1}, Lcom/android/server/display/K4AutoBrightnessFloor;-><init>(Lcom/android/server/display/AutomaticBrightnessController;Landroid/content/ContentResolver;)V
 
-    .line 71
+    .line 80
     sget-object v1, Lcom/android/server/display/K4AutoBrightnessFloor;->sWatched:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 73
+    .line 82
     :cond_25
     return-object v0
 .end method
@@ -531,7 +595,7 @@
 .method public static userSwitched(Lcom/android/server/display/AutomaticBrightnessController;I)V
     .registers 5
 
-    .line 103
+    .line 114
     :try_start_0
     const-class v0, Lcom/android/server/display/K4AutoBrightnessFloor;
 
@@ -539,39 +603,39 @@
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_28
 
-    .line 104
+    .line 115
     if-eqz p0, :cond_23
 
     if-gez p1, :cond_8
 
     goto :goto_23
 
-    .line 105
+    .line 116
     :cond_8
     :try_start_8
     invoke-static {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->state(Lcom/android/server/display/AutomaticBrightnessController;)Lcom/android/server/display/K4AutoBrightnessFloor;
 
     move-result-object p0
 
-    .line 106
+    .line 117
     iput p1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mUserId:I
 
-    .line 107
+    .line 118
     const/4 p1, 0x0
 
     iput p1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mFloor:F
 
-    .line 108
+    .line 119
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mReadOk:Z
 
-    .line 109
+    .line 120
     const-wide/16 v1, 0x0
 
     iput-wide v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mNextTry:J
 
-    .line 110
+    .line 121
     iget-boolean v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mRegistered:Z
 
     if-nez v1, :cond_1e
@@ -580,22 +644,22 @@
 
     return-void
 
-    .line 111
+    .line 122
     :cond_1e
     monitor-exit v0
     :try_end_1f
     .catchall {:try_start_8 .. :try_end_1f} :catchall_25
 
-    .line 112
+    .line 123
     :try_start_1f
     invoke-virtual {p0, p1}, Lcom/android/server/display/K4AutoBrightnessFloor;->onChange(Z)V
     :try_end_22
     .catchall {:try_start_1f .. :try_end_22} :catchall_28
 
-    .line 114
+    .line 125
     goto :goto_29
 
-    .line 104
+    .line 115
     :cond_23
     :goto_23
     :try_start_23
@@ -603,7 +667,7 @@
 
     return-void
 
-    .line 111
+    .line 122
     :catchall_25
     move-exception p0
 
@@ -616,11 +680,11 @@
     :try_end_28
     .catchall {:try_start_27 .. :try_end_28} :catchall_28
 
-    .line 113
+    .line 124
     :catchall_28
     move-exception p0
 
-    .line 115
+    .line 126
     :goto_29
     return-void
 .end method
@@ -632,16 +696,16 @@
 
     monitor-enter v0
 
-    .line 77
+    .line 86
     :try_start_3
     invoke-static {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->state(Lcom/android/server/display/AutomaticBrightnessController;)Lcom/android/server/display/K4AutoBrightnessFloor;
 
     move-result-object p0
 
-    .line 78
+    .line 87
     iget-boolean v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mReadOk:Z
 
-    if-nez v1, :cond_4e
+    if-nez v1, :cond_60
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -653,20 +717,20 @@
 
     if-gez v1, :cond_16
 
-    goto :goto_4e
+    goto :goto_60
 
-    .line 79
+    .line 88
     :cond_16
     iget-boolean v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mRegistered:Z
 
-    if-nez v1, :cond_47
+    if-nez v1, :cond_59
 
-    .line 80
+    .line 89
     iget-object v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mResolver:Landroid/content/ContentResolver;
     :try_end_1c
-    .catchall {:try_start_3 .. :try_end_1c} :catchall_52
+    .catchall {:try_start_3 .. :try_end_1c} :catchall_64
 
-    .line 82
+    .line 91
     :try_start_1c
     const-string v2, "auto_brightness_min_floor_enabled"
 
@@ -680,7 +744,7 @@
 
     invoke-virtual {v1, v2, v4, p0, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;I)V
 
-    .line 83
+    .line 92
     const-string v2, "auto_brightness_min_floor"
 
     invoke-static {v2}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
@@ -688,42 +752,60 @@
     move-result-object v2
 
     invoke-virtual {v1, v2, v4, p0, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;I)V
-    :try_end_30
-    .catchall {:try_start_1c .. :try_end_30} :catchall_35
 
-    .line 91
+    .line 93
+    const-string v2, "k4_shoal_forced_off"
+
+    invoke-static {v2}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2, v4, p0, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;I)V
+
+    .line 94
+    const-string v2, "k4_qs_style_restart"
+
+    invoke-static {v2}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2, v4, p0, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;I)V
+    :try_end_42
+    .catchall {:try_start_1c .. :try_end_42} :catchall_47
+
+    .line 102
     nop
 
-    .line 92
+    .line 103
     const/4 v1, 0x1
 
-    :try_start_32
+    :try_start_44
     iput-boolean v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mRegistered:Z
-    :try_end_34
-    .catchall {:try_start_32 .. :try_end_34} :catchall_52
+    :try_end_46
+    .catchall {:try_start_44 .. :try_end_46} :catchall_64
 
-    goto :goto_47
+    goto :goto_59
 
-    .line 84
-    :catchall_35
+    .line 95
+    :catchall_47
     move-exception v2
 
-    .line 86
-    :try_start_36
+    .line 97
+    :try_start_48
     invoke-virtual {v1, p0}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
-    :try_end_39
-    .catchall {:try_start_36 .. :try_end_39} :catchall_3a
+    :try_end_4b
+    .catchall {:try_start_48 .. :try_end_4b} :catchall_4c
 
-    .line 88
-    goto :goto_3b
+    .line 99
+    goto :goto_4d
 
-    .line 87
-    :catchall_3a
+    .line 98
+    :catchall_4c
     move-exception v1
 
-    .line 89
-    :goto_3b
-    :try_start_3b
+    .line 100
+    :goto_4d
+    :try_start_4d
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v1
@@ -733,51 +815,51 @@
     add-long/2addr v1, v3
 
     iput-wide v1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mNextTry:J
-    :try_end_44
-    .catchall {:try_start_3b .. :try_end_44} :catchall_52
+    :try_end_56
+    .catchall {:try_start_4d .. :try_end_56} :catchall_64
 
-    .line 90
+    .line 101
     monitor-exit v0
 
     const/4 p0, 0x0
 
     return p0
 
-    .line 94
-    :cond_47
-    :goto_47
-    :try_start_47
+    .line 105
+    :cond_59
+    :goto_59
+    :try_start_59
     invoke-direct {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->read()V
 
-    .line 95
+    .line 106
     iget p0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mFloor:F
-    :try_end_4c
-    .catchall {:try_start_47 .. :try_end_4c} :catchall_52
+    :try_end_5e
+    .catchall {:try_start_59 .. :try_end_5e} :catchall_64
 
     monitor-exit v0
 
     return p0
 
-    .line 78
-    :cond_4e
-    :goto_4e
-    :try_start_4e
+    .line 87
+    :cond_60
+    :goto_60
+    :try_start_60
     iget p0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mFloor:F
-    :try_end_50
-    .catchall {:try_start_4e .. :try_end_50} :catchall_52
+    :try_end_62
+    .catchall {:try_start_60 .. :try_end_62} :catchall_64
 
     monitor-exit v0
 
     return p0
 
-    .line 76
-    :catchall_52
+    .line 85
+    :catchall_64
     move-exception p0
 
-    :try_start_53
+    :try_start_65
     monitor-exit v0
-    :try_end_54
-    .catchall {:try_start_53 .. :try_end_54} :catchall_52
+    :try_end_66
+    .catchall {:try_start_65 .. :try_end_66} :catchall_64
 
     throw p0
 .end method
@@ -787,7 +869,7 @@
 .method public onChange(Z)V
     .registers 2
 
-    .line 160
+    .line 176
     :try_start_0
     iget-object p1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mAbc:Ljava/lang/ref/WeakReference;
 
@@ -797,18 +879,18 @@
 
     check-cast p1, Lcom/android/server/display/AutomaticBrightnessController;
 
-    .line 161
+    .line 177
     if-nez p1, :cond_10
 
-    .line 162
+    .line 178
     iget-object p1, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mResolver:Landroid/content/ContentResolver;
 
     invoke-virtual {p1, p0}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
 
-    .line 163
+    .line 179
     return-void
 
-    .line 165
+    .line 181
     :cond_10
     iget-object p1, p1, Lcom/android/server/display/AutomaticBrightnessController;->mHandler:Lcom/android/server/display/AutomaticBrightnessController$AutomaticBrightnessHandler;
 
@@ -816,14 +898,14 @@
     :try_end_15
     .catchall {:try_start_0 .. :try_end_15} :catchall_16
 
-    .line 167
+    .line 183
     goto :goto_17
 
-    .line 166
+    .line 182
     :catchall_16
     move-exception p1
 
-    .line 168
+    .line 184
     :goto_17
     return-void
 .end method
@@ -831,7 +913,7 @@
 .method public run()V
     .registers 4
 
-    .line 174
+    .line 190
     :try_start_0
     iget-object v0, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mAbc:Ljava/lang/ref/WeakReference;
 
@@ -841,12 +923,12 @@
 
     check-cast v0, Lcom/android/server/display/AutomaticBrightnessController;
 
-    .line 175
+    .line 191
     if-nez v0, :cond_b
 
     return-void
 
-    .line 176
+    .line 192
     :cond_b
     const-class v1, Lcom/android/server/display/K4AutoBrightnessFloor;
 
@@ -854,7 +936,7 @@
     :try_end_e
     .catchall {:try_start_0 .. :try_end_e} :catchall_24
 
-    .line 177
+    .line 193
     :try_start_e
     iget-boolean v2, p0, Lcom/android/server/display/K4AutoBrightnessFloor;->mRegistered:Z
 
@@ -864,16 +946,16 @@
 
     return-void
 
-    .line 178
+    .line 194
     :cond_14
     invoke-direct {p0}, Lcom/android/server/display/K4AutoBrightnessFloor;->read()V
 
-    .line 179
+    .line 195
     monitor-exit v1
     :try_end_18
     .catchall {:try_start_e .. :try_end_18} :catchall_21
 
-    .line 180
+    .line 196
     :try_start_18
     iget-boolean v1, v0, Lcom/android/server/display/AutomaticBrightnessController;->mLightSensorEnabled:Z
 
@@ -885,11 +967,11 @@
     :try_end_20
     .catchall {:try_start_18 .. :try_end_20} :catchall_24
 
-    .line 182
+    .line 198
     :cond_20
     goto :goto_25
 
-    .line 179
+    .line 195
     :catchall_21
     move-exception v0
 
@@ -903,11 +985,11 @@
     :try_end_24
     .catchall {:try_start_23 .. :try_end_24} :catchall_24
 
-    .line 181
+    .line 197
     :catchall_24
     move-exception v0
 
-    .line 183
+    .line 199
     :goto_25
     return-void
 .end method

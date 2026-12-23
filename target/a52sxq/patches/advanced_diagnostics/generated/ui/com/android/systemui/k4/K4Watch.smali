@@ -85,7 +85,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 33
+    .line 37
     const-string v0, "com.samsung.android.lool"
 
     const-string v1, "com.samsung.android.photoremasterservice"
@@ -98,7 +98,7 @@
 
     sput-object v0, Lcom/android/systemui/k4/K4Watch;->PACKAGES:[Ljava/lang/String;
 
-    .line 37
+    .line 41
     const-string v0, "SmartManager_v5"
 
     const-string v1, "PhotoRemasterService"
@@ -117,16 +117,16 @@
 .method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/k4/K4Network$Sink;)V
     .registers 3
 
-    .line 50
+    .line 54
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 51
+    .line 55
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch;->context:Landroid/content/Context;
 
-    .line 52
+    .line 56
     iput-object p2, p0, Lcom/android/systemui/k4/K4Watch;->sink:Lcom/android/systemui/k4/K4Network$Sink;
 
-    .line 53
+    .line 57
     return-void
 .end method
 
@@ -135,14 +135,14 @@
 .method public start()V
     .registers 3
 
-    .line 56
+    .line 60
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch;->current:Lcom/android/systemui/k4/K4Watch$Session;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 57
+    .line 61
     :cond_5
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session;
 
@@ -152,32 +152,32 @@
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Watch;->current:Lcom/android/systemui/k4/K4Watch$Session;
 
-    .line 58
+    .line 62
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch;->current:Lcom/android/systemui/k4/K4Watch$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Watch$Session;->open()V
 
-    .line 59
+    .line 63
     return-void
 .end method
 
 .method public stop()V
     .registers 3
 
-    .line 62
+    .line 66
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch;->current:Lcom/android/systemui/k4/K4Watch$Session;
 
-    .line 63
+    .line 67
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Watch;->current:Lcom/android/systemui/k4/K4Watch$Session;
 
-    .line 64
+    .line 68
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Watch$Session;->close()V
 
-    .line 65
+    .line 69
     :cond_a
     return-void
 .end method

@@ -296,6 +296,12 @@ public final class LogicTest {
 
         // now playing (getTrackInfo)
         eq(SlimLogic.trackInfo("Artist", "Album", "Song", 185000, null), "03:05 | Artist - Song", "with duration");
+        java.util.Locale before = java.util.Locale.getDefault();
+        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"));
+        eq(SlimLogic.trackInfo("Artist", "Album", "Song", 185000, null),
+                String.format(java.util.Locale.getDefault(), "%02d:%02d", 3, 5) + " | Artist - Song",
+                "duration in the language's digits");
+        java.util.Locale.setDefault(before);
         eq(SlimLogic.trackInfo("Artist", "Album", "Song", 0, null), "Artist - Song", "no duration");
         eq(SlimLogic.trackInfo("Artist", null, "Song", 185000, "T - X"), "T - X", "no album: fallback");
         eq(SlimLogic.joinTitle("T", "X"), "T - X", "title - text");

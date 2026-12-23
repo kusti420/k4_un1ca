@@ -122,6 +122,35 @@ final class ModuleSpec {
     private static final Pattern DURATION = Pattern.compile("[0-9]+(ms|s|m|h)");
 
     /** The manifest or menu is not acceptable; message starts with FILE:LINE:COL. */
+    /** Words a template in the reader's language; the parser's own diagnostics stay in English. */
+    interface Words {
+        String say(String template, Object... args);
+    }
+
+    static final Words ENGLISH = (template, args) -> String.format(Locale.ROOT, template, args);
+
+    static final String NET_LAN = "Network: only %1$s, on your home network. Links it hands back must point to the same address.";
+    static final String NET = "Network: only %1$s, on the internet. Links it hands back must point to the same address.";
+    static final String BURSTS = "Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time.";
+    static final String CONTINUOUS = "Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone.";
+    static final String MEDIA = "Plays audio through your headphones.";
+    static final String LOADS = "Wi-Fi in Abyss for a moment when you open one of its lists.";
+    static final String CAPTURES = "Saves the song you hear when you press Volume Down + Power (to Captures).";
+    static final String PURE = "Runs no code of its own: Abyss draws its screens and plays its audio. It can't read your files, other modules or your keys.";
+    static final String NEEDED = "%1$s is needed";
+    static final String TEXT = "%1$s must be text";
+    static final String LENGTH = "%1$s: %2$s to %3$s characters";
+    static final String LOOK = "%1$s doesn't look right";
+    static final String NUMBER = "%1$s must be a number";
+    static final String WHOLE = "%1$s must be a whole number";
+    static final String RANGE = "%1$s must be %2$s to %3$s";
+    static final String RANGE_UNIT = "%1$s must be %2$s to %3$s %4$s";
+    static final String ON_OFF = "%1$s must be on or off";
+    static final String CHOICE = "%1$s: not one of the choices";
+    static final String CHOICE_LIST = "%1$s must be a list of choices";
+    static final String PICK_MIN = "%1$s: pick at least %2$s";
+    static final String PICK_MAX = "%1$s: pick at most %2$s";
+
     static final class Invalid extends Exception {
         private static final long serialVersionUID = 1L;
 
@@ -155,51 +184,55 @@ final class ModuleSpec {
 
         /** null when v is acceptable, else the reason in plain words. */
         String check(Object v) {
+            return check(v, ENGLISH);
+        }
+
+        String check(Object v, Words words) {
             if (v == null) {
-                return optional || isSecret() ? null : label + " is needed";
+                return optional || isSecret() ? null : words.say(NEEDED, label);
             }
             switch (type) {
                 case "text":
                 case "secret": {
                     if (!(v instanceof String)) {
-                        return label + " must be text";
+                        return words.say(TEXT, label);
                     }
                     String s = (String) v;
                     if (s.length() < minLength || s.length() > maxLength) {
-                        return label + ": " + minLength + " to " + maxLength + " characters";
+                        return words.say(LENGTH, label, "" + minLength, "" + maxLength);
                     }
                     if (pattern != null && !Pattern.compile(pattern).matcher(s).matches()) {
-                        return label + " doesn't look right";
+                        return words.say(LOOK, label);
                     }
                     return null;
                 }
                 case "number": {
                     if (!(v instanceof Long || v instanceof Double)) {
-                        return label + " must be a number";
+                        return words.say(NUMBER, label);
                     }
                     double d = ((Number) v).doubleValue();
                     if (integer && d != Math.rint(d)) {
-                        return label + " must be a whole number";
+                        return words.say(WHOLE, label);
                     }
                     if (min != null && d < min || max != null && d > max) {
-                        return label + " must be " + fmt(min) + " to " + fmt(max)
-                                + (unit == null ? "" : " " + unit);
+                        return unit == null ? words.say(RANGE, label, fmt(min), fmt(max))
+                                : words.say(RANGE_UNIT, label, fmt(min), fmt(max), unit);
                     }
                     return null;
                 }
                 case "bool":
-                    return v instanceof Boolean ? null : label + " must be on or off";
+                    return v instanceof Boolean ? null : words.say(ON_OFF, label);
                 case "enum":
                     for (String[] c : choices) {
                         if (c[0].equals(v)) {
                             return null;
                         }
                     }
-                    return label + ": not one of the choices";
+                    return words.say(CHOICE, label);
                 case "set": {
                     // settings:set: a list of choice values, each at most once.
                     if (!(v instanceof List)) {
-                        return label + " must be a list of choices";
+                        return words.say(CHOICE_LIST, label);
                     }
                     List<?> l = (List<?>) v;
                     Set<Object> seen = new HashSet<>();
@@ -209,14 +242,14 @@ final class ModuleSpec {
                             known |= c[0].equals(x);
                         }
                         if (!known || !seen.add(x)) {
-                            return label + ": not one of the choices";
+                            return words.say(CHOICE, label);
                         }
                     }
                     if (min != null && l.size() < min) {
-                        return label + ": pick at least " + fmt(min);
+                        return words.say(PICK_MIN, label, fmt(min));
                     }
                     if (max != null && l.size() > max) {
-                        return label + ": pick at most " + fmt(max);
+                        return words.say(PICK_MAX, label, fmt(max));
                     }
                     return null;
                 }
@@ -1445,40 +1478,34 @@ final class ModuleSpec {
     }
 
     /** The install sheet's list, in plain words. */
-    List<Permission> permissions(Map<String, Object> values) {
+    List<Permission> permissions(Map<String, Object> values, Words words) {
         List<Permission> out = new ArrayList<>();
         for (String o : netOrigins(values)) {
-            out.add(new Permission(isLan(o)
-                    ? "Network: only " + o + ", on your home network. Links it hands back "
-                            + "must point to the same address."
-                    : "Network: only " + o + ", on the internet. Links it hands back must "
-                            + "point to the same address.",
+            out.add(new Permission(words.say(isLan(o) ? NET_LAN : NET, o),
                     "net " + o + (isLan(o) ? " lan" : "")));
         }
         if (bursts) {
-            out.add(new Permission("Wi-Fi in Abyss while it plays: a short burst every so often "
-                    + "(15 seconds to a few minutes), not all the time.",
+            out.add(new Permission(words.say(BURSTS),
                     "lease wifi bursts while playing"));
         }
         if (continuous) {
-            out.add(new Permission("Wi-Fi in Abyss the whole time it plays: a live stream "
-                    + "keeps Wi-Fi on, so it uses more battery than music on the phone.",
+            out.add(new Permission(words.say(CONTINUOUS),
                     "lease wifi while playing"));
         }
         if (streams) {
-            out.add(new Permission("Plays audio through your headphones.", "needs media"));
+            out.add(new Permission(words.say(MEDIA),
+                    "needs media"));
         }
         if (loads) {
-            out.add(new Permission("Wi-Fi in Abyss for a moment when you open one of its "
-                    + "lists.", "lease wifi while a screen loads"));
+            out.add(new Permission(words.say(LOADS),
+                    "lease wifi while a screen loads"));
         }
         if (captures) {
-            out.add(new Permission("Saves the song you hear when you press Volume Down + Power "
-                    + "(to Captures).", "post capture"));
+            out.add(new Permission(words.say(CAPTURES),
+                    "post capture"));
         }
-        out.add(new Permission("Runs no code of its own: Abyss draws its screens and plays its "
-                + "audio. It can't read your files, other modules or your keys.",
-                "runtime pure"));
+        out.add(new Permission(words.say(PURE),
+                    "runtime pure"));
         return out;
     }
 }

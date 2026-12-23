@@ -6598,18 +6598,18 @@
 .end method
 
 .method private showMemory()V
-    .registers 5
+    .registers 6
 
     .line 1095
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemText:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_36
+    if-eqz v0, :cond_53
 
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemBar:Landroid/widget/ProgressBar;
 
     if-nez v0, :cond_9
 
-    goto :goto_36
+    goto :goto_53
 
     .line 1096
     :cond_9
@@ -6623,9 +6623,39 @@
 
     move-result-object v1
 
-    iget v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
+    iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mCtx:Landroid/content/Context;
 
-    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
+
+    move-result-object v2
+
+    iget v3, p0, Lcom/android/systemui/recents/slim/SlimPanel;->mMemFree:I
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    filled-new-array {v3}, [Ljava/lang/Object;
+
+    move-result-object v3
+
+    const-string v4, "%d"
+
+    invoke-static {v2, v4, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6661,8 +6691,8 @@
     return-void
 
     .line 1095
-    :cond_36
-    :goto_36
+    :cond_53
+    :goto_53
     return-void
 .end method
 

@@ -11,4 +11,13 @@
     <string name="ota_alert_downloading">جارٍ تنزيل التحديث</string>
     <string name="ota_alert_progress">⁦%1$d%%⁩ (⁦%2$d / %3$d⁩ م.ب.)</string>
     <string name="ota_alert_space">حرّر ⁦%1$d⁩ م.ب. المطلوب: ⁦%2$d⁩ م.ب.، المتاح: ⁦%3$d⁩ م.ب.</string>
+    <string name="ota_result_channel">نتائج التحديثات</string>
+    <string name="ota_result_fail_title">لم يتم تثبيت التحديث</string>
+    <string name="ota_result_ok_title">تم تحديث البرنامج</string>
+    <string name="ota_result_ok">يعمل هاتفك الآن بالإصدار %s.</string>
+    <string name="ota_result_again">افتح تحديث البرنامج للمحاولة مرة أخرى.</string>
+    <string name="ota_result_still">لا يزال هاتفك يعمل بالإصدار %s.</string>
+    <string name="ota_result_battery">كان مستوى البطارية منخفضًا جدًا. اشحن الهاتف أولاً.</string>
+    <string name="ota_result_file">تعذر على وضع الاسترداد قراءة ملف التحديث.</string>
+    <string name="ota_result_installer">توقف برنامج التثبيت في وضع الاسترداد بسبب خطأ.</string>
 </resources>

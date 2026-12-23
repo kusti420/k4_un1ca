@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/IntConsumer;
+.implements Landroid/view/ViewTreeObserver$OnPreDrawListener;
 
 
 # instance fields
@@ -24,13 +24,15 @@
 
 
 # virtual methods
-.method public final accept(I)V
-    .registers 3
+.method public final onPreDraw()Z
+    .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda45;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$3$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(I)V
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$14$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()Z
 
-    return-void
+    move-result v0
+
+    return v0
 .end method

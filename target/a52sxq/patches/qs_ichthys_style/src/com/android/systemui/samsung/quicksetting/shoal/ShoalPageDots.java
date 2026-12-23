@@ -18,6 +18,7 @@ final class ShoalPageDots extends View {
     static final float DOT = 6f;
     static final float ACTIVE_WIDTH = 18f;
     static final float SPACE = 6f;
+    private static final float SPACE_MIN = 3f;
 
     private final Paint active = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint inactive = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -108,15 +109,38 @@ final class ShoalPageDots extends View {
                 resolveSize(h + getPaddingTop() + getPaddingBottom(), heightSpec));
     }
 
+    /**
+     * The space between marks in {@code width} px: {@code full} where the row has room; in a narrower one (the side
+     * column's gap, ShoalHeader.Footer) the spaces close up first, to half, so that the dots keep their size.
+     */
+    static float spacing(float width, float marks, int gaps, float full) {
+        return Math.max(full * SPACE_MIN / SPACE, Math.min(full, (width - marks) / gaps));
+    }
+
+    /** What is left to scale down when the closest spacing is still too wide: 1 = full size. */
+    private float fit() {
+        float marks = ((count - 1) * DOT + ACTIVE_WIDTH) * density;
+        float space = spacing(getWidth(), marks, count, SPACE * density);
+        return Math.min(1f, getWidth() / (marks + (count - 1) * space + (space < SPACE * density ? space : 0)));
+    }
+
+    /** The drawn diameter of a dot in dp. */
+    float drawnDot() {
+        return DOT * fit();
+    }
+
     @Override
     protected void onDraw(Canvas c) {
         if (count <= 1) return;
-        float dot = DOT * density, space = SPACE * density, extra = (ACTIVE_WIDTH - DOT) * density;
+        float dot = DOT * density, extra = (ACTIVE_WIDTH - DOT) * density;
+        float space = spacing(getWidth(), count * dot + extra, count, SPACE * density);
         float total = (count - 1) * (dot + space) + dot + extra;
         boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
         float x = (getWidth() - total) / 2f;
         float top = (getHeight() - dot) / 2f;
         float p = Math.max(0f, Math.min(position, count - 1));
+        float fit = fit();
+        c.scale(fit, fit, getWidth() / 2f, getHeight() / 2f);
         for (int k = 0; k < count; k++) {
             int i = rtl ? count - 1 - k : k;
             float on = Math.max(0f, 1f - Math.abs(p - i));        // 1 on the current page, 0 one page away

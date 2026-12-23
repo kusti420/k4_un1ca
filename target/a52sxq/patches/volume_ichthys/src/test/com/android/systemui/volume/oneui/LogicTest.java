@@ -61,14 +61,24 @@ public final class LogicTest {
 
     /** Light theme: number, dots and icon are readable over anything, and the level stays visible on it. */
     static void contrast() {
-        int tint = VolumeDialogSlidersViewBinder.ONEUI_BLUR_FOREGROUND_LIGHT;
-        double a = (tint >>> 24) / 255.0, glyph = lum(OneUiVolumeSlider.Specs.LIGHT.glyph & 255);
-        for (int behind : new int[] {0, 64, 128, 255}) {
+        contrast("light", VolumeDialogSlidersViewBinder.ONEUI_BLUR_FOREGROUND_LIGHT, OneUiVolumeSlider.Specs.LIGHT);
+        contrast("dark", VolumeDialogSlidersViewBinder.ONEUI_BLUR_FOREGROUND, OneUiVolumeSlider.Specs.DARK);
+    }
+
+    /** Number, icon and level stay readable on the pill whatever is behind it: the glyphs stand on the track or the level. */
+    static void contrast(String theme, int tint, OneUiVolumeSlider.Specs.Palette colors) {
+        double a = (tint >>> 24) / 255.0, fa = (colors.fill >>> 24) / 255.0, glyph = lum(colors.glyph & 255);
+        for (int behind : new int[] {0, 64, 128, 192, 255}) {
             double track = behind * (1 - a) + (tint & 255) * a;
-            check("glyph over " + behind, (lum(track) + .05) / (glyph + .05) >= 3);
-            double fa = (OneUiVolumeSlider.Specs.LIGHT.fill >>> 24) / 255.0;
-            check("level over " + behind, 255 * fa + track * (1 - fa) - track >= 40);
+            double level = (colors.fill & 255) * fa + track * (1 - fa);
+            check(theme + " glyph on the track over " + behind, ratio(glyph, lum(track)) >= 3);
+            check(theme + " glyph on the level over " + behind, ratio(glyph, lum(level)) >= 3);
+            check(theme + " level over " + behind, level - track >= 40);
         }
+    }
+
+    static double ratio(double a, double b) {
+        return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
     }
 
     public static void main(String[] args) {

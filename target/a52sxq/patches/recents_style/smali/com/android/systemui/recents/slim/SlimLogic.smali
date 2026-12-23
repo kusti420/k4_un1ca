@@ -3535,11 +3535,11 @@
     .registers 8
 
     .line 456
-    if-eqz p0, :cond_5b
+    if-eqz p0, :cond_5d
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_5d
 
-    if-eqz p2, :cond_5b
+    if-eqz p2, :cond_5d
 
     .line 457
     new-instance p1, Ljava/lang/StringBuilder;
@@ -3569,7 +3569,7 @@
 
     cmp-long p1, p3, p1
 
-    if-eqz p1, :cond_5a
+    if-eqz p1, :cond_5c
 
     .line 459
     const-wide/32 p1, 0xea60
@@ -3585,7 +3585,9 @@
     rem-long/2addr p3, v0
 
     .line 460
-    sget-object p5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object p5
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -3630,11 +3632,11 @@
     return-object p0
 
     .line 462
-    :cond_5a
+    :cond_5c
     return-object p0
 
     .line 464
-    :cond_5b
+    :cond_5d
     return-object p5
 .end method
 

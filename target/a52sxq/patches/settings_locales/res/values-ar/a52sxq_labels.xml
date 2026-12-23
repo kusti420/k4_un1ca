@@ -12,7 +12,7 @@
     <string name="sec_ext_oneui6_volume_title">شريط تمرير درجة الصوت في One UI (IchthysOS)</string>
     <string name="sec_ext_oneui6_volume_summary">عرض مستوى الصوت الحالي بالأرقام على شريط رفيع بحواف مستديرة.</string>
     <string name="sec_ext_shoal_qs_title">لوحة IchthysOS السريعة (تجريبية)</string>
-    <string name="sec_ext_shoal_qs_summary">عرض أزرار الضبط السريع بتخطيط IchthysOS. عند التفعيل لن تُطبّق إعدادات شبكة الأزرار وصورها في QuickStar من Good Lock ولا إعدادات تخطيط اللوحة السريعة في One UI. يُعاد تشغيل شريط الحالة عند تغيير هذا الخيار.</string>
+    <string name="sec_ext_shoal_qs_summary">عرض أزرار الضبط السريع بتخطيط IchthysOS. لن تُطبّق شبكة الأزرار وصورها في QuickStar ولا إعدادات تخطيط اللوحة السريعة في One UI. يُعاد تشغيل شريط الحالة عند تغيير هذا الخيار.</string>
     <string name="sec_ext_shoal_accent_title">لون التمييز</string>
     <string name="sec_ext_shoal_accent_summary">استخدام لون السمة للأزرار النشطة والنقاط وثواني الساعة وأشرطة التمرير كما في IchthysOS.</string>
     <string name="sec_ext_shoal_clock_title">الساعة في اللوحة المطوية</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">لون خلفية الشريط الجانبي</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">لون نص الشريط الجانبي</string>
     <string name="sec_ext_slim_recents_tips_title">تلميحات</string>
-    <string name="sec_ext_slim_recents_tips_summary">اضغط مجدداً على زر التطبيقات الأخيرة للعودة إلى التطبيق السابق. اضغط مطولاً على البطاقة لعرض معلومات التطبيق أو تقسيم الشاشة أو فرض الإيقاف، وعلى رمز التطبيق لإضافته إلى المفضلة. ضمّ إصبعين على القائمة لإغلاق كل التطبيقات. إذا فعّلت تثبيت النوافذ في إعدادات الحماية، يمكنك تثبيت التطبيق الحالي باستخدام رمز الدبوس.</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">التطبيق السابق</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">اضغط مجدداً على زر التطبيقات الأخيرة للعودة إلى التطبيق السابق.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">خيارات البطاقة</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">اضغط مطولاً على البطاقة لعرض معلومات التطبيق أو تقسيم الشاشة أو فرض الإيقاف، وعلى رمز التطبيق لإضافته إلى المفضلة.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">إغلاق الكل</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">ضمّ إصبعين على القائمة لإغلاق كل التطبيقات.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">تثبيت تطبيق</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">إذا فعّلت تثبيت النوافذ في إعدادات الحماية، يمكنك تثبيت التطبيق الحالي باستخدام رمز الدبوس على بطاقته.</string>
     <string name="sec_ext_gpu_driver_add_checking">جارٍ التحقق من برنامج التشغيل…</string>
     <string name="sec_ext_kernel_list_title">النواة</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (في ‎/vendor)</string>
     <string name="sec_ext_gpu_driver_label_module">برنامج تشغيل الوحدة %1$s</string>
     <string name="sec_ext_gpu_driver_label_added">برنامج تشغيل مضاف</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (تمت إضافة: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (الوحدة %2$s)</string>
     <string name="sec_ext_gpu_driver_missing_title">برنامج تشغيل الرسومات غير متاح</string>
     <string name="sec_ext_gpu_driver_missing_summary">ملفات %1$s مفقودة أو تالفة، لذا يُستخدم %2$s.</string>
     <string name="sec_ext_gpu_driver_rejected_title">لم يتم تثبيت برنامج تشغيل الرسومات</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">هل تريد التبديل إلى %1$s؟</string>
     <string name="sec_ext_kernel_reinstall_title">هل تريد إعادة تثبيت %1$s؟</string>
     <string name="sec_ext_kernel_msg_experimental">نواة تجريبية. قد يتعذر تشغيل الهاتف أو قد لا تعمل بعض الميزات.</string>
+    <string name="sec_ext_kernel_notes_5_4">نواة Linux 5.4 الأقدم، مبنية مع هذا النظام. الروت مضمّن (ReSukiSU مع إخفاء الروت SUSFS). بعض تحديثات نظام Google Play الأحدث لا تعمل معها.</string>
+    <string name="sec_ext_kernel_notes_6_12">نواة Linux 6.12 مع الروت (ReSukiSU) كوحدة، من دون إخفاء الروت SUSFS. تم الإبلاغ عن عمليات إعادة تشغيل عشوائية على بعض الهواتف، ولم يتأكد الإصلاح بعد.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">نواة Linux 6.12 التي يثبّتها هذا النظام افتراضياً. الروت (ReSukiSU) وإخفاء الروت SUSFS مدمجان. تم الإبلاغ عن عمليات إعادة تشغيل عشوائية على بعض الهواتف، ولم يتأكد الإصلاح بعد.</string>
     <string name="sec_ext_kernel_msg_how">سيُعاد تشغيل الهاتف في TWRP لتثبيت النواة، ثم يُعاد تشغيله تلقائياً. يستغرق ذلك نحو دقيقة. لا تلمس الهاتف أثناء ذلك.</string>
     <string name="sec_ext_kernel_msg_default">ستُكتب نواة هذا الإصدار من النظام من جديد (boot وvendor_boot وdtbo) كما يثبّتها النظام تماماً.</string>
     <string name="sec_ext_kernel_msg_rollback">إذا لم يبدأ تشغيل الهاتف، فأوقف تشغيله ثم اضغط مطولاً على زري رفع الصوت والتشغيل مع توصيل كابل USB لفتح TWRP. اضغط على Install وثبّت %1$s. يبقى الملف في مكانه ما دامت نواة أخرى محددة.</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">المساحة غير كافية في %1$s (المتاح %2$d ميغابايت والمطلوب %3$d ميغابايت). لم يتغير شيء.</string>
     <string name="sec_ext_kernel_msg_lock">قفل الشاشة مفعّل. قد يُطلب منك إدخال رمز PIN أو النمط أو كلمة المرور في وضع الاسترداد قبل تثبيت النواة. أدخله هناك للمتابعة.</string>
     <string name="sec_ext_kernel_err_io">تعذّر تحضير ملفات التثبيت. لم يتغير شيء.</string>
+    <string name="sec_ext_kernel_err_queued">هناك مهمة أخرى قيد الانتظار في وضع الريكفري. أعد التشغيل إلى الريكفري لتنفيذها، ثم حاول مرة أخرى. إذا لم تكن أنت من بدأها، فانسخ بياناتك احتياطيًا أولاً لأنها قد تمحوها.</string>
     <string name="sec_ext_kernel_err_reboot">تعذّرت إعادة تشغيل الهاتف في TWRP. لم يتغير شيء.</string>
     <string name="sec_ext_kernel_warn_tethering">لم يتم اختبار هذا الروم مع إصدار Tethering %2$s على %1$s. قد لا تعمل نقطة الاتصال وربط USB على %1$s. لا يتأثر أي شيء آخر، ويمكنك الرجوع في أي وقت من الإعدادات &gt; النواة.</string>
     <string name="sec_ext_kernel_switch_anyway">التبديل على أي حال</string>
     <string name="sec_ext_kernel_err_tethering">يتعذّر على هذا النظام تأكيد دعم %1$s للإصدار %2$s من ميزة مشاركة الإنترنت. احتفظ بالنواة الحالية (%3$s). يتجاوز تثبيت %1$s يدوياً في TWRP هذا الفحص وقد يؤدي إلى إعادة التشغيل باستمرار. انتظر إصداراً متوافقاً من النظام.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">لا يمكن للنواة %1$s تشغيل الإصدار %2$s من ميزة مشاركة الإنترنت، المثبَّت عبر تحديث نظام Google Play، ولن يبدأ تشغيل الهاتف. تم الاحتفاظ بالنواة الحالية (%3$s).</string>
     <string name="sec_ext_kernel_done_title">تم تثبيت النواة</string>
     <string name="sec_ext_kernel_done_summary">النواة %1$s قيد التشغيل (Linux %2$s).</string>
     <string name="sec_ext_kernel_failed_title">لم يكتمل تبديل النواة</string>

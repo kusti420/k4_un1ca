@@ -15,6 +15,8 @@
 
 
 # static fields
+.field private static final SIM_CARD_STATE:Ljava/lang/String; = "android.telephony.action.SIM_CARD_STATE_CHANGED"
+
 .field private static final UNKNOWN:Ljava/lang/String; = "unknown"
 
 .field private static pendingRemoval:Lcom/android/systemui/k4/K4Network$DataPolicy;
@@ -82,23 +84,223 @@
 .method public constructor <init>(Landroid/content/Context;Lcom/android/systemui/k4/K4Network$Sink;)V
     .registers 3
 
-    .line 38
+    .line 44
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 39
+    .line 45
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network;->context:Landroid/content/Context;
 
-    .line 40
+    .line 46
     iput-object p2, p0, Lcom/android/systemui/k4/K4Network;->sink:Lcom/android/systemui/k4/K4Network$Sink;
 
-    .line 41
+    .line 47
     return-void
+.end method
+
+.method static atExport(Landroid/os/Bundle;)V
+    .registers 4
+
+    .line 89
+    const-string v0, "unknown"
+
+    :try_start_2
+    const-string v1, "sys.wifi_fw_recovery"
+
+    invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/android/systemui/k4/K4Network;->fwState(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+    :try_end_c
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_c} :catch_d
+    .catch Ljava/lang/LinkageError; {:try_start_2 .. :try_end_c} :catch_d
+
+    .line 90
+    goto :goto_f
+
+    :catch_d
+    move-exception v1
+
+    move-object v1, v0
+
+    .line 91
+    :goto_f
+    :try_start_f
+    const-string v2, "sys.wifi_dp_watchdog"
+
+    invoke-static {v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/android/systemui/k4/K4Network;->dpState(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_19
+    .catch Ljava/lang/RuntimeException; {:try_start_f .. :try_end_19} :catch_1a
+    .catch Ljava/lang/LinkageError; {:try_start_f .. :try_end_19} :catch_1a
+
+    goto :goto_1b
+
+    .line 92
+    :catch_1a
+    move-exception v2
+
+    :goto_1b
+    nop
+
+    .line 93
+    const-string v2, "export_wifi_fw"
+
+    invoke-virtual {p0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 94
+    const-string v1, "export_wifi_dp"
+
+    invoke-virtual {p0, v1, v0}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 95
+    return-void
+.end method
+
+.method static dpState(Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+
+    .line 77
+    const-string v0, "unknown"
+
+    if-nez p0, :cond_5
+
+    return-object v0
+
+    .line 78
+    :cond_5
+    const-string v1, "unwedge:"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_10
+
+    const-string p0, "restarting"
+
+    return-object p0
+
+    .line 79
+    :cond_10
+    const-string v1, "recovered:"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1b
+
+    const-string p0, "recovered"
+
+    return-object p0
+
+    .line 80
+    :cond_1b
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
+
+    move-result v1
+
+    sparse-switch v1, :sswitch_data_52
+
+    :cond_22
+    goto :goto_4b
+
+    :sswitch_23
+    const-string v1, "idle"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_22
+
+    const/4 v1, 0x0
+
+    goto :goto_4c
+
+    :sswitch_2d
+    const-string v1, "off"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_22
+
+    const/4 v1, 0x2
+
+    goto :goto_4c
+
+    :sswitch_37
+    const-string v1, "ok"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_22
+
+    const/4 v1, 0x1
+
+    goto :goto_4c
+
+    :sswitch_41
+    const-string v1, "failed"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_22
+
+    const/4 v1, 0x3
+
+    goto :goto_4c
+
+    :goto_4b
+    const/4 v1, -0x1
+
+    :goto_4c
+    packed-switch v1, :pswitch_data_64
+
+    .line 82
+    return-object v0
+
+    .line 81
+    :pswitch_50
+    return-object p0
+
+    nop
+
+    :sswitch_data_52
+    .sparse-switch
+        -0x4c696bc3 -> :sswitch_41
+        0xddc -> :sswitch_37
+        0x1ad6f -> :sswitch_2d
+        0x313fd4 -> :sswitch_23
+    .end sparse-switch
+
+    :pswitch_data_64
+    .packed-switch 0x0
+        :pswitch_50
+        :pswitch_50
+        :pswitch_50
+        :pswitch_50
+    .end packed-switch
 .end method
 
 .method private static flag(Z)Ljava/lang/String;
     .registers 1
 
-    .line 75
+    .line 118
     if-eqz p0, :cond_5
 
     const-string p0, "on"
@@ -115,14 +317,14 @@
 .method static fwState(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 60
+    .line 66
     const-string v0, "unknown"
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 61
+    .line 67
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
@@ -230,20 +432,20 @@
     :goto_54
     packed-switch p0, :pswitch_data_7e
 
-    .line 65
+    .line 71
     return-object v0
 
-    .line 64
+    .line 70
     :pswitch_58
     return-object v2
 
-    .line 63
+    .line 69
     :pswitch_59
     const-string p0, "recovering"
 
     return-object p0
 
-    .line 62
+    .line 68
     :pswitch_5c
     const-string p0, "ok"
 
@@ -274,15 +476,117 @@
     .end packed-switch
 .end method
 
+.method static transport(Landroid/net/NetworkCapabilities;)Ljava/lang/String;
+    .registers 2
+
+    .line 106
+    const/4 v0, 0x4
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    const-string p0, "vpn"
+
+    return-object p0
+
+    .line 107
+    :cond_a
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    const-string p0, "wifi"
+
+    return-object p0
+
+    .line 108
+    :cond_14
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasTransport(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1e
+
+    const-string p0, "cellular"
+
+    return-object p0
+
+    .line 109
+    :cond_1e
+    const-string p0, "other"
+
+    return-object p0
+.end method
+
+.method static validity(Landroid/net/NetworkCapabilities;)Ljava/lang/String;
+    .registers 2
+
+    .line 99
+    const/16 v0, 0x11
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    const-string p0, "captive"
+
+    return-object p0
+
+    .line 100
+    :cond_b
+    const/16 v0, 0x10
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_16
+
+    const-string p0, "yes"
+
+    return-object p0
+
+    .line 101
+    :cond_16
+    const/16 v0, 0x18
+
+    invoke-virtual {p0, v0}, Landroid/net/NetworkCapabilities;->hasCapability(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_21
+
+    const-string p0, "partial"
+
+    goto :goto_23
+
+    :cond_21
+    const-string p0, "no"
+
+    :goto_23
+    return-object p0
+.end method
+
 
 # virtual methods
 .method drainWake()Z
     .registers 3
 
-    .line 53
+    .line 59
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 54
+    .line 60
     if-eqz v0, :cond_e
 
     iget-boolean v1, v0, Lcom/android/systemui/k4/K4Network$Session;->screenKnown:Z
@@ -291,16 +595,16 @@
 
     goto :goto_e
 
-    .line 55
+    .line 61
     :cond_9
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->screen(Z)V
 
-    .line 56
+    .line 62
     return v1
 
-    .line 54
+    .line 60
     :cond_e
     :goto_e
     const/4 v0, 0x0
@@ -311,14 +615,14 @@
 .method public start()V
     .registers 3
 
-    .line 44
+    .line 50
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 45
+    .line 51
     :cond_5
     new-instance v0, Lcom/android/systemui/k4/K4Network$Session;
 
@@ -328,32 +632,32 @@
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 46
+    .line 52
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->open()V
 
-    .line 47
+    .line 53
     return-void
 .end method
 
 .method public stop()V
     .registers 3
 
-    .line 70
+    .line 113
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 71
+    .line 114
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Network;->current:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 72
+    .line 115
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network$Session;->close()V
 
-    .line 73
+    .line 116
     :cond_a
     return-void
 .end method

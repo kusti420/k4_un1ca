@@ -2,7 +2,7 @@
 # apexd.status=activated when this action runs; it must finish before zygote-start, when system_server scans APEXes.
 # The script first waits for every APEX node's /dev/block/mapper/*.apex link (ueventd processed its "add"), then checks.
 on post-fs-data
-    exec u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel
+    exec u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel ${ro.boot.a52sxq.k612vb:-0}
 
 # Same check again for an "add" uevent that ueventd handled after the run above (the 5.4 race can relabel late).
 # apexd.status=ready is already set when the run above happens (init.rc's own post-fs-data runs exec_start
@@ -11,7 +11,7 @@ on post-fs-data
 # blocking post-fs-data exec is). The third pass runs after boot completes and only helps later readers. Background
 # (init does not wait), same domain; the script is idempotent and only logs when it changed something.
 on property:apexd.status=ready
-    exec_background u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel apexd-ready
+    exec_background u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel ${ro.boot.a52sxq.k612vb:-0} apexd-ready
 
 on property:sys.boot_completed=1
-    exec_background u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel boot-completed
+    exec_background u:r:apex_dm_relabel:s0 root root -- /system/bin/sh /system/bin/apex_dm_relabel ${ro.boot.a52sxq.k612vb:-0} boot-completed

@@ -3,36 +3,36 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;
+.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;
 
 
 # instance fields
-.field public final synthetic f$0:J
+.field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
 
 # direct methods
-.method public synthetic constructor <init>(J)V
-    .registers 3
+.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
+    .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-wide p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda31;->f$0:J
+    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda31;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final apply(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
-    .registers 4
+.method public final get()I
+    .registers 2
 
     .line 0
-    iget-wide v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda31;->f$0:J
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda31;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    invoke-static {v0, v1, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$cardAction$0(JLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$unlockPill$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()I
 
-    move-result-object p1
+    move-result v0
 
-    return-object p1
+    return v0
 .end method

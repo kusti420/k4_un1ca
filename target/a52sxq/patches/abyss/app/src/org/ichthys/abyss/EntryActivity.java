@@ -80,6 +80,8 @@ public final class EntryActivity extends Activity {
     private TextView mMusicOnly;
     /** Abyss is turned off in Settings: this screen says so and leads to the switch. */
     private boolean mOff;
+    /** A second user, guest or profile: Abyss and its settings are one state for the whole phone, the owner's. */
+    private boolean mOtherUser;
 
     private final AudioDeviceCallback mDeviceCallback = new AudioDeviceCallback() {
         @Override
@@ -101,6 +103,12 @@ public final class EntryActivity extends Activity {
         mAudioManager = getSystemService(AudioManager.class);
 
         mPage = new Page(this, getString(R.string.title), false);
+        mOtherUser = !Enter.systemUser(this);
+        if (mOtherUser) {
+            // Every row below writes persist.abyss.* or /data/misc/abyss for everyone.
+            mPage.intro(getString(R.string.not_owner));
+            return;
+        }
         mOff = !Enter.enabled();
         if (mOff) {
             // No Enter button and no settings pages: they would write persist.abyss.* and
@@ -128,6 +136,9 @@ public final class EntryActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (mOtherUser) {
+            return;
+        }
         if (mOff != !Enter.enabled()) {
             // Turned on or off in Settings while this screen was in the background.
             recreate();

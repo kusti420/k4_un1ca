@@ -25,20 +25,26 @@
 
     move-result p0
 
-    if-eqz p0, :cond_f
+    if-eqz p0, :cond_15
 
-    invoke-static {p1}, Lcom/android/systemupdater/Ota;->cleanup(Landroid/content/Context;)V
+    invoke-static {p1}, Lcom/android/systemupdater/Ota;->cleanup(Landroid/content/Context;)Z
 
-    :cond_f
+    move-result p0
+
+    if-eqz p0, :cond_15
+
+    invoke-static {p1}, Lcom/android/systemupdater/DownloadService;->announce(Landroid/content/Context;)V
+
+    :cond_15
     invoke-static {p1}, Lcom/android/systemupdater/CheckJobService;->schedule(Landroid/content/Context;)V
-    :try_end_12
-    .catchall {:try_start_0 .. :try_end_12} :catchall_16
+    :try_end_18
+    .catchall {:try_start_0 .. :try_end_18} :catchall_1c
 
     invoke-virtual {p2}, Landroid/content/BroadcastReceiver$PendingResult;->finish()V
 
     return-void
 
-    :catchall_16
+    :catchall_1c
     move-exception p0
 
     invoke-virtual {p2}, Landroid/content/BroadcastReceiver$PendingResult;->finish()V

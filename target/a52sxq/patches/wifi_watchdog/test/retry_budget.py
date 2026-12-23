@@ -365,7 +365,11 @@ case "$op" in
         fi ;;
     ping)
         case "$SCENARIO" in weak_*|credit_ping) exit 1 ;; esac
-        echo "$op $*" >> "$W/probes" ;;
+        # "probes" holds the check after a restart. The question asked before one has its own file.
+        case "$*" in
+            "-I wlan0 -c 3 "*) echo "$op $*" >> "$W/prechecks" ;;
+            *) echo "$op $*" >> "$W/probes" ;;
+        esac ;;
     settings)
         if [ "$*" = "list global" ]; then
             # One SettingsProvider snapshot. Preserve changes made during
@@ -960,9 +964,9 @@ def main():
     assert actions(slow) == [one, two] and any(s == "failed" for _, s in slow), slow
     assert len(commands) == 4, commands
     extended, _ = simulate(args.watchdog, "slow", 1050)
+    # A gateway that two restarts did not bring back gets no new round, even after the pause.
     failed = next(t for t, s in extended if s == "failed")
-    next_attempt = next(t for t, s in extended if t > failed and s == one)
-    assert 600 <= next_attempt - failed <= 630, extended
+    assert not [t for t, s in extended if t > failed and s.startswith("unwedge:")], extended
     recovery, _ = simulate(args.watchdog, "recovery", 280)
     assert (69, "recovered:wifi") in recovery, recovery
     assert actions(recovery)[:3] == [one, one, two], recovery
@@ -973,7 +977,7 @@ def main():
                      "169 wifi disable", "172 wifi enable"], calls
     quiet, calls = simulate(args.watchdog, "quiet_toggle", 815)
     assert (188, "failed") in quiet and (198, "off") in quiet, quiet
-    assert calls[4:] == ["798 wifi disable", "801 wifi enable"], calls
+    assert not calls[4:], calls
     for case in ("dual_switch", "dual_error", "dual_empty", "dual_failed"):
         events, calls = simulate(args.watchdog, case, 60)
         expected = [] if case in ("dual_switch", "dual_error") else ["50 wifi disable","53 wifi enable"]
@@ -983,6 +987,13 @@ def main():
     gap, calls = simulate(args.watchdog, "probe_gap", 245)
     assert actions(gap) == [one, two] and len(calls) == 4, (gap, calls)
     assert any(s == "failed" for _, s in gap) and not any(s == "recovered:wifi" for _, s in gap), gap
+    # Every restart answers one probe round, then the link dies again. The first recovery restores the
+    # budget; repeating it within the cooldown must still reach the pause instead of restarting forever.
+    flap, calls = simulate(args.watchdog, "credit_flap", 900)
+    disables = [int(c.split()[0]) for c in calls if c.endswith("wifi disable")]
+    assert (69, "recovered:wifi") in flap and any(s == "failed" for _, s in flap), (flap, calls)
+    paused_at = next(t for t, s in flap if s == "failed")
+    assert disables[:3] == [50, 119, 188] and not [t for t in disables if paused_at <= t < paused_at + 600], (flap, calls)
     stale, _ = simulate(args.watchdog, "stale", 500)
     assert actions(stale) == [one, two], stale
     absent, _ = simulate(args.watchdog, "absent", 1100)

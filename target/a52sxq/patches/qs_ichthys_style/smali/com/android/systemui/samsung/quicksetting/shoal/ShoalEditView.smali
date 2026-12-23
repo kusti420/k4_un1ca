@@ -318,7 +318,7 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/qs/QSHost;I)V
     .registers 23
 
-    .line 181
+    .line 182
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -335,7 +335,7 @@
 
     invoke-direct {v0, v5}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 104
+    .line 105
     new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
 
     const/4 v6, 0x0
@@ -344,7 +344,7 @@
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->strings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
 
-    .line 113
+    .line 114
     new-instance v5, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -355,42 +355,42 @@
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
-    .line 117
+    .line 118
     new-instance v5, Ljava/util/ArrayList;
 
     invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tiles:Ljava/util/List;
 
-    .line 118
+    .line 119
     new-instance v5, Ljava/util/HashMap;
 
     invoke-direct {v5}, Ljava/util/HashMap;-><init>()V
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->bySpec:Ljava/util/HashMap;
 
-    .line 120
+    .line 121
     new-instance v5, Ljava/util/ArrayList;
 
     invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expandedSpecs:Ljava/util/List;
 
-    .line 125
+    .line 126
     new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-direct {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;-><init>()V
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
-    .line 130
+    .line 131
     new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda5;
 
     invoke-direct {v5, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pendingTimeout:Ljava/lang/Runnable;
 
-    .line 136
+    .line 137
     const/4 v5, 0x7
 
     iput v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->columns:I
@@ -399,7 +399,7 @@
 
     iput v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->rows:I
 
-    .line 178
+    .line 179
     new-instance v7, Landroid/graphics/Paint;
 
     const/4 v8, 0x2
@@ -408,21 +408,21 @@
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shadowPaint:Landroid/graphics/Paint;
 
-    .line 509
+    .line 512
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object v7
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shownLocale:Ljava/util/Locale;
 
-    .line 583
+    .line 586
     new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda6;
 
     invoke-direct {v7, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->back:Landroid/window/OnBackInvokedCallback;
 
-    .line 622
+    .line 625
     const/high16 v7, -0x80000000
 
     iput v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastWindowTop:I
@@ -431,24 +431,24 @@
 
     iput v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastHeight:I
 
-    .line 182
+    .line 183
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getContext()Landroid/content/Context;
 
     move-result-object v9
 
-    .line 183
+    .line 184
     iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
-    .line 184
+    .line 185
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    .line 185
+    .line 186
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->host:Lcom/android/systemui/qs/QSHost;
 
-    .line 186
+    .line 187
     iput v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->owner:I
 
-    .line 187
+    .line 188
     invoke-virtual {v9}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v8
@@ -461,14 +461,14 @@
 
     iput v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->density:F
 
-    .line 188
+    .line 189
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->of(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     move-result-object v8
 
     iput-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
-    .line 189
+    .line 190
     invoke-virtual {v9}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v8
@@ -481,54 +481,54 @@
 
     iput v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shownFontScale:F
 
-    .line 190
+    .line 191
     new-instance v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     invoke-direct {v8, v1, v3, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;-><init>(Landroid/content/Context;Lcom/android/systemui/qs/QSHost;I)V
 
     iput-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
-    .line 191
+    .line 192
     invoke-virtual {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setClickable(Z)V
 
-    .line 192
+    .line 193
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setFocusable(Z)V
 
-    .line 193
+    .line 194
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setWillNotDraw(Z)V
 
-    .line 195
+    .line 196
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-direct {v3, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
-    .line 196
+    .line 197
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 197
+    .line 198
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
 
-    .line 198
+    .line 199
     const/high16 v3, 0x41800000    # 16.0f
 
     invoke-direct {v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
     move-result v4
 
-    .line 199
+    .line 200
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     invoke-virtual {v8, v4, v1, v4, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 200
+    .line 201
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
@@ -537,26 +537,26 @@
 
     invoke-virtual {v0, v8, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 203
+    .line 204
     new-instance v8, Landroid/widget/LinearLayout;
 
     invoke-direct {v8, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
-    .line 204
+    .line 205
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
     invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 205
+    .line 206
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
     const/16 v10, 0x10
 
     invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 206
+    .line 207
     new-instance v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     iget-object v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->strings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
@@ -575,7 +575,7 @@
 
     iput-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
-    .line 207
+    .line 208
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     new-instance v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda7;
@@ -584,45 +584,54 @@
 
     invoke-virtual {v8, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 208
+    .line 209
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
+
+    invoke-static {v9, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->barSp(Landroid/content/Context;F)F
+
+    move-result v3
+
+    invoke-virtual {v2, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setTextSize(IF)V
+
+    .line 210
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
-    iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
+    iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 209
+    .line 211
     const/high16 v15, 0x42100000    # 36.0f
 
     invoke-direct {v0, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
-    move-result v11
+    move-result v10
 
-    const/4 v12, -0x2
+    const/4 v11, -0x2
 
-    invoke-direct {v10, v12, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 208
-    invoke-virtual {v2, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v8, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 210
-    const/16 v2, 0x258
+    invoke-virtual {v2, v3, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->display(I)Landroid/graphics/Typeface;
+    .line 212
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Title;
 
-    move-result-object v2
+    const/16 v3, 0x258
+
+    invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->display(I)Landroid/graphics/Typeface;
+
+    move-result-object v3
 
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     iget v8, v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->onTileOff:I
 
-    invoke-static {v9, v2, v3, v8, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->text(Landroid/content/Context;Landroid/graphics/Typeface;FII)Landroid/widget/TextView;
-
-    move-result-object v2
+    invoke-direct {v2, v9, v3, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Title;-><init>(Landroid/content/Context;Landroid/graphics/Typeface;I)V
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
-    .line 211
+    .line 213
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
     const-string v3, "Edit tiles"
@@ -639,7 +648,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 212
+    .line 214
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
     const/high16 v3, 0x40c00000    # 6.0f
@@ -650,106 +659,108 @@
 
     invoke-virtual {v2, v8, v1, v1, v1}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 213
+    .line 215
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v8, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v1, v12, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v2, v1, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 214
+    .line 216
     const/high16 v10, 0x41000000    # 8.0f
 
     invoke-direct {v0, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
-    move-result v11
+    move-result v12
 
-    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+    invoke-virtual {v2, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 215
-    iget-object v11, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
+    .line 217
+    iget-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
-    invoke-virtual {v11, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v12, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 216
+    .line 218
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
-    const-string v11, "Undo"
+    const-string v12, "Undo"
 
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v12
 
     const-string v13, "undo"
 
-    invoke-direct {v0, v13, v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->androidString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v0, v13, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->androidString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v12
 
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     const/4 v14, 0x4
 
-    invoke-direct {v2, v9, v14, v11, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;-><init>(Landroid/content/Context;ILjava/lang/String;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
+    invoke-direct {v2, v9, v14, v12, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;-><init>(Landroid/content/Context;ILjava/lang/String;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
-    .line 217
+    .line 219
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
-    new-instance v11, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda8;
+    new-instance v12, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda8;
 
-    invoke-direct {v11, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
+    invoke-direct {v12, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
-    invoke-virtual {v2, v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 218
+    .line 220
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
-    move-result v11
+    move-result v12
 
     invoke-direct {v0, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
     move-result v13
 
-    invoke-direct {v2, v11, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v2, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 219
+    .line 221
     invoke-direct {v0, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
-    move-result v11
+    move-result v12
 
-    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+    invoke-virtual {v2, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 220
-    iget-object v11, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
+    .line 222
+    iget-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
-    invoke-virtual {v11, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v12, v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 221
+    .line 223
     move v2, v8
 
     new-instance v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
-    const-string v11, "Reset"
+    const-string v12, "Reset"
 
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v12
 
     const-string v13, "reset"
 
-    invoke-direct {v0, v13, v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->androidString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v0, v13, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->androidString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v12
 
-    move v13, v12
+    move v13, v10
+
+    move-object v10, v12
 
     iget-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
@@ -761,23 +772,19 @@
 
     const/16 v14, 0x1f4
 
-    move/from16 v17, v10
-
-    move-object v10, v11
+    move/from16 v17, v11
 
     const/4 v11, 0x2
 
-    move v6, v2
+    move/from16 v6, v16
 
-    move/from16 v2, v16
-
-    move/from16 v1, v17
+    move/from16 v2, v17
 
     invoke-direct/range {v8 .. v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;-><init>(Landroid/content/Context;Ljava/lang/String;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;FI)V
 
     iput-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
-    .line 223
+    .line 225
     iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     new-instance v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda9;
@@ -786,38 +793,49 @@
 
     invoke-virtual {v8, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 224
+    .line 226
+    iget-object v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
+
+    const/high16 v10, 0x41600000    # 14.0f
+
+    invoke-static {v9, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->barSp(Landroid/content/Context;F)F
+
+    move-result v10
+
+    invoke-virtual {v8, v1, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setTextSize(IF)V
+
+    .line 227
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 225
+    .line 228
     invoke-direct {v0, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
     move-result v10
 
     invoke-direct {v8, v2, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 226
-    invoke-direct {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
+    .line 229
+    invoke-direct {v0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
 
-    move-result v1
+    move-result v2
 
-    invoke-virtual {v8, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+    invoke-virtual {v8, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 227
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
-
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
-
-    invoke-virtual {v1, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 228
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
-
+    .line 230
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
+
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
+
+    invoke-virtual {v2, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 231
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
+
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->topBar:Landroid/widget/LinearLayout;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 229
+    .line 232
     const/high16 v10, 0x42600000    # 56.0f
 
     invoke-direct {v0, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
@@ -826,24 +844,24 @@
 
     invoke-direct {v8, v7, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 228
-    invoke-virtual {v1, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 231
+    invoke-virtual {v2, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 232
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
+    .line 235
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
-    invoke-direct {v1, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
+    invoke-direct {v2, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
 
-    iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
+    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
-    .line 233
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
+    .line 236
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 234
+    .line 237
     const/high16 v10, 0x42080000    # 34.0f
 
     invoke-direct {v0, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->px(F)I
@@ -852,16 +870,16 @@
 
     invoke-direct {v8, v7, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 233
-    invoke-virtual {v1, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 235
-    new-instance v1, Landroid/view/View;
-
-    invoke-direct {v1, v9}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
     .line 236
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
+    invoke-virtual {v2, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 238
+    new-instance v2, Landroid/view/View;
+
+    invoke-direct {v2, v9}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 239
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -871,66 +889,66 @@
 
     invoke-direct {v8, v5, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v2, v1, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 239
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
-
-    invoke-direct {v1, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
-
-    iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
-
-    .line 240
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
-
-    invoke-direct {v1, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
-
-    iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
-
-    .line 241
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
-
-    invoke-direct {v1, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
-
-    iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
+    invoke-virtual {v6, v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 242
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
+    invoke-direct {v2, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
 
-    invoke-virtual {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->addView(Landroid/view/View;)V
+    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
     .line 243
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
+    invoke-direct {v2, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
 
-    invoke-virtual {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->addView(Landroid/view/View;)V
+    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     .line 244
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
-    const/4 v2, 0x0
+    invoke-direct {v2, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;Landroid/content/Context;)V
 
-    invoke-direct {v1, v7, v2, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     .line 245
-    neg-int v2, v4
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+    iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
+
+    invoke-virtual {v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->addView(Landroid/view/View;)V
 
     .line 246
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
+
+    iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
+
+    invoke-virtual {v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->addView(Landroid/view/View;)V
 
     .line 247
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-direct {v2, v7, v1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 248
+    neg-int v1, v4
+
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+
+    .line 249
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+
+    .line 250
+    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
-    invoke-virtual {v2, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 248
+    .line 251
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda10;
@@ -939,22 +957,22 @@
 
     iput-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->onPage:Ljava/util/function/IntConsumer;
 
-    .line 250
+    .line 253
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->restyle()V
 
-    .line 251
+    .line 254
     const/4 v1, 0x0
 
     invoke-direct {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->applyInsets(Landroid/view/WindowInsets;)V
 
-    .line 252
+    .line 255
     return-void
 .end method
 
 .method private androidString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 264
+    .line 267
     :try_start_0
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getResources()Landroid/content/res/Resources;
 
@@ -968,7 +986,7 @@
 
     move-result p1
 
-    .line 265
+    .line 268
     if-eqz p1, :cond_17
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getResources()Landroid/content/res/Resources;
@@ -983,15 +1001,15 @@
 
     return-object p1
 
-    .line 267
+    .line 270
     :cond_17
     goto :goto_19
 
-    .line 266
+    .line 269
     :catchall_18
     move-exception p1
 
-    .line 268
+    .line 271
     :goto_19
     return-object p2
 .end method
@@ -999,23 +1017,23 @@
 .method private applyInsets(Landroid/view/WindowInsets;)V
     .registers 8
 
-    .line 645
+    .line 648
     if-nez p1, :cond_6
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getRootWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object p1
 
-    .line 646
+    .line 649
     :cond_6
     nop
 
-    .line 647
+    .line 650
     const/4 v0, 0x0
 
     if-eqz p1, :cond_1f
 
-    .line 648
+    .line 651
     invoke-static {}, Landroid/view/WindowInsets$Type;->statusBars()I
 
     move-result v1
@@ -1024,7 +1042,7 @@
 
     move-result-object v1
 
-    .line 649
+    .line 652
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
 
     move-result v2
@@ -1033,25 +1051,25 @@
 
     move-result-object p1
 
-    .line 650
+    .line 653
     iget v1, v1, Landroid/graphics/Insets;->top:I
 
-    .line 651
+    .line 654
     iget p1, p1, Landroid/graphics/Insets;->bottom:I
 
     goto :goto_21
 
-    .line 647
+    .line 650
     :cond_1f
     move p1, v0
 
     move v1, p1
 
-    .line 653
+    .line 656
     :goto_21
     if-nez v1, :cond_3b
 
-    .line 654
+    .line 657
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1066,7 +1084,7 @@
 
     move-result v2
 
-    .line 655
+    .line 658
     if-eqz v2, :cond_3b
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getResources()Landroid/content/res/Resources;
@@ -1077,7 +1095,7 @@
 
     move-result v1
 
-    .line 659
+    .line 662
     :cond_3b
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->windowTop(Landroid/view/View;)I
 
@@ -1087,7 +1105,7 @@
 
     move-result v1
 
-    .line 660
+    .line 663
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getHeight()I
 
     move-result v2
@@ -1106,10 +1124,10 @@
 
     if-eq v2, p0, :cond_6c
 
-    .line 661
+    .line 664
     nop
 
-    .line 662
+    .line 665
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getRootView()Landroid/view/View;
 
     move-result-object v2
@@ -1130,12 +1148,12 @@
 
     sub-int/2addr v2, v3
 
-    .line 661
+    .line 664
     invoke-static {p1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->insetOverlap(II)I
 
     move-result p1
 
-    .line 665
+    .line 668
     :cond_6c
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->insetTop:I
 
@@ -1145,14 +1163,14 @@
 
     if-eq p1, v2, :cond_97
 
-    .line 666
+    .line 669
     :cond_74
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->insetTop:I
 
-    .line 667
+    .line 670
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->insetBottom:I
 
-    .line 668
+    .line 671
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->column:Landroid/widget/LinearLayout;
@@ -1169,21 +1187,21 @@
 
     invoke-virtual {v2, v3, v1, v4, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 669
+    .line 672
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->tray:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;
 
     invoke-virtual {v1, v0, v0, v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setPadding(IIII)V
 
-    .line 670
+    .line 673
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->tray:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;
 
     invoke-virtual {v1, v0, v0, v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setPadding(IIII)V
 
-    .line 672
+    .line 675
     :cond_97
     return-void
 .end method
@@ -1191,14 +1209,14 @@
 .method private awaitStores(Z)V
     .registers 5
 
-    .line 411
+    .line 414
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pendingTimeout:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 412
+    .line 415
     if-eqz p1, :cond_12
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
@@ -1209,7 +1227,7 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 413
+    .line 416
     :cond_12
     return-void
 .end method
@@ -1225,7 +1243,7 @@
         }
     .end annotation
 
-    .line 390
+    .line 393
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     const/4 v1, 0x0
@@ -1244,13 +1262,13 @@
 
     goto :goto_2a
 
-    .line 391
+    .line 394
     :cond_10
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
 
     if-eqz v0, :cond_26
 
-    .line 393
+    .line 396
     :try_start_14
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -1262,30 +1280,30 @@
 
     return-object v0
 
-    .line 394
+    .line 397
     :catchall_1b
     move-exception v0
 
-    .line 395
+    .line 398
     const/4 v2, 0x0
 
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
 
-    .line 396
+    .line 399
     const-string v2, "ShoalQs"
 
     const-string v3, "editor: tile list unavailable"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 399
+    .line 402
     :cond_26
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refreshSoon()V
 
-    .line 400
+    .line 403
     return-object v1
 
-    .line 390
+    .line 393
     :cond_2a
     :goto_2a
     return-object v1
@@ -1294,7 +1312,7 @@
 .method private dropBack()V
     .registers 3
 
-    .line 599
+    .line 602
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->backDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
@@ -1308,36 +1326,36 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 601
+    .line 604
     :cond_b
     goto :goto_d
 
-    .line 600
+    .line 603
     :catchall_c
     move-exception v0
 
-    .line 602
+    .line 605
     :goto_d
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->backDispatcher:Landroid/window/OnBackInvokedDispatcher;
 
-    .line 603
+    .line 606
     return-void
 .end method
 
 .method private endDrag(Z)V
     .registers 3
 
-    .line 750
+    .line 753
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
-    .line 751
+    .line 754
     if-nez v0, :cond_5
 
     return-void
 
-    .line 752
+    .line 755
     :cond_5
     if-eqz p1, :cond_c
 
@@ -1345,31 +1363,31 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->drop()V
 
-    .line 753
+    .line 756
     :cond_c
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
-    .line 754
+    .line 757
     iget-object p1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->page:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->dragEnded()V
 
-    .line 755
+    .line 758
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 756
+    .line 759
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->invalidate()V
 
-    .line 757
+    .line 760
     return-void
 .end method
 
 .method private static varargs fmt(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 3
 
-    .line 259
+    .line 262
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object v0
@@ -1384,7 +1402,7 @@
 .method private hintText(Landroid/content/Context;)Landroid/widget/TextView;
     .registers 6
 
-    .line 1754
+    .line 1766
     const/16 v0, 0x190
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->mono(I)Landroid/graphics/Typeface;
@@ -1403,29 +1421,29 @@
 
     move-result-object p1
 
-    .line 1755
+    .line 1767
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 1756
+    .line 1768
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 1757
+    .line 1769
     const/high16 v0, 0x41880000    # 17.0f
 
     invoke-static {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->lineHeight(Landroid/widget/TextView;F)V
 
-    .line 1758
+    .line 1770
     return-object p1
 .end method
 
 .method static synthetic lambda$new$1(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/view/View;)V
     .registers 2
 
-    .line 207
+    .line 208
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditor;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     return-void
@@ -1434,56 +1452,56 @@
 .method private moveDrag(FF)V
     .registers 4
 
-    .line 742
+    .line 745
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 743
+    .line 746
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     iput p1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->x:F
 
-    .line 744
+    .line 747
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     iput p2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->y:F
 
-    .line 745
+    .line 748
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->page:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;
 
     invoke-virtual {v0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->hover(FF)V
 
-    .line 746
+    .line 749
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->invalidate()V
 
-    .line 747
+    .line 750
     return-void
 .end method
 
 .method private onBack()V
     .registers 4
 
-    .line 587
+    .line 590
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
     if-eqz v0, :cond_a
 
-    .line 588
+    .line 591
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 589
+    .line 592
     return-void
 
-    .line 591
+    .line 594
     :cond_a
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
@@ -1495,22 +1513,22 @@
     :try_end_13
     .catchall {:try_start_0 .. :try_end_13} :catchall_14
 
-    .line 594
+    .line 597
     :cond_13
     goto :goto_1c
 
-    .line 592
+    .line 595
     :catchall_14
     move-exception v0
 
-    .line 593
+    .line 596
     const-string v1, "ShoalQs"
 
     const-string v2, "editor: back"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 595
+    .line 598
     :goto_1c
     return-void
 .end method
@@ -1518,7 +1536,7 @@
 .method private px(F)I
     .registers 3
 
-    .line 255
+    .line 258
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->density:F
 
     mul-float/2addr p1, v0
@@ -1533,14 +1551,14 @@
 .method private refresh()V
     .registers 10
 
-    .line 350
+    .line 353
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 351
+    .line 354
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
@@ -1554,17 +1572,17 @@
 
     if-nez v0, :cond_13
 
-    .line 352
+    .line 355
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 353
+    .line 356
     return-void
 
-    .line 355
+    .line 358
     :cond_13
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
 
-    .line 360
+    .line 363
     :try_start_15
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -1572,15 +1590,15 @@
 
     move-result-object v0
 
-    .line 361
+    .line 364
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
-    .line 362
+    .line 365
     invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v3
 
-    .line 363
+    .line 366
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->owner:I
 
     const-string v5, "k4_shoal_big_tiles"
@@ -1589,7 +1607,7 @@
 
     move-result-object v4
 
-    .line 364
+    .line 367
     iget v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->owner:I
 
     const-string v6, "k4_shoal_junctions"
@@ -1598,7 +1616,7 @@
 
     move-result-object v5
 
-    .line 365
+    .line 368
     iget v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->owner:I
 
     const-string v7, "k4_shoal_quick_tiles"
@@ -1607,7 +1625,7 @@
 
     move-result-object v6
 
-    .line 366
+    .line 369
     iget v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->owner:I
 
     const-string v8, "k4_shoal_quick_only_tiles"
@@ -1616,19 +1634,19 @@
 
     move-result-object v3
 
-    .line 367
+    .line 370
     invoke-static {v0, v4, v5, v6, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;->decode(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
 
     move-result-object v4
 
-    .line 368
+    .line 371
     invoke-static {v0, v3, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileRules;->expandedSpecs(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v3
 
     iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expandedSpecs:Ljava/util/List;
 
-    .line 369
+    .line 372
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     invoke-virtual {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->all()Ljava/util/List;
@@ -1637,12 +1655,12 @@
 
     iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tiles:Ljava/util/List;
 
-    .line 370
+    .line 373
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->bySpec:Ljava/util/HashMap;
 
     invoke-virtual {v3}, Ljava/util/HashMap;->clear()V
 
-    .line 371
+    .line 374
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tiles:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1670,7 +1688,7 @@
 
     goto :goto_5e
 
-    .line 372
+    .line 375
     :cond_72
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileStore;->quickColumns(Landroid/content/Context;)I
 
@@ -1678,14 +1696,14 @@
 
     iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->columns:I
 
-    .line 373
+    .line 376
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileStore;->quickRows(Landroid/content/Context;)I
 
     move-result v2
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->rows:I
 
-    .line 374
+    .line 377
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->equals(Ljava/lang/Object;)Z
@@ -1698,7 +1716,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
-    .line 375
+    .line 378
     :cond_89
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
@@ -1728,26 +1746,26 @@
     :goto_9a
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitStores(Z)V
 
-    .line 376
+    .line 379
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
     :try_end_9f
     .catchall {:try_start_15 .. :try_end_9f} :catchall_a0
 
-    .line 379
+    .line 382
     goto :goto_a8
 
-    .line 377
+    .line 380
     :catchall_a0
     move-exception v0
 
-    .line 378
+    .line 381
     const-string v2, "ShoalQs"
 
     const-string v3, "editor: refresh"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 380
+    .line 383
     :goto_a8
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
 
@@ -1761,27 +1779,27 @@
 
     if-nez v0, :cond_ba
 
-    .line 381
+    .line 384
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 382
+    .line 385
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo()V
 
-    .line 383
+    .line 386
     return-void
 
-    .line 385
+    .line 388
     :cond_ba
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 386
+    .line 389
     return-void
 .end method
 
 .method private refreshSoon()V
     .registers 3
 
-    .line 336
+    .line 339
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object v0
@@ -1792,7 +1810,7 @@
 
     if-eq v0, v1, :cond_15
 
-    .line 337
+    .line 340
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda0;
@@ -1801,10 +1819,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 338
+    .line 341
     return-void
 
-    .line 340
+    .line 343
     :cond_15
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
@@ -1816,13 +1834,13 @@
 
     goto :goto_2c
 
-    .line 341
+    .line 344
     :cond_1e
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refreshPosted:Z
 
-    .line 342
+    .line 345
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda1;
@@ -1831,10 +1849,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 346
+    .line 349
     return-void
 
-    .line 340
+    .line 343
     :cond_2c
     :goto_2c
     return-void
@@ -1843,14 +1861,14 @@
 .method private render()V
     .registers 3
 
-    .line 677
+    .line 680
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 678
+    .line 681
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
@@ -1876,17 +1894,17 @@
     :goto_16
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setEnabled(Z)V
 
-    .line 679
+    .line 682
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->render()V
 
-    .line 680
+    .line 683
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->render()V
 
-    .line 681
+    .line 684
     return-void
 .end method
 
@@ -1902,7 +1920,7 @@
         }
     .end annotation
 
-    .line 438
+    .line 441
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->host:Lcom/android/systemui/qs/QSHost;
@@ -1917,18 +1935,18 @@
 
     move-result-object p1
 
-    .line 439
+    .line 442
     const/4 v0, 0x0
 
     if-nez p1, :cond_15
 
-    .line 440
+    .line 443
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 441
+    .line 444
     return v0
 
-    .line 443
+    .line 446
     :cond_15
     invoke-interface {p1, p2}, Ljava/util/List;->equals(Ljava/lang/Object;)Z
 
@@ -1941,10 +1959,10 @@
     :cond_1c
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
-    .line 444
+    .line 447
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 445
+    .line 448
     const/4 p1, 0x1
 
     return p1
@@ -1953,7 +1971,7 @@
 .method private saveShape(ZI)V
     .registers 5
 
-    .line 404
+    .line 407
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-nez v0, :cond_1d
@@ -1970,7 +1988,7 @@
 
     goto :goto_1d
 
-    .line 405
+    .line 408
     :cond_f
     if-eqz p1, :cond_17
 
@@ -1980,17 +1998,17 @@
 
     goto :goto_1c
 
-    .line 406
+    .line 409
     :cond_17
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
     invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileStore;->setQuickRows(Landroid/content/Context;I)V
 
-    .line 407
+    .line 410
     :goto_1c
     return-void
 
-    .line 404
+    .line 407
     :cond_1d
     :goto_1d
     return-void
@@ -1999,7 +2017,7 @@
 .method private showResetDialog()V
     .registers 6
 
-    .line 472
+    .line 475
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
@@ -2009,13 +2027,13 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 473
+    .line 476
     :cond_9
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 474
+    .line 477
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2030,7 +2048,7 @@
 
     move-result v1
 
-    .line 475
+    .line 478
     if-eqz v1, :cond_23
 
     new-instance v2, Landroid/view/ContextThemeWrapper;
@@ -2042,7 +2060,7 @@
     :cond_23
     move-object v2, v0
 
-    .line 476
+    .line 479
     :goto_24
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
@@ -2052,7 +2070,7 @@
 
     const-string v3, "Reset all tiles?"
 
-    .line 477
+    .line 480
     invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -2069,12 +2087,12 @@
 
     const-string v3, "All Quick Settings tiles will reset to the device\u2019s original settings"
 
-    .line 479
+    .line 482
     invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 478
+    .line 481
     invoke-static {v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -2087,14 +2105,14 @@
 
     invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
-    .line 480
+    .line 483
     const v2, 0x104000a
 
     invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 494
+    .line 497
     const/high16 v1, 0x1040000
 
     const/4 v2, 0x0
@@ -2103,46 +2121,46 @@
 
     move-result-object v0
 
-    .line 495
+    .line 498
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
 
     move-result-object v0
 
-    .line 496
+    .line 499
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->applyFlags(Landroid/app/AlertDialog;Z)V
 
-    .line 497
+    .line 500
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda4;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 500
+    .line 503
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
-    .line 501
+    .line 504
     invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
     :try_end_71
     .catchall {:try_start_0 .. :try_end_71} :catchall_72
 
-    .line 504
+    .line 507
     goto :goto_7a
 
-    .line 502
+    .line 505
     :catchall_72
     move-exception v0
 
-    .line 503
+    .line 506
     const-string v1, "ShoalQs"
 
     const-string v2, "editor: reset dialog"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 505
+    .line 508
     :goto_7a
     return-void
 .end method
@@ -2150,17 +2168,17 @@
 .method private undo()V
     .registers 5
 
-    .line 450
+    .line 453
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->beforeEdit()Ljava/util/List;
 
     move-result-object v0
 
-    .line 451
+    .line 454
     if-nez v0, :cond_7
 
     return-void
 
-    .line 452
+    .line 455
     :cond_7
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
@@ -2168,12 +2186,12 @@
 
     move-result-object v1
 
-    .line 453
+    .line 456
     if-nez v1, :cond_10
 
     return-void
 
-    .line 454
+    .line 457
     :cond_10
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
@@ -2189,16 +2207,16 @@
 
     if-nez v2, :cond_23
 
-    .line 455
+    .line 458
     iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 456
+    .line 459
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 457
+    .line 460
     return-void
 
-    .line 459
+    .line 462
     :cond_23
     invoke-direct {p0, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->saveLayout(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;Ljava/util/List;)Z
 
@@ -2208,13 +2226,13 @@
 
     return-void
 
-    .line 460
+    .line 463
     :cond_2a
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->undo()Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
 
-    .line 461
+    .line 464
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->pending:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
@@ -2234,10 +2252,10 @@
     :goto_3b
     invoke-direct {p0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitStores(Z)V
 
-    .line 462
+    .line 465
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 463
+    .line 466
     return-void
 .end method
 
@@ -2246,7 +2264,7 @@
 .method beginDrag(Landroid/view/View;Ljava/lang/String;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;)V
     .registers 18
 
-    .line 718
+    .line 721
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     if-nez v0, :cond_98
@@ -2257,7 +2275,7 @@
 
     goto/16 :goto_98
 
-    .line 719
+    .line 722
     :cond_a
     instance-of v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;
 
@@ -2271,7 +2289,7 @@
 
     invoke-virtual {v0, v2, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;->setState(ZZ)V
 
-    .line 720
+    .line 723
     :cond_15
     instance-of v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditJunctionView;
 
@@ -2298,11 +2316,11 @@
     :cond_29
     move-object v5, p2
 
-    .line 721
+    .line 724
     :goto_2a
     nop
 
-    .line 723
+    .line 726
     const/4 v3, 0x0
 
     :try_start_2c
@@ -2318,7 +2336,7 @@
 
     if-lez v0, :cond_4e
 
-    .line 724
+    .line 727
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result v0
@@ -2333,7 +2351,7 @@
 
     move-result-object v3
 
-    .line 725
+    .line 728
     new-instance v0, Landroid/graphics/Canvas;
 
     invoke-direct {v0, v3}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
@@ -2342,17 +2360,17 @@
     :try_end_4e
     .catchall {:try_start_2c .. :try_end_4e} :catchall_50
 
-    .line 729
+    .line 732
     :cond_4e
     move-object v8, v3
 
     goto :goto_59
 
-    .line 727
+    .line 730
     :catchall_50
     move-exception v0
 
-    .line 728
+    .line 731
     const-string v4, "ShoalQs"
 
     const-string v6, "editor: drag shadow"
@@ -2361,13 +2379,13 @@
 
     move-object v8, v3
 
-    .line 730
+    .line 733
     :goto_59
     invoke-static {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->boundsIn(Landroid/view/View;Landroid/view/View;)Landroid/graphics/RectF;
 
     move-result-object v0
 
-    .line 731
+    .line 734
     new-instance v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastX:F
@@ -2394,27 +2412,27 @@
 
     iput-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
-    .line 732
+    .line 735
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->childrenCancelled:Z
 
-    .line 733
+    .line 736
     if-nez p3, :cond_80
 
     invoke-virtual/range {p4 .. p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->onDragStart()V
 
     goto :goto_83
 
-    .line 734
+    .line 737
     :cond_80
     invoke-virtual/range {p4 .. p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->onAddDragStart()V
 
-    .line 735
+    .line 738
     :goto_83
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->cancelSwipe()V
 
-    .line 736
+    .line 739
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastX:F
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastY:F
@@ -2423,16 +2441,16 @@
 
     invoke-virtual {v7, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;->hover(FF)V
 
-    .line 737
+    .line 740
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 738
+    .line 741
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->invalidate()V
 
-    .line 739
+    .line 742
     return-void
 
-    .line 718
+    .line 721
     :cond_98
     :goto_98
     return-void
@@ -2441,7 +2459,7 @@
 .method canRemove()Z
     .registers 3
 
-    .line 421
+    .line 424
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->committed()Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
 
     move-result-object v0
@@ -2472,12 +2490,12 @@
 .method commit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;)V
     .registers 4
 
-    .line 429
+    .line 432
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->beforeEdit()Ljava/util/List;
 
     move-result-object v0
 
-    .line 430
+    .line 433
     if-eqz v0, :cond_29
 
     if-eqz p1, :cond_29
@@ -2496,7 +2514,7 @@
 
     goto :goto_29
 
-    .line 431
+    .line 434
     :cond_15
     invoke-direct {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->saveLayout(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;Ljava/util/List;)Z
 
@@ -2506,24 +2524,24 @@
 
     return-void
 
-    .line 432
+    .line 435
     :cond_1c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->commit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;)Z
 
-    .line 433
+    .line 436
     const/4 p1, 0x1
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitStores(Z)V
 
-    .line 434
+    .line 437
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 435
+    .line 438
     return-void
 
-    .line 430
+    .line 433
     :cond_29
     :goto_29
     return-void
@@ -2532,7 +2550,7 @@
 .method committed()Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
     .registers 2
 
-    .line 416
+    .line 419
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->committed()Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditLayout;
@@ -2545,13 +2563,13 @@
 .method protected dispatchDraw(Landroid/graphics/Canvas;)V
     .registers 6
 
-    .line 769
+    .line 772
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
 
-    .line 770
+    .line 773
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
-    .line 771
+    .line 774
     if-eqz v0, :cond_1c
 
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->shadow:Landroid/graphics/Bitmap;
@@ -2576,7 +2594,7 @@
 
     invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 772
+    .line 775
     :cond_1c
     return-void
 .end method
@@ -2584,7 +2602,7 @@
 .method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
     .registers 4
 
-    .line 614
+    .line 617
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v0
@@ -2597,7 +2615,7 @@
 
     if-nez v0, :cond_1c
 
-    .line 615
+    .line 618
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v0
@@ -2614,11 +2632,11 @@
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->onBack()V
 
-    .line 616
+    .line 619
     :cond_1b
     return v1
 
-    .line 618
+    .line 621
     :cond_1c
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
@@ -2630,7 +2648,7 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 6
 
-    .line 687
+    .line 690
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-eqz v0, :cond_6
@@ -2639,7 +2657,7 @@
 
     return p1
 
-    .line 688
+    .line 691
     :cond_6
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -2647,19 +2665,19 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastX:F
 
-    .line 689
+    .line 692
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v0
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastY:F
 
-    .line 690
+    .line 693
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 691
+    .line 694
     if-nez v0, :cond_1f
 
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutLoaded:Z
@@ -2668,7 +2686,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 693
+    .line 696
     :cond_1f
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getParent()Landroid/view/ViewParent;
 
@@ -2684,7 +2702,7 @@
 
     invoke-interface {v1, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 694
+    .line 697
     :cond_2d
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
@@ -2696,7 +2714,7 @@
 
     return p1
 
-    .line 695
+    .line 698
     :cond_36
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->childrenCancelled:Z
 
@@ -2704,30 +2722,30 @@
 
     if-nez v1, :cond_4a
 
-    .line 697
+    .line 700
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->childrenCancelled:Z
 
-    .line 698
+    .line 701
     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
     move-result-object v1
 
-    .line 699
+    .line 702
     invoke-virtual {v1, v3}, Landroid/view/MotionEvent;->setAction(I)V
 
-    .line 700
+    .line 703
     invoke-super {p0, v1}, Landroid/widget/FrameLayout;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 701
+    .line 704
     invoke-virtual {v1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 703
+    .line 706
     :cond_4a
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_59
 
-    .line 704
+    .line 707
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -2740,13 +2758,13 @@
 
     goto :goto_6b
 
-    .line 705
+    .line 708
     :cond_59
     if-eq v0, v2, :cond_5d
 
     if-ne v0, v3, :cond_6b
 
-    .line 707
+    .line 710
     :cond_5d
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -2758,10 +2776,10 @@
 
     invoke-direct {p0, v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->moveDrag(FF)V
 
-    .line 708
+    .line 711
     invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->endDrag(Z)V
 
-    .line 710
+    .line 713
     :cond_6b
     :goto_6b
     return v2
@@ -2770,7 +2788,7 @@
 .method dragOf(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
     .registers 3
 
-    .line 764
+    .line 767
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     if-eqz v0, :cond_d
@@ -2795,7 +2813,7 @@
 .method isMoving(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;Ljava/lang/String;)Z
     .registers 4
 
-    .line 760
+    .line 763
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->drag:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;
 
     if-eqz v0, :cond_16
@@ -2830,32 +2848,32 @@
 .method synthetic lambda$new$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView()V
     .registers 2
 
-    .line 131
+    .line 132
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
-    .line 132
+    .line 133
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 133
+    .line 134
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->timedOut()V
 
-    .line 134
+    .line 135
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 135
+    .line 136
     return-void
 .end method
 
 .method synthetic lambda$new$2$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView(Landroid/view/View;)V
     .registers 2
 
-    .line 217
+    .line 219
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo()V
 
     return-void
@@ -2864,7 +2882,7 @@
 .method synthetic lambda$new$3$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView(Landroid/view/View;)V
     .registers 2
 
-    .line 223
+    .line 225
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->showResetDialog()V
 
     return-void
@@ -2873,7 +2891,7 @@
 .method synthetic lambda$new$4$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView(I)V
     .registers 3
 
-    .line 248
+    .line 251
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Pager;->animateTo(I)V
@@ -2884,7 +2902,7 @@
 .method synthetic lambda$onLayout$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView()V
     .registers 4
 
-    .line 634
+    .line 637
     const/4 v0, 0x0
 
     :try_start_1
@@ -2892,21 +2910,21 @@
     :try_end_4
     .catchall {:try_start_1 .. :try_end_4} :catchall_5
 
-    .line 637
+    .line 640
     goto :goto_d
 
-    .line 635
+    .line 638
     :catchall_5
     move-exception v0
 
-    .line 636
+    .line 639
     const-string v1, "ShoalQs"
 
     const-string v2, "editor insets"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 638
+    .line 641
     :goto_d
     return-void
 .end method
@@ -2914,32 +2932,32 @@
 .method synthetic lambda$refreshSoon$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView()V
     .registers 2
 
-    .line 343
+    .line 346
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refreshPosted:Z
 
-    .line 344
+    .line 347
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 345
+    .line 348
     return-void
 .end method
 
 .method synthetic lambda$showResetDialog$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView(Landroid/content/DialogInterface;I)V
     .registers 4
 
-    .line 481
+    .line 484
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->beforeEdit()Ljava/util/List;
 
     move-result-object p1
 
-    .line 482
+    .line 485
     if-nez p1, :cond_7
 
     return-void
 
-    .line 483
+    .line 486
     :cond_7
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
@@ -2951,51 +2969,51 @@
 
     if-nez p1, :cond_15
 
-    .line 484
+    .line 487
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 485
+    .line 488
     return-void
 
-    .line 487
+    .line 490
     :cond_15
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->awaitingOrder:Ljava/util/List;
 
-    .line 488
+    .line 491
     const/4 p1, 0x0
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undoQueued:Z
 
-    .line 489
+    .line 492
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->history:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditHistory;->reset()V
 
-    .line 490
+    .line 493
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pendingTimeout:Ljava/lang/Runnable;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 491
+    .line 494
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->scrollToTop()V
 
-    .line 492
+    .line 495
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 493
+    .line 496
     return-void
 .end method
 
 .method synthetic lambda$showResetDialog$1$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView(Landroid/content/DialogInterface;)V
     .registers 3
 
-    .line 498
+    .line 501
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
     if-ne v0, p1, :cond_7
@@ -3004,7 +3022,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
-    .line 499
+    .line 502
     :cond_7
     return-void
 .end method
@@ -3012,10 +3030,10 @@
 .method public onApplyWindowInsets(Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 2
 
-    .line 562
+    .line 565
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->applyInsets(Landroid/view/WindowInsets;)V
 
-    .line 563
+    .line 566
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onApplyWindowInsets(Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 
     move-result-object p1
@@ -3026,51 +3044,51 @@
 .method protected onAttachedToWindow()V
     .registers 4
 
-    .line 568
+    .line 571
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 569
+    .line 572
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->applyInsets(Landroid/view/WindowInsets;)V
 
-    .line 572
+    .line 575
     :try_start_7
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->findOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher;
 
     move-result-object v0
 
-    .line 573
+    .line 576
     if-eqz v0, :cond_17
 
-    .line 574
+    .line 577
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->back:Landroid/window/OnBackInvokedCallback;
 
     const v2, 0xf4240
 
     invoke-interface {v0, v2, v1}, Landroid/window/OnBackInvokedDispatcher;->registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V
 
-    .line 575
+    .line 578
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->backDispatcher:Landroid/window/OnBackInvokedDispatcher;
     :try_end_17
     .catchall {:try_start_7 .. :try_end_17} :catchall_18
 
-    .line 579
+    .line 582
     :cond_17
     goto :goto_20
 
-    .line 577
+    .line 580
     :catchall_18
     move-exception v0
 
-    .line 578
+    .line 581
     const-string v1, "ShoalQs"
 
     const-string v2, "editor: back callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 580
+    .line 583
     :goto_20
     return-void
 .end method
@@ -3078,10 +3096,10 @@
 .method protected onConfigurationChanged(Landroid/content/res/Configuration;)V
     .registers 6
 
-    .line 515
+    .line 518
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
-    .line 517
+    .line 520
     :try_start_3
     invoke-virtual {p1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
 
@@ -3110,7 +3128,7 @@
 
     move-result-object v0
 
-    .line 518
+    .line 521
     :goto_1b
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shownLocale:Ljava/util/Locale;
 
@@ -3130,23 +3148,23 @@
 
     return-void
 
-    .line 519
+    .line 522
     :cond_2c
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shownLocale:Ljava/util/Locale;
 
-    .line 520
+    .line 523
     iget p1, p1, Landroid/content/res/Configuration;->fontScale:F
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->shownFontScale:F
 
-    .line 521
+    .line 524
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-eqz p1, :cond_37
 
     return-void
 
-    .line 522
+    .line 525
     :cond_37
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
 
@@ -3156,7 +3174,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->strings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
 
-    .line 523
+    .line 526
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->strings:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$EditorLabels;
@@ -3165,7 +3183,7 @@
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setText(Ljava/lang/CharSequence;)V
 
-    .line 524
+    .line 527
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
     const-string v1, "undo"
@@ -3182,7 +3200,7 @@
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 525
+    .line 528
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     const-string v1, "reset"
@@ -3199,12 +3217,12 @@
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->setText(Ljava/lang/CharSequence;)V
 
-    .line 526
+    .line 529
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->invalidate()V
 
-    .line 527
+    .line 530
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->-$$Nest$fgetavailable(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available;
@@ -3221,7 +3239,7 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 528
+    .line 531
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetavailable(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available;
@@ -3238,7 +3256,7 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 529
+    .line 532
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->-$$Nest$fgetoptions(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Options;
@@ -3247,7 +3265,7 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Options;->relabel()V
 
-    .line 530
+    .line 533
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetoptions(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Options;
@@ -3256,7 +3274,7 @@
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Options;->relabel()V
 
-    .line 531
+    .line 534
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetfollow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Chip;
@@ -3269,7 +3287,7 @@
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Chip;->setText(Ljava/lang/CharSequence;)V
 
-    .line 532
+    .line 535
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetperRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Stepper;
@@ -3290,7 +3308,7 @@
 
     invoke-virtual {p1, v1, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Stepper;->relabel(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 533
+    .line 536
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetrowsStepper(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Stepper;
@@ -3311,7 +3329,7 @@
 
     invoke-virtual {p1, v1, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Stepper;->relabel(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 535
+    .line 538
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
@@ -3320,7 +3338,7 @@
 
     invoke-static {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->-$$Nest$fputnoBig(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;)V
 
-    .line 536
+    .line 539
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->-$$Nest$fgetslots(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;)Ljava/util/ArrayList;
@@ -3329,7 +3347,7 @@
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->clear()V
 
-    .line 537
+    .line 540
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->getContext()Landroid/content/Context;
@@ -3350,15 +3368,15 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 538
+    .line 541
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->relabel()V
 
-    .line 539
+    .line 542
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 540
+    .line 543
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda0;
@@ -3369,21 +3387,21 @@
     :try_end_114
     .catchall {:try_start_3 .. :try_end_114} :catchall_115
 
-    .line 543
+    .line 546
     goto :goto_11d
 
-    .line 541
+    .line 544
     :catchall_115
     move-exception p1
 
-    .line 542
+    .line 545
     const-string v0, "ShoalQs"
 
     const-string v1, "editor: configuration"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 544
+    .line 547
     :goto_11d
     return-void
 .end method
@@ -3391,23 +3409,23 @@
 .method protected onDetachedFromWindow()V
     .registers 1
 
-    .line 607
+    .line 610
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->dropBack()V
 
-    .line 608
+    .line 611
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 609
+    .line 612
     return-void
 .end method
 
 .method protected onLayout(ZIIII)V
     .registers 6
 
-    .line 627
+    .line 630
     invoke-super/range {p0 .. p5}, Landroid/widget/FrameLayout;->onLayout(ZIIII)V
 
-    .line 628
+    .line 631
     move-object p1, p0
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->windowTop(Landroid/view/View;)I
@@ -3416,7 +3434,7 @@
 
     sub-int/2addr p5, p3
 
-    .line 629
+    .line 632
     iget p3, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastWindowTop:I
 
     if-ne p2, p3, :cond_11
@@ -3425,21 +3443,21 @@
 
     if-eq p5, p3, :cond_1d
 
-    .line 630
+    .line 633
     :cond_11
     iput p2, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastWindowTop:I
 
-    .line 631
+    .line 634
     iput p5, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->lastHeight:I
 
-    .line 632
+    .line 635
     new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda2;
 
     invoke-direct {p2, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->post(Ljava/lang/Runnable;)Z
 
-    .line 640
+    .line 643
     :cond_1d
     return-void
 .end method
@@ -3447,40 +3465,40 @@
 .method public onTilesChanged()V
     .registers 1
 
-    .line 332
+    .line 335
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refreshSoon()V
 
-    .line 333
+    .line 336
     return-void
 .end method
 
 .method release()V
     .registers 5
 
-    .line 302
+    .line 305
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 303
+    .line 306
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->released:Z
 
-    .line 304
+    .line 307
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->dropBack()V
 
-    .line 305
+    .line 308
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->main:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 307
+    .line 310
     :try_start_11
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->host:Lcom/android/systemui/qs/QSHost;
 
@@ -3488,27 +3506,27 @@
     :try_end_16
     .catchall {:try_start_11 .. :try_end_16} :catchall_17
 
-    .line 310
+    .line 313
     goto :goto_1f
 
-    .line 308
+    .line 311
     :catchall_17
     move-exception v0
 
-    .line 309
+    .line 312
     const-string v2, "ShoalQs"
 
     const-string v3, "editor: removeCallback"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 311
+    .line 314
     :goto_1f
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->observer:Landroid/database/ContentObserver;
 
     if-eqz v0, :cond_30
 
-    .line 313
+    .line 316
     :try_start_23
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
@@ -3522,21 +3540,21 @@
     :try_end_2e
     .catchall {:try_start_23 .. :try_end_2e} :catchall_2f
 
-    .line 315
+    .line 318
     goto :goto_30
 
-    .line 314
+    .line 317
     :catchall_2f
     move-exception v0
 
-    .line 317
+    .line 320
     :cond_30
     :goto_30
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
     if-eqz v0, :cond_3d
 
-    .line 319
+    .line 322
     :try_start_34
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
@@ -3544,41 +3562,41 @@
     :try_end_39
     .catchall {:try_start_34 .. :try_end_39} :catchall_3a
 
-    .line 321
+    .line 324
     goto :goto_3b
 
-    .line 320
+    .line 323
     :catchall_3a
     move-exception v0
 
-    .line 322
+    .line 325
     :goto_3b
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->resetDialog:Landroid/app/AlertDialog;
 
-    .line 324
+    .line 327
     :cond_3d
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->endDrag(Z)V
 
-    .line 325
+    .line 328
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->stopAutoScroll()V
 
-    .line 326
+    .line 329
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->release()V
 
-    .line 327
+    .line 330
     return-void
 .end method
 
 .method restyle()V
     .registers 3
 
-    .line 548
+    .line 551
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->of(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
@@ -3587,35 +3605,35 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
-    .line 549
+    .line 552
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     iget v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->ink:I
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setBackgroundColor(I)V
 
-    .line 550
+    .line 553
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->done:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 551
+    .line 554
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->reset:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 552
+    .line 555
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->undo:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 553
+    .line 556
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->title:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->pal:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
@@ -3624,32 +3642,32 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 554
+    .line 557
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->tabs:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->invalidate()V
 
-    .line 555
+    .line 558
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->expanded:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ExpandedPage;->restyle()V
 
-    .line 556
+    .line 559
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->collapsed:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CollapsedPage;->restyle()V
 
-    .line 557
+    .line 560
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->render()V
 
-    .line 558
+    .line 561
     return-void
 .end method
 
 .method start()V
     .registers 7
 
-    .line 276
+    .line 279
     const-string v0, "ShoalQs"
 
     :try_start_2
@@ -3659,19 +3677,19 @@
     :try_end_7
     .catchall {:try_start_2 .. :try_end_7} :catchall_8
 
-    .line 279
+    .line 282
     goto :goto_e
 
-    .line 277
+    .line 280
     :catchall_8
     move-exception v1
 
-    .line 278
+    .line 281
     const-string v2, "editor: addCallback"
 
     invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 280
+    .line 283
     :goto_e
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$1;
 
@@ -3681,7 +3699,7 @@
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->observer:Landroid/database/ContentObserver;
 
-    .line 287
+    .line 290
     :try_start_17
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->layoutUser:Landroid/content/Context;
 
@@ -3689,7 +3707,7 @@
 
     move-result-object v1
 
-    .line 289
+    .line 292
     sget-object v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileRules;->EDITOR_SECURE_KEYS:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3711,7 +3729,7 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 290
+    .line 293
     invoke-static {v3}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v3
@@ -3720,10 +3738,10 @@
 
     invoke-virtual {v1, v3, v4, v5}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
-    .line 291
+    .line 294
     goto :goto_23
 
-    .line 292
+    .line 295
     :cond_3a
     const-string v2, "qqs_tiles_rows"
 
@@ -3737,23 +3755,23 @@
     :try_end_45
     .catchall {:try_start_17 .. :try_end_45} :catchall_46
 
-    .line 295
+    .line 298
     goto :goto_4c
 
-    .line 293
+    .line 296
     :catchall_46
     move-exception v1
 
-    .line 294
+    .line 297
     const-string v2, "editor: observer"
 
     invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 296
+    .line 299
     :goto_4c
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->refresh()V
 
-    .line 297
+    .line 300
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->source:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$$ExternalSyntheticLambda0;
@@ -3762,6 +3780,6 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles;->load(Ljava/lang/Runnable;)V
 
-    .line 298
+    .line 301
     return-void
 .end method

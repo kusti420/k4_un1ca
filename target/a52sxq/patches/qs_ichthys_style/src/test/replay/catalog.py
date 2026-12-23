@@ -171,7 +171,7 @@ public class Replay {
 ''' +guard+'''
     invalidated++;
   }
-  static class ShoalPanelView {static final float WIDE_LABEL_SIZE=14f;}
+  static class ShoalEditParts {static class Names {static final float WIDE_SP=14f,TRAY_SP=10.5f;}}
   static class Paint {
     float size;
     void setTextSize(float f){size=f;}
@@ -192,7 +192,10 @@ public class Replay {
   Object getResources(){return null;}
   float sp(float n){return n*scale;}
   void invalidate(){}
-''' +method(tile,'void syncTile()') +methods+'''
+  int layouts;
+  void requestLayout(){layouts++;}
+  float nameSize;
+''' +method(tile,'private float textSize()')+method(tile,'private boolean applyTextSize()')+method(tile,'void syncTile()') +methods+'''
   static int failures;
   void check(boolean ok,String msg){if(!ok){System.err.println(msg);failures++;}}
   void show(String name){
@@ -254,10 +257,12 @@ public class Replay {
     syncTile();
     labelLayout=new Object();
     config(1.3f);config(1.3f);
+    layouts=0;
     check(invalidated==1,"first font change reload count "+invalidated);
     scale=1.3f;
     syncTile();
     check(labelLayout==null&&labelPaint.size==size*scale,"stale paint "+type+" size "+labelPaint.size);
+    check(layouts==1,"text size changed, the box was not asked to size the names again");
     if(kind==WIDE)check(labelCentre==(labelPaint.ascent()+labelPaint.descent())/2f,"stale baseline");
     labelLayout=new Object();syncTile();
     check(labelLayout!=null,"unchanged paint lost layout");

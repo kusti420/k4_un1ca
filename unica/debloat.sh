@@ -58,6 +58,18 @@ system/etc/permissions/privapp-permissions-com.samsung.android.app.telephonyui.e
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.telephonyui.esimclient.xml
 system/priv-app/EsimClient
 "
+# Google's LPA from the source firmware: no telephony.euicc feature, so the framework never binds it,
+# yet its own boot and SIM broadcasts keep starting it
+[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && SYSTEM_DEBLOAT+="
+system/etc/autoinstalls/autoinstalls-com.google.android.euicc.xml
+system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
+system/etc/permissions/privapp-permissions-google-euicc.xml
+system/priv-app/EuiccGoogle
+"
+# and Google's overlay for that app, which would be left without its target
+[[ "$TARGET_COMMON_SUPPORT_EMBEDDED_SIM" == "false" ]] && PRODUCT_DEBLOAT+="
+app/GoogleLpaOverlay
+"
 
 # SmartFPSAdjuster
 [ "$TARGET_LCD_CONFIG_HFR_MODE" -lt "1" ] && SYSTEM_DEBLOAT+="

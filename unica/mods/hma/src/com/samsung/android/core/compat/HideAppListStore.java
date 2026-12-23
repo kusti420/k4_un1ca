@@ -2,8 +2,11 @@ package com.samsung.android.core.compat;
 
 import android.os.SystemProperties;
 
+import java.util.AbstractMap;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -26,7 +29,28 @@ public final class HideAppListStore {
     static final int CHUNK = 91;
     static final int MAX_CHUNKS = 64;
 
+    /** Last parsed text and its set, replaced as one reference; no lock of its own. */
+    private static volatile Map.Entry<String, Set<String>> parsed;
+
     private HideAppListStore() {}
+
+    /**
+     * The list in force (defaults when nothing is stored or the import is pending) as an immutable set.
+     * This runs on every package visibility check: the text is read each time, so a change is seen on the
+     * next call, but it is parsed only when it differs from the last one.
+     */
+    public static Set<String> apps(String defaults) {
+        String raw = read();
+        if (raw == null || raw.isEmpty()) raw = defaults;
+        Map.Entry<String, Set<String>> last = parsed;
+        if (last == null || !last.getKey().equals(raw)) {
+            Set<String> apps = new HashSet<>();
+            if (!raw.equals(",")) apps.addAll(Arrays.asList(raw.split(",")));
+            last = new AbstractMap.SimpleImmutableEntry<>(raw, Collections.unmodifiableSet(apps));
+            parsed = last;
+        }
+        return last.getValue();
+    }
 
     /** The stored list, or null when nothing is stored. */
     public static synchronized String read() {

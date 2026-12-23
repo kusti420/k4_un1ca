@@ -42,6 +42,11 @@ final class ShoalBrightnessMath {
         return Math.round(clamp01(level) * 100f);
     }
 
+    /** A percent as the locale writes it (sign, digits and side), as SystemUI's own sliders show it. */
+    static String percentText(int percent) {
+        return java.text.NumberFormat.getPercentInstance(java.util.Locale.getDefault()).format(percent / 100.0);
+    }
+
     /** showFloor (:164). */
     static boolean showFloor(boolean floorEnabled, boolean autoMode) {
         return floorEnabled && autoMode;

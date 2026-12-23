@@ -875,6 +875,9 @@ assert glob.glob(os.path.join(dexroot, SUI + "qs", "SecQuickQSPanelController.sm
 print("  - SecQuickQSPanelController and its inner classes -> %s (%d moved)" % (os.path.relpath(dexroot, root), moved))
 # == /COLLAPSED ==
 PYEOF
+# The Internet dialog (ShoalDialogs.internet opens it): its Wi-Fi rows were a fixed height and cut large text.
+python3 "$SRC_DIR/target/a52sxq/patches/qs_ichthys_style/dialog/internet_rows.py" "$APKTOOL_DIR/system_ext/$SYSTEMUI/res" \
+    || ABORT "qs_ichthys_style: the Internet dialog's rows were not found"
 LOG "- Shoal Quick Settings panel (IchthysOS look) built in; shown only while persist.sys.qs_panel_style=shoal"
 unset SYSTEMUI
 # Auto-brightness minimum floor in services.jar (the brightness block writes its Settings.System keys); see services.sh.

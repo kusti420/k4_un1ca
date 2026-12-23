@@ -32,6 +32,7 @@ public final class HostTest {
         previewDuringPendingReload();
         settingsToggles();
         nothingToDoLogRateLimited();
+        switchPerUser();
         sharedEngine();
         sharedRebuildWithoutClock();
         sharedDemotedToLockOnly();
@@ -405,6 +406,38 @@ public final class HostTest {
         Looper.advance(400);
         check("settings, switch on: clock added", stock.stops == 1);
         HomeDepthClock.onDestroy(stock);
+    }
+
+    /** The property is the owner's switch; a second user or guest has a setting of their own, off by default. */
+    private static void switchPerUser() throws Exception {
+        String on = "sec_ext_home_clock_on";
+        try {
+            for (int user : new int[] {0, 10}) {
+                for (String prop : new String[] {"", "0", "1"}) {
+                    for (String own : new String[] {null, "0", "1"}) {
+                        reset();
+                        android.os.Process.uid = user * 100000 + 10123;
+                        SemSystemProperties.P.put(HomeDepthClock.PROP, prop);
+                        if (own != null) Settings.System.S.put(on, own);
+                        boolean want = "1".equals(user == 0 ? prop : own);
+                        Context c = new Context();
+                        h3.f stock = new h3.f(c, 1, null);
+                        check("user " + user + ", property '" + prop + "', own " + own + ": clock " + want,
+                                (HomeDepthClock.presenter(stock, c, 1, null) != stock) == want);
+                    }
+                }
+            }
+            // the second user's own switch is part of what a clock was built from
+            Context c = new Context();
+            Settings.System.S.put(on, "1");
+            String was = HomeDepthClock.fingerprint(c);
+            SemSystemProperties.P.put(HomeDepthClock.PROP, "0");
+            check("second user: the owner's switch changes nothing", was.equals(HomeDepthClock.fingerprint(c)));
+            Settings.System.S.put(on, "0");
+            check("second user: the own switch counts", !was.equals(HomeDepthClock.fingerprint(c)));
+        } finally {
+            android.os.Process.uid = 10123;
+        }
     }
 
     private static void nothingToDoLogRateLimited() throws Exception {

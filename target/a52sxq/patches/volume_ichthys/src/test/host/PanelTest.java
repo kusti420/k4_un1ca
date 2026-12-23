@@ -324,6 +324,15 @@ public class PanelTest {
                         count * (width + 2 * pad) + (count + 1) * divider <= room);
             }
         }
+        for (Object[] c : new Object[][]{
+                {0f, 0f, VolumeDialogSliderIconProvider.IC_VOLUME_RINGER_VIBRATE, "volume_panel_hint_vibrate"},
+                {0f, 0f, VolumeDialogSliderIconProvider.IC_VOLUME_MEDIA_MUTE, "volume_panel_hint_muted"},
+                {5f, 0f, VolumeDialogSliderIconProvider.IC_VOLUME_MEDIA, null},
+                {1f, 1f, VolumeDialogSliderIconProvider.IC_VOLUME_BT_SCO, null}}) {
+            String hint = OneUiVolumeSlider.stateHint(new VolumeDialogSliderStateModel(
+                    (float) c[0], false, (float) c[1], 15f, (int) c[2], "Media"));
+            check("spoken state " + c[3] + " got " + hint, java.util.Objects.equals(hint, c[3]));
+        }
         int[] actions = {0, 0};
         Runnable expand = () -> actions[0]++;
         Runnable mute = () -> actions[1]++;

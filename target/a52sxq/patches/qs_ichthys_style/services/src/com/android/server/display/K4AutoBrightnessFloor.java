@@ -5,6 +5,7 @@ import android.database.ContentObserver;
 import android.os.Binder;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -22,8 +23,12 @@ import java.util.WeakHashMap;
  * bounded by the range (HighBrightnessModeController.mBrightnessMin .. BrightnessRangeController
  * .getCurrentBrightnessMax()) and raises the auto value only. Disabled, 0 or NaN = the value passes through unchanged.
  *
+ * The floor belongs to the Shoal quick panel, which shows and sets it: it is in force only while that panel is wanted
+ * (persist.sys.qs_panel_style "shoal" and not turned off by ShoalGuard's Settings.Global k4_shoal_forced_off), as
+ * ShoalQs decides it. This class never writes the keys, so the stored floor returns with the panel.
+ *
  * One observer per AutomaticBrightnessController instance (DisplayPowerController rebuilds it), registered lazily on
- * the first apply(), for both keys and all users. The observer holds the controller weakly (ContentService keeps
+ * the first apply(), for both keys (all users), the crash guard and the panel switch's restart signal. The observer holds the controller weakly (ContentService keeps
  * observers alive; it has no handler of its own, since mHandler references the controller) and posts itself to the
  * controller's mHandler, which re-reads the keys and recomputes so a change applies at once.
  */
@@ -31,6 +36,9 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
     static final String KEY = "auto_brightness_min_floor";
     static final String KEY_ENABLED = "auto_brightness_min_floor_enabled";
     private static final String TAG = "K4AutoBrightnessFloor";
+    private static final String PROP_STYLE = "persist.sys.qs_panel_style", STYLE_ON = "shoal"; // ShoalQs
+    private static final String FORCED_OFF = "k4_shoal_forced_off"; // ShoalGuard
+    private static final String RESTART_KEY = "k4_qs_style_restart"; // bumped after PROP_STYLE (the Settings switch)
     private static final int USER_ALL = -1;
     private static final int USER_CURRENT = -2;
     private static final long RETRY_MS = 1000;
@@ -56,7 +64,8 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
     public static float apply(AutomaticBrightnessController abc, BrightnessRangeController range, float value) {
         try {
             float floor = watch(abc);
-            if (!(floor > 0f)) return value;
+            // Read here, not cached: a property has no observer.
+            if (!(floor > 0f) || !STYLE_ON.equals(SystemProperties.get(PROP_STYLE, ""))) return value;
             return clamp(floor, value, range.mHbmController.mBrightnessMin, range.getCurrentBrightnessMax());
         } catch (Throwable t) {
             return value;
@@ -81,6 +90,8 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
             try {
                 cr.registerContentObserver(Settings.System.getUriFor(KEY_ENABLED), false, o, USER_ALL);
                 cr.registerContentObserver(Settings.System.getUriFor(KEY), false, o, USER_ALL);
+                cr.registerContentObserver(Settings.Global.getUriFor(FORCED_OFF), false, o, USER_ALL);
+                cr.registerContentObserver(Settings.Global.getUriFor(RESTART_KEY), false, o, USER_ALL);
             } catch (Throwable t) {
                 try {
                     cr.unregisterContentObserver(o);
@@ -117,12 +128,16 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
     // Settings.System's typed getters collapse a failed call and an absent key to the same
     // default. GET_system returns a bundle even for an absent key, with a null "value".
     private String setting(String key) {
+        return query(Settings.System.getUriFor(key), "GET_system", key);
+    }
+
+    private String query(android.net.Uri uri, String method, String key) {
         Bundle args = new Bundle();
         args.putInt("_user", mUserId);
         // Match Settings.NameValueCache in system_server, including calls on a binder thread.
         long token = Binder.clearCallingIdentity();
         try {
-            Bundle result = mResolver.call(Settings.System.getUriFor(key), "GET_system", key, args);
+            Bundle result = mResolver.call(uri, method, key, args);
             if (result == null) throw new IllegalStateException("Settings unavailable");
             return result.getString("value");
         } finally {
@@ -134,6 +149,7 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
         try {
             String enabled = setting(KEY_ENABLED);
             if (enabled == null || Integer.parseInt(enabled) == 0) return 0f;
+            if ("1".equals(query(Settings.Global.getUriFor(FORCED_OFF), "GET_global", FORCED_OFF))) return 0f;
             String value = setting(KEY);
             return value == null ? 0f : sanitize(true, Float.parseFloat(value));
         } catch (NumberFormatException malformed) {

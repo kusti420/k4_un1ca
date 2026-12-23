@@ -457,7 +457,7 @@ final class SlimLogic {
             String s = artist + " - " + title;
             if (durationMs != 0) {
                 long min = durationMs / 60000, sec = (durationMs / 1000) % 60;
-                return String.format(java.util.Locale.ROOT, "%02d:%02d", min, sec) + " | " + s;
+                return String.format(java.util.Locale.getDefault(), "%02d:%02d", min, sec) + " | " + s;
             }
             return s;
         }

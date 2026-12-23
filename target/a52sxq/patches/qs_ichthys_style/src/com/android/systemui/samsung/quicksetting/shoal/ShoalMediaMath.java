@@ -75,7 +75,7 @@ final class ShoalMediaMath {
     static String clock(long ms) {
         if (ms < 0) ms = 0;
         long s = ms / 1000, h = s / 3600, m = (s / 60) % 60, sec = s % 60;
-        return h > 0 ? String.format(java.util.Locale.ROOT, "%d:%02d:%02d", h, m, sec)
-                : String.format(java.util.Locale.ROOT, "%d:%02d", m, sec);
+        return h > 0 ? String.format(java.util.Locale.getDefault(), "%d:%02d:%02d", h, m, sec)
+                : String.format(java.util.Locale.getDefault(), "%d:%02d", m, sec);
     }
 }

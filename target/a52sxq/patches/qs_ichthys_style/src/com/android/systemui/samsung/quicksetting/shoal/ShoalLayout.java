@@ -24,6 +24,14 @@ final class ShoalLayout {
         return Math.round(pixels * 0.6f);
     }
 
+    /**
+     * Whether the Edit cell is the last circle of the grid: only with one page, and only where it adds no row to the
+     * honeycomb. Otherwise it is the footer row's button. From the tile counts and columns alone, never from the room.
+     */
+    static boolean editInGrid(int pages, int circles) {
+        return pages == 1 && rows(circles + 1).length == rows(circles).length;
+    }
+
     /** Rows for {@code count} circles as {size, halfOffset} pairs (cached for the last count; main thread only). */
     static int[][] rows(int count) {
         if (count != sCachedCount || sCachedRows == null) {
@@ -171,7 +179,11 @@ final class ShoalLayout {
      * one above. Returns {cell, height, x0, y0, x1, y1, ...}.
      */
     static int[] honeycomb(int[][] rows, int count, int maxWidth, float cell, int gapPx, float overlap) {
-        int max = MAX_PER_ROW;
+        return honeycomb(rows, count, maxWidth, cell, gapPx, overlap, MAX_PER_ROW);
+    }
+
+    /** The same, {@code max} cells to a full row. */
+    static int[] honeycomb(int[][] rows, int count, int maxWidth, float cell, int gapPx, float overlap, int max) {
         int cellPx = Math.max(1, Math.min(Math.round(cell), (maxWidth - (max - 1) * gapPx) / max));
         int overlapPx = (int) (overlap * cellPx / cell);
         int pitch = cellPx + gapPx;

@@ -37,6 +37,10 @@
 
 .field private static persist:Lcom/android/systemui/k4/K4Persist;
 
+.field private static resumedAt:J
+
+.field private static unrestored:Lcom/android/systemui/k4/K4Events$Lines;
+
 
 # instance fields
 .field private attempted:Z
@@ -45,9 +49,13 @@
 
 .field private volatile historyReady:Z
 
+.field private lastIcons:Ljava/lang/String;
+
 .field private lastScreen:Ljava/lang/String;
 
 .field private final main:Landroid/os/Handler;
+
+.field private moments:Lcom/android/systemui/k4/K4Moments;
 
 .field private network:Lcom/android/systemui/k4/K4Network;
 
@@ -83,10 +91,18 @@
     return-void
 .end method
 
+.method public static synthetic $r8$lambda$qW9ng7Dc1BB7QTh7yZ6w0LCWkaU(Lcom/android/systemui/k4/K4Events;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 3
+
+    invoke-direct {p0, p1, p2}, Lcom/android/systemui/k4/K4Events;->record(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 26
+    .line 29
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -102,7 +118,7 @@
     .line 18
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 32
+    .line 35
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -113,7 +129,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Events;->main:Landroid/os/Handler;
 
-    .line 33
+    .line 36
     sget-boolean v0, Lcom/android/systemui/k4/K4Catalog;->LAB:Z
 
     if-eqz v0, :cond_18
@@ -130,7 +146,7 @@
     :goto_19
     iput-object v0, p0, Lcom/android/systemui/k4/K4Events;->rules:Lcom/android/systemui/k4/K4Rules;
 
-    .line 39
+    .line 43
     const-wide v0, 0x7fffffffffffffffL
 
     iput-wide v0, p0, Lcom/android/systemui/k4/K4Events;->scheduled:J
@@ -141,7 +157,7 @@
 .method static awake()Z
     .registers 1
 
-    .line 149
+    .line 155
     sget-boolean v0, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
     return v0
@@ -150,7 +166,7 @@
 .method private static background(Ljava/lang/Runnable;)V
     .registers 2
 
-    .line 271
+    .line 315
     sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
     if-eqz v0, :cond_12
@@ -161,7 +177,7 @@
 
     goto :goto_12
 
-    .line 272
+    .line 316
     :cond_9
     :try_start_9
     sget-object v0, Lcom/android/systemui/k4/K4Events;->io:Ljava/util/concurrent/ScheduledExecutorService;
@@ -173,17 +189,17 @@
 
     goto :goto_10
 
-    .line 273
+    .line 317
     :catch_f
     move-exception p0
 
     :goto_10
     nop
 
-    .line 274
+    .line 318
     return-void
 
-    .line 271
+    .line 315
     :cond_12
     :goto_12
     return-void
@@ -192,40 +208,40 @@
 .method private static begin(Z)Landroid/os/Bundle;
     .registers 7
 
-    .line 66
+    .line 70
     const-string v0, "start"
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Trace;->command(Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object v0
 
-    .line 67
+    .line 71
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
     if-nez v1, :cond_46
 
-    .line 68
+    .line 72
     new-instance v1, Lcom/android/systemui/k4/K4Events;
 
     invoke-direct {v1}, Lcom/android/systemui/k4/K4Events;-><init>()V
 
-    .line 69
+    .line 73
     new-instance v2, Lcom/android/systemui/k4/K4Events$Lines;
 
     const/4 v3, 0x0
 
     invoke-direct {v2, v3}, Lcom/android/systemui/k4/K4Events$Lines;-><init>(Lcom/android/systemui/k4/K4Events-IA;)V
 
-    .line 70
+    .line 74
     sget-object v4, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v4
 
-    .line 71
+    .line 75
     :try_start_18
     sput-object v2, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
 
-    .line 72
+    .line 76
     iget-object v5, v1, Lcom/android/systemui/k4/K4Events;->rules:Lcom/android/systemui/k4/K4Rules;
 
     if-nez v5, :cond_20
@@ -242,15 +258,15 @@
     :goto_25
     sput-object v5, Lcom/android/systemui/k4/K4Events;->findings:Lcom/android/systemui/k4/K4Events$Lines;
 
-    .line 73
+    .line 77
     sput-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    .line 74
+    .line 78
     monitor-exit v4
     :try_end_2a
     .catchall {:try_start_18 .. :try_end_2a} :catchall_43
 
-    .line 75
+    .line 79
     if-eqz p0, :cond_2d
 
     goto :goto_2e
@@ -265,20 +281,20 @@
 
     invoke-direct {v1, v2, v3, v4}, Lcom/android/systemui/k4/K4Events;->restore(Lcom/android/systemui/k4/K4Events$Lines;J)V
 
-    .line 76
+    .line 80
     iget-object p0, v1, Lcom/android/systemui/k4/K4Events;->main:Landroid/os/Handler;
 
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    new-instance v2, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda5;
+    new-instance v2, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda6;
 
-    invoke-direct {v2, v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/k4/K4Events;)V
+    invoke-direct {v2, v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/k4/K4Events;)V
 
     invoke-virtual {p0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     goto :goto_46
 
-    .line 74
+    .line 78
     :catchall_43
     move-exception p0
 
@@ -289,7 +305,7 @@
 
     throw p0
 
-    .line 78
+    .line 82
     :cond_46
     :goto_46
     return-object v0
@@ -298,58 +314,68 @@
 .method private close()V
     .registers 2
 
-    .line 142
+    .line 147
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    if-eqz v0, :cond_9
+
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    invoke-virtual {v0}, Lcom/android/systemui/k4/K4Moments;->close()V
+
+    .line 148
+    :cond_9
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->main:Landroid/os/Handler;
 
     invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 143
-    :try_start_5
+    .line 149
+    :try_start_e
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
-    if-eqz v0, :cond_10
+    if-eqz v0, :cond_19
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Network;->stop()V
-    :try_end_e
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_e} :catch_f
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_e} :catch_f
+    :try_end_17
+    .catch Ljava/lang/RuntimeException; {:try_start_e .. :try_end_17} :catch_18
+    .catch Ljava/lang/LinkageError; {:try_start_e .. :try_end_17} :catch_18
 
-    goto :goto_10
+    goto :goto_19
 
-    .line 144
-    :catch_f
+    .line 150
+    :catch_18
     move-exception v0
 
-    :cond_10
-    :goto_10
+    :cond_19
+    :goto_19
     nop
 
-    .line 145
-    :try_start_11
+    .line 151
+    :try_start_1a
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->watch:Lcom/android/systemui/k4/K4Watch;
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_25
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->watch:Lcom/android/systemui/k4/K4Watch;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Watch;->stop()V
-    :try_end_1a
-    .catch Ljava/lang/RuntimeException; {:try_start_11 .. :try_end_1a} :catch_1b
-    .catch Ljava/lang/LinkageError; {:try_start_11 .. :try_end_1a} :catch_1b
+    :try_end_23
+    .catch Ljava/lang/RuntimeException; {:try_start_1a .. :try_end_23} :catch_24
+    .catch Ljava/lang/LinkageError; {:try_start_1a .. :try_end_23} :catch_24
 
-    goto :goto_1c
+    goto :goto_25
 
-    .line 146
-    :catch_1b
+    .line 152
+    :catch_24
     move-exception v0
 
-    :cond_1c
-    :goto_1c
+    :cond_25
+    :goto_25
     nop
 
-    .line 147
+    .line 153
     return-void
 .end method
 
@@ -360,7 +386,7 @@
 
     monitor-enter v0
 
-    .line 82
+    .line 86
     :try_start_3
     const-string v1, "start"
 
@@ -372,7 +398,7 @@
 
     if-eqz v1, :cond_31
 
-    .line 83
+    .line 87
     sget-object p0, Lcom/android/systemui/k4/K4Events;->consent:Landroid/content/SharedPreferences;
 
     if-eqz p0, :cond_29
@@ -397,18 +423,18 @@
 
     if-eqz p0, :cond_29
 
-    .line 85
+    .line 89
     invoke-static {v2}, Lcom/android/systemui/k4/K4Events;->begin(Z)Landroid/os/Bundle;
 
     move-result-object p0
     :try_end_27
-    .catchall {:try_start_3 .. :try_end_27} :catchall_12a
+    .catchall {:try_start_3 .. :try_end_27} :catchall_13d
 
     monitor-exit v0
 
     return-object p0
 
-    .line 84
+    .line 88
     :cond_29
     :try_start_29
     new-instance p0, Ljava/lang/IllegalStateException;
@@ -419,7 +445,7 @@
 
     throw p0
 
-    .line 87
+    .line 91
     :cond_31
     const-string v1, "stop"
 
@@ -427,7 +453,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_c5
+    if-nez v1, :cond_d8
 
     const-string v1, "clear"
 
@@ -437,9 +463,9 @@
 
     if-eqz v1, :cond_43
 
-    goto/16 :goto_c5
+    goto/16 :goto_d8
 
-    .line 102
+    .line 106
     :cond_43
     const-string v1, "previous"
 
@@ -447,47 +473,55 @@
 
     move-result v1
 
-    if-eqz v1, :cond_7f
+    if-eqz v1, :cond_87
 
-    .line 105
+    .line 109
     new-instance p0, Landroid/os/Bundle;
 
     invoke-direct {p0}, Landroid/os/Bundle;-><init>()V
 
-    .line 106
+    .line 110
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    if-eqz v1, :cond_7d
+    if-eqz v1, :cond_85
 
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
     iget-boolean v1, v1, Lcom/android/systemui/k4/K4Events;->historyReady:Z
 
-    if-nez v1, :cond_5b
+    if-eqz v1, :cond_85
 
-    goto :goto_7d
+    sget-object v1, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
-    .line 107
-    :cond_5b
+    invoke-virtual {v1}, Lcom/android/systemui/k4/K4Persist;->ready()Z
+
+    move-result v1
+
+    if-nez v1, :cond_63
+
+    goto :goto_85
+
+    .line 111
+    :cond_63
     sget-object v1, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Persist;->previous()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 108
+    .line 112
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_7b
+    if-nez v2, :cond_83
 
-    .line 109
+    .line 113
     const-string v2, "events_previous"
 
     invoke-virtual {p0, v2, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 110
+    .line 114
     const-string v1, "events_previous_start"
 
     sget-object v2, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
@@ -501,51 +535,63 @@
     move-result-object v2
 
     invoke-virtual {p0, v1, v2}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_7b
-    .catchall {:try_start_29 .. :try_end_7b} :catchall_12a
+    :try_end_83
+    .catchall {:try_start_29 .. :try_end_83} :catchall_13d
 
-    .line 112
-    :cond_7b
+    .line 116
+    :cond_83
     monitor-exit v0
 
     return-object p0
 
-    .line 106
-    :cond_7d
-    :goto_7d
+    .line 110
+    :cond_85
+    :goto_85
     monitor-exit v0
 
     return-object p0
 
-    .line 114
-    :cond_7f
-    :try_start_7f
+    .line 118
+    :cond_87
+    :try_start_87
     invoke-static {p0}, Lcom/android/systemui/k4/K4Trace;->command(Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object v1
 
-    .line 115
+    .line 119
+    const-string v2, "snapshot"
+
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_96
+
+    invoke-static {v1}, Lcom/android/systemui/k4/K4Network;->atExport(Landroid/os/Bundle;)V
+
+    .line 120
+    :cond_96
     const-string v2, "snapshot"
 
     invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_c3
+    if-eqz p0, :cond_d6
 
     sget-object p0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter p0
-    :try_end_8e
-    .catchall {:try_start_7f .. :try_end_8e} :catchall_12a
+    :try_end_a1
+    .catchall {:try_start_87 .. :try_end_a1} :catchall_13d
 
-    .line 116
-    :try_start_8e
+    .line 121
+    :try_start_a1
     sget-object v2, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
 
-    if-eqz v2, :cond_a6
+    if-eqz v2, :cond_b9
 
-    .line 117
+    .line 122
     const-string v2, "events"
 
     sget-object v3, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
@@ -556,7 +602,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 118
+    .line 123
     const-string v2, "events_lost"
 
     sget-object v3, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
@@ -565,13 +611,13 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 120
-    :cond_a6
+    .line 125
+    :cond_b9
     sget-object v2, Lcom/android/systemui/k4/K4Events;->findings:Lcom/android/systemui/k4/K4Events$Lines;
 
-    if-eqz v2, :cond_be
+    if-eqz v2, :cond_d1
 
-    .line 121
+    .line 126
     const-string v2, "rules"
 
     sget-object v3, Lcom/android/systemui/k4/K4Events;->findings:Lcom/android/systemui/k4/K4Events$Lines;
@@ -582,7 +628,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 122
+    .line 127
     const-string v2, "rules_lost"
 
     sget-object v3, Lcom/android/systemui/k4/K4Events;->findings:Lcom/android/systemui/k4/K4Events$Lines;
@@ -591,118 +637,118 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 124
-    :cond_be
+    .line 129
+    :cond_d1
     monitor-exit p0
 
-    goto :goto_c3
+    goto :goto_d6
 
-    :catchall_c0
+    :catchall_d3
     move-exception v1
 
     monitor-exit p0
-    :try_end_c2
-    .catchall {:try_start_8e .. :try_end_c2} :catchall_c0
+    :try_end_d5
+    .catchall {:try_start_a1 .. :try_end_d5} :catchall_d3
 
-    :try_start_c2
+    :try_start_d5
     throw v1
-    :try_end_c3
-    .catchall {:try_start_c2 .. :try_end_c3} :catchall_12a
+    :try_end_d6
+    .catchall {:try_start_d5 .. :try_end_d6} :catchall_13d
 
-    .line 125
-    :cond_c3
-    :goto_c3
+    .line 130
+    :cond_d6
+    :goto_d6
     monitor-exit v0
 
     return-object v1
 
-    .line 88
-    :cond_c5
-    :goto_c5
-    :try_start_c5
+    .line 92
+    :cond_d8
+    :goto_d8
+    :try_start_d8
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    .line 89
+    .line 93
     sget-object v3, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v3
-    :try_end_ca
-    .catchall {:try_start_c5 .. :try_end_ca} :catchall_12a
+    :try_end_dd
+    .catchall {:try_start_d8 .. :try_end_dd} :catchall_13d
 
-    .line 90
+    .line 94
     const/4 v4, 0x0
 
-    :try_start_cb
+    :try_start_de
     sput-object v4, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    .line 91
+    .line 95
     sput-boolean v2, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
-    .line 92
+    .line 96
     const-string v5, "clear"
 
     invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_db
+    if-eqz v5, :cond_ee
 
     sput-object v4, Lcom/android/systemui/k4/K4Events;->findings:Lcom/android/systemui/k4/K4Events$Lines;
 
     sput-object v4, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
 
-    .line 93
-    :cond_db
+    .line 97
+    :cond_ee
     monitor-exit v3
-    :try_end_dc
-    .catchall {:try_start_cb .. :try_end_dc} :catchall_127
+    :try_end_ef
+    .catchall {:try_start_de .. :try_end_ef} :catchall_13a
 
-    .line 94
-    if-eqz v1, :cond_eb
+    .line 98
+    if-eqz v1, :cond_fe
 
-    :try_start_de
+    :try_start_f1
     iget-object v3, v1, Lcom/android/systemui/k4/K4Events;->main:Landroid/os/Handler;
 
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    new-instance v4, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda3;
+    new-instance v4, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda4;
 
-    invoke-direct {v4, v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/k4/K4Events;)V
+    invoke-direct {v4, v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/k4/K4Events;)V
 
     invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 95
-    :cond_eb
+    .line 99
+    :cond_fe
     const-string v1, "clear"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_fc
+    if-eqz v1, :cond_10f
 
-    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda4;
+    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda5;
 
-    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda4;-><init>()V
+    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda5;-><init>()V
 
     invoke-static {v1}, Lcom/android/systemui/k4/K4Events;->background(Ljava/lang/Runnable;)V
 
-    goto :goto_ff
+    goto :goto_112
 
-    .line 96
-    :cond_fc
+    .line 100
+    :cond_10f
     invoke-static {}, Lcom/android/systemui/k4/K4Events;->flushNow()V
 
-    .line 97
-    :goto_ff
+    .line 101
+    :goto_112
     invoke-static {p0}, Lcom/android/systemui/k4/K4Trace;->command(Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object p0
 
-    .line 98
+    .line 102
     sget-object v1, Lcom/android/systemui/k4/K4Events;->consent:Landroid/content/SharedPreferences;
 
-    if-eqz v1, :cond_11f
+    if-eqz v1, :cond_132
 
     sget-object v1, Lcom/android/systemui/k4/K4Events;->consent:Landroid/content/SharedPreferences;
 
@@ -723,19 +769,19 @@
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     move-result v1
-    :try_end_11b
-    .catchall {:try_start_de .. :try_end_11b} :catchall_12a
+    :try_end_12e
+    .catchall {:try_start_f1 .. :try_end_12e} :catchall_13d
 
-    if-eqz v1, :cond_11f
+    if-eqz v1, :cond_132
 
-    .line 100
+    .line 104
     monitor-exit v0
 
     return-object p0
 
-    .line 99
-    :cond_11f
-    :try_start_11f
+    .line 103
+    :cond_132
+    :try_start_132
     new-instance p0, Ljava/lang/IllegalStateException;
 
     const-string v1, "Recorder preference unavailable"
@@ -743,28 +789,28 @@
     invoke-direct {p0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw p0
-    :try_end_127
-    .catchall {:try_start_11f .. :try_end_127} :catchall_12a
+    :try_end_13a
+    .catchall {:try_start_132 .. :try_end_13a} :catchall_13d
 
-    .line 93
-    :catchall_127
+    .line 97
+    :catchall_13a
     move-exception p0
 
-    :try_start_128
+    :try_start_13b
     monitor-exit v3
-    :try_end_129
-    .catchall {:try_start_128 .. :try_end_129} :catchall_127
+    :try_end_13c
+    .catchall {:try_start_13b .. :try_end_13c} :catchall_13a
 
-    :try_start_129
+    :try_start_13c
     throw p0
 
-    .line 81
-    :catchall_12a
+    .line 85
+    :catchall_13d
     move-exception p0
 
     monitor-exit v0
-    :try_end_12c
-    .catchall {:try_start_129 .. :try_end_12c} :catchall_12a
+    :try_end_13f
+    .catchall {:try_start_13c .. :try_end_13f} :catchall_13d
 
     throw p0
 .end method
@@ -777,7 +823,7 @@
         }
     .end annotation
 
-    .line 284
+    .line 328
     sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
     if-eqz v0, :cond_16
@@ -788,9 +834,9 @@
 
     sget-object v0, Lcom/android/systemui/k4/K4Events;->io:Ljava/util/concurrent/ScheduledExecutorService;
 
-    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda1;
 
-    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda0;-><init>()V
+    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda1;-><init>()V
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ScheduledExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
 
@@ -798,7 +844,7 @@
 
     invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
 
-    .line 285
+    .line 329
     :cond_16
     return-void
 .end method
@@ -806,7 +852,7 @@
 .method private evaluate(JLjava/lang/String;Ljava/lang/String;)V
     .registers 12
 
-    .line 289
+    .line 333
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->rules:Lcom/android/systemui/k4/K4Rules;
 
     const-string v5, "unknown"
@@ -821,7 +867,7 @@
 
     move-result-object p1
 
-    .line 290
+    .line 334
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result p2
@@ -832,7 +878,7 @@
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/k4/K4Events$Lines;->add(Ljava/lang/String;)V
 
-    .line 291
+    .line 335
     :cond_16
     sget-boolean p1, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
@@ -851,7 +897,7 @@
     :cond_26
     move-wide v3, p2
 
-    .line 292
+    .line 336
     :goto_27
     iget-wide v5, p0, Lcom/android/systemui/k4/K4Events;->scheduled:J
 
@@ -861,16 +907,16 @@
 
     return-void
 
-    .line 293
+    .line 337
     :cond_2e
     iget-object p1, p0, Lcom/android/systemui/k4/K4Events;->main:Landroid/os/Handler;
 
     invoke-virtual {p1, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 294
+    .line 338
     iput-wide v3, p0, Lcom/android/systemui/k4/K4Events;->scheduled:J
 
-    .line 295
+    .line 339
     cmp-long p1, v3, p2
 
     if-eqz p1, :cond_45
@@ -887,15 +933,51 @@
 
     invoke-virtual {p1, p0, p2, p3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 296
+    .line 340
     :cond_45
+    return-void
+.end method
+
+.method private static flush(Z)V
+    .registers 4
+
+    .line 287
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+
+    invoke-virtual {v0}, Lcom/android/systemui/k4/K4Persist;->ready()Z
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+
+    invoke-virtual {v0}, Lcom/android/systemui/k4/K4Persist;->dirty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_13
+
+    invoke-static {}, Lcom/android/systemui/k4/K4Events;->openDisk()V
+
+    .line 288
+    :cond_13
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2, p0}, Lcom/android/systemui/k4/K4Persist;->flush(JZ)Z
+
+    .line 289
     return-void
 .end method
 
 .method private static flushLater()V
     .registers 4
 
-    .line 239
+    .line 269
     sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v0
@@ -907,83 +989,79 @@
 
     monitor-exit v0
     :try_end_7
-    .catchall {:try_start_4 .. :try_end_7} :catchall_33
+    .catchall {:try_start_4 .. :try_end_7} :catchall_2f
 
-    .line 240
+    .line 270
     sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
-    .line 241
+    .line 271
     if-nez v0, :cond_c
 
     return-void
 
-    .line 242
+    .line 272
     :cond_c
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+    invoke-static {v1}, Lcom/android/systemui/k4/K4Events;->flush(Z)V
 
-    move-result-wide v2
-
-    invoke-virtual {v0, v2, v3, v1}, Lcom/android/systemui/k4/K4Persist;->flush(JZ)Z
-
-    .line 243
+    .line 273
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Persist;->dirty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_32
+    if-eqz v0, :cond_2e
 
     sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 244
-    :try_start_1c
+    .line 274
+    :try_start_18
     sget-boolean v1, Lcom/android/systemui/k4/K4Events;->flushQueued:Z
 
-    if-nez v1, :cond_2d
+    if-nez v1, :cond_29
 
-    .line 245
+    .line 275
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/android/systemui/k4/K4Events;->flushQueued:Z
 
-    .line 246
-    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;
+    .line 276
+    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;
 
-    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;-><init>()V
+    invoke-direct {v1}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;-><init>()V
 
     const-wide/16 v2, 0x7530
 
     invoke-static {v1, v2, v3}, Lcom/android/systemui/k4/K4Events;->schedule(Ljava/lang/Runnable;J)V
 
-    .line 248
-    :cond_2d
+    .line 278
+    :cond_29
     monitor-exit v0
 
-    goto :goto_32
+    goto :goto_2e
 
-    :catchall_2f
+    :catchall_2b
     move-exception v1
 
     monitor-exit v0
-    :try_end_31
-    .catchall {:try_start_1c .. :try_end_31} :catchall_2f
+    :try_end_2d
+    .catchall {:try_start_18 .. :try_end_2d} :catchall_2b
 
     throw v1
 
-    .line 249
-    :cond_32
-    :goto_32
+    .line 279
+    :cond_2e
+    :goto_2e
     return-void
 
-    .line 239
-    :catchall_33
+    .line 269
+    :catchall_2f
     move-exception v1
 
-    :try_start_34
+    :try_start_30
     monitor-exit v0
-    :try_end_35
-    .catchall {:try_start_34 .. :try_end_35} :catchall_33
+    :try_end_31
+    .catchall {:try_start_30 .. :try_end_31} :catchall_2f
 
     throw v1
 .end method
@@ -991,24 +1069,24 @@
 .method private static flushNow()V
     .registers 1
 
-    .line 252
-    new-instance v0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;
+    .line 282
+    new-instance v0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda9;
 
-    invoke-direct {v0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;-><init>()V
+    invoke-direct {v0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda9;-><init>()V
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Events;->background(Ljava/lang/Runnable;)V
 
-    .line 253
+    .line 283
     return-void
 .end method
 
 .method static geometry(Z)V
     .registers 3
 
-    .line 151
+    .line 157
     sget-object v0, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    .line 152
+    .line 158
     if-eqz v0, :cond_10
 
     if-eqz p0, :cond_9
@@ -1025,7 +1103,7 @@
 
     invoke-virtual {v0, v1, p0}, Lcom/android/systemui/k4/K4Events;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 153
+    .line 159
     :cond_10
     return-void
 .end method
@@ -1037,7 +1115,7 @@
 
     monitor-enter v0
 
-    .line 44
+    .line 48
     :try_start_3
     invoke-static {}, Landroid/os/Process;->myUid()I
 
@@ -1057,7 +1135,7 @@
 
     goto :goto_65
 
-    .line 46
+    .line 50
     :cond_12
     const/4 v1, 0x0
 
@@ -1068,7 +1146,7 @@
 
     sput-object p0, Lcom/android/systemui/k4/K4Events;->context:Landroid/content/Context;
 
-    .line 47
+    .line 51
     sget-object p0, Lcom/android/systemui/k4/K4Events;->context:Landroid/content/Context;
 
     const-string v2, "k4_diagnostics"
@@ -1085,11 +1163,11 @@
     .catch Ljava/lang/LinkageError; {:try_start_13 .. :try_end_24} :catch_60
     .catchall {:try_start_13 .. :try_end_24} :catchall_67
 
-    .line 51
+    .line 55
     :try_start_24
-    new-instance p0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda1;
+    new-instance p0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda2;
 
-    invoke-direct {p0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda1;-><init>()V
+    invoke-direct {p0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda2;-><init>()V
 
     invoke-static {p0}, Ljava/util/concurrent/Executors;->newSingleThreadScheduledExecutor(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ScheduledExecutorService;
 
@@ -1097,7 +1175,7 @@
 
     sput-object p0, Lcom/android/systemui/k4/K4Events;->io:Ljava/util/concurrent/ScheduledExecutorService;
 
-    .line 56
+    .line 60
     new-instance p0, Lcom/android/systemui/k4/K4Persist;
 
     new-instance v2, Ljava/io/File;
@@ -1122,7 +1200,7 @@
 
     goto :goto_47
 
-    .line 57
+    .line 61
     :catch_44
     move-exception p0
 
@@ -1132,7 +1210,7 @@
     :goto_47
     nop
 
-    .line 58
+    .line 62
     sget-object p0, Lcom/android/systemui/k4/K4Events;->consent:Landroid/content/SharedPreferences;
 
     const-string v2, "enabled"
@@ -1163,34 +1241,34 @@
     .catch Ljava/lang/LinkageError; {:try_start_45 .. :try_end_5f} :catch_60
     .catchall {:try_start_45 .. :try_end_5f} :catchall_67
 
-    .line 61
+    .line 65
     :cond_5f
     goto :goto_63
 
-    .line 59
+    .line 63
     :catch_60
     move-exception p0
 
-    .line 60
+    .line 64
     :try_start_61
     sput-object v1, Lcom/android/systemui/k4/K4Events;->consent:Landroid/content/SharedPreferences;
     :try_end_63
     .catchall {:try_start_61 .. :try_end_63} :catchall_67
 
-    .line 62
+    .line 66
     :goto_63
     monitor-exit v0
 
     return-void
 
-    .line 44
+    .line 48
     :cond_65
     :goto_65
     monitor-exit v0
 
     return-void
 
-    .line 43
+    .line 47
     :catchall_67
     move-exception p0
 
@@ -1205,43 +1283,43 @@
 .method private static keep(Ljava/lang/String;)V
     .registers 3
 
-    .line 228
+    .line 258
     sget-object v0, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
 
     invoke-virtual {v0, p0}, Lcom/android/systemui/k4/K4Events$Lines;->add(Ljava/lang/String;)V
 
-    .line 229
+    .line 259
     sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
-    .line 230
+    .line 260
     if-nez v0, :cond_a
 
     return-void
 
-    .line 231
+    .line 261
     :cond_a
     invoke-virtual {v0, p0}, Lcom/android/systemui/k4/K4Persist;->append(Ljava/lang/String;)V
 
-    .line 232
+    .line 262
     sget-boolean p0, Lcom/android/systemui/k4/K4Events;->flushQueued:Z
 
     if-nez p0, :cond_1e
 
-    .line 233
+    .line 263
     const/4 p0, 0x1
 
     sput-boolean p0, Lcom/android/systemui/k4/K4Events;->flushQueued:Z
 
-    .line 234
-    new-instance p0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;
+    .line 264
+    new-instance p0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;
 
-    invoke-direct {p0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;-><init>()V
+    invoke-direct {p0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda8;-><init>()V
 
     const-wide/16 v0, 0x7530
 
     invoke-static {p0, v0, v1}, Lcom/android/systemui/k4/K4Events;->schedule(Ljava/lang/Runnable;J)V
 
-    .line 236
+    .line 266
     :cond_1e
     return-void
 .end method
@@ -1249,7 +1327,7 @@
 .method static synthetic lambda$command$0()V
     .registers 1
 
-    .line 95
+    .line 99
     sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Persist;->clear()V
@@ -1260,23 +1338,17 @@
 .method static synthetic lambda$drainIo$0()V
     .registers 0
 
-    .line 284
+    .line 328
     return-void
 .end method
 
 .method static synthetic lambda$flushNow$0()V
-    .registers 4
+    .registers 1
 
-    .line 252
-    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+    .line 282
+    const/4 v0, 0x1
 
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v1
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/android/systemui/k4/K4Persist;->flush(JZ)Z
+    invoke-static {v0}, Lcom/android/systemui/k4/K4Events;->flush(Z)V
 
     return-void
 .end method
@@ -1284,26 +1356,26 @@
 .method static synthetic lambda$init$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 3
 
-    .line 52
+    .line 56
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "k4events-io"
 
     invoke-direct {v0, p0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 53
+    .line 57
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 54
+    .line 58
     return-object v0
 .end method
 
 .method private open()V
     .registers 4
 
-    .line 129
+    .line 134
     const-string v0, "unknown"
 
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
@@ -1312,7 +1384,7 @@
 
     return-void
 
-    .line 131
+    .line 136
     :cond_7
     :try_start_7
     new-instance v1, Lcom/android/systemui/k4/K4Network;
@@ -1323,7 +1395,7 @@
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
-    .line 132
+    .line 137
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Network;->start()V
@@ -1331,7 +1403,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_15} :catch_16
     .catch Ljava/lang/LinkageError; {:try_start_7 .. :try_end_15} :catch_16
 
-    .line 133
+    .line 138
     goto :goto_1c
 
     :catch_16
@@ -1341,7 +1413,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Events;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 134
+    .line 139
     :goto_1c
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
@@ -1349,7 +1421,7 @@
 
     return-void
 
-    .line 136
+    .line 141
     :cond_21
     :try_start_21
     new-instance v1, Lcom/android/systemui/k4/K4Watch;
@@ -1360,7 +1432,7 @@
 
     iput-object v1, p0, Lcom/android/systemui/k4/K4Events;->watch:Lcom/android/systemui/k4/K4Watch;
 
-    .line 137
+    .line 142
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->watch:Lcom/android/systemui/k4/K4Watch;
 
     invoke-virtual {v1}, Lcom/android/systemui/k4/K4Watch;->start()V
@@ -1368,7 +1440,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_21 .. :try_end_2f} :catch_30
     .catch Ljava/lang/LinkageError; {:try_start_21 .. :try_end_2f} :catch_30
 
-    .line 138
+    .line 143
     goto :goto_36
 
     :catch_30
@@ -1378,36 +1450,235 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Events;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 139
+    .line 144
     :goto_36
     return-void
+.end method
+
+.method private static openDisk()V
+    .registers 6
+
+    .line 302
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+
+    invoke-static {}, Lcom/android/systemui/k4/K4Persist;->bootId()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 303
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v4
+
+    sub-long/2addr v2, v4
+
+    const-wide/16 v4, 0x3e8
+
+    div-long/2addr v2, v4
+
+    .line 302
+    invoke-virtual {v0, v1, v2, v3}, Lcom/android/systemui/k4/K4Persist;->open(Ljava/lang/String;J)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 304
+    sget-object v1, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+
+    invoke-virtual {v1}, Lcom/android/systemui/k4/K4Persist;->ready()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1f
+
+    return-void
+
+    .line 305
+    :cond_1f
+    sget-object v1, Lcom/android/systemui/k4/K4Events;->unrestored:Lcom/android/systemui/k4/K4Events$Lines;
+
+    .line 306
+    const/4 v2, 0x0
+
+    sput-object v2, Lcom/android/systemui/k4/K4Events;->unrestored:Lcom/android/systemui/k4/K4Events$Lines;
+
+    .line 307
+    if-eqz v1, :cond_55
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2d
+
+    goto :goto_55
+
+    .line 308
+    :cond_2d
+    sget-object v2, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
+
+    monitor-enter v2
+
+    .line 309
+    :try_start_30
+    sget-object v3, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
+
+    if-ne v3, v1, :cond_50
+
+    .line 310
+    sget-wide v3, Lcom/android/systemui/k4/K4Events;->resumedAt:J
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "\trecorder\tbegin\tunknown\n"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Lcom/android/systemui/k4/K4Events$Lines;->prepend(Ljava/lang/String;)V
+
+    .line 311
+    :cond_50
+    monitor-exit v2
+
+    .line 312
+    return-void
+
+    .line 311
+    :catchall_52
+    move-exception v0
+
+    monitor-exit v2
+    :try_end_54
+    .catchall {:try_start_30 .. :try_end_54} :catchall_52
+
+    throw v0
+
+    .line 307
+    :cond_55
+    :goto_55
+    return-void
+.end method
+
+.method private record(Ljava/lang/String;Ljava/lang/String;)V
+    .registers 7
+
+    .line 177
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 178
+    :try_start_3
+    sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
+
+    if-ne v1, p0, :cond_35
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v1
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "\t"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, "\t"
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, "\tunknown\n"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/android/systemui/k4/K4Events;->keep(Ljava/lang/String;)V
+
+    .line 179
+    :cond_35
+    monitor-exit v0
+
+    .line 180
+    return-void
+
+    .line 179
+    :catchall_37
+    move-exception p1
+
+    monitor-exit v0
+    :try_end_39
+    .catchall {:try_start_3 .. :try_end_39} :catchall_37
+
+    throw p1
 .end method
 
 .method private restore(Lcom/android/systemui/k4/K4Events$Lines;J)V
     .registers 5
 
-    .line 257
-    new-instance v0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda6;
+    .line 293
+    new-instance v0, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;
 
-    invoke-direct {v0, p0, p1, p2, p3}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/k4/K4Events;Lcom/android/systemui/k4/K4Events$Lines;J)V
+    invoke-direct {v0, p0, p1, p2, p3}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/k4/K4Events;Lcom/android/systemui/k4/K4Events$Lines;J)V
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Events;->background(Ljava/lang/Runnable;)V
 
-    .line 268
+    .line 299
     return-void
 .end method
 
 .method private static schedule(Ljava/lang/Runnable;J)V
     .registers 5
 
-    .line 277
+    .line 321
     sget-object v0, Lcom/android/systemui/k4/K4Events;->io:Ljava/util/concurrent/ScheduledExecutorService;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 278
+    .line 322
     :cond_5
     :try_start_5
     sget-object v0, Lcom/android/systemui/k4/K4Events;->io:Ljava/util/concurrent/ScheduledExecutorService;
@@ -1421,14 +1692,14 @@
 
     goto :goto_e
 
-    .line 279
+    .line 323
     :catch_d
     move-exception p0
 
     :goto_e
     nop
 
-    .line 280
+    .line 324
     return-void
 .end method
 
@@ -1437,22 +1708,22 @@
 .method public event(Ljava/lang/String;Ljava/lang/String;)V
     .registers 10
 
-    .line 162
+    .line 183
     sget-object v0, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    if-ne v0, p0, :cond_20e
+    if-ne v0, p0, :cond_22e
 
-    if-eqz p1, :cond_20e
+    if-eqz p1, :cond_22e
 
     if-nez p2, :cond_a
 
-    goto/16 :goto_20e
+    goto/16 :goto_22e
 
-    .line 165
+    .line 186
     :cond_a
     nop
 
-    .line 166
+    .line 187
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
     move-result v0
@@ -1463,7 +1734,7 @@
 
     const/4 v3, 0x1
 
-    sparse-switch v0, :sswitch_data_210
+    sparse-switch v0, :sswitch_data_230
 
     :cond_15
     goto :goto_48
@@ -1537,12 +1808,12 @@
     const/4 v0, -0x1
 
     :goto_49
-    packed-switch v0, :pswitch_data_226
+    packed-switch v0, :pswitch_data_246
 
-    .line 172
+    .line 193
     goto :goto_7b
 
-    .line 171
+    .line 192
     :pswitch_4d
     const-string v0, "dropped|unknown"
 
@@ -1554,7 +1825,7 @@
 
     return-void
 
-    .line 170
+    .line 191
     :pswitch_56
     const-string v0, "earpiece|speaker|wired|bluetooth|usb|other|none|unknown"
 
@@ -1566,7 +1837,7 @@
 
     return-void
 
-    .line 169
+    .line 190
     :pswitch_5f
     const-string v0, "on|off|unknown"
 
@@ -1578,7 +1849,7 @@
 
     return-void
 
-    .line 168
+    .line 189
     :pswitch_68
     const-string v0, "normal|ringtone|call|communication|other|unknown"
 
@@ -1590,7 +1861,7 @@
 
     return-void
 
-    .line 167
+    .line 188
     :pswitch_71
     const-string v0, "idle|ringing|offhook|unknown"
 
@@ -1602,25 +1873,25 @@
 
     return-void
 
-    .line 174
+    .line 195
     :cond_7a
     move v2, v3
 
     :goto_7b
     if-eqz v2, :cond_b7
 
-    .line 175
+    .line 196
     sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 176
+    .line 197
     :try_start_80
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
     if-ne v1, p0, :cond_b2
 
-    .line 177
+    .line 198
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v1
@@ -1665,14 +1936,14 @@
 
     invoke-static {p1}, Lcom/android/systemui/k4/K4Events;->keep(Ljava/lang/String;)V
 
-    .line 178
+    .line 199
     :cond_b2
     monitor-exit v0
 
-    .line 179
+    .line 200
     return-void
 
-    .line 178
+    .line 199
     :catchall_b4
     move-exception p1
 
@@ -1682,7 +1953,7 @@
 
     throw p1
 
-    .line 181
+    .line 202
     :cond_b7
     const-string v0, "off_"
 
@@ -1690,14 +1961,14 @@
 
     move-result v0
 
-    .line 182
+    .line 203
     const-string v2, "owner_foreground"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_12f
+    if-nez v2, :cond_134
 
     const-string v2, "call_window"
 
@@ -1707,9 +1978,9 @@
 
     if-eqz v2, :cond_ce
 
-    goto :goto_12f
+    goto :goto_134
 
-    .line 184
+    .line 205
     :cond_ce
     const-string v2, "camera_other"
 
@@ -1717,7 +1988,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_116
+    if-nez v2, :cond_12b
 
     const-string v2, "camera"
 
@@ -1727,9 +1998,9 @@
 
     if-eqz v2, :cond_df
 
-    goto :goto_116
+    goto :goto_12b
 
-    .line 186
+    .line 207
     :cond_df
     const-string v2, "user_switch"
 
@@ -1739,54 +2010,30 @@
 
     if-eqz v2, :cond_f0
 
-    .line 187
+    .line 208
     const-string v0, "changed"
 
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p2, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_148
+    if-nez v0, :cond_13d
 
     return-void
 
-    .line 188
+    .line 209
     :cond_f0
-    sget-object v2, Lcom/android/systemui/k4/K4Events$Allowed;->KEY:Ljava/util/regex/Pattern;
+    const-string v2, "drain_s|drain_q0|drain_q1|drain_c0|drain_c1"
 
-    if-eqz v0, :cond_f9
+    invoke-virtual {p1, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    move-result v2
 
-    move-result-object v1
+    if-eqz v2, :cond_105
 
-    goto :goto_fa
-
-    :cond_f9
-    move-object v1, p1
-
-    :goto_fa
-    invoke-virtual {v2, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_115
-
-    .line 189
-    if-eqz v0, :cond_109
-
+    .line 210
     sget-object v0, Lcom/android/systemui/k4/K4Events$Allowed;->COUNT:Ljava/util/regex/Pattern;
 
-    goto :goto_10b
-
-    :cond_109
-    sget-object v0, Lcom/android/systemui/k4/K4Events$Allowed;->VALUE:Ljava/util/regex/Pattern;
-
-    :goto_10b
     invoke-virtual {v0, p2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v0
@@ -1795,82 +2042,99 @@
 
     move-result v0
 
-    if-nez v0, :cond_148
-
-    :cond_115
-    return-void
-
-    .line 185
-    :cond_116
-    :goto_116
-    const-string v0, "active"
-
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_148
-
-    const-string v0, "observed_end"
-
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_148
-
-    const-string v0, "unknown"
-
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_148
+    if-nez v0, :cond_13d
 
     return-void
 
-    .line 183
-    :cond_12f
-    :goto_12f
-    const-string v0, "on"
+    .line 211
+    :cond_105
+    sget-object v2, Lcom/android/systemui/k4/K4Events$Allowed;->KEY:Ljava/util/regex/Pattern;
 
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v0, :cond_10e
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_10f
+
+    :cond_10e
+    move-object v1, p1
+
+    :goto_10f
+    invoke-virtual {v2, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_12a
+
+    .line 212
+    if-eqz v0, :cond_11e
+
+    sget-object v0, Lcom/android/systemui/k4/K4Events$Allowed;->COUNT:Ljava/util/regex/Pattern;
+
+    goto :goto_120
+
+    :cond_11e
+    sget-object v0, Lcom/android/systemui/k4/K4Events$Allowed;->VALUE:Ljava/util/regex/Pattern;
+
+    :goto_120
+    invoke-virtual {v0, p2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
 
     move-result v0
 
-    if-nez v0, :cond_148
+    if-nez v0, :cond_13d
 
-    const-string v0, "off"
+    :cond_12a
+    return-void
 
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 206
+    :cond_12b
+    :goto_12b
+    const-string v0, "active|observed_end|unknown"
 
-    move-result v0
-
-    if-nez v0, :cond_148
-
-    const-string v0, "unknown"
-
-    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p2, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_148
+    if-nez v0, :cond_13d
 
     return-void
 
-    .line 192
-    :cond_148
+    .line 204
+    :cond_134
+    :goto_134
+    const-string v0, "on|off|unknown"
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_13d
+
+    return-void
+
+    .line 215
+    :cond_13d
     const-string v0, "standby"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_15e
+    if-eqz v0, :cond_153
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
-    if-eqz v0, :cond_15c
+    if-eqz v0, :cond_151
 
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->network:Lcom/android/systemui/k4/K4Network;
 
@@ -1878,28 +2142,57 @@
 
     move-result v0
 
-    if-nez v0, :cond_15e
+    if-nez v0, :cond_153
 
-    :cond_15c
+    :cond_151
     const-string p2, "unknown"
 
-    .line 193
-    :cond_15e
+    .line 216
+    :cond_153
     const-string v0, "screen"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 194
+    .line 217
+    if-eqz v0, :cond_172
+
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    if-eqz v1, :cond_172
+
+    .line 218
+    const-string v1, "on"
+
+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16d
+
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    invoke-virtual {v1}, Lcom/android/systemui/k4/K4Moments;->woke()V
+
+    goto :goto_172
+
+    :cond_16d
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    invoke-virtual {v1}, Lcom/android/systemui/k4/K4Moments;->dark()V
+
+    .line 220
+    :cond_172
+    :goto_172
     nop
 
-    .line 195
+    .line 221
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->rules:Lcom/android/systemui/k4/K4Rules;
 
-    if-eqz v1, :cond_183
+    if-eqz v1, :cond_191
 
-    if-eqz v0, :cond_183
+    if-eqz v0, :cond_191
 
     const-string v1, "on"
 
@@ -1907,16 +2200,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_183
+    if-eqz v1, :cond_191
 
     iget-boolean v1, p0, Lcom/android/systemui/k4/K4Events;->attempted:Z
 
-    if-nez v1, :cond_183
+    if-nez v1, :cond_191
 
-    .line 196
+    .line 222
     iput-boolean v3, p0, Lcom/android/systemui/k4/K4Events;->attempted:Z
 
-    .line 197
+    .line 223
     new-instance v1, Lcom/android/systemui/k4/K4Baseline;
 
     sget-object v2, Lcom/android/systemui/k4/K4Events;->context:Landroid/content/Context;
@@ -1925,49 +2218,49 @@
 
     invoke-direct {v1, v2, v3}, Lcom/android/systemui/k4/K4Baseline;-><init>(Landroid/content/Context;Landroid/content/SharedPreferences;)V
 
-    goto :goto_184
+    goto :goto_192
 
-    .line 199
-    :cond_183
+    .line 225
+    :cond_191
     const/4 v1, 0x0
 
-    :goto_184
+    :goto_192
     sget-object v2, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v2
 
-    .line 200
-    :try_start_187
+    .line 226
+    :try_start_195
     sget-object v3, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    if-eq v3, p0, :cond_18d
+    if-eq v3, p0, :cond_19b
 
     monitor-exit v2
 
     return-void
 
-    .line 201
-    :cond_18d
-    if-eqz v0, :cond_1a4
+    .line 227
+    :cond_19b
+    if-eqz v0, :cond_1b2
 
-    .line 202
+    .line 228
     iget-object v3, p0, Lcom/android/systemui/k4/K4Events;->lastScreen:Ljava/lang/String;
 
     invoke-virtual {p2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_199
+    if-eqz v3, :cond_1a7
 
     monitor-exit v2
 
     return-void
 
-    .line 203
-    :cond_199
+    .line 229
+    :cond_1a7
     iput-object p2, p0, Lcom/android/systemui/k4/K4Events;->lastScreen:Ljava/lang/String;
 
-    .line 204
+    .line 230
     const-string v3, "on"
 
     invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1976,26 +2269,47 @@
 
     sput-boolean v3, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
-    goto :goto_1aa
+    goto :goto_1b8
 
-    .line 206
-    :cond_1a4
+    .line 232
+    :cond_1b2
     sget-boolean v3, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
-    if-nez v3, :cond_1aa
+    if-nez v3, :cond_1b8
 
     monitor-exit v2
 
     return-void
 
-    .line 207
-    :cond_1aa
-    :goto_1aa
+    .line 233
+    :cond_1b8
+    :goto_1b8
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v3
 
-    .line 208
+    .line 236
+    const-string v5, "status_icons"
+
+    invoke-virtual {v5, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    .line 237
+    if-eqz v5, :cond_1cc
+
+    iget-object v5, p0, Lcom/android/systemui/k4/K4Events;->lastIcons:Ljava/lang/String;
+
+    invoke-virtual {p2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    iput-object p2, p0, Lcom/android/systemui/k4/K4Events;->lastIcons:Ljava/lang/String;
+
+    .line 238
+    :cond_1cc
+    if-nez v5, :cond_1f8
+
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -2036,90 +2350,91 @@
 
     invoke-static {v5}, Lcom/android/systemui/k4/K4Events;->keep(Ljava/lang/String;)V
 
-    .line 209
+    .line 239
+    :cond_1f8
     iget-object v5, p0, Lcom/android/systemui/k4/K4Events;->rules:Lcom/android/systemui/k4/K4Rules;
 
-    if-eqz v5, :cond_1f9
+    if-eqz v5, :cond_219
 
-    .line 210
+    .line 240
     invoke-direct {p0, v3, v4, p1, p2}, Lcom/android/systemui/k4/K4Events;->evaluate(JLjava/lang/String;Ljava/lang/String;)V
 
-    .line 211
-    if-eqz v1, :cond_1ec
+    .line 241
+    if-eqz v1, :cond_20c
 
-    .line 212
-    new-instance p1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda2;
+    .line 242
+    new-instance p1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda3;
 
-    invoke-direct {p1, p0, v3, v4}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/k4/K4Events;J)V
+    invoke-direct {p1, p0, v3, v4}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/k4/K4Events;J)V
 
     invoke-virtual {v1, p1}, Lcom/android/systemui/k4/K4Baseline;->restore(Lcom/android/systemui/k4/K4Network$Sink;)V
 
-    .line 216
+    .line 246
     iput-object v1, p0, Lcom/android/systemui/k4/K4Events;->baseline:Lcom/android/systemui/k4/K4Baseline;
 
-    goto :goto_1f9
+    goto :goto_219
 
-    .line 217
-    :cond_1ec
+    .line 247
+    :cond_20c
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->baseline:Lcom/android/systemui/k4/K4Baseline;
 
-    if-eqz v1, :cond_1f9
+    if-eqz v1, :cond_219
 
     sget-boolean v1, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
-    if-eqz v1, :cond_1f9
+    if-eqz v1, :cond_219
 
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events;->baseline:Lcom/android/systemui/k4/K4Baseline;
 
     invoke-virtual {v1, p1, p2}, Lcom/android/systemui/k4/K4Baseline;->observe(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 219
-    :cond_1f9
-    :goto_1f9
+    .line 249
+    :cond_219
+    :goto_219
     monitor-exit v2
-    :try_end_1fa
-    .catchall {:try_start_187 .. :try_end_1fa} :catchall_20b
+    :try_end_21a
+    .catchall {:try_start_195 .. :try_end_21a} :catchall_22b
 
-    .line 220
-    if-eqz v0, :cond_201
+    .line 250
+    if-eqz v0, :cond_221
 
     sget-boolean p1, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
     invoke-static {p1}, Lcom/android/systemui/k4/K4Trace;->screen(Z)V
 
-    .line 221
-    :cond_201
-    if-eqz v0, :cond_20a
+    .line 251
+    :cond_221
+    if-eqz v0, :cond_22a
 
     sget-boolean p1, Lcom/android/systemui/k4/K4Events;->interactive:Z
 
-    if-nez p1, :cond_20a
+    if-nez p1, :cond_22a
 
     invoke-static {}, Lcom/android/systemui/k4/K4Events;->flushNow()V
 
-    .line 222
-    :cond_20a
+    .line 252
+    :cond_22a
     return-void
 
-    .line 219
-    :catchall_20b
+    .line 249
+    :catchall_22b
     move-exception p1
 
-    :try_start_20c
+    :try_start_22c
     monitor-exit v2
-    :try_end_20d
-    .catchall {:try_start_20c .. :try_end_20d} :catchall_20b
+    :try_end_22d
+    .catchall {:try_start_22c .. :try_end_22d} :catchall_22b
 
     throw p1
 
-    .line 162
-    :cond_20e
-    :goto_20e
+    .line 183
+    :cond_22e
+    :goto_22e
     return-void
 
     nop
 
-    :sswitch_data_210
+    :sswitch_data_230
     .sparse-switch
         -0x6453c6ef -> :sswitch_3e
         0xb3c7eed -> :sswitch_34
@@ -2128,7 +2443,7 @@
         0x72ec285a -> :sswitch_16
     .end sparse-switch
 
-    :pswitch_data_226
+    :pswitch_data_246
     .packed-switch 0x0
         :pswitch_71
         :pswitch_68
@@ -2141,7 +2456,7 @@
 .method synthetic lambda$event$0$com-android-systemui-k4-K4Events(JLjava/lang/String;Ljava/lang/String;)V
     .registers 7
 
-    .line 213
+    .line 243
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2180,145 +2495,81 @@
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Events;->keep(Ljava/lang/String;)V
 
-    .line 214
+    .line 244
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/android/systemui/k4/K4Events;->evaluate(JLjava/lang/String;Ljava/lang/String;)V
 
-    .line 215
+    .line 245
     return-void
 .end method
 
 .method synthetic lambda$restore$0$com-android-systemui-k4-K4Events(Lcom/android/systemui/k4/K4Events$Lines;J)V
-    .registers 11
+    .registers 4
 
-    .line 258
-    sget-object v0, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+    .line 294
+    sput-object p1, Lcom/android/systemui/k4/K4Events;->unrestored:Lcom/android/systemui/k4/K4Events$Lines;
 
-    iget v0, v0, Lcom/android/systemui/k4/K4Persist;->failures:I
+    .line 295
+    sput-wide p2, Lcom/android/systemui/k4/K4Events;->resumedAt:J
 
-    .line 259
-    sget-object v1, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
+    .line 296
+    invoke-static {}, Lcom/android/systemui/k4/K4Events;->openDisk()V
 
-    invoke-static {}, Lcom/android/systemui/k4/K4Persist;->bootId()Ljava/lang/String;
+    .line 297
+    const/4 p1, 0x1
 
-    move-result-object v2
+    iput-boolean p1, p0, Lcom/android/systemui/k4/K4Events;->historyReady:Z
 
-    .line 260
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    .line 298
+    return-void
+.end method
 
-    move-result-wide v3
+.method public moment(Ljava/lang/String;Ljava/lang/String;)V
+    .registers 5
 
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+    .line 171
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
-    move-result-wide v5
+    if-eq v0, p0, :cond_5
 
-    sub-long/2addr v3, v5
-
-    const-wide/16 v5, 0x3e8
-
-    div-long/2addr v3, v5
-
-    .line 259
-    invoke-virtual {v1, v2, v3, v4}, Lcom/android/systemui/k4/K4Persist;->open(Ljava/lang/String;J)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 261
-    sget-object v2, Lcom/android/systemui/k4/K4Events;->persist:Lcom/android/systemui/k4/K4Persist;
-
-    iget v2, v2, Lcom/android/systemui/k4/K4Persist;->failures:I
-
-    if-ne v2, v0, :cond_22
-
-    const/4 v0, 0x1
-
-    goto :goto_23
-
-    :cond_22
-    const/4 v0, 0x0
-
-    :goto_23
-    iput-boolean v0, p0, Lcom/android/systemui/k4/K4Events;->historyReady:Z
-
-    .line 262
-    if-eqz p1, :cond_54
-
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2e
-
-    goto :goto_54
-
-    .line 263
-    :cond_2e
-    sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    .line 264
-    :try_start_31
-    sget-object v2, Lcom/android/systemui/k4/K4Events;->events:Lcom/android/systemui/k4/K4Events$Lines;
-
-    if-ne v2, p1, :cond_4f
-
-    .line 265
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p2, p3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    const-string p3, "\trecorder\tbegin\tunknown\n"
-
-    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-virtual {p1, p2}, Lcom/android/systemui/k4/K4Events$Lines;->prepend(Ljava/lang/String;)V
-
-    .line 266
-    :cond_4f
-    monitor-exit v0
-
-    .line 267
     return-void
 
-    .line 266
-    :catchall_51
-    move-exception p1
+    .line 172
+    :cond_5
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
 
-    monitor-exit v0
-    :try_end_53
-    .catchall {:try_start_31 .. :try_end_53} :catchall_51
+    if-nez v0, :cond_16
 
-    throw p1
+    sget-object v0, Lcom/android/systemui/k4/K4Events;->context:Landroid/content/Context;
 
-    .line 262
-    :cond_54
-    :goto_54
+    new-instance v1, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1, p0}, Lcom/android/systemui/k4/K4Events$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/k4/K4Events;)V
+
+    invoke-static {v0, v1}, Lcom/android/systemui/k4/K4RadioCall;->create(Landroid/content/Context;Ljava/util/function/BiConsumer;)Lcom/android/systemui/k4/K4Moments;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    .line 173
+    :cond_16
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Events;->moments:Lcom/android/systemui/k4/K4Moments;
+
+    invoke-virtual {v0, p1, p2}, Lcom/android/systemui/k4/K4Moments;->change(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 174
     return-void
 .end method
 
 .method public run()V
     .registers 6
 
-    .line 299
+    .line 343
     sget-object v0, Lcom/android/systemui/k4/K4Events;->RECORDS:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 300
+    .line 344
     :try_start_3
     sget-object v1, Lcom/android/systemui/k4/K4Events;->current:Lcom/android/systemui/k4/K4Events;
 
@@ -2334,13 +2585,13 @@
 
     goto :goto_24
 
-    .line 301
+    .line 345
     :cond_10
     const-wide v1, 0x7fffffffffffffffL
 
     iput-wide v1, p0, Lcom/android/systemui/k4/K4Events;->scheduled:J
 
-    .line 302
+    .line 346
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v1
@@ -2351,20 +2602,20 @@
 
     invoke-direct {p0, v1, v2, v3, v4}, Lcom/android/systemui/k4/K4Events;->evaluate(JLjava/lang/String;Ljava/lang/String;)V
 
-    .line 303
+    .line 347
     monitor-exit v0
 
-    .line 304
+    .line 348
     return-void
 
-    .line 300
+    .line 344
     :cond_24
     :goto_24
     monitor-exit v0
 
     return-void
 
-    .line 303
+    .line 347
     :catchall_26
     move-exception v1
 

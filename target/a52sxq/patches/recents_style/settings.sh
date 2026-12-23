@@ -48,7 +48,14 @@ STRINGS = (
     ("sec_ext_slim_recents_sidebar_bg_title", "Sidebar background color"),
     ("sec_ext_slim_recents_sidebar_text_title", "Sidebar text color"),
     ("sec_ext_slim_recents_tips_title", "Tips"),
-    ("sec_ext_slim_recents_tips_summary", "Press Recents again to switch to the previous app. Touch and hold a card for app info, split screen and force stop; touch and hold its icon to make it a favorite. Pinch the list together to close all apps. With Pin windows on (Security settings), the pin on the current app pins it"),
+    ("sec_ext_slim_recents_tips_previous_title", "Previous app"),
+    ("sec_ext_slim_recents_tips_previous_summary", "Press Recents again to switch to the previous app."),
+    ("sec_ext_slim_recents_tips_cards_title", "Card options"),
+    ("sec_ext_slim_recents_tips_cards_summary", "Touch and hold a card for app info, split screen and force stop, or touch and hold its icon to make it a favorite."),
+    ("sec_ext_slim_recents_tips_close_title", "Close all apps"),
+    ("sec_ext_slim_recents_tips_close_summary", "Pinch the list together to close all apps."),
+    ("sec_ext_slim_recents_tips_pin_title", "Pin an app"),
+    ("sec_ext_slim_recents_tips_pin_summary", "With Pin windows on in Security settings, the pin on the card of the current app pins it."),
 )
 
 _cache = {}
@@ -163,6 +170,10 @@ def row(tag, key, title, extra=""):
     return ('        <%s android:title="@string/sec_ext_slim_recents_%s_title" android:key="%s" android:persistent="false" '
             '%ssettings:controller="%s" />\n') % (tag, title, key, extra, C)
 SUM = 'android:summary="@string/summary_placeholder" '
+def tip(key):    # a text to read: no controller. Not selectable="false": Samsung greys the title of such a row
+    return ('        <SecPreference android:title="@string/sec_ext_slim_recents_tips_%s_title" '
+            'android:key="sec_ext_slim_recents_tips_%s" android:summary="@string/sec_ext_slim_recents_tips_%s_summary" '
+            'android:persistent="false" />\n') % (key, key, key)
 page = (
     '<?xml version="1.0" encoding="utf-8"?>\n'
     '<PreferenceScreen android:title="@string/sec_ext_slim_recents_title" '
@@ -198,9 +209,9 @@ page = (
     + row("SecPreference", "recent_app_sidebar_bg_color", "sidebar_bg", SUM + 'android:dependency="use_recent_app_sidebar" ')
     + row("SecPreference", "recent_app_sidebar_text_color", "sidebar_text", SUM + 'android:dependency="use_recent_app_sidebar" ') +
     '    </SecPreferenceCategory>\n'
-    '    <com.samsung.android.settings.widget.SecInsetCategoryPreference />\n'
-    '    <SecPreference android:title="@string/sec_ext_slim_recents_tips_title" android:key="sec_ext_slim_recents_tips" '
-    'android:summary="@string/sec_ext_slim_recents_tips_summary" />\n'
+    '    <SecPreferenceCategory android:title="@string/sec_ext_slim_recents_tips_title" android:key="sec_ext_slim_recents_tips">\n'
+    + ''.join(tip(k) for k in ("previous", "cards", "close", "pin")) +
+    '    </SecPreferenceCategory>\n'
     '</PreferenceScreen>\n'
 ) % SWITCH[1:-1].replace("/", ".")
 assert re.search(r'<string name="summary_placeholder">', open(sf).read()), "string/summary_placeholder"

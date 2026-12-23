@@ -22,10 +22,10 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 173
+    .line 180
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Box;-><init>(Landroid/content/Context;)V
 
-    .line 174
+    .line 181
     return-void
 .end method
 
@@ -34,10 +34,10 @@
 .method cellLeft(I)F
     .registers 6
 
-    .line 221
+    .line 228
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 222
+    .line 229
     if-eqz v0, :cond_2c
 
     mul-int/lit8 p1, p1, 0x2
@@ -50,7 +50,7 @@
 
     goto :goto_2c
 
-    .line 223
+    .line 230
     :cond_c
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getLayoutDirection()I
 
@@ -67,7 +67,7 @@
     :cond_15
     move v3, v2
 
-    .line 224
+    .line 231
     :goto_16
     if-eqz v3, :cond_26
 
@@ -99,7 +99,7 @@
     :goto_2b
     return p1
 
-    .line 222
+    .line 229
     :cond_2c
     :goto_2c
     const/high16 p1, 0x7fc00000    # Float.NaN
@@ -110,10 +110,10 @@
 .method cellTop(I)F
     .registers 4
 
-    .line 228
+    .line 235
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 229
+    .line 236
     if-eqz v0, :cond_10
 
     mul-int/lit8 p1, p1, 0x2
@@ -144,12 +144,12 @@
 .method protected onLayout(ZIIII)V
     .registers 13
 
-    .line 202
+    .line 209
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getChildCount()I
 
     move-result p1
 
-    .line 203
+    .line 210
     const/4 v0, 0x0
 
     const/4 v1, 0x1
@@ -164,7 +164,7 @@
 
     if-eqz v2, :cond_1a
 
-    .line 204
+    .line 211
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getChildAt(I)Landroid/view/View;
 
     move-result-object p1
@@ -175,19 +175,19 @@
 
     invoke-virtual {p1, v0, v0, p4, p5}, Landroid/view/View;->layout(IIII)V
 
-    .line 205
+    .line 212
     return-void
 
-    .line 207
+    .line 214
     :cond_1a
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 208
+    .line 215
     if-nez p3, :cond_1f
 
     return-void
 
-    .line 209
+    .line 216
     :cond_1f
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getLayoutDirection()I
 
@@ -200,22 +200,22 @@
     :cond_26
     move v1, v0
 
-    .line 210
+    .line 217
     :goto_27
     sub-int/2addr p4, p2
 
-    .line 211
+    .line 218
     move p2, v0
 
     :goto_29
     if-ge p2, p1, :cond_55
 
-    .line 212
+    .line 219
     mul-int/lit8 p5, p2, 0x2
 
     add-int/lit8 p5, p5, 0x2
 
-    .line 213
+    .line 220
     add-int/lit8 v2, p5, 0x1
 
     array-length v3, p3
@@ -224,7 +224,7 @@
 
     goto :goto_55
 
-    .line 214
+    .line 221
     :cond_35
     if-eqz v1, :cond_3f
 
@@ -241,7 +241,7 @@
     :cond_3f
     aget p5, p3, p5
 
-    .line 215
+    .line 222
     :goto_41
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getChildAt(I)Landroid/view/View;
 
@@ -261,12 +261,12 @@
 
     invoke-virtual {v3, p5, v4, v5, v2}, Landroid/view/View;->layout(IIII)V
 
-    .line 211
+    .line 218
     add-int/lit8 p2, p2, 0x1
 
     goto :goto_29
 
-    .line 217
+    .line 224
     :cond_55
     :goto_55
     return-void
@@ -275,17 +275,17 @@
 .method protected onMeasure(II)V
     .registers 12
 
-    .line 178
+    .line 185
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result v2
 
-    .line 179
+    .line 186
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getChildCount()I
 
     move-result v1
 
-    .line 180
+    .line 187
     const/4 p1, 0x0
 
     const/high16 p2, 0x42400000    # 48.0f
@@ -306,15 +306,15 @@
 
     if-eqz v0, :cond_32
 
-    .line 181
+    .line 188
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 182
+    .line 189
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->px(F)I
 
     move-result p1
 
-    .line 183
+    .line 190
     invoke-virtual {p0, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->getChildAt(I)Landroid/view/View;
 
     move-result-object p2
@@ -323,34 +323,34 @@
 
     move-result v0
 
-    .line 184
+    .line 191
     invoke-static {p1, v6}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result v1
 
-    .line 183
+    .line 190
     invoke-virtual {p2, v0, v1}, Landroid/view/View;->measure(II)V
 
-    .line 185
+    .line 192
     invoke-virtual {p0, v2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->setMeasuredDimension(II)V
 
-    .line 186
+    .line 193
     return-void
 
-    .line 188
+    .line 195
     :cond_32
     if-nez v1, :cond_3a
 
-    .line 189
+    .line 196
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 190
+    .line 197
     invoke-virtual {p0, v2, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->setMeasuredDimension(II)V
 
-    .line 191
+    .line 198
     return-void
 
-    .line 193
+    .line 200
     :cond_3a
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->rows(I)[[I
 
@@ -360,7 +360,7 @@
 
     mul-float v3, p1, p2
 
-    .line 194
+    .line 201
     const/high16 p1, 0x41000000    # 8.0f
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->px(F)I
@@ -373,14 +373,14 @@
 
     mul-float v5, p2, p1
 
-    .line 193
+    .line 200
     invoke-static/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->honeycomb([[IIIFIF)[I
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
-    .line 195
+    .line 202
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
     aget p1, p1, v7
@@ -389,7 +389,7 @@
 
     move-result p1
 
-    .line 196
+    .line 203
     nop
 
     :goto_5d
@@ -405,7 +405,7 @@
 
     goto :goto_5d
 
-    .line 197
+    .line 204
     :cond_69
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
@@ -413,14 +413,14 @@
 
     invoke-virtual {p0, v2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->setMeasuredDimension(II)V
 
-    .line 198
+    .line 205
     return-void
 .end method
 
 .method positions()I
     .registers 2
 
-    .line 233
+    .line 240
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$HoneyBox;->geometry:[I
 
     if-nez v0, :cond_6

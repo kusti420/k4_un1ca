@@ -779,7 +779,11 @@
 
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mSpec:Lorg/ichthys/abyss/ModuleSpec;
 
-    invoke-virtual {v1, v0}, Lorg/ichthys/abyss/ModuleSpec;->permissions(Ljava/util/Map;)Ljava/util/List;
+    invoke-static {p0}, Lorg/ichthys/abyss/ModuleUi;->words(Landroid/content/Context;)Lorg/ichthys/abyss/ModuleSpec$Words;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v0, v2}, Lorg/ichthys/abyss/ModuleSpec;->permissions(Ljava/util/Map;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/util/List;
 
     move-result-object v1
 
@@ -787,12 +791,12 @@
 
     move-result-object v1
 
-    :goto_15
+    :goto_19
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_37
+    if-eqz v2, :cond_3b
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -818,9 +822,9 @@
 
     invoke-static {v3, v2}, Lorg/ichthys/abyss/ModuleUi;->body(Landroid/view/ViewGroup;Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    goto :goto_15
+    goto :goto_19
 
-    :cond_37
+    :cond_3b
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mApprove:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
@@ -837,23 +841,23 @@
 
     const/4 v3, 0x0
 
-    if-eqz v2, :cond_4b
+    if-eqz v2, :cond_4f
 
     move v2, v3
 
-    goto :goto_4d
+    goto :goto_51
 
-    :cond_4b
+    :cond_4f
     const/16 v2, 0x8
 
-    :goto_4d
+    :goto_51
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
     invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_92
+    if-nez v1, :cond_96
 
     new-instance v1, Ljava/util/ArrayList;
 
@@ -877,16 +881,16 @@
 
     move-result v1
 
-    if-eqz v1, :cond_73
+    if-eqz v1, :cond_77
 
     const v1, 0x7f040075
 
-    goto :goto_76
+    goto :goto_7a
 
-    :cond_73
+    :cond_77
     const v1, 0x7f040076
 
-    :goto_76
+    :goto_7a
     filled-new-array {v0}, [Ljava/lang/Object;
 
     move-result-object v0
@@ -911,7 +915,7 @@
 
     invoke-static {v0, v1, v2}, Lorg/ichthys/abyss/ModuleUi;->hold(Landroid/view/ViewGroup;Ljava/lang/CharSequence;Lorg/ichthys/abyss/ModuleUi$HoldToApprove$Done;)Lorg/ichthys/abyss/ModuleUi$HoldToApprove;
 
-    :cond_92
+    :cond_96
     return-void
 .end method
 

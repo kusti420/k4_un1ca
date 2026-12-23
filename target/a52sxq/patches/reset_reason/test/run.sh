@@ -57,6 +57,8 @@ check "history at the 92-byte boundary" "$([ ${#hl} -le 91 ] && echo yes || echo
 # 5.4 labels /proc/reset_reason proc_reset_reason (vendor): the domain must be allowed to read it, or it falls back
 grep -q '^(allow k4_reset_reason proc_reset_reason (file (read getattr open)))$' "$HERE/../sepolicy_vendor_types.cil"
 check "5.4 proc_reset_reason readable" "$?" 0
+grep -q '^(allow k4_reset_reason proc (' "$HERE/../sepolicy.cil"
+check "no rule for the generic proc label" "$?" 1
 # 6. 5.4: /proc/reset_reason wins, partition untouched
 mkimg "$T/g" 4; echo KPON > "$T/g/proc/reset_reason"
 check "5.4 proc" "$(prop "$T/g" sys.k4.reset_raw)" "src=proc rr=na pon=na fault=na"

@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda27;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$new$1$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()I
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$new$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()I
 
     move-result v0
 

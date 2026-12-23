@@ -83,6 +83,8 @@ final class KernelModel {
     static final String ERR_DAMAGED = "damaged";
     static final String ERR_SPACE = "space";
     static final String ERR_IO = "io";
+    /** Another job waits for recovery. It is not ours to remove: the user lets recovery run it. */
+    static final String ERR_QUEUED = "queued";
     static final String ERR_TETHERING = "tethering";
     static final String ERR_BATTERY = "battery";
 
@@ -118,6 +120,8 @@ final class KernelModel {
 
         /** the active Tethering module's versionCode, or -1 if it cannot be told */
         long tetheringVersion();
+        /** a52_bpfcheck on the active module with our netd object: 0 it works on 5.4, 1 it cannot, 2 cannot tell */
+        int moduleCheck(File netdObject);
 
         /** the in-ROM updater's battery rule (InstallPower.ok): enough charge, or on the charger */
         boolean installPowerOk();
@@ -307,6 +311,13 @@ final class KernelModel {
     private Short mShort;
     private String mBlockedVersion;
 
+    /** The last tetheringBlock() proved that 5.4 cannot run the module: no "Switch anyway" (it would not start). */
+    private boolean mModuleFails;
+
+    boolean moduleFails() {
+        return mModuleFails;
+    }
+
     String lastBlockedVersion() {
         return mBlockedVersion;
     }
@@ -490,10 +501,12 @@ final class KernelModel {
 
     /**
      * A Tethering update activated on another kernel can boot-loop the 5.4 BPF loader.
-     * Require both the active version and the object selected by netdObjectPath() to match.
+     * A version this build verified (with the object selected by netdObjectPath()) passes; any other module is
+     * judged by its own BPF objects (Env.moduleCheck), so a Google update needs no new list.
      * Return null to allow the switch, otherwise the blocking version or "?" if unknown.
      */
     String tetheringBlock(Entry target) {
+        mModuleFails = false;
         if (target == null || !(target.id.equals("5.4") || target.id.startsWith("5.4-"))) return null;
         // The reported release can differ from the kernel identified by boot markers.
         String active = runningId();
@@ -507,18 +520,21 @@ final class KernelModel {
         long v = mEnv == null ? -1 : mEnv.tetheringVersion();
         if (v <= 0) return "?";
         List<String> lines = readLines(mTetheringKnown);
-        if (!tetheringKnown(v, lines)) return String.valueOf(v);
         // An update activated on 6.12 won't trigger the update-only gate again on 5.4.
         // Match the loader's preference for a version-specific object, including its
         // fallback when a package lost that file. Only hash on explicit switch requests.
         File specific = new File(dir, "a52_netd." + v + ".o");
         File selected = specific.exists() ? specific : fallback;
         try {
-            if (selected.isFile() && lines.contains("loader " + v + " " + sha256(selected, null)))
+            if (tetheringKnown(v, lines) && selected.isFile()
+                    && lines.contains("loader " + v + " " + sha256(selected, null)))
                 return null;
         } catch (IOException | SecurityException ignored) {
             // An unreadable object cannot be verified.
         }
+        int check = mEnv.moduleCheck(selected);
+        if (check == 0) return null;
+        mModuleFails = check == 1;
         return String.valueOf(v);
     }
 
@@ -628,6 +644,11 @@ final class KernelModel {
         return mPlan;
     }
 
+    /** Name of the string that holds the note of a built-in kernel ("6.12-susfs": sec_ext_kernel_notes_6_12_susfs). */
+    static String notesString(String id) {
+        return "sec_ext_kernel_notes_" + id.replace('.', '_').replace('-', '_');
+    }
+
     /** The confirm dialog must say that recovery may stop and ask for the lock screen credential. */
     static boolean lockNotice(boolean deviceSecure) {
         return deviceSecure && !UNATTENDED_WITH_LOCK_PROVEN;
@@ -691,9 +712,13 @@ final class KernelModel {
         if (e == null || defaultEntry() == null) return ERR_UNKNOWN;
         if (!powerOk()) return ERR_BATTERY;
         mBlockedVersion = tetheringBlock(e);
-        if (mBlockedVersion != null && !mBlockedVersion.equals(mTetheringAccepted)) return ERR_TETHERING;
-        if (!Files.notExists(orsFile().toPath(), LinkOption.NOFOLLOW_LINKS)
-                || !Files.notExists(new File(mCacheDir, "command").toPath(), LinkOption.NOFOLLOW_LINKS)) return ERR_IO;
+        if (mBlockedVersion != null && (mModuleFails || !mBlockedVersion.equals(mTetheringAccepted)))
+            return ERR_TETHERING;
+        for (File job : new File[] {orsFile(), new File(mCacheDir, "command")}) {
+            if (Files.exists(job.toPath(), LinkOption.NOFOLLOW_LINKS)) return ERR_QUEUED;
+            // neither there nor provably absent: the directory cannot be read
+            if (!Files.notExists(job.toPath(), LinkOption.NOFOLLOW_LINKS)) return ERR_IO;
+        }
         Plan plan = plan(e, secure);
         if (plan.shortOf != null) {
             mShort = plan.shortOf;

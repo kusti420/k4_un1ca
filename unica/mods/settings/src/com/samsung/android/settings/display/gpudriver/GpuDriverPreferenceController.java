@@ -213,13 +213,21 @@ public class GpuDriverPreferenceController extends BasePreferenceController
         return label(mContext, mModel, id);
     }
 
+    /** An added or module driver's stored label in the phone's language. */
+    static String display(Context context, int kind, String label) {
+        String[] p = GpuDriverModel.labelParts(kind, label);
+        if (p == null) return label;
+        return string(context, kind == GpuDriverModel.MODULE ? "sec_ext_gpu_driver_module_name"
+                : "sec_ext_gpu_driver_added_name", p[0], p[1]);
+    }
+
     /**
      * Built-in: the sec_ext_gpu_driver_entries/values arrays (fallback "V@0<id>"); the stock entry shows the version of a
      * driver flashed into /vendor instead; user drivers: the label gpudrv wrote; unknown slots: "module <id>".
      */
     static String label(Context context, GpuDriverModel model, String id) {
         GpuDriverModel.Entry e = model.anyEntry(id);
-        if (e != null && e.label != null) return e.label;
+        if (e != null && e.label != null) return display(context, e.kind, e.label);
         if (id.equals(model.stockDriver()) && !model.vendorVersion().isEmpty()) {
             return string(context, "sec_ext_gpu_driver_label_vendor", model.vendorVersion());
         }

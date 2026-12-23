@@ -26,7 +26,8 @@ if 'void bindHeader(' in card:
     assert 'announceClosed(card);' in method(panel, 'private void removeCard(')
     assert 'announceClosed(card);' in method(panel, 'public void dismissed(')
     assert 'guardCard(card);' in method(panel, 'public void pin(')
-    binding = method(card, 'private void bindHeader(') + method(card, 'void redact(')
+    binding = (method(card, 'private void bindHeader(') + method(card, 'private void speakFavorite(')
+               + method(card, 'void redact('))
     initial = 'bindHeader();'
 else:
     initial = '\n'.join(line for line in card.splitlines() if 'item.label' in line or 'item.icon' in line)
@@ -45,6 +46,7 @@ class LockProbe {
         void setImageDrawable(Drawable d) { icon = d; }
         void setText(CharSequence s) { text = s.toString(); }
         void setContentDescription(CharSequence s) { description = String.valueOf(s); }
+        void setStateDescription(CharSequence s) {}
         void setBackgroundColor(int c) { color = c; }
         void setTextColor(int c) {}
     }

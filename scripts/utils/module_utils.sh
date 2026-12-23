@@ -83,18 +83,10 @@ PYEOF
         return 0
     fi
 
-    # Core framework code must patch cleanly; app-level cosmetic patches may be skipped
-    # and are recorded for manual porting.
-    case "$FILE" in
-        system/framework/framework.jar|system/framework/services.jar)
-            LOGE "Core patch does not apply: ${PATCH//$SRC_DIR\//} on /$PARTITION/$FILE"
-            LC_ALL=C git apply --directory="$DIR" --unsafe-paths --check "$PATCH" >&2
-            return 1
-            ;;
-    esac
-    LOGW "Skipping non-applicable patch on /$PARTITION/$FILE: ${PATCH//$SRC_DIR\//}"
-    echo "/$PARTITION/$FILE ${PATCH//$SRC_DIR\//}" >> "$OUT_DIR/skipped_patches.txt"
-    return 0
+    # A patch that is put off on purpose is not applied by its module and recorded as "(deferred)" there
+    LOGE "Patch does not apply: ${PATCH//$SRC_DIR\//} on /$PARTITION/$FILE"
+    LC_ALL=C git apply --directory="$DIR" --unsafe-paths --check "$PATCH" >&2
+    return 1
 }
 
 # DECODE_APK <partition> <apk/jar>

@@ -31,19 +31,19 @@
 .method constructor <init>(Landroid/telephony/TelephonyManager;ILcom/android/systemui/k4/K4Network$Session;)V
     .registers 4
 
-    .line 85
+    .line 128
     invoke-direct {p0}, Landroid/telephony/TelephonyCallback;-><init>()V
 
-    .line 86
+    .line 129
     iput-object p1, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->manager:Landroid/telephony/TelephonyManager;
 
-    .line 87
+    .line 130
     iput p2, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->sub:I
 
-    .line 88
+    .line 131
     iput-object p3, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->owner:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 89
+    .line 132
     return-void
 .end method
 
@@ -52,7 +52,7 @@
 .method public onUserMobileDataStateChanged(Z)V
     .registers 3
 
-    .line 91
+    .line 134
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->owner:Lcom/android/systemui/k4/K4Network$Session;
 
     if-eqz v0, :cond_9
@@ -61,7 +61,7 @@
 
     invoke-virtual {v0, p0, p1}, Lcom/android/systemui/k4/K4Network$Session;->policyChanged(Lcom/android/systemui/k4/K4Network$DataPolicy;Z)V
 
-    .line 92
+    .line 135
     :cond_9
     return-void
 .end method
@@ -69,19 +69,19 @@
 .method remove()Z
     .registers 5
 
-    .line 95
+    .line 138
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->owner:Lcom/android/systemui/k4/K4Network$Session;
 
-    .line 96
+    .line 139
     iget-object v1, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->cause:Lcom/android/systemui/k4/K4Network$DataCause;
 
     const-string v2, "K4Network"
 
     if-eqz v1, :cond_19
 
-    .line 97
+    .line 140
     :try_start_9
     iget-object v1, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->manager:Landroid/telephony/TelephonyManager;
 
@@ -91,7 +91,7 @@
     :try_end_10
     .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_10} :catch_11
 
-    .line 98
+    .line 141
     goto :goto_17
 
     :catch_11
@@ -101,11 +101,11 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 99
+    .line 142
     :goto_17
     iput-object v0, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->cause:Lcom/android/systemui/k4/K4Network$DataCause;
 
-    .line 102
+    .line 145
     :cond_19
     :try_start_19
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$DataPolicy;->manager:Landroid/telephony/TelephonyManager;
@@ -114,21 +114,21 @@
     :try_end_1e
     .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_1e} :catch_20
 
-    .line 103
+    .line 146
     const/4 v0, 0x1
 
     return v0
 
-    .line 104
+    .line 147
     :catch_20
     move-exception v0
 
-    .line 105
+    .line 148
     const-string v0, "Data policy cleanup failed"
 
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 106
+    .line 149
     const/4 v0, 0x0
 
     return v0

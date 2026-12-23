@@ -11,4 +11,13 @@
     <string name="ota_alert_downloading">Güncelleme indiriliyor</string>
     <string name="ota_alert_progress">%%%1$d (%2$d / %3$d MB)</string>
     <string name="ota_alert_space">%1$d MB yer açın. Gereken: %2$d MB, kullanılabilir: %3$d MB.</string>
+    <string name="ota_result_channel">Güncelleme sonuçları</string>
+    <string name="ota_result_fail_title">Güncelleme yüklenmedi</string>
+    <string name="ota_result_ok_title">Yazılım güncellendi</string>
+    <string name="ota_result_ok">Telefonunuzda artık %s sürümü çalışıyor.</string>
+    <string name="ota_result_again">Tekrar denemek için Yazılım güncelleme\'yi açın.</string>
+    <string name="ota_result_still">Telefonunuzda hâlâ %s sürümü çalışıyor.</string>
+    <string name="ota_result_battery">Pil çok zayıftı. Önce telefonu şarj edin.</string>
+    <string name="ota_result_file">Recovery güncelleme dosyasını okuyamadı.</string>
+    <string name="ota_result_installer">Recovery\'deki yükleyici bir hatayla durdu.</string>
 </resources>

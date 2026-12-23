@@ -7,8 +7,7 @@
 (allow k4_reset_reason shell_exec (file (read getattr map execute open entrypoint)))
 (allow k4_reset_reason toolbox_exec (file (read getattr map execute open execute_no_trans)))
 (allow k4_reset_reason system_file (file (read getattr map execute open execute_no_trans)))
-; neverallow exception (reviewed): /proc/reset_reason (Samsung 5.4) has the generic proc label
-(allow k4_reset_reason proc (file (read getattr open)))
+; /proc/reset_reason (Samsung 5.4; absent on 6.12) has the vendor's own label: see sepolicy_vendor_types.cil
 (allow k4_reset_reason block_device (dir (getattr search)))
 (allow k4_reset_reason block_device (lnk_file (read getattr)))
 (allow k4_reset_reason devpts (chr_file (read write getattr ioctl)))

@@ -63,6 +63,7 @@ public final class RulesTest {
                 return run;
             case "boot": case "observed": case "export":
             case "after_connected": case "after_registered": case "after_present": break;
+            case "screen_on": break;
             default: throw new AssertionError("uncovered condition "+rule[4]);
         }
         run.set(rule[2],rule[3]);
@@ -91,11 +92,31 @@ public final class RulesTest {
             if (rule[4].equals("awake")) inactive.set("screen","on");
             inactive.clean();
         }
-        if (rule[4].startsWith("after_") || rule[4].equals("wifi_on")) {
+        if (rule[4].startsWith("after_") || rule[4].equals("wifi_on") || rule[4].equals("screen_on")) {
             Run asleep=base(rule);
             asleep.set(key,bad);
             asleep.quiet(START+grace-1,"screen","off",UNKNOWN);
             asleep.clean();
+        }
+        if (rule[4].equals("screen_on")) {
+            // Nothing runs out in the dark. A state still bad at the wake gets a new grace period,
+            // and unrelated events during it neither cancel nor repeat it.
+            Run dark=base(rule);
+            dark.set("screen","off");
+            dark.set(key,bad);
+            check(dark.rules.deadline()==Long.MAX_VALUE,"armed with the screen off");
+            dark.set("screen","on");
+            check(dark.rules.deadline()==START+grace,"a failure seen at wake is lost");
+            dark.quiet(START+1,"battery","low",UNKNOWN);
+            check(dark.rules.deadline()==START+grace,"an unrelated event cancelled the grace period");
+            Run recovered=base(rule);
+            recovered.set(key,bad);
+            recovered.quiet(START+grace-1,key,good,UNKNOWN);
+            recovered.clean();
+            Run missing=base(rule);
+            missing.set(key,bad);
+            missing.quiet(START+grace-1,key,UNKNOWN,UNKNOWN);
+            missing.clean();
         }
         for (String exception:rule[6].split(",")) {
             if (exception.equals("none")) continue;
@@ -163,6 +184,10 @@ public final class RulesTest {
         observation("wifi_fw_stuck","wifi_fw","ok","stuck",0);
         Run passing=new Run();
         passing.set("screen","on"); passing.set("wifi_fw","recovering"); passing.set("wifi_fw","ok"); passing.clean();
+        observation("sim_boot_readiness","sim_boot","ok","bad",60000);
+        observation("wifi_unexpected_off","wifi_off","ok","bad",30000);
+        observation("wifi_rx_stall","wifi_rx","ok","bad",0);
+        observation("active_discharge","drain","ok","bad",0);
         observation("rescueparty","rescueparty","ok","triggered",0);
         observation("samsung_bootchecker","samsung_bootchecker","ok","triggered",0);
         observation("unexpected_reboot","unexpected_reboot","ok","watchdog",0);

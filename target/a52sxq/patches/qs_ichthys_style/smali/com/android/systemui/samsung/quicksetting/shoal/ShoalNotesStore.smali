@@ -10,7 +10,9 @@
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Listener;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;,
-        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;
     }
 .end annotation
 
@@ -123,7 +125,7 @@
 .method static currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
     .registers 9
 
-    .line 219
+    .line 364
     :try_start_0
     const-class v0, Landroid/app/ActivityManager;
 
@@ -151,14 +153,14 @@
 
     move-result v2
 
-    .line 220
+    .line 365
     if-gez v2, :cond_1d
 
     sget-object p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->NONE:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
     return-object p0
 
-    .line 221
+    .line 366
     :cond_1d
     const-class v0, Landroid/os/UserManager;
 
@@ -168,7 +170,7 @@
 
     check-cast p0, Landroid/os/UserManager;
 
-    .line 222
+    .line 367
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->handle(I)Landroid/os/UserHandle;
 
     move-result-object v0
@@ -177,7 +179,7 @@
 
     move-result-wide v3
 
-    .line 223
+    .line 368
     const-wide/16 v0, 0x0
 
     cmp-long v5, v3, v0
@@ -188,11 +190,11 @@
 
     return-object p0
 
-    .line 224
+    .line 369
     :cond_36
     nop
 
-    .line 225
+    .line 370
     if-eqz v2, :cond_96
 
     int-to-long v5, v2
@@ -201,7 +203,7 @@
 
     if-nez v5, :cond_96
 
-    .line 227
+    .line 372
     const-class v5, Landroid/os/UserManager;
 
     const-string v6, "getUserInfo"
@@ -228,7 +230,7 @@
 
     move-result-object p0
 
-    .line 228
+    .line 373
     if-eqz p0, :cond_93
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -247,7 +249,7 @@
 
     if-ne v5, v2, :cond_93
 
-    .line 229
+    .line 374
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
@@ -270,7 +272,7 @@
 
     goto :goto_93
 
-    .line 230
+    .line 375
     :cond_7e
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -286,7 +288,7 @@
 
     move-result-wide v5
 
-    .line 231
+    .line 376
     cmp-long p0, v5, v0
 
     if-gtz p0, :cond_97
@@ -295,14 +297,14 @@
 
     return-object p0
 
-    .line 229
+    .line 374
     :cond_93
     :goto_93
     sget-object p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->NONE:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
     return-object p0
 
-    .line 233
+    .line 378
     :cond_96
     move-wide v5, v0
 
@@ -315,20 +317,20 @@
 
     return-object v1
 
-    .line 234
+    .line 379
     :catchall_9d
     move-exception v0
 
     move-object p0, v0
 
-    .line 235
+    .line 380
     const-string v0, "ShoalQs"
 
     const-string v1, "notes: user identity unavailable"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 236
+    .line 381
     sget-object p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->NONE:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
     return-object p0
@@ -353,14 +355,14 @@
         }
     .end annotation
 
-    .line 341
+    .line 488
     move-object/from16 v0, p0
 
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 342
+    .line 489
     if-eqz v0, :cond_10b
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -373,17 +375,17 @@
 
     if-nez v2, :cond_10b
 
-    .line 343
+    .line 490
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 344
+    .line 491
     new-instance v3, Lorg/json/JSONArray;
 
     invoke-direct {v3, v0}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
 
-    .line 345
+    .line 492
     const/4 v0, 0x0
 
     move v4, v0
@@ -395,12 +397,12 @@
 
     if-ge v4, v5, :cond_106
 
-    .line 346
+    .line 493
     invoke-virtual {v3, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v5
 
-    .line 348
+    .line 495
     if-eqz v5, :cond_ed
 
     const-string v6, "t"
@@ -413,7 +415,7 @@
 
     if-eqz v7, :cond_ed
 
-    .line 349
+    .line 496
     invoke-virtual {v5, v6}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v6
@@ -422,7 +424,7 @@
 
     check-cast v10, Ljava/lang/String;
 
-    .line 350
+    .line 497
     invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
@@ -433,7 +435,7 @@
 
     if-nez v6, :cond_d4
 
-    .line 351
+    .line 498
     const-string v6, "ts"
 
     const-wide/16 v7, 0x0
@@ -442,14 +444,14 @@
 
     move-result-wide v14
 
-    .line 352
+    .line 499
     const-string v6, "id"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v9
 
-    .line 353
+    .line 500
     if-eqz v9, :cond_78
 
     instance-of v11, v9, Ljava/lang/Long;
@@ -462,7 +464,7 @@
 
     goto :goto_78
 
-    .line 354
+    .line 501
     :cond_5f
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -488,7 +490,7 @@
 
     throw v0
 
-    .line 355
+    .line 502
     :cond_78
     :goto_78
     cmp-long v9, v14, v7
@@ -507,7 +509,7 @@
 
     move-result-wide v11
 
-    .line 356
+    .line 503
     cmp-long v6, v11, v7
 
     if-ltz v6, :cond_bb
@@ -522,7 +524,7 @@
 
     if-eqz v6, :cond_bb
 
-    .line 357
+    .line 504
     new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
 
     const-string v6, "p"
@@ -531,7 +533,7 @@
 
     move-result v6
 
-    .line 358
+    .line 505
     const-string v8, "c"
 
     invoke-virtual {v5, v8, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -560,15 +562,15 @@
 
     invoke-direct/range {v7 .. v17}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;-><init>(JLjava/lang/String;ZIZJJ)V
 
-    .line 357
+    .line 504
     invoke-virtual {v1, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 345
+    .line 492
     add-int/lit8 v4, v4, 0x1
 
     goto/16 :goto_1f
 
-    .line 356
+    .line 503
     :cond_bb
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -594,7 +596,7 @@
 
     throw v0
 
-    .line 350
+    .line 497
     :cond_d4
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -620,7 +622,7 @@
 
     throw v0
 
-    .line 348
+    .line 495
     :cond_ed
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -646,7 +648,7 @@
 
     throw v0
 
-    .line 360
+    .line 507
     :cond_106
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes;->sorted(Ljava/util/List;)Ljava/util/List;
 
@@ -654,7 +656,7 @@
 
     return-object v0
 
-    .line 342
+    .line 489
     :cond_10b
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -663,6 +665,43 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
+.end method
+
+.method private draftFile(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
+    .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 352
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->file(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
+
+    move-result-object p1
+
+    .line 353
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v2, "shoal_notes_"
+
+    const-string v3, "shoal_drafts_"
+
+    invoke-virtual {p1, v2, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, v1, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    return-object v0
 .end method
 
 .method static encode(Ljava/util/List;)Ljava/lang/String;
@@ -683,12 +722,12 @@
         }
     .end annotation
 
-    .line 364
+    .line 511
     new-instance v0, Lorg/json/JSONArray;
 
     invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
 
-    .line 365
+    .line 512
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -706,7 +745,7 @@
 
     check-cast v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
 
-    .line 366
+    .line 513
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
@@ -745,7 +784,7 @@
 
     iget-boolean v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->onLock:Z
 
-    .line 367
+    .line 514
     const-string v4, "l"
 
     invoke-virtual {v2, v4, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
@@ -768,13 +807,13 @@
 
     move-result-object v1
 
-    .line 366
+    .line 513
     invoke-virtual {v0, v1}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 368
+    .line 515
     goto :goto_9
 
-    .line 369
+    .line 516
     :cond_56
     invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
@@ -791,7 +830,7 @@
         }
     .end annotation
 
-    .line 271
+    .line 416
     const-class v0, Landroid/content/Context;
 
     const/4 v1, 0x0
@@ -814,12 +853,12 @@
 
     check-cast v0, Landroid/content/Context;
 
-    .line 272
+    .line 417
     invoke-virtual {v0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object v0
 
-    .line 273
+    .line 418
     iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
 
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->handle(I)Landroid/os/UserHandle;
@@ -834,7 +873,7 @@
 
     move-result v1
 
-    .line 274
+    .line 419
     new-instance v2, Ljava/io/File;
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->fileName(Z)Ljava/lang/String;
@@ -843,7 +882,7 @@
 
     invoke-direct {v2, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 275
+    .line 420
     if-nez v1, :cond_8b
 
     iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
@@ -856,7 +895,7 @@
 
     if-nez v1, :cond_8b
 
-    .line 278
+    .line 423
     new-instance v1, Ljava/io/File;
 
     iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
@@ -887,7 +926,7 @@
 
     invoke-direct {v1, v0, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 279
+    .line 424
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result p1
@@ -926,7 +965,7 @@
 
     if-eqz p1, :cond_8b
 
-    .line 280
+    .line 425
     :cond_84
     const-string p1, "ShoalQs"
 
@@ -934,7 +973,7 @@
 
     invoke-static {p1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 282
+    .line 427
     :cond_8b
     return-object v2
 .end method
@@ -999,7 +1038,7 @@
         }
     .end annotation
 
-    .line 214
+    .line 359
     const-class v0, Landroid/os/UserHandle;
 
     sget-object v1, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -1036,7 +1075,7 @@
 .method static isCurrent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Z
     .registers 2
 
-    .line 241
+    .line 386
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
 
     if-ltz v0, :cond_18
@@ -1068,6 +1107,208 @@
 
     :goto_19
     return p0
+.end method
+
+.method private static keepDraft(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;Ljava/util/List;)Z
+    .registers 11
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;",
+            "Ljava/util/List<",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;",
+            ">;)Z"
+        }
+    .end annotation
+
+    .line 333
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_50
+
+    .line 334
+    nop
+
+    .line 335
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    move v3, v2
+
+    :cond_c
+    :goto_c
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2e
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    .line 336
+    iget-wide v5, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->id:J
+
+    iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget-wide v7, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->id:J
+
+    cmp-long v5, v5, v7
+
+    if-nez v5, :cond_c
+
+    iget-wide v4, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->createdAt:J
+
+    iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget-wide v6, v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->createdAt:J
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_c
+
+    move v3, v1
+
+    goto :goto_c
+
+    .line 337
+    :cond_2e
+    if-nez v3, :cond_50
+
+    .line 338
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->text:Ljava/lang/String;
+
+    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget-object v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->text:Ljava/lang/String;
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4d
+
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->pinned:Z
+
+    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget-boolean v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->pinned:Z
+
+    if-ne v0, v3, :cond_4d
+
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->tint:I
+
+    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->tint:I
+
+    if-ne v0, v3, :cond_4d
+
+    .line 339
+    return v2
+
+    .line 340
+    :cond_4d
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    .line 343
+    :cond_50
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->text:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 344
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_63
+
+    iget-object p0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    if-eqz p0, :cond_61
+
+    goto :goto_62
+
+    :cond_61
+    move v1, v2
+
+    :goto_62
+    return v1
+
+    .line 345
+    :cond_63
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :cond_67
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_96
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    .line 346
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    if-eqz v4, :cond_81
+
+    iget-wide v4, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->id:J
+
+    iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iget-wide v6, v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->id:J
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_67
+
+    :cond_81
+    iget-object v4, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->text:Ljava/lang/String;
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_67
+
+    iget-boolean v4, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->pinned:Z
+
+    iget-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->pinned:Z
+
+    if-ne v4, v5, :cond_67
+
+    iget v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->tint:I
+
+    iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->tint:I
+
+    if-ne v3, v4, :cond_67
+
+    .line 347
+    return v2
+
+    .line 348
+    :cond_96
+    return v1
 .end method
 
 .method static synthetic lambda$insert$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Ljava/util/List;)Ljava/util/List;
@@ -1105,9 +1346,9 @@
     .registers 3
 
     .line 175
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda4;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda8;
 
-    invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;Z)V
+    invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;Z)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
@@ -1196,9 +1437,9 @@
     .line 202
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->main:Landroid/os/Handler;
 
-    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda8;
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda12;
 
-    invoke-direct {v2, p0, p1, p2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;Z)V
+    invoke-direct {v2, p0, p1, p2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;Z)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -1219,91 +1460,43 @@
         }
     .end annotation
 
-    .line 288
-    const/4 v0, 0x1
+    .line 440
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->unlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Z
+
+    move-result v0
 
     const/4 v1, 0x0
 
-    :try_start_2
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->context:Landroid/content/Context;
+    if-nez v0, :cond_e
 
-    const-class v3, Landroid/os/UserManager;
-
-    invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Landroid/os/UserManager;
-
-    .line 289
-    iget v3, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
-
-    if-ltz v3, :cond_20
-
-    if-eqz v2, :cond_20
-
-    iget v3, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
-
-    invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->handle(I)Landroid/os/UserHandle;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/os/UserManager;->isUserUnlocked(Landroid/os/UserHandle;)Z
-
-    move-result v2
-    :try_end_1c
-    .catchall {:try_start_2 .. :try_end_1c} :catchall_22
-
-    if-eqz v2, :cond_20
-
-    move v2, v0
-
-    goto :goto_21
-
-    :cond_20
-    move v2, v1
-
-    .line 292
-    :goto_21
-    goto :goto_24
-
-    .line 290
-    :catchall_22
-    move-exception v2
-
-    .line 291
-    move v2, v1
-
-    .line 293
-    :goto_24
-    if-nez v2, :cond_2d
-
-    .line 294
+    .line 441
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->ready:Z
 
-    .line 295
+    .line 442
     invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
 
     move-result-object p1
 
     return-object p1
 
-    .line 297
-    :cond_2d
+    .line 444
+    :cond_e
+    const/4 v0, 0x1
+
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->ready:Z
 
-    .line 299
-    :try_start_2f
+    .line 446
+    :try_start_11
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->file(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
 
     move-result-object p1
 
-    .line 300
+    .line 447
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
     move-result v0
 
-    if-nez v0, :cond_60
+    if-nez v0, :cond_42
 
     new-instance v0, Ljava/io/File;
 
@@ -1335,7 +1528,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_60
+    if-nez v0, :cond_42
 
     invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
 
@@ -1343,8 +1536,8 @@
 
     return-object p1
 
-    .line 301
-    :cond_60
+    .line 448
+    :cond_42
     sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-virtual {v0}, Ljava/nio/charset/Charset;->newDecoder()Ljava/nio/charset/CharsetDecoder;
@@ -1355,7 +1548,7 @@
 
     invoke-direct {v2, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
 
-    .line 302
+    .line 449
     invoke-virtual {v2}, Landroid/util/AtomicFile;->readFully()[B
 
     move-result-object p1
@@ -1364,40 +1557,40 @@
 
     move-result-object p1
 
-    .line 301
+    .line 448
     invoke-virtual {v0, p1}, Ljava/nio/charset/CharsetDecoder;->decode(Ljava/nio/ByteBuffer;)Ljava/nio/CharBuffer;
 
     move-result-object p1
 
-    .line 302
+    .line 449
     invoke-virtual {p1}, Ljava/nio/CharBuffer;->toString()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 301
+    .line 448
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->decode(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object p1
-    :try_end_7f
-    .catchall {:try_start_2f .. :try_end_7f} :catchall_80
+    :try_end_61
+    .catchall {:try_start_11 .. :try_end_61} :catchall_62
 
     return-object p1
 
-    .line 303
-    :catchall_80
+    .line 450
+    :catchall_62
     move-exception p1
 
-    .line 305
+    .line 452
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->ready:Z
 
-    .line 306
+    .line 453
     const-string v0, "ShoalQs"
 
     const-string v1, "notes: unreadable store, showing none"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 307
+    .line 454
     invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
 
     move-result-object p1
@@ -1405,10 +1598,406 @@
     return-object p1
 .end method
 
+.method private readDrafts(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/util/List;
+    .registers 14
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;",
+            ")",
+            "Ljava/util/List<",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 276
+    const-string v0, "o"
+
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->read(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/util/List;
+
+    move-result-object v1
+
+    .line 277
+    iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->ready:Z
+
+    if-nez v2, :cond_c
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    .line 278
+    :cond_c
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    .line 279
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->draftFile(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
+
+    move-result-object p1
+
+    .line 280
+    invoke-virtual {p1}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3e
+
+    new-instance v3, Ljava/io/File;
+
+    invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, ".bak"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3e
+
+    return-object v2
+
+    .line 283
+    :cond_3e
+    new-instance v3, Landroid/util/AtomicFile;
+
+    invoke-direct {v3, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
+
+    invoke-virtual {v3}, Landroid/util/AtomicFile;->readFully()[B
+
+    move-result-object v3
+
+    .line 284
+    nop
+
+    .line 285
+    new-instance v4, Lorg/json/JSONArray;
+
+    invoke-direct {v4}, Lorg/json/JSONArray;-><init>()V
+
+    .line 287
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    :try_start_4f
+    new-instance v7, Lorg/json/JSONArray;
+
+    new-instance v8, Ljava/lang/String;
+
+    sget-object v9, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-direct {v8, v3, v9}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+
+    invoke-direct {v7, v8}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+    :try_end_5b
+    .catch Ljava/lang/Exception; {:try_start_4f .. :try_end_5b} :catch_5e
+
+    .line 290
+    move-object v4, v7
+
+    move v7, v6
+
+    goto :goto_60
+
+    .line 288
+    :catch_5e
+    move-exception v7
+
+    .line 289
+    move v7, v5
+
+    .line 291
+    :goto_60
+    move v8, v6
+
+    :goto_61
+    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
+
+    move-result v9
+
+    if-ge v8, v9, :cond_c5
+
+    .line 293
+    :try_start_67
+    invoke-virtual {v4, v8}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    .line 294
+    new-instance v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;
+
+    invoke-direct {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;-><init>()V
+
+    .line 295
+    const-string v11, "t"
+
+    invoke-virtual {v9, v11}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    iput-object v11, v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->text:Ljava/lang/String;
+
+    .line 296
+    const-string v11, "c"
+
+    invoke-virtual {v9, v11, v6}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v11
+
+    iput v11, v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->tint:I
+
+    .line 297
+    const-string v11, "p"
+
+    invoke-virtual {v9, v11, v6}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v11
+
+    iput-boolean v11, v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->pinned:Z
+
+    .line 298
+    const-string v11, "k"
+
+    invoke-virtual {v9, v11, v6}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v11
+
+    iput-boolean v11, v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->lockScreen:Z
+
+    .line 299
+    invoke-virtual {v9, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+
+    move-result v11
+    :try_end_94
+    .catch Ljava/lang/Exception; {:try_start_67 .. :try_end_94} :catch_c0
+
+    if-eqz v11, :cond_b6
+
+    .line 301
+    :try_start_96
+    new-instance v11, Lorg/json/JSONArray;
+
+    invoke-direct {v11}, Lorg/json/JSONArray;-><init>()V
+
+    invoke-virtual {v9, v0}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    invoke-virtual {v11, v9}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->decode(Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v9
+
+    invoke-interface {v9, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    iput-object v9, v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+    :try_end_b3
+    .catch Ljava/lang/Exception; {:try_start_96 .. :try_end_b3} :catch_b4
+
+    .line 304
+    goto :goto_b6
+
+    .line 302
+    :catch_b4
+    move-exception v7
+
+    .line 303
+    move v7, v5
+
+    .line 306
+    :cond_b6
+    :goto_b6
+    :try_start_b6
+    invoke-static {v10, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->keepDraft(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;Ljava/util/List;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_bf
+
+    invoke-virtual {v2, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_bf
+    .catch Ljava/lang/Exception; {:try_start_b6 .. :try_end_bf} :catch_c0
+
+    .line 309
+    :cond_bf
+    goto :goto_c2
+
+    .line 307
+    :catch_c0
+    move-exception v7
+
+    .line 308
+    move v7, v5
+
+    .line 291
+    :goto_c2
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_61
+
+    .line 311
+    :cond_c5
+    if-eqz v7, :cond_ca
+
+    invoke-direct {p0, p1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->setAside(Ljava/io/File;[B)V
+
+    .line 312
+    :cond_ca
+    return-object v2
+.end method
+
+.method private setAside(Ljava/io/File;[B)V
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 317
+    const/4 v0, 0x1
+
+    .line 318
+    :goto_1
+    new-instance v1, Ljava/io/File;
+
+    invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, ".damaged"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 319
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    if-nez v2, :cond_47
+
+    .line 320
+    invoke-direct {p0, v1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->writeFile(Ljava/io/File;[B)V
+
+    .line 321
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "notes: damaged drafts file, copy kept as "
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p2, "ShoalQs"
+
+    invoke-static {p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 322
+    return-void
+
+    .line 324
+    :cond_47
+    new-instance v2, Landroid/util/AtomicFile;
+
+    invoke-direct {v2, v1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
+
+    invoke-virtual {v2}, Landroid/util/AtomicFile;->readFully()[B
+
+    move-result-object v1
+
+    invoke-static {p2, v1}, Ljava/util/Arrays;->equals([B[B)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_57
+
+    return-void
+
+    .line 317
+    :cond_57
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
+.end method
+
 .method static sharesStorage(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Z
     .registers 3
 
-    .line 246
+    .line 391
     const/4 v0, 0x0
 
     :try_start_1
@@ -1439,18 +2028,69 @@
     :cond_16
     return v0
 
-    .line 247
+    .line 392
     :catchall_17
     move-exception p0
 
-    .line 248
+    .line 393
+    return v0
+.end method
+
+.method private unlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Z
+    .registers 5
+
+    .line 432
+    const/4 v0, 0x0
+
+    :try_start_1
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->context:Landroid/content/Context;
+
+    const-class v2, Landroid/os/UserManager;
+
+    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/os/UserManager;
+
+    .line 433
+    iget v2, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
+
+    if-ltz v2, :cond_1e
+
+    if-eqz v1, :cond_1e
+
+    iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
+
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->handle(I)Landroid/os/UserHandle;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Landroid/os/UserManager;->isUserUnlocked(Landroid/os/UserHandle;)Z
+
+    move-result p1
+    :try_end_1b
+    .catchall {:try_start_1 .. :try_end_1b} :catchall_1f
+
+    if-eqz p1, :cond_1e
+
+    const/4 v0, 0x1
+
+    :cond_1e
+    return v0
+
+    .line 434
+    :catchall_1f
+    move-exception p1
+
+    .line 435
     return v0
 .end method
 
 .method static userContext(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Landroid/content/Context;
     .registers 7
 
-    .line 253
+    .line 398
     iget v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
 
     const/4 v1, 0x0
@@ -1459,7 +2099,7 @@
 
     return-object v1
 
-    .line 255
+    .line 400
     :cond_6
     :try_start_6
     iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
@@ -1468,7 +2108,7 @@
 
     move-result-object p1
 
-    .line 256
+    .line 401
     invoke-static {}, Landroid/os/Process;->myUserHandle()Landroid/os/UserHandle;
 
     move-result-object v0
@@ -1481,7 +2121,7 @@
 
     return-object p0
 
-    .line 257
+    .line 402
     :cond_17
     const-class v0, Landroid/content/Context;
 
@@ -1499,7 +2139,7 @@
 
     move-result-object v0
 
-    .line 258
+    .line 403
     const/4 v2, 0x0
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1518,19 +2158,19 @@
     :try_end_36
     .catchall {:try_start_6 .. :try_end_36} :catchall_37
 
-    .line 257
+    .line 402
     return-object p0
 
-    .line 259
+    .line 404
     :catchall_37
     move-exception p0
 
-    .line 260
+    .line 405
     return-object v1
 .end method
 
 .method private write(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)Z
-    .registers 8
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1541,146 +2181,154 @@
         }
     .end annotation
 
-    .line 314
-    const-string v0, "ShoalQs"
-
-    const/4 v1, 0x0
-
-    :try_start_3
+    .line 460
+    :try_start_0
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->file(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
 
     move-result-object p1
 
-    .line 315
-    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
-
-    move-result-object v2
-
-    .line 316
-    if-eqz v2, :cond_10
-
-    invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
-
-    .line 317
-    :cond_10
-    new-instance v2, Landroid/util/AtomicFile;
-
-    invoke-direct {v2, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
-    :try_end_15
-    .catchall {:try_start_3 .. :try_end_15} :catchall_57
-
-    .line 321
-    nop
-
-    .line 322
-    nop
-
-    .line 324
-    const/4 p1, 0x0
-
-    :try_start_18
     invoke-static {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->encode(Ljava/util/List;)Ljava/lang/String;
 
     move-result-object p2
 
-    sget-object v3, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+    sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
-    invoke-virtual {p2, v3}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+    invoke-virtual {p2, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
     move-result-object p2
 
-    .line 325
-    invoke-virtual {v2}, Landroid/util/AtomicFile;->startWrite()Ljava/io/FileOutputStream;
+    invoke-direct {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->writeFile(Ljava/io/File;[B)V
+    :try_end_11
+    .catchall {:try_start_0 .. :try_end_11} :catchall_13
 
-    move-result-object v3
-    :try_end_26
-    .catchall {:try_start_18 .. :try_end_26} :catchall_4b
-
-    .line 326
-    :try_start_26
-    invoke-virtual {v3, p2}, Ljava/io/FileOutputStream;->write([B)V
-
-    .line 327
-    invoke-virtual {v3}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/io/FileDescriptor;->sync()V
-
-    .line 328
-    invoke-virtual {v2, v3}, Landroid/util/AtomicFile;->finishWrite(Ljava/io/FileOutputStream;)V
-    :try_end_33
-    .catchall {:try_start_26 .. :try_end_33} :catchall_48
-
-    .line 329
-    nop
-
-    .line 331
-    :try_start_34
-    invoke-virtual {v2}, Landroid/util/AtomicFile;->readFully()[B
-
-    move-result-object v3
-
-    invoke-static {p2, v3}, Ljava/util/Arrays;->equals([B[B)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_40
-
-    .line 332
+    .line 461
     const/4 p1, 0x1
 
     return p1
 
-    .line 331
-    :cond_40
-    new-instance p2, Ljava/io/IOException;
-
-    const-string v3, "notes readback"
-
-    invoke-direct {p2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw p2
-    :try_end_48
-    .catchall {:try_start_34 .. :try_end_48} :catchall_4b
-
-    .line 333
-    :catchall_48
-    move-exception p2
-
-    move-object p1, v3
-
-    goto :goto_4c
-
-    :catchall_4b
-    move-exception p2
-
-    .line 334
-    :goto_4c
-    const-string v3, "notes: could not write the store"
-
-    invoke-static {v0, v3, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 335
-    if-eqz p1, :cond_56
-
-    invoke-virtual {v2, p1}, Landroid/util/AtomicFile;->failWrite(Ljava/io/FileOutputStream;)V
-
-    .line 336
-    :cond_56
-    return v1
-
-    .line 318
-    :catchall_57
+    .line 462
+    :catchall_13
     move-exception p1
 
-    .line 319
-    const-string p2, "notes: no credential-encrypted storage"
+    .line 463
+    const-string p2, "ShoalQs"
 
-    invoke-static {v0, p2, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    const-string v0, "notes: could not write the store"
 
-    .line 320
-    return v1
+    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 464
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method private writeFile(Ljava/io/File;[B)V
+    .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 469
+    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v0
+
+    .line 470
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
+
+    .line 471
+    :cond_9
+    new-instance v0, Landroid/util/AtomicFile;
+
+    invoke-direct {v0, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
+
+    .line 472
+    nop
+
+    .line 474
+    const/4 p1, 0x0
+
+    :try_start_10
+    invoke-virtual {v0}, Landroid/util/AtomicFile;->startWrite()Ljava/io/FileOutputStream;
+
+    move-result-object v1
+    :try_end_14
+    .catchall {:try_start_10 .. :try_end_14} :catchall_39
+
+    .line 475
+    :try_start_14
+    invoke-virtual {v1, p2}, Ljava/io/FileOutputStream;->write([B)V
+
+    .line 476
+    invoke-virtual {v1}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/io/FileDescriptor;->sync()V
+
+    .line 477
+    invoke-virtual {v0, v1}, Landroid/util/AtomicFile;->finishWrite(Ljava/io/FileOutputStream;)V
+    :try_end_21
+    .catchall {:try_start_14 .. :try_end_21} :catchall_36
+
+    .line 478
+    nop
+
+    .line 480
+    :try_start_22
+    invoke-virtual {v0}, Landroid/util/AtomicFile;->readFully()[B
+
+    move-result-object v1
+
+    invoke-static {p2, v1}, Ljava/util/Arrays;->equals([B[B)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_2e
+
+    .line 484
+    nop
+
+    .line 485
+    return-void
+
+    .line 480
+    :cond_2e
+    new-instance p2, Ljava/io/IOException;
+
+    const-string v1, "notes readback"
+
+    invoke-direct {p2, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw p2
+    :try_end_36
+    .catchall {:try_start_22 .. :try_end_36} :catchall_39
+
+    .line 481
+    :catchall_36
+    move-exception p2
+
+    move-object p1, v1
+
+    goto :goto_3a
+
+    :catchall_39
+    move-exception p2
+
+    .line 482
+    :goto_3a
+    if-eqz p1, :cond_3f
+
+    invoke-virtual {v0, p1}, Landroid/util/AtomicFile;->failWrite(Ljava/io/FileOutputStream;)V
+
+    .line 483
+    :cond_3f
+    throw p2
 .end method
 
 
@@ -1767,9 +2415,9 @@
     goto :goto_a
 
     :cond_4
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda3;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda7;
 
-    invoke-direct {v0, p0, p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
+    invoke-direct {v0, p0, p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
 
     move-object p3, v0
 
@@ -1784,9 +2432,9 @@
     .registers 5
 
     .line 180
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda0;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda1;
 
-    invoke-direct {v0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
+    invoke-direct {v0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
 
     invoke-virtual {p0, p1, v0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->edit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
 
@@ -1814,6 +2462,110 @@
 
     .line 148
     :cond_f
+    return-void
+.end method
+
+.method synthetic lambda$loadDrafts$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesStore(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;)V
+    .registers 7
+
+    .line 235
+    nop
+
+    .line 237
+    const/4 v0, 0x0
+
+    :try_start_2
+    iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
+
+    if-ltz v1, :cond_16
+
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->context:Landroid/content/Context;
+
+    invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->readDrafts(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/util/List;
+
+    move-result-object v0
+    :try_end_16
+    .catchall {:try_start_2 .. :try_end_16} :catchall_17
+
+    .line 240
+    :cond_16
+    goto :goto_1f
+
+    .line 238
+    :catchall_17
+    move-exception v1
+
+    .line 239
+    const-string v2, "ShoalQs"
+
+    const-string v3, "notes: drafts unreadable, left as they are"
+
+    invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 241
+    :goto_1f
+    nop
+
+    .line 242
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->main:Landroid/os/Handler;
+
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda2;
+
+    invoke-direct {v2, p0, p2, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 243
+    return-void
+.end method
+
+.method synthetic lambda$loadDrafts$1$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesStore(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+    .registers 5
+
+    .line 242
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda0;
+
+    invoke-direct {v0, p0, p1, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method synthetic lambda$loadDrafts$2$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesStore(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+    .registers 5
+
+    .line 242
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->context:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->currentUser(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_d
+
+    goto :goto_e
+
+    :cond_d
+    const/4 p3, 0x0
+
+    :goto_e
+    invoke-interface {p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;->loaded(Ljava/util/List;)V
+
     return-void
 .end method
 
@@ -1865,9 +2617,9 @@
 
     check-cast v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Listener;
 
-    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda1;
+    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda3;
 
-    invoke-direct {v2, v1, p1, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Listener;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;Z)V
+    invoke-direct {v2, v1, p1, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Listener;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;Z)V
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
@@ -1896,6 +2648,274 @@
     invoke-direct {p0, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->publish(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
 
     .line 132
+    return-void
+.end method
+
+.method synthetic lambda$saveDrafts$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesStore(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+    .registers 11
+
+    .line 250
+    :try_start_0
+    iget v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->id:I
+
+    if-ltz v0, :cond_d8
+
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->unlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c
+
+    goto/16 :goto_d8
+
+    .line 251
+    :cond_c
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
+
+    .line 252
+    invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_15
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_7a
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;
+
+    .line 253
+    iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->newer:Ljava/util/function/Supplier;
+
+    if-eqz v4, :cond_37
+
+    iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->newer:Ljava/util/function/Supplier;
+
+    invoke-interface {v4}, Ljava/util/function/Supplier;->get()Ljava/lang/Object;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_37
+
+    iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->newer:Ljava/util/function/Supplier;
+
+    invoke-interface {v4}, Ljava/util/function/Supplier;->get()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    goto :goto_39
+
+    :cond_37
+    iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->original:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
+
+    .line 254
+    :goto_39
+    new-instance v5, Lorg/json/JSONObject;
+
+    invoke-direct {v5}, Lorg/json/JSONObject;-><init>()V
+
+    const-string v6, "t"
+
+    iget-object v7, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->text:Ljava/lang/String;
+
+    invoke-virtual {v5, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    const-string v6, "c"
+
+    iget v7, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->tint:I
+
+    invoke-virtual {v5, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    const-string v6, "p"
+
+    iget-boolean v7, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->pinned:Z
+
+    invoke-virtual {v5, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    move-result-object v5
+
+    const-string v6, "k"
+
+    iget-boolean v2, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;->lockScreen:Z
+
+    .line 255
+    invoke-virtual {v5, v6, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    .line 256
+    if-eqz v4, :cond_76
+
+    const-string v5, "o"
+
+    new-instance v6, Lorg/json/JSONArray;
+
+    invoke-static {v4}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v4
+
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->encode(Ljava/util/List;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-direct {v6, v4}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v6, v3}, Lorg/json/JSONArray;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v5, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 257
+    :cond_76
+    invoke-virtual {v0, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    .line 258
+    goto :goto_15
+
+    .line 259
+    :cond_7a
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->draftFile(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;)Ljava/io/File;
+
+    move-result-object p1
+
+    .line 260
+    invoke-virtual {p1}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-nez v1, :cond_a6
+
+    new-instance v1, Ljava/io/File;
+
+    invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v4, ".bak"
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a7
+
+    :cond_a6
+    const/4 v3, 0x1
+
+    .line 261
+    :cond_a7
+    invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_b8
+
+    .line 262
+    if-eqz v3, :cond_b7
+
+    new-instance p2, Landroid/util/AtomicFile;
+
+    invoke-direct {p2, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
+
+    invoke-virtual {p2}, Landroid/util/AtomicFile;->delete()V
+
+    .line 263
+    :cond_b7
+    return-void
+
+    .line 265
+    :cond_b8
+    invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {p2, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object p2
+
+    .line 266
+    if-eqz v3, :cond_d4
+
+    new-instance v0, Landroid/util/AtomicFile;
+
+    invoke-direct {v0, p1}, Landroid/util/AtomicFile;-><init>(Ljava/io/File;)V
+
+    invoke-virtual {v0}, Landroid/util/AtomicFile;->readFully()[B
+
+    move-result-object v0
+
+    invoke-static {p2, v0}, Ljava/util/Arrays;->equals([B[B)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d4
+
+    return-void
+
+    .line 267
+    :cond_d4
+    invoke-direct {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->writeFile(Ljava/io/File;[B)V
+    :try_end_d7
+    .catchall {:try_start_0 .. :try_end_d7} :catchall_d9
+
+    .line 270
+    goto :goto_e1
+
+    .line 250
+    :cond_d8
+    :goto_d8
+    return-void
+
+    .line 268
+    :catchall_d9
+    move-exception p1
+
+    .line 269
+    const-string p2, "ShoalQs"
+
+    const-string v0, "notes: could not keep the draft"
+
+    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 271
+    :goto_e1
     return-void
 .end method
 
@@ -2000,14 +3020,30 @@
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->main:Landroid/os/Handler;
 
-    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda7;
+    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda11;
 
-    invoke-direct {p2, p4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;Z)V
+    invoke-direct {p2, p4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;Z)V
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     .line 176
     :cond_4d
+    return-void
+.end method
+
+.method loadDrafts(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;)V
+    .registers 5
+
+    .line 234
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->bg:Landroid/os/Handler;
+
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;
+
+    invoke-direct {v1, p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 244
     return-void
 .end method
 
@@ -2017,9 +3053,9 @@
     .line 129
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->bg:Landroid/os/Handler;
 
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda9;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda13;
 
-    invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda9;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;)V
+    invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda13;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2031,9 +3067,9 @@
     .registers 6
 
     .line 184
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda2;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda6;
 
-    invoke-direct {v0, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda2;-><init>(J)V
+    invoke-direct {v0, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda6;-><init>(J)V
 
     invoke-virtual {p0, p1, v0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->edit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
 
@@ -2050,6 +3086,31 @@
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
 
     .line 104
+    return-void
+.end method
+
+.method saveDrafts(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;",
+            "Ljava/util/List<",
+            "Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$SavedDraft;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 248
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->bg:Landroid/os/Handler;
+
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda4;
+
+    invoke-direct {v1, p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Ljava/util/List;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 272
     return-void
 .end method
 
@@ -2143,7 +3204,7 @@
     .line 158
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->bg:Landroid/os/Handler;
 
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda6;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda10;
 
     move-object v2, p0
 
@@ -2155,7 +3216,7 @@
 
     move-object v5, p4
 
-    invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;Ljava/lang/Runnable;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
+    invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda10;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;Ljava/lang/Runnable;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Done;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -2167,9 +3228,9 @@
     .registers 6
 
     .line 192
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda9;
 
-    invoke-direct {v0, p2, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;-><init>(JLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;)V
+    invoke-direct {v0, p2, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda9;-><init>(JLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;)V
 
     const/4 p2, 0x0
 

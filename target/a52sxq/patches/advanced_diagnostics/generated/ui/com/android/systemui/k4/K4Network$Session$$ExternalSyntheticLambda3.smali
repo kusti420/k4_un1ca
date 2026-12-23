@@ -7,21 +7,21 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/telephony/TelephonyManager;
+.field public final synthetic f$0:Landroid/net/ConnectivityManager;
 
-.field public final synthetic f$1:Lcom/android/systemui/k4/K4Network$Session$Calls;
+.field public final synthetic f$1:Landroid/net/ConnectivityManager$NetworkCallback;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/telephony/TelephonyManager;Lcom/android/systemui/k4/K4Network$Session$Calls;)V
+.method public synthetic constructor <init>(Landroid/net/ConnectivityManager;Landroid/net/ConnectivityManager$NetworkCallback;)V
     .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$0:Landroid/telephony/TelephonyManager;
+    iput-object p1, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$0:Landroid/net/ConnectivityManager;
 
-    iput-object p2, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$1:Lcom/android/systemui/k4/K4Network$Session$Calls;
+    iput-object p2, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$1:Landroid/net/ConnectivityManager$NetworkCallback;
 
     return-void
 .end method
@@ -32,11 +32,11 @@
     .registers 3
 
     .line 0
-    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$0:Landroid/telephony/TelephonyManager;
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$0:Landroid/net/ConnectivityManager;
 
-    iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$1:Lcom/android/systemui/k4/K4Network$Session$Calls;
+    iget-object v1, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda3;->f$1:Landroid/net/ConnectivityManager$NetworkCallback;
 
-    invoke-static {v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->lambda$observe$1(Landroid/telephony/TelephonyManager;Lcom/android/systemui/k4/K4Network$Session$Calls;)V
+    invoke-static {v0, v1}, Lcom/android/systemui/k4/K4Network$Session;->lambda$defaultNetwork$0(Landroid/net/ConnectivityManager;Landroid/net/ConnectivityManager$NetworkCallback;)V
 
     return-void
 .end method

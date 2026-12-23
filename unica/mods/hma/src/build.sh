@@ -39,16 +39,40 @@ def sub(s, a, b):
     assert s.count(a) == 1, "anchor not unique/found: %r" % a[:60]
     return s.replace(a, b)
 
-# getApps(ContentResolver): the Settings.Secure read -> the property store
-src = sub(src, '''    const-string v0, "sec_ext_hma_list"
+# getApps(ContentResolver): the Settings.Secure read and the parse -> a copy of the store's cached set
+# (callers add to / remove from what they get)
+def method(s, sig):
+    m = re.findall(r"^\.method [^\n]* " + re.escape(sig) + r"\n.*?^\.end method\n", s, re.S | re.M)
+    assert len(m) == 1, "method not unique/found: " + sig
+    return m[0]
 
-    invoke-static {p0, v0}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+get = method(src, "getApps(Landroid/content/ContentResolver;)Ljava/util/Set;")
+assert get.count('"sec_ext_hma_list"') == 1 and get.count("    if-nez p0, :cond_0\n") == 1
+src = sub(src, get, get[:get.index("    if-nez p0, :cond_0\n")] + '''    if-nez p0, :cond_0
 
-    move-result-object p0
-''', '''    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->read()Ljava/lang/String;
+    new-instance p0, Ljava/util/HashSet;
 
-    move-result-object p0
+    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
+
+    return-object p0
+
+    :cond_0
+    new-instance p0, Ljava/util/HashSet;
+
+    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    return-object p0
+.end method
 ''')
+# shouldHideAppList only looks at the set: no copy
+should = method(src, "shouldHideAppList(Landroid/content/ContentResolver;Ljava/lang/String;)Z")
+src = sub(src, should, sub(should, '''    invoke-static {p0}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/ContentResolver;)Ljava/util/Set;
+''', '''    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+'''))
 # putAppsForUser: the Settings.Secure write -> the property store
 src = sub(src, '''    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -75,6 +99,46 @@ assert "sec_ext_hma_list" not in src
 
 # Expose the checked edit without changing the existing framework method signatures.
 src += """
+.method private static blacklist listedApps()Ljava/util/Set;
+    .locals 1
+
+    :try_start_0
+    sget-object v0, Lcom/samsung/android/core/compat/HideAppListUtils;->DEFAULT_VALUE:Ljava/lang/String;
+    invoke-static {v0}, Lcom/samsung/android/core/compat/HideAppListStore;->apps(Ljava/lang/String;)Ljava/util/Set;
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v0
+
+    :catch_0
+    invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
+    move-result-object v0
+    return-object v0
+.end method
+
+# Cheap first questions for services.jar: property reads only, no Settings or binder call.
+.method public static blacklist isListed(Ljava/lang/String;)Z
+    .locals 1
+
+    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+    move-result-object v0
+    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    move-result v0
+    return v0
+.end method
+
+.method public static blacklist hasList()Z
+    .locals 1
+
+    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+    move-result-object v0
+    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
+    move-result v0
+    xor-int/lit8 v0, v0, 0x1
+    return v0
+.end method
+
 .method public static blacklist loadSelection()Ljava/util/Set;
     .locals 1
 

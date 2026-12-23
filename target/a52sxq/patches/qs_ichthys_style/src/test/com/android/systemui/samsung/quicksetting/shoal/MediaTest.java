@@ -44,6 +44,11 @@ public final class MediaTest {
         eq(ShoalMediaMath.clock(65_000), "1:05", "m:ss");
         eq(ShoalMediaMath.clock(3_725_000), "1:02:05", "h:mm:ss");
         eq(ShoalMediaMath.clock(-1), "0:00", "negative");
+        // the digits of the locale, as the stock player's (DateUtils.formatElapsedTime)
+        java.util.Locale before = java.util.Locale.getDefault();
+        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"));
+        eq(ShoalMediaMath.clock(65_000), "\u0661:\u0660\u0665", "m:ss in Arabic digits");
+        java.util.Locale.setDefault(before);
         System.out.println(failures == 0 ? "MediaTest: ok" : failures + " FAILURES");
         if (failures != 0) System.exit(1);
     }

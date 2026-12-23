@@ -1,10 +1,24 @@
 """Host exercise of the actual observer lifecycle with instrumented stand-ins."""
 from pathlib import Path
-from subprocess import run
+from limits import run
 from tempfile import TemporaryDirectory
 
 PACKAGE = 'com.android.systemui.k4'
 STUBS = {
+    'android.net.wifi.WifiManager': 'public static int state=11; public int getWifiApState(){return state;}',
+    'android.media.AudioPlaybackConfiguration': '',
+    'android.media.AudioManager': '''
+        public static int mode; public static boolean music;
+        public static OnModeChangedListener modes; public static AudioPlaybackCallback playback;
+        public interface OnModeChangedListener { void onModeChanged(int m); }
+        public static class AudioPlaybackCallback {
+            public void onPlaybackConfigChanged(java.util.List<AudioPlaybackConfiguration> l){} }
+        public int getMode(){return mode;}
+        public boolean isMusicActive(){return music;}
+        public void addOnModeChangedListener(Object e,OnModeChangedListener l){modes=l;}
+        public void removeOnModeChangedListener(OnModeChangedListener l){assert modes==l;modes=null;}
+        public void registerAudioPlaybackCallback(AudioPlaybackCallback c,android.os.Handler h){playback=c;}
+        public void unregisterAudioPlaybackCallback(AudioPlaybackCallback c){assert playback==c;playback=null;}''',
     PACKAGE+'.K4Network': 'public interface Sink { void event(String key, String value); }',
     'android.Manifest': 'public static class permission { public static String READ_PHONE_STATE="phone"; }',
     'android.util.Log': 'public static int w(String k, String v){return 0;}',
@@ -110,6 +124,7 @@ STUBS = {
             ACTION_USER_SWITCHED="android.intent.action.USER_SWITCHED",EXTRA_REPLACING="replacing";
         String action;
         public int ap;
+        public static final String ACTION_BATTERY_CHANGED="battery",ACTION_POWER_CONNECTED="power";
         public Intent(String a){action=a;}
         public Intent addCategory(String c){return this;}
         public String getAction(){return action;}
@@ -152,8 +167,13 @@ STUBS = {
             if(denied)throw new SecurityException("PRIVATE");
             userSwitch|=f.user;receiver=b;
         }
+        public static int plugged;
+        public Intent registerReceiver(Object none,IntentFilter f){
+            assert none==null;Intent i=new Intent("battery");i.ap=plugged;return i;}
         public void unregisterReceiver(BroadcastReceiver b){assert receiver==b;receiver=null;}
         public <T> T getSystemService(Class<T> k){
+            if(k==android.net.wifi.WifiManager.class)return k.cast(new android.net.wifi.WifiManager());
+            if(k==android.media.AudioManager.class)return k.cast(new android.media.AudioManager());
             if(k==android.os.UserManager.class)return k.cast(new android.os.UserManager());
             if(k.isInstance(display))return k.cast(display);
             if(k.isInstance(ops))return k.cast(ops);
@@ -177,6 +197,20 @@ public class Verify {
         events.clear();
     }
     static void event(String action){c.receiver.onReceive(c,new Intent(action));}
+    static void asleep(long length,long sleep,Runnable before,Runnable during){
+        if(before!=null)before.run();
+        event("off");
+        if(during!=null)during.run();
+        SystemClock.elapsed+=length;SystemClock.uptime+=length-sleep;
+        events.clear();event("on");
+    }
+    static void none(String key){
+        assert events.stream().noneMatch(s -> s.startsWith(key+"=")) : events;
+    }
+    static void excused(String why,Runnable before,Runnable during,Runnable after){
+        asleep(60000,0,before,during);expect("standby=unknown","standby_why="+why);
+        if(after!=null)after.run();
+    }
     public static void main(String[] args) {
         K4Watch w=new K4Watch(c,(key,value)->{
             assert !key.contains("PRIVATE") && !value.contains("PRIVATE");
@@ -190,7 +224,7 @@ public class Verify {
         assert c.r.watched.contains("auto_adjust_touch") : c.r.watched;
         expect("touch_sensitivity=off","font_scale=same","rotation=same","package_version=good","default_home=same",
             "default_dialer=same","doze=same","tuning=same","property=same","permission=same",
-            "dex=idle","abyss=idle","camera=unknown","hotspot=unknown",
+            "dex=idle","abyss=idle","camera=unknown","hotspot=idle",
             "camera_other=unknown","owner_foreground=on");
         assert c.userSwitch;
         UserManager.foreground=false;
@@ -277,7 +311,7 @@ public class Verify {
         c.display.panel.state=Display.STATE_OFF;
         event("on");assert events.get(0).equals("screen=on");
         assert !events.contains("display=bad");
-        expect("font_scale=changed","off_watch=3","hotspot=unknown","camera=unknown",
+        expect("font_scale=changed","off_watch=3","camera=unknown",
             "camera_other=unknown","owner_foreground=on","off_elapsed_ms=80000","off_uptime_ms=5000","off_suspend_ms=75000","display=off","standby=ok");
         Handler.drain();expect("display=bad");
         event("on");
@@ -297,7 +331,27 @@ public class Verify {
         event("off");expect("screen=off");
         SystemClock.elapsed+=60000;SystemClock.uptime+=60000;
         c.display.panel.state=Display.STATE_OFF;
-        event("on");expect("standby=bad","display=off");
+        event("on");expect("standby=bad","display=off","standby_why=none");
+        // Under a tenth asleep is bad; a tenth is not; short intervals never are.
+        asleep(60000,5999,null,null);expect("standby=bad","standby_why=none","off_suspend_ms=5999");
+        asleep(60000,6000,null,null);expect("standby=ok");none("standby_why");
+        asleep(59999,0,null,null);expect("standby=ok");none("standby_why");
+        // Excuses seen at either edge or in between: no verdict, never bad.
+        excused("charging",()->Context.plugged=2,null,()->Context.plugged=0);
+        excused("charging",null,()->Context.plugged=1,()->Context.plugged=0);
+        excused("charging",null,()->c.receiver.onReceive(c,new Intent(Intent.ACTION_POWER_CONNECTED)),null);
+        excused("hotspot",()->android.net.wifi.WifiManager.state=13,null,()->android.net.wifi.WifiManager.state=11);
+        excused("hotspot",null,()->{Intent i=new Intent("android.net.wifi.WIFI_AP_STATE_CHANGED");i.ap=13;c.receiver.onReceive(c,i);},null);
+        excused("unknown",()->android.net.wifi.WifiManager.state=14,null,()->android.net.wifi.WifiManager.state=11);
+        excused("call",null,()->android.media.AudioManager.modes.onModeChanged(3),null);
+        excused("call",null,()->android.media.AudioManager.mode=2,()->android.media.AudioManager.mode=0);
+        excused("audio",()->android.media.AudioManager.music=true,null,()->android.media.AudioManager.music=false);
+        excused("audio",null,()->{android.media.AudioManager.music=true;
+            android.media.AudioManager.playback.onPlaybackConfigChanged(null);
+            android.media.AudioManager.music=false;},null);
+        asleep(60000,0,null,null);expect("standby=bad","standby_why=none");
+        c.display.panel.state=Display.STATE_OFF;
+        asleep(60000,0,null,null);expect("standby=bad","display=off");
         event("off");expect("screen=off");assert Handler.pending==null;
         event("on");expect("display=off");
         c.power.on=false;
@@ -320,6 +374,7 @@ public class Verify {
         var observer=c.r.listener;var receiver=c.receiver;
         w.stop();w.stop();assert Handler.pending==null;
         assert c.ops.listener==null && c.r.listener==null && c.receiver==null;
+        assert android.media.AudioManager.modes==null && android.media.AudioManager.playback==null;
         c.power.on=false;c.display.panel=null;
         w.start();
         camera.onOpActiveChanged("camera",10,"PRIVATE",true);

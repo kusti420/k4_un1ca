@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
@@ -205,12 +206,13 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         done = new ShoalEditParts.Pill(context, strings.done, ShoalEditParts.ACCENT, pal, 16f, ShoalEditParts.SEMI_BOLD);
         done.setOnClickListener(v -> ShoalEditor.close(panel));
+        done.setTextSize(TypedValue.COMPLEX_UNIT_PX, ShoalEditParts.barSp(context, 16f));
         topBar.addView(done, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
                 px(ShoalEditParts.BUTTON)));
-        title = ShoalEditParts.text(context, ShoalEditParts.display(ShoalEditParts.SEMI_BOLD), 16f, pal.onTileOff, 1);
+        title = new ShoalEditParts.Title(context, ShoalEditParts.display(ShoalEditParts.SEMI_BOLD), pal.onTileOff);
         title.setText(ShoalEditParts.str(context, "qs_edit_tiles", ShoalPanelLabels.text("Edit tiles")));
         title.setPaddingRelative(px(6f), 0, 0, 0);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
         tlp.setMarginStart(px(8f));
         topBar.addView(title, tlp);
         undo = new ShoalEditParts.RoundButton(context, ShoalEditParts.UNDO, androidString("undo", ShoalPanelLabels.text("Undo")), pal);
@@ -221,6 +223,7 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
         reset = new ShoalEditParts.Pill(context, androidString("reset", ShoalPanelLabels.text("Reset")), ShoalEditParts.OUTLINE, pal, 14f,
                 ShoalEditParts.MEDIUM);
         reset.setOnClickListener(v -> showResetDialog());
+        reset.setTextSize(TypedValue.COMPLEX_UNIT_PX, ShoalEditParts.barSp(context, 14f));
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
                 px(ShoalEditParts.BUTTON));
         rlp.setMarginStart(px(8f));
@@ -1447,8 +1450,8 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
             View spacer = new View(c);
             LayoutParams sl = new LayoutParams(0, 1, 0f);
             row.addView(spacer, sl);
-            hint = ShoalEditParts.text(c, ShoalEditParts.mono(ShoalEditParts.NORMAL), 11f, pal.muted, 1);
-            // the hint takes what the title leaves and truncates at its end instead of running past the card
+            hint = ShoalEditParts.text(c, ShoalEditParts.mono(ShoalEditParts.NORMAL), 11f, pal.muted, 3);
+            // the hint takes what the title leaves, on a second line where one is not enough
             hint.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
             LayoutParams hl2 = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
             hl2.setMarginStart(px(12f));
@@ -1461,6 +1464,8 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
             chipsScroll.setOverScrollMode(OVER_SCROLL_NEVER);
             chips = new LinearLayout(c);
             chips.setOrientation(HORIZONTAL);
+            // the chips are one row of equal pills: a label's script or weight must not move its pill
+            chips.setBaselineAligned(false);
             chips.setPadding(bleed, 0, bleed, 0);
             chipsScroll.addView(chips, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                     px(ShoalEditParts.CHIP_HEIGHT)));
@@ -1478,17 +1483,21 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
         }
 
         void bind(List<ShoalEditTiles.Tile> available, boolean folded, String hintText, boolean hintMarked) {
+            // In landscape the page is short, and a tray with no tile in it has nothing under its title to filter or
+            // show: it ends there, as while folded, and leaves the height to the tiles. Portrait keeps IchthysOS's tray.
+            boolean bare = folded || available.isEmpty() && getResources().getConfiguration().orientation
+                    == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
             // padding(top = 8, bottom = if (folded) 12 else 22) (:1505)
-            setPadding(0, px(8f), 0, px(folded ? 12f : 22f));
+            setPadding(0, px(8f), 0, px(bare ? 12f : 22f));
             handleBg.setColor(pal.dotInactive);
             title.setTextColor(pal.onTileOff);
             count.setTextColor(pal.accentText);
             count.setText(String.valueOf(available.size()));
             hint.setText(hintText);
             hint.setTextColor(hintMarked ? pal.accentText : pal.muted);
-            chipsScroll.setVisibility(folded ? GONE : VISIBLE);
-            gridScroll.setVisibility(folded ? GONE : VISIBLE);
-            if (folded) return;
+            chipsScroll.setVisibility(bare ? GONE : VISIBLE);
+            gridScroll.setVisibility(bare ? GONE : VISIBLE);
+            if (bare) return;
             // groupAndSort; a category that ran out of tiles falls back to All (:1491-1499)
             List<List<ShoalEditTiles.Tile>> grouped = ShoalTileRules.groupAndSort(available);
             int shownCategory = category >= 0 && !grouped.get(category).isEmpty() ? category : -1;
@@ -1526,6 +1535,9 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
                 keep.add(t.spec);
             }
             views.keySet().retainAll(keep);
+            ArrayList<CharSequence> names = new ArrayList<>();
+            for (ShoalEditTiles.Tile t : available) names.add(t.label);
+            grid.setNames(names);
             grid.setChildren(tileViews);
         }
 
@@ -1729,14 +1741,14 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
             LayoutParams cl = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
             cl.setMarginStart(px(8f));
             addView(count, cl);
-            View sp = new View(c);
-            LayoutParams sl = new LayoutParams(0, 1, 1f);
-            sl.setMarginStart(px(8f));
-            addView(sp, sl);
-            hint = ShoalEditParts.text(c, ShoalEditParts.mono(ShoalEditParts.NORMAL), 11f, pal.muted, 1);
-            LayoutParams hl = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-            hl.setMarginStart(px(8f));
+            // the hint takes the rest of the row and wraps there: at large sizes it has no room for one line
+            hint = ShoalEditParts.text(c, ShoalEditParts.mono(ShoalEditParts.NORMAL), 11f, pal.muted, 4);
+            hint.setGravity(Gravity.END);
+            LayoutParams hl = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
+            hl.setMarginStart(px(16f));
             addView(hint, hl);
+            setBaselineAligned(false);
+            setMinimumHeight(px(ShoalEditParts.SECTION_LABEL_HEIGHT));
         }
 
         void bind(String text, String number, int numberColor, String hintText) {
@@ -1786,11 +1798,11 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
         ExpandedPage(Context c) {
             super(c);
             bigLabel = new SectionLabel(c);
-            add(bigLabel, px(ShoalEditParts.SECTION_LABEL_HEIGHT), 0);
+            add(bigLabel, LayoutParams.WRAP_CONTENT, 0);
             wideBox = new ShoalEditBoxes.WideBox(c);
             add(wideBox, LayoutParams.WRAP_CONTENT, 4);
             circleLabel = new SectionLabel(c);
-            add(circleLabel, px(ShoalEditParts.SECTION_LABEL_HEIGHT), 14);
+            add(circleLabel, LayoutParams.WRAP_CONTENT, 14);
             honeyBox = new ShoalEditBoxes.HoneyBox(c);
             add(honeyBox, LayoutParams.WRAP_CONTENT, 4);
             hint = hintText(c);

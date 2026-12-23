@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 743
+    .line 823
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->val$e:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Entity;
 
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->val$n:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
@@ -61,7 +61,7 @@
 .method synthetic lambda$onClick$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage$3(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Entity;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)V
     .registers 5
 
-    .line 746
+    .line 826
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {v0, p1, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mact(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Entity;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)V
@@ -72,7 +72,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 746
+    .line 826
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->val$e:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Entity;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->val$n:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;
@@ -83,23 +83,23 @@
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 747
+    .line 827
     return-void
 .end method
 
 .method public updateDrawState(Landroid/text/TextPaint;)V
     .registers 3
 
-    .line 751
+    .line 831
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$3;->val$mark:I
 
     invoke-virtual {p1, v0}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 752
+    .line 832
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/text/TextPaint;->setUnderlineText(Z)V
 
-    .line 753
+    .line 833
     return-void
 .end method

@@ -64,6 +64,8 @@ final class ShoalMediaPlayer extends FrameLayout {
     private final OnBackInvokedCallback back = this::closeCurrent;
     private boolean closing;
     private final Runnable ticker = this::tick;
+    /** True while the ticker is posted: it runs only while a page has something to move. */
+    private boolean ticking;
 
     private void closeCurrent() {
         if (panel.player == this) close(panel);
@@ -206,6 +208,15 @@ final class ShoalMediaPlayer extends FrameLayout {
         return Math.round(dp * density);
     }
 
+    /** The card ends where the dock ends; the panel asks again after each of its layouts. */
+    void standOnDock() {
+        LayoutParams lp = (LayoutParams) card.getLayoutParams();
+        int bottom = panel.playerBottomPx();
+        if (lp.bottomMargin == bottom) return;
+        lp.bottomMargin = bottom;
+        card.setLayoutParams(lp);
+    }
+
     // --- in / out (fadeIn + expandVertically(Bottom) / fadeOut + shrinkVertically(Bottom)) ------------------------
 
     private void enter() {
@@ -219,7 +230,6 @@ final class ShoalMediaPlayer extends FrameLayout {
             card.animate().alpha(1f).translationY(0f).setDuration(ANIM_MS)
                     .setInterpolator(new DecelerateInterpolator(1.5f)).start();
         }));
-        main.post(ticker);
     }
 
     private void exit() {
@@ -239,10 +249,23 @@ final class ShoalMediaPlayer extends FrameLayout {
         for (Page p : pages) p.release();
     }
 
-    private void tick() {
-        if (closing || panel.player != this) return;
-        for (Page p : pages) p.tickProgress();
+    /** Started by a page's bind or a finished drag; a posted tick keeps its time. */
+    private void wake() {
+        if (ticking || closing) return;
+        ticking = true;
         main.postDelayed(ticker, 250);
+    }
+
+    private void tick() {
+        ticking = false;
+        if (closing || panel.player != this) return;
+        boolean more = false;
+        for (Page p : pages) {
+            if (!p.moving()) continue;
+            p.tickProgress();
+            more |= p.moving();
+        }
+        if (more) wake();
     }
 
     @Override
@@ -275,6 +298,15 @@ final class ShoalMediaPlayer extends FrameLayout {
     private final class Page extends LinearLayout {
         private final MediaController controller;
         private boolean released;
+        // The playback state and duration shown, owned by bind() (the controller callbacks drive it); the tick only
+        // moves the position on from them. Stale = a bind could not read them (not the media owner just then).
+        private PlaybackState playback;
+        private long duration;
+        private boolean stale = true;
+        /** A drag ended: show the delivered position again at the next tick. */
+        private boolean due;
+        /** False when no callback could be registered: then every tick reads the session. */
+        private boolean heard;
 
         // A queued click or callback can outlive either the page or the foreground user.
         private UserHandle owner() {
@@ -340,6 +372,7 @@ final class ShoalMediaPlayer extends FrameLayout {
             addView(seek, sl);
             LinearLayout times = new LinearLayout(c);
             times.setOrientation(HORIZONTAL);
+            times.setLayoutDirection(LAYOUT_DIRECTION_LTR);     // the elapsed time stands where the seek bar starts
             elapsed = text(c, 12f, 400, t.dockMuted);
             total = text(c, 12f, 400, t.dockMuted);
             elapsed.setTypeface(ShoalTheme.mono(400));
@@ -381,6 +414,7 @@ final class ShoalMediaPlayer extends FrameLayout {
             c1.setOnClickListener(slot);
             try {
                 controller.registerCallback(cb, main);
+                heard = true;
             } catch (Throwable t2) {
                 Log.w(ShoalQs.TAG, "media player: callback", t2);
             }
@@ -417,7 +451,10 @@ final class ShoalMediaPlayer extends FrameLayout {
         }
 
         void bind() {
-            if (owner() == null) return;
+            if (owner() == null) {
+                lose();
+                return;
+            }
             MediaMetadata m = null;
             PlaybackState ps = null;
             try {
@@ -433,7 +470,11 @@ final class ShoalMediaPlayer extends FrameLayout {
             boolean playing = ShoalMediaDock.isPlaying(state);
             ShoalMediaDock.Slots s = ShoalMediaDock.Slots.of(getContext(), controller, ps, false);
             // Metadata, playback and package queries may span a foreground switch.
-            if (owner() == null) return;
+            if (owner() == null) {
+                lose();
+                return;
+            }
+            keep(m, ps);
             title.setText(name);
             artist.setText(a != null ? a : "");
             app.setText(label);
@@ -451,6 +492,37 @@ final class ShoalMediaPlayer extends FrameLayout {
             long actions = ps != null ? ps.getActions() : 0;
             seek.seekable = (actions & PlaybackState.ACTION_SEEK_TO) != 0;
             tickProgress();
+            if (moving()) wake();
+        }
+
+        /** A change arrived that may not be shown now: the next tick that may, reads it. */
+        private void lose() {
+            stale = true;
+            wake();
+        }
+
+        private void keep(MediaMetadata m, PlaybackState ps) {
+            playback = ps;
+            duration = 0;
+            try {
+                if (m != null) duration = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
+            } catch (Throwable ignored) {
+            }
+            stale = false;
+        }
+
+        // The states in which the system extrapolates the position it hands out (MediaSessionRecord.getPlaybackState).
+        private boolean advancing() {
+            int state = playback.getState();
+            return state == PlaybackState.STATE_PLAYING || state == PlaybackState.STATE_FAST_FORWARDING
+                    || state == PlaybackState.STATE_REWINDING;
+        }
+
+        /** Whether a tick can show something the last one did not. */
+        boolean moving() {
+            if (!heard || stale || due) return true;
+            return duration > 0 && playback != null && advancing() && playback.getLastPositionUpdateTime() > 0
+                    && playback.getPlaybackSpeed() != 0f;
         }
 
         private void customSlot(ShoalMediaDock.Slots s, ShoalMediaDock.GlyphButton b, int index) {
@@ -466,25 +538,34 @@ final class ShoalMediaPlayer extends FrameLayout {
 
         void tickProgress() {
             if (seek.dragging || owner() == null) return;
-            long dur = 0, pos = 0;
-            try {
-                MediaMetadata m = controller.getMetadata();
-                PlaybackState ps = controller.getPlaybackState();
-                dur = m != null ? m.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
-                if (ps != null) {
-                    pos = ShoalMediaMath.position(ps.getPosition(), ps.getLastPositionUpdateTime(), ps.getPlaybackSpeed(),
-                            ps.getState() == PlaybackState.STATE_PLAYING, SystemClock.elapsedRealtime(), dur);
+            if (stale || !heard) {
+                MediaMetadata m = null;
+                PlaybackState ps = null;
+                try {
+                    m = controller.getMetadata();
+                    ps = controller.getPlaybackState();
+                } catch (Throwable ignored) {
                 }
-            } catch (Throwable ignored) {
+                if (owner() == null) return;
+                keep(m, ps);
             }
-            if (owner() == null) return;
-            seek.duration = dur;
-            seek.fraction = ShoalMediaMath.fraction(pos, dur);
-            boolean has = dur > 0;
-            elapsed.setText(has ? ShoalMediaMath.clock(pos) : "");
-            total.setText(has ? ShoalMediaMath.clock(dur) : "");
+            due = false;
+            long pos = 0;
+            if (playback != null) {
+                pos = ShoalMediaMath.position(playback.getPosition(), playback.getLastPositionUpdateTime(),
+                        playback.getPlaybackSpeed(), advancing(), SystemClock.elapsedRealtime(), duration);
+            }
+            seek.duration = duration;
+            seek.fraction = ShoalMediaMath.fraction(pos, duration);
+            boolean has = duration > 0;
+            show(elapsed, has ? ShoalMediaMath.clock(pos) : "");
+            show(total, has ? ShoalMediaMath.clock(duration) : "");
             seek.setVisibility(has ? VISIBLE : INVISIBLE);
             seek.invalidate();
+        }
+
+        private void show(TextView v, String text) {
+            if (!TextUtils.equals(v.getText(), text)) v.setText(text);
         }
 
         private void openOutput() {
@@ -541,6 +622,12 @@ final class ShoalMediaPlayer extends FrameLayout {
                 setContentDescription(str("controls_media_seekbar_description", "Seek"));
             }
 
+            /** The finger's position is on the bar: the next tick puts the session's back. */
+            private void redraw() {
+                due = true;
+                wake();
+            }
+
             private float edge() {
                 return px(8f);
             }
@@ -563,6 +650,7 @@ final class ShoalMediaPlayer extends FrameLayout {
             @Override
             public boolean onTouchEvent(MotionEvent ev) {
                 if (!seekable || duration <= 0 || (ev.getActionMasked() != MotionEvent.ACTION_MOVE && owner() == null)) {
+                    if (dragging) redraw();
                     dragging = false;
                     return false;
                 }
@@ -582,6 +670,7 @@ final class ShoalMediaPlayer extends FrameLayout {
                         if (!dragging) return false;
                         dragging = false;
                         ShoalMediaDock.guarded(() -> controller.getTransportControls().seekTo((long) (f * duration)));
+                        redraw();
                         invalidate();
                         return true;
                     case MotionEvent.ACTION_CANCEL:

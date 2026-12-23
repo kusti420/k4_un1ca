@@ -17,6 +17,7 @@ public final class Replay {
         if (k.matches("off_(call_window|owner_foreground|camera_other|user_switch|call_phase|audio_mode|mic_mute|comm_route|audio_gap)")) return false;
         if (k.startsWith("off_"))
             return valid(k.substring(4),"unknown") && v.matches("[0-9]{1,10}");
+        if (k.matches("drain_(s|q0|q1|c0|c1)")) return v.matches("[0-9]{1,10}");
         String allowed;
         switch(k) {
             case "wifi_loss": case "data_loss": case "sim_loss": case "sim0_loss": case "sim1_loss":
@@ -24,6 +25,7 @@ public final class Replay {
             case "display": allowed="on|off|bad"; break;
             case "wifi_fw": allowed="ok|recovering|stuck"; break;
             case "standby_wifi": case "standby": allowed="ok|bad"; break;
+            case "sim_boot": case "wifi_off": case "wifi_rx": case "drain": allowed="ok|bad"; break;
             case "tick": return v.equals("time") || v.equals("ok");
             case "rescueparty": case "samsung_bootchecker": allowed="ok|bad|triggered"; break;
             case "unexpected_reboot": allowed="ok|bad|watchdog"; break;

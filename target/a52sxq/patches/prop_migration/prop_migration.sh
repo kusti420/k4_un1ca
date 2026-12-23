@@ -19,7 +19,9 @@ B='persist.sys.uni''ca.'
 C='persist.uni''ca.'
 
 log() {
-    echo "prop_migration: $*" 2> /dev/null >> "${PM_KMSG:-/dev/kmsg}"
+    if [ -n "$PM_KMSG" ]; then echo "prop_migration: $*" >> "$PM_KMSG"; return; fi
+    # ">", not ">>": the vbmeta_props domain may write to the kernel log, not append (every line was lost)
+    echo "prop_migration: $*" 2> /dev/null > /dev/kmsg
 }
 
 # new name of a retired one, "-" = delete only

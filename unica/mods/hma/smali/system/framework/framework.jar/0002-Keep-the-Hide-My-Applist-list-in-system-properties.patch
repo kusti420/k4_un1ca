@@ -8,10 +8,10 @@ persist.sys.hma_list.N (hma_config_prop, readable by system_server and Settings 
 ---
 diff --git a/smali_classes7/com/samsung/android/core/compat/HideAppListStore.smali b/smali_classes7/com/samsung/android/core/compat/HideAppListStore.smali
 new file mode 100644
-index 0000000..753d96a
+index 0000000..2be2ea6
 --- /dev/null
 +++ b/smali_classes7/com/samsung/android/core/compat/HideAppListStore.smali
-@@ -0,0 +1,833 @@
+@@ -0,0 +1,948 @@
 +.class public final Lcom/samsung/android/core/compat/HideAppListStore;
 +.super Ljava/lang/Object;
 +.source "HideAppListStore.java"
@@ -26,26 +26,141 @@ index 0000000..753d96a
 +
 +.field static final PREFIX:Ljava/lang/String; = "persist.sys.hma_list."
 +
++.field private static volatile parsed:Ljava/util/Map$Entry;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Map$Entry<",
++            "Ljava/lang/String;",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;>;"
++        }
++    .end annotation
++.end field
++
 +
 +# direct methods
 +.method private constructor <init>()V
 +    .registers 1
 +
-+    .line 29
++    .line 35
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
 +.end method
 +
++.method public static apps(Ljava/lang/String;)Ljava/util/Set;
++    .registers 4
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/lang/String;",
++            ")",
++            "Ljava/util/Set<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 43
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->read()Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 44
++    if-eqz v0, :cond_e
++
++    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_d
++
++    goto :goto_e
++
++    :cond_d
++    move-object p0, v0
++
++    .line 45
++    :cond_e
++    :goto_e
++    sget-object v0, Lcom/samsung/android/core/compat/HideAppListStore;->parsed:Ljava/util/Map$Entry;
++
++    .line 46
++    if-eqz v0, :cond_1e
++
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/lang/String;
++
++    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_42
++
++    .line 47
++    :cond_1e
++    new-instance v0, Ljava/util/HashSet;
++
++    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
++
++    .line 48
++    const-string v1, ","
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_36
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v1
++
++    invoke-interface {v0, v1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
++
++    .line 49
++    :cond_36
++    new-instance v1, Ljava/util/AbstractMap$SimpleImmutableEntry;
++
++    invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-direct {v1, p0, v0}, Ljava/util/AbstractMap$SimpleImmutableEntry;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
++
++    .line 50
++    sput-object v1, Lcom/samsung/android/core/compat/HideAppListStore;->parsed:Ljava/util/Map$Entry;
++
++    move-object v0, v1
++
++    .line 52
++    :cond_42
++    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/Set;
++
++    return-object p0
++.end method
++
 +.method private static chunks()Ljava/lang/String;
 +    .registers 4
 +
-+    .line 46
++    .line 70
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    .line 47
++    .line 71
 +    const/4 v1, 0x0
 +
 +    :goto_6
@@ -53,7 +168,7 @@ index 0000000..753d96a
 +
 +    if-ge v1, v2, :cond_32
 +
-+    .line 48
++    .line 72
 +    new-instance v2, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -78,7 +193,7 @@ index 0000000..753d96a
 +
 +    move-result-object v2
 +
-+    .line 49
++    .line 73
 +    if-eqz v2, :cond_32
 +
 +    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
@@ -89,16 +204,16 @@ index 0000000..753d96a
 +
 +    goto :goto_32
 +
-+    .line 50
++    .line 74
 +    :cond_2c
 +    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    .line 47
++    .line 71
 +    add-int/lit8 v1, v1, 0x1
 +
 +    goto :goto_6
 +
-+    .line 52
++    .line 76
 +    :cond_32
 +    :goto_32
 +    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
@@ -123,7 +238,7 @@ index 0000000..753d96a
 +.method private static importPending()Z
 +    .registers 4
 +
-+    .line 38
++    .line 62
 +    const-string v0, "persist.sys.hma_list.edited"
 +
 +    const-string v1, ""
@@ -132,7 +247,7 @@ index 0000000..753d96a
 +
 +    move-result-object v0
 +
-+    .line 39
++    .line 63
 +    const-string v2, "1"
 +
 +    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -153,7 +268,7 @@ index 0000000..753d96a
 +
 +    goto :goto_2b
 +
-+    .line 42
++    .line 66
 +    :cond_1a
 +    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
@@ -177,7 +292,7 @@ index 0000000..753d96a
 +    :cond_2a
 +    return v3
 +
-+    .line 39
++    .line 63
 +    :cond_2b
 +    :goto_2b
 +    return v3
@@ -200,7 +315,7 @@ index 0000000..753d96a
 +
 +    monitor-enter v0
 +
-+    .line 57
++    .line 81
 +    :try_start_3
 +    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->importPending()Z
 +
@@ -208,12 +323,12 @@ index 0000000..753d96a
 +
 +    if-nez v1, :cond_3b
 +
-+    .line 58
++    .line 82
 +    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->chunks()Ljava/lang/String;
 +
 +    move-result-object v1
 +
-+    .line 59
++    .line 83
 +    if-nez v1, :cond_10
 +
 +    goto :goto_11
@@ -221,16 +336,16 @@ index 0000000..753d96a
 +    :cond_10
 +    move-object p0, v1
 +
-+    .line 60
++    .line 84
 +    :goto_11
 +    if-eqz p0, :cond_35
 +
-+    .line 61
++    .line 85
 +    new-instance v1, Ljava/util/HashSet;
 +
 +    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 +
-+    .line 62
++    .line 86
 +    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v2
@@ -259,13 +374,13 @@ index 0000000..753d96a
 +    :try_end_33
 +    .catchall {:try_start_3 .. :try_end_33} :catchall_43
 +
-+    .line 63
++    .line 87
 +    :cond_33
 +    monitor-exit v0
 +
 +    return-object v1
 +
-+    .line 60
++    .line 84
 +    :cond_35
 +    :try_start_35
 +    new-instance p0, Ljava/lang/IllegalStateException;
@@ -274,7 +389,7 @@ index 0000000..753d96a
 +
 +    throw p0
 +
-+    .line 57
++    .line 81
 +    :cond_3b
 +    new-instance p0, Ljava/lang/IllegalStateException;
 +
@@ -284,7 +399,7 @@ index 0000000..753d96a
 +
 +    throw p0
 +
-+    .line 56
++    .line 80
 +    :catchall_43
 +    move-exception p0
 +
@@ -302,7 +417,7 @@ index 0000000..753d96a
 +
 +    monitor-enter v0
 +
-+    .line 33
++    .line 57
 +    :try_start_3
 +    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->importPending()Z
 +
@@ -318,7 +433,7 @@ index 0000000..753d96a
 +
 +    return-object v0
 +
-+    .line 34
++    .line 58
 +    :cond_c
 +    :try_start_c
 +    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->chunks()Ljava/lang/String;
@@ -331,7 +446,7 @@ index 0000000..753d96a
 +
 +    return-object v1
 +
-+    .line 32
++    .line 56
 +    :catchall_12
 +    move-exception v1
 +
@@ -350,7 +465,7 @@ index 0000000..753d96a
 +
 +    monitor-enter v0
 +
-+    .line 68
++    .line 92
 +    const/4 v1, 0x0
 +
 +    if-eqz p1, :cond_3e
@@ -374,7 +489,7 @@ index 0000000..753d96a
 +
 +    goto :goto_3e
 +
-+    .line 71
++    .line 95
 +    :cond_15
 +    :try_start_15
 +    invoke-static {p0}, Lcom/samsung/android/core/compat/HideAppListStore;->load(Ljava/lang/String;)Ljava/util/Set;
@@ -384,10 +499,10 @@ index 0000000..753d96a
 +    .catch Ljava/lang/RuntimeException; {:try_start_15 .. :try_end_19} :catch_38
 +    .catchall {:try_start_15 .. :try_end_19} :catchall_3b
 +
-+    .line 74
++    .line 98
 +    nop
 +
-+    .line 75
++    .line 99
 +    if-eqz p2, :cond_20
 +
 +    :try_start_1c
@@ -395,11 +510,11 @@ index 0000000..753d96a
 +
 +    goto :goto_23
 +
-+    .line 76
++    .line 100
 +    :cond_20
 +    invoke-interface {p0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 +
-+    .line 77
++    .line 101
 +    :goto_23
 +    invoke-interface {p0}, Ljava/util/Set;->isEmpty()Z
 +
@@ -429,16 +544,16 @@ index 0000000..753d96a
 +
 +    return p0
 +
-+    .line 72
++    .line 96
 +    :catch_38
 +    move-exception p0
 +
-+    .line 73
++    .line 97
 +    monitor-exit v0
 +
 +    return v1
 +
-+    .line 67
++    .line 91
 +    :catchall_3b
 +    move-exception p0
 +
@@ -449,7 +564,7 @@ index 0000000..753d96a
 +
 +    throw p0
 +
-+    .line 68
++    .line 92
 +    :cond_3e
 +    :goto_3e
 +    monitor-exit v0
@@ -464,13 +579,13 @@ index 0000000..753d96a
 +
 +    monitor-enter v0
 +
-+    .line 86
++    .line 110
 +    if-nez p0, :cond_7
 +
 +    :try_start_5
 +    const-string p0, ""
 +
-+    .line 87
++    .line 111
 +    :cond_7
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
@@ -488,7 +603,7 @@ index 0000000..753d96a
 +
 +    return v3
 +
-+    .line 88
++    .line 112
 +    :cond_12
 +    :try_start_12
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -503,26 +618,26 @@ index 0000000..753d96a
 +
 +    div-int/lit8 v1, v1, 0x5b
 +
-+    .line 89
++    .line 113
 +    const/16 v4, 0x41
 +
 +    new-array v5, v4, [Ljava/lang/String;
 +
-+    .line 90
++    .line 114
 +    new-array v6, v4, [Ljava/lang/String;
 +
-+    .line 91
++    .line 115
 +    new-array v4, v4, [Ljava/lang/String;
 +    :try_end_24
 +    .catchall {:try_start_12 .. :try_end_24} :catchall_f7
 +
-+    .line 92
++    .line 116
 +    nop
 +
-+    .line 93
++    .line 117
 +    nop
 +
-+    .line 95
++    .line 119
 +    move v7, v3
 +
 +    move v8, v7
@@ -534,7 +649,7 @@ index 0000000..753d96a
 +
 +    if-ge v7, v9, :cond_88
 +
-+    .line 96
++    .line 120
 +    :try_start_2d
 +    new-instance v9, Ljava/lang/StringBuilder;
 +
@@ -563,14 +678,14 @@ index 0000000..753d96a
 +    .catch Ljava/lang/RuntimeException; {:try_start_2d .. :try_end_46} :catch_da
 +    .catchall {:try_start_2d .. :try_end_46} :catchall_f7
 +
-+    .line 97
++    .line 121
 +    if-nez v9, :cond_4a
 +
 +    monitor-exit v0
 +
 +    return v3
 +
-+    .line 98
++    .line 122
 +    :cond_4a
 +    if-lt v7, v1, :cond_53
 +
@@ -583,7 +698,7 @@ index 0000000..753d96a
 +
 +    goto :goto_88
 +
-+    .line 99
++    .line 123
 +    :cond_53
 +    new-instance v11, Ljava/lang/StringBuilder;
 +
@@ -605,10 +720,10 @@ index 0000000..753d96a
 +
 +    aput-object v11, v5, v7
 +
-+    .line 100
++    .line 124
 +    aput-object v9, v6, v7
 +
-+    .line 101
++    .line 125
 +    if-lt v7, v1, :cond_6f
 +
 +    const-string v9, ""
@@ -637,22 +752,22 @@ index 0000000..753d96a
 +    :goto_81
 +    aput-object v9, v4, v7
 +
-+    .line 102
++    .line 126
 +    add-int/lit8 v8, v8, 0x1
 +
-+    .line 95
++    .line 119
 +    add-int/lit8 v7, v7, 0x1
 +
 +    goto :goto_28
 +
-+    .line 107
++    .line 131
 +    :cond_88
 +    :goto_88
 +    const-string p0, "persist.sys.hma_list.edited"
 +
 +    aput-object p0, v5, v8
 +
-+    .line 108
++    .line 132
 +    const-string p0, "persist.sys.hma_list.edited"
 +
 +    const-string v1, ""
@@ -663,7 +778,7 @@ index 0000000..753d96a
 +
 +    aput-object p0, v6, v8
 +
-+    .line 109
++    .line 133
 +    aget-object p0, v6, v8
 +    :try_end_98
 +    .catch Ljava/lang/RuntimeException; {:try_start_4c .. :try_end_98} :catch_da
@@ -675,7 +790,7 @@ index 0000000..753d96a
 +
 +    return v3
 +
-+    .line 110
++    .line 134
 +    :cond_9c
 +    add-int/lit8 p0, v8, 0x1
 +
@@ -687,7 +802,7 @@ index 0000000..753d96a
 +    .catch Ljava/lang/RuntimeException; {:try_start_9e .. :try_end_a2} :catch_da
 +    .catchall {:try_start_9e .. :try_end_a2} :catchall_f7
 +
-+    .line 111
++    .line 135
 +    move v1, v10
 +
 +    move v10, v3
@@ -695,7 +810,7 @@ index 0000000..753d96a
 +    :goto_a4
 +    if-ge v10, p0, :cond_d8
 +
-+    .line 112
++    .line 136
 +    :try_start_a6
 +    aget-object v7, v4, v10
 +
@@ -712,11 +827,11 @@ index 0000000..753d96a
 +
 +    goto :goto_ca
 +
-+    .line 113
++    .line 137
 +    :cond_b1
 +    nop
 +
-+    .line 114
++    .line 138
 +    :try_start_b2
 +    aget-object v1, v5, v10
 +
@@ -724,7 +839,7 @@ index 0000000..753d96a
 +
 +    invoke-static {v1, v7}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 115
++    .line 139
 +    aget-object v1, v4, v10
 +
 +    aget-object v7, v5, v10
@@ -743,13 +858,13 @@ index 0000000..753d96a
 +
 +    move v1, v10
 +
-+    .line 111
++    .line 135
 +    :goto_ca
 +    add-int/lit8 v10, v10, 0x1
 +
 +    goto :goto_a4
 +
-+    .line 116
++    .line 140
 +    :cond_cd
 +    new-instance p0, Ljava/lang/IllegalStateException;
 +
@@ -762,7 +877,7 @@ index 0000000..753d96a
 +    .catch Ljava/lang/RuntimeException; {:try_start_b2 .. :try_end_d5} :catch_da
 +    .catchall {:try_start_b2 .. :try_end_d5} :catchall_f7
 +
-+    .line 120
++    .line 144
 +    :catch_d5
 +    move-exception p0
 +
@@ -770,24 +885,24 @@ index 0000000..753d96a
 +
 +    goto :goto_db
 +
-+    .line 119
++    .line 143
 +    :cond_d8
 +    monitor-exit v0
 +
 +    return v2
 +
-+    .line 120
++    .line 144
 +    :catch_da
 +    move-exception p0
 +
-+    .line 121
++    .line 145
 +    :goto_db
 +    nop
 +
 +    :goto_dc
 +    if-ltz v10, :cond_f5
 +
-+    .line 122
++    .line 146
 +    :try_start_de
 +    aget-object p0, v4, v10
 +
@@ -803,7 +918,7 @@ index 0000000..753d96a
 +
 +    goto :goto_f2
 +
-+    .line 124
++    .line 148
 +    :cond_e9
 +    :try_start_e9
 +    aget-object p0, v5, v10
@@ -815,26 +930,26 @@ index 0000000..753d96a
 +    .catch Ljava/lang/RuntimeException; {:try_start_e9 .. :try_end_f0} :catch_f1
 +    .catchall {:try_start_e9 .. :try_end_f0} :catchall_f7
 +
-+    .line 127
++    .line 151
 +    goto :goto_f2
 +
-+    .line 125
++    .line 149
 +    :catch_f1
 +    move-exception p0
 +
-+    .line 121
++    .line 145
 +    :goto_f2
 +    add-int/lit8 v10, v10, -0x1
 +
 +    goto :goto_dc
 +
-+    .line 129
++    .line 153
 +    :cond_f5
 +    monitor-exit v0
 +
 +    return v3
 +
-+    .line 85
++    .line 109
 +    :catchall_f7
 +    move-exception p0
 +
@@ -846,21 +961,71 @@ index 0000000..753d96a
 +    throw p0
 +.end method
 diff --git a/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali b/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
-index a44d14f..e9bd1b1 100644
+index a44d14f..ec9a5f6 100644
 --- a/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
 +++ b/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
-@@ -125,9 +125,7 @@
+@@ -124,57 +124,13 @@
+     return-object p0
  
      :cond_0
-     :try_start_0
+-    :try_start_0
 -    const-string v0, "sec_ext_hma_list"
 -
 -    invoke-static {p0, v0}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
-+    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListStore;->read()Ljava/lang/String;
+-
+-    move-result-object p0
+-    :try_end_0
+-    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    sget-object p0, Lcom/samsung/android/core/compat/HideAppListUtils;->DEFAULT_VALUE:Ljava/lang/String;
+-
+-    :cond_1
+-    const-string v0, ","
+-
+-    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_2
+-
+-    new-instance v1, Ljava/util/HashSet;
+-
+-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+-
+-    move-result-object p0
+-
+-    invoke-direct {v1, p0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+-
+-    return-object v1
+-
+-    :cond_2
+     new-instance p0, Ljava/util/HashSet;
  
-     move-result-object p0
-     :try_end_0
-@@ -261,19 +259,13 @@
+-    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+ 
+-    return-object p0
+-
+-    :catch_0
+-    new-instance p0, Ljava/util/HashSet;
++    move-result-object v0
+ 
+-    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
++    invoke-direct {p0, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+ 
+     return-object p0
+ .end method
+@@ -261,19 +217,13 @@
      invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
  
      :goto_0
@@ -881,10 +1046,59 @@ index a44d14f..e9bd1b1 100644
  
      :cond_3
      :goto_1
-@@ -413,3 +405,21 @@
+@@ -311,7 +261,7 @@
+     return v0
+ 
+     :cond_1
+-    invoke-static {p0}, Lcom/samsung/android/core/compat/HideAppListUtils;->getApps(Landroid/content/ContentResolver;)Ljava/util/Set;
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
+ 
+     move-result-object p0
+ 
+@@ -413,3 +363,61 @@
      :goto_0
      return-void
  .end method
++
++.method private static blacklist listedApps()Ljava/util/Set;
++    .locals 1
++
++    :try_start_0
++    sget-object v0, Lcom/samsung/android/core/compat/HideAppListUtils;->DEFAULT_VALUE:Ljava/lang/String;
++    invoke-static {v0}, Lcom/samsung/android/core/compat/HideAppListStore;->apps(Ljava/lang/String;)Ljava/util/Set;
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
++    move-result-object v0
++    return-object v0
++.end method
++
++# Cheap first questions for services.jar: property reads only, no Settings or binder call.
++.method public static blacklist isListed(Ljava/lang/String;)Z
++    .locals 1
++
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
++    move-result-object v0
++    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++    move-result v0
++    return v0
++.end method
++
++.method public static blacklist hasList()Z
++    .locals 1
++
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->listedApps()Ljava/util/Set;
++    move-result-object v0
++    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
++    move-result v0
++    xor-int/lit8 v0, v0, 0x1
++    return v0
++.end method
 +
 +.method public static blacklist loadSelection()Ljava/util/Set;
 +    .locals 1

@@ -3,34 +3,28 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
-
-
-# instance fields
-.field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
-    .registers 2
+.method public synthetic constructor <init>()V
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda23;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
+.method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 3
 
     .line 0
-    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda23;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
+    invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$entityText$0(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
-    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$lockedCard$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage(Landroid/view/View;)V
+    move-result p1
 
-    return-void
+    return p1
 .end method

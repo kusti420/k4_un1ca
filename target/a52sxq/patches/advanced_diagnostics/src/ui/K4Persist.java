@@ -21,7 +21,7 @@ final class K4Persist {
     static final int RESTORE = 32 * 1024;   // same bound as the in-memory events buffer
     static final int EXPORT = 60 * 1024;    // below the Settings timeline limit of 65536
     // Only lines this recorder writes. Settings validates every key and value again on export.
-    private static final Pattern LINE = Pattern.compile("[0-9]{1,16}\t[a-z0-9_]{1,40}\t[a-z0-9_]{1,24}\tunknown");
+    private static final Pattern LINE = Pattern.compile("[0-9]{1,16}\t[a-z0-9_]{1,40}\t[a-z0-9_]{1,40}\tunknown");
     private static final Pattern BOOT = Pattern.compile("([0-9a-f-]{1,40}|unknown) [0-9]{1,12}");
     private static final long SAME_START_S = 120; // fallback when boot_id is unreadable
 
@@ -103,6 +103,9 @@ final class K4Persist {
         return Math.abs(Long.parseLong(saved.substring(space + 1)) - startSeconds) <= SAME_START_S;
     }
 
+    /** True once this boot owns the files. Until then flush() keeps the lines for a later open(). */
+    boolean ready() { synchronized (DISK) { return ready; } }
+
     synchronized void append(String lines) { pending.append(lines); }
     synchronized boolean dirty() { return pending.length() > 0; }
 
@@ -111,7 +114,17 @@ final class K4Persist {
         synchronized (DISK) {
             String batch;
             synchronized (this) {
-                if (pending.length() == 0 || (!force && now - lastSync < SYNC_MS)) return false;
+                if (pending.length() == 0) return false;
+                if (!ready) {
+                    // Keep the newest whole lines, no more than one segment.
+                    int extra = pending.length() - SEGMENT;
+                    if (extra > 0) {
+                        pending.delete(0, pending.indexOf("\n", extra - 1) + 1);
+                        dropped++;
+                    }
+                    return false;
+                }
+                if (!force && now - lastSync < SYNC_MS) return false;
                 batch = pending.toString();
                 pending.setLength(0);
                 lastSync = now;
@@ -122,7 +135,6 @@ final class K4Persist {
 
     private boolean write(String batch) {
         try {
-            if (!ready) throw new IOException("boot not published");
             // A segment never exceeds SEGMENT: drop the oldest part of an oversized batch and
             // rotate before a write that would not fit.
             if (batch.length() > SEGMENT) {

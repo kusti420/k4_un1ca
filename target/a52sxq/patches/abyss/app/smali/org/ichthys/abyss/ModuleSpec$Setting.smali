@@ -139,15 +139,27 @@
 
 # virtual methods
 .method check(Ljava/lang/Object;)Ljava/lang/String;
-    .registers 11
+    .registers 3
+
+    sget-object v0, Lorg/ichthys/abyss/ModuleSpec;->ENGLISH:Lorg/ichthys/abyss/ModuleSpec$Words;
+
+    invoke-virtual {p0, p1, v0}, Lorg/ichthys/abyss/ModuleSpec$Setting;->check(Ljava/lang/Object;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method check(Ljava/lang/Object;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/lang/String;
+    .registers 12
 
     const/4 v0, 0x0
 
-    if-nez p1, :cond_23
+    if-nez p1, :cond_1c
 
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->optional:Z
 
-    if-nez p1, :cond_22
+    if-nez p1, :cond_1b
 
     invoke-virtual {p0}, Lorg/ichthys/abyss/ModuleSpec$Setting;->isSecret()Z
 
@@ -155,32 +167,28 @@
 
     if-eqz p1, :cond_e
 
-    goto :goto_22
+    goto :goto_1b
 
     :cond_e
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s is needed"
 
-    const-string p0, " is needed"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_22
-    :goto_22
+    :cond_1b
+    :goto_1b
     return-object v0
 
-    :cond_23
+    :cond_1c
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->type:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
@@ -193,128 +201,126 @@
 
     const/4 v4, -0x1
 
-    sparse-switch v2, :sswitch_data_29a
+    sparse-switch v2, :sswitch_data_240
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_32
+    :sswitch_2b
     const-string v2, "text"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_3b
+    if-nez v1, :cond_34
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_3b
+    :cond_34
     const/4 v4, 0x5
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_3d
+    :sswitch_36
     const-string v2, "enum"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_46
+    if-nez v1, :cond_3f
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_46
+    :cond_3f
     const/4 v4, 0x4
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_48
+    :sswitch_41
     const-string v2, "bool"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_51
+    if-nez v1, :cond_4a
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_51
+    :cond_4a
     const/4 v4, 0x3
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_53
+    :sswitch_4c
     const-string v2, "set"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_5c
+    if-nez v1, :cond_55
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_5c
+    :cond_55
     const/4 v4, 0x2
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_5e
+    :sswitch_57
     const-string v2, "secret"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_67
+    if-nez v1, :cond_60
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_67
+    :cond_60
     const/4 v4, 0x1
 
-    goto :goto_73
+    goto :goto_6c
 
-    :sswitch_69
+    :sswitch_62
     const-string v2, "number"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_72
+    if-nez v1, :cond_6b
 
-    goto :goto_73
+    goto :goto_6c
 
-    :cond_72
+    :cond_6b
     move v4, v3
 
-    :goto_73
-    const-string v1, ": not one of the choices"
+    :goto_6c
+    const-string v1, "%1$s: not one of the choices"
 
-    const-string v2, " to "
-
-    packed-switch v4, :pswitch_data_2b4
+    packed-switch v4, :pswitch_data_25a
 
     const-string p0, "unknown type"
 
     return-object p0
 
-    :pswitch_7d
+    :pswitch_74
     iget-object v2, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->choices:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    :cond_83
+    :cond_7a
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_98
+    if-eqz v4, :cond_8f
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -328,77 +334,65 @@
 
     move-result v4
 
-    if-eqz v4, :cond_83
+    if-eqz v4, :cond_7a
 
     return-object v0
 
-    :cond_98
+    :cond_8f
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, v1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :pswitch_aa
+    :pswitch_9a
     instance-of p1, p1, Ljava/lang/Boolean;
 
-    if-eqz p1, :cond_af
+    if-eqz p1, :cond_9f
 
     return-object v0
 
-    :cond_af
+    :cond_9f
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s must be on or off"
 
-    const-string p0, " must be on or off"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :pswitch_c3
+    :pswitch_ac
     instance-of v2, p1, Ljava/util/List;
 
-    if-nez v2, :cond_db
+    if-nez v2, :cond_bd
 
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s must be a list of choices"
 
-    const-string p0, " must be a list of choices"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_db
+    :cond_bd
     check-cast p1, Ljava/util/List;
 
     new-instance v2, Ljava/util/HashSet;
@@ -409,12 +403,12 @@
 
     move-result-object v4
 
-    :cond_e6
+    :cond_c8
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_125
+    if-eqz v5, :cond_100
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -428,12 +422,12 @@
 
     move v7, v3
 
-    :goto_f7
+    :goto_d9
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_10b
+    if-eqz v8, :cond_ed
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -449,38 +443,34 @@
 
     or-int/2addr v7, v8
 
-    goto :goto_f7
+    goto :goto_d9
 
-    :cond_10b
-    if-eqz v7, :cond_113
+    :cond_ed
+    if-eqz v7, :cond_f5
 
     invoke-interface {v2, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-nez v5, :cond_e6
+    if-nez v5, :cond_c8
 
-    :cond_113
+    :cond_f5
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, v1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_125
+    :cond_100
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->min:Ljava/lang/Double;
 
-    if-eqz v1, :cond_155
+    if-eqz v1, :cond_126
 
     invoke-interface {p1}, Ljava/util/List;->size()I
 
@@ -496,7 +486,7 @@
 
     cmpg-double v1, v1, v3
 
-    if-gez v1, :cond_155
+    if-gez v1, :cond_126
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
@@ -506,28 +496,22 @@
 
     move-result-object p0
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    filled-new-array {p1, p0}, [Ljava/lang/Object;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s: pick at least %2$s"
 
-    const-string p1, ": pick at least "
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_155
+    :cond_126
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->max:Ljava/lang/Double;
 
-    if-eqz v1, :cond_185
+    if-eqz v1, :cond_14c
 
     invoke-interface {p1}, Ljava/util/List;->size()I
 
@@ -543,7 +527,7 @@
 
     cmpl-double p1, v1, v3
 
-    if-lez p1, :cond_185
+    if-lez p1, :cond_14c
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
@@ -553,75 +537,65 @@
 
     move-result-object p0
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    filled-new-array {p1, p0}, [Ljava/lang/Object;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s: pick at most %2$s"
 
-    const-string p1, ": pick at most "
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_185
+    :cond_14c
     return-object v0
 
-    :pswitch_186
+    :pswitch_14d
     instance-of v1, p1, Ljava/lang/String;
 
-    if-nez v1, :cond_19e
+    if-nez v1, :cond_15e
 
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s must be text"
 
-    const-string p0, " must be text"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_19e
+    :cond_15e
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v1
 
-    iget v3, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->minLength:I
+    iget v2, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->minLength:I
 
-    if-lt v1, v3, :cond_1d8
+    if-lt v1, v2, :cond_191
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v1
 
-    iget v3, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->maxLength:I
+    iget v2, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->maxLength:I
 
-    if-le v1, v3, :cond_1b1
+    if-le v1, v2, :cond_171
 
-    goto :goto_1d8
+    goto :goto_191
 
-    :cond_1b1
+    :cond_171
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->pattern:Ljava/lang/String;
 
-    if-eqz v1, :cond_1d7
+    if-eqz v1, :cond_190
 
     invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -635,34 +609,40 @@
 
     move-result p1
 
-    if-nez p1, :cond_1d7
+    if-nez p1, :cond_190
 
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s doesn\'t look right"
 
-    const-string p0, " doesn\'t look right"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_1d7
+    :cond_190
     return-object v0
 
-    :cond_1d8
-    :goto_1d8
+    :cond_191
+    :goto_191
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
     iget v0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->minLength:I
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
 
     iget p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->maxLength:I
 
@@ -670,119 +650,138 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p1, ": "
-
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string p0, " characters"
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    return-object p0
+    filled-new-array {p1, v0, p0}, [Ljava/lang/Object;
 
-    :pswitch_1fe
-    instance-of v1, p1, Ljava/lang/Long;
+    move-result-object p0
 
-    if-nez v1, :cond_21a
+    const-string p1, "%1$s: %2$s to %3$s characters"
 
-    instance-of v1, p1, Ljava/lang/Double;
-
-    if-nez v1, :cond_21a
-
-    iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
-
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p0, " must be a number"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_21a
+    :pswitch_1ba
+    instance-of v1, p1, Ljava/lang/Long;
+
+    if-nez v1, :cond_1cf
+
+    instance-of v1, p1, Ljava/lang/Double;
+
+    if-nez v1, :cond_1cf
+
+    iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const-string p1, "%1$s must be a number"
+
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1cf
     check-cast p1, Ljava/lang/Number;
 
     invoke-virtual {p1}, Ljava/lang/Number;->doubleValue()D
 
-    move-result-wide v3
+    move-result-wide v1
 
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->integer:Z
 
-    if-eqz p1, :cond_240
+    if-eqz p1, :cond_1ee
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->rint(D)D
+    invoke-static {v1, v2}, Ljava/lang/Math;->rint(D)D
 
-    move-result-wide v5
+    move-result-wide v3
 
-    cmpl-double p1, v3, v5
+    cmpl-double p1, v1, v3
 
-    if-eqz p1, :cond_240
+    if-eqz p1, :cond_1ee
 
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
-    new-instance p1, Ljava/lang/StringBuilder;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p1, "%1$s must be a whole number"
 
-    const-string p0, " must be a whole number"
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_240
+    :cond_1ee
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->min:Ljava/lang/Double;
 
-    if-eqz p1, :cond_24c
+    if-eqz p1, :cond_1fa
 
     invoke-virtual {p1}, Ljava/lang/Double;->doubleValue()D
 
-    move-result-wide v5
+    move-result-wide v3
 
-    cmpg-double p1, v3, v5
+    cmpg-double p1, v1, v3
 
-    if-ltz p1, :cond_258
+    if-ltz p1, :cond_206
 
-    :cond_24c
+    :cond_1fa
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->max:Ljava/lang/Double;
 
-    if-eqz p1, :cond_299
+    if-eqz p1, :cond_23e
 
     invoke-virtual {p1}, Ljava/lang/Double;->doubleValue()D
 
-    move-result-wide v5
+    move-result-wide v3
 
-    cmpl-double p1, v3, v5
+    cmpl-double p1, v1, v3
 
-    if-lez p1, :cond_299
+    if-lez p1, :cond_23e
 
-    :cond_258
+    :cond_206
+    iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->unit:Ljava/lang/String;
+
+    if-nez p1, :cond_223
+
+    iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
+
+    iget-object v0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->min:Ljava/lang/Double;
+
+    invoke-static {v0}, Lorg/ichthys/abyss/ModuleSpec;->fmt(Ljava/lang/Double;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->max:Ljava/lang/Double;
+
+    invoke-static {p0}, Lorg/ichthys/abyss/ModuleSpec;->fmt(Ljava/lang/Double;)Ljava/lang/String;
+
+    move-result-object p0
+
+    filled-new-array {p1, v0, p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const-string p1, "%1$s must be %2$s to %3$s"
+
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_223
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->label:Ljava/lang/String;
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->min:Ljava/lang/Double;
@@ -799,71 +798,41 @@
 
     iget-object p0, p0, Lorg/ichthys/abyss/ModuleSpec$Setting;->unit:Ljava/lang/String;
 
-    if-nez p0, :cond_26d
-
-    const-string p0, ""
-
-    goto :goto_27b
-
-    :cond_26d
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, " "
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    filled-new-array {p1, v0, v1, p0}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    :goto_27b
-    new-instance v3, Ljava/lang/StringBuilder;
+    const-string p1, "%1$s must be %2$s to %3$s %4$s"
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p1, " must be "
-
-    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, p1, p0}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    :cond_299
+    :cond_23e
     return-object v0
 
-    :sswitch_data_29a
+    nop
+
+    :sswitch_data_240
     .sparse-switch
-        -0x3da724b7 -> :sswitch_69
-        -0x3604b150 -> :sswitch_5e
-        0x1bc62 -> :sswitch_53
-        0x2e3aea -> :sswitch_48
-        0x2f9501 -> :sswitch_3d
-        0x36452d -> :sswitch_32
+        -0x3da724b7 -> :sswitch_62
+        -0x3604b150 -> :sswitch_57
+        0x1bc62 -> :sswitch_4c
+        0x2e3aea -> :sswitch_41
+        0x2f9501 -> :sswitch_36
+        0x36452d -> :sswitch_2b
     .end sparse-switch
 
-    :pswitch_data_2b4
+    :pswitch_data_25a
     .packed-switch 0x0
-        :pswitch_1fe
-        :pswitch_186
-        :pswitch_c3
-        :pswitch_aa
-        :pswitch_7d
-        :pswitch_186
+        :pswitch_1ba
+        :pswitch_14d
+        :pswitch_ac
+        :pswitch_9a
+        :pswitch_74
+        :pswitch_14d
     .end packed-switch
 .end method
 

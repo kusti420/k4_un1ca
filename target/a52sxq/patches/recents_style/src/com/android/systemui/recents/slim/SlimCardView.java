@@ -150,6 +150,7 @@ final class SlimCardView extends LinearLayout {
                 mName.getPaddingTop() + mName.getPaddingBottom(), mName.getLineHeight()));
         mHeader.addView(mName, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
         mButton = new ImageView(c);
+        mButton.setAccessibilityDelegate(new ButtonRole());
         mButton.setPadding(dp(5), dp(5), dp(5), dp(5));
         mButton.setScaleType(ImageView.ScaleType.FIT_CENTER);
         mHeader.addView(mButton, new LayoutParams(dp(34), dp(34)));
@@ -209,6 +210,12 @@ final class SlimCardView extends LinearLayout {
         mIcon.setImageDrawable(item.icon);
         mIcon.setContentDescription(SlimText.get(getContext(), "%s. Touch and hold to add to or remove from favorites").replace("%s", String.valueOf(item.label)));
         mName.setText(item.label);
+        speakFavorite();
+    }
+
+    /** The star is a picture only: TalkBack hears it as the icon's state. */
+    private void speakFavorite() {
+        mIcon.setStateDescription(item.favorite ? SlimText.get(getContext(), "Favorite") : null);
     }
 
     /** The lock can arrive with the options showing or a preview already expanded. */
@@ -258,6 +265,38 @@ final class SlimCardView extends LinearLayout {
                 ? VISIBLE : GONE);
     }
 
+    /** TalkBack: the icons are buttons, and the preview button says whether the preview is open. */
+    private final class ButtonRole extends AccessibilityDelegate {
+        @Override
+        public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(host, info);
+            info.setClassName("android.widget.Button");
+            if (previewButton(host)) info.addAction(previewAction());
+        }
+
+        @Override
+        public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
+            if (!previewButton(host) || action != previewAction().getId()) {
+                return super.performAccessibilityAction(host, action, arguments);
+            }
+            try {
+                buttonClicked();
+            } catch (Throwable t) {
+                mHost.fail(t);
+            }
+            return true;
+        }
+    }
+
+    private boolean previewButton(View v) {
+        return v == mButton && mButtonKind == SlimLogic.BUTTON_EXPAND;
+    }
+
+    private AccessibilityNodeInfo.AccessibilityAction previewAction() {
+        return mExpanded ? AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE
+                : AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND;
+    }
+
     private void buttonClicked() {
         if (mButtonKind == SlimLogic.BUTTON_PIN) {
             mHost.pin(this);
@@ -300,6 +339,7 @@ final class SlimCardView extends LinearLayout {
     void setFavorite(boolean favorite) {
         item.favorite = favorite;
         mStar.setVisibility(favorite && mOptions.getVisibility() != VISIBLE ? VISIBLE : GONE);
+        speakFavorite();
     }
 
     // --- options row (ExpandableCardAdapter.ViewHolder.showOptions / hideOptions) -------------------------------------
@@ -373,6 +413,7 @@ final class SlimCardView extends LinearLayout {
         b.setImageDrawable(SlimRes.drawable(getContext(), drawable, mContentColor));
         b.setScaleType(ImageView.ScaleType.CENTER);
         b.setContentDescription(description);
+        b.setAccessibilityDelegate(new ButtonRole());
         mOptions.addView(b, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
         return b;
     }

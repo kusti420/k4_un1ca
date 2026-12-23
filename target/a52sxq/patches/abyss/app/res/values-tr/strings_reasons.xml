@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">Ağ: yalnızca ev ağınızdaki %1$s. Döndürdüğü bağlantılar aynı adresi göstermelidir.</string>
+    <string name="zzzzzzz_why_net">Ağ: yalnızca internetteki %1$s. Döndürdüğü bağlantılar aynı adresi göstermelidir.</string>
+    <string name="zzzzzzz_why_bursts">Çalma sırasında Abyss modunda Wi-Fi: sürekli değil, ara sıra kısa süreli (15 saniyeden birkaç dakikaya kadar).</string>
+    <string name="zzzzzzz_why_continuous">Çalma boyunca Abyss modunda Wi-Fi: canlı yayın Wi-Fi’yi açık tutar, bu yüzden telefondaki müzikten daha fazla pil harcar.</string>
+    <string name="zzzzzzz_why_media">Kulaklığınızdan ses çalar.</string>
+    <string name="zzzzzzz_why_loads">Listelerinden birini açtığınızda Abyss modunda kısa süreliğine Wi-Fi.</string>
+    <string name="zzzzzzz_why_captures">Ses kısma + güç tuşlarına bastığınızda dinlediğiniz şarkıyı kaydeder (Kaydedilen şarkılar).</string>
+    <string name="zzzzzzz_why_pure">Kendi kodunu çalıştırmaz: ekranlarını Abyss gösterir ve sesini Abyss çalar. Dosyalarınızı, diğer modülleri veya anahtarlarınızı okuyamaz.</string>
+    <string name="zzzzzzz_why_needed">%1$s gerekli</string>
+    <string name="zzzzzzz_why_text">%1$s metin olmalı</string>
+    <string name="zzzzzzz_why_length">%1$s: %2$s–%3$s karakter</string>
+    <string name="zzzzzzz_why_look">%1$s geçerli değil</string>
+    <string name="zzzzzzz_why_number">%1$s bir sayı olmalı</string>
+    <string name="zzzzzzz_why_whole">%1$s tam sayı olmalı</string>
+    <string name="zzzzzzz_why_range">%1$s: %2$s–%3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s: %2$s–%3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">%1$s açık veya kapalı olmalı</string>
+    <string name="zzzzzzz_why_choice">%1$s: seçeneklerden biri değil</string>
+    <string name="zzzzzzz_why_choice_list">%1$s bir seçenek listesi olmalı</string>
+    <string name="zzzzzzz_why_pick_min">%1$s: en az %2$s seçin</string>
+    <string name="zzzzzzz_why_pick_max">%1$s: en fazla %2$s seçin</string>
+</resources>

@@ -9,3 +9,7 @@ default_home_changed
 default_dialer_changed
 font_scale_changed
 reboot_restore
+sim_boot_readiness
+wifi_unexpected_off
+wifi_rx_stall
+active_discharge

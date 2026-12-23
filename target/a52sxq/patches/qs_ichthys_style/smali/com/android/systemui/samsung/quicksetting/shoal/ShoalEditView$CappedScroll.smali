@@ -48,23 +48,23 @@
 .method constructor <init>(Landroid/content/Context;I)V
     .registers 3
 
-    .line 1552
+    .line 1564
     invoke-direct {p0, p1}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 1553
+    .line 1565
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->max:I
 
-    .line 1554
+    .line 1566
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->setVerticalScrollBarEnabled(Z)V
 
-    .line 1555
+    .line 1567
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->setOverScrollMode(I)V
 
-    .line 1556
+    .line 1568
     return-void
 .end method
 
@@ -73,7 +73,7 @@
 .method protected onMeasure(II)V
     .registers 4
 
-    .line 1560
+    .line 1572
     iget-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->expanded:Z
 
     if-eqz p2, :cond_a
@@ -86,7 +86,7 @@
 
     goto :goto_12
 
-    .line 1561
+    .line 1573
     :cond_a
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->max:I
 
@@ -96,10 +96,10 @@
 
     move-result p2
 
-    .line 1560
+    .line 1572
     :goto_12
     invoke-super {p0, p1, p2}, Landroid/widget/ScrollView;->onMeasure(II)V
 
-    .line 1562
+    .line 1574
     return-void
 .end method

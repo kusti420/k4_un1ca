@@ -49,6 +49,15 @@ final class SlimText {
                         "Fijar esta aplicación",
                         "Закрепить приложение",
                         "Épingler cette application");
+            case "Favorite":
+                return pick(language, english,
+                        "Favori",
+                        "お気に入り",
+                        "المفضلة",
+                        "Favorit",
+                        "Favorito",
+                        "Избранное",
+                        "Favori");
             case "Options":
                 return pick(language, english,
                         "Seçenekler",

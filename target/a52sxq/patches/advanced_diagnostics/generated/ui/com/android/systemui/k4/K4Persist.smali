@@ -42,7 +42,7 @@
     .registers 1
 
     .line 24
-    const-string v0, "[0-9]{1,16}\t[a-z0-9_]{1,40}\t[a-z0-9_]{1,24}\tunknown"
+    const-string v0, "[0-9]{1,16}\t[a-z0-9_]{1,40}\t[a-z0-9_]{1,40}\tunknown"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -96,7 +96,7 @@
 .method static bootId()Ljava/lang/String;
     .registers 7
 
-    .line 222
+    .line 234
     const-string v0, "unknown"
 
     :try_start_2
@@ -109,18 +109,18 @@
     .catch Ljava/io/IOException; {:try_start_2 .. :try_end_9} :catch_3a
     .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_9} :catch_3a
 
-    .line 223
+    .line 235
     const/16 v2, 0x40
 
     :try_start_b
     new-array v2, v2, [B
 
-    .line 224
+    .line 236
     invoke-virtual {v1, v2}, Ljava/io/FileInputStream;->read([B)I
 
     move-result v3
 
-    .line 225
+    .line 237
     if-gtz v3, :cond_16
 
     const-string v2, ""
@@ -140,7 +140,7 @@
 
     move-result-object v2
 
-    .line 226
+    .line 238
     :goto_22
     const-string v3, "[0-9a-f-]{1,40}"
 
@@ -157,7 +157,7 @@
     :cond_2b
     move-object v2, v0
 
-    .line 227
+    .line 239
     :goto_2c
     :try_start_2c
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
@@ -165,10 +165,10 @@
     .catch Ljava/io/IOException; {:try_start_2c .. :try_end_2f} :catch_3a
     .catch Ljava/lang/RuntimeException; {:try_start_2c .. :try_end_2f} :catch_3a
 
-    .line 226
+    .line 238
     return-object v2
 
-    .line 222
+    .line 234
     :catchall_30
     move-exception v2
 
@@ -191,23 +191,23 @@
     .catch Ljava/io/IOException; {:try_start_36 .. :try_end_3a} :catch_3a
     .catch Ljava/lang/RuntimeException; {:try_start_36 .. :try_end_3a} :catch_3a
 
-    .line 227
+    .line 239
     :catch_3a
     move-exception v1
 
-    .line 228
+    .line 240
     return-object v0
 .end method
 
 .method private clearLocked()V
     .registers 10
 
-    .line 171
+    .line 183
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Persist;->ready:Z
 
-    .line 172
+    .line 184
     const-string v7, "boot.prev"
 
     const-string v8, "boot.tmp"
@@ -245,7 +245,7 @@
 
     goto :goto_17
 
-    .line 173
+    .line 185
     :cond_27
     return-void
 .end method
@@ -253,7 +253,7 @@
 .method private static complete(Ljava/lang/String;I)Ljava/lang/String;
     .registers 4
 
-    .line 198
+    .line 210
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -273,7 +273,7 @@
     :cond_f
     const/4 p1, 0x0
 
-    .line 199
+    .line 211
     :goto_10
     invoke-virtual {p0, v1}, Ljava/lang/String;->lastIndexOf(I)I
 
@@ -883,7 +883,7 @@
 .method private previousStartLocked()J
     .registers 7
 
-    .line 156
+    .line 168
     const-wide/16 v0, -0x1
 
     :try_start_2
@@ -903,7 +903,7 @@
 
     move-result-object v2
 
-    .line 157
+    .line 169
     sget-object v3, Lcom/android/systemui/k4/K4Persist;->BOOT:Ljava/util/regex/Pattern;
 
     invoke-virtual {v3, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -918,7 +918,7 @@
 
     return-wide v0
 
-    .line 158
+    .line 170
     :cond_1f
     const/16 v3, 0x20
 
@@ -936,7 +936,7 @@
 
     move-result-wide v2
 
-    .line 159
+    .line 171
     const-wide/16 v4, 0x3c
 
     rem-long v0, v2, v4
@@ -948,11 +948,11 @@
 
     return-wide v2
 
-    .line 160
+    .line 172
     :catch_35
     move-exception v2
 
-    .line 161
+    .line 173
     return-wide v0
 .end method
 
@@ -964,7 +964,7 @@
         }
     .end annotation
 
-    .line 203
+    .line 215
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -975,7 +975,7 @@
 
     return-object p0
 
-    .line 204
+    .line 216
     :cond_9
     new-instance v0, Ljava/io/RandomAccessFile;
 
@@ -983,13 +983,13 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 205
+    .line 217
     :try_start_10
     invoke-virtual {v0}, Ljava/io/RandomAccessFile;->length()J
 
     move-result-wide v1
 
-    .line 206
+    .line 218
     int-to-long p0, p1
 
     invoke-static {v1, v2, p0, p1}, Ljava/lang/Math;->min(JJ)J
@@ -998,20 +998,20 @@
 
     long-to-int p0, p0
 
-    .line 207
+    .line 219
     new-array p1, p0, [B
 
-    .line 208
+    .line 220
     int-to-long v3, p0
 
     sub-long/2addr v1, v3
 
     invoke-virtual {v0, v1, v2}, Ljava/io/RandomAccessFile;->seek(J)V
 
-    .line 209
+    .line 221
     invoke-virtual {v0, p1}, Ljava/io/RandomAccessFile;->readFully([B)V
 
-    .line 210
+    .line 222
     new-instance p0, Ljava/lang/String;
 
     sget-object v1, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
@@ -1020,13 +1020,13 @@
     :try_end_2b
     .catchall {:try_start_10 .. :try_end_2b} :catchall_2f
 
-    .line 211
+    .line 223
     invoke-virtual {v0}, Ljava/io/RandomAccessFile;->close()V
 
-    .line 210
+    .line 222
     return-object p0
 
-    .line 204
+    .line 216
     :catchall_2f
     move-exception p0
 
@@ -1134,7 +1134,7 @@
 .method private tail(Ljava/lang/String;I)Ljava/lang/String;
     .registers 7
 
-    .line 181
+    .line 193
     :try_start_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1164,19 +1164,19 @@
 
     move-result-object v0
 
-    .line 182
+    .line 194
     invoke-static {v0, p2}, Lcom/android/systemui/k4/K4Persist;->complete(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 183
+    .line 195
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
 
     sub-int/2addr p2, v0
 
-    .line 184
+    .line 196
     if-lez p2, :cond_5a
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1230,11 +1230,11 @@
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_5a} :catch_8d
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_5a} :catch_8d
 
-    .line 188
+    .line 200
     :cond_5a
     nop
 
-    .line 189
+    .line 201
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -1243,7 +1243,7 @@
 
     invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 190
+    .line 202
     const-string p2, "\n"
 
     invoke-virtual {v1, p2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1259,7 +1259,7 @@
 
     aget-object v2, p2, v1
 
-    .line 191
+    .line 203
     sget-object v3, Lcom/android/systemui/k4/K4Persist;->LINE:Ljava/util/regex/Pattern;
 
     invoke-virtual {v3, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -1280,13 +1280,13 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 190
+    .line 202
     :cond_85
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_6c
 
-    .line 193
+    .line 205
     :cond_88
     invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1294,18 +1294,18 @@
 
     return-object p1
 
-    .line 185
+    .line 197
     :catch_8d
     move-exception p1
 
-    .line 186
+    .line 198
     iget p1, p0, Lcom/android/systemui/k4/K4Persist;->failures:I
 
     add-int/lit8 p1, p1, 0x1
 
     iput p1, p0, Lcom/android/systemui/k4/K4Persist;->failures:I
 
-    .line 187
+    .line 199
     const-string p1, ""
 
     return-object p1
@@ -1319,12 +1319,12 @@
         }
     .end annotation
 
-    .line 215
+    .line 227
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, p0, p2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
 
-    .line 216
+    .line 228
     :try_start_5
     sget-object p0, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
 
@@ -1334,7 +1334,7 @@
 
     invoke-virtual {v0, p0}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 217
+    .line 229
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
 
     move-result-object p0
@@ -1343,13 +1343,13 @@
     :try_end_15
     .catchall {:try_start_5 .. :try_end_15} :catchall_19
 
-    .line 218
+    .line 230
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
 
-    .line 219
+    .line 231
     return-void
 
-    .line 215
+    .line 227
     :catchall_19
     move-exception p0
 
@@ -1372,24 +1372,19 @@
 .method private write(Ljava/lang/String;)Z
     .registers 8
 
-    .line 125
+    .line 140
     const/4 v0, 0x1
 
     :try_start_1
-    iget-boolean v1, p0, Lcom/android/systemui/k4/K4Persist;->ready:Z
-
-    if-eqz v1, :cond_4c
-
-    .line 128
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v1
 
     const/high16 v2, 0x80000
 
-    if-le v1, v2, :cond_23
+    if-le v1, v2, :cond_1f
 
-    .line 129
+    .line 141
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -1404,29 +1399,29 @@
 
     move-result v1
 
-    .line 130
+    .line 142
     add-int/2addr v1, v0
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 131
+    .line 143
     iget v1, p0, Lcom/android/systemui/k4/K4Persist;->dropped:I
 
     add-int/2addr v1, v0
 
     iput v1, p0, Lcom/android/systemui/k4/K4Persist;->dropped:I
 
-    .line 133
-    :cond_23
+    .line 145
+    :cond_1f
     const-string v1, "cur.0"
 
     invoke-direct {p0, v1}, Lcom/android/systemui/k4/K4Persist;->f(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v1
 
-    .line 134
+    .line 146
     invoke-virtual {v1}, Ljava/io/File;->length()J
 
     move-result-wide v2
@@ -1443,9 +1438,9 @@
 
     cmp-long v2, v2, v4
 
-    if-lez v2, :cond_43
+    if-lez v2, :cond_3f
 
-    .line 135
+    .line 147
     const-string v2, "cur.1"
 
     invoke-direct {p0, v2}, Lcom/android/systemui/k4/K4Persist;->f(Ljava/lang/String;)Ljava/io/File;
@@ -1454,45 +1449,35 @@
 
     invoke-static {v1, v2}, Lcom/android/systemui/k4/K4Persist;->move(Ljava/io/File;Ljava/io/File;)V
 
-    .line 137
-    :cond_43
+    .line 149
+    :cond_3f
     invoke-static {v1, p1, v0}, Lcom/android/systemui/k4/K4Persist;->write(Ljava/io/File;Ljava/lang/String;Z)V
 
-    .line 138
+    .line 150
     iget p1, p0, Lcom/android/systemui/k4/K4Persist;->syncs:I
 
     add-int/2addr p1, v0
 
     iput p1, p0, Lcom/android/systemui/k4/K4Persist;->syncs:I
+    :try_end_47
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_47} :catch_48
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_47} :catch_48
 
-    .line 139
+    .line 151
     return v0
 
-    .line 125
-    :cond_4c
-    new-instance p1, Ljava/io/IOException;
-
-    const-string v1, "boot not published"
-
-    invoke-direct {p1, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw p1
-    :try_end_54
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_54} :catch_54
-    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_54} :catch_54
-
-    .line 140
-    :catch_54
+    .line 152
+    :catch_48
     move-exception p1
 
-    .line 141
+    .line 153
     iget p1, p0, Lcom/android/systemui/k4/K4Persist;->failures:I
 
     add-int/2addr p1, v0
 
     iput p1, p0, Lcom/android/systemui/k4/K4Persist;->failures:I
 
-    .line 142
+    .line 154
     const/4 p1, 0x0
 
     return p1
@@ -1505,7 +1490,7 @@
 
     monitor-enter p0
 
-    .line 106
+    .line 109
     :try_start_1
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
 
@@ -1517,7 +1502,7 @@
 
     return-void
 
-    .line 106
+    .line 109
     :catchall_8
     move-exception p1
 
@@ -1532,7 +1517,7 @@
 .method clear()V
     .registers 3
 
-    .line 166
+    .line 178
     monitor-enter p0
 
     :try_start_1
@@ -1546,7 +1531,7 @@
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_13
 
-    .line 167
+    .line 179
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->DISK:Ljava/lang/Object;
 
     monitor-enter v0
@@ -1556,10 +1541,10 @@
 
     monitor-exit v0
 
-    .line 168
+    .line 180
     return-void
 
-    .line 167
+    .line 179
     :catchall_10
     move-exception v1
 
@@ -1569,7 +1554,7 @@
 
     throw v1
 
-    .line 166
+    .line 178
     :catchall_13
     move-exception v0
 
@@ -1586,7 +1571,7 @@
 
     monitor-enter p0
 
-    .line 107
+    .line 110
     :try_start_1
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
 
@@ -1610,7 +1595,7 @@
 
     return v0
 
-    .line 107
+    .line 110
     :catchall_e
     move-exception v0
 
@@ -1625,18 +1610,18 @@
 .method flush(JZ)Z
     .registers 11
 
-    .line 111
+    .line 114
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->DISK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 113
+    .line 116
     :try_start_3
     monitor-enter p0
     :try_end_4
-    .catchall {:try_start_3 .. :try_end_4} :catchall_34
+    .catchall {:try_start_3 .. :try_end_4} :catchall_5f
 
-    .line 114
+    .line 117
     :try_start_4
     iget-object v1, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
 
@@ -1646,10 +1631,82 @@
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_2e
+    if-nez v1, :cond_10
 
-    if-nez p3, :cond_1a
+    monitor-exit p0
+    :try_end_e
+    .catchall {:try_start_4 .. :try_end_e} :catchall_5c
 
+    :try_start_e
+    monitor-exit v0
+    :try_end_f
+    .catchall {:try_start_e .. :try_end_f} :catchall_5f
+
+    return v2
+
+    .line 118
+    :cond_10
+    :try_start_10
+    iget-boolean v1, p0, Lcom/android/systemui/k4/K4Persist;->ready:Z
+
+    if-nez v1, :cond_39
+
+    .line 120
+    iget-object p1, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p1
+
+    const/high16 p2, 0x80000
+
+    sub-int/2addr p1, p2
+
+    .line 121
+    if-lez p1, :cond_36
+
+    .line 122
+    iget-object p2, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
+
+    iget-object p3, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
+
+    const-string v1, "\n"
+
+    add-int/lit8 p1, p1, -0x1
+
+    invoke-virtual {p3, v1, p1}, Ljava/lang/StringBuilder;->indexOf(Ljava/lang/String;I)I
+
+    move-result p1
+
+    add-int/lit8 p1, p1, 0x1
+
+    invoke-virtual {p2, v2, p1}, Ljava/lang/StringBuilder;->delete(II)Ljava/lang/StringBuilder;
+
+    .line 123
+    iget p1, p0, Lcom/android/systemui/k4/K4Persist;->dropped:I
+
+    add-int/lit8 p1, p1, 0x1
+
+    iput p1, p0, Lcom/android/systemui/k4/K4Persist;->dropped:I
+
+    .line 125
+    :cond_36
+    monitor-exit p0
+    :try_end_37
+    .catchall {:try_start_10 .. :try_end_37} :catchall_5c
+
+    :try_start_37
+    monitor-exit v0
+    :try_end_38
+    .catchall {:try_start_37 .. :try_end_38} :catchall_5f
+
+    return v2
+
+    .line 127
+    :cond_39
+    if-nez p3, :cond_48
+
+    :try_start_3b
     iget-wide v3, p0, Lcom/android/systemui/k4/K4Persist;->lastSync:J
 
     sub-long v3, p1, v3
@@ -1658,77 +1715,72 @@
 
     cmp-long p3, v3, v5
 
-    if-gez p3, :cond_1a
+    if-gez p3, :cond_48
 
-    goto :goto_2e
+    monitor-exit p0
+    :try_end_46
+    .catchall {:try_start_3b .. :try_end_46} :catchall_5c
 
-    .line 115
-    :cond_1a
+    :try_start_46
+    monitor-exit v0
+    :try_end_47
+    .catchall {:try_start_46 .. :try_end_47} :catchall_5f
+
+    return v2
+
+    .line 128
+    :cond_48
+    :try_start_48
     iget-object p3, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
 
     invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p3
 
-    .line 116
+    .line 129
     iget-object v1, p0, Lcom/android/systemui/k4/K4Persist;->pending:Ljava/lang/StringBuilder;
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 117
+    .line 130
     iput-wide p1, p0, Lcom/android/systemui/k4/K4Persist;->lastSync:J
 
-    .line 118
+    .line 131
     monitor-exit p0
-    :try_end_28
-    .catchall {:try_start_4 .. :try_end_28} :catchall_31
+    :try_end_56
+    .catchall {:try_start_48 .. :try_end_56} :catchall_5c
 
-    .line 119
-    :try_start_28
+    .line 132
+    :try_start_56
     invoke-direct {p0, p3}, Lcom/android/systemui/k4/K4Persist;->write(Ljava/lang/String;)Z
 
     move-result p1
 
     monitor-exit v0
-    :try_end_2d
-    .catchall {:try_start_28 .. :try_end_2d} :catchall_34
+    :try_end_5b
+    .catchall {:try_start_56 .. :try_end_5b} :catchall_5f
 
     return p1
 
-    .line 114
-    :cond_2e
-    :goto_2e
-    :try_start_2e
-    monitor-exit p0
-    :try_end_2f
-    .catchall {:try_start_2e .. :try_end_2f} :catchall_31
-
-    :try_start_2f
-    monitor-exit v0
-    :try_end_30
-    .catchall {:try_start_2f .. :try_end_30} :catchall_34
-
-    return v2
-
-    .line 118
-    :catchall_31
+    .line 131
+    :catchall_5c
     move-exception p1
 
-    :try_start_32
+    :try_start_5d
     monitor-exit p0
-    :try_end_33
-    .catchall {:try_start_32 .. :try_end_33} :catchall_31
+    :try_end_5e
+    .catchall {:try_start_5d .. :try_end_5e} :catchall_5c
 
-    :try_start_33
+    :try_start_5e
     throw p1
 
-    .line 120
-    :catchall_34
+    .line 133
+    :catchall_5f
     move-exception p1
 
     monitor-exit v0
-    :try_end_36
-    .catchall {:try_start_33 .. :try_end_36} :catchall_34
+    :try_end_61
+    .catchall {:try_start_5e .. :try_end_61} :catchall_5f
 
     throw p1
 .end method
@@ -1763,7 +1815,7 @@
 .method previous()Ljava/lang/String;
     .registers 4
 
-    .line 147
+    .line 159
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->DISK:Ljava/lang/Object;
 
     monitor-enter v0
@@ -1812,7 +1864,7 @@
 .method previousStart()J
     .registers 4
 
-    .line 151
+    .line 163
     iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->DISK:Ljava/lang/Object;
 
     monitor-enter v0
@@ -1850,6 +1902,31 @@
     monitor-exit v0
     :try_end_1a
     .catchall {:try_start_3 .. :try_end_1a} :catchall_18
+
+    throw v1
+.end method
+
+.method ready()Z
+    .registers 3
+
+    .line 107
+    iget-object v0, p0, Lcom/android/systemui/k4/K4Persist;->DISK:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_3
+    iget-boolean v1, p0, Lcom/android/systemui/k4/K4Persist;->ready:Z
+
+    monitor-exit v0
+
+    return v1
+
+    :catchall_7
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_9
+    .catchall {:try_start_3 .. :try_end_9} :catchall_7
 
     throw v1
 .end method

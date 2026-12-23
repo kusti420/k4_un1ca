@@ -1,7 +1,8 @@
 #!/system/bin/sh
 # GPU driver selector: drivers the user brings (target/a52sxq/patches/adreno_driver, see module.prop).
 #
-#   gpudrv boot <stock version>      (init, gpudrv.rc, post-fs-data, domain gpudrv, blocking)
+#   gpudrv boot <stock version> [<property>=<value> ...]
+#                                    (init, gpudrv.rc, post-fs-data, domain gpudrv, blocking)
 #   gpudrv settle <seconds>          (init, on boot_completed with trial=testing; promotes the trial to ok
 #                                            only after the device has run <seconds> with no system_server restart)
 #   gpudrv guard                     (KernelSU only, in KernelSU's domain u:r:ksu, before any metamodule
@@ -51,7 +52,10 @@
 # the next boot means that boot never settled (a bootloop, or a crash/reboot inside the window), so the stock driver
 # is used, persist.sys.gpudrv.failed records the driver and the trial is set to "failed" (done here first, so a new
 # module found on the same boot cannot overwrite the record; the rc does the same if this script never ran).
-# Exception: one confirmed user restart may retry the same driver with a fresh full window.
+# Exception: one orderly end the user asked for (restart, power off, recovery for a ROM update) while the framework
+# was healthy says nothing about the driver: it is tried once more with a fresh full window.
+# Only the user (Settings), a new module or files that differ from the stored ones start a trial. The same files again
+# (a staged copy left behind, a module reinstalled or restored with other times) keep the result they have.
 # A selected user driver that is missing, damaged or cannot be mounted falls back to the stock driver
 # (sys.gpudrv.missing, Settings shows a banner). A module that went away falls back to the previous choice.
 # No selection (persist.sys.gpudrv.driver unset: a new install, a Format Data): the ROM's default (ro.gpudrv.default,
@@ -106,6 +110,44 @@ MAX_NEW=4
 VK13="$VND/gpudrv/vulkan.version-1_3.xml"
 VKXML="$VND/etc/permissions/android.hardware.vulkan.version-1_1.xml"
 
+# "boot" blocks init, and every external command costs a fork and exec there. gpudrv.rc therefore hands over the
+# properties boot reads as <property>=<value> arguments, expanded by init when it runs the exec (UNSET stands for unset
+# or empty: init refuses an empty default and would not run the command). Only the names in cache_args are taken; a
+# property not handed over is read with getprop. A write (sp) drops the value. spc/spn compare with it; a read-back
+# that confirms a write, and everything settle waits on, uses gp.
+UNSET=__unset__
+NL='
+'
+# print an argument unchanged (mksh has no builtin printf, and its echo interprets backslashes)
+if [ -n "${KSH_VERSION:-}" ]; then
+    out() { print -r -- "$1"; }
+else
+    out() { printf '%s\n' "$1"; }
+fi
+
+cache_args() {
+    for _a in "$@"; do
+        case "$_a" in
+            ro.boot.a52sxq.rootfree=* | ro.gpudrv.default=* | ro.gpudrv.drivers=* | persist.sys.safemode=* | \
+            sys.gpudrv.scan=* | sys.gpudrv.why=* | persist.sys.gpudrv.driver=* | persist.sys.gpudrv.trial=* | \
+            persist.sys.gpudrv.clean_restart=* | persist.sys.gpudrv.failed=* | persist.sys.gpudrv.prev=* | \
+            persist.sys.gpudrv.reset=* | persist.sys.gpudrv.deferred=* | persist.sys.gpudrv.vendor_seen=*)
+                _k=${_a%%=*}
+                _k=${_k//./_}
+                _v=${_a#*=}
+                [ "$_v" != "$UNSET" ] || _v=""
+                eval "PV_$_k=\$_v PH_$_k=1" ;;
+        esac
+    done
+}
+
+# gpc <property>: PV = its value, from the arguments if it is there (no fork), else from getprop
+gpc() {
+    _k=${1//./_}
+    eval "_h=\${PH_$_k:-}"
+    if [ -n "$_h" ]; then eval "PV=\$PV_$_k"; else PV="$(gp "$1")"; fi
+}
+
 log() {
     echo "gpudrv: $*" 2> /dev/null > "${GPUDRV_KMSG:-/dev/kmsg}"
     echo "$*" >> "$LOGF" 2> /dev/null
@@ -120,6 +162,8 @@ gp() {
 }
 
 sp() {
+    _k=${1//./_}
+    unset "PH_$_k"
     if [ -n "$GPUDRV_PROPFILE" ]; then
         echo "$1=$2" >> "$GPUDRV_PROPFILE"
     else
@@ -129,7 +173,8 @@ sp() {
 
 # set a property only when it changes (persist.* are written to /data on every set)
 spc() {
-    [ "$(gp "$1")" = "$2" ] || sp "$1" "$2"
+    gpc "$1"
+    [ "$PV" = "$2" ] || sp "$1" "$2"
 }
 
 # spc for a value where "" means nothing: stored as "none" (an empty value may not replace a stored persist.*), and
@@ -138,17 +183,28 @@ spn() {
     if [ -n "$2" ]; then
         spc "$1" "$2"
     else
-        case "$(gp "$1")" in "" | none) ;; *) sp "$1" none ;; esac
+        gpc "$1"
+        case "$PV" in "" | none) ;; *) sp "$1" none ;; esac
     fi
 }
 
+# VER = the first version string in <file> (grep -m 1 may print several matches of one line)
+ver_read() {
+    VER=$(grep -a -o -m 1 -E 'V@[0-9]{3,4}\.[0-9]+(\.[0-9]+)?' "$1" 2> /dev/null)
+    VER=${VER%%"$NL"*}
+}
 ver_of() {
-    grep -a -o -m 1 -E 'V@[0-9]{3,4}\.[0-9]+(\.[0-9]+)?' "$1" 2> /dev/null | head -n 1
+    ver_read "$1"
+    out "$VER"
 }
 
 # V@0849.0 -> 849
 major_of() {
-    echo "$1" | sed -n 's/^V@0*\([0-9][0-9]*\)\..*/\1/p'
+    _m=""
+    case "$1" in V@*.*) _m=${1#V@}; _m=${_m%%.*} ;; esac
+    case "$_m" in *[!0-9]*) _m="" ;; esac
+    while [ "${#_m}" -gt 1 ] && [ "${_m#0}" != "$_m" ]; do _m=${_m#0}; done
+    out "$_m"
 }
 
 # Require a complete ELF64 header, little endian, current identification
@@ -245,10 +301,11 @@ files_of() {
     [ -f "$1/firmware/a660_sqe.fw" ] && [ ! -L "$1/firmware/a660_sqe.fw" ] && echo "firmware/a660_sqe.fw"
 }
 
+# "<name> <size> <mtime>" of every file of the set, one stat for all of them, hashed
 sig_of() {
-    for f in $(files_of "$1"); do
-        stat -c "$f %s %Y" "$1/$f" 2> /dev/null
-    done | sha1sum | cut -c 1-40
+    _list=$(files_of "$1")
+    _s=$({ [ -z "$_list" ] || { cd "$1" && stat -c '%n %s %Y' $_list; }; } 2> /dev/null | sha1sum)
+    out "${_s%% *}"
 }
 
 # Match install_set's placement of libraries absent from stock vendor.
@@ -283,13 +340,24 @@ source_stamp() (
     done
     [ "$#" -gt 0 ] || exit 1
     rows=$(stat -c '%i %z' "$@") || exit 1
-    printf '%s\n' "$rows" | sha1sum | cut -c 1-40
+    sum=$(out "$rows" | sha1sum)
+    out "${sum%% *}"
 )
+
+# file_is <file> <value>: the file holds exactly this line (trailing empty lines aside, as $(cat) reads it)
+file_is() {
+    {
+        IFS= read -r _line || [ -n "$_line" ] || return 1
+        [ "$_line" = "$2" ] || return 1
+        while IFS= read -r _line || [ -n "$_line" ]; do
+            [ -z "$_line" ] || return 1
+        done
+    } 2> /dev/null < "$1"
+}
 
 # A legacy slot or a metadata-only change needs a one-time comparison.
 same_source() (
-    if [ -n "$3" ] && [ -f "$2/source_stamp" ] &&
-       [ "$(cat "$2/source_stamp")" = "$3" ]; then return 0; fi
+    if [ -n "$3" ] && [ -f "$2/source_stamp" ] && file_is "$2/source_stamp" "$3"; then return 0; fi
     supplied=""
     for file in $(files_of "$1"); do
         stored_target "$file"
@@ -314,6 +382,22 @@ same_source() (
     if [ -n "$3" ]; then printf '%s\n' "$3" > "$2/source_stamp" || :; fi
     return 0
 )
+
+# holds_set <slot> <root>: the slot already holds exactly this driver, complete and undamaged. A subshell: slot_ok and
+# same_source use the callers' variable names.
+holds_set() (
+    slot_ok "$1" && same_source "$2" "$STORE/$1" ""
+)
+
+# renew_sig <slot> <sig>: the module's files are the stored ones with other times. If this fails, the next boot compares
+# them again.
+renew_sig() {
+    sed "s/^sig=.*/sig=$2/" "$STORE/$1/info" > "$STORE/$1/info.new" && chmod 644 "$STORE/$1/info.new" &&
+        file_has_sig "$STORE/$1/info.new" "$2" && mv -f "$STORE/$1/info.new" "$STORE/$1/info" && return 0
+    rm -f "$STORE/$1/info.new"
+    log "$1: cannot record the module's new file times"
+}
+file_has_sig() { [ "$(info_get "$1" sig)" = "$2" ]; }
 
 # any .so directly in lib64/ or lib64/egl/, or any file in lib64/hw/, whose name is not on the allowlist (handles
 # whitespace / odd names: they are not on the allowlist, so they are reported here instead of breaking a loop)
@@ -364,7 +448,11 @@ check_set() {
 }
 
 info_get() {
-    sed -n "s/^$2=//p" "$1" 2> /dev/null | head -n 1
+    [ -f "$1" ] || return 0
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        case "$_line" in "$2="*) out "${_line#*=}"; break ;; esac
+    done 2> /dev/null < "$1"
+    return 0
 }
 
 # a display name without control characters, at most 48 bytes
@@ -384,13 +472,14 @@ store_kb() {
 # Run from inside the slot so creation and boot check the same paths.
 slot_inventory() {
     paths=$(find egl lib64 firmware -type f) || return 1
-    paths=$(printf '%s\n' "$paths" | LC_ALL=C sort) || return 1
+    paths=$(out "$paths" | LC_ALL=C sort) || return 1
     [ -n "$paths" ] || return 1
-    printf '%s\n' "$paths" | while IFS= read -r f; do
-        size=$(stat -c %s "$f") || exit 1
-        case "$size" in ''|*[!0-9]*) exit 1 ;; esac
-        printf 'f %s %s\n' "$f" "$size"
-    done
+    # one stat for all files; it fails if any of them cannot be read
+    (
+        set -f
+        IFS="$NL"
+        stat -c 'f %n %s' $paths
+    )
 }
 
 # install_set <slot> <root> <source> <name> <sig>: copies the allowlisted files into the store in the layout the
@@ -604,7 +693,8 @@ mount_set() {
 }
 
 is_builtin() {
-    has_word "$(gp ro.gpudrv.drivers)" "$1"
+    gpc ro.gpudrv.drivers
+    has_word "$PV" "$1"
 }
 
 valid_choice() {
@@ -618,9 +708,13 @@ valid_choice() {
 
 # a stable, collision-free slot name for a module id: sanitized id + "_" + a short hash of the full id
 slot_name() {
-    h="$(printf '%s' "$1" | sha1sum | cut -c 1-8)"
-    b="$(printf '%s' "$1" | tr -c 'A-Za-z0-9._+-' '_' | cut -c 1-30)"
-    echo "${b}_${h}"
+    h="$(printf '%s' "$1" | sha1sum)"
+    if name_ok "$1"; then
+        b=${1:0:30}
+    else
+        b="$(printf '%s' "$1" | tr -c 'A-Za-z0-9._+-' '_' | cut -c 1-30)"
+    fi
+    echo "${b}_${h:0:8}"
 }
 
 # module_driver <module dir>: does the module carry an Adreno driver set? src = its vendor-like root (vendor/ or
@@ -649,6 +743,21 @@ module_driver() {
 # made just before the update) is dropped. The empty old directory is removed by init (sys.gpudrv.migrated=1,
 # gpudrv.rc): this domain may not remove entries of /data itself.
 OLD_BASE="$R/data/k""4gpu"
+
+# own_incoming <dir>: make what Settings staged there (uid system, 0700/0600) root:system 0770/0660, a directory before
+# its content. This process is root in group system without the right to override file permissions, so it could
+# neither read nor delete it otherwise; Settings keeps access through the group. Links are not followed.
+own_incoming() {
+    for e in "$1"/* "$1"/.[!.]*; do
+        [ ! -L "$e" ] && [ -e "$e" ] || continue
+        if [ -d "$e" ]; then
+            chown 0:1000 "$e" && chmod 770 "$e" && own_incoming "$e"
+        elif [ -f "$e" ]; then
+            chown 0:1000 "$e" && chmod 660 "$e"
+        fi
+    done
+}
+
 # Stage in the destination directory. Android provides toybox fsync and
 # host fixtures use coreutils sync with a file operand.
 migrate_hidden() {
@@ -692,6 +801,7 @@ migrate_old_base() {
     fi
     [ -s "$OLD_BASE/boot.log" ] && [ ! -s "$LOGF" ] && cat "$OLD_BASE/boot.log" > "$LOGF" 2> /dev/null
     if [ -z "$kept" ]; then
+        own_incoming "$OLD_BASE/incoming" 2> /dev/null
         rm -rf "${OLD_BASE:?}"/* "${OLD_BASE:?}"/.[!.]* 2> /dev/null
         sp ${S}migrated 1
     fi
@@ -708,11 +818,13 @@ save_hidden() {
 
 boot() {
     # once per boot: a second run would take this run's own mounts for a root manager's
-    if [ "$(gp ${S}scan)" = 1 ]; then
+    gpc ${S}scan
+    if [ "$PV" = 1 ]; then
         log "already ran on this boot"
         return
     fi
-    mkdir -p "$STORE" "$IN" 2> /dev/null
+    [ -d "$STORE" ] && [ -d "$IN" ] || mkdir -p "$STORE" "$IN" 2> /dev/null
+    own_incoming "$IN" 2> /dev/null
     migrated_msg=""
     migrate_old_base
     [ -s "$LOGF" ] && mv -f "$LOGF" "$LOGF.prev" 2> /dev/null
@@ -720,29 +832,32 @@ boot() {
     # group system may append: settle runs as user system (gpudrv_settle service). SELinux still limits writers of
     # gpudrv_data_file to init and gpudrv (system_app may only read it), so this opens nothing to other system apps.
     chmod 660 "$LOGF" 2> /dev/null
-    why="$(gp sys.gpudrv.why)"; [ "$why" = none ] && why=
+    gpc sys.gpudrv.why; why=$PV; [ "$why" = none ] && why=
     log "start (stock $STOCK, previous boot ended: ${why:-no clean shutdown})"
     [ -n "$migrated_msg" ] && log "$migrated_msg"
 
-    sel="$(gp ${P}driver)"
-    trial="$(gp ${P}trial)"
+    gpc ${P}driver; sel=$PV
+    gpc ${P}trial; trial=$PV
     # Init records the active driver only at an explicit, healthy user restart.
     # Consume it before publishing pending or touching mounts. If this scan is
     # interrupted while trial is still testing, init's stock rollback still wins.
-    clean_restart="$(gp ${P}clean_restart)"
+    gpc ${P}clean_restart; clean_restart=$PV
     retry_driver=""
     case "$clean_restart" in
         ""|none) ;;
         *)
             if sp ${P}clean_restart none && [ "$(gp ${P}clean_restart)" = none ] &&
-               [ "$why" = reboot,userrequested ] && [ "$trial" = testing ] &&
-               [ "$clean_restart" = "$sel" ]; then
-                retry_driver="$sel"
+               [ "$trial" = testing ] && [ "$clean_restart" = "$sel" ]; then
+                # an orderly end the user asked for: restart, power off, or recovery (a ROM update)
+                case "$why" in
+                    reboot,userrequested | shutdown,userrequested | reboot,recovery | reboot,recovery-update)
+                        retry_driver="$sel" ;;
+                esac
             fi
             ;;
     esac
-    failed="$(gp ${P}failed)"
-    prev="$(gp ${P}prev)"
+    gpc ${P}failed; failed=$PV
+    gpc ${P}prev; prev=$PV
     # "none" = nothing (written by spn below and by Settings)
     [ "$failed" = none ] && failed=""
     [ "$prev" = none ] && prev=""
@@ -751,8 +866,10 @@ boot() {
     failsafe=""
     reset_requested=""
     safemode=""
-    [ "$(gp persist.sys.safemode)" = 1 ] && safemode=1
-    if [ "$(gp ${P}reset)" = 1 ]; then
+    gpc persist.sys.safemode
+    [ "$PV" = 1 ] && safemode=1
+    gpc ${P}reset
+    if [ "$PV" = 1 ]; then
         failsafe=1
         log "reset requested: back to V@0$DEF"
         [ "$sel" != "$DEF" ] && prev="$sel"
@@ -777,7 +894,7 @@ boot() {
     if [ -z "$sel" ]; then
         # no selection yet: the ROM's default with a trial boot (see the header); a "testing" left over means the
         # previous boot (on the default, with the selection lost since) never settled: the failsafe below handles it
-        def="$(gp ro.gpudrv.default)"
+        gpc ro.gpudrv.default; def=$PV
         if [ -n "$def" ] && [ "$def" != "$DEF" ] && is_builtin "$def" && [ "$trial" != failed ]; then
             sel="$def"
             if [ "$trial" != testing ]; then
@@ -792,7 +909,8 @@ boot() {
     missing=""
     rejected=""
     have_list=""
-    [ -n "$(gp ro.gpudrv.drivers)" ] && have_list=1
+    gpc ro.gpudrv.drivers
+    [ -n "$PV" ] && have_list=1
 
     # the stock driver is never on trial (nothing to fall back from): a "pending"/"testing" left on it (older Settings
     # selected it with a trial) becomes ok, so no 150 s settle runs and no gpu_failed=530 can be recorded
@@ -805,7 +923,7 @@ boot() {
     if [ "$trial" = testing ] && [ -n "$retry_driver" ] && [ -z "$safemode" ] &&
        [ -z "$failed" ] && [ "$sel" = "$retry_driver" ]; then
         trial=pending
-        log "user restart during trial of $sel: retry once"
+        log "orderly end ($why) during trial of $sel: retry once"
     fi
 
     # a boot with a newly selected driver never settled: same as the rc's early-boot failsafe
@@ -868,7 +986,11 @@ boot() {
     done
 
     # leftovers of an interrupted run or of Settings (no "ready": the copy never finished)
-    rm -rf "$STORE"/.tmp.* "$IN"/.tmp* 2> /dev/null
+    for r in "$STORE"/.tmp.* "$IN"/.tmp*; do
+        [ -e "$r" ] || [ -L "$r" ] || continue
+        rm -rf "$STORE"/.tmp.* "$IN"/.tmp* 2> /dev/null
+        break
+    done
 
     # requests from Settings
     for r in "$IN"/*.remove; do
@@ -885,7 +1007,7 @@ boot() {
             log "$s: removal deferred"
         fi
     done
-    [ "$scan_hidden" != "$HIDDEN" ] || touch "$HIDDEN" 2> /dev/null
+    [ "$scan_hidden" != "$HIDDEN" ] || [ -e "$HIDDEN" ] || touch "$HIDDEN" 2> /dev/null
     for r in "$IN"/*.hide; do
         [ "$scan_hidden" = "$HIDDEN" ] || break  # .hide still filters this scan
         [ -f "$r" ] || continue
@@ -923,6 +1045,13 @@ boot() {
         [ ! -f "$IN/$s.remove" ] || continue
         # Do not consume a queued replacement while rollback is blocked.
         [ ! -e "$STORE/.repair.$s" ] || has_word "$unverified_pairs" "$s" || continue
+        # The files of a slot are what was on trial. The same files staged again (a staged copy that could not be deleted
+        # after its import) are no new driver: nothing to publish, and the trial result stands.
+        if holds_set "$s" "$d"; then
+            log "$s: already installed with the same files"
+            rm -rf "$d" 2> /dev/null || log "$s: cannot delete the staged copy"
+            continue
+        fi
         prior_trial=$trial
         why="$(check_set "$d")"
         name="$(info_get "$d/info" name)"
@@ -942,13 +1071,14 @@ boot() {
 
     # driver modules
     vis="$VND/lib64/egl/libGLESv2_adreno.so"
-    visver="$(ver_of "$vis")"
+    ver_read "$vis"
+    visver=$VER
     ext=""
     extid=""
     modslots=""
     allmodslots=""
     inactive_slots=""
-    deferred_ids="$(gp ${P}deferred)"
+    gpc ${P}deferred; deferred_ids=$PV
     retry_ids=""
     HID_SEEN=""
     root=none
@@ -1015,6 +1145,12 @@ boot() {
                 modslots="$modslots $s"
                 continue
             fi
+        elif [ "$sel" = "$s" ] && holds_set "$s" "$src"; then
+            # Reinstalled or restored with other file times, but the very files that are selected: no new driver.
+            log "$s: module $id has the same files with other times"
+            renew_sig "$s" "$sig" 2> /dev/null
+            modslots="$modslots $s"
+            continue
         fi
         why="$(check_set "$src")"
         if [ "$why" = ok ] && [ "$newcount" -lt "$MAX_NEW" ] && space_ok "$src" && install_set "$s" "$src" module "$id" "$sig"; then
@@ -1126,7 +1262,8 @@ boot() {
     if [ -z "$ext" ] && [ -n "$visver" ] && [ "$visver" != "$STOCK" ]; then
         # a driver flashed into /vendor: it is the default entry; selected once when it first shows up
         vendor="$visver"
-        if [ "$(gp ${P}vendor_seen)" != "$visver" ]; then
+        gpc ${P}vendor_seen
+        if [ "$PV" != "$visver" ]; then
             spc ${P}vendor_seen "$visver"
             if [ "$sel" != "$DEF" ]; then
                 prev="$sel"
@@ -1267,7 +1404,8 @@ boot() {
     sp ${S}root "$root"
     sp ${S}vendor "$vendor"
     sp ${S}missing "$missing"
-    sp ${S}rejected "$(printf '%s' "$rejected" | cut -c 1-91)"
+    [ -z "$rejected" ] || rejected="$(printf '%s' "$rejected" | cut -c 1-91)"
+    sp ${S}rejected "$rejected"
     # Volatile permission, absent on a retry, an incomplete scan or a rollback.
     if [ "$trial" = pending ] && [ -z "$retry_driver" ] && [ -z "$failsafe" ] &&
        [ -z "$safemode" ] && [ -z "$ext" ]; then
@@ -1458,7 +1596,9 @@ settle() {
 
 # The non-KSU boot image requests the vendor graphics stack and no module setup.
 # Leave selections, cached drivers, queued changes and module files for a rooted boot.
-[ "$(gp ro.boot.a52sxq.rootfree)" = 1 ] && exit 0
+[ "$1" != boot ] || cache_args "$@"
+gpc ro.boot.a52sxq.rootfree
+[ "$PV" = 1 ] && exit 0
 
 case "$1" in
     boot) boot ;;

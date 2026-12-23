@@ -1,6 +1,6 @@
 """Host smoke test for the exact Java export collector. Run under fair-run 1 1."""
 from pathlib import Path
-from subprocess import run
+from limits import run
 from tempfile import TemporaryDirectory
 
 STUBS = {
@@ -122,6 +122,10 @@ import android.content.Context;
 import java.io.File;
 import java.nio.file.*;
 public class Snapshot {
+    static void dumpsys(String body)throws Exception{
+        file("system/bin/dumpsys","#!/bin/sh\n"+body+"\n");
+        assert new File("system/bin/dumpsys").setExecutable(true);
+    }
     static void file(String path,String content)throws Exception{
         Path p=Path.of(path);
         Files.createDirectories(p.getParent());
@@ -147,11 +151,6 @@ public class Snapshot {
         file("data/ota_package/kernel-switch.state","selected=6.12-susfs\nkeepResult=kept\nkeepRom=9.3.225\nother="+planted);
         file("sys/power/suspend_stats/success","503\n");
         file("sys/power/suspend_stats/fail","1\n"+planted);
-        file("sys/class/wakeup/wakeup0/name","wlan_"+planted);
-        file("sys/class/wakeup/wakeup0/active_time_ms","56");
-        file("sys/class/wakeup/wakeup1/name","usb_"+planted);
-        file("sys/class/wakeup/wakeup1/active_time_ms","0");
-        file("sys/class/wakeup/wakeup2/name",planted);
         String t="2024-01-01T00:00:00Z";
         check(K4State.summary(c,root),
             "settings_first_install_utc="+t,"settings_update_utc=unavailable",
@@ -159,7 +158,6 @@ public class Snapshot {
             "rom_release=9.3.226-degoogled","thermal_status=3","battery_percent=70",
             "battery_deci_c=331","battery_status=2","battery_plugged_mask=unavailable",
             "elapsed_seconds=100","asleep_seconds=44","suspend_success=503","suspend_fail=unavailable",
-            "wakeup_sources=partial:2","active_wakeup_categories=wifi",
             "goodlock_service_visibility=partial","goodlock_quickstar=active_service",
             "goodlock_lockstar=installed_activity_unknown","goodlock_goodlock=installed_activity_unknown",
             "goodlock_navstar=not_visible","systemui_exits=crash@"+t+",native@"+t+",low_memory@unavailable",
@@ -193,8 +191,64 @@ public class Snapshot {
             "suspend_success=unavailable","kernel_selected=unavailable","kernel_keep=unavailable","battery_percent=unavailable",
             "thermal_status=unavailable","goodlock_service_visibility=unavailable",
             "goodlock_quickstar=unavailable","settings_exits=unavailable","systemui_exits=unavailable");
-        check(K4State.summary(c,new File("missing")),"suspend_success=unavailable",
-            "wakeup_sources=unavailable","active_wakeup_categories=unavailable");
+        check(K4State.summary(c,new File("missing")),"suspend_success=unavailable");
+        assert !K4State.summary(c,root).contains("wakeup_sources") : "Settings may not read that directory";
+        String stats="Statistics since last charge:\n"
+            +"  Time on battery screen off: 7h 3m 45s 611ms (96,1%) realtime, 2h 7m 16s 634ms (28,9%) uptime\n"
+            +"  All kernel wake locks:\n"
+            +"  Kernel Wake lock IPA_WS: 500ms (7 times) realtime\n"
+            +"  Kernel Wake lock com.planted.secretapp: 1d 2h 3m 4s 5ms (3 times) realtime\n"
+            +"  Kernel Wake lock wl_com.planted: 2h 0m 0s 1ms (2 times) max=5 actual=9 realtime\n"
+            +"  Kernel Wake lock *job*/com.planted/x: 3m 0s 7ms (2 times) realtime\n"
+            +"  Kernel Wake lock 17a10040.qcom,wcn6750: 2s 0ms (1 times) realtime\n"
+            +"  Kernel Wake lock rmnet_ipa%d: 400ms (4 times) realtime\n"
+            +"  Kernel Wake lock sixth: 1ms (1 times) realtime\n"
+            +"\n"
+            +"  All partial wake locks:\n"
+            +"  Wake lock u0a1 com.planted.app: 9d 0h 0m 0s 0ms (999 times) max=1 realtime\n"
+            +"  Wake lock u0a1 tag\n"
+            +"  Kernel Wake lock injected: 9d 0h 0m 0s 0ms (999 times) realtime\n"
+            +"\n"
+            +"  All wakeup reasons:\n"
+            +"  Wakeup reason 282 stm_ts: 10ms (1 times) realtime\n"
+            +"  Wakeup reason Abort: Pending Wakeup Sources: IPA_WS: 28s 12ms (45 times) realtime\n"
+            +"  Wakeup reason PRIVATE@example.com: 5ms (9 times) realtime\n"
+            +"  Wakeup reason 115 pmic_pwrkey: 5ms (3 times) realtime\n"
+            +"\n"
+            +"  u0a123:\n"
+            +"    Wake lock com.planted.app: 5s 1ms (3 times) realtime\n";
+        file("d/stats",stats);
+        // The real tool prints more than 8 MB of history first when asked for "-c".
+        dumpsys("case \"$*\" in '-t 3 batterystats --charged') cat d/stats;; "
+            +"'-t 3 batterystats -c') head -c 9000000 /dev/zero | tr '\\0' h; echo; cat d/stats;; *) exit 2;; esac");
+        file("sys/power/suspend_stats/last_failed_dev","17a10040.qcom,wcn6750\n");
+        file("sys/power/suspend_stats/last_failed_step","suspend_late\n");
+        check(K4State.summary(c,root),"batterystats=ok","batterystats_scope=unplugged_time_only",
+            "screen_off_realtime_seconds=25425","screen_off_uptime_seconds=7636",
+            "kernel_wakelocks=other_kernel_lock:93784005:3+other_kernel_lock:7200001:2+other_kernel_lock:180007:2+17a10040.qcom_wcn6750:2000:1+IPA_WS:500:7",
+            "wakeup_reasons=Abort__Pending_Wakeup_Sources__IPA_WS:28012:45+other_wakeup_reason:5:9+115_pmic_pwrkey:5:3",
+            "suspend_last_failed_dev=17a10040.qcom,wcn6750","suspend_last_failed_step=suspend_late");
+        assert !K4State.summary(c,root).contains("planted") && !K4State.summary(c,root).contains("injected");
+        // Stops at the end of the last wanted block, however long the rest is.
+        dumpsys("cat d/stats; exec sleep 30");
+        check(K4State.summary(c,root),"batterystats=ok");
+        for(String bad:new String[]{planted,"com.planted.secretapp","aa:bb:cc:dd:ee:ff",""}){
+            file("sys/power/suspend_stats/last_failed_dev",bad);
+            file("sys/power/suspend_stats/last_failed_step",bad);
+            check(K4State.summary(c,root),"suspend_last_failed_dev=unknown","suspend_last_failed_step=unknown");
+        }
+        for(String broken:new String[]{"head -n 6 d/stats; exit 1","head -n 6 d/stats; echo '*** SERVICE DUMP TIMEOUT ***'",
+                "echo denied","exec sleep 30","head -n 6 d/stats; exec sleep 30",
+                "head -c 9000000 /dev/zero; cat d/stats","head -n 21 d/stats; echo; echo '*** SERVICE DUMP TIMEOUT ***'"}){
+            dumpsys(broken);
+            long begin=System.nanoTime();
+            String report=K4State.summary(c,root);
+            assert System.nanoTime()-begin<8000000000L : broken;
+            check(report,"batterystats=unavailable");
+            assert !report.contains("screen_off_") && !report.contains("kernel_wakelocks") : broken;
+        }
+        check(K4State.summary(c,new File("missing")),"batterystats=unavailable",
+            "suspend_last_failed_dev=unavailable","suspend_last_failed_step=unavailable");
         System.out.println("PASS state collector: planted secrets, permission denial, bounds, live services, exits, sleep");
     }
 }
@@ -211,6 +265,8 @@ def test_state():
             package, name = fqcn.rsplit('.', 1)
             (root / f'{name}.java').write_text(f'package {package}; public class {name} {{ {body} }}')
         (root / 'Snapshot.java').write_text(f'package {PACKAGE};\n{HARNESS}')
+        # Wi-Fi state has its own test (test_wifi_export.py).
+        (root / 'K4Wifi.java').write_text(f'package {PACKAGE}; final class K4Wifi {{ static void summary(android.content.Context c, StringBuilder out) {{}} }}')
         run(['javac', '-J-XX:ActiveProcessorCount=1', '--release', '11', '-d', temp,
              source, *source.parent.glob('K4Exits.java'), *root.glob('*.java')], cwd=root, check=True)
         run(['java', '-XX:ActiveProcessorCount=1', '-ea', '-cp', temp, PACKAGE+'.Snapshot'],

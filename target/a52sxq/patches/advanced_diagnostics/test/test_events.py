@@ -1,9 +1,21 @@
 """Host lifecycle tests for the real recorder coordinator. No Android IPC or device."""
+import limits
 import subprocess
 import tempfile
 from pathlib import Path
 
 STUBS = {
+    'com.android.systemui.k4.K4RadioCall': '''class K4RadioCall {
+        static int reads;
+        static K4Moments create(android.content.Context c,java.util.function.BiConsumer<String,String> record){
+            return new K4Moments(since->{reads++; return "status=ok\\nlast=1\\n";}, new K4Moments.Host(){
+                public boolean airplane(){return false;} public long now(){return 0;}
+                public boolean dataOn(){return true;} public int dataSub(){return 1;}
+                public void record(String k,String v){record.accept(k,v);}
+                public void worker(Runnable t){t.run();} public void main(Runnable t){t.run();}
+            });
+        }
+    }''',
     'android.content.Context': '''public class Context {
         public static final int MODE_PRIVATE=0;
         public Object getContentResolver(){return null;}
@@ -66,10 +78,12 @@ import android.content.Context;
 class K4Catalog {static boolean LAB=Boolean.getBoolean("lab"); static boolean OWNER=Boolean.getBoolean("owner");}
 class K4Rules {
     static int created;
+    static int icons;
     K4Rules(){created++;}
     long due=Long.MAX_VALUE;
     String accept(long t,String k,String v,String owner){
         if(k.equals("wifi")) due=t+20;
+        if(k.equals("status_icons")) icons++;
         if(k.equals("off_watch"))return "0\tsim_loss\twarn\tunknown\n0\twifi_loss\twarn\tunknown\n";
         if(t>=due){
             due=Long.MAX_VALUE;
@@ -80,11 +94,12 @@ class K4Rules {
     long deadline(){return due;}
 }
 class K4Network {
-    interface Sink {void event(String k,String v);}
+    interface Sink {void event(String k,String v); default void moment(String k,String v){}}
     static Sink live;
     static int count;
     K4Network(Context c,Sink s){live=s;}
     boolean drainWake(){return true;}
+    static void atExport(Bundle result){}
     void start(){count++; live.event("screen","on");}
     void stop(){count--;}
 }
@@ -159,14 +174,52 @@ class Check {
             Handler.alarm.run(); Handler.alarm=null;
             assert K4Events.command("snapshot").get("rules").equals("20\twifi_loss\twarn\tunknown\n");
         } else assert !K4Events.command("snapshot").containsKey("rules") && K4Rules.created==0;
+        // An unchanged status_icons says nothing: the history keeps changes only, also across
+        // a dark interval. The rules engine still gets every observation. Other repeats stay.
+        String kept=events();
+        int seen=K4Rules.icons;
+        for(boolean bad:new boolean[]{true,true,false,false,false,true}) K4Events.geometry(bad);
+        for(String key:new String[]{"owner_foreground","camera","camera_other"}) {
+            String value=key.equals("owner_foreground")?"on":"unknown";
+            old.event(key,value); old.event(key,value);
+        }
+        old.event("screen","off"); old.event("screen","on");
+        K4Events.geometry(true);
+        old.event("owner_foreground","on"); old.event("camera","unknown"); old.event("camera","active");
+        // Each wake, and each wake's display recheck, is evidence of its own.
+        for(int i=0;i<2;i++){ old.event("wake","interactive"); old.event("display","on"); }
+        String added=events().substring(kept.length()).replaceAll("(?m)^[0-9]+\\t|\\tunknown$","").replace('\t','=').replace('\n',';');
+        assert added.equals("status_icons=ok;status_icons=bad;"
+            +"owner_foreground=on;owner_foreground=on;camera=unknown;camera=unknown;camera_other=unknown;camera_other=unknown;"
+            +"screen=off;screen=on;owner_foreground=on;camera=unknown;camera=active;"
+            +"wake=interactive;display=on;wake=interactive;display=on;") : added;
+        if(K4Catalog.LAB) assert K4Rules.icons-seen==7 : K4Rules.icons-seen;
         for(int i=0;i<5000;i++)old.event("off_watch","7");
         String history=events();
         Bundle report=K4Events.command("snapshot");
-        assert Integer.parseInt(report.get("events_lost"))+history.lines().count()==5006;
+        assert Integer.parseInt(report.get("events_lost"))+history.lines().count()==5006+17;   // 17: the changes-only block above
         if(K4Catalog.LAB) assert Integer.parseInt(report.get("rules_lost"))+report.get("rules").lines().count()==10001;
         assert history.length()<=32768 && history.length()>32000 && history.endsWith("\n");
         assert history.matches("([0-9]+\toff_watch\t7\tunknown\n)++");
+        // A SIM lost while the screen is off is recorded and the radio log asked for, once.
+        old.event("screen","off");
+        old.moment("sim0","present"); old.moment("sim0","absent");
+        assert events().contains("\tmo_sim0\tabsent\t") && events().contains("\tlog_read\tok\t") : events();
+        assert K4RadioCall.reads==1;
+        // Counted losses are written at both screen changes, before the screen line.
+        old.moment("svc0","in");
+        for(int i=0;i<10;i++){old.moment("svc0","out");old.moment("svc0","in");}
+        old.event("screen","on");
+        assert events().contains("\tmo_more_svc0\tcount_6\t") : events();
+        for(int i=0;i<3;i++){old.moment("svc0","out");old.moment("svc0","in");}
+        old.event("screen","off");
+        assert events().contains("\tmo_more_svc0\tcount_3\t") : events();
+        assert events().indexOf("mo_more_svc0\tcount_3") < events().lastIndexOf("\tscreen\toff\t") : events();
+        K4RadioCall.reads=1;
         K4Events.command("stop");
+        old.moment("sim0","present"); old.moment("sim0","absent");
+        assert K4RadioCall.reads==1 : "read after stop";
+        history=events();
         old.event("wifi","off");
         running(false);
         assert !c.prefs.opt && events().equals(history);
@@ -252,11 +305,11 @@ class Previous {
             path=Path(work)/(cls+'.java')
             path.write_text(f'package {package};\n{body}')
             paths.append(path)
-        subprocess.run(['javac','--release','11','-d',work,*paths,source,source.with_name('K4Baseline.java'),source.with_name('K4Persist.java')],check=True)
+        limits.run(['javac','--release','11','-sourcepath',Path(__file__).resolve().parents[1]/'src/shared','-implicit:none','-d',work,*paths,source,source.with_name('K4Baseline.java'),source.with_name('K4Persist.java'),source.with_name('K4Moments.java')],check=True)
         for mode in ('off','on'):
-            subprocess.run(['java','-ea','-Dk4dir='+tempfile.mkdtemp(dir=work),'-cp',work,'com.android.systemui.k4.Previous',mode],check=True)
+            limits.run(['java','-ea','-Dk4dir='+tempfile.mkdtemp(dir=work),'-cp',work,'com.android.systemui.k4.Previous',mode],check=True)
         for lab,args in [('false',[]),('false',['true']),('true',[]),('true',['false'])]:
-            subprocess.run(['java','-ea','-Dlab='+lab,'-Dk4dir='+tempfile.mkdtemp(dir=work),'-cp',work,'com.android.systemui.k4.Check',*args],check=True)
+            limits.run(['java','-ea','-Dlab='+lab,'-Dk4dir='+tempfile.mkdtemp(dir=work),'-cp',work,'com.android.systemui.k4.Check',*args],check=True)
 
 
 if __name__=='__main__':

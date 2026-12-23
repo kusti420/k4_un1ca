@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">الشبكة: %1$s فقط، على شبكتك المنزلية. يجب أن تشير الروابط المُرجعة إلى العنوان نفسه.</string>
+    <string name="zzzzzzz_why_net">الشبكة: %1$s فقط، على الإنترنت. يجب أن تشير الروابط المُرجعة إلى العنوان نفسه.</string>
+    <string name="zzzzzzz_why_bursts">Wi-Fi في Abyss أثناء التشغيل: اتصال قصير من حين لآخر (من 15 ثانية إلى بضع دقائق)، وليس طوال الوقت.</string>
+    <string name="zzzzzzz_why_continuous">Wi-Fi في Abyss طوال التشغيل: يُبقي البث المباشر Wi-Fi مشغّلاً، لذا يستهلك البطارية أكثر من الموسيقى المحفوظة على الهاتف.</string>
+    <string name="zzzzzzz_why_media">يشغّل الصوت عبر سماعات الرأس.</string>
+    <string name="zzzzzzz_why_loads">Wi-Fi في Abyss للحظة عند فتح إحدى قوائمها.</string>
+    <string name="zzzzzzz_why_captures">يحفظ الأغنية التي تسمعها عند الضغط على خفض الصوت والتشغيل معًا (في «الأغاني المحفوظة»).</string>
+    <string name="zzzzzzz_why_pure">لا تشغّل أي شفرة خاصة بها: يتولى Abyss عرض شاشاتها وتشغيل صوتها. ولا يمكنها قراءة ملفاتك أو الوحدات الأخرى أو مفاتيحك.</string>
+    <string name="zzzzzzz_why_needed">‏%1$s مطلوب</string>
+    <string name="zzzzzzz_why_text">يجب أن يكون %1$s نصًا</string>
+    <string name="zzzzzzz_why_length">%1$s: من %2$s إلى %3$s حرفًا</string>
+    <string name="zzzzzzz_why_look">%1$s غير صحيح</string>
+    <string name="zzzzzzz_why_number">يجب أن يكون %1$s رقمًا</string>
+    <string name="zzzzzzz_why_whole">يجب أن يكون %1$s عددًا صحيحًا</string>
+    <string name="zzzzzzz_why_range">%1$s: من %2$s إلى %3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s: من %2$s إلى %3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">يجب أن يكون %1$s في وضع التشغيل أو الإيقاف</string>
+    <string name="zzzzzzz_why_choice">%1$s: ليس من الخيارات المتاحة</string>
+    <string name="zzzzzzz_why_choice_list">يجب أن يكون %1$s قائمة خيارات</string>
+    <string name="zzzzzzz_why_pick_min">%1$s: اختر %2$s على الأقل</string>
+    <string name="zzzzzzz_why_pick_max">%1$s: اختر %2$s على الأكثر</string>
+</resources>

@@ -270,6 +270,9 @@ KSEL_KEEP_EDIFY()
     done
     echo "# Kernel selector (target/a52sxq/patches/kernel_selector): the kernel selected in Settings survives the update."
     # Do not execute remnants of an earlier recovery session on extraction failure.
+    # the module checker and the netd object it compares with; without them keep-kernel.sh trusts its list only
+    echo 'package_extract_file("kernels/a52_bpfcheck", "/tmp/k4-bpfcheck");'
+    echo 'package_extract_file("kernels/a52_netd.o", "/tmp/k4-netd.o");'
     echo 'if package_extract_file("kernels/keep-kernel.sh", "/tmp/k4-keep-kernel.sh") &&'
     echo "   package_extract_file(\"kernels/kernels.conf\", $c) &&"
     echo "   package_extract_file(\"kernels/keep-kernel.prop\", $pr) &&"

@@ -24,7 +24,6 @@ PER_USER = {
     'extended/ui/ForceMaxRefreshRatePreferenceController': {'Settings$System.putFloat'},
     # patch modules: an overlay of the caller's own user (OverlayManager, myUserHandle) ...
     'display/controller/PureBlackPreferenceController': {'OverlayManager.setEnabled'},
-    'extended/ui/OneUi6VolumeController': {'OverlayManager.setEnabled'},
     # ... the caller's own Secure/System quick panel options (its one device property row is refused to others)
     'extended/ui/ShoalQsOptionController': {'Settings$Secure.putString', 'Settings$System.putString'},
     # ... and the caller's own Settings.System
@@ -44,6 +43,9 @@ SHOWN_TO_ALL = {
     'extended/system/SystemSettingsPreferenceController',
     'display/controller/PureBlackPreferenceController', 'extended/ui/ShoalQsOptionController',
 }
+
+# Overlay switches that hand their write to a thread they start on themselves: the owner's write is in run()
+OWN_THREAD = {'display/controller/PureBlackPreferenceController', 'extended/ui/OneUi6VolumeController'}
 
 SINKS = [(re.compile(c), re.compile(m)) for c, m in [
     (r'android/os/(Sem)?SystemProperties', r'set'),
@@ -316,8 +318,7 @@ for name in sorted(screens):
         got = owner.method(name, 'getAvailabilityStatus()I').returns
         if DISABLED_FOR_USER in got:
             errors.append(f'{short(name)}: the owner can be refused ({got})')
-    # an overlay switch hands its write to a thread it starts on itself: there the write is in run()
-    own_thread = 'OverlayManager.setEnabled' in PER_USER.get(short(name), ()) and 'run()V' in methods
+    own_thread = short(name) in OWN_THREAD and 'run()V' in methods
     if 'setChecked(Z)Z' in methods and not (owner.method(name, 'setChecked(Z)Z').writes
                                             or own_thread and owner.method(name, 'run()V').writes):
         errors.append(f'{short(name)}: the owner\'s switch writes nothing')

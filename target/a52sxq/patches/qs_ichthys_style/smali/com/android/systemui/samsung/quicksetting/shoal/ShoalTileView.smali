@@ -26,6 +26,12 @@
 
 .field private static final LONG_SETTINGS:I = 0x2
 
+.field static final NARROW:F = 150.0f
+
+.field static final NARROW_PAD:F = 10.0f
+
+.field static final NARROW_TARGET:F = 22.0f
+
 .field static final SHAPE_CIRCLE:I = 0x1
 
 .field static final SHAPE_JUNCTION:I = 0x2
@@ -76,6 +82,8 @@
 
 .field private final fromColors:[I
 
+.field private final heightFit:F
+
 .field private icon:Landroid/graphics/drawable/Drawable;
 
 .field private iconKey:Ljava/lang/Object;
@@ -86,11 +94,11 @@
 
 .field private label:Ljava/lang/CharSequence;
 
-.field private final labelCentre:F
+.field private labelCentre:F
 
 .field private labelFit:Ljava/lang/CharSequence;
 
-.field private final labelHeight:F
+.field private labelHeight:F
 
 .field private final labelPaint:Landroid/text/TextPaint;
 
@@ -142,11 +150,11 @@
 
 .field private sub:Ljava/lang/CharSequence;
 
-.field private final subCentre:F
+.field private subCentre:F
 
 .field private subFit:Ljava/lang/CharSequence;
 
-.field private final subHeight:F
+.field private subHeight:F
 
 .field private final subPaint:Landroid/text/TextPaint;
 
@@ -158,7 +166,7 @@
 
 .field private final textCentres:[F
 
-.field private final textFit:F
+.field private textFit:F
 
 .field final tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -166,12 +174,14 @@
 
 .field final wide:Z
 
+.field wrapped:Z
+
 
 # direct methods
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/plugins/qs/QSTile;ZZ)V
     .registers 10
 
-    .line 206
+    .line 210
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 64
@@ -231,36 +241,36 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
 
-    .line 80
+    .line 82
     const/4 v2, 0x2
 
     new-array v2, v2, [F
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textCentres:[F
 
-    .line 86
+    .line 90
     const/high16 v2, -0x40800000    # -1.0f
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->downX:F
 
-    .line 92
+    .line 96
     const/high16 v2, 0x7fc00000    # Float.NaN
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopAboveY:F
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopBelowY:F
 
-    .line 93
+    .line 97
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clipDirty:Z
 
-    .line 96
+    .line 100
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
-    .line 97
+    .line 101
     new-instance v2, Landroid/graphics/Path;
 
     invoke-direct {v2}, Landroid/graphics/Path;-><init>()V
@@ -273,12 +283,12 @@
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedOutline:Landroid/graphics/Path;
 
-    .line 369
+    .line 422
     const-wide/16 v2, -0x1
 
     iput-wide v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapAt:J
 
-    .line 497
+    .line 555
     const/4 v2, 0x5
 
     new-array v3, v2, [I
@@ -301,24 +311,24 @@
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->mixed:[I
 
-    .line 207
+    .line 211
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    .line 208
+    .line 212
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
-    .line 209
+    .line 213
     iget p2, p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tileUser:I
 
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->owner:I
 
-    .line 210
+    .line 214
     iput-boolean p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->replacing:Z
 
-    .line 211
+    .line 215
     iput-boolean p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
-    .line 212
+    .line 216
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -331,44 +341,44 @@
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->density:F
 
-    .line 213
+    .line 217
     xor-int/lit8 p1, p4, 0x1
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
-    .line 214
+    .line 218
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     const/4 p2, 0x0
 
     invoke-virtual {p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 215
+    .line 219
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->rippleMask:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 216
+    .line 220
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->rippleMask:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 217
+    .line 221
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 218
+    .line 222
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->applyCorners()V
 
-    .line 219
+    .line 223
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 220
+    .line 224
     new-instance p1, Landroid/graphics/drawable/RippleDrawable;
 
     invoke-static {p2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -383,19 +393,19 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
-    .line 221
+    .line 225
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 223
+    .line 227
     const/high16 p1, 0x42280000    # 42.0f
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
     move-result p1
 
-    .line 224
+    .line 228
     const/high16 p2, 0x41880000    # 17.0f
 
     invoke-direct {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
@@ -406,35 +416,22 @@
 
     invoke-direct {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
 
-    move-result p4
+    move-result p3
 
-    add-float/2addr p2, p4
+    add-float/2addr p2, p3
 
     div-float/2addr p1, p2
 
-    .line 223
+    .line 227
     const/high16 p2, 0x3f800000    # 1.0f
 
     invoke-static {p2, p1}, Ljava/lang/Math;->min(FF)F
 
     move-result p1
 
-    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
+    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->heightFit:F
 
-    .line 225
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
-
-    iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
-
-    invoke-direct {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
-
-    move-result p3
-
-    mul-float/2addr p2, p3
-
-    invoke-virtual {p1, p2}, Landroid/text/TextPaint;->setTextSize(F)V
-
-    .line 226
+    .line 229
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
     const/16 p2, 0x258
@@ -445,22 +442,7 @@
 
     invoke-virtual {p1, p2}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 227
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
-
-    iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
-
-    const/high16 p3, 0x41400000    # 12.0f
-
-    invoke-direct {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
-
-    move-result p3
-
-    mul-float/2addr p2, p3
-
-    invoke-virtual {p1, p2}, Landroid/text/TextPaint;->setTextSize(F)V
-
-    .line 228
+    .line 230
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
     const/16 p2, 0x190
@@ -471,75 +453,28 @@
 
     invoke-virtual {p1, p2}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 229
-    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
-
-    invoke-virtual {p1}, Landroid/text/TextPaint;->ascent()F
-
-    move-result p1
-
-    iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
-
-    invoke-virtual {p2}, Landroid/text/TextPaint;->descent()F
-
-    move-result p2
-
-    .line 230
-    iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
-
-    invoke-virtual {p3}, Landroid/text/TextPaint;->ascent()F
-
-    move-result p3
-
-    iget-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
-
-    invoke-virtual {p4}, Landroid/text/TextPaint;->descent()F
-
-    move-result p4
-
     .line 231
-    add-float p5, p1, p2
+    iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->heightFit:F
 
-    const/high16 v0, 0x40000000    # 2.0f
-
-    div-float/2addr p5, v0
-
-    iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelCentre:F
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sizeText(F)V
 
     .line 232
-    add-float p5, p3, p4
-
-    div-float/2addr p5, v0
-
-    iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subCentre:F
-
-    .line 233
-    sub-float/2addr p2, p1
-
-    iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelHeight:F
-
-    .line 234
-    sub-float/2addr p4, p3
-
-    iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subHeight:F
-
-    .line 235
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setClickable(Z)V
 
-    .line 236
+    .line 233
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setLongClickable(Z)V
 
-    .line 237
+    .line 234
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setFocusable(Z)V
 
-    .line 238
+    .line 235
     return-void
 .end method
 
 .method private animateTo(Z)V
     .registers 6
 
-    .line 502
+    .line 560
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     if-eqz v0, :cond_1e
@@ -552,7 +487,7 @@
 
     if-eqz v0, :cond_1e
 
-    .line 503
+    .line 561
     if-eqz p1, :cond_19
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->target:[I
@@ -567,13 +502,13 @@
 
     return-void
 
-    .line 504
+    .line 562
     :cond_19
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 506
+    .line 564
     :cond_1e
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->target:[I
 
@@ -585,7 +520,7 @@
 
     invoke-static {v0, v2, v1, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 507
+    .line 565
     if-eqz p1, :cond_6c
 
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->target:[I
@@ -600,7 +535,7 @@
 
     goto :goto_6c
 
-    .line 511
+    .line 569
     :cond_34
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->current:[I
 
@@ -608,12 +543,12 @@
 
     invoke-static {p1, v2, v0, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 512
+    .line 570
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     if-nez p1, :cond_66
 
-    .line 513
+    .line 571
     const/4 p1, 0x2
 
     new-array p1, p1, [F
@@ -626,14 +561,14 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
-    .line 514
+    .line 572
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     const-wide/16 v0, 0xfa
 
     invoke-virtual {p1, v0, v1}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 515
+    .line 573
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView$$ExternalSyntheticLambda1;
@@ -642,7 +577,7 @@
 
     invoke-virtual {p1, v0}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 516
+    .line 574
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView$$ExternalSyntheticLambda2;
@@ -651,23 +586,23 @@
 
     invoke-virtual {p1, v0}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 522
+    .line 580
     :cond_66
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 523
+    .line 581
     return-void
 
-    .line 508
+    .line 566
     :cond_6c
     :goto_6c
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->toColors:[I
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setColors([I)V
 
-    .line 509
+    .line 567
     return-void
 
     :array_72
@@ -680,7 +615,7 @@
 .method private applyCorners()V
     .registers 3
 
-    .line 297
+    .line 350
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-nez v0, :cond_7
@@ -697,24 +632,24 @@
 
     move-result v0
 
-    .line 298
+    .line 351
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 299
+    .line 352
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->rippleMask:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 300
+    .line 353
     return-void
 .end method
 
 .method private diagnosticSpec()Ljava/lang/String;
     .registers 2
 
-    .line 718
+    .line 793
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -726,11 +661,11 @@
 
     return-object v0
 
-    .line 719
+    .line 794
     :catchall_7
     move-exception v0
 
-    .line 720
+    .line 795
     const/4 v0, 0x0
 
     return-object v0
@@ -739,7 +674,7 @@
 .method private dp(F)F
     .registers 3
 
-    .line 265
+    .line 318
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->density:F
 
     mul-float/2addr p1, v0
@@ -748,9 +683,9 @@
 .end method
 
 .method private drawContent(Landroid/graphics/Canvas;IIF)V
-    .registers 27
+    .registers 29
 
-    .line 601
+    .line 659
     move-object/from16 v0, p0
 
     move/from16 v6, p2
@@ -773,7 +708,7 @@
 
     move-result v3
 
-    .line 602
+    .line 660
     :cond_15
     invoke-direct {v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
@@ -791,14 +726,14 @@
 
     move-result v4
 
-    .line 603
+    .line 661
     iget-boolean v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
     const/high16 v2, 0x40000000    # 2.0f
 
-    if-eqz v1, :cond_17c
+    if-eqz v1, :cond_213
 
-    .line 606
+    .line 664
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getLayoutDirection()I
 
     move-result v1
@@ -816,20 +751,24 @@
     :cond_35
     move v11, v9
 
-    .line 607
+    .line 665
     :goto_36
-    const/high16 v12, 0x41600000    # 14.0f
+    invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->widePad()F
 
-    invoke-direct {v0, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+    move-result v1
+
+    invoke-direct {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
     move-result v1
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
-    move-result v13
+    move-result v12
 
-    .line 608
-    const/high16 v1, 0x42100000    # 36.0f
+    .line 666
+    invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wideTarget()F
+
+    move-result v1
 
     invoke-direct {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
@@ -839,12 +778,12 @@
 
     move-result v5
 
-    .line 609
-    add-int v1, v13, v5
+    .line 667
+    add-int v1, v12, v5
 
-    const/high16 v3, 0x40c00000    # 6.0f
+    const/high16 v13, 0x40c00000    # 6.0f
 
-    invoke-direct {v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+    invoke-direct {v0, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
     move-result v3
 
@@ -854,10 +793,10 @@
 
     add-int v14, v1, v3
 
-    .line 610
-    if-eqz v11, :cond_61
+    .line 668
+    if-eqz v11, :cond_65
 
-    sub-int v1, v6, v13
+    sub-int v1, v6, v12
 
     int-to-float v1, v1
 
@@ -867,10 +806,10 @@
 
     sub-float/2addr v1, v3
 
-    goto :goto_65
+    goto :goto_69
 
-    :cond_61
-    int-to-float v1, v13
+    :cond_65
+    int-to-float v1, v12
 
     int-to-float v3, v4
 
@@ -878,8 +817,8 @@
 
     add-float/2addr v1, v3
 
-    .line 611
-    :goto_65
+    .line 669
+    :goto_69
     int-to-float v3, v6
 
     div-float/2addr v3, v2
@@ -898,46 +837,46 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawIcon(Landroid/graphics/Canvas;FFII)V
 
-    .line 612
-    if-eqz v11, :cond_78
+    .line 670
+    if-eqz v11, :cond_7c
 
-    move v2, v13
+    move v2, v12
 
-    goto :goto_79
+    goto :goto_7d
 
-    :cond_78
+    :cond_7c
     move v2, v14
 
-    .line 613
-    :goto_79
-    if-eqz v11, :cond_7e
+    .line 671
+    :goto_7d
+    if-eqz v11, :cond_82
 
     sub-int v3, v6, v14
 
-    goto :goto_80
+    goto :goto_84
 
-    :cond_7e
-    sub-int v3, v6, v13
+    :cond_82
+    sub-int v3, v6, v12
 
-    .line 615
-    :goto_80
+    .line 673
+    :goto_84
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
 
     move-result v4
 
-    sub-int/2addr v4, v13
+    sub-int/2addr v4, v12
 
     sub-int/2addr v4, v14
 
-    .line 616
-    if-lez v4, :cond_17b
+    .line 674
+    if-lez v4, :cond_212
 
-    if-gt v3, v2, :cond_8c
+    if-gt v3, v2, :cond_90
 
-    goto/16 :goto_17b
+    goto/16 :goto_212
 
-    .line 617
-    :cond_8c
+    .line 675
+    :cond_90
     const v5, 0x3eb851ec    # 0.36f
 
     const v6, 0x3f666666    # 0.9f
@@ -946,25 +885,38 @@
 
     move-result v5
 
-    .line 618
+    .line 676
     const/4 v6, 0x0
 
     cmpl-float v6, v5, v6
 
-    if-nez v6, :cond_9c
+    if-nez v6, :cond_a0
 
     return-void
 
-    .line 619
-    :cond_9c
+    .line 677
+    :cond_a0
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
     move-result v8
 
-    .line 620
-    invoke-virtual {v1, v2, v9, v3, v7}, Landroid/graphics/Canvas;->clipRect(IIII)Z
+    .line 680
+    invoke-direct {v0, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
-    .line 621
+    move-result v6
+
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    .line 681
+    sub-int v12, v2, v6
+
+    add-int/2addr v6, v3
+
+    invoke-virtual {v1, v12, v9, v6, v7}, Landroid/graphics/Canvas;->clipRect(IIII)Z
+
+    .line 682
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
     invoke-virtual {v6}, Landroid/text/TextPaint;->getAlpha()I
@@ -975,128 +927,243 @@
 
     invoke-virtual {v6}, Landroid/text/TextPaint;->getAlpha()I
 
-    move-result v13
+    move-result v12
 
-    .line 622
+    .line 683
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
-    int-to-float v14, v7
+    int-to-float v13, v7
 
-    mul-float/2addr v14, v5
+    mul-float/2addr v13, v5
 
-    invoke-static {v14}, Ljava/lang/Math;->round(F)I
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
-    move-result v14
+    move-result v13
 
-    invoke-virtual {v6, v14}, Landroid/text/TextPaint;->setAlpha(I)V
+    invoke-virtual {v6, v13}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 623
+    .line 684
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
-    int-to-float v14, v13
+    int-to-float v13, v12
 
-    mul-float/2addr v14, v5
+    mul-float/2addr v13, v5
 
-    invoke-static {v14}, Ljava/lang/Math;->round(F)I
+    invoke-static {v13}, Ljava/lang/Math;->round(F)I
 
     move-result v5
 
     invoke-virtual {v6, v5}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 624
+    .line 685
     iget v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
 
-    if-eq v5, v4, :cond_e7
+    if-eq v5, v4, :cond_15c
 
-    .line 626
+    .line 687
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
-    int-to-float v14, v4
+    int-to-float v13, v4
 
-    move/from16 v21, v9
+    sget-object v14, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    sget-object v9, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-static {v5, v6, v14, v9}, Landroid/text/TextUtils;->ellipsize(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;)Ljava/lang/CharSequence;
+    invoke-static {v5, v6, v13, v14}, Landroid/text/TextUtils;->ellipsize(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;)Ljava/lang/CharSequence;
 
     move-result-object v5
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
 
-    .line 627
+    .line 688
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
 
+    .line 689
+    iput-boolean v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wrapped:Z
+
+    .line 691
+    invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->narrow()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_148
+
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
+
+    invoke-static {v6}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_148
+
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
+
+    invoke-interface {v6}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    iget-object v14, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-virtual {v6, v14}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_148
+
+    .line 692
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    iget-object v14, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    move/from16 v23, v10
+
+    iget-object v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-interface {v10}, Ljava/lang/CharSequence;->length()I
+
+    move-result v19
+
+    const/16 v20, 0x1
+
+    const/16 v22, 0x0
+
+    const/16 v18, 0x0
+
+    move-object/from16 v16, v6
+
+    move/from16 v21, v13
+
+    move-object/from16 v17, v14
+
+    invoke-virtual/range {v16 .. v22}, Landroid/text/TextPaint;->breakText(Ljava/lang/CharSequence;IIZF[F)I
+
+    move-result v6
+
+    .line 693
+    move/from16 v10, v21
+
+    iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    const/16 v14, 0x20
+
+    invoke-static {v13, v14, v6}, Landroid/text/TextUtils;->lastIndexOf(Ljava/lang/CharSequence;CI)I
+
+    move-result v6
+
+    .line 694
+    if-lez v6, :cond_149
+
+    .line 695
+    iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-interface {v5, v9, v6}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
+
+    .line 696
+    iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    add-int/lit8 v6, v6, 0x1
+
+    iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-interface {v13}, Ljava/lang/CharSequence;->length()I
+
+    move-result v13
+
+    invoke-interface {v5, v6, v13}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    .line 697
+    move/from16 v6, v23
+
+    iput-boolean v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wrapped:Z
+
+    goto :goto_149
+
+    .line 691
+    :cond_148
+    move v10, v13
+
+    .line 700
+    :cond_149
+    :goto_149
+    iget-boolean v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wrapped:Z
+
+    if-eqz v6, :cond_150
+
+    iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    goto :goto_152
+
+    :cond_150
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
-    sget-object v9, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    :goto_152
+    sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    invoke-static {v5, v6, v14, v9}, Landroid/text/TextUtils;->ellipsize(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;)Ljava/lang/CharSequence;
+    invoke-static {v5, v6, v10, v13}, Landroid/text/TextUtils;->ellipsize(Ljava/lang/CharSequence;Landroid/text/TextPaint;FLandroid/text/TextUtils$TruncateAt;)Ljava/lang/CharSequence;
 
     move-result-object v5
 
     iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
 
-    .line 628
+    .line 701
     iput v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
 
-    goto :goto_e9
-
-    .line 624
-    :cond_e7
-    move/from16 v21, v9
-
-    .line 630
-    :goto_e9
+    .line 703
+    :cond_15c
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
-    if-eqz v11, :cond_f0
+    if-eqz v11, :cond_163
 
     sget-object v5, Landroid/graphics/Paint$Align;->RIGHT:Landroid/graphics/Paint$Align;
 
-    goto :goto_f2
+    goto :goto_165
 
-    :cond_f0
+    :cond_163
     sget-object v5, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    :goto_f2
+    :goto_165
     invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 631
+    .line 704
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
-    if-eqz v11, :cond_fc
+    if-eqz v11, :cond_16f
 
     sget-object v5, Landroid/graphics/Paint$Align;->RIGHT:Landroid/graphics/Paint$Align;
 
-    goto :goto_fe
+    goto :goto_171
 
-    :cond_fc
+    :cond_16f
     sget-object v5, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    :goto_fe
+    :goto_171
     invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 632
-    if-eqz v11, :cond_105
+    .line 705
+    if-eqz v11, :cond_178
 
     int-to-float v2, v3
 
-    goto :goto_106
+    goto :goto_179
 
-    :cond_105
+    :cond_178
     int-to-float v2, v2
 
-    :goto_106
+    :goto_179
     move v4, v2
 
-    .line 634
+    .line 707
     move/from16 v16, v15
 
     iget-object v15, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textCentres:[F
 
-    .line 635
+    .line 708
     iget v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
 
     const/high16 v3, 0x41880000    # 17.0f
@@ -1109,41 +1176,47 @@
 
     iget v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelHeight:F
 
-    .line 636
+    .line 709
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
 
     invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_122
+    if-eqz v3, :cond_199
+
+    iget-boolean v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wrapped:Z
+
+    if-nez v3, :cond_199
 
     const/high16 v3, 0x7fc00000    # Float.NaN
 
-    goto :goto_129
+    goto :goto_1a2
 
-    :cond_122
+    :cond_199
     iget v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
 
-    invoke-direct {v0, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
+    const/high16 v5, 0x41600000    # 14.0f
+
+    invoke-direct {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
 
     move-result v5
 
     mul-float/2addr v3, v5
 
-    :goto_129
+    :goto_1a2
     move/from16 v19, v3
 
     iget v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subHeight:F
 
-    .line 635
+    .line 708
     move/from16 v18, v2
 
     move/from16 v20, v3
 
     invoke-static/range {v15 .. v20}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->textCentres([FFFFFF)V
 
-    .line 638
+    .line 711
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
 
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
@@ -1152,7 +1225,7 @@
 
     move-result v3
 
-    aget v2, v15, v21
+    aget v2, v15, v9
 
     iget v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelCentre:F
 
@@ -1168,16 +1241,12 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
-    .line 639
-    iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
+    .line 712
+    iget-boolean v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wrapped:Z
 
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    if-eqz v0, :cond_1e1
 
-    move-result v0
-
-    if-nez v0, :cond_16b
-
-    .line 640
+    .line 713
     iget-object v1, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
 
     iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
@@ -1186,7 +1255,46 @@
 
     move-result v3
 
-    aget v0, v15, v10
+    const/16 v23, 0x1
+
+    aget v0, v15, v23
+
+    iget v2, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelCentre:F
+
+    sub-float v5, v0, v2
+
+    iget-object v6, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p1
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
+
+    goto :goto_204
+
+    .line 714
+    :cond_1e1
+    iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
+
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_202
+
+    .line 715
+    iget-object v1, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
+
+    iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
+
+    invoke-interface {v0}, Ljava/lang/CharSequence;->length()I
+
+    move-result v3
+
+    const/16 v23, 0x1
+
+    aget v0, v15, v23
 
     iget v2, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subCentre:F
 
@@ -1200,45 +1308,43 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
-    move-object v1, v0
+    goto :goto_204
 
-    goto :goto_16d
+    .line 714
+    :cond_202
+    move-object/from16 v0, p1
 
-    .line 639
-    :cond_16b
-    move-object/from16 v1, p1
+    .line 717
+    :goto_204
+    iget-object v1, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
-    .line 642
-    :goto_16d
-    iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+    invoke-virtual {v1, v7}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    invoke-virtual {v0, v7}, Landroid/text/TextPaint;->setAlpha(I)V
+    .line 718
+    iget-object v1, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
-    .line 643
-    iget-object v0, v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
+    invoke-virtual {v1, v12}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    invoke-virtual {v0, v13}, Landroid/text/TextPaint;->setAlpha(I)V
+    .line 719
+    invoke-virtual {v0, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 644
-    invoke-virtual {v1, v8}, Landroid/graphics/Canvas;->restoreToCount(I)V
+    .line 720
+    goto :goto_224
 
-    .line 645
-    goto :goto_18c
-
-    .line 616
-    :cond_17b
-    :goto_17b
+    .line 674
+    :cond_212
+    :goto_212
     return-void
 
-    .line 646
-    :cond_17c
-    move-object/from16 v1, p1
-
+    .line 721
+    :cond_213
     move-object v9, v0
 
-    int-to-float v0, v6
+    move-object/from16 v0, p1
 
-    div-float/2addr v0, v2
+    int-to-float v1, v6
+
+    div-float/2addr v1, v2
 
     int-to-float v3, v7
 
@@ -1248,21 +1354,23 @@
 
     move-result v5
 
-    move v2, v0
+    move v2, v1
+
+    move-object v1, v0
 
     move-object v0, v9
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawIcon(Landroid/graphics/Canvas;FFII)V
 
-    .line 648
-    :goto_18c
+    .line 723
+    :goto_224
     return-void
 .end method
 
 .method private drawCutEdge(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
     .registers 6
 
-    .line 190
+    .line 194
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->current:[I
 
     const/4 v1, 0x4
@@ -1277,7 +1385,7 @@
 
     return-void
 
-    .line 191
+    .line 195
     :cond_c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
@@ -1287,7 +1395,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 192
+    .line 196
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->strokePx()I
@@ -1302,19 +1410,19 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 193
+    .line 197
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 194
+    .line 198
     return-void
 .end method
 
 .method private drawIcon(Landroid/graphics/Canvas;FFII)V
     .registers 31
 
-    .line 665
+    .line 740
     move-object/from16 v0, p0
 
     move/from16 v9, p4
@@ -1323,7 +1431,7 @@
 
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 666
+    .line 741
     const-string v1, ": "
 
     const-string v3, "icon disturbed "
@@ -1332,17 +1440,17 @@
 
     if-eqz v2, :cond_1d1
 
-    .line 670
+    .line 745
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->glyphBox(Landroid/graphics/drawable/Drawable;)[F
 
     move-result-object v12
 
-    .line 671
+    .line 746
     if-eqz v12, :cond_18
 
     iput-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastGlyphBox:[F
 
-    .line 676
+    .line 751
     :cond_18
     invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
 
@@ -1363,7 +1471,7 @@
     :cond_27
     const/4 v4, 0x0
 
-    .line 677
+    .line 752
     :goto_28
     const-string v13, " color=#"
 
@@ -1373,7 +1481,7 @@
 
     if-nez v4, :cond_dc
 
-    .line 678
+    .line 753
     if-nez v12, :cond_38
 
     instance-of v6, v2, Landroid/graphics/drawable/Animatable;
@@ -1387,7 +1495,7 @@
     :cond_38
     const/4 v6, 0x0
 
-    .line 679
+    .line 754
     :goto_39
     if-nez v6, :cond_56
 
@@ -1420,12 +1528,12 @@
 
     goto/16 :goto_e4
 
-    .line 680
+    .line 755
     :cond_56
     :goto_56
     iget v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->contentColor:I
 
-    .line 681
+    .line 756
     invoke-static {v4}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
     move-result-object v4
@@ -1438,7 +1546,7 @@
 
     move-result-object v7
 
-    .line 682
+    .line 757
     invoke-virtual {v2}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
     move-result v8
@@ -1457,7 +1565,7 @@
 
     iget-object v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastGlyphBox:[F
 
-    .line 683
+    .line 758
     invoke-static {v12}, Ljava/util/Arrays;->toString([F)Ljava/lang/String;
 
     move-result-object v12
@@ -1560,7 +1668,7 @@
 
     goto :goto_e4
 
-    .line 677
+    .line 752
     :cond_dc
     move-object/from16 v19, v1
 
@@ -1570,7 +1678,7 @@
 
     move-object/from16 v17, v12
 
-    .line 686
+    .line 761
     :goto_e4
     if-eqz v4, :cond_113
 
@@ -1582,7 +1690,7 @@
 
     if-nez v1, :cond_113
 
-    .line 687
+    .line 762
     invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->diagnosticSpec()Ljava/lang/String;
 
     move-result-object v1
@@ -1619,15 +1727,15 @@
 
     goto :goto_115
 
-    .line 686
+    .line 761
     :cond_113
     move-object/from16 v11, v18
 
-    .line 689
+    .line 764
     :goto_115
     iput-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastIconFault:Ljava/lang/String;
 
-    .line 690
+    .line 765
     invoke-static/range {p4 .. p5}, Ljava/lang/Math;->min(II)I
 
     move-result v1
@@ -1652,17 +1760,17 @@
 
     invoke-static/range {v1 .. v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->paint(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;FFFFI[F)V
 
-    .line 691
+    .line 766
     iget-boolean v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconLogPending:Z
 
     if-eqz v1, :cond_1ce
 
-    .line 692
+    .line 767
     invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->diagnosticSpec()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 693
+    .line 768
     if-eqz v1, :cond_140
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
@@ -1673,7 +1781,7 @@
 
     iput-boolean v12, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconLogPending:Z
 
-    .line 694
+    .line 769
     :cond_140
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->isCustomSpec(Ljava/lang/String;)Z
 
@@ -1681,17 +1789,17 @@
 
     if-eqz v2, :cond_1cb
 
-    .line 695
+    .line 770
     iget v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->contentColor:I
 
-    .line 696
+    .line 771
     invoke-static {v2}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
     move-result-object v2
 
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastGlyphBox:[F
 
-    .line 697
+    .line 772
     invoke-static {v3}, Ljava/util/Arrays;->toString([F)Ljava/lang/String;
 
     move-result-object v3
@@ -1700,7 +1808,7 @@
 
     move-result-object v5
 
-    .line 698
+    .line 773
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
 
     move-result v6
@@ -1813,26 +1921,26 @@
 
     move-result-object v1
 
-    .line 695
+    .line 770
     invoke-static {v11, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_1d0
 
-    .line 694
+    .line 769
     :cond_1cb
     move/from16 v8, p2
 
     goto :goto_1d0
 
-    .line 691
+    .line 766
     :cond_1ce
     move/from16 v8, p2
 
-    .line 702
+    .line 777
     :goto_1d0
     goto :goto_22f
 
-    .line 703
+    .line 778
     :cond_1d1
     move/from16 v8, p2
 
@@ -1890,7 +1998,7 @@
 
     move-result-object v1
 
-    .line 704
+    .line 779
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastIconFault:Ljava/lang/String;
 
     invoke-virtual {v1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1929,11 +2037,11 @@
 
     invoke-static {v11, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 705
+    .line 780
     :cond_22d
     iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastIconFault:Ljava/lang/String;
 
-    .line 707
+    .line 782
     :goto_22f
     if-nez v16, :cond_257
 
@@ -1945,14 +2053,14 @@
 
     if-lez v1, :cond_257
 
-    .line 709
+    .line 784
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
     sget-object v2, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 710
+    .line 785
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
     iget v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelCentre:F
@@ -1975,7 +2083,7 @@
 
     invoke-virtual/range {v18 .. v24}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
-    .line 712
+    .line 787
     :cond_257
     return-void
 .end method
@@ -1983,7 +2091,7 @@
 .method private drawRowOutline(Landroid/graphics/Canvas;IIFF)V
     .registers 23
 
-    .line 162
+    .line 166
     move-object/from16 v0, p0
 
     move/from16 v1, p5
@@ -2008,7 +2116,7 @@
 
     move-result v2
 
-    .line 163
+    .line 167
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpl-float v4, v1, v3
@@ -2025,7 +2133,7 @@
 
     goto :goto_66
 
-    .line 164
+    .line 168
     :cond_21
     invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->strokePx()I
 
@@ -2061,7 +2169,7 @@
     :goto_39
     add-float v10, v5, v6
 
-    .line 165
+    .line 169
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
     invoke-static {v8, v1}, Ljava/lang/Math;->max(FF)F
@@ -2076,12 +2184,12 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 166
+    .line 170
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->edgePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 167
+    .line 171
     move/from16 v1, p2
 
     int-to-float v1, v1
@@ -2108,10 +2216,10 @@
 
     invoke-virtual/range {v9 .. v16}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 168
+    .line 172
     return-void
 
-    .line 163
+    .line 167
     :cond_66
     :goto_66
     return-void
@@ -2120,7 +2228,7 @@
 .method private dualTarget()Z
     .registers 2
 
-    .line 814
+    .line 889
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->hasDetails(Lcom/android/systemui/plugins/qs/QSTile;)Z
@@ -2133,12 +2241,12 @@
 .method private fillFor(IZ)I
     .registers 5
 
-    .line 171
+    .line 175
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 172
+    .line 176
     const/4 v1, 0x2
 
     if-ne p1, v1, :cond_a
@@ -2147,7 +2255,7 @@
 
     return p1
 
-    .line 173
+    .line 177
     :cond_a
     if-nez p1, :cond_14
 
@@ -2163,7 +2271,7 @@
     :goto_13
     return p1
 
-    .line 174
+    .line 178
     :cond_14
     if-eqz p2, :cond_19
 
@@ -2181,7 +2289,7 @@
 .method private static forceAnimationOnUi(Landroid/graphics/drawable/AnimatedVectorDrawable;)V
     .registers 6
 
-    .line 770
+    .line 845
     sget-boolean v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sForceOnUiLooked:Z
 
     const-string v1, "ShoalQs"
@@ -2192,12 +2300,12 @@
 
     if-nez v0, :cond_1d
 
-    .line 771
+    .line 846
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sForceOnUiLooked:Z
 
-    .line 773
+    .line 848
     :try_start_c
     const-class v0, Landroid/graphics/drawable/AnimatedVectorDrawable;
 
@@ -2211,19 +2319,19 @@
     :try_end_16
     .catchall {:try_start_c .. :try_end_16} :catchall_17
 
-    .line 776
+    .line 851
     goto :goto_1d
 
-    .line 774
+    .line 849
     :catchall_17
     move-exception v0
 
-    .line 775
+    .line 850
     const-string v4, "no AnimatedVectorDrawable.forceAnimationOnUI"
 
     invoke-static {v1, v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 778
+    .line 853
     :cond_1d
     :goto_1d
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sForceOnUi:Ljava/lang/reflect/Method;
@@ -2232,7 +2340,7 @@
 
     return-void
 
-    .line 780
+    .line 855
     :cond_22
     :try_start_22
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sForceOnUi:Ljava/lang/reflect/Method;
@@ -2243,17 +2351,17 @@
     :try_end_29
     .catchall {:try_start_22 .. :try_end_29} :catchall_2a
 
-    .line 783
+    .line 858
     goto :goto_2e
 
-    .line 781
+    .line 856
     :catchall_2a
     move-exception p0
 
-    .line 782
+    .line 857
     invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 784
+    .line 859
     :goto_2e
     return-void
 .end method
@@ -2261,10 +2369,10 @@
 .method private handlesMainClick()Z
     .registers 2
 
-    .line 819
+    .line 894
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 820
+    .line 895
     if-eqz v0, :cond_b
 
     iget v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
@@ -2289,7 +2397,7 @@
 .method private invalidateContent()V
     .registers 2
 
-    .line 107
+    .line 111
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedRenderer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalSharedTiles;
 
     if-eqz v0, :cond_a
@@ -2300,7 +2408,7 @@
 
     goto :goto_11
 
-    .line 108
+    .line 112
     :cond_a
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->inSharedLayer:Z
 
@@ -2308,7 +2416,7 @@
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidate()V
 
-    .line 109
+    .line 113
     :cond_11
     :goto_11
     return-void
@@ -2317,7 +2425,7 @@
 .method private static isCustomSpec(Ljava/lang/String;)Z
     .registers 2
 
-    .line 725
+    .line 800
     if-eqz p0, :cond_1c
 
     const-string v0, "custom("
@@ -2336,7 +2444,7 @@
 
     if-nez v0, :cond_1c
 
-    .line 726
+    .line 801
     const-string v0, "custom(com.sec"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -2352,7 +2460,7 @@
     :cond_1c
     const/4 p0, 0x0
 
-    .line 725
+    .line 800
     :goto_1d
     return p0
 .end method
@@ -2360,28 +2468,28 @@
 .method private longClick()V
     .registers 6
 
-    .line 901
+    .line 995
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->downX:F
 
-    .line 903
+    .line 997
     const/4 v0, 0x2
 
     :try_start_5
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sendAccessibilityEvent(I)V
 
-    .line 904
+    .line 998
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->longClickAction()I
 
     move-result v1
 
-    .line 905
+    .line 999
     if-nez v1, :cond_f
 
     return-void
 
-    .line 910
+    .line 1004
     :cond_f
     const/4 v2, 0x3
 
@@ -2391,7 +2499,7 @@
 
     if-ne v1, v2, :cond_4b
 
-    .line 911
+    .line 1005
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -2400,7 +2508,7 @@
 
     move-result v1
 
-    .line 915
+    .line 1009
     if-nez v1, :cond_24
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -2409,16 +2517,16 @@
 
     move-result v1
 
-    .line 916
+    .line 1010
     :cond_24
     if-nez v1, :cond_3b
 
-    .line 918
+    .line 1012
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->stockLongClickAction()I
 
     move-result v2
 
-    .line 919
+    .line 1013
     if-ne v2, v4, :cond_33
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -2429,7 +2537,7 @@
 
     goto :goto_3b
 
-    .line 920
+    .line 1014
     :cond_33
     if-ne v2, v0, :cond_3b
 
@@ -2439,7 +2547,7 @@
 
     move-result v1
 
-    .line 922
+    .line 1016
     :cond_3b
     :goto_3b
     if-eqz v1, :cond_4a
@@ -2456,11 +2564,11 @@
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->longPressHaptic(Landroid/view/View;)V
 
-    .line 923
+    .line 1017
     :cond_4a
     return-void
 
-    .line 926
+    .line 1020
     :cond_4b
     if-ne v1, v4, :cond_54
 
@@ -2472,7 +2580,7 @@
 
     goto :goto_5a
 
-    .line 927
+    .line 1021
     :cond_54
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -2480,7 +2588,7 @@
 
     move-result v0
 
-    .line 928
+    .line 1022
     :goto_5a
     if-eqz v0, :cond_69
 
@@ -2498,22 +2606,22 @@
     :try_end_69
     .catchall {:try_start_5 .. :try_end_69} :catchall_6a
 
-    .line 931
+    .line 1025
     :cond_69
     goto :goto_72
 
-    .line 929
+    .line 1023
     :catchall_6a
     move-exception v0
 
-    .line 930
+    .line 1024
     const-string v1, "ShoalQs"
 
     const-string v2, "long click failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 932
+    .line 1026
     :goto_72
     return-void
 .end method
@@ -2521,7 +2629,7 @@
 .method private longClickAction()I
     .registers 2
 
-    .line 827
+    .line 902
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->isFlashlight(Lcom/android/systemui/plugins/qs/QSTile;)Z
@@ -2534,7 +2642,7 @@
 
     return v0
 
-    .line 829
+    .line 904
     :cond_a
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->stockLongClickAction()I
 
@@ -2543,17 +2651,113 @@
     return v0
 .end method
 
-.method private onIcon(F)Z
-    .registers 6
+.method private narrow()Z
+    .registers 3
 
-    .line 852
-    const/high16 v0, 0x42480000    # 50.0f
+    .line 931
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
+
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->beside()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    const/high16 v1, 0x43160000    # 150.0f
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v1
+
+    cmpg-float v0, v0, v1
+
+    if-gez v0, :cond_19
+
+    const/4 v0, 0x1
+
+    goto :goto_1a
+
+    :cond_19
+    const/4 v0, 0x0
+
+    :goto_1a
+    return v0
+.end method
+
+.method private narrowRoom(I)F
+    .registers 3
+
+    .line 282
+    const/high16 v0, 0x41200000    # 10.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
 
     move-result v0
 
-    .line 853
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x2
+
+    sub-int/2addr p1, v0
+
+    const/high16 v0, 0x41b00000    # 22.0f
+
+    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    sub-int/2addr p1, v0
+
+    .line 283
+    const/high16 v0, 0x40c00000    # 6.0f
+
+    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    sub-int/2addr p1, v0
+
+    int-to-float p1, p1
+
+    .line 282
+    return p1
+.end method
+
+.method private onIcon(F)Z
+    .registers 6
+
+    .line 946
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->widePad()F
+
+    move-result v0
+
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wideTarget()F
+
+    move-result v1
+
+    add-float/2addr v0, v1
+
+    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v0
+
+    .line 947
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getLayoutDirection()I
 
     move-result v1
@@ -2562,7 +2766,7 @@
 
     const/4 v3, 0x1
 
-    if-ne v1, v3, :cond_19
+    if-ne v1, v3, :cond_20
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
 
@@ -2574,37 +2778,37 @@
 
     cmpl-float p1, p1, v1
 
-    if-ltz p1, :cond_1e
+    if-ltz p1, :cond_25
 
-    goto :goto_1d
+    goto :goto_24
 
-    :cond_19
+    :cond_20
     cmpg-float p1, p1, v0
 
-    if-gtz p1, :cond_1e
+    if-gtz p1, :cond_25
 
-    :goto_1d
+    :goto_24
     move v2, v3
 
-    :cond_1e
+    :cond_25
     return v2
 .end method
 
 .method private restyle(Z)V
     .registers 10
 
-    .line 443
+    .line 496
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 444
+    .line 497
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 445
+    .line 498
     const/4 v1, 0x1
 
     if-eqz v0, :cond_d
@@ -2616,77 +2820,77 @@
     :cond_d
     move v2, v1
 
-    .line 449
+    .line 502
     :goto_e
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 450
+    .line 503
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->target:[I
 
-    .line 451
+    .line 504
     const/4 v5, 0x3
 
     const/4 v6, 0x2
 
     if-ne v2, v6, :cond_25
 
-    .line 452
+    .line 505
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileActiveContent:I
 
     aput v7, v4, v1
 
-    .line 453
+    .line 506
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileActiveLabel:I
 
     aput v7, v4, v6
 
-    .line 454
+    .line 507
     iget v6, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileActiveSub:I
 
     aput v6, v4, v5
 
     goto :goto_40
 
-    .line 455
+    .line 508
     :cond_25
     if-nez v2, :cond_34
 
-    .line 456
+    .line 509
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileUnavailableContent:I
 
     aput v7, v4, v1
 
-    .line 457
+    .line 510
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileUnavailableLabel:I
 
     aput v7, v4, v6
 
-    .line 458
+    .line 511
     iget v6, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileUnavailableSub:I
 
     aput v6, v4, v5
 
     goto :goto_40
 
-    .line 460
+    .line 513
     :cond_34
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileInactiveContent:I
 
     aput v7, v4, v1
 
-    .line 461
+    .line 514
     iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileInactiveLabel:I
 
     aput v7, v4, v6
 
-    .line 462
+    .line 515
     iget v6, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileInactiveSub:I
 
     aput v6, v4, v5
 
-    .line 464
+    .line 517
     :goto_40
     iget-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->onShade:Z
 
@@ -2698,7 +2902,7 @@
 
     aput v5, v4, v6
 
-    .line 465
+    .line 518
     iget-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->onShade:Z
 
     invoke-direct {p0, v2, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->strokeFor(IZ)I
@@ -2709,7 +2913,7 @@
 
     aput v2, v4, v5
 
-    .line 466
+    .line 519
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->ripple:Landroid/graphics/drawable/RippleDrawable;
 
     iget v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->tileRipple:I
@@ -2720,10 +2924,10 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/drawable/RippleDrawable;->setColor(Landroid/content/res/ColorStateList;)V
 
-    .line 467
+    .line 520
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->animateTo(Z)V
 
-    .line 470
+    .line 523
     const/4 p1, 0x0
 
     if-eqz v0, :cond_66
@@ -2735,7 +2939,7 @@
     :cond_66
     move-object v2, p1
 
-    .line 471
+    .line 524
     :goto_67
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -2749,7 +2953,7 @@
 
     if-nez v3, :cond_7c
 
-    .line 473
+    .line 526
     :cond_73
     :try_start_73
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -2760,73 +2964,107 @@
     :try_end_79
     .catchall {:try_start_73 .. :try_end_79} :catchall_7a
 
-    .line 476
+    .line 529
     goto :goto_7c
 
-    .line 474
+    .line 527
     :catchall_7a
     move-exception v2
 
-    .line 475
+    .line 528
     move-object v2, p1
 
-    .line 478
+    .line 531
     :cond_7c
     :goto_7c
-    const-string v3, ""
+    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
-    if-eqz v2, :cond_85
+    .line 532
+    const-string v4, ""
+
+    if-eqz v2, :cond_87
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->oneLine(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    goto :goto_86
+    goto :goto_88
 
-    :cond_85
-    move-object v2, v3
+    :cond_87
+    move-object v2, v4
 
-    :goto_86
+    :goto_88
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
-    .line 479
-    if-eqz v0, :cond_94
+    .line 533
+    iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
+
+    if-eqz v2, :cond_a6
+
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-static {v3, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_a6
+
+    .line 534
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
+
+    invoke-virtual {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->beside()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_a1
+
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->requestLayout()V
+
+    .line 535
+    :cond_a1
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
+
+    invoke-virtual {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->nameChanged()V
+
+    .line 537
+    :cond_a6
+    if-eqz v0, :cond_b2
 
     iget-object v2, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->secondaryLabel:Ljava/lang/CharSequence;
 
-    if-eqz v2, :cond_94
+    if-eqz v2, :cond_b2
 
     iget-object v2, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->secondaryLabel:Ljava/lang/CharSequence;
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->oneLine(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
-    move-result-object v3
+    move-result-object v4
 
-    :cond_94
-    iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
+    :cond_b2
+    iput-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
 
-    .line 480
+    .line 538
     const/4 v2, -0x1
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
 
-    .line 484
+    .line 542
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->longClickAction()I
 
     move-result v2
 
-    if-eqz v2, :cond_a0
+    if-eqz v2, :cond_be
 
-    goto :goto_a1
+    goto :goto_bf
 
-    :cond_a0
+    :cond_be
     move v1, v6
 
-    :goto_a1
+    :goto_bf
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setLongClickable(Z)V
 
-    .line 486
-    if-eqz v0, :cond_b1
+    .line 544
+    if-eqz v0, :cond_cf
 
     iget-object v1, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->contentDescription:Ljava/lang/CharSequence;
 
@@ -2834,66 +3072,66 @@
 
     move-result v1
 
-    if-nez v1, :cond_b1
+    if-nez v1, :cond_cf
 
     iget-object v1, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->contentDescription:Ljava/lang/CharSequence;
 
-    goto :goto_b3
+    goto :goto_d1
 
-    :cond_b1
+    :cond_cf
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
-    .line 487
-    :goto_b3
+    .line 545
+    :goto_d1
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 488
-    if-eqz v0, :cond_bb
+    .line 546
+    if-eqz v0, :cond_d9
 
     iget-object v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->stateDescription:Ljava/lang/CharSequence;
 
-    goto :goto_bc
+    goto :goto_da
 
-    :cond_bb
+    :cond_d9
     move-object v0, p1
 
-    .line 489
-    :goto_bc
+    .line 547
+    :goto_da
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_c4
+    if-eqz v1, :cond_e2
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
 
-    .line 490
-    :cond_c4
+    .line 548
+    :cond_e2
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_cb
+    if-eqz v1, :cond_e9
 
-    goto :goto_cc
+    goto :goto_ea
 
-    :cond_cb
+    :cond_e9
     move-object p1, v0
 
-    :goto_cc
+    :goto_ea
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setStateDescription(Ljava/lang/CharSequence;)V
 
-    .line 491
+    .line 549
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
-    .line 492
+    .line 550
     return-void
 .end method
 
 .method private static same(FF)Z
     .registers 3
 
-    .line 293
+    .line 346
     invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v0
@@ -2925,7 +3163,7 @@
 .method private scoopedWide()Z
     .registers 2
 
-    .line 185
+    .line 189
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-nez v0, :cond_16
@@ -2961,7 +3199,7 @@
 .method private setColors([I)V
     .registers 6
 
-    .line 526
+    .line 584
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->current:[I
 
     const/4 v1, 0x0
@@ -2974,34 +3212,34 @@
 
     invoke-static {p1, v1, v0, v1, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 527
+    .line 585
     :cond_b
     aget v0, p1, v1
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fillColor:I
 
-    .line 528
+    .line 586
     const/4 v0, 0x1
 
     aget v0, p1, v0
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->contentColor:I
 
-    .line 529
+    .line 587
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     aget v2, p1, v1
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 530
+    .line 588
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
     aget v2, p1, v1
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 532
+    .line 590
     const/4 v0, 0x4
 
     aget v2, p1, v0
@@ -3019,7 +3257,7 @@
 
     move-result v1
 
-    .line 533
+    .line 591
     :goto_30
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
@@ -3027,14 +3265,14 @@
 
     invoke-virtual {v2, v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 534
+    .line 592
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     aget v0, p1, v0
 
     invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 535
+    .line 593
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
 
     const/4 v1, 0x2
@@ -3043,7 +3281,7 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 536
+    .line 594
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
 
     const/4 v1, 0x3
@@ -3052,44 +3290,44 @@
 
     invoke-virtual {v0, p1}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 538
+    .line 596
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
-    .line 539
+    .line 597
     return-void
 .end method
 
 .method private setIcon(Landroid/graphics/drawable/Drawable;)V
     .registers 4
 
-    .line 730
+    .line 805
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     if-ne v0, p1, :cond_5
 
     return-void
 
-    .line 731
+    .line 806
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     if-eqz v0, :cond_1e
 
-    .line 732
+    .line 807
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
-    .line 733
+    .line 808
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     instance-of v0, v0, Landroid/graphics/drawable/Animatable;
 
     if-eqz v0, :cond_1e
 
-    .line 735
+    .line 810
     :try_start_15
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
@@ -3099,35 +3337,132 @@
     :try_end_1c
     .catchall {:try_start_15 .. :try_end_1c} :catchall_1d
 
-    .line 737
+    .line 812
     goto :goto_1e
 
-    .line 736
+    .line 811
     :catchall_1d
     move-exception v0
 
-    .line 740
+    .line 815
     :cond_1e
     :goto_1e
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 741
+    .line 816
     if-eqz p1, :cond_25
 
     invoke-virtual {p1, p0}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
-    .line 742
+    .line 817
     :cond_25
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
-    .line 743
+    .line 818
+    return-void
+.end method
+
+.method private sizeText(F)V
+    .registers 7
+
+    .line 238
+    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
+
+    .line 239
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
+
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
+
+    move-result v1
+
+    mul-float/2addr v0, v1
+
+    invoke-virtual {p1, v0}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    .line 240
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
+
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
+
+    move-result v1
+
+    mul-float/2addr v0, v1
+
+    invoke-virtual {p1, v0}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    .line 241
+    iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    invoke-virtual {p1}, Landroid/text/TextPaint;->ascent()F
+
+    move-result p1
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    invoke-virtual {v0}, Landroid/text/TextPaint;->descent()F
+
+    move-result v0
+
+    .line 242
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
+
+    invoke-virtual {v1}, Landroid/text/TextPaint;->ascent()F
+
+    move-result v1
+
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subPaint:Landroid/text/TextPaint;
+
+    invoke-virtual {v2}, Landroid/text/TextPaint;->descent()F
+
+    move-result v2
+
+    .line 243
+    add-float v3, p1, v0
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    div-float/2addr v3, v4
+
+    iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelCentre:F
+
+    .line 244
+    add-float v3, v1, v2
+
+    div-float/2addr v3, v4
+
+    iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subCentre:F
+
+    .line 245
+    sub-float/2addr v0, p1
+
+    iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelHeight:F
+
+    .line 246
+    sub-float/2addr v2, v1
+
+    iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subHeight:F
+
+    .line 247
+    const/4 p1, -0x1
+
+    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
+
+    .line 248
     return-void
 .end method
 
 .method private sp(F)F
     .registers 4
 
-    .line 270
+    .line 323
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -3148,21 +3483,21 @@
 .method private startIcon(Landroid/graphics/drawable/Drawable;Z)V
     .registers 4
 
-    .line 750
+    .line 825
     instance-of v0, p1, Landroid/graphics/drawable/Animatable;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 752
+    .line 827
     :cond_5
     :try_start_5
     instance-of v0, p1, Lcom/airbnb/lottie/LottieDrawable;
 
     if-eqz v0, :cond_19
 
-    .line 753
+    .line 828
     if-eqz p2, :cond_11
 
     check-cast p1, Lcom/airbnb/lottie/LottieDrawable;
@@ -3171,7 +3506,7 @@
 
     goto :goto_18
 
-    .line 754
+    .line 829
     :cond_11
     check-cast p1, Lcom/airbnb/lottie/LottieDrawable;
 
@@ -3179,11 +3514,11 @@
 
     invoke-virtual {p1, p2}, Lcom/airbnb/lottie/LottieDrawable;->setProgress(F)V
 
-    .line 755
+    .line 830
     :goto_18
     return-void
 
-    .line 757
+    .line 832
     :cond_19
     instance-of v0, p1, Landroid/graphics/drawable/AnimatedVectorDrawable;
 
@@ -3195,7 +3530,7 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->forceAnimationOnUi(Landroid/graphics/drawable/AnimatedVectorDrawable;)V
 
-    .line 758
+    .line 833
     :cond_23
     move-object v0, p1
 
@@ -3203,7 +3538,7 @@
 
     invoke-interface {v0}, Landroid/graphics/drawable/Animatable;->start()V
 
-    .line 759
+    .line 834
     if-nez p2, :cond_30
 
     check-cast p1, Landroid/graphics/drawable/Animatable;
@@ -3212,22 +3547,22 @@
     :try_end_30
     .catchall {:try_start_5 .. :try_end_30} :catchall_31
 
-    .line 762
+    .line 837
     :cond_30
     goto :goto_39
 
-    .line 760
+    .line 835
     :catchall_31
     move-exception p1
 
-    .line 761
+    .line 836
     const-string p2, "ShoalQs"
 
     const-string v0, "icon animation"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 763
+    .line 838
     :goto_39
     return-void
 .end method
@@ -3235,10 +3570,10 @@
 .method private stockLongClickAction()I
     .registers 5
 
-    .line 833
+    .line 908
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 834
+    .line 909
     const/4 v1, 0x0
 
     const/4 v2, 0x1
@@ -3260,7 +3595,7 @@
     :goto_d
     move v0, v2
 
-    .line 835
+    .line 910
     :goto_e
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dualTarget()Z
 
@@ -3276,7 +3611,7 @@
 
     return v2
 
-    .line 836
+    .line 911
     :cond_1b
     if-eqz v0, :cond_1e
 
@@ -3289,7 +3624,7 @@
 .method private string(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
     .registers 6
 
-    .line 991
+    .line 1085
     :try_start_0
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getResources()Landroid/content/res/Resources;
 
@@ -3309,7 +3644,7 @@
 
     move-result p1
 
-    .line 992
+    .line 1086
     if-eqz p1, :cond_1d
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getResources()Landroid/content/res/Resources;
@@ -3324,15 +3659,15 @@
 
     return-object p1
 
-    .line 994
+    .line 1088
     :cond_1d
     goto :goto_1f
 
-    .line 993
+    .line 1087
     :catchall_1e
     move-exception p1
 
-    .line 995
+    .line 1089
     :goto_1f
     return-object p2
 .end method
@@ -3340,12 +3675,12 @@
 .method private strokeFor(IZ)I
     .registers 5
 
-    .line 178
+    .line 182
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 179
+    .line 183
     const/4 v1, 0x2
 
     if-ne p1, v1, :cond_f
@@ -3362,7 +3697,7 @@
     :goto_e
     return p1
 
-    .line 180
+    .line 184
     :cond_f
     if-nez p1, :cond_19
 
@@ -3378,7 +3713,7 @@
     :goto_18
     return p1
 
-    .line 181
+    .line 185
     :cond_19
     if-eqz p2, :cond_1e
 
@@ -3396,7 +3731,7 @@
 .method private strokePx()I
     .registers 3
 
-    .line 197
+    .line 201
     const/high16 v0, 0x3fc00000    # 1.5f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
@@ -3419,14 +3754,14 @@
 .method private static textFace(I)Landroid/graphics/Typeface;
     .registers 4
 
-    .line 256
+    .line 309
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sTextFamily:Landroid/graphics/Typeface;
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_1c
 
-    .line 257
+    .line 310
     const/4 v0, 0x0
 
     move-object v2, v0
@@ -3437,14 +3772,14 @@
 
     move-result-object v0
 
-    .line 258
+    .line 311
     const-string v2, "instrument-sans"
 
     invoke-static {v2, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v2
 
-    .line 259
+    .line 312
     if-eqz v2, :cond_18
 
     if-eq v2, v0, :cond_18
@@ -3457,7 +3792,7 @@
     :goto_1a
     sput-object v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sTextFamily:Landroid/graphics/Typeface;
 
-    .line 261
+    .line 314
     :cond_1c
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sTextFamily:Landroid/graphics/Typeface;
 
@@ -3471,7 +3806,7 @@
 .method static textFits(Landroid/content/Context;I)Z
     .registers 5
 
-    .line 242
+    .line 295
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -3480,7 +3815,7 @@
 
     move-result-object p0
 
-    .line 243
+    .line 296
     const/high16 v0, 0x41880000    # 17.0f
 
     const/4 v1, 0x2
@@ -3489,7 +3824,7 @@
 
     move-result v0
 
-    .line 244
+    .line 297
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-static {v1, v2, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
@@ -3498,7 +3833,7 @@
 
     add-float/2addr v0, v1
 
-    .line 246
+    .line 299
     int-to-float p1, p1
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -3524,12 +3859,54 @@
     return p0
 .end method
 
+.method private widePad()F
+    .registers 2
+
+    .line 938
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->narrow()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/high16 v0, 0x41200000    # 10.0f
+
+    goto :goto_b
+
+    :cond_9
+    const/high16 v0, 0x41600000    # 14.0f
+
+    :goto_b
+    return v0
+.end method
+
+.method private wideTarget()F
+    .registers 2
+
+    .line 942
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->narrow()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/high16 v0, 0x41b00000    # 22.0f
+
+    goto :goto_b
+
+    :cond_9
+    const/high16 v0, 0x42100000    # 36.0f
+
+    :goto_b
+    return v0
+.end method
+
 
 # virtual methods
 .method apply(Lcom/android/systemui/plugins/qs/QSTile$State;)V
     .registers 13
 
-    .line 373
+    .line 426
     const-string v0, "ShoalQs"
 
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
@@ -3540,7 +3917,7 @@
 
     goto/16 :goto_1f7
 
-    .line 375
+    .line 428
     :cond_a
     iget-wide v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapAt:J
 
@@ -3552,7 +3929,7 @@
 
     if-ltz v1, :cond_4e
 
-    .line 376
+    .line 429
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapWasActive:Z
 
     iget v3, p1, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
@@ -3569,7 +3946,7 @@
 
     move-result v1
 
-    .line 377
+    .line 430
     if-nez v1, :cond_32
 
     iget v3, p1, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
@@ -3595,7 +3972,7 @@
 
     iput-wide v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapAt:J
 
-    .line 378
+    .line 431
     :cond_36
     if-eqz v1, :cond_4e
 
@@ -3609,32 +3986,32 @@
 
     if-eqz v3, :cond_4e
 
-    .line 380
+    .line 433
     if-ne v1, v2, :cond_47
 
     const/16 v1, 0x15
 
     goto :goto_49
 
-    .line 381
+    .line 434
     :cond_47
     const/16 v1, 0x16
 
-    .line 380
+    .line 433
     :goto_49
     :try_start_49
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->performHapticFeedback(I)Z
     :try_end_4c
     .catchall {:try_start_49 .. :try_end_4c} :catchall_4d
 
-    .line 383
+    .line 436
     goto :goto_4e
 
-    .line 382
+    .line 435
     :catchall_4d
     move-exception v1
 
-    .line 387
+    .line 440
     :cond_4e
     :goto_4e
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shownState:Z
@@ -3662,17 +4039,17 @@
     :cond_61
     move v1, v3
 
-    .line 388
+    .line 441
     :goto_62
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 389
+    .line 442
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shownState:Z
 
-    .line 390
+    .line 443
     nop
 
-    .line 392
+    .line 445
     const/4 v4, 0x0
 
     :try_start_68
@@ -3695,28 +4072,28 @@
     :cond_75
     move-object v5, v4
 
-    .line 395
+    .line 448
     :goto_76
     goto :goto_7e
 
-    .line 393
+    .line 446
     :catchall_77
     move-exception v5
 
-    .line 394
+    .line 447
     const-string v6, "icon supplier failed"
 
     invoke-static {v0, v6, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     move-object v5, v4
 
-    .line 396
+    .line 449
     :goto_7e
     if-nez v5, :cond_82
 
     iget-object v5, p1, Lcom/android/systemui/plugins/qs/QSTile$State;->icon:Lcom/android/systemui/plugins/qs/QSTile$Icon;
 
-    .line 397
+    .line 450
     :cond_82
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -3730,7 +4107,7 @@
 
     if-eqz v6, :cond_b5
 
-    .line 398
+    .line 451
     iget p1, p1, Lcom/android/systemui/plugins/qs/QSTile$State;->state:I
 
     const/4 v0, 0x2
@@ -3747,7 +4124,7 @@
 
     move-result-object p1
 
-    .line 399
+    .line 452
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     if-eqz v0, :cond_a5
@@ -3760,7 +4137,7 @@
 
     if-nez v0, :cond_b3
 
-    .line 400
+    .line 453
     :cond_a5
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNightGlyph;
 
@@ -3772,10 +4149,10 @@
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 401
+    .line 454
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconKey:Ljava/lang/Object;
 
-    .line 403
+    .line 456
     :cond_b3
     goto/16 :goto_1f3
 
@@ -3784,13 +4161,13 @@
 
     if-nez v5, :cond_100
 
-    .line 404
+    .line 457
     invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 405
+    .line 458
     iput-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconKey:Ljava/lang/Object;
 
-    .line 406
+    .line 459
     iget-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->nullIconLogged:Z
 
     if-eqz v5, :cond_c3
@@ -3802,7 +4179,7 @@
 
     move-result-object v4
 
-    .line 407
+    .line 460
     :goto_c7
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->isCustomSpec(Ljava/lang/String;)Z
 
@@ -3810,10 +4187,10 @@
 
     if-eqz v5, :cond_10d
 
-    .line 408
+    .line 461
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->nullIconLogged:Z
 
-    .line 409
+    .line 462
     iget-object v5, p1, Lcom/android/systemui/plugins/qs/QSTile$State;->iconSupplier:Ljava/util/function/Supplier;
 
     if-eqz v5, :cond_d4
@@ -3866,7 +4243,7 @@
 
     goto :goto_10d
 
-    .line 412
+    .line 465
     :cond_100
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
@@ -3886,12 +4263,12 @@
     :goto_10d
     goto/16 :goto_1f3
 
-    .line 413
+    .line 466
     :cond_10f
     :goto_10f
     nop
 
-    .line 415
+    .line 468
     :try_start_110
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getContext()Landroid/content/Context;
 
@@ -3911,21 +4288,21 @@
     :try_end_120
     .catchall {:try_start_110 .. :try_end_120} :catchall_121
 
-    .line 418
+    .line 471
     goto :goto_128
 
-    .line 416
+    .line 469
     :catchall_121
     move-exception v7
 
-    .line 417
+    .line 470
     const-string v8, "icon load failed"
 
     invoke-static {v0, v8, v7}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     move-object v7, v4
 
-    .line 419
+    .line 472
     :goto_128
     if-eqz v7, :cond_12e
 
@@ -3936,20 +4313,20 @@
     :cond_12e
     invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 420
+    .line 473
     iput-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconKey:Ljava/lang/Object;
 
-    .line 422
+    .line 475
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->diagnosticSpec()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 423
+    .line 476
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->isCustomSpec(Ljava/lang/String;)Z
 
     move-result v8
 
-    .line 425
+    .line 478
     if-nez v8, :cond_147
 
     if-eqz v4, :cond_147
@@ -3969,10 +4346,10 @@
     :goto_147
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconLogPending:Z
 
-    .line 426
+    .line 479
     if-eqz v8, :cond_1ea
 
-    .line 427
+    .line 480
     invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -3981,13 +4358,13 @@
 
     move-result-object v2
 
-    .line 428
+    .line 481
     if-eqz v7, :cond_1a4
 
-    .line 429
+    .line 482
     nop
 
-    .line 428
+    .line 481
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -4000,7 +4377,7 @@
 
     move-result v5
 
-    .line 429
+    .line 482
     invoke-virtual {v7}, Landroid/graphics/drawable/Drawable;->getIntrinsicHeight()I
 
     move-result v8
@@ -4135,10 +4512,10 @@
 
     move-result-object p1
 
-    .line 427
+    .line 480
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 432
+    .line 485
     :cond_1ea
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
@@ -4148,15 +4525,15 @@
 
     invoke-direct {p0, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->startIcon(Landroid/graphics/drawable/Drawable;Z)V
 
-    .line 434
+    .line 487
     :cond_1f3
     :goto_1f3
     invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->restyle(Z)V
 
-    .line 435
+    .line 488
     return-void
 
-    .line 373
+    .line 426
     :cond_1f7
     :goto_1f7
     return-void
@@ -4165,7 +4542,7 @@
 .method canReplace()Z
     .registers 4
 
-    .line 331
+    .line 384
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -4175,7 +4552,7 @@
 
     if-eqz v0, :cond_16
 
-    .line 332
+    .line 385
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
     check-cast v0, Lcom/android/systemui/qs/external/CustomTile;
@@ -4192,7 +4569,7 @@
 
     return v1
 
-    .line 333
+    .line 386
     :cond_16
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->owner:I
 
@@ -4210,7 +4587,7 @@
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
-    .line 334
+    .line 387
     invoke-interface {v0}, Lcom/android/systemui/plugins/qs/QSTile;->getCurrentTileUser()I
 
     move-result v0
@@ -4225,26 +4602,26 @@
 
     goto :goto_32
 
-    .line 338
+    .line 391
     :cond_31
     goto :goto_34
 
-    .line 335
+    .line 388
     :cond_32
     :goto_32
     return v1
 
-    .line 337
+    .line 390
     :catchall_33
     move-exception v0
 
-    .line 339
+    .line 392
     :goto_34
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->retryTiles()V
 
-    .line 340
+    .line 393
     const/4 v0, 0x0
 
     return v0
@@ -4253,14 +4630,14 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .registers 9
 
-    .line 569
+    .line 627
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->inSharedLayer:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 570
+    .line 628
     :cond_5
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
 
@@ -4270,7 +4647,7 @@
 
     move-result v1
 
-    .line 571
+    .line 629
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     const/4 v3, 0x0
@@ -4301,7 +4678,7 @@
     :cond_24
     move v2, v3
 
-    .line 572
+    .line 630
     :goto_25
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
@@ -4311,29 +4688,29 @@
 
     if-nez v2, :cond_30
 
-    .line 573
+    .line 631
     invoke-super {p0, p1}, Landroid/view/View;->draw(Landroid/graphics/Canvas;)V
 
-    .line 574
+    .line 632
     return-void
 
-    .line 576
+    .line 634
     :cond_30
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clipDirty:Z
 
     if-eqz v2, :cond_89
 
-    .line 577
+    .line 635
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clip:Landroid/graphics/Path;
 
     invoke-virtual {v2}, Landroid/graphics/Path;->reset()V
 
-    .line 578
+    .line 636
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-ne v2, v5, :cond_5d
 
-    .line 579
+    .line 637
     invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
 
     move-result v2
@@ -4358,7 +4735,7 @@
 
     move-result v2
 
-    .line 580
+    .line 638
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clip:Landroid/graphics/Path;
 
     int-to-float v0, v0
@@ -4373,10 +4750,10 @@
 
     invoke-virtual {v6, v0, v1, v2, v4}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 581
+    .line 639
     goto :goto_87
 
-    .line 582
+    .line 640
     :cond_5d
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopAboveY:F
 
@@ -4398,7 +4775,7 @@
 
     invoke-virtual {v0, v1, v2, v4, v6}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 583
+    .line 641
     :cond_72
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopBelowY:F
 
@@ -4420,18 +4797,18 @@
 
     invoke-virtual {v0, v1, v2, v4, v6}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 585
+    .line 643
     :cond_87
     :goto_87
     iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clipDirty:Z
 
-    .line 587
+    .line 645
     :cond_89
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v0
 
-    .line 588
+    .line 646
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-ne v1, v5, :cond_97
@@ -4447,26 +4824,26 @@
 
     invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipOutPath(Landroid/graphics/Path;)Z
 
-    .line 589
+    .line 647
     :goto_9c
     invoke-super {p0, p1}, Landroid/view/View;->draw(Landroid/graphics/Canvas;)V
 
-    .line 590
+    .line 648
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clip:Landroid/graphics/Path;
 
     invoke-direct {p0, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawCutEdge(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
 
-    .line 591
+    .line 649
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 592
+    .line 650
     return-void
 .end method
 
 .method drawShared(Landroid/graphics/Canvas;FFF)V
     .registers 23
 
-    .line 121
+    .line 125
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -4481,7 +4858,7 @@
 
     move-result v3
 
-    .line 123
+    .line 127
     iget v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     const/4 v6, 0x0
@@ -4492,7 +4869,7 @@
 
     if-ne v4, v8, :cond_3e
 
-    .line 124
+    .line 128
     invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v4
@@ -4515,12 +4892,12 @@
 
     move-result v4
 
-    .line 125
+    .line 129
     iget-object v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     invoke-virtual {v9}, Landroid/graphics/Path;->reset()V
 
-    .line 126
+    .line 130
     iget-object v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     int-to-float v10, v2
@@ -4535,14 +4912,14 @@
 
     invoke-virtual {v9, v10, v11, v4, v12}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 127
+    .line 131
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     invoke-virtual {v1, v4}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
     goto :goto_9f
 
-    .line 128
+    .line 132
     :cond_3e
     iget v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
@@ -4564,13 +4941,13 @@
 
     if-nez v4, :cond_9f
 
-    .line 129
+    .line 133
     :cond_52
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
 
-    .line 130
+    .line 134
     int-to-float v4, v2
 
     iget v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopX:F
@@ -4585,7 +4962,7 @@
 
     div-float/2addr v4, v9
 
-    .line 131
+    .line 135
     iget v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopAboveY:F
 
     invoke-static {v9}, Ljava/lang/Float;->isNaN(F)Z
@@ -4618,7 +4995,7 @@
 
     invoke-virtual {v9, v4, v10, v11, v12}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 132
+    .line 136
     :cond_7d
     iget v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopBelowY:F
 
@@ -4652,7 +5029,7 @@
 
     invoke-virtual {v9, v4, v10, v11, v12}, Landroid/graphics/Path;->addCircle(FFFLandroid/graphics/Path$Direction;)V
 
-    .line 133
+    .line 137
     :cond_99
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
@@ -4660,12 +5037,12 @@
 
     goto :goto_a0
 
-    .line 128
+    .line 132
     :cond_9f
     :goto_9f
     nop
 
-    .line 135
+    .line 139
     :goto_a0
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
@@ -4673,7 +5050,7 @@
 
     invoke-virtual {v4, v9, v9, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
 
-    .line 136
+    .line 140
     iget-boolean v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
     if-eqz v4, :cond_b7
@@ -4702,12 +5079,12 @@
     :goto_b9
     move v15, v4
 
-    .line 137
+    .line 141
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v4, v15}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 138
+    .line 142
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
     const/4 v7, 0x1
@@ -4723,20 +5100,20 @@
     :cond_c9
     move v4, v7
 
-    .line 139
+    .line 143
     :goto_ca
     invoke-direct {v0, v4, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fillFor(IZ)I
 
     move-result v7
 
-    .line 140
+    .line 144
     invoke-direct {v0, v4, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fillFor(IZ)I
 
     move-result v4
 
     if-eq v7, v4, :cond_eb
 
-    .line 141
+    .line 145
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
     iget-object v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->current:[I
@@ -4759,28 +5136,28 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 143
+    .line 147
     :cond_eb
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedBackground:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v4, v1}, Landroid/graphics/drawable/GradientDrawable;->draw(Landroid/graphics/Canvas;)V
 
-    .line 144
+    .line 148
     invoke-virtual {v1, v9, v9, v2, v3}, Landroid/graphics/Canvas;->clipRect(IIII)Z
 
-    .line 145
+    .line 149
     iget v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-ne v4, v8, :cond_fd
 
-    .line 146
+    .line 150
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     invoke-direct {v0, v1, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawCutEdge(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
 
     goto :goto_131
 
-    .line 147
+    .line 151
     :cond_fd
     invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopedWide()Z
 
@@ -4800,12 +5177,12 @@
 
     if-eqz v4, :cond_131
 
-    .line 149
+    .line 153
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedOutline:Landroid/graphics/Path;
 
     invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
 
-    .line 150
+    .line 154
     iget-object v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedOutline:Landroid/graphics/Path;
 
     int-to-float v13, v2
@@ -4822,55 +5199,55 @@
 
     invoke-virtual/range {v10 .. v17}, Landroid/graphics/Path;->addRoundRect(FFFFFFLandroid/graphics/Path$Direction;)V
 
-    .line 151
+    .line 155
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
     move-result v4
 
-    .line 152
+    .line 156
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedOutline:Landroid/graphics/Path;
 
     invoke-virtual {v1, v6}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 153
+    .line 157
     iget-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedClip:Landroid/graphics/Path;
 
     invoke-direct {v0, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawCutEdge(Landroid/graphics/Canvas;Landroid/graphics/Path;)V
 
-    .line 154
+    .line 158
     invoke-virtual {v1, v4}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 156
+    .line 160
     :cond_131
     :goto_131
     move v4, v15
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawRowOutline(Landroid/graphics/Canvas;IIFF)V
 
-    .line 157
+    .line 161
     invoke-direct {v0, v1, v2, v3, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawContent(Landroid/graphics/Canvas;IIF)V
 
-    .line 158
+    .line 162
     return-void
 .end method
 
 .method protected drawableStateChanged()V
     .registers 1
 
-    .line 788
+    .line 863
     invoke-super {p0}, Landroid/view/View;->drawableStateChanged()V
 
-    .line 789
+    .line 864
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidate()V
 
-    .line 790
+    .line 865
     return-void
 .end method
 
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 3
 
-    .line 554
+    .line 612
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
     if-nez v0, :cond_d
@@ -4885,18 +5262,18 @@
 
     return-object v0
 
-    .line 555
+    .line 613
     :cond_d
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 556
+    .line 614
     if-eqz v0, :cond_18
 
     iget-object v1, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->expandedAccessibilityClassName:Ljava/lang/String;
 
     if-eqz v1, :cond_18
 
-    .line 557
+    .line 615
     iget-object v0, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->expandedAccessibilityClassName:Ljava/lang/String;
 
     goto :goto_1a
@@ -4904,7 +5281,7 @@
     :cond_18
     const-string v0, "android.widget.Button"
 
-    .line 556
+    .line 614
     :goto_1a
     return-object v0
 .end method
@@ -4912,10 +5289,10 @@
 .method initialState()Lcom/android/systemui/plugins/qs/QSTile$State;
     .registers 2
 
-    .line 345
+    .line 398
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->restyle()V
 
-    .line 346
+    .line 399
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->replacing:Z
 
     if-nez v0, :cond_e
@@ -4928,13 +5305,13 @@
 
     return-object v0
 
-    .line 348
+    .line 401
     :cond_e
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
     invoke-interface {v0}, Lcom/android/systemui/plugins/qs/QSTile;->refreshState()V
 
-    .line 349
+    .line 402
     const/4 v0, 0x0
 
     return-object v0
@@ -4943,7 +5320,7 @@
 .method public invalidateDrawable(Landroid/graphics/drawable/Drawable;)V
     .registers 3
 
-    .line 112
+    .line 116
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     if-ne p1, v0, :cond_c
@@ -4952,16 +5329,16 @@
 
     if-eqz v0, :cond_c
 
-    .line 113
+    .line 117
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
     goto :goto_f
 
-    .line 115
+    .line 119
     :cond_c
     invoke-super {p0, p1}, Landroid/view/View;->invalidateDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 117
+    .line 121
     :goto_f
     return-void
 .end method
@@ -4969,7 +5346,7 @@
 .method synthetic lambda$animateTo$0$com-android-systemui-samsung-quicksetting-shoal-ShoalTileView(Landroid/animation/ValueAnimator;)V
     .registers 6
 
-    .line 517
+    .line 575
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -4980,7 +5357,7 @@
 
     move-result p1
 
-    .line 518
+    .line 576
     const/4 v0, 0x0
 
     :goto_b
@@ -5008,29 +5385,128 @@
 
     goto :goto_b
 
-    .line 519
+    .line 577
     :cond_21
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->mixed:[I
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setColors([I)V
 
-    .line 520
+    .line 578
     return-void
 .end method
 
 .method synthetic lambda$onStateChanged$0$com-android-systemui-samsung-quicksetting-shoal-ShoalTileView(Lcom/android/systemui/plugins/qs/QSTile$State;)V
     .registers 2
 
-    .line 364
+    .line 417
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->apply(Lcom/android/systemui/plugins/qs/QSTile$State;)V
 
     return-void
 .end method
 
+.method nameFits(I)Z
+    .registers 9
+
+    .line 273
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->narrowRoom(I)F
+
+    move-result p1
+
+    .line 274
+    new-instance v0, Landroid/text/TextPaint;
+
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    invoke-direct {v0, v1}, Landroid/text/TextPaint;-><init>(Landroid/graphics/Paint;)V
+
+    .line 275
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
+
+    move-result v2
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v1
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    .line 276
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-interface {v1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, " "
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    move v5, v4
+
+    :goto_2c
+    if-ge v5, v2, :cond_3b
+
+    aget-object v6, v1, v5
+
+    invoke-virtual {v0, v6}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v6
+
+    invoke-static {v3, v6}, Ljava/lang/Math;->max(FF)F
+
+    move-result v3
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_2c
+
+    .line 277
+    :cond_3b
+    cmpg-float v1, v3, p1
+
+    if-lez v1, :cond_4d
+
+    const-string v1, "\u2026"
+
+    invoke-virtual {v0, v1}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v0
+
+    sub-float/2addr p1, v0
+
+    const/high16 v0, 0x40000000    # 2.0f
+
+    div-float/2addr v3, v0
+
+    cmpl-float p1, p1, v3
+
+    if-ltz p1, :cond_4e
+
+    :cond_4d
+    const/4 v4, 0x1
+
+    :cond_4e
+    return v4
+.end method
+
 .method protected onDetachedFromWindow()V
     .registers 2
 
-    .line 543
+    .line 601
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     if-eqz v0, :cond_16
@@ -5043,28 +5519,28 @@
 
     if-eqz v0, :cond_16
 
-    .line 544
+    .line 602
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->anim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 545
+    .line 603
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->toColors:[I
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setColors([I)V
 
-    .line 547
+    .line 605
     :cond_16
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
 
-    .line 548
+    .line 606
     return-void
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 5
 
-    .line 596
+    .line 654
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getWidth()I
 
     move-result v0
@@ -5077,29 +5553,29 @@
 
     invoke-direct {p0, p1, v0, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->drawContent(Landroid/graphics/Canvas;IIF)V
 
-    .line 597
+    .line 655
     return-void
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 10
 
-    .line 938
+    .line 1032
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 939
+    .line 1033
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
     if-eqz v0, :cond_8
 
     return-void
 
-    .line 941
+    .line 1035
     :cond_8
     :try_start_8
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 942
+    .line 1036
     const/4 v1, 0x1
 
     if-eqz v0, :cond_10
@@ -5111,7 +5587,7 @@
     :cond_10
     move v2, v1
 
-    .line 944
+    .line 1038
     :goto_11
     const/4 v3, 0x0
 
@@ -5124,7 +5600,7 @@
     :cond_17
     move-object v4, v3
 
-    .line 945
+    .line 1039
     :goto_18
     invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -5136,7 +5612,7 @@
 
     if-eqz v5, :cond_52
 
-    .line 946
+    .line 1040
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -5147,12 +5623,12 @@
 
     move-result-object v4
 
-    .line 947
+    .line 1041
     if-eqz v0, :cond_2e
 
     iget-object v3, v0, Lcom/android/systemui/plugins/qs/QSTile$State;->secondaryLabel:Ljava/lang/CharSequence;
 
-    .line 948
+    .line 1042
     :cond_2e
     invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -5164,7 +5640,7 @@
 
     goto :goto_52
 
-    .line 949
+    .line 1043
     :cond_36
     invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -5180,7 +5656,7 @@
 
     goto :goto_52
 
-    .line 950
+    .line 1044
     :cond_43
     const/4 v0, 0x3
 
@@ -5198,7 +5674,7 @@
 
     move-result-object v4
 
-    .line 952
+    .line 1046
     :cond_52
     :goto_52
     invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -5209,7 +5685,7 @@
 
     invoke-virtual {p1, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->setStateDescription(Ljava/lang/CharSequence;)V
 
-    .line 953
+    .line 1047
     :cond_5b
     const-string v0, "android.widget.Switch"
 
@@ -5229,10 +5705,10 @@
 
     if-eqz v2, :cond_77
 
-    .line 955
+    .line 1049
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCheckable(Z)V
 
-    .line 956
+    .line 1050
     if-ne v2, v7, :cond_73
 
     goto :goto_74
@@ -5243,7 +5719,7 @@
     :goto_74
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setChecked(Z)V
 
-    .line 958
+    .line 1052
     :cond_77
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
@@ -5251,10 +5727,10 @@
 
     move-result v0
 
-    .line 959
+    .line 1053
     new-instance v1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
-    .line 961
+    .line 1055
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
     :try_end_81
     .catchall {:try_start_8 .. :try_end_81} :catchall_b4
@@ -5267,7 +5743,7 @@
 
     if-eqz v0, :cond_8e
 
-    .line 962
+    .line 1056
     :try_start_89
     invoke-direct {p0, v4, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->string(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
@@ -5275,7 +5751,7 @@
 
     goto :goto_96
 
-    .line 963
+    .line 1057
     :cond_8e
     const-string v2, "accessibility_long_click_tile"
 
@@ -5290,20 +5766,20 @@
 
     invoke-direct {v1, v5, v2}, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;-><init>(ILjava/lang/CharSequence;)V
 
-    .line 959
+    .line 1053
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
 
-    .line 964
+    .line 1058
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
     if-eqz v1, :cond_b3
 
     if-eqz v0, :cond_b3
 
-    .line 965
+    .line 1059
     new-instance v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
-    .line 966
+    .line 1060
     invoke-direct {p0, v4, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->string(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -5312,27 +5788,27 @@
 
     invoke-direct {v0, v2, v1}, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;-><init>(ILjava/lang/CharSequence;)V
 
-    .line 965
+    .line 1059
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
     :try_end_b3
     .catchall {:try_start_89 .. :try_end_b3} :catchall_b4
 
-    .line 970
+    .line 1064
     :cond_b3
     goto :goto_bc
 
-    .line 968
+    .line 1062
     :catchall_b4
     move-exception p1
 
-    .line 969
+    .line 1063
     const-string v0, "ShoalQs"
 
     const-string v1, "accessibility info"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 971
+    .line 1065
     :goto_bc
     return-void
 .end method
@@ -5340,27 +5816,27 @@
 .method protected onSizeChanged(IIII)V
     .registers 5
 
-    .line 304
+    .line 357
     invoke-super {p0, p1, p2, p3, p4}, Landroid/view/View;->onSizeChanged(IIII)V
 
-    .line 305
+    .line 358
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clipDirty:Z
 
-    .line 306
+    .line 359
     return-void
 .end method
 
 .method public onStateChanged(Lcom/android/systemui/plugins/qs/QSTile$State;)V
     .registers 4
 
-    .line 355
+    .line 408
     if-nez p1, :cond_3
 
     return-void
 
-    .line 358
+    .line 411
     :cond_3
     :try_start_3
     invoke-virtual {p1}, Lcom/android/systemui/plugins/qs/QSTile$State;->copy()Lcom/android/systemui/plugins/qs/QSTile$State;
@@ -5369,15 +5845,15 @@
     :try_end_7
     .catchall {:try_start_3 .. :try_end_7} :catchall_16
 
-    .line 362
+    .line 415
     nop
 
-    .line 363
+    .line 416
     if-nez p1, :cond_b
 
     return-void
 
-    .line 364
+    .line 417
     :cond_b
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
@@ -5387,33 +5863,33 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->onMain(Ljava/lang/Runnable;)V
 
-    .line 365
+    .line 418
     return-void
 
-    .line 359
+    .line 412
     :catchall_16
     move-exception p1
 
-    .line 360
+    .line 413
     const-string v0, "ShoalQs"
 
     const-string v1, "state copy failed"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 361
+    .line 414
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 4
 
-    .line 844
+    .line 919
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 845
+    .line 920
     if-nez v0, :cond_c
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -5422,13 +5898,13 @@
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->downX:F
 
-    .line 846
+    .line 921
     :cond_c
     invoke-super {p0, p1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
     move-result p1
 
-    .line 847
+    .line 922
     const/4 v1, 0x3
 
     if-ne v0, v1, :cond_17
@@ -5437,7 +5913,7 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->downX:F
 
-    .line 848
+    .line 923
     :cond_17
     return p1
 .end method
@@ -5445,7 +5921,7 @@
 .method public performAccessibilityAction(ILandroid/os/Bundle;)Z
     .registers 5
 
-    .line 975
+    .line 1069
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
     const/4 v1, 0x0
@@ -5454,13 +5930,13 @@
 
     return v1
 
-    .line 976
+    .line 1070
     :cond_6
     const v0, 0x7e5a0001
 
     if-ne p1, v0, :cond_2b
 
-    .line 979
+    .line 1073
     :try_start_b
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->wide:Z
 
@@ -5491,21 +5967,21 @@
     :cond_21
     return v1
 
-    .line 980
+    .line 1074
     :catchall_22
     move-exception p1
 
-    .line 981
+    .line 1075
     const-string p2, "ShoalQs"
 
     const-string v0, "accessibility details"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 982
+    .line 1076
     return v1
 
-    .line 985
+    .line 1079
     :cond_2b
     invoke-super {p0, p1, p2}, Landroid/view/View;->performAccessibilityAction(ILandroid/os/Bundle;)Z
 
@@ -5517,7 +5993,7 @@
 .method public performClick()Z
     .registers 6
 
-    .line 859
+    .line 953
     const-string v0, "ShoalQs"
 
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
@@ -5528,34 +6004,34 @@
 
     return v2
 
-    .line 860
+    .line 954
     :cond_8
     nop
 
-    .line 861
+    .line 955
     const/high16 v1, -0x40800000    # -1.0f
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->downX:F
 
-    .line 863
+    .line 957
     :try_start_d
     invoke-super {p0}, Landroid/view/View;->performClick()Z
     :try_end_10
     .catchall {:try_start_d .. :try_end_10} :catchall_11
 
-    .line 867
+    .line 961
     goto :goto_17
 
-    .line 865
+    .line 959
     :catchall_11
     move-exception v1
 
-    .line 866
+    .line 960
     const-string v3, "click feedback"
 
     invoke-static {v0, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 869
+    .line 963
     :goto_17
     const/4 v1, 0x1
 
@@ -5566,7 +6042,7 @@
 
     if-nez v3, :cond_3f
 
-    .line 870
+    .line 964
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->diagnosticSpec()Ljava/lang/String;
 
     move-result-object v2
@@ -5599,7 +6075,7 @@
 
     goto :goto_60
 
-    .line 876
+    .line 970
     :cond_3f
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
@@ -5618,14 +6094,14 @@
     :cond_4b
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapWasActive:Z
 
-    .line 877
+    .line 971
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
     iput-wide v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapAt:J
 
-    .line 878
+    .line 972
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tile:Lcom/android/systemui/plugins/qs/QSTile;
 
     invoke-static {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs;->cycleTap(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)Z
@@ -5640,21 +6116,21 @@
     :try_end_60
     .catchall {:try_start_18 .. :try_end_60} :catchall_61
 
-    .line 882
+    .line 976
     :cond_60
     :goto_60
     goto :goto_67
 
-    .line 880
+    .line 974
     :catchall_61
     move-exception v2
 
-    .line 881
+    .line 975
     const-string v3, "click failed"
 
     invoke-static {v0, v3, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 883
+    .line 977
     :goto_67
     return v1
 .end method
@@ -5662,7 +6138,7 @@
 .method public performLongClick()Z
     .registers 2
 
-    .line 888
+    .line 982
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
     if-eqz v0, :cond_6
@@ -5671,11 +6147,11 @@
 
     return v0
 
-    .line 889
+    .line 983
     :cond_6
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->longClick()V
 
-    .line 890
+    .line 984
     const/4 v0, 0x1
 
     return v0
@@ -5684,7 +6160,7 @@
 .method public performLongClick(FF)Z
     .registers 3
 
-    .line 895
+    .line 989
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
     if-eqz p1, :cond_6
@@ -5693,11 +6169,11 @@
 
     return p1
 
-    .line 896
+    .line 990
     :cond_6
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->longClick()V
 
-    .line 897
+    .line 991
     const/4 p1, 0x1
 
     return p1
@@ -5706,78 +6182,78 @@
 .method restyle()V
     .registers 2
 
-    .line 439
+    .line 492
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->restyle(Z)V
 
-    .line 440
+    .line 493
     return-void
 .end method
 
 .method retire()V
     .registers 4
 
-    .line 312
+    .line 365
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->released:Z
 
-    .line 313
+    .line 366
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->state:Lcom/android/systemui/plugins/qs/QSTile$State;
 
-    .line 314
+    .line 367
     const-wide/16 v1, -0x1
 
     iput-wide v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->tapAt:J
 
-    .line 315
+    .line 368
     const-string v1, ""
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sub:Ljava/lang/CharSequence;
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
 
-    .line 316
+    .line 369
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->subFit:Ljava/lang/CharSequence;
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelFit:Ljava/lang/CharSequence;
 
-    .line 317
+    .line 370
     const/4 v1, -0x1
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->fitWidth:I
 
-    .line 318
+    .line 371
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->iconKey:Ljava/lang/Object;
 
-    .line 319
+    .line 372
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 320
+    .line 373
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setEnabled(Z)V
 
-    .line 321
+    .line 374
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 322
+    .line 375
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->setStateDescription(Ljava/lang/CharSequence;)V
 
-    .line 323
+    .line 376
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
-    .line 324
+    .line 377
     return-void
 .end method
 
 .method setInSharedLayer(ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalSharedTiles;)V
     .registers 4
 
-    .line 100
+    .line 104
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->inSharedLayer:Z
 
     if-ne p1, v0, :cond_9
@@ -5788,24 +6264,24 @@
 
     return-void
 
-    .line 101
+    .line 105
     :cond_9
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->inSharedLayer:Z
 
-    .line 102
+    .line 106
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sharedRenderer:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalSharedTiles;
 
-    .line 103
+    .line 107
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidate()V
 
-    .line 104
+    .line 108
     return-void
 .end method
 
 .method setShape(IFFFF)V
     .registers 7
 
-    .line 278
+    .line 331
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
     if-ne p1, v0, :cond_21
@@ -5838,58 +6314,58 @@
 
     if-nez v0, :cond_21
 
-    .line 280
+    .line 333
     return-void
 
-    .line 282
+    .line 335
     :cond_21
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->shape:I
 
-    .line 283
+    .line 336
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopAboveY:F
 
-    .line 284
+    .line 337
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopBelowY:F
 
-    .line 285
+    .line 338
     iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopX:F
 
-    .line 286
+    .line 339
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->scoopRadius:F
 
-    .line 287
+    .line 340
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->clipDirty:Z
 
-    .line 288
+    .line 341
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->applyCorners()V
 
-    .line 289
+    .line 342
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
 
-    .line 290
+    .line 343
     return-void
 .end method
 
 .method public setShouldBlockVisibilityChanges(Z)V
     .registers 3
 
-    .line 1002
+    .line 1096
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->blockVisibility:Z
 
     if-ne p1, v0, :cond_5
 
     return-void
 
-    .line 1003
+    .line 1097
     :cond_5
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->blockVisibility:Z
 
-    .line 1004
+    .line 1098
     if-eqz p1, :cond_10
 
-    .line 1005
+    .line 1099
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->getVisibility()I
 
     move-result p1
@@ -5898,43 +6374,74 @@
 
     goto :goto_15
 
-    .line 1007
+    .line 1101
     :cond_10
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastVisibility:I
 
     invoke-super {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1009
+    .line 1103
     :goto_15
+    return-void
+.end method
+
+.method setTextScale(F)V
+    .registers 4
+
+    .line 288
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->heightFit:F
+
+    mul-float/2addr v0, p1
+
+    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->textFit:F
+
+    cmpl-float v0, v0, v1
+
+    if-nez v0, :cond_a
+
+    return-void
+
+    .line 289
+    :cond_a
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->heightFit:F
+
+    mul-float/2addr v0, p1
+
+    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sizeText(F)V
+
+    .line 290
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->invalidateContent()V
+
+    .line 291
     return-void
 .end method
 
 .method public setVisibility(I)V
     .registers 3
 
-    .line 1013
+    .line 1107
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->blockVisibility:Z
 
     if-eqz v0, :cond_7
 
-    .line 1014
+    .line 1108
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->lastVisibility:I
 
-    .line 1015
+    .line 1109
     return-void
 
-    .line 1017
+    .line 1111
     :cond_7
     invoke-super {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1018
+    .line 1112
     return-void
 .end method
 
 .method protected verifyDrawable(Landroid/graphics/drawable/Drawable;)Z
     .registers 3
 
-    .line 794
+    .line 869
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->icon:Landroid/graphics/drawable/Drawable;
 
     if-eq p1, v0, :cond_d
@@ -5958,4 +6465,117 @@
 
     :goto_e
     return p1
+.end method
+
+.method wordScale(I)F
+    .registers 11
+
+    .line 256
+    invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->narrowRoom(I)F
+
+    move-result p1
+
+    .line 257
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->heightFit:F
+
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->sp(F)F
+
+    move-result v2
+
+    mul-float/2addr v0, v2
+
+    .line 258
+    invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->dp(F)F
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
+
+    move-result v1
+
+    .line 259
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->label:Ljava/lang/CharSequence;
+
+    invoke-interface {v2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, " "
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 260
+    new-instance v3, Landroid/text/TextPaint;
+
+    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->labelPaint:Landroid/text/TextPaint;
+
+    invoke-direct {v3, v4}, Landroid/text/TextPaint;-><init>(Landroid/graphics/Paint;)V
+
+    .line 262
+    move v4, v0
+
+    :goto_29
+    cmpl-float v5, v4, v1
+
+    if-lez v5, :cond_4f
+
+    .line 263
+    invoke-virtual {v3, v4}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    .line 264
+    nop
+
+    .line 265
+    array-length v5, v2
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    :goto_34
+    if-ge v7, v5, :cond_43
+
+    aget-object v8, v2, v7
+
+    invoke-virtual {v3, v8}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v8
+
+    invoke-static {v6, v8}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_34
+
+    .line 266
+    :cond_43
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    sub-float v7, p1, v5
+
+    cmpg-float v6, v6, v7
+
+    if-gtz v6, :cond_4d
+
+    div-float/2addr v4, v0
+
+    return v4
+
+    .line 262
+    :cond_4d
+    sub-float/2addr v4, v5
+
+    goto :goto_29
+
+    .line 268
+    :cond_4f
+    div-float/2addr v1, v0
+
+    return v1
 .end method

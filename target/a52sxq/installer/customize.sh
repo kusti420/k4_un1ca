@@ -67,6 +67,9 @@ if [ ! -f "$SRC_DIR/target/$TARGET_CODENAME/patches/kernel_selector/disable" ]; 
     cp -f "$KSEL_CONF" "$TMP_DIR/kernels/kernels.conf" || return 1
     cat "$KSEL_DIR/twrp/board.sh" "$KSEL_DIR/twrp/keep-kernel.sh" > "$TMP_DIR/kernels/keep-kernel.sh" || return 1
     KSEL_KEEP_PROP > "$TMP_DIR/kernels/keep-kernel.prop" || return 1
+    for p in bin/a52_bpfcheck etc/bpf/a52_netd.o; do
+        [ ! -f "$WORK_DIR/system/system/$p" ] || cp -f "$WORK_DIR/system/system/$p" "$TMP_DIR/kernels/" || return 1
+    done
     KSEL_DEVS=()
     for p in boot vendor_boot dtbo; do
         KSEL_GOT="$(GET_DEVICE_FROM_MOUNTPOINT "/$p")" || return 1

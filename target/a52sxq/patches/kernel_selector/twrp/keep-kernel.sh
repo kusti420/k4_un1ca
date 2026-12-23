@@ -756,11 +756,10 @@ if [ "$TESTMODE" = 1 ]; then
 	[ -n "$MENU_WAIT" ] || MENU=0
 fi
 [ "$PLANMODE" = 1 ] && MENU=1
-# an unattended flash (TWRP runs an openrecoveryscript, e.g. the Settings OTA: TWRP keeps /tmp/openrecoveryscript
-# while it runs one, openrecoveryscript.cpp run_script_file): the menu never waits, the preselected entry is taken
-ORS=0
-# only an installing script is unattended; a leftover "sideload" script means the user is at the phone
-grep -qs '^[[:space:]]*install[[:space:]]' "$R/tmp/openrecoveryscript" && { ORS=1; MENU_WAIT=0; }
+# an unattended flash (the Settings OTA, a recovery script): the menu never waits, the preselected entry is taken.
+# The zip's update-binary (aroma/update-binary) decides that, for both recoveries, and clears the mark of an earlier run.
+UNATTENDED=0
+[ -e "$R/tmp/k4-unattended" ] && { UNATTENDED=1; MENU_WAIT=0; }
 menu_label() {
 	case $1 in
 	5.4-rootfree) printf '%s' "5.4 no root (not recommended)";;
@@ -925,6 +924,21 @@ apex_field() (
 
 # Reassemble only the active module in private temporary storage, exactly
 # as apexd maps the pinned sectors of userdata. Never mount or modify it.
+# module_check <active Tethering APEX>: a52_bpfcheck (from the ROM zip) on its BPF objects, against this zip's
+# netd object. Leaves its exit code in $T/module.rc: 0 works on 5.4, 1 cannot, 2 or no file: cannot tell.
+module_check() {
+	local chk=${KSEL_BPFCHECK:-/tmp/k4-bpfcheck} netd=${KSEL_NETD:-/tmp/k4-netd.o} rc
+	[ -f "$chk" ] && [ -f "$netd" ] || return 0
+	chmod 755 "$chk" && mkdir -p "$T/module" || return 0
+	if unzip -p "$1" apex_payload.img > "$T/payload.img" && mount -o ro,loop "$T/payload.img" "$T/module"; then
+		rc=0; "$chk" "$T/module/etc/bpf/mainline" "$netd" >&2 || rc=$?
+		echo "$rc" > "$T/module.rc"
+		# The verdict is already written; a mount left behind is read-only and ends with the recovery session.
+		umount "$T/module" || umount -l "$T/module" || ui_print "Note: Tethering image still mounted"
+	fi
+	rm -f "$T/payload.img"
+}
+
 tethering_version() (
 	set -o pipefail || exit 1
 	umask 077
@@ -964,14 +978,19 @@ tethering_version() (
 		head -c "$end" "$T/train.zip" > "$T/train.cut" && mv -f "$T/train.cut" "$T/train.zip" || exit 1
 	fi
 	unzip -p "$T/train.zip" apex_manifest.pb | head -c 262145 > "$T/apex.pb" || exit 1
-	apex_field "$T/apex.pb" version "$module"
+	v=$(apex_field "$T/apex.pb" version "$module") || exit 1
+	# a version this update does not list: let the module's own objects decide
+	grep -Fq "# Tethering $v (" "$CONF" || module_check "$T/train.zip"
+	echo "$v"
 )
 
 # Match KernelModel.tetheringBlock: no transition on 5.4 itself unless a
 # 6.12 marker contradicts the release. Use the verified list from the incoming build.
 check_tethering() {
-	local v
+	local v mrc
 	TETHER_BLOCK=""
+	TETHER_FAILS=0
+	rm -f "$T/module.rc"
 	grep -q '^# Tethering ' "$CONF" || { [ "$?" = 1 ] && return 0; return 1; }
 	case "$rel" in
 	5.4.*)
@@ -985,7 +1004,12 @@ check_tethering() {
 	if ! v=$(tethering_version); then
 		TETHER_BLOCK="Cannot verify active Tethering. Switching to 5.4 is unsafe."
 	elif [ "$v" != factory ] && ! grep -Fq "# Tethering $v (" "$CONF"; then
-		TETHER_BLOCK="Tethering $v is not supported on 5.4 by this update."
+		mrc=$(cat "$T/module.rc" 2>/dev/null) || mrc=2
+		case $mrc in
+		0) ;;
+		1) TETHER_FAILS=1; TETHER_BLOCK="Tethering $v cannot run on 5.4.";;
+		*) TETHER_BLOCK="Tethering $v is not verified on 5.4.";;
+		esac
 	fi
 }
 
@@ -994,8 +1018,8 @@ check_tethering() {
 tether_warn() {
 	[ -n "$TETHER_BLOCK" ] || return 0
 	case $1 in 5.4|5.4-*) ;; *) return 0;; esac
-	ui_print "WARNING: 5.4 may break hotspot/tethering"
-	ui_print "(unverified; Settings > Kernel)"
+	ui_print "WARNING: 5.4 may not start (boot loop)"
+	ui_print "(Tethering update not verified)"
 }
 
 menu_choose() {
@@ -1049,6 +1073,7 @@ menu_choose() {
 	opts=$(echo $opts)
 	safe=$opts
 	[ -z "$TETHER_BLOCK" ] || safe=$(echo $allowed)
+	[ "${TETHER_FAILS:-0}" != 1 ] || opts=$safe
 	# an explicit Settings choice may be 5.4 (it wins); only the default below never is
 	exs=$safe
 	# the default (no key, unattended) is never 5.4 when anything else is offered (owner 2026-12-19)
@@ -1081,10 +1106,10 @@ menu_choose() {
 		*) note "kernel choice '$hook' from the installer front end is not offered here; using the key menu";;
 		esac
 	fi
-	if [ -z "$sel" ] && [ "$ORS" = 1 ]; then
+	if [ -z "$sel" ] && [ "$UNATTENDED" = 1 ]; then
 		sel=$pre
 		ui_print "Kernel: $(short_label "$sel")"
-		note "unattended install (recovery script): kernel $(menu_label "$sel")"
+		note "unattended install: kernel $(menu_label "$sel")"
 	fi
 	if [ -z "$sel" ]; then
 		ui_print "Kernel: Vol- = next, Vol+ = select"

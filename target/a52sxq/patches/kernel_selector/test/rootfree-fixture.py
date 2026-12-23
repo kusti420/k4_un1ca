@@ -45,11 +45,23 @@ def run(script, args, expected=0, **extra):
     result = subprocess.run(["sh", str(k/"twrp"/script), *args], env=dict(env, **extra),
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     assert (result.returncode == 0) == (expected == 0), (args, result.returncode, result.stdout)
+    return result.stdout
 
 
 def mode(expected):
     run("keep-kernel.sh", ["preflight", manifest, devices[2], devices[0]])
     assert (tmp/"k4-kernel-mode.prop").read_text().strip() == "mode="+expected
+
+
+def unreadable_intent():
+    """A damaged record never stops the ROM (owner 2026-12-19). It is named, not taken for a root-free choice, and
+    nothing is written by the check itself."""
+    before = hashes()
+    (tmp/"k4-kernel-mode.prop").unlink(missing_ok=True)
+    output = run("keep-kernel.sh", ["preflight", manifest, devices[2], devices[0]])
+    assert "Cannot verify the pending kernel choice on /cache" in output, output
+    assert (tmp/"k4-kernel-mode.prop").read_text().strip() == "mode=legacy"
+    assert hashes() == before
 
 
 def transaction(action, expected=0, **extra):
@@ -90,7 +102,7 @@ with zipfile.ZipFile(candidate) as z:
         return blob[4096:4096+ks], blob[offset:offset+rs]
     kernel, ramdisk = header(boot)
     assert ramdisk == header(original)[1] and boot[:8] + boot[12:4096] == original[:8] + original[12:4096]
-    assert hashlib.sha256(kernel).hexdigest() == "626e3220b656bc464a98dc49f70f83874516f100f0a73af0cf87866bda9bfb62"
+    assert hashlib.sha256(kernel).hexdigest() == "9406540465f78cd79e4cf8c55fd7c576ed6c9aa8632cb8ad04d958841c4d92b9"
     assert b"# CONFIG_KSU is not set" in zlib.decompress(kernel[kernel.index(b"IKCFG_ST")+8:], 31).splitlines()
     vendor = z.read("vendor_boot.img")
     original = (stock/"vendor_boot.img").read_bytes()
@@ -114,11 +126,12 @@ run("verify.sh", ["clear-intent"], K4_KSEL_TESTMODE="1")
 assert not journal.exists()
 for invalid in (b"", b"5.4-rootfree\nextra", b"6.12\n"):
     journal.write_bytes(invalid)
-    run("keep-kernel.sh", ["preflight", manifest, devices[2], devices[0]], 1)
+    unreadable_intent()
     assert journal.read_bytes() == invalid
 journal.unlink()
 journal.symlink_to(tmp/"missing")
-run("keep-kernel.sh", ["preflight", manifest, devices[2], devices[0]], 1)
+unreadable_intent()
+assert journal.is_symlink() and not (tmp/"missing").exists()
 journal.unlink()
 assert hashes() == old
 state.write_text("selected=6.12\n")

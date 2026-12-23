@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
 out="${1:-${SRC_DIR:-$(cd ../../../.. && pwd)}/out}"
 if [[ $# == 0 && ! -d "$out" ]]; then out="$HOME/agents/claude-handoff/oneui9-205-private/out"; fi
 test -s "$out/tools/bin/apktool.jar" || { echo "Missing apktool input"; exit 2; }
 tmp=$(mktemp -d)
 trap 'rm -r "$tmp"' EXIT
-javac --release 11 -d "$tmp" src/ui/History.java test/HistoryTest.java src/ui/Geometry.java test/GeometryTest.java
-java -cp "$tmp" com.android.systemui.k4.HistoryTest
-java -cp "$tmp" com.android.systemui.k4.GeometryTest
+timeout 120 javac --release 11 -d "$tmp" src/ui/History.java test/HistoryTest.java src/ui/Geometry.java test/GeometryTest.java
+timeout 120 java -cp "$tmp" com.android.systemui.k4.HistoryTest
+timeout 120 java -cp "$tmp" com.android.systemui.k4.GeometryTest
 python3 -B test/test_activity.py
 # Keep the unittest progress stream separate from JVM startup diagnostics.
 # Verify the exact number of launches too. A missing run cannot drop a banner.
@@ -37,10 +38,10 @@ host_suite test/test_triage.py 0
 host_suite test/test_trace.py 14
 bash test/test-boot.sh
 python3 -B test/reports/score.py --self-test
-for check in test_state.py test_network.py test_data_cause.py test_sims.py test_radio.py test_audio.py test_watch.py test_events.py test_persist.py test_session.py; do python3 -B "test/$check"; done
+for check in test_components.py test_words.py test_reset_cause.py test_state.py test_wifi_export.py test_network.py test_data_cause.py test_sims.py test_radio.py test_moments.py test_flow.py test_inputs.py test_anr.py test_audio.py test_watch.py test_events.py test_persist.py test_session.py; do python3 -B "test/$check"; done
 if [[ ${K4_BENCH:-0} == 1 ]]; then python3 -B test/bench_events.py; fi
-javac --release 11 -d "$tmp" src/ui/K4{Rules,Catalog}.java test/{Replay,RulesTest}.java
-java -cp "$tmp" com.android.systemui.k4.RulesTest
+timeout 120 javac --release 11 -d "$tmp" src/ui/K4{Rules,Catalog}.java test/{Replay,RulesTest}.java
+timeout 120 java -cp "$tmp" com.android.systemui.k4.RulesTest
 bash test/replay.sh "$tmp"
 APKTOOL_JAR="$out/tools/bin/apktool.jar" src/build.sh --check
 python3 -B test/check_patch.py "$out"

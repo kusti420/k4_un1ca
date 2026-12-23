@@ -5,6 +5,7 @@ python3 "$(dirname "$0")/owner_guard.py"
 python3 "$(dirname "$0")/reboot_dialog.py"
 python3 "$(dirname "$0")/ui_rows.py"
 python3 "$(dirname "$0")/values.py"
+python3 "$(dirname "$0")/empty_groups.py"
 cd "$(dirname "$0")/../SecSettings.apk/smali_classes3/com/samsung/android/settings/extended"
 python3 - <<'PY'
 from pathlib import Path
@@ -48,3 +49,5 @@ for name,key in [('pm/AppDowngrade','sec_ext_allow_downgrade'),('wm/SecureScreen
         'move-result p0','return p0'],name
 print('Both switches: 8 default reads, 4 writers, all user IDs and aggregate result checked')
 PY
+# framework hooks: answers and needless lookups, run from the smali in the patches
+PYTHONDONTWRITEBYTECODE=1 python3 ../../../../../../../test/hooks.py ../../../../../../..

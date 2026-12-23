@@ -69,29 +69,80 @@
     return-void
 .end method
 
+.method static display(Landroid/content/Context;ILjava/lang/String;)Ljava/lang/String;
+    .registers 5
+
+    .line 218
+    invoke-static {p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->labelParts(ILjava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_7
+
+    return-object p2
+
+    :cond_7
+    const/4 p2, 0x1
+
+    if-ne p1, p2, :cond_d
+
+    .line 220
+    const-string p1, "sec_ext_gpu_driver_module_name"
+
+    goto :goto_f
+
+    .line 221
+    :cond_d
+    const-string p1, "sec_ext_gpu_driver_added_name"
+
+    :goto_f
+    const/4 v1, 0x0
+
+    aget-object v1, v0, v1
+
+    aget-object p2, v0, p2
+
+    filled-new-array {v1, p2}, [Ljava/lang/Object;
+
+    move-result-object p2
+
+    .line 220
+    invoke-static {p0, p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static label(Landroid/content/Context;Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 221
+    .line 229
     const-string v0, "array"
 
     invoke-virtual {p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->anyEntry(Ljava/lang/String;)Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;
 
     move-result-object v1
 
-    if-eqz v1, :cond_f
+    if-eqz v1, :cond_15
 
-    .line 222
+    .line 230
     iget-object v2, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
 
-    if-eqz v2, :cond_f
+    if-eqz v2, :cond_15
 
-    iget-object p0, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
+    iget p1, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->kind:I
+
+    iget-object p2, v1, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Entry;->label:Ljava/lang/String;
+
+    invoke-static {p0, p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->display(Landroid/content/Context;ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
-    .line 223
-    :cond_f
+    .line 231
+    :cond_15
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->stockDriver()Ljava/lang/String;
 
     move-result-object v1
@@ -100,7 +151,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_32
+    if-eqz v1, :cond_38
 
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->vendorVersion()Ljava/lang/String;
 
@@ -110,9 +161,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_32
+    if-nez v1, :cond_38
 
-    .line 224
+    .line 232
     invoke-virtual {p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->vendorVersion()Ljava/lang/String;
 
     move-result-object p1
@@ -129,15 +180,15 @@
 
     return-object p0
 
-    .line 226
-    :cond_32
+    .line 234
+    :cond_38
     const-string v1, "m_"
 
     invoke-virtual {p2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_49
+    if-eqz v1, :cond_4f
 
     invoke-virtual {p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->moduleOf(Ljava/lang/String;)Ljava/lang/String;
 
@@ -155,8 +206,8 @@
 
     return-object p0
 
-    .line 227
-    :cond_49
+    .line 235
+    :cond_4f
     const-string p1, "u_"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -165,7 +216,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_61
 
     const-string p1, "sec_ext_gpu_driver_label_added"
 
@@ -177,14 +228,14 @@
 
     return-object p0
 
-    .line 229
-    :cond_5b
-    :try_start_5b
+    .line 237
+    :cond_61
+    :try_start_61
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    .line 230
+    .line 238
     const-string p1, "sec_ext_gpu_driver_values"
 
     invoke-static {v0, p1}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -195,7 +246,7 @@
 
     move-result-object p1
 
-    .line 231
+    .line 239
     const-string v2, "sec_ext_gpu_driver_entries"
 
     invoke-static {v0, v2}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -206,43 +257,43 @@
 
     move-result-object p0
 
-    .line 232
-    :goto_73
+    .line 240
+    :goto_79
     array-length v0, p1
 
-    if-ge v1, v0, :cond_87
+    if-ge v1, v0, :cond_8d
 
     array-length v0, p0
 
-    if-ge v1, v0, :cond_87
+    if-ge v1, v0, :cond_8d
 
-    .line 233
+    .line 241
     aget-object v0, p1, v1
 
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_84
+    if-eqz v0, :cond_8a
 
     aget-object p0, p0, v1
-    :try_end_83
-    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_5b .. :try_end_83} :catch_87
+    :try_end_89
+    .catch Landroid/content/res/Resources$NotFoundException; {:try_start_61 .. :try_end_89} :catch_8d
 
     return-object p0
 
-    :cond_84
+    :cond_8a
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_73
+    goto :goto_79
 
-    :catch_87
-    :cond_87
+    :catch_8d
+    :cond_8d
     const/16 p0, 0x5f
 
     const/16 p1, 0x2e
 
-    .line 237
+    .line 245
     invoke-virtual {p2, p0, p1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
@@ -280,14 +331,14 @@
 .method private lockedMessage()Ljava/lang/String;
     .registers 5
 
-    .line 245
+    .line 253
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->external()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 246
+    .line 254
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->label(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1054,7 +1105,7 @@
 .method private root()Ljava/lang/String;
     .registers 3
 
-    .line 241
+    .line 249
     iget-object v0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mModel:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;
 
     invoke-virtual {v0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->root()Ljava/lang/String;
@@ -1092,7 +1143,7 @@
 .method private static varargs string(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 4
 
-    .line 254
+    .line 262
     const-string v0, "string"
 
     invoke-static {v0, p1}, Lcom/samsung/android/settings/extended/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
@@ -1109,7 +1160,7 @@
 .method private varargs string(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
     .registers 3
 
-    .line 250
+    .line 258
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->mContext:Landroid/content/Context;
 
     invoke-static {p0, p1, p2}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverPreferenceController;->string(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -1400,7 +1451,7 @@
 .method public needUserInteraction(Ljava/lang/Object;)Lcom/samsung/android/settings/cube/Controllable$ControllableType;
     .registers 2
 
-    .line 274
+    .line 282
     sget-object p0, Lcom/samsung/android/settings/cube/Controllable$ControllableType;->NO_INTERACTION:Lcom/samsung/android/settings/cube/Controllable$ControllableType;
 
     return-object p0

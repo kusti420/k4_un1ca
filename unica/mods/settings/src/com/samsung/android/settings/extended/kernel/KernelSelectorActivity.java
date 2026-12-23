@@ -26,7 +26,7 @@ import com.samsung.android.settings.extended.utils.Utils;
  * /cache/recovery and this build's own kernel in /data/ota_package, write the TWRP script) and a reboot to recovery.
  * TWRP installs the zip and restarts the phone. With a lock screen credential the reboot goes through
  * RecoverySystem's recovery arguments, naming the zip for K4 recovery and asking TWRP to skip its decrypt page (KernelModel.recoveryArguments). Going back to 5.4 from another kernel is refused while a Tethering train this build does not
- * know is active (KernelModel.tetheringBlock).
+ * know is active and its BPF objects do not prove that 5.4 can run it (KernelModel.tetheringBlock).
  */
 public class KernelSelectorActivity extends Activity {
     private static final String TAG = "KernelSelector";
@@ -85,6 +85,13 @@ public class KernelSelectorActivity extends Activity {
 
     private void confirm(KernelModel.Entry e) {
         String blocked = mModel.tetheringBlock(e);
+        if (blocked != null && mModel.moduleFails()) {
+            // proven by the module's own objects: the phone would not start, so there is nothing to accept
+            KernelModel.Entry run = mModel.running();
+            error(str("sec_ext_kernel_err_tethering_fails", e.label, blocked,
+                    run != null ? run.label : str("sec_ext_kernel_not_built_in")));
+            return;
+        }
         if (blocked != null) {
             // a warning with an explicit "Switch anyway", Cancel being the safe choice (owner 2026-12-19)
             mDialog = builder()
@@ -108,7 +115,8 @@ public class KernelSelectorActivity extends Activity {
         boolean reinstall = e.id.equals(mModel.runningId());
         StringBuilder msg = new StringBuilder();
         if (e.experimental) msg.append(str("sec_ext_kernel_msg_experimental")).append("\n\n");
-        if (!e.notes.isEmpty()) msg.append(e.notes).append("\n\n");
+        String notes = notes(e);
+        if (!notes.isEmpty()) msg.append(notes).append("\n\n");
         msg.append(str("sec_ext_kernel_msg_how"));
         if (KernelModel.lockNotice(deviceSecure())) msg.append("\n\n").append(str("sec_ext_kernel_msg_lock"));
         if (e.isDefault) {
@@ -179,9 +187,11 @@ public class KernelSelectorActivity extends Activity {
                 break;
             case KernelModel.ERR_TETHERING:
                 KernelModel.Entry run = mModel.running();
-                msg = str("sec_ext_kernel_err_tethering", e.label, mModel.lastBlockedVersion(),
+                msg = str(mModel.moduleFails() ? "sec_ext_kernel_err_tethering_fails" : "sec_ext_kernel_err_tethering",
+                        e.label, mModel.lastBlockedVersion(),
                         run != null ? run.label : str("sec_ext_kernel_not_built_in"));
                 break;
+            case KernelModel.ERR_QUEUED: msg = str("sec_ext_kernel_err_queued"); break;
             case "reboot": msg = str("sec_ext_kernel_err_reboot"); break;
             default: msg = str("sec_ext_kernel_err_io");
         }
@@ -246,6 +256,12 @@ public class KernelSelectorActivity extends Activity {
                 == Configuration.UI_MODE_NIGHT_YES;
         return new AlertDialog.Builder(this, night ? android.R.style.Theme_DeviceDefault_Dialog_Alert
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert);
+    }
+
+    /** The kernel's note in the phone's language; the manifest's own line for a kernel without a string. */
+    private String notes(KernelModel.Entry e) {
+        int id = getResources().getIdentifier(KernelModel.notesString(e.id), "string", "com.android.settings");
+        return id != 0 ? getString(id) : e.notes;
     }
 
     private String str(String name, Object... args) {

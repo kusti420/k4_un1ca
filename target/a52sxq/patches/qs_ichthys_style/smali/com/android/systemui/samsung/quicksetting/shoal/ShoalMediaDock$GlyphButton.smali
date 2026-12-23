@@ -54,10 +54,10 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;FIZ)V
     .registers 7
 
-    .line 1298
+    .line 1341
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1285
+    .line 1328
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -66,69 +66,69 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
 
-    .line 1286
+    .line 1329
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->path:Landroid/graphics/Path;
 
-    .line 1287
+    .line 1330
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
-    .line 1288
+    .line 1331
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->arc:Landroid/graphics/RectF;
 
-    .line 1289
+    .line 1332
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->mask:Landroid/graphics/drawable/GradientDrawable;
 
-    .line 1299
+    .line 1342
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    .line 1300
+    .line 1343
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->density:F
 
-    .line 1301
+    .line 1344
     iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->glyph:I
 
-    .line 1302
+    .line 1345
     iput-boolean p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->disc:Z
 
-    .line 1303
+    .line 1346
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 1304
+    .line 1347
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->mask:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 1305
+    .line 1348
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->mask:Landroid/graphics/drawable/GradientDrawable;
 
     const/4 p2, -0x1
 
     invoke-virtual {p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1306
+    .line 1349
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1307
+    .line 1350
     new-instance p1, Landroid/graphics/drawable/RippleDrawable;
 
     const p2, 0x33ffffff
@@ -145,20 +145,20 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1308
+    .line 1351
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setClickable(Z)V
 
-    .line 1309
+    .line 1352
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setFocusable(Z)V
 
-    .line 1310
+    .line 1353
     return-void
 .end method
 
 .method private static centred(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
     .registers 3
 
-    .line 1320
+    .line 1363
     new-instance v0, Landroid/graphics/drawable/LayerDrawable;
 
     filled-new-array {p0}, [Landroid/graphics/drawable/Drawable;
@@ -167,17 +167,17 @@
 
     invoke-direct {v0, p0}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 1321
+    .line 1364
     const/4 p0, 0x0
 
     invoke-virtual {v0, p0, p1, p1}, Landroid/graphics/drawable/LayerDrawable;->setLayerSize(III)V
 
-    .line 1322
+    .line 1365
     const/16 p1, 0x11
 
     invoke-virtual {v0, p0, p1}, Landroid/graphics/drawable/LayerDrawable;->setLayerGravity(II)V
 
-    .line 1323
+    .line 1366
     return-object v0
 .end method
 
@@ -186,7 +186,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 1328
+    .line 1371
     const-string v0, "android.widget.Button"
 
     return-object v0
@@ -195,7 +195,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 10
 
-    .line 1362
+    .line 1405
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->disc:Z
 
     if-eqz v0, :cond_b
@@ -218,14 +218,14 @@
     :goto_11
     move v4, v0
 
-    .line 1363
+    .line 1406
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->buffering:Z
 
     const/high16 v1, 0x40000000    # 2.0f
 
     if-eqz v0, :cond_80
 
-    .line 1364
+    .line 1407
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->circle:I
 
     if-lez v0, :cond_1f
@@ -246,7 +246,7 @@
 
     mul-float/2addr v0, v2
 
-    .line 1365
+    .line 1408
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->arc:Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->getWidth()I
@@ -291,26 +291,26 @@
 
     invoke-virtual {v2, v3, v5, v6, v7}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1366
+    .line 1409
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1367
+    .line 1410
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1368
+    .line 1411
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 1369
+    .line 1412
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->density:F
@@ -319,7 +319,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1370
+    .line 1413
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -334,7 +334,7 @@
 
     mul-float v4, v0, v1
 
-    .line 1371
+    .line 1414
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->arc:Landroid/graphics/RectF;
 
     const/4 v6, 0x0
@@ -347,13 +347,13 @@
 
     invoke-virtual/range {v2 .. v7}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 1372
+    .line 1415
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->postInvalidateOnAnimation()V
 
-    .line 1373
+    .line 1416
     return-void
 
-    .line 1375
+    .line 1418
     :cond_80
     move-object v2, p1
 
@@ -361,14 +361,14 @@
 
     if-eqz p1, :cond_a4
 
-    .line 1376
+    .line 1419
     const/high16 p1, 0x41900000    # 18.0f
 
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->density:F
 
     mul-float v5, v0, p1
 
-    .line 1377
+    .line 1420
     move p1, v1
 
     move-object v1, v2
@@ -399,10 +399,10 @@
 
     invoke-static/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->paint(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;FFFFI)V
 
-    .line 1378
+    .line 1421
     return-void
 
-    .line 1380
+    .line 1423
     :cond_a4
     move p1, v1
 
@@ -414,10 +414,10 @@
 
     mul-float v3, v2, v0
 
-    .line 1381
+    .line 1424
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1382
+    .line 1425
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->getWidth()I
 
     move-result v0
@@ -440,7 +440,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 1383
+    .line 1426
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->glyph:I
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->paint:Landroid/graphics/Paint;
@@ -449,24 +449,24 @@
 
     invoke-static/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->drawGlyph(Landroid/graphics/Canvas;IFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 1384
+    .line 1427
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1385
+    .line 1428
     return-void
 .end method
 
 .method restyle()V
     .registers 4
 
-    .line 1333
+    .line 1376
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->disc:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_16
 
-    .line 1334
+    .line 1377
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
@@ -477,20 +477,20 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1335
+    .line 1378
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v0, v1, v1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     goto :goto_34
 
-    .line 1337
+    .line 1380
     :cond_16
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1338
+    .line 1381
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -517,42 +517,42 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1340
+    .line 1383
     :goto_34
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->invalidate()V
 
-    .line 1341
+    .line 1384
     return-void
 .end method
 
 .method setBuffering(Z)V
     .registers 3
 
-    .line 1350
+    .line 1393
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->buffering:Z
 
     if-ne p1, v0, :cond_5
 
     return-void
 
-    .line 1351
+    .line 1394
     :cond_5
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->buffering:Z
 
-    .line 1352
+    .line 1395
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->invalidate()V
 
-    .line 1353
+    .line 1396
     return-void
 .end method
 
 .method setCircle(I)V
     .registers 5
 
-    .line 1314
+    .line 1357
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->circle:I
 
-    .line 1315
+    .line 1358
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->bg:Landroid/graphics/drawable/GradientDrawable;
 
     invoke-static {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->centred(Landroid/graphics/drawable/Drawable;I)Landroid/graphics/drawable/Drawable;
@@ -561,7 +561,7 @@
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1316
+    .line 1359
     new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 
     const v1, 0x33ffffff
@@ -582,38 +582,38 @@
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1317
+    .line 1360
     return-void
 .end method
 
 .method setGlyph(I)V
     .registers 3
 
-    .line 1344
+    .line 1387
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->glyph:I
 
     if-ne p1, v0, :cond_5
 
     return-void
 
-    .line 1345
+    .line 1388
     :cond_5
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->glyph:I
 
-    .line 1346
+    .line 1389
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->invalidate()V
 
-    .line 1347
+    .line 1390
     return-void
 .end method
 
 .method setUsable(Z)V
     .registers 2
 
-    .line 1356
+    .line 1399
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setEnabled(Z)V
 
-    .line 1357
+    .line 1400
     if-eqz p1, :cond_8
 
     const/high16 p1, 0x3f800000    # 1.0f
@@ -626,6 +626,6 @@
     :goto_b
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setAlpha(F)V
 
-    .line 1358
+    .line 1401
     return-void
 .end method

@@ -48,13 +48,13 @@
         }
     .end annotation
 
-    .line 1714
+    .line 1812
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 1715
+    .line 1813
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1711
+    .line 1809
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -63,28 +63,28 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->p:Landroid/graphics/Paint;
 
-    .line 1712
+    .line 1810
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->path:Landroid/graphics/Path;
 
-    .line 1716
+    .line 1814
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->glyph:I
 
-    .line 1717
+    .line 1815
     iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->sizeDp:F
 
-    .line 1718
+    .line 1816
     iput-object p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->color:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;
 
-    .line 1719
+    .line 1817
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->setImportantForAccessibility(I)V
 
-    .line 1720
+    .line 1818
     return-void
 .end method
 
@@ -93,7 +93,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 11
 
-    .line 1724
+    .line 1822
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->getWidth()I
 
     move-result v0
@@ -108,7 +108,7 @@
 
     int-to-float v5, v0
 
-    .line 1725
+    .line 1823
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->glyph:I
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->getWidth()I
@@ -147,6 +147,6 @@
 
     invoke-static/range {v1 .. v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesGlyphs;->draw(Landroid/graphics/Canvas;IFFFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 1726
+    .line 1824
     return-void
 .end method

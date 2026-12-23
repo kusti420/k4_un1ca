@@ -170,6 +170,10 @@ stubs = {
         return i == 1 ? "0" : "10";
     }
     ''',
+    package + '.SecUserSettings': '''
+    public static int starts;
+    static void start(android.content.Context c) { starts++; }
+    ''',
     package + '.SecManagerRepair': '''
     public static int starts;
     public static void start(android.content.Context c) { starts++; }

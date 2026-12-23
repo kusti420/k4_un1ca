@@ -35,7 +35,13 @@
 
 .field private final controller:Landroid/media/session/MediaController;
 
+.field private due:Z
+
+.field private duration:J
+
 .field private final elapsed:Landroid/widget/TextView;
+
+.field private heard:Z
 
 .field private final next:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
@@ -43,11 +49,15 @@
 
 .field private final play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
+.field private playback:Landroid/media/session/PlaybackState;
+
 .field private final prev:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
 .field private released:Z
 
 .field private final seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+
+.field private stale:Z
 
 .field final synthetic this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
@@ -79,6 +89,14 @@
     iget-object p0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
 
     return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fputdue(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Z)V
+    .registers 2
+
+    iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->due:Z
+
+    return-void
 .end method
 
 .method static bridge synthetic -$$Nest$mowner(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)Landroid/os/UserHandle;
@@ -116,7 +134,7 @@
         }
     .end annotation
 
-    .line 301
+    .line 333
     move-object/from16 v0, p0
 
     move-object/from16 v6, p1
@@ -125,59 +143,62 @@
 
     iput-object v6, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
-    .line 302
+    .line 334
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 289
+    .line 305
+    const/4 v13, 0x1
+
+    iput-boolean v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->stale:Z
+
+    .line 321
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$1;
 
     invoke-direct {v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->cb:Landroid/media/session/MediaController$Callback;
 
-    .line 303
+    .line 335
     move-object/from16 v2, p3
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
-    .line 304
-    const/4 v2, 0x1
+    .line 336
+    invoke-virtual {v0, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->setOrientation(I)V
 
-    invoke-virtual {v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->setOrientation(I)V
+    .line 337
+    const/high16 v2, 0x41800000    # 16.0f
 
-    .line 305
-    const/high16 v3, 0x41800000    # 16.0f
+    invoke-static {v6, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
 
-    invoke-static {v6, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
+    move-result v3
 
-    move-result v4
+    .line 338
+    const/4 v4, 0x0
 
-    .line 306
-    const/4 v5, 0x0
+    invoke-virtual {v0, v3, v4, v3, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->setPadding(IIII)V
 
-    invoke-virtual {v0, v4, v5, v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->setPadding(IIII)V
-
-    .line 307
+    .line 339
     invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$fgetpanel(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    move-result-object v4
+    move-result-object v3
 
-    iget-object v4, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
+    iget-object v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 308
-    new-instance v13, Landroid/widget/LinearLayout;
+    .line 340
+    new-instance v5, Landroid/widget/LinearLayout;
 
-    invoke-direct {v13, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v5, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 309
-    invoke-virtual {v13, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 341
+    invoke-virtual {v5, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 310
+    .line 342
     const/16 v7, 0x10
 
-    invoke-virtual {v13, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 311
+    .line 343
     new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
 
     invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$fgetpanel(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
@@ -192,12 +213,12 @@
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->art:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
 
-    .line 312
+    .line 344
     iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->art:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
 
-    iput v3, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->radiusDp:F
+    iput v2, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->radiusDp:F
 
-    .line 313
+    .line 345
     iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->art:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
@@ -214,93 +235,95 @@
 
     invoke-direct {v8, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v13, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 314
+    .line 346
     new-instance v7, Landroid/widget/LinearLayout;
 
     invoke-direct {v7, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 315
-    invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 347
+    invoke-virtual {v7, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 316
-    const/16 v2, 0x258
+    .line 348
+    const/16 v8, 0x258
 
-    iget v8, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockText:I
+    iget v9, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockText:I
 
-    invoke-direct {v0, v1, v3, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
+    invoke-direct {v0, v1, v2, v8, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
 
     move-result-object v2
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->title:Landroid/widget/TextView;
 
-    .line 317
-    iget v2, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
+    .line 349
+    iget v2, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
 
-    const/high16 v3, 0x41500000    # 13.0f
+    const/high16 v8, 0x41500000    # 13.0f
 
     const/16 v14, 0x190
 
-    invoke-direct {v0, v1, v3, v14, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
+    invoke-direct {v0, v1, v8, v14, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
 
     move-result-object v2
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->artist:Landroid/widget/TextView;
 
-    .line 318
+    .line 350
     const/16 v2, 0x1f4
 
-    iget v3, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
+    iget v8, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
 
-    const/high16 v8, 0x41300000    # 11.0f
+    const/high16 v9, 0x41300000    # 11.0f
 
-    invoke-direct {v0, v1, v8, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
+    invoke-direct {v0, v1, v9, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
 
     move-result-object v2
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->app:Landroid/widget/TextView;
 
-    .line 319
+    .line 351
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->app:Landroid/widget/TextView;
 
     invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 320
+    .line 352
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->title:Landroid/widget/TextView;
 
     invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 321
+    .line 353
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->artist:Landroid/widget/TextView;
 
     invoke-virtual {v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 322
+    .line 354
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v15, -0x2
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/high16 v8, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v5, v15, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v2, v4, v15, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 323
-    const/high16 v8, 0x41400000    # 12.0f
+    .line 355
+    const/high16 v9, 0x41400000    # 12.0f
 
-    invoke-static {v6, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
+    invoke-static {v6, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
 
-    move-result v9
+    move-result v10
 
-    iput v9, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v10, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    iput v9, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v10, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 324
-    invoke-virtual {v13, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 356
+    invoke-virtual {v5, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 325
+    .line 357
     new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
+
+    move v2, v9
 
     invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$fgetpanel(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
@@ -324,66 +347,66 @@
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 326
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
+    .line 358
+    iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    const-string v7, "media_output_dialog_accessibility_title"
+    const-string v9, "media_output_dialog_accessibility_title"
 
-    const-string v9, "Output"
+    const-string v10, "Output"
 
-    invoke-direct {v0, v7, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->str(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v0, v9, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->str(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v9
 
-    invoke-virtual {v2, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v7, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 327
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
+    .line 359
+    iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda0;
+    new-instance v9, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda0;
 
-    invoke-direct {v7, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
+    invoke-direct {v9, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
 
-    invoke-virtual {v2, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 328
-    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
+    .line 360
+    iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->output:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v9, 0x42200000    # 40.0f
+    const/high16 v10, 0x42200000    # 40.0f
 
-    invoke-static {v6, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
+    invoke-static {v6, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
+
+    move-result v11
+
+    invoke-static {v6, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
 
     move-result v10
 
-    invoke-static {v6, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
+    invoke-direct {v9, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v9
+    invoke-virtual {v5, v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {v7, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 361
+    new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda1;
 
-    invoke-virtual {v13, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v7, v0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
 
-    .line 329
-    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda1;
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-direct {v2, v0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
+    .line 367
+    invoke-virtual {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v13, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    .line 369
+    new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
-    .line 335
-    invoke-virtual {v0, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;)V
+    invoke-direct {v5, v0, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Landroid/content/Context;)V
 
-    .line 337
-    new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    iput-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
-    invoke-direct {v2, v0, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Landroid/content/Context;)V
-
-    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
-
-    .line 338
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    .line 370
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x42000000    # 32.0f
 
@@ -393,102 +416,103 @@
 
     const/4 v9, -0x1
 
-    invoke-direct {v2, v9, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v9, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 339
+    .line 371
     const/high16 v7, 0x41600000    # 14.0f
 
     invoke-static {v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
 
     move-result v7
 
-    iput v7, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    iput v7, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 340
+    .line 372
     iget-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
-    invoke-virtual {v0, v7, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v7, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 341
-    new-instance v2, Landroid/widget/LinearLayout;
+    .line 373
+    new-instance v5, Landroid/widget/LinearLayout;
 
-    invoke-direct {v2, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v5, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 342
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 374
+    invoke-virtual {v5, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 343
-    iget v7, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
+    .line 375
+    invoke-virtual {v5, v4}, Landroid/widget/LinearLayout;->setLayoutDirection(I)V
 
-    invoke-direct {v0, v8, v1, v14, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
+    .line 376
+    iget v7, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
+
+    invoke-direct {v0, v8, v2, v14, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
 
     move-result-object v7
 
     iput-object v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
 
-    .line 344
-    iget v4, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
+    .line 377
+    iget v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->dockMuted:I
 
-    invoke-direct {v0, v8, v1, v14, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
+    invoke-direct {v0, v8, v2, v14, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->text(Landroid/content/Context;FII)Landroid/widget/TextView;
 
-    move-result-object v1
+    move-result-object v2
 
-    iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
+    iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
 
-    .line 345
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
-
-    invoke-static {v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 346
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
+    .line 378
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
 
     invoke-static {v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 347
-    iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
+    .line 379
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
 
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
-    invoke-direct {v4, v5, v15, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    move-result-object v3
 
-    invoke-virtual {v2, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 348
+    .line 380
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v4, v15, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v5, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 381
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 349
-    invoke-virtual {v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;)V
+    .line 382
+    invoke-virtual {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;)V
 
-    .line 351
+    .line 384
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 352
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 385
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 353
+    .line 386
     const/16 v1, 0x11
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 354
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setLayoutDirection(I)V
+    .line 387
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setLayoutDirection(I)V
 
-    .line 355
-    const/4 v4, 0x0
-
+    .line 388
     const/high16 v5, 0x42300000    # 44.0f
 
     const/4 v3, 0x4
@@ -501,7 +525,7 @@
 
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 356
+    .line 389
     const/4 v3, 0x0
 
     move-object/from16 v1, p2
@@ -512,7 +536,7 @@
 
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->prev:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 357
+    .line 390
     const/4 v4, 0x1
 
     const/high16 v5, 0x42500000    # 52.0f
@@ -525,7 +549,7 @@
 
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 358
+    .line 391
     const/4 v4, 0x0
 
     const/high16 v5, 0x42300000    # 44.0f
@@ -538,7 +562,7 @@
 
     iput-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->next:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 359
+    .line 392
     const/4 v3, 0x4
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->button(Landroid/content/Context;Landroid/widget/LinearLayout;IZF)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
@@ -547,12 +571,12 @@
 
     iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 360
+    .line 393
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v9, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 361
+    .line 394
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-static {v6, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;F)I
@@ -561,10 +585,10 @@
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 362
+    .line 395
     invoke-virtual {v0, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 363
+    .line 396
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda2;
@@ -573,68 +597,109 @@
 
     invoke-virtual {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 370
+    .line 403
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda3;
 
     invoke-direct {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
 
-    .line 378
+    .line 411
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 379
+    .line 412
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->prev:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 380
+    .line 413
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->next:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 381
+    .line 414
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 383
-    :try_start_1c6
+    .line 416
+    :try_start_1cb
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
-    iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->cb:Landroid/media/session/MediaController$Callback;
+    iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->cb:Landroid/media/session/MediaController$Callback;
 
     invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$fgetmain(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)Landroid/os/Handler;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v1, v0, v2}, Landroid/media/session/MediaController;->registerCallback(Landroid/media/session/MediaController$Callback;Landroid/os/Handler;)V
-    :try_end_1d1
-    .catchall {:try_start_1c6 .. :try_end_1d1} :catchall_1d2
+    invoke-virtual {v1, v2, v3}, Landroid/media/session/MediaController;->registerCallback(Landroid/media/session/MediaController$Callback;Landroid/os/Handler;)V
 
-    .line 386
-    goto :goto_1da
+    .line 417
+    iput-boolean v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->heard:Z
+    :try_end_1d8
+    .catchall {:try_start_1cb .. :try_end_1d8} :catchall_1d9
 
-    .line 384
-    :catchall_1d2
+    .line 420
+    goto :goto_1e1
+
+    .line 418
+    :catchall_1d9
     move-exception v0
 
-    .line 385
+    .line 419
     const-string v1, "ShoalQs"
 
     const-string v2, "media player: callback"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 387
-    :goto_1da
+    .line 421
+    :goto_1e1
     return-void
+.end method
+
+.method private advancing()Z
+    .registers 3
+
+    .line 516
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState;->getState()I
+
+    move-result v0
+
+    .line 517
+    const/4 v1, 0x3
+
+    if-eq v0, v1, :cond_12
+
+    const/4 v1, 0x4
+
+    if-eq v0, v1, :cond_12
+
+    const/4 v1, 0x5
+
+    if-ne v0, v1, :cond_10
+
+    goto :goto_12
+
+    :cond_10
+    const/4 v0, 0x0
+
+    goto :goto_13
+
+    :cond_12
+    :goto_12
+    const/4 v0, 0x1
+
+    :goto_13
+    return v0
 .end method
 
 .method private button(Landroid/content/Context;Landroid/widget/LinearLayout;IZF)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
     .registers 12
 
-    .line 390
+    .line 424
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
@@ -657,10 +722,10 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;FIZ)V
 
-    .line 391
+    .line 425
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->restyle()V
 
-    .line 392
+    .line 426
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
@@ -677,7 +742,7 @@
 
     invoke-direct {p1, p3, p4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 393
+    .line 427
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
     const/high16 p4, 0x40c00000    # 6.0f
@@ -690,17 +755,17 @@
 
     iput p3, p1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 394
+    .line 428
     invoke-virtual {p2, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 395
+    .line 429
     return-object v0
 .end method
 
 .method private customSlot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;I)V
     .registers 5
 
-    .line 457
+    .line 529
     iget-object v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->customs:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -709,7 +774,7 @@
 
     if-ge p3, v0, :cond_18
 
-    .line 458
+    .line 530
     iget-object v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->customs:Ljava/util/List;
 
     invoke-interface {v0, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -720,36 +785,101 @@
 
     invoke-virtual {p1, p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->applyCustom(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;Landroid/media/session/PlaybackState$CustomAction;)V
 
-    .line 459
+    .line 531
     const/4 p1, 0x0
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setVisibility(I)V
 
     goto :goto_21
 
-    .line 461
+    .line 533
     :cond_18
     const/4 p1, 0x0
 
     iput-object p1, p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->custom:Ljava/lang/String;
 
-    .line 462
+    .line 534
     iput-object p1, p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 463
+    .line 535
     const/4 p1, 0x4
 
     invoke-virtual {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setVisibility(I)V
 
-    .line 465
+    .line 537
     :goto_21
+    return-void
+.end method
+
+.method private keep(Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;)V
+    .registers 5
+
+    .line 505
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
+
+    .line 506
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    .line 508
+    if-eqz p1, :cond_13
+
+    :try_start_8
+    const-string p2, "android.media.metadata.DURATION"
+
+    invoke-virtual {p1, p2}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
+
+    move-result-wide p1
+
+    iput-wide p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+    :try_end_10
+    .catchall {:try_start_8 .. :try_end_10} :catchall_11
+
+    goto :goto_13
+
+    .line 509
+    :catchall_11
+    move-exception p1
+
+    goto :goto_14
+
+    .line 510
+    :cond_13
+    :goto_13
+    nop
+
+    .line 511
+    :goto_14
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->stale:Z
+
+    .line 512
+    return-void
+.end method
+
+.method private lose()V
+    .registers 2
+
+    .line 500
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->stale:Z
+
+    .line 501
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mwake(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
+
+    .line 502
     return-void
 .end method
 
 .method private openOutput()V
     .registers 17
 
-    .line 491
+    .line 572
     move-object/from16 v1, p0
 
     const-string v2, "ShoalQs"
@@ -762,11 +892,11 @@
 
     return-void
 
-    .line 492
+    .line 573
     :cond_b
     nop
 
-    .line 494
+    .line 575
     const/4 v3, 0x0
 
     const/4 v4, 0x0
@@ -776,10 +906,10 @@
 
     move-result-object v0
 
-    .line 495
+    .line 576
     if-eqz v0, :cond_29
 
-    .line 496
+    .line 577
     const-string v5, "com.android.systemui.dagger.DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl"
 
     invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -790,7 +920,7 @@
 
     new-array v7, v4, [Ljava/lang/Class;
 
-    .line 497
+    .line 578
     invoke-virtual {v5, v6, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v5
@@ -805,34 +935,34 @@
 
     goto :goto_2a
 
-    .line 495
+    .line 576
     :cond_29
     move-object v0, v3
 
-    .line 501
+    .line 582
     :goto_2a
     move-object v6, v0
 
     goto :goto_33
 
-    .line 499
+    .line 580
     :catchall_2c
     move-exception v0
 
-    .line 500
+    .line 581
     const-string v5, "media output: manager"
 
     invoke-static {v2, v5, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     move-object v6, v3
 
-    .line 502
+    .line 583
     :goto_33
     if-nez v6, :cond_36
 
     return-void
 
-    .line 504
+    .line 585
     :cond_36
     :try_start_36
     const-string v0, "com.android.systemui.media.dialog.MediaOutputDialogManager"
@@ -841,38 +971,38 @@
 
     move-result-object v7
 
-    .line 505
+    .line 586
     const-string v0, "com.android.systemui.animation.DialogTransitionAnimator$Controller"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v10
 
-    .line 506
+    .line 587
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v0}, Landroid/media/session/MediaController;->getSessionToken()Landroid/media/session/MediaSession$Token;
 
     move-result-object v0
 
-    .line 507
+    .line 588
     iget-object v5, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v5}, Landroid/media/session/MediaController;->getPackageName()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 508
+    .line 589
     invoke-direct {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v1
 
-    .line 509
+    .line 590
     if-nez v1, :cond_55
 
     return-void
 
-    .line 512
+    .line 593
     :cond_55
     const-string v15, "createAndShowWithController$default"
 
@@ -896,7 +1026,7 @@
 
     move-result-object v14
 
-    .line 514
+    .line 595
     const/4 v7, 0x1
 
     invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -927,7 +1057,7 @@
 
     invoke-virtual {v14, v3, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 515
+    .line 596
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -950,19 +1080,19 @@
     :try_end_9b
     .catchall {:try_start_36 .. :try_end_9b} :catchall_9c
 
-    .line 518
+    .line 599
     goto :goto_a2
 
-    .line 516
+    .line 597
     :catchall_9c
     move-exception v0
 
-    .line 517
+    .line 598
     const-string v1, "media output dialog"
 
     invoke-static {v2, v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 519
+    .line 600
     :goto_a2
     return-void
 .end method
@@ -970,7 +1100,7 @@
 .method private owner()Landroid/os/UserHandle;
     .registers 3
 
-    .line 281
+    .line 313
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->released:Z
 
     if-nez v0, :cond_26
@@ -997,7 +1127,7 @@
 
     goto :goto_26
 
-    .line 282
+    .line 314
     :cond_19
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
@@ -1013,7 +1143,7 @@
 
     return-object v0
 
-    .line 281
+    .line 313
     :cond_26
     :goto_26
     const/4 v0, 0x0
@@ -1021,10 +1151,31 @@
     return-object v0
 .end method
 
+.method private show(Landroid/widget/TextView;Ljava/lang/String;)V
+    .registers 4
+
+    .line 568
+    invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_d
+
+    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 569
+    :cond_d
+    return-void
+.end method
+
 .method private str(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 523
+    .line 604
     :try_start_0
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getResources()Landroid/content/res/Resources;
 
@@ -1044,7 +1195,7 @@
 
     move-result p1
 
-    .line 524
+    .line 605
     if-eqz p1, :cond_1d
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getContext()Landroid/content/Context;
@@ -1059,15 +1210,15 @@
 
     return-object p1
 
-    .line 526
+    .line 607
     :cond_1d
     goto :goto_1f
 
-    .line 525
+    .line 606
     :catchall_1e
     move-exception p1
 
-    .line 527
+    .line 608
     :goto_1f
     return-object p2
 .end method
@@ -1075,114 +1226,118 @@
 .method private text(Landroid/content/Context;FII)Landroid/widget/TextView;
     .registers 6
 
-    .line 399
+    .line 433
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 400
+    .line 434
     const/4 p1, 0x1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 401
+    .line 435
     sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 402
+    .line 436
     const/4 p1, 0x2
 
     invoke-virtual {v0, p1, p2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 403
+    .line 437
     invoke-static {p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->text(I)Landroid/graphics/Typeface;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 404
+    .line 438
     invoke-virtual {v0, p4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 405
+    .line 439
     const/4 p1, 0x5
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextDirection(I)V
 
-    .line 406
+    .line 440
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextAlignment(I)V
 
-    .line 407
+    .line 441
     return-object v0
 .end method
 
 
 # virtual methods
 .method bind()V
-    .registers 11
+    .registers 12
 
-    .line 420
+    .line 454
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
 
-    if-nez v0, :cond_7
+    if-nez v0, :cond_a
 
+    .line 455
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->lose()V
+
+    .line 456
     return-void
 
-    .line 421
-    :cond_7
+    .line 458
+    :cond_a
     nop
 
-    .line 422
+    .line 459
     nop
 
-    .line 424
+    .line 461
     const/4 v0, 0x0
 
-    :try_start_a
+    :try_start_d
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v1}, Landroid/media/session/MediaController;->getMetadata()Landroid/media/MediaMetadata;
 
     move-result-object v1
-    :try_end_10
-    .catchall {:try_start_a .. :try_end_10} :catchall_19
+    :try_end_13
+    .catchall {:try_start_d .. :try_end_13} :catchall_1c
 
-    .line 425
-    :try_start_10
+    .line 462
+    :try_start_13
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v2}, Landroid/media/session/MediaController;->getPlaybackState()Landroid/media/session/PlaybackState;
 
     move-result-object v0
-    :try_end_16
-    .catchall {:try_start_10 .. :try_end_16} :catchall_17
+    :try_end_19
+    .catchall {:try_start_13 .. :try_end_19} :catchall_1a
 
-    .line 427
-    goto :goto_1b
+    .line 464
+    goto :goto_1e
 
-    .line 426
-    :catchall_17
+    .line 463
+    :catchall_1a
     move-exception v2
 
-    goto :goto_1b
+    goto :goto_1e
 
-    :catchall_19
+    :catchall_1c
     move-exception v1
 
     move-object v1, v0
 
-    .line 428
-    :goto_1b
+    .line 465
+    :goto_1e
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->titleOf(Landroid/media/session/MediaController;)Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    .line 429
+    .line 466
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -1193,7 +1348,7 @@
 
     move-result-object v3
 
-    .line 430
+    .line 467
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -1208,104 +1363,111 @@
 
     move-result-object v4
 
-    .line 431
+    .line 468
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->artOf(Landroid/media/MediaMetadata;)Landroid/graphics/Bitmap;
 
-    move-result-object v1
+    move-result-object v5
 
-    .line 432
-    iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
+    .line 469
+    iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->stateOf(Landroid/media/session/MediaController;)I
-
-    move-result v5
-
-    .line 433
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->isPlaying(I)Z
+    invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->stateOf(Landroid/media/session/MediaController;)I
 
     move-result v6
 
-    .line 434
+    .line 470
+    invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->isPlaying(I)Z
+
+    move-result v7
+
+    .line 471
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getContext()Landroid/content/Context;
-
-    move-result-object v7
-
-    iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
-
-    const/4 v9, 0x0
-
-    invoke-static {v7, v8, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->of(Landroid/content/Context;Landroid/media/session/MediaController;Landroid/media/session/PlaybackState;Z)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;
-
-    move-result-object v7
-
-    .line 436
-    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v8
 
-    if-nez v8, :cond_59
+    iget-object v9, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
+    const/4 v10, 0x0
+
+    invoke-static {v8, v9, v0, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->of(Landroid/content/Context;Landroid/media/session/MediaController;Landroid/media/session/PlaybackState;Z)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;
+
+    move-result-object v8
+
+    .line 473
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
+
+    move-result-object v9
+
+    if-nez v9, :cond_5f
+
+    .line 474
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->lose()V
+
+    .line 475
     return-void
 
-    .line 437
-    :cond_59
-    iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->title:Landroid/widget/TextView;
+    .line 477
+    :cond_5f
+    invoke-direct {p0, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->keep(Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;)V
 
-    invoke-virtual {v8, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 478
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->title:Landroid/widget/TextView;
 
-    .line 438
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->artist:Landroid/widget/TextView;
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    if-eqz v3, :cond_63
+    .line 479
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->artist:Landroid/widget/TextView;
 
-    goto :goto_65
+    if-eqz v3, :cond_6c
 
-    :cond_63
+    goto :goto_6e
+
+    :cond_6c
     const-string v3, ""
 
-    :goto_65
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :goto_6e
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 439
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->app:Landroid/widget/TextView;
+    .line 480
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->app:Landroid/widget/TextView;
 
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 440
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->art:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
+    .line 481
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->art:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;
 
-    invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->setBitmap(Landroid/graphics/Bitmap;)V
+    invoke-virtual {v1, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->setBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 441
+    .line 482
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     const/4 v2, 0x2
 
-    if-eqz v6, :cond_79
+    if-eqz v7, :cond_82
 
     const/4 v3, 0x3
 
-    goto :goto_7a
+    goto :goto_83
 
-    :cond_79
+    :cond_82
     move v3, v2
 
-    :goto_7a
+    :goto_83
     invoke-virtual {v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setGlyph(I)V
 
-    .line 442
+    .line 483
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->isBuffering(I)Z
+    invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->isBuffering(I)Z
 
     move-result v3
 
     invoke-virtual {v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setBuffering(Z)V
 
-    .line 443
+    .line 484
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->play:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    if-eqz v6, :cond_93
+    if-eqz v7, :cond_9c
 
     const-string v3, "controls_media_button_pause"
 
@@ -1315,10 +1477,10 @@
 
     move-result-object v3
 
-    goto :goto_9b
+    goto :goto_a4
 
-    .line 444
-    :cond_93
+    .line 485
+    :cond_9c
     const-string v3, "controls_media_button_play"
 
     const-string v4, "Play"
@@ -1327,11 +1489,11 @@
 
     move-result-object v3
 
-    .line 443
-    :goto_9b
+    .line 484
+    :goto_a4
     invoke-virtual {v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 445
+    .line 486
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->prev:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     const-string v3, "controls_media_button_prev"
@@ -1342,9 +1504,9 @@
 
     move-result-object v3
 
-    invoke-virtual {v7, v1, v9, v9, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->apply(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;IILjava/lang/String;)V
+    invoke-virtual {v8, v1, v10, v10, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->apply(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;IILjava/lang/String;)V
 
-    .line 446
+    .line 487
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->next:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     const-string v3, "controls_media_button_next"
@@ -1357,67 +1519,67 @@
 
     const/4 v4, 0x1
 
-    invoke-virtual {v7, v1, v4, v4, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->apply(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;IILjava/lang/String;)V
+    invoke-virtual {v8, v1, v4, v4, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->apply(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;IILjava/lang/String;)V
 
-    .line 448
-    iget-object v1, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->kinds:[I
+    .line 489
+    iget-object v1, v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->kinds:[I
 
-    aget v1, v1, v9
+    aget v1, v1, v10
 
-    if-ne v1, v2, :cond_c1
+    if-ne v1, v2, :cond_ca
 
     move v1, v4
-
-    goto :goto_c2
-
-    :cond_c1
-    move v1, v9
-
-    :goto_c2
-    iget-object v3, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->kinds:[I
-
-    aget v3, v3, v4
-
-    if-ne v3, v2, :cond_ca
-
-    move v2, v4
 
     goto :goto_cb
 
     :cond_ca
-    move v2, v9
+    move v1, v10
 
     :goto_cb
+    iget-object v3, v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;->kinds:[I
+
+    aget v3, v3, v4
+
+    if-ne v3, v2, :cond_d3
+
+    move v2, v4
+
+    goto :goto_d4
+
+    :cond_d3
+    move v2, v10
+
+    :goto_d4
     add-int/2addr v1, v2
 
-    .line 449
+    .line 490
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    invoke-direct {p0, v7, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->customSlot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;I)V
+    invoke-direct {p0, v8, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->customSlot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;I)V
 
-    .line 450
+    .line 491
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->c1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
     add-int/2addr v1, v4
 
-    invoke-direct {p0, v7, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->customSlot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;I)V
+    invoke-direct {p0, v8, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->customSlot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$Slots;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;I)V
 
-    .line 451
+    .line 492
     const-wide/16 v1, 0x0
 
-    if-eqz v0, :cond_e0
+    if-eqz v0, :cond_e9
 
     invoke-virtual {v0}, Landroid/media/session/PlaybackState;->getActions()J
 
     move-result-wide v5
 
-    goto :goto_e1
+    goto :goto_ea
 
-    :cond_e0
+    :cond_e9
     move-wide v5, v1
 
-    .line 452
-    :goto_e1
+    .line 493
+    :goto_ea
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
     const-wide/16 v7, 0x100
@@ -1426,24 +1588,36 @@
 
     cmp-long v1, v5, v1
 
-    if-eqz v1, :cond_eb
+    if-eqz v1, :cond_f4
 
-    move v9, v4
+    move v10, v4
 
-    :cond_eb
-    iput-boolean v9, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->seekable:Z
+    :cond_f4
+    iput-boolean v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->seekable:Z
 
-    .line 453
+    .line 494
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->tickProgress()V
 
-    .line 454
+    .line 495
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->moving()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_104
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mwake(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
+
+    .line 496
+    :cond_104
     return-void
 .end method
 
 .method synthetic lambda$new$0$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Landroid/view/View;)V
     .registers 2
 
-    .line 327
+    .line 359
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda7;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
@@ -1456,7 +1630,7 @@
 .method synthetic lambda$new$1$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;Landroid/view/View;)V
     .registers 3
 
-    .line 329
+    .line 361
     new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda5;
 
     invoke-direct {p2, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
@@ -1469,17 +1643,17 @@
 .method synthetic lambda$new$2$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
     .registers 5
 
-    .line 330
+    .line 362
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
 
-    .line 331
+    .line 363
     if-nez v0, :cond_7
 
     return-void
 
-    .line 332
+    .line 364
     :cond_7
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->getContext()Landroid/content/Context;
 
@@ -1489,17 +1663,17 @@
 
     invoke-static {v1, v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->openApp(Landroid/content/Context;Landroid/media/session/MediaController;Landroid/os/UserHandle;)V
 
-    .line 333
+    .line 365
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->-$$Nest$mcloseCurrent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
 
-    .line 334
+    .line 366
     return-void
 .end method
 
 .method synthetic lambda$new$3$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Landroid/view/View;)V
     .registers 2
 
-    .line 363
+    .line 396
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda6;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;)V
@@ -1512,7 +1686,7 @@
 .method synthetic lambda$new$4$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page()V
     .registers 4
 
-    .line 364
+    .line 397
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
@@ -1521,7 +1695,7 @@
 
     return-void
 
-    .line 365
+    .line 398
     :cond_7
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
@@ -1529,7 +1703,7 @@
 
     move-result-object v0
 
-    .line 366
+    .line 399
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->stateOf(Landroid/media/session/MediaController;)I
@@ -1540,7 +1714,7 @@
 
     move-result v1
 
-    .line 367
+    .line 400
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v2
@@ -1549,7 +1723,7 @@
 
     return-void
 
-    .line 368
+    .line 401
     :cond_1e
     if-eqz v1, :cond_24
 
@@ -1560,7 +1734,7 @@
     :cond_24
     invoke-virtual {v0}, Landroid/media/session/MediaController$TransportControls;->play()V
 
-    .line 369
+    .line 402
     :goto_27
     return-void
 .end method
@@ -1568,7 +1742,7 @@
 .method synthetic lambda$new$5$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Landroid/view/View;)V
     .registers 3
 
-    .line 370
+    .line 403
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda4;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;Landroid/view/View;)V
@@ -1581,7 +1755,7 @@
 .method synthetic lambda$new$6$com-android-systemui-samsung-quicksetting-shoal-ShoalMediaPlayer$Page(Landroid/view/View;)V
     .registers 4
 
-    .line 371
+    .line 404
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
@@ -1590,18 +1764,18 @@
 
     return-void
 
-    .line 372
+    .line 405
     :cond_7
     check-cast p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
-    .line 373
+    .line 406
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v0}, Landroid/media/session/MediaController;->getTransportControls()Landroid/media/session/MediaController$TransportControls;
 
     move-result-object v0
 
-    .line 374
+    .line 407
     iget-object v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;->custom:Ljava/lang/String;
 
     if-eqz v1, :cond_1a
@@ -1614,7 +1788,7 @@
 
     goto :goto_29
 
-    .line 375
+    .line 408
     :cond_1a
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->prev:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
@@ -1624,7 +1798,7 @@
 
     goto :goto_29
 
-    .line 376
+    .line 409
     :cond_22
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->next:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$GlyphButton;
 
@@ -1632,29 +1806,107 @@
 
     invoke-virtual {v0}, Landroid/media/session/MediaController$TransportControls;->skipToNext()V
 
-    .line 377
+    .line 410
     :cond_29
     :goto_29
     return-void
 .end method
 
+.method moving()Z
+    .registers 7
+
+    .line 523
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->heard:Z
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_38
+
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->stale:Z
+
+    if-nez v0, :cond_38
+
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->due:Z
+
+    if-eqz v0, :cond_e
+
+    goto :goto_38
+
+    .line 524
+    :cond_e
+    iget-wide v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v0, v2, v4
+
+    if-lez v0, :cond_36
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
+
+    if-eqz v0, :cond_36
+
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->advancing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_36
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
+
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState;->getLastPositionUpdateTime()J
+
+    move-result-wide v2
+
+    cmp-long v0, v2, v4
+
+    if-lez v0, :cond_36
+
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
+
+    .line 525
+    invoke-virtual {v0}, Landroid/media/session/PlaybackState;->getPlaybackSpeed()F
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    cmpl-float v0, v0, v2
+
+    if-eqz v0, :cond_36
+
+    goto :goto_37
+
+    :cond_36
+    const/4 v1, 0x0
+
+    .line 524
+    :goto_37
+    return v1
+
+    .line 523
+    :cond_38
+    :goto_38
+    return v1
+.end method
+
 .method release()V
     .registers 3
 
-    .line 411
+    .line 445
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->released:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 412
+    .line 446
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->released:Z
 
-    .line 414
+    .line 448
     :try_start_8
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
@@ -1664,246 +1916,250 @@
     :try_end_f
     .catchall {:try_start_8 .. :try_end_f} :catchall_10
 
-    .line 416
+    .line 450
     goto :goto_11
 
-    .line 415
+    .line 449
     :catchall_10
     move-exception v0
 
-    .line 417
+    .line 451
     :goto_11
     return-void
 .end method
 
 .method tickProgress()V
-    .registers 20
+    .registers 15
 
-    .line 468
-    move-object/from16 v1, p0
-
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    .line 540
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
     iget-boolean v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->dragging:Z
 
-    if-nez v0, :cond_9d
+    if-nez v0, :cond_a4
 
-    invoke-direct {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
 
-    if-nez v0, :cond_10
+    if-nez v0, :cond_e
 
-    goto/16 :goto_9d
+    goto/16 :goto_a4
 
-    .line 469
-    :cond_10
+    .line 541
+    :cond_e
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->stale:Z
+
+    if-nez v0, :cond_16
+
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->heard:Z
+
+    if-nez v0, :cond_34
+
+    .line 542
+    :cond_16
     nop
 
-    .line 471
-    const/4 v2, 0x1
+    .line 543
+    nop
 
-    const/4 v3, 0x0
+    .line 545
+    const/4 v1, 0x0
 
-    const-wide/16 v4, 0x0
-
-    :try_start_15
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
+    :try_start_19
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v0}, Landroid/media/session/MediaController;->getMetadata()Landroid/media/MediaMetadata;
 
-    move-result-object v0
+    move-result-object v2
+    :try_end_1f
+    .catchall {:try_start_19 .. :try_end_1f} :catchall_28
 
-    .line 472
-    iget-object v6, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
+    .line 546
+    :try_start_1f
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->controller:Landroid/media/session/MediaController;
 
-    invoke-virtual {v6}, Landroid/media/session/MediaController;->getPlaybackState()Landroid/media/session/PlaybackState;
+    invoke-virtual {v0}, Landroid/media/session/MediaController;->getPlaybackState()Landroid/media/session/PlaybackState;
 
-    move-result-object v6
+    move-result-object v1
+    :try_end_25
+    .catchall {:try_start_1f .. :try_end_25} :catchall_26
 
-    .line 473
-    if-eqz v0, :cond_2c
+    .line 548
+    goto :goto_2a
 
-    const-string v7, "android.media.metadata.DURATION"
-
-    invoke-virtual {v0, v7}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
-
-    move-result-wide v7
-    :try_end_29
-    .catchall {:try_start_15 .. :try_end_29} :catchall_55
-
-    move-wide/from16 v17, v7
-
-    goto :goto_2e
-
-    :cond_2c
-    move-wide/from16 v17, v4
-
-    .line 474
-    :goto_2e
-    if-eqz v6, :cond_51
-
-    .line 475
-    :try_start_30
-    invoke-virtual {v6}, Landroid/media/session/PlaybackState;->getPosition()J
-
-    move-result-wide v9
-
-    invoke-virtual {v6}, Landroid/media/session/PlaybackState;->getLastPositionUpdateTime()J
-
-    move-result-wide v11
-
-    invoke-virtual {v6}, Landroid/media/session/PlaybackState;->getPlaybackSpeed()F
-
-    move-result v13
-
-    .line 476
-    invoke-virtual {v6}, Landroid/media/session/PlaybackState;->getState()I
-
-    move-result v0
-
-    const/4 v6, 0x3
-
-    if-ne v0, v6, :cond_45
-
-    move v14, v2
-
-    goto :goto_46
-
-    :cond_45
-    move v14, v3
-
-    :goto_46
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v15
-
-    .line 475
-    invoke-static/range {v9 .. v18}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->position(JJFZJJ)J
-
-    move-result-wide v6
-    :try_end_4e
-    .catchall {:try_start_30 .. :try_end_4e} :catchall_4f
-
-    goto :goto_52
-
-    .line 478
-    :catchall_4f
+    .line 547
+    :catchall_26
     move-exception v0
 
-    goto :goto_58
+    goto :goto_2a
 
-    .line 474
-    :cond_51
-    move-wide v6, v4
-
-    .line 479
-    :goto_52
-    move-wide/from16 v8, v17
-
-    goto :goto_5b
-
-    .line 478
-    :catchall_55
+    :catchall_28
     move-exception v0
 
-    move-wide/from16 v17, v4
+    move-object v2, v1
 
-    :goto_58
-    move-wide v6, v4
-
-    move-wide/from16 v8, v17
-
-    .line 480
-    :goto_5b
-    invoke-direct {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
+    .line 549
+    :goto_2a
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->owner()Landroid/os/UserHandle;
 
     move-result-object v0
 
-    if-nez v0, :cond_62
+    if-nez v0, :cond_31
 
     return-void
 
-    .line 481
-    :cond_62
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    .line 550
+    :cond_31
+    invoke-direct {p0, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->keep(Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;)V
 
-    iput-wide v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->duration:J
+    .line 552
+    :cond_34
+    const/4 v0, 0x0
 
-    .line 482
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->due:Z
 
-    invoke-static {v6, v7, v8, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->fraction(JJ)F
+    .line 553
+    nop
 
-    move-result v10
+    .line 554
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
 
-    iput v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->fraction:F
+    const-wide/16 v2, 0x0
 
-    .line 483
-    cmp-long v0, v8, v4
+    if-eqz v1, :cond_5f
 
-    if-lez v0, :cond_73
+    .line 555
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
 
-    goto :goto_74
+    invoke-virtual {v1}, Landroid/media/session/PlaybackState;->getPosition()J
 
-    :cond_73
-    move v2, v3
+    move-result-wide v4
 
-    .line 484
-    :goto_74
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
 
-    const-string v4, ""
+    invoke-virtual {v1}, Landroid/media/session/PlaybackState;->getLastPositionUpdateTime()J
 
-    if-eqz v2, :cond_7f
+    move-result-wide v6
 
-    invoke-static {v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->clock(J)Ljava/lang/String;
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->playback:Landroid/media/session/PlaybackState;
 
-    move-result-object v5
+    .line 556
+    invoke-virtual {v1}, Landroid/media/session/PlaybackState;->getPlaybackSpeed()F
 
-    goto :goto_80
+    move-result v8
 
-    :cond_7f
-    move-object v5, v4
+    invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->advancing()Z
 
-    :goto_80
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move-result v9
 
-    .line 485
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    if-eqz v2, :cond_8b
+    move-result-wide v10
 
-    invoke-static {v8, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->clock(J)Ljava/lang/String;
+    iget-wide v12, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    .line 555
+    invoke-static/range {v4 .. v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->position(JJFZJJ)J
+
+    move-result-wide v4
+
+    goto :goto_60
+
+    .line 554
+    :cond_5f
+    move-wide v4, v2
+
+    .line 558
+    :goto_60
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+
+    iget-wide v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    iput-wide v6, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->duration:J
+
+    .line 559
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+
+    iget-wide v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    invoke-static {v4, v5, v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->fraction(JJ)F
+
+    move-result v6
+
+    iput v6, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->fraction:F
+
+    .line 560
+    iget-wide v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
+
+    cmp-long v1, v6, v2
+
+    if-lez v1, :cond_78
+
+    const/4 v1, 0x1
+
+    goto :goto_79
+
+    :cond_78
+    move v1, v0
+
+    .line 561
+    :goto_79
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->elapsed:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    if-eqz v1, :cond_84
+
+    invoke-static {v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->clock(J)Ljava/lang/String;
 
     move-result-object v4
 
-    :cond_8b
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    goto :goto_85
 
-    .line 486
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    :cond_84
+    move-object v4, v3
 
-    if-eqz v2, :cond_93
+    :goto_85
+    invoke-direct {p0, v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->show(Landroid/widget/TextView;Ljava/lang/String;)V
 
-    goto :goto_94
+    .line 562
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->total:Landroid/widget/TextView;
 
-    :cond_93
-    const/4 v3, 0x4
+    if-eqz v1, :cond_92
 
-    :goto_94
-    invoke-virtual {v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->setVisibility(I)V
+    iget-wide v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->duration:J
 
-    .line 487
-    iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+    invoke-static {v3, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaMath;->clock(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    :cond_92
+    invoke-direct {p0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->show(Landroid/widget/TextView;Ljava/lang/String;)V
+
+    .line 563
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
+
+    if-eqz v1, :cond_9a
+
+    goto :goto_9b
+
+    :cond_9a
+    const/4 v0, 0x4
+
+    :goto_9b
+    invoke-virtual {v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->setVisibility(I)V
+
+    .line 564
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page;->seek:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer$Page$Seek;->invalidate()V
 
-    .line 488
+    .line 565
     return-void
 
-    .line 468
-    :cond_9d
-    :goto_9d
+    .line 540
+    :cond_a4
+    :goto_a4
     return-void
 .end method

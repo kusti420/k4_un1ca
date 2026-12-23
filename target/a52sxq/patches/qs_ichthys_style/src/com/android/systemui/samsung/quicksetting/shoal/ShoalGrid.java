@@ -28,7 +28,7 @@ final class ShoalGrid extends ViewGroup {
     private final float density;
     /** The heights now in force (ShoalPanelView.applyFit). */
     private ShoalFit fit;
-    private int innerLeft, honeyTop, wideWidth, junctions;
+    private int blockLeft, honeyLeft, honeyWidth, honeyTop, wideWidth, junctions;
     private int[] honey;
 
     ShoalGrid(Context context) {
@@ -53,6 +53,34 @@ final class ShoalGrid extends ViewGroup {
         return new int[] {wide, cells > 0 ? cells(cells, Math.min(room, ShoalPanelView.contentCapPx(getContext())))[1] : 0};
     }
 
+    /** The same beside the big tiles, {@code perRow} circles to a row. */
+    int[] fitBeside(int perRow) {
+        int n = getChildCount(), wide = Math.min(wideCount, n), cells = n - wide - Math.min(junctionAt.length, n - wide);
+        return new int[] {wide, cells > 0 ? besideCells(cells, perRow)[1] : 0};
+    }
+
+    /** Whether each big tile can show its name beside {@code perRow} circles to a row, in {@code room} px. */
+    boolean namesFit(int room, int perRow, int sectionGap) {
+        int n = getChildCount(), wide = Math.min(wideCount, n), cells = n - wide - Math.min(junctionAt.length, n - wide);
+        if (wide == 0 || cells == 0) return true;
+        int block = room - getPaddingLeft() - getPaddingRight() - besideWidth(perRow) - sectionGap;
+        int tile = (block - px(ShoalPanelView.GAP)) / 2;
+        for (int i = 0; i < wide; i++) {
+            View c = getChildAt(i);
+            if (c instanceof ShoalTileView && !((ShoalTileView) c).nameFits(tile)) return false;
+        }
+        return true;
+    }
+
+    private int[] besideCells(int cells, int perRow) {
+        return ShoalLayout.honeycomb(ShoalLayout.honeycombRows(cells, perRow), cells, besideWidth(perRow),
+                ShoalPanelView.CELL * density, px(ShoalPanelView.GAP), ShoalPanelView.OVERLAP * density, perRow);
+    }
+
+    private int besideWidth(int perRow) {
+        return perRow * px(ShoalPanelView.CELL) + (perRow - 1) * px(ShoalPanelView.GAP);
+    }
+
     private int[] cells(int cells, int inner) {
         return ShoalLayout.honeycomb(ShoalLayout.rows(cells), cells, inner,
                 ShoalPanelView.CELL * density, px(ShoalPanelView.GAP), ShoalPanelView.OVERLAP * density);
@@ -70,7 +98,7 @@ final class ShoalGrid extends ViewGroup {
         int width = MeasureSpec.getSize(widthSpec);
         int room = Math.max(0, width - getPaddingLeft() - getPaddingRight());
         int inner = Math.min(room, ShoalPanelView.contentCapPx(getContext()));      // none in landscape
-        innerLeft = getPaddingLeft() + (room - inner) / 2;
+        int left = getPaddingLeft() + (room - inner) / 2;
         int n = getChildCount();
         int wide = Math.min(wideCount, n);
         junctions = Math.min(junctionAt.length, n - wide);
@@ -82,8 +110,22 @@ final class ShoalGrid extends ViewGroup {
         // ShoalWideLayout (:283-294): tileWidth = (width - gap) / 2, rows of one height (WIDE_HEIGHT, or ShoalFit's)
         int gap = px(ShoalPanelView.GAP);                 // WIDE_GAP.roundToPx()
         int wideHeight = fit.wide, rowGap = fit.rowGap;
-        wideWidth = Math.max(0, (inner - gap) / 2);
+        // two columns (ShoalFit.perRow): the circles stand at the end side of the big tiles instead of under them
+        boolean beside = fit.perRow > 0 && wide > 0 && cells > 0;
+        int circles = beside ? besideWidth(fit.perRow) : inner;
+        int block = beside ? Math.max(0, inner - circles - fit.sectionGap) : inner;
+        blockLeft = left + (beside && rtl ? inner - block : 0);
+        honeyLeft = left + (beside && !rtl ? inner - circles : 0);
+        honeyWidth = circles;
+        wideWidth = Math.max(0, (block - gap) / 2);
         float scoopRadius = ShoalPanelView.JUNCTION_SCOOP * density / 2f;   // JUNCTION_SCOOP.toPx() / 2f (:350)
+        // large text in narrow tiles: one size for all of them, at which no label's longest word is cut
+        float textScale = 1f;
+        if (beside && wideWidth < ShoalTileView.NARROW * density) {
+            for (int i = 0; i < wide; i++) if (getChildAt(i) instanceof ShoalTileView) {
+                textScale = Math.min(textScale, ((ShoalTileView) getChildAt(i)).wordScale(wideWidth));
+            }
+        }
         int[] occupied = new int[junctions];
         System.arraycopy(junctionAt, 0, occupied, 0, junctions);
         for (int i = 0; i < wide; i++) {
@@ -91,6 +133,7 @@ final class ShoalGrid extends ViewGroup {
             c.measure(MeasureSpec.makeMeasureSpec(wideWidth, MeasureSpec.EXACTLY),
                     MeasureSpec.makeMeasureSpec(wideHeight, MeasureSpec.EXACTLY));
             if (c instanceof ShoalTileView) {
+                ((ShoalTileView) c).setTextScale(textScale);
                 int row = i / 2;
                 boolean above = ShoalLayout.scooped(row - 1, occupied);
                 boolean below = ShoalLayout.scooped(row, occupied);
@@ -110,13 +153,16 @@ final class ShoalGrid extends ViewGroup {
                 ((ShoalTileView) c).setShape(ShoalTileView.SHAPE_JUNCTION, Float.NaN, Float.NaN, 0f, 0f);
             }
         }
+        int blockBottom = y;
         if (wide > 0) {
-            y += ShoalLayout.wideBlockHeight(wide, wideHeight, rowGap);
+            blockBottom = y + ShoalLayout.wideBlockHeight(wide, wideHeight, rowGap);
+            y = blockBottom;
             if (cells > 0) y += fit.sectionGap;      // Column spacedBy(SECTION_GAP) (:182)
         }
+        if (beside) y = getPaddingTop();
         honeyTop = y;
         if (cells > 0) {
-            honey = cells(cells, inner);
+            honey = beside ? besideCells(cells, fit.perRow) : cells(cells, inner);
             int cell = MeasureSpec.makeMeasureSpec(honey[0], MeasureSpec.EXACTLY);
             for (int i = first; i < n; i++) {
                 View c = getChildAt(i);
@@ -129,6 +175,7 @@ final class ShoalGrid extends ViewGroup {
         } else {
             honey = null;
         }
+        if (beside) y = Math.max(y, blockBottom);
         setMeasuredDimension(width, y + getPaddingBottom());
     }
 
@@ -146,7 +193,7 @@ final class ShoalGrid extends ViewGroup {
         for (int i = 0; i < wide; i++) {
             // placeRelative (:297-300): mirrored in right-to-left
             int col = rtl ? 1 - i % 2 : i % 2;
-            int x = innerLeft + col * (wideWidth + gap);
+            int x = blockLeft + col * (wideWidth + gap);
             int y = getPaddingTop() + (i / 2) * (wideHeight + rowGap);
             getChildAt(i).layout(x, y, x + wideWidth, y + wideHeight);
         }
@@ -154,7 +201,7 @@ final class ShoalGrid extends ViewGroup {
         for (int i = wide; i < first; i++) {
             // the centre the scooped corners are cut around (:304-312; symmetric, so the same in right-to-left)
             float[] c = ShoalLayout.junctionCentre(junctionAt[i - wide], wideWidth, wideHeight, gap, rowGap);
-            int x = innerLeft + Math.round(c[0] - scoop / 2f);
+            int x = blockLeft + Math.round(c[0] - scoop / 2f);
             int y = getPaddingTop() + Math.round(c[1] - scoop / 2f);
             getChildAt(i).layout(x, y, x + scoop, y + scoop);
         }
@@ -164,8 +211,9 @@ final class ShoalGrid extends ViewGroup {
             int k = 2 + 2 * (i - first);
             if (k + 1 >= h.length) break;
             View c = getChildAt(i);
-            // the lattice is centred and not mirrored for right-to-left (:895-896)
-            int x = innerLeft + h[k], y = honeyTop + h[k + 1];
+            // mirrored in right-to-left like the big tiles (and the editor, ShoalEditBoxes.HoneyBox); IchthysOS keeps it
+            // left-to-right (:895-896)
+            int x = honeyLeft + (rtl ? honeyWidth - h[k] - h[0] : h[k]), y = honeyTop + h[k + 1];
             c.layout(x, y, x + h[0], y + h[0]);
         }
     }

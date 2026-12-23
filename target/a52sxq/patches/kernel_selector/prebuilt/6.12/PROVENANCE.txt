@@ -1,4 +1,8 @@
-9.3.240 r15, 2026-12-22. 6.12 plain, Linux 6.12.97-4k-g11eb79be566c.
-Same kernel image as r9 (9.3.232) and r14. Against r14: qcom_rpmh.ko in kernel/vendor-ramdisk-a52.cpio.lz4 and the CPU2 power domain in kernel/vendor_boot.dtb. Sources: k1222/aop (b42a4309, patches 0032 and 0033). Gates: agents/kernel133/candidate232/r15.
-Lab ZIP SHA256 starts 2cec14db. For release only TITLE in a52s-k612.conf, README-TWRP.txt, SHA256SUMS and the installer changed.
-Installer META-INF/com/google/android/update-binary is the one of the previous prebuilt (sha256 afbf4458...): keeps boot flag 0 or 1, converts recovery 2 to 1 and verifies the byte after sync.
+9.3.242 r20, 2026-12-23. 6.12 plain, Linux 6.12.97-4k-g11eb79be566c.
+Same kernel image, dtbo, vendor_boot device tree, installer and TITLE as r17. Changed in kernel/vendor-ramdisk-a52.cpio.lz4: kernelsu.ko and wlan.ko.
+- KernelSU (ReSukiSU 8770c7e3): root grants are only removed on a complete package list and while the running Android framework has finished starting.
+- wlan.ko: reports a stalled transmit queue with its cause; small fixes.
+NEED_TMP_KB follows the size of the members. SHA256SUMS.
+Source: a52sxq-mainline k97/r20@1e5d2fbe; wlan.ko from k97/r19@abae1661; packed with r20.py.
+Checks: prebuilt-release.py ok; grant test in QEMU on 6.12.122 with the same patch; both packages boot in QEMU, 290 of 296 modules load (the rest need Wi-Fi hardware), no kernel warning
+Open: any run on a phone.

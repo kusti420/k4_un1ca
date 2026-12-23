@@ -35,6 +35,10 @@ class RouteTest {
     boolean isRunning() { return false; }
     void setAlpha(float f) {}
     void setContentDescription(String s) {}
+    void setStateDescription(CharSequence s) {}
+    static String stateHint(VolumeDialogSliderStateModel s) { return null; }
+    android.content.res.Resources getResources() { return null; }
+    android.content.Context getContext() { return null; }
     void invalidate() {}
     void setTouched(boolean value) {}
     void onDragFinished() { vm.onSliderDragFinished(); }

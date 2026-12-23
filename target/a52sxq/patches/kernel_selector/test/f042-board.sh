@@ -81,9 +81,11 @@ for REV in 00 01 02 ''; do
         echo selected=6.12 > "$state"
         scenario=stale
         cross 0/own
-        case "$REV" in 00|01) ;; *) continue;; esac
+        case "$REV" in 00|01|02) ;; *) continue;; esac
         expected=0/board54
         if [ "$policy" = gated ]; then expected=2/; fi
+        # r02 is the first board our 6.12 overlay supports: a pending 6.12 must still be installed there.
+        if [ "$REV" = 02 ]; then expected=0/legacy; fi
         echo pending=6.12-susfs > "$state"
         scenario=pending
         cross "$expected"

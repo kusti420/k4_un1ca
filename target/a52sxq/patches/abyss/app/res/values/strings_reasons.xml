@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A module's permissions and why a setting is refused: ModuleSpec's templates, worded by ModuleUi. -->
+<resources>
+    <string name="zzzzzzz_why_net_lan">Network: only %1$s, on your home network. Links it hands back must point to the same address.</string>
+    <string name="zzzzzzz_why_net">Network: only %1$s, on the internet. Links it hands back must point to the same address.</string>
+    <string name="zzzzzzz_why_bursts">Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time.</string>
+    <string name="zzzzzzz_why_continuous">Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone.</string>
+    <string name="zzzzzzz_why_media">Plays audio through your headphones.</string>
+    <string name="zzzzzzz_why_loads">Wi-Fi in Abyss for a moment when you open one of its lists.</string>
+    <string name="zzzzzzz_why_captures">Saves the song you hear when you press Volume Down + Power (to Captures).</string>
+    <string name="zzzzzzz_why_pure">Runs no code of its own: Abyss draws its screens and plays its audio. It can\'t read your files, other modules or your keys.</string>
+    <string name="zzzzzzz_why_needed">%1$s is needed</string>
+    <string name="zzzzzzz_why_text">%1$s must be text</string>
+    <string name="zzzzzzz_why_length">%1$s: %2$s to %3$s characters</string>
+    <string name="zzzzzzz_why_look">%1$s doesn\'t look right</string>
+    <string name="zzzzzzz_why_number">%1$s must be a number</string>
+    <string name="zzzzzzz_why_whole">%1$s must be a whole number</string>
+    <string name="zzzzzzz_why_range">%1$s must be %2$s to %3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s must be %2$s to %3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">%1$s must be on or off</string>
+    <string name="zzzzzzz_why_choice">%1$s: not one of the choices</string>
+    <string name="zzzzzzz_why_choice_list">%1$s must be a list of choices</string>
+    <string name="zzzzzzz_why_pick_min">%1$s: pick at least %2$s</string>
+    <string name="zzzzzzz_why_pick_max">%1$s: pick at most %2$s</string>
+</resources>

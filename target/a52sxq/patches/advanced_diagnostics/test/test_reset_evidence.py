@@ -3,11 +3,12 @@
 
 Runs the real K4Boot with the receiver test's Android stubs, the shipped SELinux rule modelled as
 "the console files cannot be opened", and a DropBox as system_server fills it."""
+import limits
 import re, subprocess, tempfile
 from pathlib import Path
 from test_boot_receiver import PKG, SRC, STUBS
 
-LINE = re.search(r'else if \(!line\.matches\("(.*)"\)\) return null;', (SRC / "K4Report.java").read_text()).group(1)
+LINE = re.search(r'return line\.matches\("(.*)"\);\n    \}', (SRC / "K4Report.java").read_text()).group(1)
 
 stubs = dict(STUBS)
 del stubs[PKG + ".ReceiverTest"]
@@ -155,5 +156,5 @@ with tempfile.TemporaryDirectory() as folder:
         src.write_text("package " + cls.rsplit(".", 1)[0] + ";\n" + body)
         sources.append(src)
     sources += [SRC / "K4Boot.java", SRC / "K4BootEvidence.java"]
-    subprocess.run(["javac", "-J-XX:ActiveProcessorCount=1", "--release", "11", "-d", root, *sources], check=True)
-    raise SystemExit(subprocess.run(["java", "-XX:ActiveProcessorCount=1", "-cp", root, PKG + ".EvidenceTest"]).returncode)
+    limits.run(["javac", "-J-XX:ActiveProcessorCount=1", "--release", "11", "-d", root, *sources], check=True)
+    raise SystemExit(limits.run(["java", "-XX:ActiveProcessorCount=1", "-cp", root, PKG + ".EvidenceTest"]).returncode)

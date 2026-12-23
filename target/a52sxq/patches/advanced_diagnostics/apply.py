@@ -106,6 +106,13 @@ FILES=f'''        <provider android:name="{REPORT}" android:authorities="{REPORT
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/k4_report_paths" />
             <meta-data android:name="com.samsung.android.exempt.GRANT_URI_PERMISSION" android:value="true" />
         </provider>'''
+# Exported for SystemUI only; call() checks the caller's UID. A SIM can be lost before the first unlock.
+RADIO=ACTIVITY.rsplit('.',1)[0]+'.K4RadioProvider'
+RADIO_AUTH='com.android.settings.k4radio'
+# Up to 9.3.241 the page ended here. A partial build applies on top of such a tree.
+FILES_241=FILES
+FILES+=f'''
+        <provider android:name="{RADIO}" android:authorities="{RADIO_AUTH}" android:exported="true" android:directBootAware="true" />'''
 LEGACY_PAGE+='\n'+RECEIVER+'\n'+FILES
 
 
@@ -156,8 +163,19 @@ def inventory():
         need(sep and path.startswith(('ui/','settings/')) and path not in expected,'invalid inventory '+line)
         expected[path]=digest
     need(actual==expected,'generated inventory mismatch: '+str(sorted(set(actual.items())^set(expected.items()))[:4]))
-    need('settings/'+'/'.join(BOOT.split('.'))+'.smali' in actual,'missing receiver')
+    # A declared class that is not installed stops its whole app: "Unable to get provider".
+    for kind,name in re.findall(r'<(activity|receiver|provider|service) android:name="([^"]+)"',PROVIDER+LEGACY_PAGE):
+        part='ui' if name.startswith('com.android.systemui.') else 'settings'
+        smali='/'.join(name.split('.'))+'.smali'
+        need(part+'/'+smali in actual or (name==REPORT and (ROOT/'K4ReportProvider.smali').is_file()),
+             f'declared {kind} {name} has no class')
     return len(actual)
+
+
+# Settings' own colours, looked up by name by K4Page. A missing one would crash the page.
+PAGE_COLORS=['sec_widget_round_and_bgcolor']+[f'sesl_{name}_{mode}' for name in
+    ('background_color','primary_text_color','secondary_text_color','primary_color','primary_dark_color',
+     'list_divider_color') for mode in ('light','dark')]
 
 
 def settings_contract(settings,manifest,changes):
@@ -167,7 +185,8 @@ def settings_contract(settings,manifest,changes):
     for perm in ('WRITE_SECURE_SETTINGS','RECEIVE_BOOT_COMPLETED','POST_NOTIFICATIONS'):
         entries=[p for p in doc.findall('uses-permission') if p.get(attr+'name')=='android.permission.'+perm]
         need(len(entries)==1 and attr+'maxSdkVersion' not in entries,'Settings permission '+perm)
-    for name in (BOOT,REPORT):
+    need(manifest.count(RADIO_AUTH+'"')==1,'radio authority collision')
+    for name in (BOOT,REPORT,RADIO):
         need(manifest.count(name)==1,'Settings component '+name)
     need(manifest.count(REPORT_AUTH)==1,'report authority collision')
     parent=one(settings,'androidx/core/content/FileProvider').read_text()
@@ -179,6 +198,8 @@ def settings_contract(settings,manifest,changes):
     changes[path]=PATH_XML
     # apktool pins existing IDs via public.xml. Allocate after the last XML entry.
     public=settings/'res/values/public.xml'
+    colors={e.get('name') for e in ET.fromstring(changes.get(public) or public.read_text()).findall("public[@type='color']")}
+    need(not set(PAGE_COLORS)-colors,'Settings colours missing: '+', '.join(sorted(set(PAGE_COLORS)-colors)))
     text=public.read_text()
     entries=ET.fromstring(text).findall("public[@type='xml']")
     ids=[int(e.attrib['id'],16) for e in entries]
@@ -213,6 +234,7 @@ def apply(root):
         path=folder/'AndroidManifest.xml'
         text=path.read_text()
         if folder==settings:
+            if FILES not in text: text=text.replace(FILES_241,FILES)
             text=text.replace(LEGACY_PAGE,page)
             other=PAGE if owner else PAGE.replace('<receiver android:name="'+BOOT+'" android:enabled="false"','<receiver android:name="'+BOOT+'" android:enabled="true"')
             text=text.replace(other,page)

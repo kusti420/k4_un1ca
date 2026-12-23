@@ -12,7 +12,7 @@
     <string name="sec_ext_oneui6_volume_title">Ползунок громкости One UI (IchthysOS)</string>
     <string name="sec_ext_oneui6_volume_summary">Текущий уровень громкости отображается числом на узкой полоске со скруглёнными краями.</string>
     <string name="sec_ext_shoal_qs_title">Панель быстрого доступа IchthysOS (экспериментальная)</string>
-    <string name="sec_ext_shoal_qs_summary">Кнопки быстрых настроек будут расположены как в IchthysOS. Сетка и значки кнопок из QuickStar в Good Lock и настройки макета панели One UI не применяются. При изменении этого параметра строка состояния перезапускается.</string>
+    <string name="sec_ext_shoal_qs_summary">Быстрые настройки выглядят как в IchthysOS. Сетка и значки QuickStar и макет панели One UI не применяются. При изменении строка состояния перезапускается.</string>
     <string name="sec_ext_shoal_accent_title">Цвет акцента</string>
     <string name="sec_ext_shoal_accent_summary">Окрашивать активные кнопки, точки, секунды на часах и ползунки в цвет темы, как в IchthysOS.</string>
     <string name="sec_ext_shoal_clock_title">Часы на свёрнутой панели</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">Цвет фона боковой панели</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">Цвет текста боковой панели</string>
     <string name="sec_ext_slim_recents_tips_title">Советы</string>
-    <string name="sec_ext_slim_recents_tips_summary">Снова нажмите кнопку недавних приложений, чтобы вернуться к предыдущему. Удерживайте карточку для доступа к сведениям, разделению экрана и принудительной остановке, а значок для добавления в избранное. Сведите два пальца на списке, чтобы закрыть все приложения. Если в настройках безопасности включено закрепление окон, нажмите на булавку, чтобы закрепить текущее приложение.</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Предыдущее приложение</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Снова нажмите кнопку недавних приложений, чтобы вернуться к предыдущему приложению.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Действия с карточками</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Удерживайте карточку для доступа к сведениям, разделению экрана и принудительной остановке, а её значок — для добавления в избранное.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Закрыть все</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Сведите два пальца на списке, чтобы закрыть все приложения.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Закрепление приложения</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Если в настройках безопасности включено закрепление окон, нажмите булавку на карточке текущего приложения, чтобы закрепить его.</string>
     <string name="sec_ext_gpu_driver_add_checking">Проверка драйвера…</string>
     <string name="sec_ext_kernel_list_title">Ядро</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (в /vendor)</string>
     <string name="sec_ext_gpu_driver_label_module">Драйвер модуля %1$s</string>
     <string name="sec_ext_gpu_driver_label_added">Добавленный драйвер</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (добавлен: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (модуль %2$s)</string>
     <string name="sec_ext_gpu_driver_missing_title">Драйвер графического процессора недоступен</string>
     <string name="sec_ext_gpu_driver_missing_summary">%1$s отсутствует или повреждён, поэтому используется %2$s.</string>
     <string name="sec_ext_gpu_driver_rejected_title">Драйвер графического процессора не установлен</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">Перейти на %1$s?</string>
     <string name="sec_ext_kernel_reinstall_title">Переустановить %1$s?</string>
     <string name="sec_ext_kernel_msg_experimental">Экспериментальное ядро. Телефон может не загрузиться, а некоторые функции могут не работать.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, прежнее ядро, собранное с этой прошивкой. Root включён (ReSukiSU со скрытием root SUSFS). Некоторые новые системные обновления Google Play с ним не работают.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 с root (ReSukiSU) в виде модуля, без скрытия root SUSFS. На некоторых телефонах сообщалось о случайных перезагрузках; исправление пока не подтверждено.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, ядро, которое эта прошивка устанавливает по умолчанию. Root (ReSukiSU) и скрытие root SUSFS встроены. На некоторых телефонах сообщалось о случайных перезагрузках; исправление пока не подтверждено.</string>
     <string name="sec_ext_kernel_msg_how">Телефон перезагрузится в TWRP, установит ядро и автоматически перезагрузится (около минуты). Не трогайте телефон в это время.</string>
     <string name="sec_ext_kernel_msg_default">Будет восстановлено ядро этой сборки прошивки (boot, vendor_boot и dtbo) в том виде, в котором оно устанавливается вместе с прошивкой.</string>
     <string name="sec_ext_kernel_msg_rollback">Если телефон не загружается, откройте TWRP (выключите телефон, затем при подключённом USB-кабеле удерживайте кнопки увеличения громкости и питания), нажмите «Install» и прошейте %1$s. Файл останется там, пока выбрано другое ядро.</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">Недостаточно места в %1$s (свободно %2$d МБ, требуется %3$d МБ). Изменения не внесены.</string>
     <string name="sec_ext_kernel_msg_lock">На телефоне включена блокировка экрана. Перед установкой ядра в режиме восстановления может потребоваться ПИН-код, графический ключ или пароль. Введите его там, чтобы продолжить.</string>
     <string name="sec_ext_kernel_err_io">Не удалось подготовить файлы установки. Изменения не внесены.</string>
+    <string name="sec_ext_kernel_err_queued">Уже ожидает другая задача recovery. Перезагрузите телефон в recovery, чтобы она выполнилась, и повторите попытку. Если ее запустили не вы, сначала сделайте резервную копию: задача может стереть данные.</string>
     <string name="sec_ext_kernel_err_reboot">Не удалось перезагрузить телефон в TWRP. Изменения не внесены.</string>
     <string name="sec_ext_kernel_warn_tethering">Эта прошивка не проверена с версией Tethering %2$s на %1$s. Точка доступа и USB-модем могут не работать на %1$s. Всё остальное не затронуто, и вернуться можно в любой момент в Настройки &gt; Ядро.</string>
     <string name="sec_ext_kernel_switch_anyway">Всё равно сменить</string>
     <string name="sec_ext_kernel_err_tethering">Эта прошивка не может подтвердить поддержку Tethering версии %2$s ядром %1$s. Оставьте текущее ядро (%3$s). При ручной прошивке %1$s через TWRP эта проверка пропускается, что может привести к циклической перезагрузке. Дождитесь совместимой сборки прошивки.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s не поддерживает Tethering версии %2$s, установленный с обновлением системы Google Play: телефон не запустится. Текущее ядро (%3$s) сохранено.</string>
     <string name="sec_ext_kernel_done_title">Ядро установлено</string>
     <string name="sec_ext_kernel_done_summary">Запущено %1$s (Linux %2$s).</string>
     <string name="sec_ext_kernel_failed_title">Смена ядра не завершена</string>

@@ -32,15 +32,15 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 249
+    .line 256
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Box;-><init>(Landroid/content/Context;)V
 
-    .line 242
+    .line 249
     const/4 p1, 0x7
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->columns:I
 
-    .line 250
+    .line 257
     return-void
 .end method
 
@@ -49,7 +49,7 @@
 .method protected onLayout(ZIIII)V
     .registers 10
 
-    .line 272
+    .line 279
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->columns:I
 
     const/4 p3, 0x1
@@ -58,7 +58,7 @@
 
     move-result p1
 
-    .line 273
+    .line 280
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->getLayoutDirection()I
 
     move-result p5
@@ -72,11 +72,11 @@
     :cond_f
     move p3, v0
 
-    .line 274
+    .line 281
     :goto_10
     sub-int/2addr p4, p2
 
-    .line 275
+    .line 282
     nop
 
     :goto_12
@@ -86,7 +86,7 @@
 
     if-ge v0, p2, :cond_48
 
-    .line 276
+    .line 283
     rem-int p2, v0, p1
 
     int-to-float p2, p2
@@ -113,7 +113,7 @@
 
     move-result p2
 
-    .line 277
+    .line 284
     if-eqz p3, :cond_33
 
     sub-int p2, p4, p2
@@ -122,7 +122,7 @@
 
     sub-int/2addr p2, p5
 
-    .line 278
+    .line 285
     :cond_33
     div-int p5, v0, p1
 
@@ -130,7 +130,7 @@
 
     mul-int/2addr p5, v1
 
-    .line 279
+    .line 286
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
@@ -145,12 +145,12 @@
 
     invoke-virtual {v1, p2, p5, v2, v3}, Landroid/view/View;->layout(IIII)V
 
-    .line 275
+    .line 282
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_12
 
-    .line 281
+    .line 288
     :cond_48
     return-void
 .end method
@@ -158,12 +158,12 @@
 .method protected onMeasure(II)V
     .registers 10
 
-    .line 254
+    .line 261
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p1
 
-    .line 255
+    .line 262
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->columns:I
 
     const/4 v0, 0x1
@@ -172,7 +172,7 @@
 
     move-result p2
 
-    .line 256
+    .line 263
     const/high16 v1, 0x40800000    # 4.0f
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->px(F)I
@@ -181,7 +181,7 @@
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->spacing:I
 
-    .line 257
+    .line 264
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->spacing:I
 
     add-int/lit8 v2, p2, -0x1
@@ -198,7 +198,7 @@
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->cellWidth:F
 
-    .line 258
+    .line 265
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->cellWidth:F
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->spacing:I
@@ -209,7 +209,7 @@
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->pitch:F
 
-    .line 259
+    .line 266
     const/high16 v1, 0x42200000    # 40.0f
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->px(F)I
@@ -240,26 +240,26 @@
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->circle:I
 
-    .line 261
+    .line 268
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->px(F)I
 
     move-result v1
 
-    .line 262
+    .line 269
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->circle:I
 
     add-int/2addr v3, v1
 
     iput v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->rowPitch:I
 
-    .line 263
+    .line 270
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->getChildCount()I
 
     move-result v3
 
-    .line 264
+    .line 271
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->circle:I
 
     const/high16 v5, 0x40000000    # 2.0f
@@ -268,7 +268,7 @@
 
     move-result v4
 
-    .line 265
+    .line 272
     move v5, v2
 
     :goto_59
@@ -284,7 +284,7 @@
 
     goto :goto_59
 
-    .line 266
+    .line 273
     :cond_65
     add-int/2addr v3, p2
 
@@ -292,7 +292,7 @@
 
     div-int/2addr v3, p2
 
-    .line 267
+    .line 274
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->rowPitch:I
 
     mul-int/2addr v3, p2
@@ -305,6 +305,6 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$CollapsedBox;->setMeasuredDimension(II)V
 
-    .line 268
+    .line 275
     return-void
 .end method

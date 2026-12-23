@@ -110,6 +110,9 @@ public final class LayoutTest {
         check(scoopR > gap / 2f * Math.sqrt(2) && scoopR - gap / 2f < 56 * density, "scoop size");
 
         check(Arrays.deepEquals(ShoalLayout.rows(17), ShoalLayout.honeycombRows(17, 6)), "rows() cache");
+        // the Edit cell is in the grid only on one page and only where it adds no row
+        check(ShoalLayout.editInGrid(1, 16) && !ShoalLayout.editInGrid(1, 17) && !ShoalLayout.editInGrid(1, 0)
+                && ShoalLayout.editInGrid(1, 9) && !ShoalLayout.editInGrid(2, 9), "editInGrid");
         check(ShoalLayout.rows(60).length == 11, "60 -> " + ShoalLayout.rows(60).length + " rows");
         System.out.println("slowest row search " + worst / 1000 + " us (host JVM, count <= " + ShoalLayout.SEARCH_LIMIT + " searched)");
         for (int c : new int[] {5, 11, 12, 14, 20, 23, 24, 30}) System.out.println("  " + c + " -> " + sizes(ShoalLayout.honeycombRows(c, 6)));

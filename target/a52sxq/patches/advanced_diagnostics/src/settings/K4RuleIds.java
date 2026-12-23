@@ -39,6 +39,10 @@ final class K4RuleIds {
             case "standby_no_suspend":
             case "display_stuck_off":
             case "wifi_fw_stuck":
+            case "sim_boot_readiness":
+            case "wifi_unexpected_off":
+            case "wifi_rx_stall":
+            case "active_discharge":
                 return true;
             default: return false;
         }

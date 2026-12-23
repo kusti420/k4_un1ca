@@ -26,7 +26,8 @@ final class K4Baseline {
     }
 
     static SharedPreferences.Editor erase(SharedPreferences.Editor editor) {
-        return editor.remove(BOOT).remove(RADIOS);
+        // K4SimBoot's slot memory goes with the recording too.
+        return editor.remove(BOOT).remove(RADIOS).remove("slot_used").remove("slot_boot").remove("slot_done");
     }
 
     void restore(K4Network.Sink sink) {

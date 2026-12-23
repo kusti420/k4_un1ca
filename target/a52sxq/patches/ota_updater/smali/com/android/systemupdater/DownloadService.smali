@@ -17,6 +17,10 @@
 
 .field static final NOTIF:I = 0x1
 
+.field private static final RESULT:I = 0x5
+
+.field private static final RESULT_CHANNEL:Ljava/lang/String; = "results"
+
 .field private static final downloads:Ljava/util/concurrent/ExecutorService;
 
 .field static inFlight:Lcom/android/systemupdater/Ota$Transfer;
@@ -107,6 +111,218 @@
     move-result-object p0
 
     return-object p0
+.end method
+
+.method static announce(Landroid/content/Context;)V
+    .registers 9
+
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "result"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "ok:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    :try_start_12
+    const-class v2, Landroid/app/NotificationManager;
+
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/app/NotificationManager;
+    :try_end_1a
+    .catch Ljava/lang/RuntimeException; {:try_start_12 .. :try_end_1a} :catch_bb
+
+    const-string v3, "results"
+
+    const/4 v4, 0x0
+
+    if-eqz v1, :cond_23
+
+    :try_start_1f
+    invoke-static {p0}, Lcom/android/systemupdater/DownloadService;->ensureChannel(Landroid/content/Context;)V
+
+    goto :goto_34
+
+    :cond_23
+    new-instance v5, Landroid/app/NotificationChannel;
+
+    const-string v6, "ota_result_channel"
+
+    new-array v7, v4, [Ljava/lang/Object;
+
+    invoke-static {p0, v6, v7}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v6
+
+    const/4 v7, 0x3
+
+    invoke-direct {v5, v3, v6, v7}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {v2, v5}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    :goto_34
+    const/4 v5, 0x5
+
+    if-eqz v1, :cond_46
+
+    const-string v0, "ota_result_ok"
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->currentVersion()Ljava/lang/String;
+
+    move-result-object v6
+
+    filled-new-array {v6}, [Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-static {p0, v0, v6}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_6a
+
+    :cond_46
+    invoke-virtual {v0, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/android/systemupdater/DownloadService;->failureText(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v6, "ota_result_again"
+
+    new-array v7, v4, [Ljava/lang/Object;
+
+    invoke-static {p0, v6, v7}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v6
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "\n"
+
+    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_6a
+    new-instance v6, Landroid/app/Notification$Builder;
+
+    if-eqz v1, :cond_70
+
+    const-string v3, "updates"
+
+    :cond_70
+    invoke-direct {v6, p0, v3}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    const/4 v3, 0x1
+
+    invoke-static {p0, v3}, Lcom/android/systemupdater/DownloadService;->updateIcon(Landroid/content/Context;Z)I
+
+    move-result v7
+
+    invoke-virtual {v6, v7}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
+
+    move-result-object v6
+
+    if-eqz v1, :cond_81
+
+    const-string v1, "ota_result_ok_title"
+
+    goto :goto_83
+
+    :cond_81
+    const-string v1, "ota_result_fail_title"
+
+    :goto_83
+    new-array v7, v4, [Ljava/lang/Object;
+
+    invoke-static {p0, v1, v7}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v6, v1}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    new-instance v6, Landroid/app/Notification$BigTextStyle;
+
+    invoke-direct {v6}, Landroid/app/Notification$BigTextStyle;-><init>()V
+
+    invoke-virtual {v6, v0}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Landroid/app/Notification$Builder;->setStyle(Landroid/app/Notification$Style;)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v3}, Landroid/app/Notification$Builder;->setAutoCancel(Z)Landroid/app/Notification$Builder;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/content/Intent;
+
+    const-class v3, Lcom/android/systemupdater/MainActivity;
+
+    invoke-direct {v1, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const/high16 v3, 0xc000000
+
+    invoke-static {p0, v4, v1, v3}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Landroid/app/Notification$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/app/Notification$Builder;->build()Landroid/app/Notification;
+
+    move-result-object p0
+
+    invoke-virtual {v2, v5, p0}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+    :try_end_ba
+    .catch Ljava/lang/RuntimeException; {:try_start_1f .. :try_end_ba} :catch_bb
+
+    return-void
+
+    :catch_bb
+    move-exception p0
+
+    const-string v0, "SystemUpdater"
+
+    const-string v1, "Could not announce the update result"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    return-void
 .end method
 
 .method private static ceilMiB(J)J
@@ -1161,6 +1377,91 @@
     return-void
 .end method
 
+.method static failureText(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    .registers 6
+
+    const-string v0, "ota_last_update_failed"
+
+    filled-new-array {p1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {p0, v0, p1}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->currentVersion()Ljava/lang/String;
+
+    move-result-object v0
+
+    filled-new-array {v0}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    const-string v1, "ota_result_still"
+
+    invoke-static {p0, v1, v0}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, "\n"
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    const-string v2, "result_why"
+
+    const/4 v3, 0x0
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-nez v1, :cond_3a
+
+    return-object v0
+
+    :cond_3a
+    const/4 v2, 0x0
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    invoke-static {p0, v1, v2}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method private finish(Lcom/android/systemupdater/Ota$Reason;)V
     .registers 7
 
@@ -1989,55 +2290,76 @@
 .end method
 
 .method private recoveryPending()Z
-    .registers 2
+    .registers 1
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
 
-    const-string v0, "installing"
-
-    invoke-interface {p0, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->recoveryPending(Landroid/content/SharedPreferences;)Z
 
     move-result p0
-
-    if-nez p0, :cond_17
-
-    sget-object p0, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
-
-    invoke-virtual {p0}, Ljava/io/File;->exists()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_15
-
-    goto :goto_17
-
-    :cond_15
-    const/4 p0, 0x0
-
-    return p0
-
-    :cond_17
-    :goto_17
-    const/4 p0, 0x1
 
     return p0
 .end method
 
 .method static refreshChannel(Landroid/content/Context;)V
-    .registers 3
+    .registers 7
 
-    const/4 v0, 0x0
+    const-string v0, "ota_result_channel"
 
-    :try_start_1
-    invoke-static {p0, v0}, Lcom/android/systemupdater/DownloadService;->updateChannel(Landroid/content/Context;Z)V
-    :try_end_4
-    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_4} :catch_5
+    const/4 v1, 0x0
+
+    :try_start_3
+    invoke-static {p0, v1}, Lcom/android/systemupdater/DownloadService;->updateChannel(Landroid/content/Context;Z)V
+
+    const-class v2, Landroid/app/NotificationManager;
+
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/app/NotificationManager;
+
+    const-string v3, "results"
+
+    invoke-virtual {v2, v3}, Landroid/app/NotificationManager;->getNotificationChannel(Ljava/lang/String;)Landroid/app/NotificationChannel;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_3b
+
+    new-array v4, v1, [Ljava/lang/Object;
+
+    invoke-static {p0, v0, v4}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3}, Landroid/app/NotificationChannel;->getName()Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_3b
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-static {p0, v0, v1}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v3, p0}, Landroid/app/NotificationChannel;->setName(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v2, v3}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+    :try_end_32
+    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_32} :catch_33
 
     return-void
 
-    :catch_5
+    :catch_33
     move-exception p0
 
     const-string v0, "SystemUpdater"
@@ -2046,6 +2368,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    :cond_3b
     return-void
 .end method
 

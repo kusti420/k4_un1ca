@@ -89,13 +89,13 @@
         }
     .end annotation
 
-    .line 1130
+    .line 1136
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
-    .line 1131
+    .line 1137
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1120
+    .line 1126
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -104,53 +104,53 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->fill:Landroid/graphics/Paint;
 
-    .line 1121
+    .line 1127
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->stroke:Landroid/graphics/Paint;
 
-    .line 1122
+    .line 1128
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
-    .line 1123
+    .line 1129
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1, p2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
 
-    .line 1124
+    .line 1130
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->r:Landroid/graphics/RectF;
 
-    .line 1125
+    .line 1131
     new-instance p1, Landroid/graphics/Paint$FontMetrics;
 
     invoke-direct {p1}, Landroid/graphics/Paint$FontMetrics;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->metrics:Landroid/graphics/Paint$FontMetrics;
 
-    .line 1128
+    .line 1134
     iput-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->enabledLook:Z
 
-    .line 1230
+    .line 1236
     const/high16 p1, 0x7fc00000    # Float.NaN
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->cachedUnit:F
 
-    .line 1132
+    .line 1138
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->kind:I
 
-    .line 1133
+    .line 1139
     if-ne p3, p2, :cond_3f
 
     const/16 p1, 0x14
@@ -175,24 +175,24 @@
     :goto_46
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
-    .line 1134
+    .line 1140
     iput-boolean p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->filled:Z
 
-    .line 1135
+    .line 1141
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->stroke:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1136
+    .line 1142
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 1137
+    .line 1143
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
 
     const/16 p3, 0x190
@@ -203,37 +203,37 @@
 
     invoke-virtual {p1, p3}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 1138
+    .line 1144
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->setClickable(Z)V
 
-    .line 1139
+    .line 1145
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->setFocusable(Z)V
 
-    .line 1140
+    .line 1146
     return-void
 .end method
 
 .method private drawAuto(Landroid/graphics/Canvas;FI)V
     .registers 12
 
-    .line 1249
+    .line 1255
     const/high16 v0, 0x41800000    # 16.0f
 
     div-float v3, p2, v0
 
-    .line 1250
+    .line 1256
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1251
+    .line 1257
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1252
+    .line 1258
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     const/high16 p3, 0x3fc00000    # 1.5f
@@ -242,7 +242,7 @@
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1253
+    .line 1259
     const/high16 p2, 0x41000000    # 8.0f
 
     mul-float/2addr p2, v3
@@ -255,7 +255,7 @@
 
     invoke-virtual {p1, p2, p2, p3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1254
+    .line 1260
     const v6, 0x40c66666    # 6.2f
 
     const v7, 0x40eccccd    # 7.4f
@@ -270,7 +270,7 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->rays(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1255
+    .line 1261
     iget-object p1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     const p2, 0x3f99999a    # 1.2f
@@ -279,7 +279,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1256
+    .line 1262
     const/high16 v6, 0x41000000    # 8.0f
 
     const v7, 0x40b33333    # 5.6f
@@ -290,7 +290,7 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->line(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1257
+    .line 1263
     const v6, 0x411e6666    # 9.9f
 
     const v7, 0x41233333    # 10.2f
@@ -301,7 +301,7 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->line(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1258
+    .line 1264
     const v6, 0x41133333    # 9.2f
 
     const v7, 0x4109999a    # 8.6f
@@ -312,31 +312,31 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->line(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1259
+    .line 1265
     return-void
 .end method
 
 .method private drawFloor(Landroid/graphics/Canvas;FI)V
     .registers 12
 
-    .line 1263
+    .line 1269
     const/high16 v0, 0x41800000    # 16.0f
 
     div-float v3, p2, v0
 
-    .line 1264
+    .line 1270
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1265
+    .line 1271
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     sget-object p3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1266
+    .line 1272
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     const/high16 p3, 0x3fc00000    # 1.5f
@@ -345,7 +345,7 @@
 
     invoke-virtual {p2, p3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1267
+    .line 1273
     const/high16 p2, 0x41000000    # 8.0f
 
     mul-float/2addr p2, v3
@@ -362,7 +362,7 @@
 
     invoke-virtual {p1, p2, p3, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1268
+    .line 1274
     const v6, 0x4089999a    # 4.3f
 
     const v7, 0x40b9999a    # 5.8f
@@ -377,7 +377,7 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->rays(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1269
+    .line 1275
     iget-object p1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->glyph:Landroid/graphics/Paint;
 
     const/high16 p2, 0x40000000    # 2.0f
@@ -386,7 +386,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1270
+    .line 1276
     const/high16 v6, 0x41600000    # 14.0f
 
     const v7, 0x4159999a    # 13.6f
@@ -397,14 +397,14 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->line(Landroid/graphics/Canvas;FFFFF)V
 
-    .line 1271
+    .line 1277
     return-void
 .end method
 
 .method private line(Landroid/graphics/Canvas;FFFFF)V
     .registers 7
 
-    .line 1225
+    .line 1231
     mul-float/2addr p3, p2
 
     mul-float/2addr p4, p2
@@ -429,21 +429,21 @@
 
     invoke-virtual/range {p0 .. p5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1226
+    .line 1232
     return-void
 .end method
 
 .method private rays(Landroid/graphics/Canvas;FFFFF)V
     .registers 13
 
-    .line 1233
+    .line 1239
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->cachedUnit:F
 
     cmpl-float v0, v0, p2
 
     if-eqz v0, :cond_51
 
-    .line 1234
+    .line 1240
     const/4 v0, 0x0
 
     :goto_7
@@ -453,7 +453,7 @@
 
     if-ge v0, v1, :cond_4f
 
-    .line 1235
+    .line 1241
     div-int/lit8 v1, v0, 0x4
 
     mul-int/lit8 v1, v1, 0x2d
@@ -468,7 +468,7 @@
 
     div-double/2addr v1, v3
 
-    .line 1236
+    .line 1242
     invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v3
@@ -483,7 +483,7 @@
 
     neg-float v1, v1
 
-    .line 1237
+    .line 1243
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
     mul-float v4, v3, p5
@@ -494,7 +494,7 @@
 
     aput v4, v2, v0
 
-    .line 1238
+    .line 1244
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
     add-int/lit8 v4, v0, 0x1
@@ -507,7 +507,7 @@
 
     aput v5, v2, v4
 
-    .line 1239
+    .line 1245
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
     add-int/lit8 v4, v0, 0x2
@@ -520,7 +520,7 @@
 
     aput v3, v2, v4
 
-    .line 1240
+    .line 1246
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
     add-int/lit8 v3, v0, 0x3
@@ -533,16 +533,16 @@
 
     aput v1, v2, v3
 
-    .line 1234
+    .line 1240
     add-int/lit8 v0, v0, 0x4
 
     goto :goto_7
 
-    .line 1242
+    .line 1248
     :cond_4f
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->cachedUnit:F
 
-    .line 1244
+    .line 1250
     :cond_51
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->points:[F
 
@@ -550,7 +550,7 @@
 
     invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawLines([FLandroid/graphics/Paint;)V
 
-    .line 1245
+    .line 1251
     return-void
 .end method
 
@@ -559,7 +559,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 1149
+    .line 1155
     const-string v0, "android.widget.Button"
 
     return-object v0
@@ -568,7 +568,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 16
 
-    .line 1162
+    .line 1168
     :try_start_0
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -578,7 +578,7 @@
 
     iget-object v2, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
-    .line 1163
+    .line 1169
     iget-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->filled:Z
 
     const/4 v4, 0x0
@@ -598,13 +598,13 @@
     :cond_14
     move v3, v4
 
-    .line 1166
+    .line 1172
     :goto_15
     const/high16 v8, 0x3f800000    # 1.0f
 
     if-eqz v3, :cond_2b
 
-    .line 1167
+    .line 1173
     iget v6, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->brightnessOnAccent:I
 
     iget-boolean v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->enabledLook:Z
@@ -623,20 +623,20 @@
 
     move-result v6
 
-    .line 1168
+    .line 1174
     move v9, v6
 
     move v6, v4
 
     goto :goto_47
 
-    .line 1169
+    .line 1175
     :cond_2b
     iget-boolean v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->active:Z
 
     if-eqz v6, :cond_3a
 
-    .line 1170
+    .line 1176
     iget-boolean v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->enabledLook:Z
 
     if-eqz v6, :cond_36
@@ -648,13 +648,13 @@
     :cond_36
     iget v6, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->brightnessAccentDimmed:I
 
-    .line 1171
+    .line 1177
     :goto_38
     move v9, v6
 
     goto :goto_47
 
-    .line 1173
+    .line 1179
     :cond_3a
     iget-boolean v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->enabledLook:Z
 
@@ -667,7 +667,7 @@
     :cond_41
     iget v6, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->brightnessLabelDimmed:I
 
-    .line 1174
+    .line 1180
     :goto_43
     iget v7, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->brightnessHairline:I
 
@@ -675,7 +675,7 @@
 
     move v6, v7
 
-    .line 1176
+    .line 1182
     :goto_47
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -685,7 +685,7 @@
 
     move-result v7
 
-    .line 1177
+    .line 1183
     iget-object v10, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->r:Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->getWidth()I
@@ -704,24 +704,24 @@
 
     invoke-virtual {v10, v13, v13, v11, v12}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1178
+    .line 1184
     if-eqz v3, :cond_6f
 
-    .line 1179
+    .line 1185
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->fill:Landroid/graphics/Paint;
 
     iget v2, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->brightnessAccent:I
 
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1180
+    .line 1186
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->r:Landroid/graphics/RectF;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v2, v7, v7, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1182
+    .line 1188
     :cond_6f
     invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColor;->alpha(I)I
 
@@ -731,7 +731,7 @@
 
     if-eqz v2, :cond_a1
 
-    .line 1183
+    .line 1189
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     iget-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->active:Z
@@ -754,24 +754,24 @@
 
     move-result v2
 
-    .line 1184
+    .line 1190
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1185
+    .line 1191
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1186
+    .line 1192
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->r:Landroid/graphics/RectF;
 
     div-float/2addr v2, v10
 
     invoke-virtual {v3, v2, v2}, Landroid/graphics/RectF;->inset(FF)V
 
-    .line 1187
+    .line 1193
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->r:Landroid/graphics/RectF;
 
     sub-float/2addr v7, v2
@@ -780,7 +780,7 @@
 
     invoke-virtual {p1, v3, v7, v7, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1189
+    .line 1195
     :cond_a1
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -790,7 +790,7 @@
 
     move-result v2
 
-    .line 1190
+    .line 1196
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     const/high16 v6, 0x41200000    # 10.0f
@@ -809,7 +809,7 @@
 
     div-float/2addr v6, v10
 
-    .line 1191
+    .line 1197
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->getLayoutDirection()I
 
     move-result v7
@@ -823,7 +823,7 @@
     :cond_c0
     move v11, v4
 
-    .line 1192
+    .line 1198
     :goto_c1
     if-eqz v11, :cond_cb
 
@@ -840,12 +840,12 @@
     :cond_cb
     move v12, v3
 
-    .line 1193
+    .line 1199
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->kind:I
 
     if-nez v3, :cond_fd
 
-    .line 1195
+    .line 1201
     iget-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->iconLit:Z
 
     if-nez v3, :cond_e2
@@ -871,7 +871,7 @@
     :goto_e2
     move v7, v9
 
-    .line 1196
+    .line 1202
     :goto_e3
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->getResources()Landroid/content/res/Resources;
 
@@ -883,7 +883,7 @@
 
     iget v3, v3, Landroid/util/DisplayMetrics;->density:F
 
-    .line 1197
+    .line 1203
     move v5, v2
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->icon:Landroid/graphics/drawable/Drawable;
@@ -904,19 +904,19 @@
 
     move v2, v5
 
-    .line 1198
+    .line 1204
     goto :goto_112
 
-    .line 1199
+    .line 1205
     :cond_fd
     move v13, v6
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1200
+    .line 1206
     invoke-virtual {p1, v12, v13}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 1201
+    .line 1207
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->kind:I
 
     if-ne v3, v5, :cond_10c
@@ -928,29 +928,29 @@
     :cond_10c
     invoke-direct {p0, p1, v2, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->drawAuto(Landroid/graphics/Canvas;FI)V
 
-    .line 1202
+    .line 1208
     :goto_10f
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1204
+    .line 1210
     :goto_112
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->text:Ljava/lang/String;
 
     if-eqz v3, :cond_17e
 
-    .line 1205
+    .line 1211
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v9}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1206
+    .line 1212
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->metrics:Landroid/graphics/Paint$FontMetrics;
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->getFontMetrics(Landroid/graphics/Paint$FontMetrics;)F
 
-    .line 1207
+    .line 1213
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->getHeight()I
 
     move-result v3
@@ -973,7 +973,7 @@
 
     sub-float/2addr v3, v4
 
-    .line 1208
+    .line 1214
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->text:Ljava/lang/String;
@@ -982,7 +982,7 @@
 
     move-result v4
 
-    .line 1209
+    .line 1215
     const/high16 v5, 0x40a00000    # 5.0f
 
     if-eqz v11, :cond_148
@@ -1010,7 +1010,7 @@
 
     add-float/2addr v12, v2
 
-    .line 1210
+    .line 1216
     :goto_150
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->getWidth()I
 
@@ -1028,14 +1028,14 @@
 
     sub-float/2addr v2, v5
 
-    .line 1211
+    .line 1217
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v5
     :try_end_162
     .catchall {:try_start_0 .. :try_end_162} :catchall_17f
 
-    .line 1213
+    .line 1219
     :try_start_162
     invoke-static {v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->-$$Nest$smrowFit(FF)F
 
@@ -1053,7 +1053,7 @@
     :goto_16b
     invoke-virtual {p1, v2, v8, v4, v3}, Landroid/graphics/Canvas;->scale(FFFF)V
 
-    .line 1214
+    .line 1220
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->text:Ljava/lang/String;
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
@@ -1062,41 +1062,41 @@
     :try_end_175
     .catchall {:try_start_162 .. :try_end_175} :catchall_179
 
-    .line 1216
+    .line 1222
     :try_start_175
     invoke-virtual {p1, v5}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 1217
+    .line 1223
     goto :goto_17e
 
-    .line 1216
+    .line 1222
     :catchall_179
     move-exception v0
 
     invoke-virtual {p1, v5}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 1217
+    .line 1223
     throw v0
     :try_end_17e
     .catchall {:try_start_175 .. :try_end_17e} :catchall_17f
 
-    .line 1221
+    .line 1227
     :cond_17e
     :goto_17e
     goto :goto_187
 
-    .line 1219
+    .line 1225
     :catchall_17f
     move-exception v0
 
-    .line 1220
+    .line 1226
     const-string v1, "ShoalQs"
 
     const-string v2, "brightness: pill draw"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1222
+    .line 1228
     :goto_187
     return-void
 .end method
@@ -1104,7 +1104,7 @@
 .method protected onMeasure(II)V
     .registers 5
 
-    .line 1154
+    .line 1160
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->textPaint:Landroid/graphics/Paint;
@@ -1119,7 +1119,7 @@
 
     invoke-static {p1, p2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->-$$Nest$mfitRowHeight(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;Landroid/graphics/Paint;F)V
 
-    .line 1155
+    .line 1161
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->text:Ljava/lang/String;
 
     if-eqz p1, :cond_25
@@ -1147,7 +1147,7 @@
     :cond_25
     const/4 p1, 0x0
 
-    .line 1156
+    .line 1162
     :goto_26
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -1177,13 +1177,13 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$Pill;->setMeasuredDimension(II)V
 
-    .line 1157
+    .line 1163
     return-void
 .end method
 
 .method public setShouldBlockVisibilityChanges(Z)V
     .registers 2
 
-    .line 1145
+    .line 1151
     return-void
 .end method

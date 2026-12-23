@@ -20,6 +20,10 @@ class GpuDriverActivity {
     GpuDriverActivity(File root) {
         mModel = new GpuDriverModel(new GpuDriverHostTest.MapProps(), root);
     }
+    // The wording is gpu_label.py's; here the stored label comes back as it is.
+    static class GpuDriverPreferenceController {
+        static String display(Object context, int kind, String label) { return label; }
+    }
     static class Uri extends ByteArrayInputStream {
         final String name;
         Uri(String name, byte[] bytes) { super(bytes); this.name = name; }

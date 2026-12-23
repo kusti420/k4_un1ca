@@ -1,0 +1,12 @@
+# target/a52sxq/patches/perf_tuning: after a boot where the collector, a boot classpath APEX or the ROM changed, have ART
+# compile the preopted system apps.
+# The script exits at once when it did not. Started once boot has completed and never waited for.
+service a52sxq_gc_dexopt /system/bin/sh /system/bin/a52sxq_gc_dexopt ${ro.a52s.uffd_gc:-false} ${ro.build.version.rom:-unknown}
+    disabled
+    oneshot
+    user root
+    group root
+    seclabel u:r:a52sxq_gc_dexopt:s0
+
+on property:sys.boot_completed=1
+    start a52sxq_gc_dexopt

@@ -33,6 +33,13 @@ with tempfile.TemporaryDirectory() as tmp:
     before=owned.read_bytes()
     for i in range(2):run(sys.executable,"-c",code,t,module,"persist.sys.aod_brightness",stdout=subprocess.DEVNULL)
     assert owned.read_bytes()==before
+    # A fresh tree: the controller sets the dependency, never the XML.
+    stub=decoder/"androidx/preference/SecPreference.smali";stub.parent.mkdir(parents=True,exist_ok=True);stub.touch()
+    owned.write_text(re.sub(r'\n[ \t]*<SecPreference [^\n]*android:key="sec_ext_aod_brightness"[^\n]*/>',"",owned.read_text()))
+    run(sys.executable,"-c",code,t,module,"persist.sys.aod_brightness",stdout=subprocess.DEVNULL)
+    android="{http://schemas.android.com/apk/res/android}"
+    row,=[e for e in ET.parse(owned).iter() if e.get(android+"key")=="sec_ext_aod_brightness"]
+    assert row.get(android+"dependency") is None,"a static dependency crashes the page when the AOD switch is removed"
     (t/"compiled-res").mkdir()
     run(Path.home()/"Android/Sdk/build-tools/36.0.0/aapt2","compile","--legacy",t/"res/values/strings.xml","-o",t/"compiled-res",stderr=subprocess.PIPE)
     arr=ET.parse(t/"res/values/arrays.xml")

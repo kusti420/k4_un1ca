@@ -28,10 +28,10 @@
 .method constructor <init>(Landroid/content/Context;ILjava/lang/String;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
     .registers 7
 
-    .line 342
+    .line 603
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 338
+    .line 599
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -40,24 +40,24 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ring:Landroid/graphics/Paint;
 
-    .line 354
+    .line 615
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ground:Landroid/graphics/Paint;
 
-    .line 343
+    .line 604
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->glyph:I
 
-    .line 344
+    .line 605
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ring:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 345
+    .line 606
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ring:Landroid/graphics/Paint;
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -74,19 +74,19 @@
 
     invoke-virtual {p2, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 346
+    .line 607
     invoke-virtual {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 347
+    .line 608
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setClickable(Z)V
 
-    .line 348
+    .line 609
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setFocusable(Z)V
 
-    .line 349
+    .line 610
     invoke-virtual {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 350
+    .line 611
     return-void
 .end method
 
@@ -95,7 +95,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 383
+    .line 644
     const-class v0, Landroid/widget/Button;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
@@ -108,7 +108,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 14
 
-    .line 372
+    .line 633
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->getWidth()I
 
     move-result v0
@@ -121,7 +121,7 @@
 
     int-to-float v1, v1
 
-    .line 373
+    .line 634
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ring:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -132,7 +132,7 @@
 
     div-float/2addr v2, v3
 
-    .line 374
+    .line 635
     div-float v4, v0, v3
 
     div-float v5, v1, v3
@@ -149,7 +149,7 @@
 
     invoke-virtual {p1, v4, v5, v6, v7}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 375
+    .line 636
     invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v6
@@ -162,7 +162,7 @@
 
     invoke-virtual {p1, v4, v5, v6, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 377
+    .line 638
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->getContext()Landroid/content/Context;
 
     move-result-object v2
@@ -185,7 +185,7 @@
 
     move-result v10
 
-    .line 378
+    .line 639
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->getContext()Landroid/content/Context;
 
     move-result-object v6
@@ -206,46 +206,46 @@
 
     invoke-static/range {v5 .. v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->glyph(Landroid/graphics/Canvas;Landroid/content/Context;IFFFI)V
 
-    .line 379
+    .line 640
     return-void
 .end method
 
 .method restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
     .registers 4
 
-    .line 357
+    .line 618
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ring:Landroid/graphics/Paint;
 
     iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->hairline:I
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 358
+    .line 619
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->ground:Landroid/graphics/Paint;
 
     iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->track:I
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 359
+    .line 620
     iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->label:I
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->glyphColor:I
 
-    .line 360
+    .line 621
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->invalidate()V
 
-    .line 361
+    .line 622
     return-void
 .end method
 
 .method public setEnabled(Z)V
     .registers 2
 
-    .line 366
+    .line 627
     invoke-super {p0, p1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 367
+    .line 628
     if-eqz p1, :cond_8
 
     const/high16 p1, 0x3f800000    # 1.0f
@@ -258,6 +258,6 @@
     :goto_b
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;->setAlpha(F)V
 
-    .line 368
+    .line 629
     return-void
 .end method

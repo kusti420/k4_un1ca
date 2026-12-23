@@ -13,6 +13,7 @@ def extract(name, start, end):
 
 
 home = extract("HomeClock", "public static void onHomeSave(", "static Object field(")
+home += extract("HomeClock", "    private static boolean owner(", "    /**\n     * {@link #active}, and")
 xf = "".join(extract("EditXf", start, end) for start, end in [
     ("static void saveRecord(", "    /** The frame layout's picture view"),
     ("static RectF bounds(", "static Activity activity("),
@@ -32,7 +33,7 @@ import java.lang.ref.WeakReference;
 
 public class SaveReplay {
     static final String TAG = "test", KEY_ITEM = "item", RECT = "item_rect", KEY_BUNDLE = "bundle",
-            PROP = "enabled", KEY_XF = "xf", ITEM_CLASS = Object.class.getName(),
+            PROP = "enabled", KEY_ON = "own_on", KEY_XF = "xf", ITEM_CLASS = Object.class.getName(),
             BUNDLE_CONVERT = Converter.class.getName(), BUNDLE_CLASS = Layout.class.getName();
     static final Map<String,String> db = new HashMap<>();
     static final List<String> info = new ArrayList<>(), errors = new ArrayList<>();
@@ -56,6 +57,7 @@ public class SaveReplay {
         }
     }
     static class android {
+        static class app { static class ActivityThread { static Context currentApplication() { return new Context(); } } }
         static class provider {
             static class Settings {
                 static class System {
@@ -85,6 +87,7 @@ public class SaveReplay {
         }
         static class os {
             static class SystemClock { static long uptimeMillis() { return 100; } }
+            static class Process { static int uid = 1000; static int myUid() { return uid; } }
             static class Bundle extends HashMap<String,Object> {
                 void putString(String k, String v) { put(k, v); }
                 void putParcelable(String k, Object v) { put(k, v); }
@@ -585,6 +588,27 @@ public class SaveReplay {
         on = true;
         HomeClock.onHomeSave(null);
         check("1".equals(enabled) && reloads == 2, "re-enable unchanged clock");
+        // A second user or guest: their choice stays theirs, in both directions, and the owner's never shows up as theirs.
+        android.os.Process.uid = 1001000;
+        try {
+            for (boolean show : List.of(true, false)) {
+                reset("", "");
+                db.clear();
+                enabled = show ? "0" : "1";
+                check(!HomeClock.switchOn(), "second user starts with the owner's switch " + enabled);
+                on = show;
+                HomeClock.onHomeSave(null);
+                check(enabled.equals(show ? "0" : "1") && switches == 0, "second user changed the owner's clock switch");
+                check((show ? "1" : "0").equals(db.get(KEY_ON)) && reloads == 1 && HomeClock.switchOn() == show,
+                        "second user's own switch");
+            }
+            reset(KEY_ON, "reject");
+            on = true;
+            HomeClock.onHomeSave(null);
+            check(reloads == 0 && !logged(", item="), "published a rejected switch of a second user");
+        } finally {
+            android.os.Process.uid = 1000;
+        }
         reset("", "");
         converter = false;
         HomeClock.onHomeSave(null);

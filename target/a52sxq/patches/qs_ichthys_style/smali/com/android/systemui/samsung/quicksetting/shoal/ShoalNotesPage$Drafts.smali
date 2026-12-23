@@ -17,6 +17,14 @@
 # instance fields
 .field active:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Draft;
 
+.field activeLocked:Z
+
+.field loaded:Z
+
+.field loading:Z
+
+.field owner:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
 .field page:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -53,7 +61,12 @@
     .line 116
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 118
+    .line 117
+    sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;->NONE:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+    iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Drafts;->owner:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+    .line 123
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     const/4 v1, 0x0
@@ -62,14 +75,14 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Drafts;->page:Ljava/lang/ref/WeakReference;
 
-    .line 126
+    .line 131
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Draft;
 
     invoke-direct {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Draft;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage-IA;)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Drafts;->active:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Draft;
 
-    .line 132
+    .line 137
     new-instance v0, Ljava/util/ArrayDeque;
 
     invoke-direct {v0}, Ljava/util/ArrayDeque;-><init>()V
@@ -92,7 +105,7 @@
 .method replacement(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
     .registers 4
 
-    .line 121
+    .line 126
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Drafts;->page:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -101,7 +114,7 @@
 
     check-cast v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 123
+    .line 128
     if-eqz v0, :cond_2b
 
     if-eq v0, p1, :cond_2b
@@ -141,7 +154,7 @@
     :cond_2b
     const/4 v0, 0x0
 
-    .line 122
+    .line 127
     :goto_2c
     return-object v0
 .end method

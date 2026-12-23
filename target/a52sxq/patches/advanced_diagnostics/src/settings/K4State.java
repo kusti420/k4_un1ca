@@ -14,12 +14,16 @@ import android.os.SystemClock;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -144,14 +148,157 @@ public final class K4State {
         put(out,"battery_plugged_mask",plug);
     }
 
-    static String category(String name) {
-        if (name.matches("(?i).*(wlan|wifi).*")) return "wifi";
-        if (name.matches("(?i).*(bluetooth|bt_host).*")) return "bluetooth";
-        if (name.matches("(?i).*(modem|qcom_rmtfs).*")) return "modem";
-        if (name.matches("(?i).*(alarm|timer).*")) return "timer";
-        if (name.matches("(?i).*(usb|charger).*")) return "usb_power";
-        if (name.matches("(?i).*(powermanagerservice|suspend_backoff).*")) return "framework";
-        return "other";
+    // The kernel's own one-value nodes. A node this process cannot open is "unavailable".
+    private static String lastFailed(File root, String node, String allowed) {
+        try (FileInputStream in = new FileInputStream(new File(root,"sys/power/suspend_stats/"+node))) {
+            byte[] data = new byte[96];
+            int n = Math.max(0,in.read(data));
+            String value = new String(data,0,n,StandardCharsets.US_ASCII).trim();
+            return n < data.length && value.matches(allowed) && value.equals(kernelName(value,"unknown"))
+                    ? value : "unknown";
+        } catch (IOException | RuntimeException unavailable) { return NA; }
+    }
+
+    private static final Pattern PACKAGE_LIKE = Pattern.compile(
+            "(?i)(?<![a-z0-9])(com|org|net|io|me|de|kr|ru|in|app|tv|co|uk|cn|jp|br|fr|it|pl|es|nl|be|ch|at|se"
+            + "|no|fi|ee|dk|cz|dev|xyz|eu|android)\\.[a-z_]"
+            + "|[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\.[a-z]|([0-9a-f]{2}[:_-]){5}[0-9a-f]{2}");
+
+    // Wakelock names are chosen by drivers and native services. One that could name
+    // a package or app, or an address, gets a neutral label. Long numbers are masked.
+    static String kernelName(String raw, String neutral) {
+        if (!raw.matches("[A-Za-z0-9\\[][A-Za-z0-9 _.:,%()\\[\\]+-]{0,95}")
+                || PACKAGE_LIKE.matcher(raw).find()) return neutral;
+        return raw.replaceAll("(?<![0-9A-Fa-f])[0-9]{7,}(?![0-9A-Fa-f.])","N");
+    }
+
+    private static final long STATS_BOX_MS = 3000;
+    private static final int STATS_CAP = 8 << 20;
+
+    // "--charged" prints the statistics since the last charge as text. "-c" and a bare
+    // dump print the whole history first, which passes any cap after a few days, and
+    // "--checkin" would consume stored statistics. Permission: BatteryStatsService
+    // accepts uid 1000, which Settings runs as.
+    private static void battery(StringBuilder out, File root) {
+        Stats stats = new Stats();
+        boolean[] complete = {false};
+        Process dump = null;
+        try {
+            Process started = new ProcessBuilder(new File(root,"system/bin/dumpsys").getAbsolutePath(),
+                    "-t","3","batterystats","--charged").redirectErrorStream(true).start();
+            dump = started;
+            Thread reader = new Thread(() -> {
+                try (Reader in = new InputStreamReader(started.getInputStream(),StandardCharsets.UTF_8)) {
+                    StringBuilder line = new StringBuilder();
+                    char[] buffer = new char[8192];
+                    int total = 0, n;
+                    while ((n = in.read(buffer)) >= 0) {
+                        if ((total += n) > STATS_CAP) return;
+                        for (int i=0;i<n;i++) {
+                            if (buffer[i] != '\n') {
+                                if (line.length() <= 1024) line.append(buffer[i]);
+                                continue;
+                            }
+                            String row = line.toString();
+                            line.setLength(0);
+                            if (row.contains("DUMP TIMEOUT")) return;
+                            // Everything wanted is near the top. Stop there.
+                            if (stats.row(row)) { complete[0] = true; return; }
+                        }
+                    }
+                    complete[0] = started.waitFor() == 0;
+                } catch (IOException | RuntimeException | InterruptedException ignored) {}
+            },"k4-batterystats");
+            reader.setDaemon(true);
+            reader.start();
+            reader.join(STATS_BOX_MS);
+            // join() publishes what the reader wrote only once it has ended.
+            if (!reader.isAlive() && complete[0]) { stats.write(out); return; }
+        } catch (IOException | RuntimeException failure) {}
+        catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+        finally { if (dump != null) dump.destroyForcibly(); }
+        put(out,"batterystats",NA);
+    }
+
+    private static final String DURATION =
+            "((?:[0-9]{1,5}d )?(?:[0-9]{1,2}h )?(?:[0-9]{1,2}m )?(?:[0-9]{1,2}s )?[0-9]{1,3}ms) ";
+    private static final Pattern TOTALS = Pattern.compile("  Time on battery screen off: "
+            + DURATION + "\\([^)]*\\) realtime, " + DURATION + "\\([^)]*\\) uptime");
+    private static final Pattern NAMED = Pattern.compile(
+            "  (Kernel Wake lock|Wakeup reason) (.*): " + DURATION + "\\(([0-9]{1,9}) times\\).* realtime");
+    private static final Pattern PART = Pattern.compile("([0-9]+)(ms|d|h|m|s)");
+
+    static long millis(String duration) {
+        long total = 0;
+        Matcher m = PART.matcher(duration);
+        while (m.find()) {
+            String unit = m.group(2);
+            total += Long.parseLong(m.group(1)) * ("d".equals(unit) ? 86400000L
+                    : "h".equals(unit) ? 3600000L : "m".equals(unit) ? 60000L
+                    : "s".equals(unit) ? 1000L : 1L);
+        }
+        return total;
+    }
+
+    // Lines count only inside the two summary blocks. Per-app blocks have other
+    // headings, and an app's own wakelock tag cannot add a row from there.
+    private static final class Stats {
+        private String realtime, uptime, block;
+        private boolean lockBlock, reasonBlock, ending;
+        private final List<String[]> locks = new ArrayList<>(), reasons = new ArrayList<>();
+
+        // True once the last wanted block has ended.
+        boolean row(String row) {
+            if (ending) return !row.isEmpty();
+            Matcher m = TOTALS.matcher(row);
+            if (realtime == null && m.matches()) {
+                realtime = Long.toString(millis(m.group(1))/1000);
+                uptime = Long.toString(millis(m.group(2))/1000);
+            }
+            if (block != null) {
+                m = NAMED.matcher(row);
+                if (m.matches() && block.equals(m.group(1))) {
+                    boolean lock = "Kernel Wake lock".equals(block);
+                    String name = kernelName(m.group(2),lock ? "other_kernel_lock" : "other_wakeup_reason");
+                    List<String[]> rows = lock ? locks : reasons;
+                    if (rows.size() < 4096) rows.add(new String[]{name.replaceAll("[^A-Za-z0-9_.-]","_"),
+                            Long.toString(millis(m.group(3))),m.group(4)});
+                    return false;
+                }
+                if (row.startsWith("  "+block+" ")) return false;
+                ending = "Wakeup reason".equals(block);
+                block = null;
+            }
+            if (!lockBlock && "  All kernel wake locks:".equals(row)) {
+                lockBlock = true;
+                block = "Kernel Wake lock";
+            } else if (!reasonBlock && "  All wakeup reasons:".equals(row)) {
+                reasonBlock = true;
+                block = "Wakeup reason";
+            }
+            return false;
+        }
+
+        void write(StringBuilder out) {
+            put(out,"batterystats",realtime == null ? NA : "ok");
+            if (realtime == null) return;
+            put(out,"batterystats_scope","unplugged_time_only");
+            put(out,"screen_off_realtime_seconds",realtime);
+            put(out,"screen_off_uptime_seconds",uptime);
+            // name:milliseconds:count, locks by time held, wakeup reasons by count.
+            put(out,"kernel_wakelocks",top(locks,1,5));
+            put(out,"wakeup_reasons",top(reasons,2,3));
+        }
+    }
+
+    private static String top(List<String[]> rows, int by, int limit) {
+        rows.sort((a,b) -> Long.compare(Long.parseLong(b[by]),Long.parseLong(a[by])));
+        StringBuilder result = new StringBuilder();
+        for (String[] row : rows.subList(0,Math.min(limit,rows.size()))) {
+            if (result.length() > 0) result.append('+');
+            result.append(row[0]).append(':').append(row[1]).append(':').append(row[2]);
+        }
+        return result.length() == 0 ? "none" : result.toString();
     }
 
     private static void sleep(StringBuilder out, File root) {
@@ -166,28 +313,12 @@ public final class K4State {
             } catch (IOException | RuntimeException ignored) {}
             put(out,"suspend_"+key,v);
         }
-        // Snapshot only. Active wakeup sources can include the report itself.
-        String result=NA;
-        Set<String> names=new HashSet<>();
-        try {
-            File[] files=new File(root,"sys/class/wakeup").listFiles();
-            if (files!=null && files.length>0) {
-                int seen=0;
-                for (int i=0;i<Math.min(128,files.length);i++) {
-                    if (!files[i].getName().matches("wakeup[0-9]{1,6}")) continue;
-                    try {
-                        long duration=Long.parseLong(read(new File(files[i],"active_time_ms"),32));
-                        if (duration<0) continue;
-                        if (duration>0) names.add(category(read(new File(files[i],"name"),256)));
-                        seen++;
-                    } catch (IOException | RuntimeException ignored) {}
-                    if (i>=3 && seen==0) break;
-                }
-                if (seen>0) result=(seen==files.length?"sampled":"partial")+":"+seen;
-            }
-        } catch (RuntimeException ignored) {}
-        put(out,"wakeup_sources",result);
-        put(out,"active_wakeup_categories",names.isEmpty() ? (NA.equals(result)?NA:"none_seen") : String.join(",",names));
+        put(out,"suspend_last_failed_dev",lastFailed(root,"last_failed_dev",
+                "[A-Za-z0-9][A-Za-z0-9_.:,+-]{0,63}"));
+        put(out,"suspend_last_failed_step",lastFailed(root,"last_failed_step",
+                "freeze|prepare|suspend|suspend_late|suspend_noirq|resume_noirq|resume_early|resume"));
+        // /sys/class/wakeup stays closed to Settings. What kept the kernel awake comes from
+        // batterystats (kernel_wakelocks), which also has the time held.
     }
 
     @SuppressWarnings("deprecation")
@@ -264,7 +395,9 @@ public final class K4State {
         install(c,out,root);
         power(c,out);
         sleep(out,root);
+        battery(out,root);
         modules(c,out);
+        K4Wifi.summary(c,out);
         exits(c,out,SETTINGS,"settings_exits");
         exits(c,out,UI,"systemui_exits");
         exits(c,out,"com.sec.android.app.launcher","launcher_exits");

@@ -31,6 +31,19 @@ public class View {
     public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info) {}
     public boolean performAccessibilityAction(int action, android.os.Bundle arguments) { return false; }
     public void setContentDescription(CharSequence d) { description = d; }
+    private CharSequence stateDescription;
+    public void setStateDescription(CharSequence d) { stateDescription = d; }
+    public CharSequence getStateDescription() { return stateDescription; }
+    public static class AccessibilityDelegate {
+        public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+            host.onInitializeAccessibilityNodeInfo(info);
+        }
+        public boolean performAccessibilityAction(View host, int action, android.os.Bundle arguments) {
+            return host.performAccessibilityAction(action, arguments);
+        }
+    }
+    public AccessibilityDelegate delegate;
+    public void setAccessibilityDelegate(AccessibilityDelegate d) { delegate = d; }
     public CharSequence getContentDescription() { return description; }
     public void setVisibility(int v) { visibility = v; }
     public int getVisibility() { return visibility; }

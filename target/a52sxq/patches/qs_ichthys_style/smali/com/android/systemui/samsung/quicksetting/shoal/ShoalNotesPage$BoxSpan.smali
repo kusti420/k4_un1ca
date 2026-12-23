@@ -34,15 +34,15 @@
         }
     .end annotation
 
-    .line 1668
+    .line 1766
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-direct {p0}, Landroid/text/style/ReplacementSpan;-><init>()V
 
-    .line 1669
+    .line 1767
     iput-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->done:Z
 
-    .line 1670
+    .line 1768
     return-void
 .end method
 
@@ -51,7 +51,7 @@
 .method public draw(Landroid/graphics/Canvas;Ljava/lang/CharSequence;IIFIIILandroid/graphics/Paint;)V
     .registers 14
 
-    .line 1679
+    .line 1777
     invoke-virtual {p9}, Landroid/graphics/Paint;->getTextSize()F
 
     move-result p2
@@ -60,7 +60,7 @@
 
     mul-float/2addr p2, p3
 
-    .line 1680
+    .line 1778
     add-int/2addr p6, p8
 
     int-to-float p3, p6
@@ -69,7 +69,7 @@
 
     div-float/2addr p3, p4
 
-    .line 1681
+    .line 1779
     new-instance p6, Landroid/graphics/RectF;
 
     div-float p7, p2, p4
@@ -82,27 +82,27 @@
 
     invoke-direct {p6, p5, p8, v0, p3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1682
+    .line 1780
     invoke-virtual {p9}, Landroid/graphics/Paint;->getColor()I
 
     move-result p3
 
-    .line 1683
+    .line 1781
     invoke-virtual {p9}, Landroid/graphics/Paint;->getStyle()Landroid/graphics/Paint$Style;
 
     move-result-object p5
 
-    .line 1684
+    .line 1782
     invoke-virtual {p9}, Landroid/graphics/Paint;->getStrokeWidth()F
 
     move-result p7
 
-    .line 1685
+    .line 1783
     sget-object p8, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p9, p8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1686
+    .line 1784
     iget-object p8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {p8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetdensity(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)F
@@ -121,7 +121,7 @@
 
     invoke-virtual {p9, p8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1687
+    .line 1785
     iget-boolean p8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->done:Z
 
     if-eqz p8, :cond_49
@@ -146,24 +146,24 @@
     :goto_4f
     invoke-virtual {p9, p8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1688
+    .line 1786
     const p8, 0x3e99999a    # 0.3f
 
     mul-float/2addr p8, p2
 
     invoke-virtual {p1, p6, p8, p8, p9}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1689
+    .line 1787
     iget-boolean p8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->done:Z
 
     if-eqz p8, :cond_a1
 
-    .line 1690
+    .line 1788
     sget-object p8, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p9, p8}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1691
+    .line 1789
     iget-object p8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$BoxSpan;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {p8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
@@ -174,7 +174,7 @@
 
     invoke-virtual {p9, p8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1692
+    .line 1790
     new-instance p8, Landroid/graphics/RectF;
 
     iget v0, p6, Landroid/graphics/RectF;->left:F
@@ -233,24 +233,24 @@
 
     invoke-virtual {p1, p8, p2, p2, p9}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1695
+    .line 1793
     :cond_a1
     invoke-virtual {p9, p3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1696
+    .line 1794
     invoke-virtual {p9, p5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1697
+    .line 1795
     invoke-virtual {p9, p7}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1698
+    .line 1796
     return-void
 .end method
 
 .method public getSize(Landroid/graphics/Paint;Ljava/lang/CharSequence;IILandroid/graphics/Paint$FontMetricsInt;)I
     .registers 6
 
-    .line 1674
+    .line 1772
     invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSize()F
 
     move-result p1

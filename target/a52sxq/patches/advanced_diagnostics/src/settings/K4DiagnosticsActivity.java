@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -46,14 +45,6 @@ public final class K4DiagnosticsActivity extends Activity {
     private int pid, pauseCount;
     private boolean restarted, interrupted;
     private int dp(int px) { return Math.round(px*getResources().getDisplayMetrics().density); }
-    private TextView label(LinearLayout list,String text,int size) {
-        TextView v=new TextView(this);
-        v.setTextSize(size);
-        v.setText(text);
-        v.setPadding(0,dp(8),0,dp(12));
-        list.addView(v);
-        return v;
-    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -66,48 +57,58 @@ public final class K4DiagnosticsActivity extends Activity {
         ScrollView scroll=new ScrollView(this);
         LinearLayout list=new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dp(24),dp(20),dp(24),dp(32));
+        list.setPadding(dp(10),dp(8),dp(10),dp(32));
         scroll.addView(list);
         scroll.setOnApplyWindowInsetsListener((view,insets)->{
             android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
             view.setPadding(bars.left,bars.top,bars.right,bars.bottom);
             return insets;
         });
-        label(list,headingText(),24).setTypeface(Typeface.DEFAULT_BOLD);
+        K4Page page=new K4Page(this);
+        page.window(list);
+        page.title(list,titleText());
+        page.category(list,headingText());
         if (android.os.Process.myUid()!=1000) {
-            label(list,ownerText(),18);
+            page.text(page.card(list),ownerText(),16,false);
             setContentView(scroll);
             return;
         }
+        LinearLayout recording=page.card(list);
         capture=new Switch(this);
         capture.setText(recordText());
         capture.setTextSize(18);
         capture.setMinHeight(dp(56));
+        page.row(capture);
         capture.setEnabled(false);
         capture.setOnCheckedChangeListener((button,wanted)->{
             if (rendering) return;
             renderSwitch(!wanted);
             request(wanted ? "start" : "stop");
         });
-        list.addView(capture);
-        status=label(list,checkingText(),16);
+        recording.addView(capture);
+        page.divider(recording);
+        status=page.text(recording,checkingText(),14,true);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_NONE);
-        label(list,persistenceText(),16);
-        label(list,contentsText(),16);
+        LinearLayout about=page.card(list);
+        page.text(about,persistenceText(),15,false);
+        page.divider(about);
+        page.text(about,contentsText(),14,true);
         share=new Button(this);
         share.setEnabled(false);
         share.setText(shareText());
         share.setOnClickListener(v->confirm());
-        list.addView(share);
+        page.button(list,share,true);
         working=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         working.setIndeterminate(true);
-        list.addView(working);
+        working.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(page.accent()));
+        page.progress(list,working);
         clear=new Button(this);
         clear.setText(clearText());
         clear.setEnabled(false);
         clear.setOnClickListener(v->request("clear"));
-        list.addView(clear);
-        label(list,retentionText(),14);
+        page.button(list,clear,false);
+        TextView retention=page.text(list,retentionText(),13,true);
+        retention.setPadding(dp(24),dp(4),dp(24),0);
         setContentView(scroll);
         current=this;
         renderExport();
@@ -462,7 +463,7 @@ public final class K4DiagnosticsActivity extends Activity {
             "最近のイベントのみが保存されます。自動送信はされません。20 MB未満のZIPファイルを共有するアプリを選択してください。設定アプリの非公開キャッシュに最大4件のレポートが保存され、次回以降のエクスポート時に古いものが削除されます。",
             "Хранятся только недавние события. Ничего не отправляется автоматически. Выберите приложение для отправки ZIP-архива размером менее 20 МБ. В закрытом кеше приложения «Настройки» хранится до четырёх отчётов. Старые отчёты удаляются при последующем экспорте.",
             "Yalnızca son olaylar saklanır. Hiçbir şey otomatik olarak gönderilmez. 20 MB’tan küçük bir ZIP dosyasını paylaşmak için uygulama seçin. Ayarlar uygulamasının özel önbelleğinde en fazla dört rapor tutulur. Eski raporlar sonraki dışa aktarmalarda silinir.",
-            "Seuls les événements récents sont conservés. Rien n’est envoyé automatiquement. Choisissez une application pour partager un fichier ZIP de moins de 20 Mo. Jusqu’à quatre rapports restent dans le cache privé des Paramètres et sont supprimés lors des exports suivants.");
+            "Seuls les événements récents sont conservés. Rien n’est envoyé automatiquement. Choisissez une application pour partager un fichier ZIP de moins de 20 Mo. Jusqu’à quatre rapports restent dans le cache privé des Paramètres\u00a0; les plus anciens sont supprimés lors des exportations suivantes.");
     }
 
     private String interruptedText() {
@@ -577,24 +578,24 @@ public final class K4DiagnosticsActivity extends Activity {
         return wording(
             "SystemUI on",
             "تسجيل SystemUI مفعّل",
-            "SystemUI an",
-            "SystemUI activado",
+            "SystemUI-Aufzeichnung an",
+            "Registro de SystemUI activado",
             "SystemUIの記録オン",
             "Запись SystemUI включена",
             "SystemUI kaydı açık",
-            "SystemUI activé");
+            "Enregistrement SystemUI activé");
     }
 
     private String sysOffText() {
         return wording(
             "SystemUI off",
             "تسجيل SystemUI متوقف",
-            "SystemUI aus",
-            "SystemUI desactivado",
+            "SystemUI-Aufzeichnung aus",
+            "Registro de SystemUI desactivado",
             "SystemUIの記録オフ",
             "Запись SystemUI отключена",
             "SystemUI kaydı kapalı",
-            "SystemUI désactivé");
+            "Enregistrement SystemUI désactivé");
     }
 
     private String restartedText() {
@@ -630,7 +631,7 @@ public final class K4DiagnosticsActivity extends Activity {
             "診断用ZIPファイルを作成しますか？",
             "Создать ZIP-архив диагностики?",
             "Tanılama ZIP dosyası oluşturulsun mu?",
-            "Créer un fichier ZIP de diagnostic ?");
+            "Créer un fichier ZIP de diagnostic\u00a0?");
     }
 
     private String recipientText() {
@@ -774,7 +775,7 @@ public final class K4DiagnosticsActivity extends Activity {
             "保存された配置サンプルは%1$d件です。",
             "Сохранено образцов расположения: %1$d.",
             "Saklanan düzen örneği sayısı: %1$d.",
-            "Relevés de disposition conservés : %1$d.");
+            "Relevés de disposition conservés\u00a0: %1$d.");
     }
 
     private String flaggedText() {
@@ -786,7 +787,7 @@ public final class K4DiagnosticsActivity extends Activity {
             "アニメーションの可能性があるものを含め、確認が必要なサンプルは%1$d件です。",
             "Образцов для проверки, включая возможную анимацию: %1$d.",
             "Olası animasyonlar dahil incelenecek örnek sayısı: %1$d.",
-            "Relevés à vérifier, y compris de possibles animations : %1$d.");
+            "Relevés à vérifier, y compris de possibles animations\u00a0: %1$d.");
     }
 
     private String anomalyText() {

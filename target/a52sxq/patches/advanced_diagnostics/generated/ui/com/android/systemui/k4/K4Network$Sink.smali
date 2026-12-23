@@ -17,3 +17,10 @@
 # virtual methods
 .method public abstract event(Ljava/lang/String;Ljava/lang/String;)V
 .end method
+
+.method public moment(Ljava/lang/String;Ljava/lang/String;)V
+    .registers 3
+
+    .line 35
+    return-void
+.end method

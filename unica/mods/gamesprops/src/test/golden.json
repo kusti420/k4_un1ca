@@ -1,0 +1,232 @@
+{
+ "listed": {
+  "com.activision.callofduty.shooter": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.blizzard.diablo.immortal": {
+   "BRAND": "samsung",
+   "DEVICE": "e3q",
+   "MANUFACTURER": "samsung",
+   "MODEL": "SM-S928B"
+  },
+  "com.dts.freefiremax": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.dts.freefireth": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.ea.gp.apexlegendsmobilefps": {
+   "BRAND": "Xiaomi",
+   "DEVICE": "vili",
+   "MANUFACTURER": "Xiaomi",
+   "MODEL": "2107113SI"
+  },
+  "com.ea.gp.fifamobile": {
+   "BRAND": "asus",
+   "DEVICE": "AI2201",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2201"
+  },
+  "com.epicgames.fortnite": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus9Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "LE2123"
+  },
+  "com.epicgames.portal": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus9Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "LE2123"
+  },
+  "com.gameloft.android.ANMP.GloftA9HM": {
+   "BRAND": "asus",
+   "DEVICE": "AI2201",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2201"
+  },
+  "com.garena.game.codm": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.garena.game.ffi": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.levelinfinite.hotta.gp": {
+   "BRAND": "Xiaomi",
+   "DEVICE": "vili",
+   "MANUFACTURER": "Xiaomi",
+   "MODEL": "2107113SI"
+  },
+  "com.levelinfinite.sgameGlobal": {
+   "BRAND": "Xiaomi",
+   "DEVICE": "nuwa",
+   "MANUFACTURER": "Xiaomi",
+   "MODEL": "2210132C"
+  },
+  "com.madfingergames.legends": {
+   "BRAND": "asus",
+   "DEVICE": "AI2201",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2201"
+  },
+  "com.mobile.legends": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.netease.lztgglobal": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.pearlabyss.blackdesertm": {
+   "BRAND": "asus",
+   "DEVICE": "AI2201",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2201"
+  },
+  "com.pearlabyss.blackdesertm.gl": {
+   "BRAND": "asus",
+   "DEVICE": "AI2201",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2201"
+  },
+  "com.proxima.dfm": {
+   "BRAND": "asus",
+   "DEVICE": "AI2203_C",
+   "MANUFACTURER": "asus",
+   "MODEL": "ASUS_AI2203_C"
+  },
+  "com.proximabeta.mf.uamo": {
+   "BRAND": "blackshark",
+   "DEVICE": "penrose",
+   "MANUFACTURER": "blackshark",
+   "MODEL": "SHARK PRS-A0"
+  },
+  "com.pubg.imobile": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.pubg.krmobile": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.rekoo.pubgm": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.riotgames.league.teamfighttactics": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.riotgames.league.teamfighttacticstw": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.riotgames.league.teamfighttacticsvn": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.riotgames.league.wildrift": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.riotgames.league.wildrifttw": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.riotgames.league.wildriftvn": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus8Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "IN2020"
+  },
+  "com.supercell.clashofclans": {
+   "BRAND": "Xiaomi",
+   "DEVICE": "vili",
+   "MANUFACTURER": "Xiaomi",
+   "MODEL": "2107113SI"
+  },
+  "com.tencent.ig": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.tencent.lolm": {
+   "BRAND": "OnePlus",
+   "DEVICE": "OnePlus9Pro",
+   "MANUFACTURER": "OnePlus",
+   "MODEL": "LE2123"
+  },
+  "com.tencent.tmgp.kr.codm": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.tencent.tmgp.pubgmhd": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.tencent.tmgp.sgame": {
+   "BRAND": "Xiaomi",
+   "DEVICE": "nuwa",
+   "MANUFACTURER": "Xiaomi",
+   "MODEL": "2210132C"
+  },
+  "com.vng.codmvn": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.vng.mlbbvn": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  },
+  "com.vng.pubgmobile": {
+   "BRAND": "Infinix",
+   "DEVICE": "Infinix-X6873",
+   "MANUFACTURER": "INFINIX",
+   "MODEL": "Infinix X6873"
+  }
+ }
+}

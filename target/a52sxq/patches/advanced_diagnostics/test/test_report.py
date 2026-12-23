@@ -1,4 +1,5 @@
 """Run with python3 -B test/test_report.py. Uses a host JDK, no ROM or Android runtime."""
+import limits
 from pathlib import Path
 import os
 import re
@@ -34,11 +35,16 @@ public class Os {
             return "boot_reason="+("reset".equals(c.mode)?"watchdog":"user")+"\nreset_raw="+raw+
                     "\nboot_history=1797711111:watchdog\npstore=unavailable\n";
         }
+        if ("mixed".equals(c.mode)) return "boot_reason=watchdog\nlast_log=call +491701234567\npstore=unavailable\n";
         return "boot_reason=watchdog\n"; } }''',
     PKG+'K4Radio': r'''class K4Radio { static String summary(android.content.Context c){
         if ("partial".equals(c.mode)) throw new SecurityException("PRIVATE");
         if ("planted".equals(c.mode)) return "slot0_sim=active\n1\tril_dial number=PRIVATE\n";
+        if ("mixed".equals(c.mode)) return "slot0_sim=active\n1\tril_dial number=+491701234567\n2\tcp_reset_refused errno=13\n";
         return "slot0_sim=active\n1\tcp_reset_refused errno=13\n"; } }''',
+    PKG+'K4Anr': r'''class K4Anr { static String report(android.content.Context c){
+        if ("partial".equals(c.mode)) throw new SecurityException("PRIVATE");
+        return "K4ANR v1\n[systemui]\nstatus=no_anr_in_24h\n"; } }''',
     PKG+'K4State': r'''class K4State { static String summary(android.content.Context c){
         if ("partial".equals(c.mode)) throw new LinkageError("PRIVATE");
         return "kernel_release=6.12.81\n"; } }''',
@@ -50,8 +56,15 @@ public class Bundle {
         return "counters".equals(android.content.Context.mode) ? ("events_lost".equals(key) ? 41 : 17) : 0;
     }
     public String getString(String key) {
+        if (key.startsWith("export_wifi_")) return "planted".equals(android.content.Context.mode) ? "PRIVATE@foo" : "stuck";
         if ("events".equals(key) && "counters".equals(android.content.Context.mode))
             return "1\\tairplane\\ton\\tunknown\\n2\\toff_airplane\\t1\\tunknown\\n3\\toff_subscriptions\\t2\\tunknown\\n4\\toff_elapsed_ms\\t60000\\tunknown\\n5\\toff_uptime_ms\\t1000\\tunknown\\n6\\toff_suspend_ms\\t59000\\tunknown\\n7\\toff_wifi_loss\\t1\\tunknown\\n8\\toff_sim0_loss\\t1\\tunknown\\n9\\toff_data_loss\\t2\\tunknown\\n10\\tstandby_wifi\\tbad\\tunknown\\n11\\tstandby\\tok\\tunknown\\n12\\tdisplay\\tbad\\tunknown\\n13\\ttouch_sensitivity\\ton\\tunknown\\n";
+        if ("mixed".equals(android.content.Context.mode)) {
+            String bad = "2\\twifi\\t+491701234567\\tunknown\\n";
+            if ("events".equals(key)) return "1\\twifi\\ton\\tunknown\\n" + bad + "3\\tstandby_why\\tcharging\\tunknown\\n4\\tcut +491701234567";
+            if ("rules".equals(key)) return bad + "2\\twifi_loss\\twarn\\tunknown\\n";
+            if ("events_previous".equals(key)) return bad + "5\\twifi_network\\tdisconnected\\tunknown\\n";
+        }
         if ("events".equals(key)) return "planted".equals(android.content.Context.mode)
                 ? "1\\twifi\\tPRIVATE@foo.com\\tunknown\\n" : "1\\twifi\\ton\\tunknown\\n";
         if ("rules".equals(key)) return "planted".equals(android.content.Context.mode)
@@ -250,7 +263,7 @@ class Report(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(f'package {package};\n{source}')
         (cls.work / 'Export.java').write_text(HARNESS)
-        subprocess.run(['javac', '--release', '11', '-nowarn', '-d', cls.work, *sorted((ROOT/'src/settings').glob('K4*Facts.java')), ROOT/'src/settings/K4DeviceSchema.java', ROOT / 'src/settings/K4Report.java', *(ROOT/'src/settings').glob('K4Exits.java'), ROOT / 'src/settings/K4RuleIds.java', ROOT / 'src/settings/K4BootEvidence.java',
+        limits.run(['javac', '--release', '11', '-nowarn', '-sourcepath', ROOT/'src/shared', '-implicit:none', '-d', cls.work, *sorted((ROOT/'src/settings').glob('K4*Facts.java')), ROOT/'src/settings/K4DeviceSchema.java', ROOT / 'src/settings/K4Report.java', *(ROOT/'src/settings').glob('K4Exits.java'), ROOT / 'src/settings/K4RuleIds.java', ROOT / 'src/settings/K4BootEvidence.java',
                         *cls.work.rglob('*.java')], check=True)
 
     def setUp(self):
@@ -259,7 +272,7 @@ class Report(unittest.TestCase):
         self.reports = self.cache / 'k4reports'
 
     def export(self, trace=TRACE, mode='ok'):
-        return subprocess.run(['java', '-cp', self.work, PKG+'Export', self.cache, mode],
+        return limits.run(['java', '-cp', self.work, PKG+'Export', self.cache, mode],
                               input=trace, capture_output=True, text=True, check=True).stdout
 
     def contents(self, trace=TRACE, mode='ok', accepted=True):
@@ -272,7 +285,8 @@ class Report(unittest.TestCase):
             self.assertIsNone(z.testzip())
             self.assertEqual(z.namelist(), ['summary.txt'] + (['systemui.txt'] if accepted else [])
                              + ([] if mode == 'partial' else ['boot.txt','state.txt'])
-                             + ([] if mode in ('partial','planted') else ['radio.txt'])
+                             + ([] if mode == 'partial' else ['radio.txt'])
+                             + ['anr.txt']
                              + ([] if mode in ('partial','missing','planted') else ['events.txt','rules.txt'])
                              + (['events_previous.txt'] if mode == 'previous' else []))
             self.assertLess(path.stat().st_size, 20_000_000)
@@ -281,6 +295,11 @@ class Report(unittest.TestCase):
             if mode == 'ok':
                 self.assertEqual(z.read('radio.txt'), b'slot0_sim=active\n1\tcp_reset_refused errno=13\n')
                 self.assertIn(b'radio=received\n', z.read('summary.txt'))
+                self.assertEqual(z.read('anr.txt'), b'K4ANR v1\n[systemui]\nstatus=no_anr_in_24h\n')
+            if mode == 'planted':
+                self.assertEqual(z.read('radio.txt'), b'slot0_sim=active\n')
+            if mode == 'partial':
+                self.assertEqual(z.read('anr.txt'), b'K4ANR v1\nstatus=unavailable\n')
             if 'events.txt' in z.namelist():
                 self.assertEqual(z.read('events.txt'), b'1\twifi\ton\tunknown\n')
                 self.assertEqual(z.read('rules.txt'), b'2\twifi_loss\twarn\tunknown\n')
@@ -321,9 +340,9 @@ class Report(unittest.TestCase):
 
     def fixture(self, values):
         props = ['-Dfixture.'+k+'='+v for k,v in values.items()]
-        result = subprocess.run(['java',*props,'-cp',self.work,PKG+'Export',self.cache,'ok'],
+        result = limits.run(['java',*props,'-cp',self.work,PKG+'Export',self.cache,'ok'],
                                 input=TRACE,capture_output=True,text=True,check=True)
-        check = subprocess.run([sys.executable,'-B',ROOT/'triage.py',self.reports/result.stdout],
+        check = limits.run([sys.executable,'-B',ROOT/'triage.py',self.reports/result.stdout],
                                capture_output=True,text=True)
         self.assertEqual(check.returncode,2)
         self.assertIn('Unknown fields excluded',check.stdout)
@@ -357,7 +376,7 @@ class Report(unittest.TestCase):
 
     def test_restart_prompt(self):
         for mode,expected in [('reset',True),('reset_user',False),('partial',False)]:
-            run=subprocess.run(['java','-cp',self.work,PKG+'Export',self.cache,mode],
+            run=limits.run(['java','-cp',self.work,PKG+'Export',self.cache,mode],
                                input=TRACE,capture_output=True,text=True,check=True)
             self.assertEqual('full Android bug report' in run.stderr, expected)
             if expected:
@@ -375,9 +394,27 @@ class Report(unittest.TestCase):
     def test_previous_boot(self):
         self.assertIn('events_previous=received', self.contents(mode='previous'))
 
+    def test_bad_line_costs_only_that_line(self):
+        name = self.export(mode='mixed')
+        with zipfile.ZipFile(self.reports / name) as z:
+            for entry in z.namelist():
+                self.assertNotIn(b'491701234567', z.read(entry), entry)
+            self.assertEqual(z.read('events.txt'), b'1\twifi\ton\tunknown\n3\tstandby_why\tcharging\tunknown\n')
+            self.assertEqual(z.read('rules.txt'), b'2\twifi_loss\twarn\tunknown\n')
+            self.assertEqual(z.read('events_previous.txt'), b'5\twifi_network\tdisconnected\tunknown\n')
+            self.assertEqual(z.read('boot.txt'), b'boot_reason=watchdog\npstore=unavailable\n')
+            self.assertEqual(z.read('radio.txt'), b'slot0_sim=active\n2\tcp_reset_refused errno=13\n')
+            summary = z.read('summary.txt').decode('ascii').splitlines()
+        for line in ('events=received', 'events_dropped=2', 'rules_dropped=1', 'events_previous_dropped=1',
+                     'boot_dropped=1', 'radio_dropped=1'):
+            self.assertIn(line, summary)
+        self.assertFalse([line for line in summary if line.startswith('state_dropped')])
+
     def test_planted(self):
         text = self.contents(mode='planted')
+        # Every line refused: never the same as no events.
         self.assertIn("events=invalid", text)
+        self.assertIn("events_dropped=1", text)
         self.assertIn("rules=invalid", text)
         self.assertIn("events_previous=invalid", text)
         self.assertIn("systemui=invalid", self.contents(TRACE.replace('kind=measure','ssid=PRIVATE'), accepted=False))

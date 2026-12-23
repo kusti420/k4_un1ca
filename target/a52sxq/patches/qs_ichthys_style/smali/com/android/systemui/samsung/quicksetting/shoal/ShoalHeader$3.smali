@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 151
+    .line 165
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$3;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,7 +44,7 @@
 .method static synthetic lambda$onUserChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
     .registers 1
 
-    .line 153
+    .line 167
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$mresetFormats(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)V
 
     return-void
@@ -55,7 +55,7 @@
 .method public onUserChanged(ILandroid/content/Context;)V
     .registers 3
 
-    .line 153
+    .line 167
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$3;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->isAttachedToWindow()Z
@@ -74,7 +74,7 @@
 
     invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smguarded(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 154
+    .line 168
     :cond_14
     return-void
 .end method

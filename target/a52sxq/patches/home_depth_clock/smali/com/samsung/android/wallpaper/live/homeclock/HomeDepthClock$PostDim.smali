@@ -30,7 +30,7 @@
 .method constructor <init>(Lf3/a;)V
     .registers 4
 
-    .line 266
+    .line 286
     invoke-virtual {p1}, Lf3/a;->getAppContext()Landroid/content/Context;
 
     move-result-object v0
@@ -39,14 +39,14 @@
 
     invoke-direct {p0, v0, v1}, Li3/j;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 267
+    .line 287
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock$PostDim;->engine:Ljava/lang/ref/WeakReference;
 
-    .line 268
+    .line 288
     return-void
 .end method
 
@@ -55,7 +55,7 @@
 .method public a(Landroid/graphics/Canvas;)V
     .registers 4
 
-    .line 272
+    .line 292
     iget-object v0, p0, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock$PostDim;->engine:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -64,7 +64,7 @@
 
     check-cast v0, Lf3/a;
 
-    .line 273
+    .line 293
     if-eqz v0, :cond_1b
 
     iget-object v1, v0, Lf3/a;->g:Lh3/a;
@@ -73,7 +73,7 @@
 
     if-eqz v1, :cond_1b
 
-    .line 274
+    .line 294
     iget-object v1, v0, Lf3/a;->g:Lh3/a;
 
     check-cast v1, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
@@ -84,7 +84,7 @@
 
     invoke-virtual {v1, p1, v0}, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;->drawAbove(Landroid/graphics/Canvas;F)V
 
-    .line 276
+    .line 296
     :cond_1b
     return-void
 .end method

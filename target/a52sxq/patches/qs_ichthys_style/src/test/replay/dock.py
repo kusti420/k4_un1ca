@@ -19,8 +19,14 @@ probe = """package com.android.systemui.samsung.quicksetting.shoal;
 import java.util.*;
 import java.util.function.Consumer;
 class DockReplay {
+    boolean beside, inRow; int besideHeight(){return 0;} int fullLines=40; static final float ROW_BUTTON=48;
     static final int GONE=8, INVISIBLE=4, VISIBLE=0;
     static final float HEIGHT=60, DISABLED_ALPHA=.4f;
+    static final float PROGRESS_HEIGHT=2, HAIRLINE=1;
+    static class Lines { int bottom; void setPadding(int l,int t,int r,int b){bottom=b;} }
+    final Lines texts=new Lines();
+    static class Label { int getLineHeight(){return 20;} }
+    final Label title=new Label(), artist=new Label();
     static final long APPEAR_MS=300;
     boolean reserve;
     float density=1, translation, panelAlpha=.6f;
@@ -54,6 +60,7 @@ class DockReplay {
     }
     static class GlyphButton extends View { boolean isEnabled(){return false;} }
     final View art=new View(), disabled=new GlyphButton(), ground=new View();
+    void sizeArt(int h){} // the cover's size: render/PanelCheck
     int getChildCount(){return 2;}
     View getChildAt(int i){return i==0?art:disabled;}
     static class MediaController {
@@ -162,6 +169,7 @@ class DockReplay {
         pick();
         check(appear==null && lp.height==60 && visibility==VISIBLE,"in place before the panel shows");
         setFull(48);
+        check(texts.bottom==3,"lines and the progress line at 48");
         check(lp.height==48,"smaller step");
         panel.open=true;
         show(false);
@@ -169,7 +177,9 @@ class DockReplay {
         check(lp.height==24,"leaves from its present height");
         show(true);
         appear.frame(.5f);
+        check(textHeight()==43,"two lines and the progress line");
         setFull(60);
+        check(texts.bottom==0,"lines and the progress line at 60");
         check(lp.height==30,"a new step while it grows");
         appear.frame(1);
         check(lp.height==60 && visibility==VISIBLE,"arrives at the new step");

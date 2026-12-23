@@ -148,9 +148,40 @@ public final class StyleProfileTest {
         check(option.isChecked() == (accepted ? !old : old), label + " visible vs stored");
     }
 
+    private static void floorRow(Context owner) {
+        var cr = owner.getContentResolver();
+        var floor = new ShoalQsOptionController(owner, "sec_ext_shoal_floor");
+        String value = "auto_brightness_min_floor", enabled = value + "_enabled", guard = "k4_shoal_forced_off";
+        for (String style : new String[]{null, "off", "shoal"}) {
+            for (String stored : new String[]{null, "0", "0.0", "NaN", "bad", "0.4"}) {
+                for (String forced : new String[]{null, "1"}) {
+                    SemSystemProperties.VALUES.clear();
+                    if (style != null) SemSystemProperties.VALUES.put(ShoalQsStyleController.PROP, style);
+                    cr.system.clear();
+                    if (stored != null) cr.system.put(value, stored);
+                    Settings.Global.values.remove(guard);
+                    if (forced != null) Settings.Global.values.put(guard, forced);
+                    boolean offered = "shoal".equals(style) && "0.4".equals(stored) && forced == null;
+                    String what = "floor row " + style + "/" + stored + "/" + forced;
+                    check(floor.getAvailabilityStatus() == (offered ? 0 : 2), what + " offered");
+                    check(floor.setChecked(true) == offered, what + " switch on");
+                    check(offered == "1".equals(cr.system.get(enabled)), what + " stored switch");
+                    check(java.util.Objects.equals(stored, cr.system.get(value)), what + " value kept");
+                }
+            }
+        }
+        SemSystemProperties.VALUES.clear();
+        cr.system.clear();
+        Settings.Global.values.remove(guard);
+    }
+
     private static void optionWrites() {
         Context owner = new Context(0);
         var cr = owner.getContentResolver();
+        floorRow(owner);
+        // the floor row is offered only with the panel on and a value set on its slider
+        SemSystemProperties.VALUES.put(ShoalQsStyleController.PROP, "shoal");
+        cr.system.put("auto_brightness_min_floor", "0.4");
         int writes = Settings.Global.writes;
         toggle(new ShoalQsOptionController(owner, "unknown"), false, "unknown option");
         for (String[] row : ShoalQsOptionController.ROWS) {

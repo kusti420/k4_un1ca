@@ -37,17 +37,17 @@
         }
     .end annotation
 
-    .line 1410
+    .line 1497
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1411
+    .line 1498
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->at:I
 
-    .line 1410
+    .line 1497
     return-void
 .end method
 
@@ -56,7 +56,7 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .registers 3
 
-    .line 1425
+    .line 1512
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$fgetsyncing(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;)Z
@@ -67,7 +67,7 @@
 
     return-void
 
-    .line 1426
+    .line 1513
     :cond_9
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1$$ExternalSyntheticLambda0;
 
@@ -75,26 +75,26 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1440
+    .line 1527
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .registers 5
 
-    .line 1415
+    .line 1502
     return-void
 .end method
 
 .method synthetic lambda$afterTextChanged$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage$Composer$1(Landroid/text/Editable;)V
     .registers 5
 
-    .line 1427
+    .line 1514
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->at:I
 
     if-ltz v0, :cond_1f
 
-    .line 1428
+    .line 1515
     invoke-interface {p1}, Landroid/text/Editable;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -107,15 +107,15 @@
 
     move-result-object v0
 
-    .line 1429
+    .line 1516
     const/4 v1, -0x1
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->at:I
 
-    .line 1430
+    .line 1517
     if-eqz v0, :cond_1f
 
-    .line 1431
+    .line 1518
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Edit;->text:Ljava/lang/String;
@@ -124,10 +124,10 @@
 
     invoke-static {p1, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$msetField(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;Ljava/lang/String;I)V
 
-    .line 1432
+    .line 1519
     return-void
 
-    .line 1435
+    .line 1522
     :cond_1f
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
@@ -145,31 +145,35 @@
 
     iput-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Draft;->text:Ljava/lang/String;
 
-    .line 1436
+    .line 1523
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
-    const/4 v1, 0x0
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
-    invoke-static {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$fputsaveFailed(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;Z)V
+    const/4 v2, 0x0
 
-    .line 1437
+    invoke-static {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$fputunfinished(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;Z)V
+
+    invoke-static {v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$fputsaveFailed(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;Z)V
+
+    .line 1524
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-static {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$mglyphs(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;Landroid/text/Editable;)V
 
-    .line 1438
+    .line 1525
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$msync(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;)V
 
-    .line 1439
+    .line 1526
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .registers 6
 
-    .line 1419
+    .line 1506
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->-$$Nest$fgetsyncing(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;)Z
@@ -194,7 +198,7 @@
     :goto_10
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->at:I
 
-    .line 1420
+    .line 1507
     iget p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->at:I
 
     if-ltz p3, :cond_1b
@@ -211,6 +215,6 @@
     :goto_1c
     iput-char p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$1;->ch:C
 
-    .line 1421
+    .line 1508
     return-void
 .end method

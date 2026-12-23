@@ -29,8 +29,14 @@ import java.util.Map;
  * serialized on main. No identifiers, payload strings, active network requests
  * or periodic tasks. A connected transport need not have working Internet. */
 public final class K4Network {
-    public interface Sink { void event(String key, String value); }
+    public interface Sink {
+        void event(String key, String value);
+        /** Every changed value at once, also while the screen is off. */
+        default void moment(String key, String value) {}
+    }
 
+    // TelephonyManager.ACTION_SIM_CARD_STATE_CHANGED, missing from the public SDK.
+    private static final String SIM_CARD_STATE = "android.telephony.action.SIM_CARD_STATE_CHANGED";
     private final Context context;
     private final Sink sink;
     private Session current;
@@ -64,6 +70,43 @@ public final class K4Network {
             case "stuck": case "failed": return "stuck";
             default: return UNKNOWN;
         }
+    }
+
+    // sys.wifi_dp_watchdog, written by the watchdog. "unwedge:" is its Wi-Fi restart.
+    static String dpState(String raw) {
+        if (raw == null) return UNKNOWN;
+        if (raw.startsWith("unwedge:")) return "restarting";
+        if (raw.startsWith("recovered:")) return "recovered";
+        switch (raw) {
+            case "idle": case "ok": case "off": case "failed": return raw;
+            default: return UNKNOWN;
+        }
+    }
+
+    // The Wi-Fi helpers' state at export time. Read here: only SystemUI may read these properties.
+    static void atExport(android.os.Bundle result) {
+        String fw, dp;
+        try { fw = fwState(SemSystemProperties.get("sys.wifi_fw_recovery")); }
+        catch (RuntimeException | LinkageError e) { fw = UNKNOWN; }
+        try { dp = dpState(SemSystemProperties.get("sys.wifi_dp_watchdog")); }
+        catch (RuntimeException | LinkageError e) { dp = UNKNOWN; }
+        result.putString("export_wifi_fw",fw);
+        result.putString("export_wifi_dp",dp);
+    }
+
+    // Android's own verdict on a network. 24 is NET_CAPABILITY_PARTIAL_CONNECTIVITY (system API).
+    static String validity(NetworkCapabilities c) {
+        if (c.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)) return "captive";
+        if (c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return "yes";
+        return c.hasCapability(24) ? "partial" : "no";
+    }
+
+    static String transport(NetworkCapabilities c) {
+        // A VPN also lists the transports under it.
+        if (c.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return "vpn";
+        if (c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return "wifi";
+        if (c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return "cellular";
+        return "other";
     }
 
     public void stop() {
@@ -146,7 +189,7 @@ public final class K4Network {
         String darkWifi;
         boolean callGap;
         boolean observing;
-        boolean wifiPending, dataPending, wifiStopping, airplaneChanged;
+        boolean wifiPending, wifiStopping, airplaneChanged;
         int dataPolicy; // 0 unavailable, -1 explicitly disabled, 1 enabled
         // Session-local subscription handles only. Never sent to the recorder.
         int policySub = -1, singleSub = -1;
@@ -154,14 +197,9 @@ public final class K4Network {
 
         // A radio-off broadcast can follow onLost. Hold the final disconnect
         // until recovery or wake so a subsequent disable can cancel it.
-        void finishLoss(boolean wifi) {
-            if (wifi) {
-                if (wifiPending) count("wifi_loss");
-                wifiPending = false;
-            } else {
-                if (dataPending) count("data_loss");
-                dataPending = false;
-            }
+        void finishWifiLoss() {
+            if (wifiPending) count("wifi_loss");
+            wifiPending = false;
         }
 
         boolean live() { return current == this; }
@@ -188,18 +226,20 @@ public final class K4Network {
         }
 
         void change(String key, String value) {
+            // Signal is only remembered by the moments: every report renews its age.
+            if (key.startsWith("sig")) { if (live()) moment(key,value); return; }
             if (!live() || value.equals(latest.put(key, value))) return;
+            moment(key, value);
             if (interactive) {
                 send(key, value);
             }
             else {
                 if ("airplane".equals(key)) {
                     airplaneChanged = true;
-                    wifiPending = dataPending = false;
+                    wifiPending = false;
                 }
                 if ("call".equals(key)) {
                     if ("active".equals(value)) {
-                        dataPending = false;
                         if (counts.containsKey("call")) callGap = true;
                         darkWifi = latest.getOrDefault("wifi", UNKNOWN);
                     } else if (UNKNOWN.equals(value)) callGap = true;
@@ -209,6 +249,21 @@ public final class K4Network {
                         && "idle".equals(latest.get("call"))) callGap = true;
                 count(key);
             }
+        }
+
+        void moment(String key, String value) {
+            try { sink.moment(key, value); }
+            catch (RuntimeException failed) { android.util.Log.w("K4Network","Moment delivery failed"); }
+        }
+
+        // A dark SIM change is only counted, but the broadcast itself says whether
+        // the card is there: nothing is read. TelephonyManager's ABSENT, PRESENT,
+        // CARD_IO_ERROR and CARD_RESTRICTED are 1, 11, 8 and 9.
+        void card(Intent intent) {
+            int slot = intent.getIntExtra("android.telephony.extra.SLOT_INDEX",-1);
+            int value = intent.getIntExtra("android.telephony.extra.SIM_STATE",-1);
+            if ((slot == 0 || slot == 1) && (value == 1 || value == 8 || value == 9 || value == 11))
+                moment("sim"+slot,value == 1 ? "absent" : "present");
         }
 
         void count(String key) {
@@ -221,8 +276,13 @@ public final class K4Network {
             boolean woke = screenKnown && active;
             screenKnown = true;
             interactive = active;
+            flow.screen(active);
+            if (!live()) return;
+            // The interval ends before the recorder stops listening. Its record leaves at the next wake.
+            if (!active) discharge.sleep();
             send("screen",flag(active));
             if (!active || !live()) return;
+            discharge.wake();
             if (woke) send("wake","interactive");
             boolean callChanged = counts.containsKey("call");
             if (callChanged) {
@@ -234,8 +294,7 @@ public final class K4Network {
             darkWifi = null;
             callGap = false;
             boolean standbyLoss = wifiPending;
-            finishLoss(true);
-            finishLoss(false);
+            finishWifiLoss();
             for (Map.Entry<String,Integer> entry : counts.entrySet()) {
                 String key = entry.getKey();
                 send("off_"+key,Integer.toString(entry.getValue()));
@@ -269,15 +328,34 @@ public final class K4Network {
             try { raw = SemSystemProperties.get("sys.wifi_fw_recovery"); }
             catch (RuntimeException | LinkageError e) { raw = null; }
             change("wifi_fw", fwState(raw));
+            try { raw = SemSystemProperties.get("sys.wifi_dp_watchdog"); }
+            catch (RuntimeException | LinkageError e) { raw = null; }
+            String dp = dpState(raw);
+            if (!UNKNOWN.equals(dp) || latest.containsKey("wifi_dp")) change("wifi_dp", dp);
         }
 
         void wifi(int state) {
             firmware();
             wifiStopping = state != WifiManager.WIFI_STATE_ENABLED;
             if (wifiStopping) wifiPending = false;
-            if (state == WifiManager.WIFI_STATE_ENABLED) change("wifi","on");
-            else if (state == WifiManager.WIFI_STATE_DISABLED) change("wifi","off");
+            if (state == WifiManager.WIFI_STATE_ENABLED) { change("wifi","on"); change("wifi_off","ok"); }
+            else if (state == WifiManager.WIFI_STATE_DISABLED) { change("wifi","off"); change("wifi_off",wifiOff()); }
             else if (state == WifiManager.WIFI_STATE_UNKNOWN) change("wifi",UNKNOWN);
+        }
+
+        // Who asked for Wi-Fi off? Android keeps the user's (and the watchdog's "svc wifi") choice in
+        // wifi_on: 1 means on was wanted. Airplane mode writes its own values.
+        String wifiOff() {
+            int wanted;
+            try { wanted = Settings.Global.getInt(context.getContentResolver(),"wifi_on",-1); }
+            catch (RuntimeException unavailable) { return UNKNOWN; }
+            if (wanted < 0) return UNKNOWN;
+            if (wanted != 1) return "ok";
+            String airplane = latest.get("airplane");
+            if ("on".equals(airplane)) return "ok";
+            if (!"off".equals(airplane) || "recovering".equals(latest.get("wifi_fw"))
+                    || "restarting".equals(latest.get("wifi_dp"))) return UNKNOWN;
+            return "bad";
         }
 
         final BroadcastReceiver receiver = new BroadcastReceiver() {
@@ -293,6 +371,7 @@ public final class K4Network {
                 else if (Intent.ACTION_BATTERY_CHANGED.equals(action)) {
                     int plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED,-1);
                     change("charging",plugged < 0 ? UNKNOWN : flag(plugged != 0));
+                    discharge.battery(plugged,intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,-1));
                     change("battery",!intent.hasExtra(BatteryManager.EXTRA_BATTERY_LOW) ? UNKNOWN :
                             intent.getBooleanExtra(BatteryManager.EXTRA_BATTERY_LOW,false) ? "low" : "normal");
                 }
@@ -313,21 +392,31 @@ public final class K4Network {
 
             @Override public void onAvailable(Network n) {
                 if (live() && seen.add(n)) {
-                    if (!interactive) finishLoss(type == NetworkCapabilities.TRANSPORT_WIFI);
+                    if (!interactive && type == NetworkCapabilities.TRANSPORT_WIFI) finishWifiLoss();
                     change(key,"connected");
+                    // Also a second network: the moments learn which SIM carries data.
+                    if ("data".equals(key)) moment("data_network","available");
                 }
+            }
+            @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) {
+                if (type != NetworkCapabilities.TRANSPORT_WIFI || !live() || !seen.contains(n)) return;
+                String before = latest.get("wifi_valid"), now = validity(c);
+                change("wifi_valid",now);
+                // Signal changes arrive here too: read the watchdog only when the verdict moved.
+                if (!now.equals(before)) firmware();
             }
             @Override public void onLost(Network n) {
                 if (!live() || !seen.remove(n) || !seen.isEmpty()) return;
-                if (!interactive && "off".equals(latest.get("airplane"))) {
-                    if (type == NetworkCapabilities.TRANSPORT_WIFI)
-                        wifiPending = !wifiStopping && "on".equals(latest.get("wifi"));
-                    else dataPending = dataPolicy > 0 && !"active".equals(latest.get("call"));
-                }
+                if (!interactive && type == NetworkCapabilities.TRANSPORT_WIFI && "off".equals(latest.get("airplane")))
+                    wifiPending = !wifiStopping && "on".equals(latest.get("wifi"));
                 // Loss can precede the subscription notification. Recheck only
                 // before suppressing a real loss, and defer dark reads to wake.
                 if (interactive && "data".equals(key) && dataPolicy < 0) sim();
                 change(key,"disconnected");
+                if (type == NetworkCapabilities.TRANSPORT_WIFI && latest.containsKey("wifi_valid")) {
+                    change("wifi_valid",UNKNOWN);
+                    firmware();
+                }
             }
         }
 
@@ -341,6 +430,43 @@ public final class K4Network {
                 cleanup.add(() -> cm.unregisterNetworkCallback(callback));
                 active.add(callback);
             } catch (RuntimeException unavailable) { change(key,UNKNOWN); }
+        }
+
+        // Which network apps use when they name none.
+        void defaultNetwork() {
+            try {
+                ConnectivityManager cm = context.getSystemService(ConnectivityManager.class);
+                ConnectivityManager.NetworkCallback callback = new ConnectivityManager.NetworkCallback() {
+                    @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) {
+                        if (!live()) return;
+                        change("default_net",transport(c));
+                        flow.mobile(c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR));
+                        flow.wifi("wifi".equals(transport(c)));
+                    }
+                    @Override public void onLost(Network n) {
+                        if (!live()) return;
+                        change("default_net","none");
+                        flow.mobile(false);
+                    }
+                };
+                cm.registerDefaultNetworkCallback(callback, new Handler(Looper.getMainLooper()));
+                cleanup.add(() -> cm.unregisterNetworkCallback(callback));
+            } catch (RuntimeException unavailable) { change("default_net",UNKNOWN); }
+        }
+
+        // Android restarting the Wi-Fi stack. It gives apps no reason for it.
+        void wifiRestarts() {
+            try {
+                WifiManager wifi = context.getSystemService(WifiManager.class);
+                WifiManager.SubsystemRestartTrackingCallback callback = new WifiManager.SubsystemRestartTrackingCallback() {
+                    @Override public void onSubsystemRestarting() { if (live()) change("wifi_restart","begin"); }
+                    @Override public void onSubsystemRestarted() { if (live()) change("wifi_restart","end"); }
+                };
+                wifi.registerSubsystemRestartTrackingCallback(context.getMainExecutor(),callback);
+                cleanup.add(() -> wifi.unregisterSubsystemRestartTrackingCallback(callback));
+            } catch (RuntimeException | LinkageError unavailable) {
+                android.util.Log.w("K4Network","Wi-Fi restart tracking unavailable");
+            }
         }
 
         void networks() {
@@ -413,6 +539,8 @@ public final class K4Network {
                 int slots = tm.getActiveModemCount();
                 String a = slots > 0 ? slot(tm,0) : UNKNOWN;
                 String b = slots > 1 ? slot(tm,1) : UNKNOWN;
+                String boot = simBoot.sample(slots,new String[]{a,b},!"off".equals(latest.get("airplane")));
+                if (boot != null) change("sim_boot",boot);
                 // Unknown presence suspends masking. A later complete sample can
                 // reuse the callback only for the same sole data subscription.
                 boolean complete = (slots == 1 || slots == 2) && !UNKNOWN.equals(a)
@@ -472,6 +600,7 @@ public final class K4Network {
         void cause(String value) {
             if (!live() || value.equals(lastCause) || (lastCause == null && "ok".equals(value))) return;
             lastCause = value;
+            moment("data_cause",value);
             if (interactive) send("data_cause",value);
             else if (!"ok".equals(value)) darkCause = value;
         }
@@ -481,7 +610,6 @@ public final class K4Network {
             policy = null;
             dataPolicy = 0;
             policySub = -1;
-            dataPending = false;
             if (old != null && !old.remove()) {
                 pendingRemoval = old;
                 policyCleanupFailed = true;
@@ -522,11 +650,15 @@ public final class K4Network {
             dataPolicy = enabled ? 1 : -1;
             // The user's switch. Without it a loss on a dual SIM phone can be a manual toggle.
             change("data_on",flag(enabled));
-            if (!enabled) dataPending = false;
             if (interactive && !enabled && "disconnected".equals(latest.get("data"))) sim();
             else if (interactive) send("data",null);
         }
 
+        final K4Flow flow = new K4Flow(context, (key, value) -> {
+            if (live()) sink.event(key, value);
+        });
+        final K4SimBoot simBoot = new K4SimBoot(context);
+        final K4Discharge discharge = new K4Discharge(context,this::send);
         final K4Audio audio = new K4Audio(context, (key, value) -> {
             if (live()) sink.event(key, value);
         });
@@ -550,6 +682,14 @@ public final class K4Network {
             }
         }
 
+        // The phone process (uid radio) sends this one, and a receiver that is not
+        // exported gets nothing from it. The action is protected: only the system sends it.
+        final BroadcastReceiver cards = new BroadcastReceiver() {
+            @Override public void onReceive(Context ignored, Intent intent) {
+                if (live() && intent != null && SIM_CARD_STATE.equals(intent.getAction())) card(intent);
+            }
+        };
+
         void open() {
             try {
                 IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
@@ -559,6 +699,8 @@ public final class K4Network {
                 filter.addAction(WifiManager.WIFI_STATE_CHANGED_ACTION);
                 context.registerReceiver(receiver,filter,Context.RECEIVER_NOT_EXPORTED);
                 cleanup.add(() -> context.unregisterReceiver(receiver));
+                context.registerReceiver(cards,new IntentFilter(SIM_CARD_STATE),Context.RECEIVER_EXPORTED);
+                cleanup.add(() -> context.unregisterReceiver(cards));
                 screen(context.getSystemService(PowerManager.class).isInteractive());
             } catch (RuntimeException unavailable) {
                 send("screen",UNKNOWN);
@@ -579,6 +721,8 @@ public final class K4Network {
                 wifi(context.getSystemService(WifiManager.class).getWifiState());
             } catch (RuntimeException unavailable) { change("wifi",UNKNOWN); }
             networks();
+            defaultNetwork();
+            wifiRestarts();
             try {
                 SubscriptionManager sm = context.getSystemService(SubscriptionManager.class);
                 SubscriptionManager.OnSubscriptionsChangedListener listener =
@@ -609,6 +753,7 @@ public final class K4Network {
 
         void close() {
             retirePolicy();
+            flow.stop();
             sims.close();
             for (Runnable action : cleanup) {
                 try { action.run(); }

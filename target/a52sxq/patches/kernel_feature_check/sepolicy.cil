@@ -8,17 +8,17 @@
 (allow kernel_check toolbox_exec (file (read getattr map execute open execute_no_trans)))
 (allow kernel_check system_file (file (read getattr map execute open execute_no_trans)))
 (allow kernel_check proc_version (file (read getattr open)))
-; neverallow exception (reviewed): /proc/sys/kernel/cap_last_cap and friends carry the generic proc label
-(allow kernel_check proc (file (read getattr open)))
 ; neverallow exception (reviewed): feature detection looks symbols up in kallsyms, no other source says whether a
-; kernel has them (config.gz is optional and does not name functions)
+; kernel has them (config.gz is optional and does not name functions). Names only: init sets kptr_restrict to 2, so
+; every address reads as 0 here
 (allow kernel_check proc_kallsyms (file (read getattr open)))
 (allow kernel_check proc_modules (file (read getattr open)))
 (allow kernel_check config_gz (file (read getattr open)))
 (allow kernel_check proc_cgroups (file (read getattr open)))
-; neverallow exception (reviewed): the probed /sys nodes carry the generic sysfs label
+; generic sysfs nodes (usb_f_uvc parameters, the no-nap device tree property) are only tested for existence; what is
+; read (kgsl) has a vendor label, see sepolicy_vendor_types.cil
 (allow kernel_check sysfs (dir (read getattr open search)))
-(allow kernel_check sysfs (file (read getattr open)))
+(allow kernel_check sysfs (file (getattr)))
 (allow kernel_check sysfs_btf (dir (getattr search)))
 (allow kernel_check sysfs_btf (file (getattr)))
 (allow kernel_check configfs (dir (getattr search)))

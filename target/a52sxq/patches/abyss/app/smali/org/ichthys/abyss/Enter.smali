@@ -694,3 +694,46 @@
 
     return-object v0
 .end method
+
+.method static systemUser(Landroid/content/Context;)Z
+    .registers 4
+
+    const/4 v0, 0x0
+
+    :try_start_1
+    const-class v1, Landroid/os/UserManager;
+
+    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/os/UserManager;
+
+    if-eqz p0, :cond_13
+
+    invoke-virtual {p0}, Landroid/os/UserManager;->isSystemUser()Z
+
+    move-result p0
+    :try_end_f
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_f} :catch_14
+
+    if-eqz p0, :cond_13
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_13
+    return v0
+
+    :catch_14
+    move-exception p0
+
+    const-string v1, "AbyssEntry"
+
+    const-string v2, "user check failed"
+
+    invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    return v0
+.end method

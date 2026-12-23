@@ -5,7 +5,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog;-><init>(Landroid/content/Context;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/plugins/qs/DetailAdapter;)V
+    value = Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog;-><init>(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/plugins/qs/DetailAdapter;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 74
+    .line 85
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog$1;->val$row:Landroid/widget/LinearLayout;
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog;
@@ -51,7 +51,7 @@
 .method protected onMeasure(II)V
     .registers 7
 
-    .line 77
+    .line 88
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog$1;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -62,7 +62,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 78
+    .line 89
     const/high16 v1, 0x41c00000    # 24.0f
 
     mul-float/2addr v1, v0
@@ -71,7 +71,7 @@
 
     move-result v1
 
-    .line 79
+    .line 90
     const/high16 v2, 0x41000000    # 8.0f
 
     mul-float/2addr v2, v0
@@ -84,7 +84,7 @@
 
     invoke-virtual {p0, v1, v2, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog$1;->setPadding(IIII)V
 
-    .line 80
+    .line 91
     const/high16 v1, 0x42600000    # 56.0f
 
     mul-float/2addr v0, v1
@@ -93,7 +93,7 @@
 
     move-result v0
 
-    .line 81
+    .line 92
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog$1;->val$row:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->getMinimumHeight()I
@@ -106,10 +106,10 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    .line 82
+    .line 93
     :cond_30
     invoke-super {p0, p1, p2}, Landroid/widget/LinearLayout;->onMeasure(II)V
 
-    .line 83
+    .line 94
     return-void
 .end method

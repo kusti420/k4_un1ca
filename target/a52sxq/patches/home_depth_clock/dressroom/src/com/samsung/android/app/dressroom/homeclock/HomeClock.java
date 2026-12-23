@@ -39,6 +39,8 @@ import java.util.Set;
 public final class HomeClock {
     static final String TAG = "SecHomeClock";
     static final String PROP = "persist.sys.home_depth_clock";
+    /** Settings.System of any user but the owner: that person's switch. */
+    static final String KEY_ON = "sec_ext_home_clock_on";
     static final String MENU_TAG = "homeClock";
     private static final String CLOCK_DATA_PROVIDER = "mf.o0"; // getObservableClockData (the clock item's data)
 
@@ -57,9 +59,30 @@ public final class HomeClock {
         }
     }
 
-    static boolean propOn() {
+    private static boolean owner() {
+        return android.os.Process.myUid() / 100000 == 0;
+    }
+
+    /**
+     * The switch as stored for this user, read by the engine (HomeDepthClock.switchValue). The owner's is the property,
+     * which Settings writes too. A property is one value for the whole phone, so what a second user or guest chooses in
+     * the editor goes to a setting of their own and leaves the owner's home screen alone.
+     */
+    static String readSwitch(Context c) {
+        return owner() ? android.os.SemSystemProperties.get(PROP) : readSetting(c, KEY_ON);
+    }
+
+    private static void writeSwitch(Context c, String value) {
+        if (owner()) {
+            android.os.SemSystemProperties.set(PROP, value);
+        } else if (!android.provider.Settings.System.putString(c.getContentResolver(), KEY_ON, value)) {
+            throw new IllegalStateException("Write rejected for " + KEY_ON);
+        }
+    }
+
+    static boolean switchOn() {
         try {
-            String v = SemSystemProperties.get(PROP);
+            String v = readSwitch(android.app.ActivityThread.currentApplication());
             return "1".equals(v) || "true".equalsIgnoreCase(v);
         } catch (Throwable t) {
             return false;
@@ -106,7 +129,7 @@ public final class HomeClock {
     public static void begin(p8.a m) {
         try {
             active = (m.h & 3) == 1 && !m.j;
-            on = active && propOn();
+            on = active && switchOn();
             sMediator = new WeakReference<>(m);
             sLauncherHidden = false;
             sBundle = null;
@@ -1181,8 +1204,8 @@ public final class HomeClock {
                 }
             }
             String enabled = on ? "1" : "0";
-            android.os.SemSystemProperties.set(PROP, enabled);
-            if (!enabled.equals(android.os.SemSystemProperties.get(PROP))) {
+            writeSwitch(c, enabled);
+            if (!enabled.equals(readSwitch(c))) {
                 throw new IllegalStateException("Clock switch write mismatch");
             }
         } catch (Throwable failure) {

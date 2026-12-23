@@ -1093,7 +1093,7 @@ final class SlimPanel implements SlimCardView.Host, SlimSidebar.Host {
 
     private void showMemory() {
         if (mMemText == null || mMemBar == null) return;
-        mMemText.setText(SlimText.get(mCtx, "RAM: %s MB free").replace("%s", String.valueOf(mMemFree)));
+        mMemText.setText(SlimText.get(mCtx, "RAM: %s MB free").replace("%s", String.format(mCtx.getResources().getConfiguration().getLocales().get(0), "%d", mMemFree)));
         mMemBar.setMax(Math.max(1, mMemTotal));
         mMemBar.setProgress(mMemFree);
     }

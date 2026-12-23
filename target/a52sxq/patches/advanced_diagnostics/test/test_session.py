@@ -1,4 +1,5 @@
 """Host IPC stand-ins, real recorder callbacks and Settings ZIP. Run python3 -B test/test_session.py."""
+import limits
 import os
 from pathlib import Path
 import subprocess
@@ -70,13 +71,13 @@ def collect(folder):
     for name, body in stubs().items():
         package, cls = name.rsplit('.',1)
         (folder/(cls+'.java')).write_text(f'package {package};\n{body}')
-    classes = ('Watch','Events','Diagnostics','Baseline','Catalog','Rules','Persist')
-    subprocess.run(['javac','--release','11','-d',folder,*folder.glob('*.java'),
+    classes = ('Watch','Events','Diagnostics','Baseline','Catalog','Rules','Persist','Moments')
+    limits.run(['javac','--release','11','-sourcepath',ROOT/'src/shared','-implicit:none','-d',folder,*folder.glob('*.java'),
                     ROOT/'test/SessionProbe.java',
                     *[ROOT/'src/ui'/('K4'+name+'.java') for name in classes]], check=True, timeout=30)
     samples = {}
     for mode in MODES:
-        subprocess.run(['java','-ea','-cp',folder,PKG+'SessionProbe',mode],cwd=folder,
+        limits.run(['java','-ea','-cp',folder,PKG+'SessionProbe',mode],cwd=folder,
                        check=True,timeout=15)
         samples[mode] = (folder/(mode+'.txt')).read_text()
     assert len(set(samples.values())) == len(MODES), 'unresolved session boundary'
@@ -145,7 +146,10 @@ def exports(samples):
                     names = archive.namelist()
                     assert len(names) == len(set(names))
                     if mode in invalid:
-                        assert 'events.txt' not in names, mode
+                        # Only the planted last line is refused; the timeline before it stays.
+                        kept = text[:text.rstrip('\n').rindex('\n') + 1]
+                        assert archive.read('events.txt').decode() == kept, mode
+                        assert 'events_dropped=1' in archive.read('summary.txt').decode().splitlines(), mode
                     else:
                         recorded = archive.read('events.txt').decode()
                         assert recorded == text, mode

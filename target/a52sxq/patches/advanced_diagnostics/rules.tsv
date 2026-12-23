@@ -34,3 +34,7 @@ standby_wifi_loss	always	standby_wifi	ok	awake	0	airplane,hotspot,abyss	warn	wif
 standby_no_suspend	always	standby	ok	awake	0	charging,call,hotspot	warn	wifi_wowlan_suspend
 display_stuck_off	always	display	on	awake	0	none	error	camera_stability
 wifi_fw_stuck	always	wifi_fw	ok	awake	0	none	error	wifi_watchdog
+sim_boot_readiness	always	sim_boot	ok	screen_on	60000	airplane,abyss	error	advanced_diagnostics
+wifi_unexpected_off	always	wifi_off	ok	screen_on	30000	airplane,abyss,hotspot	warn	advanced_diagnostics
+wifi_rx_stall	always	wifi_rx	ok	observed	0	airplane,abyss,hotspot	warn	advanced_diagnostics
+active_discharge	always	drain	ok	observed	0	none	warn	advanced_diagnostics

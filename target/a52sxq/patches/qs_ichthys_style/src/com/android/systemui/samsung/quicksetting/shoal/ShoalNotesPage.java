@@ -114,6 +114,11 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
     }
 
     private static final class Drafts {
+        Owner owner = Owner.NONE;
+        // Nothing is written before the kept drafts were read: an empty set would replace them.
+        boolean loaded, loading;
+        // Whether the active draft was typed on the lock screen (else it may hold private text).
+        boolean activeLocked;
         // The worker can outlive the page that submitted the edit. Never retain a shade view.
         java.lang.ref.WeakReference<ShoalNotesPage> page = new java.lang.ref.WeakReference<>(null);
 
@@ -283,6 +288,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             store.removeListener(this);
             watch(false);
             setShowing(false);
+            persist(drafts);
         }
     }
 
@@ -299,6 +305,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
         if (!on) {
             heldId = -1;
             composer.dropFocus();
+            persist(drafts);
         } else {
             readLocked();
             if (!locked && clipboardOn) refreshClip();
@@ -318,6 +325,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                         ShoalMediaDock.guarded(() -> {
                             if (lockReceiver != this || !watchingPrefs) return;
                             readLocked();
+                            persist(drafts);
                             render();
                         });
                     }
@@ -326,6 +334,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                 f.addAction("android.intent.action.USER_SWITCHED");
                 f.addAction(Intent.ACTION_SCREEN_OFF);
                 f.addAction(Intent.ACTION_SCREEN_ON);
+                f.addAction(Intent.ACTION_SHUTDOWN);
                 c.registerReceiver(lockReceiver, f, Context.RECEIVER_NOT_EXPORTED);
             } else if (!on && lockReceiver != null) {
                 c.unregisterReceiver(lockReceiver);
@@ -407,6 +416,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             restoring = null;
             undoFailed = false;
             drafts = owner.id < 0 ? new Drafts() : sByUser.computeIfAbsent(owner, k -> new Drafts());
+            drafts.owner = owner;
             drafts.page = new java.lang.ref.WeakReference<>(this);
             notes = new ArrayList<>();
             ready = lockedSaved = false;
@@ -440,7 +450,76 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
         } else if (!drafts.stashed.isEmpty() && drafts.active.isEmpty()) {
             drafts.active = drafts.stashed.pop();
         }
+        drafts.activeLocked = locked;
         composer.load();
+    }
+
+    // --- unconfirmed text ---------------------------------------------------------------------------------------------
+
+    private void loadDrafts() {
+        Drafts d = drafts;
+        if (d.loaded || d.loading || d.owner.id < 0) return;
+        d.loading = true;
+        store.loadDrafts(d.owner, saved -> adopt(d, saved));
+    }
+
+    /** The kept drafts join what was typed meanwhile; private ones stay aside while the phone is locked. */
+    private void adopt(Drafts d, List<ShoalNotesStore.SavedDraft> saved) {
+        d.loading = false;
+        if (saved == null || d.loaded) return;
+        d.loaded = true;
+        ShoalNotesPage live = d.page.get();
+        if (live != null && (live.released || live.drafts != d)) live = null;
+        if (live != null) live.readLocked();
+        boolean unlocked = live != null && !live.locked;
+        for (ShoalNotesStore.SavedDraft s : saved) {
+            Draft x = new Draft();
+            x.text = s.text;
+            x.tint = s.tint;
+            x.pinned = s.pinned;
+            x.original = s.original;
+            if (s.original != null) {
+                x.editingId = s.original.id;
+                x.editingCreatedAt = s.original.createdAt;
+                x.editingOnLock = s.original.onLock;
+            }
+            if (s.lockScreen && d.active.isEmpty()) {
+                d.active = x;
+                d.activeLocked = !unlocked;
+            } else {
+                d.stashed.push(x);
+            }
+        }
+        if (unlocked && d.active.isEmpty() && !d.stashed.isEmpty()) {
+            d.active = d.stashed.pop();
+            d.activeLocked = false;
+        }
+        persist(d);
+        if (live != null) {
+            live.composer.load();
+            live.render();
+        }
+    }
+
+    /** The text has settled (focus, page, shade, screen, shutdown, Done, discard): hand it to the store. */
+    private void persist(Drafts d) {
+        if (!d.loaded) return;
+        ArrayList<ShoalNotesStore.SavedDraft> out = new ArrayList<>();
+        for (java.util.Iterator<Draft> i = d.stashed.descendingIterator(); i.hasNext();) keep(out, i.next(), false);
+        keep(out, d.active, d.activeLocked);
+        store.saveDrafts(d.owner, out);
+    }
+
+    private static void keep(List<ShoalNotesStore.SavedDraft> out, Draft d, boolean lockScreen) {
+        if (d.isEmpty() || !(d.hasChanges() || d.submitting != null)) return;
+        ShoalNotesStore.SavedDraft s = new ShoalNotesStore.SavedDraft();
+        s.text = d.text;
+        s.tint = d.tint;
+        s.pinned = d.pinned;
+        s.lockScreen = lockScreen;
+        s.original = d.original;
+        s.newer = () -> d.lastSaved;
+        out.add(s);
     }
 
     @Override
@@ -449,6 +528,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
         if (user.id >= 0 && user.equals(owner)) {
             notes = n;
             ready = r;
+            if (r) loadDrafts();
         }
         render();
     }
@@ -1051,6 +1131,8 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
         // A card tap is not a discard. Refocus without reloading the field or losing its cursor.
         if (drafts.active.hasChanges() || n.equals(drafts.active.original)) {
             composer.focus();
+            // Another note was asked for: say why it does not open.
+            if (n.id != drafts.active.editingId) composer.unfinished();
             return;
         }
         Draft d = new Draft();
@@ -1076,6 +1158,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             if (drafts.active == draft && draft.editingId == n.id && text.equals(draft.text)) {
                 drafts.active = new Draft();
                 composer.load();
+                persist(source);
             }
             if (released || locked) return;
             pending = n;
@@ -1315,7 +1398,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
         private final LinearLayout actionsRow, tintRow;
         private final GlyphButton cancel, listButton, tintButton, pinButton;
         private final TextView counter, done, overflow;
-        private boolean focused, tintOpen, saveFailed, atLimit, syncing;
+        private boolean focused, tintOpen, saveFailed, atLimit, syncing, unfinished;
         /** Open as the card (ShoalNotes.composerExpanded); drives the empty-state hint. */
         boolean expanded;
         private final GradientDrawable ground = new GradientDrawable();
@@ -1360,6 +1443,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             cancel.setOnClickListener(v -> ShoalMediaDock.guarded(() -> {
                 dropFocus();
                 drafts.active = new Draft();
+                persist(drafts);
                 load();
                 render();
             }));
@@ -1404,7 +1488,10 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             field.setOnFocusChangeListener((v, has) -> ShoalMediaDock.guarded(() -> {
                 focused = has;
                 ShoalNotesInput.setActive(has);
-                if (!has) tintOpen = false;
+                if (!has) {
+                    tintOpen = false;
+                    persist(drafts);
+                }
                 sync();
             }));
             field.addTextChangedListener(new TextWatcher() {
@@ -1433,7 +1520,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                             }
                         }
                         drafts.active.text = e.toString();
-                        saveFailed = false;
+                        saveFailed = unfinished = false;
                         glyphs(e);
                         sync();
                     });
@@ -1463,8 +1550,13 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
 
         /** The draft into the field (after a stash, an edit, a commit). */
         void load() {
-            saveFailed = false;
+            saveFailed = unfinished = false;
             if (!field.getText().toString().equals(drafts.active.text)) setField(drafts.active.text, drafts.active.text.length());
+            sync();
+        }
+
+        void unfinished() {
+            unfinished = true;
             sync();
         }
 
@@ -1525,11 +1617,15 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                 d.submitting = null;
                 if (!original.equals(d.text) || d.pinned != n.pinned || d.tint != n.tint) return;
                 if (submitted.active != d) {
-                    if (ok) submitted.stashed.remove(d);
+                    if (ok) {
+                        submitted.stashed.remove(d);
+                        persist(submitted);
+                    }
                     return;
                 }
                 if (ok) {
                     submitted.active = new Draft();
+                    persist(submitted);
                     ShoalNotesPage live = submitted.replacement(ShoalNotesPage.this);
                     if (live != null) live.composer.load();
                 }
@@ -1593,17 +1689,18 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
             tintButton.setVisibility(colours ? VISIBLE : GONE);
             tintButton.tint = drafts.active.tint > 0 ? mark(drafts.active.tint) : 0;
             pinButton.filled = drafts.active.pinned;
+            pinButton.setSelected(drafts.active.pinned);
             int len = field.length();
             boolean tooLong = len > ShoalNotes.MAX_TEXT_CHARS;
             // Localized errors need the full width so Done remains reachable for a retry.
-            boolean showError = saveFailed && expanded && !tints;
+            boolean showError = (saveFailed || unfinished) && expanded && !tints;
             overflow.setVisibility(tooLong || showError ? VISIBLE : GONE);
             if (tooLong) {
                 overflow.setTextColor(cText());
                 overflow.setText(len + " / " + ShoalNotes.MAX_TEXT_CHARS);
             } else if (showError) {
                 overflow.setTextColor(t.shoalAccentGraphic);
-                overflow.setText(atLimit
+                overflow.setText(!saveFailed ? ShoalPanelLabels.text("Finish this note first") : atLimit
                         ? ShoalPanelLabels.format("Limit of %1$s notes reached.", ShoalNotes.MAX_NOTES)
                         : ShoalPanelLabels.text("Could not save. Try again."));
             }
@@ -1648,6 +1745,7 @@ final class ShoalNotesPage extends LinearLayout implements ShoalNotesStore.Liste
                         }
                     }
                 };
+                dot.setSelected(idx == drafts.active.tint);
                 dot.setContentDescription(i == 0 ? ShoalPanelLabels.text("No color") : ShoalPanelLabels.format("Color %1$s", i));
                 dot.setOnClickListener(v -> ShoalMediaDock.guarded(() -> {
                     drafts.active.tint = idx;

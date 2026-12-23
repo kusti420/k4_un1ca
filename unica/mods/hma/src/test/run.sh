@@ -42,3 +42,6 @@ javac -nowarn -source 11 -target 11 -d "$TMP" \
     "$HERE/com/samsung/android/core/compat/HideAppListStore.java" \
     "$SRC/target/a52sxq/patches/first_boot_defaults/src/com/samsung/android/server/util/SecHmaMigration.java"
 java -cp "$TMP" com.samsung.android.server.util.HmaStoreTest
+java -cp "$TMP" com.samsung.android.server.util.HmaCacheTest
+# visibility answers and their cost, run from the smali in the patches
+PYTHONDONTWRITEBYTECODE=1 python3 "$HERE/test/hma_filter.py" "$HERE/.."

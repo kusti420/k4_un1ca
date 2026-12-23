@@ -21,6 +21,8 @@ PLAN=$R/tmp/k4-kernel-menu.plan
 MENUPROP=$R/tmp/k4-aroma-menu.prop
 HOOK=$R/tmp/k4-kernel-choice
 STATE=$R/tmp/k4-aroma-state
+# This run was queued by the ROM, nobody is at the phone. Written here only (unattended below), read by keep-kernel.sh.
+UNATTENDED=$R/tmp/k4-unattended
 # gui's exit status for "the user left the page with Quit"
 QUIT=42
 # the page order; keep-kernel.sh menu_choose lists its options in this order (preferred, other prebuilts, ROM, root-free)
@@ -86,12 +88,24 @@ watch_page() {
 	return 0
 }
 
+# unattended <zip>: did a recovery script or the ROM's updater start this install, not a person?
+#   TWRP keeps /tmp/openrecoveryscript while it runs one. Only an installing script counts: it also leaves the file for
+#     an adb "twrp sideload" (content "sideload"), where the user is at the phone (lab 12-12, 9.3.219).
+#   K4 recovery keeps the job it is working on in the bootloader message (misc: 32 bytes command, 32 status, then 768
+#     of arguments, one per line) and clears it when the job ends or fails, before its menu opens. It hands a package on
+#     /data over as /sideload/package.zip, so the job is known by the updater's own download (Ota.java ZIP).
+# Unreadable or anything else: a person, the page shows.
+unattended() {
+	grep -qs '^[[:space:]]*install[[:space:]]' "$R/tmp/openrecoveryscript" && return 0
+	case $1 in "$R/sideload/package.zip"|"$R/data/ota_package/update.zip") ;; *) return 1;; esac
+	dd if="$R/dev/block/by-name/misc" bs=64 skip=1 count=12 2>/dev/null | tr '\000' '\n' |
+		grep -qx -e '--update_package=/data/ota_package/update.zip'
+}
+
 gui() {
 	local bin plan opts pre shown i n s rc ch
-	# an unattended flash (openrecoveryscript, e.g. the Settings OTA): no page, keep-kernel.sh takes its preselection
-	# only a script that installs (Settings OTA: "install <zip>") is unattended. TWRP also leaves this file for an adb
-	# "twrp sideload" (content "sideload"), where the user is at the phone and the page must show (lab 12-12, 9.3.219)
-	if grep -qs '^[[:space:]]*install[[:space:]]' "$R/tmp/openrecoveryscript"; then log "openrecoveryscript install: no page"; return 0; fi
+	# no page: keep-kernel.sh takes its preselection
+	if [ -e "$UNATTENDED" ]; then log "unattended install: no page"; return 0; fi
 	if [ "$TESTMODE" != 1 ]; then
 		case $(uname -m) in aarch64|arm64*) ;; *) log "not arm64: no page"; return 0;; esac
 	fi
@@ -167,7 +181,7 @@ gui() {
 
 # Recovery /tmp survives retries. Invalidate the previous page answer before
 # any optional GUI path, including unattended installs and missing payloads.
-rm -f "$HOOK" "$STATE" || exit 1
+rm -f "$HOOK" "$STATE" "$UNATTENDED" || exit 1
 rm -rf "$D" "$LOG"
 mkdir -p "$D" || exit 1
 real=$D/update-binary-k4
@@ -177,6 +191,7 @@ if [ ! -f "$real" ]; then
 	exit 1
 fi
 chmod 755 "$real" || exit 1
+if unattended "$3"; then : > "$UNATTENDED" || exit 1; fi
 ( gui "$@" )
 case $? in
 0) ;;

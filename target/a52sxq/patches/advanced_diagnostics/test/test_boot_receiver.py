@@ -1,4 +1,5 @@
 """Host behavior of the unmodified Settings receiver, with in-memory framework fakes."""
+import limits
 from pathlib import Path
 import tempfile
 import subprocess
@@ -328,9 +329,9 @@ def main():
             sources.append(src)
         for name in ("K4Boot.java", "K4BootEvidence.java"):
             sources.append(SRC / name)
-        subprocess.run(["javac", "-J-XX:ActiveProcessorCount=1", "--release", "11",
+        limits.run(["javac", "-J-XX:ActiveProcessorCount=1", "--release", "11",
                         "-d", root, *sources], check=True)
-        subprocess.run(["java", "-ea", "-XX:ActiveProcessorCount=1", "-cp", root,
+        limits.run(["java", "-ea", "-XX:ActiveProcessorCount=1", "-cp", root,
                         PKG + ".ReceiverTest"], check=True)
 
 if __name__ == "__main__":

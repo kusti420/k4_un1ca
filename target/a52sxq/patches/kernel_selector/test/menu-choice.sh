@@ -227,7 +227,7 @@ guarded "unknown active version offers 5.4 with a warning" "$both"
 echo 5.4 > "$r/tmp/k4-kernel-choice"
 keys up; run
 eq "a 5.4 picked in the front end is honoured (warned)" "$CH" 5.4
-eq "the warning is shown" "$(grep -c 'WARNING: 5.4 may break hotspot/tethering' "$r/out")" 1
+eq "the warning is shown" "$(grep -c 'WARNING: 5.4 may not start (boot loop)' "$r/out")" 1
 eq "visible blocked version" "$(grep -c 'Tethering 372038421' "$r/out")" 1
 cmp -s "$r/device" "$r/dev/block/by-name/userdata" && PASS=$((PASS+1)) || { FAIL=$((FAIL+1)); echo "FAIL: userdata changed"; }
 eq "temporary image removed" "$([ -e "$r/tmp/k4-keep-kernel/train.zip" ] && echo yes)" ""
@@ -238,8 +238,8 @@ cp "$r/device" "$r/dev/block/by-name/userdata"
 echo 5.4 > "$r/tmp/k4-kernel-choice"; keys up
 vis > "$r/vis"
 eq "5.4 pick: warning lines" "$(grep -c -i 'tethering' "$r/vis")" 1
-eq "5.4 pick: warning is 2 lines" "$(grep -A1 'WARNING: 5.4 may break' "$r/vis" | wc -l)" 2
-eq "5.4 pick: warning lines fit 40 columns" "$(grep -A1 'WARNING: 5.4 may break' "$r/vis" | awk 'length > 40' | wc -l)" 0
+eq "5.4 pick: warning is 2 lines" "$(grep -A1 'WARNING: 5.4 may not start' "$r/vis" | wc -l)" 2
+eq "5.4 pick: warning lines fit 40 columns" "$(grep -A1 'WARNING: 5.4 may not start' "$r/vis" | awk 'length > 40' | wc -l)" 0
 eq "5.4 pick: reason in the log" "$(grep -c 'Tethering 372038421' "$r/err")" 1
 cp "$r/device" "$r/dev/block/by-name/userdata"
 echo 6.12-susfs > "$r/tmp/k4-kernel-choice"; keys up

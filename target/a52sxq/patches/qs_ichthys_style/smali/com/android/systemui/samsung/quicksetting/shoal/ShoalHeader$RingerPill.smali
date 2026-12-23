@@ -96,13 +96,13 @@
         }
     .end annotation
 
-    .line 906
+    .line 1034
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
-    .line 907
+    .line 1035
     invoke-direct {p0, p2}, Landroid/view/ViewGroup;-><init>(Landroid/content/Context;)V
 
-    .line 892
+    .line 1020
     const/4 p1, 0x0
 
     const/4 v0, 0x1
@@ -115,19 +115,19 @@
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->modes:[I
 
-    .line 895
+    .line 1023
     const/4 v2, 0x3
 
     new-array v3, v2, [Ljava/lang/String;
 
     iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->labels:[Ljava/lang/String;
 
-    .line 896
+    .line 1024
     new-array v3, v2, [Landroid/graphics/drawable/Drawable;
 
     iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->glyphs:[Landroid/graphics/drawable/Drawable;
 
-    .line 897
+    .line 1025
     new-array v3, v2, [I
 
     iput-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->tints:[I
@@ -136,38 +136,38 @@
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->tintFrom:[I
 
-    .line 898
+    .line 1026
     new-instance v2, Landroid/graphics/Paint;
 
     invoke-direct {v2, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->outline:Landroid/graphics/Paint;
 
-    .line 899
+    .line 1027
     new-instance v2, Landroid/graphics/Paint;
 
     invoke-direct {v2, v0}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumb:Landroid/graphics/Paint;
 
-    .line 900
+    .line 1028
     new-instance v2, Landroid/graphics/RectF;
 
     invoke-direct {v2}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->rect:Landroid/graphics/RectF;
 
-    .line 901
+    .line 1029
     const/4 v2, -0x1
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->mode:I
 
-    .line 903
+    .line 1031
     const/high16 v2, -0x40800000    # -1.0f
 
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
-    .line 908
+    .line 1036
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->glyphs:[Landroid/graphics/drawable/Drawable;
 
     const-string v3, "ic_volume_ringer_mute"
@@ -178,7 +178,7 @@
 
     aput-object v3, v2, p1
 
-    .line 909
+    .line 1037
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->glyphs:[Landroid/graphics/drawable/Drawable;
 
     const-string v3, "ic_volume_ringer_vibrate"
@@ -189,7 +189,7 @@
 
     aput-object v3, v2, v0
 
-    .line 910
+    .line 1038
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->glyphs:[Landroid/graphics/drawable/Drawable;
 
     const-string v3, "ic_volume_ringer"
@@ -200,7 +200,7 @@
 
     aput-object v3, v2, v1
 
-    .line 911
+    .line 1039
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->labels:[Ljava/lang/String;
 
     const-string v3, "volume_ringer_status_silent"
@@ -213,7 +213,7 @@
 
     aput-object v3, v2, p1
 
-    .line 912
+    .line 1040
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->labels:[Ljava/lang/String;
 
     const-string v3, "volume_ringer_status_vibrate"
@@ -226,7 +226,7 @@
 
     aput-object v3, v2, v0
 
-    .line 913
+    .line 1041
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->labels:[Ljava/lang/String;
 
     const-string v3, "volume_ringer_status_normal"
@@ -239,20 +239,20 @@
 
     aput-object v3, v2, v1
 
-    .line 914
+    .line 1042
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->outline:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 915
+    .line 1043
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setWillNotDraw(Z)V
 
-    .line 916
+    .line 1044
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setImportantForAccessibility(I)V
 
-    .line 917
+    .line 1045
     nop
 
     :goto_8b
@@ -272,7 +272,7 @@
 
     goto :goto_8b
 
-    .line 918
+    .line 1046
     :cond_9b
     return-void
 .end method
@@ -280,7 +280,7 @@
 .method private index()I
     .registers 5
 
-    .line 946
+    .line 1074
     const/4 v0, 0x0
 
     move v1, v0
@@ -307,7 +307,7 @@
 
     goto :goto_2
 
-    .line 947
+    .line 1075
     :cond_13
     return v0
 .end method
@@ -315,7 +315,7 @@
 .method private select(I)V
     .registers 4
 
-    .line 996
+    .line 1124
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->modes:[I
 
     aget v0, v0, p1
@@ -324,19 +324,19 @@
 
     if-eq v0, v1, :cond_14
 
-    .line 997
+    .line 1125
     const/16 v0, 0x1a
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->performHapticFeedback(I)Z
 
-    .line 998
+    .line 1126
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->modes:[I
 
     aget p1, v0, p1
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->setMode(I)V
 
-    .line 1000
+    .line 1128
     :cond_14
     return-void
 .end method
@@ -344,7 +344,7 @@
 .method private setMode(I)V
     .registers 5
 
-    .line 985
+    .line 1113
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$fgetaudio(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)Landroid/media/AudioManager;
@@ -359,7 +359,7 @@
 
     goto :goto_42
 
-    .line 987
+    .line 1115
     :cond_d
     :try_start_d
     const-class v0, Landroid/media/AudioManager;
@@ -394,21 +394,21 @@
     :try_end_2c
     .catchall {:try_start_d .. :try_end_2c} :catchall_2d
 
-    .line 991
+    .line 1119
     goto :goto_3e
 
-    .line 988
+    .line 1116
     :catchall_2d
     move-exception v0
 
-    .line 989
+    .line 1117
     const-string v1, "ShoalQs"
 
     const-string v2, "setRingerModeInternal, public setRingerMode instead"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 990
+    .line 1118
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$fgetaudio(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)Landroid/media/AudioManager;
@@ -417,14 +417,14 @@
 
     invoke-virtual {v0, p1}, Landroid/media/AudioManager;->setRingerMode(I)V
 
-    .line 992
+    .line 1120
     :goto_3e
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->show(I)V
 
-    .line 993
+    .line 1121
     return-void
 
-    .line 985
+    .line 1113
     :cond_42
     :goto_42
     return-void
@@ -433,15 +433,15 @@
 .method private show(I)V
     .registers 6
 
-    .line 952
+    .line 1080
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->mode:I
 
-    .line 953
+    .line 1081
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->index()I
 
     move-result p1
 
-    .line 954
+    .line 1082
     const/4 v0, 0x0
 
     move v1, v0
@@ -473,7 +473,7 @@
 
     goto :goto_8
 
-    .line 955
+    .line 1083
     :cond_1c
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
@@ -491,7 +491,7 @@
 
     goto :goto_73
 
-    .line 960
+    .line 1088
     :cond_2a
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
@@ -501,13 +501,13 @@
 
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 961
+    .line 1089
     :cond_33
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbFrom:F
 
-    .line 962
+    .line 1090
     nop
 
     :goto_38
@@ -527,7 +527,7 @@
 
     goto :goto_38
 
-    .line 963
+    .line 1091
     :cond_46
     const/4 v0, 0x2
 
@@ -541,14 +541,14 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
-    .line 964
+    .line 1092
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
     const-wide/16 v1, 0xf0
 
     invoke-virtual {v0, v1, v2}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 965
+    .line 1093
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
     new-instance v1, Landroid/view/animation/LinearInterpolator;
@@ -557,7 +557,7 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 966
+    .line 1094
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$$ExternalSyntheticLambda0;
@@ -566,25 +566,25 @@
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 973
+    .line 1101
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->anim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 974
+    .line 1102
     return-void
 
-    .line 956
+    .line 1084
     :cond_73
     :goto_73
     int-to-float p1, p1
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
-    .line 957
+    .line 1085
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->restyle()V
 
-    .line 958
+    .line 1086
     return-void
 
     :array_7a
@@ -597,7 +597,7 @@
 .method private spring(F)F
     .registers 14
 
-    .line 978
+    .line 1106
     const/high16 v0, 0x3f800000    # 1.0f
 
     cmpl-float v1, p1, v0
@@ -606,7 +606,7 @@
 
     return v0
 
-    .line 979
+    .line 1107
     :cond_7
     const-wide v0, 0x4097700000000000L    # 1500.0
 
@@ -622,7 +622,7 @@
 
     mul-double/2addr v2, v0
 
-    .line 980
+    .line 1108
     const/high16 v4, 0x43700000    # 240.0f
 
     mul-float/2addr p1, v4
@@ -633,7 +633,7 @@
 
     div-double/2addr v4, v6
 
-    .line 981
+    .line 1109
     const-wide/high16 v6, -0x4018000000000000L    # -0.75
 
     mul-double/2addr v6, v0
@@ -678,7 +678,7 @@
 .method private target(I)I
     .registers 3
 
-    .line 926
+    .line 1054
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->index()I
 
     move-result v0
@@ -717,12 +717,12 @@
 .method synthetic lambda$show$0$com-android-systemui-samsung-quicksetting-shoal-ShoalHeader$RingerPill(ILandroid/animation/ValueAnimator;)V
     .registers 6
 
-    .line 967
+    .line 1095
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->getAnimatedFraction()F
 
     move-result p2
 
-    .line 968
+    .line 1096
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbFrom:F
 
     int-to-float p1, p1
@@ -741,7 +741,7 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
-    .line 969
+    .line 1097
     const/high16 p1, 0x43700000    # 240.0f
 
     mul-float/2addr p2, p1
@@ -760,7 +760,7 @@
 
     move-result p1
 
-    .line 970
+    .line 1098
     const/4 p2, 0x0
 
     :goto_23
@@ -788,18 +788,18 @@
 
     goto :goto_23
 
-    .line 971
+    .line 1099
     :cond_39
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->invalidate()V
 
-    .line 972
+    .line 1100
     return-void
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 13
 
-    .line 1088
+    .line 1216
     :try_start_0
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->mode:I
 
@@ -813,7 +813,7 @@
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->show(I)V
 
-    .line 1089
+    .line 1217
     :cond_c
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getLayoutDirection()I
 
@@ -830,7 +830,7 @@
     :cond_15
     move v2, v1
 
-    .line 1090
+    .line 1218
     :goto_16
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getWidth()I
 
@@ -852,7 +852,7 @@
 
     div-float v6, v3, v5
 
-    .line 1091
+    .line 1219
     if-eqz v2, :cond_2f
 
     iget v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
@@ -864,7 +864,7 @@
     :cond_2f
     iget v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumbPos:F
 
-    .line 1092
+    .line 1220
     :goto_31
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumb:Landroid/graphics/Paint;
 
@@ -880,7 +880,7 @@
 
     invoke-virtual {v8, v9}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1093
+    .line 1221
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->rect:Landroid/graphics/RectF;
 
     mul-float/2addr v7, v4
@@ -891,14 +891,14 @@
 
     invoke-virtual {v8, v7, v9, v10, v3}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1094
+    .line 1222
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->rect:Landroid/graphics/RectF;
 
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->thumb:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v7, v6, v6, v8}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1095
+    .line 1223
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-static {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$fgetdensity(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)F
@@ -911,12 +911,12 @@
 
     move-result v7
 
-    .line 1096
+    .line 1224
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->outline:Landroid/graphics/Paint;
 
     invoke-virtual {v8, v7}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1097
+    .line 1225
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->outline:Landroid/graphics/Paint;
 
     iget-object v9, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
@@ -931,7 +931,7 @@
 
     invoke-virtual {v8, v9}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1098
+    .line 1226
     iget-object v8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->rect:Landroid/graphics/RectF;
 
     div-float/2addr v7, v5
@@ -942,7 +942,7 @@
 
     invoke-virtual {v8, v7, v7, v0, v9}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1099
+    .line 1227
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->rect:Landroid/graphics/RectF;
 
     sub-float/2addr v6, v7
@@ -951,7 +951,7 @@
 
     invoke-virtual {p1, v0, v6, v6, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1100
+    .line 1228
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     const/high16 v6, 0x41700000    # 15.0f
@@ -960,7 +960,7 @@
 
     move-result v0
 
-    .line 1101
+    .line 1229
     nop
 
     :goto_8a
@@ -968,17 +968,17 @@
 
     if-ge v1, v6, :cond_c0
 
-    .line 1102
+    .line 1230
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->glyphs:[Landroid/graphics/drawable/Drawable;
 
     aget-object v6, v6, v1
 
-    .line 1103
+    .line 1231
     if-nez v6, :cond_94
 
     goto :goto_bd
 
-    .line 1104
+    .line 1232
     :cond_94
     if-eqz v2, :cond_99
 
@@ -989,7 +989,7 @@
     :cond_99
     move v7, v1
 
-    .line 1105
+    .line 1233
     :goto_9a
     int-to-float v7, v7
 
@@ -1015,47 +1015,47 @@
 
     move-result v8
 
-    .line 1106
+    .line 1234
     add-int v9, v7, v0
 
     add-int v10, v8, v0
 
     invoke-virtual {v6, v7, v8, v9, v10}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
-    .line 1107
+    .line 1235
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->tints:[I
 
     aget v7, v7, v1
 
     invoke-virtual {v6, v7}, Landroid/graphics/drawable/Drawable;->setTint(I)V
 
-    .line 1108
+    .line 1236
     invoke-virtual {v6, p1}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V
     :try_end_bd
     .catchall {:try_start_0 .. :try_end_bd} :catchall_c1
 
-    .line 1101
+    .line 1229
     :goto_bd
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_8a
 
-    .line 1112
+    .line 1240
     :cond_c0
     goto :goto_c9
 
-    .line 1110
+    .line 1238
     :catchall_c1
     move-exception p1
 
-    .line 1111
+    .line 1239
     const-string v0, "ShoalQs"
 
     const-string v1, "ringer draw"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1113
+    .line 1241
     :goto_c9
     return-void
 .end method
@@ -1063,15 +1063,15 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 6
 
-    .line 1048
+    .line 1176
     invoke-super {p0, p1}, Landroid/view/ViewGroup;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 1049
+    .line 1177
     const-string v0, "android.widget.RadioGroup"
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 1050
+    .line 1178
     new-instance v0, Landroid/view/accessibility/AccessibilityNodeInfo$CollectionInfo;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->modes:[I
@@ -1086,14 +1086,14 @@
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCollectionInfo(Landroid/view/accessibility/AccessibilityNodeInfo$CollectionInfo;)V
 
-    .line 1052
+    .line 1180
     return-void
 .end method
 
 .method protected onLayout(ZIIII)V
     .registers 12
 
-    .line 1077
+    .line 1205
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getLayoutDirection()I
 
     move-result p1
@@ -1111,7 +1111,7 @@
     :cond_a
     move p1, v0
 
-    .line 1078
+    .line 1206
     :goto_b
     sub-int/2addr p4, p2
 
@@ -1121,7 +1121,7 @@
 
     div-int/2addr p4, p2
 
-    .line 1079
+    .line 1207
     move p2, v0
 
     :goto_11
@@ -1131,7 +1131,7 @@
 
     if-ge p2, v2, :cond_2f
 
-    .line 1080
+    .line 1208
     if-eqz p1, :cond_1e
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->modes:[I
@@ -1147,7 +1147,7 @@
     :cond_1e
     move v2, p2
 
-    .line 1081
+    .line 1209
     :goto_1f
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getChildAt(I)Landroid/view/View;
 
@@ -1163,12 +1163,12 @@
 
     invoke-virtual {v3, v4, v0, v2, v5}, Landroid/view/View;->layout(IIII)V
 
-    .line 1079
+    .line 1207
     add-int/lit8 p2, p2, 0x1
 
     goto :goto_11
 
-    .line 1083
+    .line 1211
     :cond_2f
     return-void
 .end method
@@ -1176,10 +1176,10 @@
 .method protected onMeasure(II)V
     .registers 5
 
-    .line 1068
+    .line 1196
     invoke-super {p0, p1, p2}, Landroid/view/ViewGroup;->onMeasure(II)V
 
-    .line 1070
+    .line 1198
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getMeasuredWidth()I
 
     move-result p1
@@ -1196,7 +1196,7 @@
 
     move-result p1
 
-    .line 1071
+    .line 1199
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getMeasuredHeight()I
 
     move-result v0
@@ -1205,7 +1205,7 @@
 
     move-result p2
 
-    .line 1072
+    .line 1200
     const/4 v0, 0x0
 
     :goto_1a
@@ -1225,7 +1225,7 @@
 
     goto :goto_1a
 
-    .line 1073
+    .line 1201
     :cond_29
     return-void
 .end method
@@ -1233,7 +1233,7 @@
 .method readMode()I
     .registers 5
 
-    .line 930
+    .line 1058
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$fgetaudio(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;)Landroid/media/AudioManager;
@@ -1246,7 +1246,7 @@
 
     return v0
 
-    .line 932
+    .line 1060
     :cond_a
     :try_start_a
     const-class v0, Landroid/media/AudioManager;
@@ -1273,7 +1273,7 @@
 
     move-result-object v0
 
-    .line 933
+    .line 1061
     instance-of v1, v0, Ljava/lang/Integer;
 
     if-eqz v1, :cond_2c
@@ -1288,15 +1288,15 @@
 
     return v0
 
-    .line 936
+    .line 1064
     :cond_2c
     goto :goto_2e
 
-    .line 934
+    .line 1062
     :catchall_2d
     move-exception v0
 
-    .line 937
+    .line 1065
     :goto_2e
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
@@ -1314,19 +1314,19 @@
 .method refresh()V
     .registers 3
 
-    .line 941
+    .line 1069
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->readMode()I
 
     move-result v0
 
-    .line 942
+    .line 1070
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->mode:I
 
     if-eq v0, v1, :cond_b
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->show(I)V
 
-    .line 943
+    .line 1071
     :cond_b
     return-void
 .end method
@@ -1334,7 +1334,7 @@
 .method restyle()V
     .registers 4
 
-    .line 921
+    .line 1049
     const/4 v0, 0x0
 
     :goto_1
@@ -1354,18 +1354,18 @@
 
     goto :goto_1
 
-    .line 922
+    .line 1050
     :cond_f
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->invalidate()V
 
-    .line 923
+    .line 1051
     return-void
 .end method
 
 .method public setEnabled(Z)V
     .registers 4
 
-    .line 1056
+    .line 1184
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->isEnabled()Z
 
     move-result v0
@@ -1374,11 +1374,11 @@
 
     return-void
 
-    .line 1057
+    .line 1185
     :cond_7
     invoke-super {p0, p1}, Landroid/view/ViewGroup;->setEnabled(Z)V
 
-    .line 1058
+    .line 1186
     const/4 v0, 0x0
 
     :goto_b
@@ -1388,26 +1388,26 @@
 
     if-ge v0, v1, :cond_21
 
-    .line 1059
+    .line 1187
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 1060
+    .line 1188
     invoke-virtual {v1, p1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 1061
+    .line 1189
     invoke-virtual {v1, p1}, Landroid/view/View;->setClickable(Z)V
 
-    .line 1062
+    .line 1190
     invoke-virtual {v1, p1}, Landroid/view/View;->setFocusable(Z)V
 
-    .line 1058
+    .line 1186
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_b
 
-    .line 1064
+    .line 1192
     :cond_21
     return-void
 .end method

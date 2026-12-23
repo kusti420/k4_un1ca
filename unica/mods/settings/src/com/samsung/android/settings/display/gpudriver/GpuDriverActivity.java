@@ -167,7 +167,8 @@ public class GpuDriverActivity extends Activity {
             GpuDriverPackage.Result res = GpuDriverPackage.check(tmp);
             if (res.error != null) return fail(res.error, res.detail);
             if (mModel.duplicateOf(res.version, name) != null) {
-                return fail("duplicate", GpuDriverModel.addedLabel(res.version, name));
+                return fail("duplicate", GpuDriverPreferenceController.display(this, GpuDriverModel.ADDED,
+                        GpuDriverModel.addedLabel(res.version, name)));
             }
             String slot = GpuDriverPackage.slotFor(res.version, Long.toString(System.currentTimeMillis() % 1679616L, 36));
             File dst = new File(incoming, slot);
@@ -184,7 +185,8 @@ public class GpuDriverActivity extends Activity {
                 return fail("io", "");
             }
             chmod(ready, 0660);
-            return new String[] {slot, GpuDriverModel.addedLabel(res.version, name)};
+            return new String[] {slot, GpuDriverPreferenceController.display(this, GpuDriverModel.STAGED,
+                    GpuDriverModel.addedLabel(res.version, name))};
         } catch (IOException | RuntimeException e) {
             return fail("io", "");
         } finally {
@@ -225,7 +227,7 @@ public class GpuDriverActivity extends Activity {
             return;
         }
         CharSequence[] labels = new CharSequence[list.size()];
-        for (int i = 0; i < labels.length; i++) labels[i] = list.get(i).label;
+        for (int i = 0; i < labels.length; i++) labels[i] = label(list.get(i).id);
         mDialog = builder().setTitle(str("sec_ext_gpu_driver_remove_title"))
                 .setItems(labels, (d, which) -> {
                     mDialog.setOnDismissListener(null);
@@ -240,15 +242,15 @@ public class GpuDriverActivity extends Activity {
         String root = mModel.root().isEmpty() ? str("sec_ext_gpu_driver_root_unknown") : mModel.root();
         AlertDialog.Builder b = builder().setTitle(str("sec_ext_gpu_driver_remove_title"));
         if (e.external) {
-            b.setMessage(str("sec_ext_gpu_driver_remove_external_msg", e.label, root, mModel.moduleOf(e.id)))
+            b.setMessage(str("sec_ext_gpu_driver_remove_external_msg", label(e.id), root, mModel.moduleOf(e.id)))
                     .setPositiveButton(str("sec_ext_gpu_driver_failed_button"), null);
         } else if (e.kind == GpuDriverModel.MODULE) {
-            b.setMessage(str("sec_ext_gpu_driver_remove_module_msg", e.label, root, mModel.moduleOf(e.id)))
+            b.setMessage(str("sec_ext_gpu_driver_remove_module_msg", label(e.id), root, mModel.moduleOf(e.id)))
                     .setPositiveButton(str("sec_ext_gpu_driver_remove_hide"), (d, w) -> doRemove(e))
                     .setNegativeButton(str("sec_ext_gpu_driver_cancel"), null);
         } else {
             b.setMessage(str(e.kind == GpuDriverModel.STAGED ? "sec_ext_gpu_driver_remove_staged_msg"
-                            : "sec_ext_gpu_driver_remove_added_msg", e.label))
+                            : "sec_ext_gpu_driver_remove_added_msg", label(e.id)))
                     .setPositiveButton(str("sec_ext_gpu_driver_remove_delete"), (d, w) -> doRemove(e))
                     .setNegativeButton(str("sec_ext_gpu_driver_cancel"), null);
         }
@@ -263,9 +265,8 @@ public class GpuDriverActivity extends Activity {
 
     private String lockedMessage() {
         String ext = mModel.external();
-        GpuDriverModel.Entry e = mModel.entry(ext);
         String root = mModel.root().isEmpty() ? str("sec_ext_gpu_driver_root_unknown") : mModel.root();
-        return str("sec_ext_gpu_driver_locked", e != null ? e.label : ext, root, mModel.moduleOf(ext));
+        return str("sec_ext_gpu_driver_locked", label(ext), root, mModel.moduleOf(ext));
     }
 
     private String label(String id) {

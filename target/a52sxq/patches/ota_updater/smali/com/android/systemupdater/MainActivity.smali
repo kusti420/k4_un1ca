@@ -653,28 +653,48 @@
 
     if-nez v0, :cond_24
 
-    return-object p1
+    goto :goto_3a
 
     :cond_24
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "result_sha"
+
+    invoke-interface {v0, v1, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3b
+
+    iget-object v1, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+
+    iget-object v1, v1, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3b
+
+    :goto_3a
+    return-object p1
+
+    :cond_3b
     iget-object v0, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
     iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
-    filled-new-array {v0}, [Ljava/lang/Object;
-
-    move-result-object v0
-
-    const-string v1, "ota_last_update_failed"
-
-    invoke-direct {p0, v1, v0}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p0, v0}, Lcom/android/systemupdater/DownloadService;->failureText(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    if-nez p1, :cond_35
+    if-nez p1, :cond_46
 
     return-object p0
 
-    :cond_35
+    :cond_46
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
@@ -1368,7 +1388,7 @@
 
     move-result-object v2
 
-    if-eqz v2, :cond_8f
+    if-eqz v2, :cond_89
 
     const-string v4, "fail:"
 
@@ -1376,7 +1396,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_8f
+    if-eqz v4, :cond_89
 
     const-string v4, "\n\n"
 
@@ -1388,19 +1408,13 @@
 
     move-result-object v2
 
-    filled-new-array {v2}, [Ljava/lang/Object;
-
-    move-result-object v2
-
-    const-string v4, "ota_last_update_failed"
-
-    invoke-direct {p0, v4, v2}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {p0, v2}, Lcom/android/systemupdater/DownloadService;->failureText(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_8f
+    :cond_89
     iget-object v2, p0, Lcom/android/systemupdater/MainActivity;->infoDetail:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1419,28 +1433,28 @@
 
     sget-object v1, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-eq p1, v1, :cond_a7
+    if-eq p1, v1, :cond_a1
 
     move v9, v0
 
-    goto :goto_a8
+    goto :goto_a2
 
-    :cond_a7
+    :cond_a1
     move v9, v3
 
-    :goto_a8
+    :goto_a2
     sget-object v1, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-ne p1, v1, :cond_ae
+    if-ne p1, v1, :cond_a8
 
     move v10, v0
 
-    goto :goto_af
+    goto :goto_a9
 
-    :cond_ae
+    :cond_a8
     move v10, v3
 
-    :goto_af
+    :goto_a9
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -1451,29 +1465,29 @@
 
     iget-boolean p0, v4, Lcom/android/systemupdater/MainActivity;->infoAnimated:Z
 
-    if-nez p0, :cond_bf
+    if-nez p0, :cond_b9
 
     iput-boolean v0, v4, Lcom/android/systemupdater/MainActivity;->infoAnimated:Z
 
     invoke-direct {v4}, Lcom/android/systemupdater/MainActivity;->startAnimations()V
 
-    goto :goto_cc
+    goto :goto_c6
 
-    :cond_bf
+    :cond_b9
     iget-object p0, v4, Lcom/android/systemupdater/MainActivity;->lastInfo:Lcom/android/systemupdater/MainActivity$Info;
 
     sget-object v0, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-ne p0, v0, :cond_cc
+    if-ne p0, v0, :cond_c6
 
     sget-object p0, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-eq p1, p0, :cond_cc
+    if-eq p1, p0, :cond_c6
 
     invoke-direct {v4}, Lcom/android/systemupdater/MainActivity;->startResultAnimation()V
 
-    :cond_cc
-    :goto_cc
+    :cond_c6
+    :goto_c6
     iput-object p1, v4, Lcom/android/systemupdater/MainActivity;->lastInfo:Lcom/android/systemupdater/MainActivity$Info;
 
     return-void

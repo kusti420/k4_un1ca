@@ -23,6 +23,7 @@ public class FitTest {
         r.dockShown = dock;
         r.dockGap = Math.round(8 * density);
         r.textFitsSmallTile = smallText;
+        r.circle = Math.round(48 * density);
         r.pages = pages;
         return r;
     }
@@ -57,9 +58,23 @@ public class FitTest {
             // the big tiles only shrink where their text fits as it is; else the panel scrolls at its normal sizes
             fits(room(Math.round(1610 * scale), d, true, true, ten), d, 3, "tight" + at);
             check(ShoalFit.choose(room(Math.round(1610 * scale), d, true, false, ten), d) == 0, "text would shrink" + at);
-            // landscape: no step fits, so none is taken
+            // landscape: no step fits, and the normal one shows a row of tiles
             check(ShoalFit.choose(room(Math.round(700 * scale), d, true, true, ten), d) == 0, "landscape" + at);
             check(ShoalFit.choose(room(Math.round(1705 * scale), d, true, true), d) == 0, "no pages yet" + at);
+
+            // lower: the roomiest step that shows a full row of tiles before scrolling, the normal one when none does
+            ShoalFit.Room low = room(0, d, true, true, ten);
+            for (int s = 0; s < 4; s++) {
+                low.height = ShoalFit.of(s, d).firstRow(low);
+                check(ShoalFit.choose(low, d) == s, "a row of tiles needs step " + s + ", chose " + ShoalFit.choose(low, d) + at);
+            }
+            low.height--;
+            check(ShoalFit.firstRowStep(low, d) == -1 && ShoalFit.choose(low, d) == 0, "no step shows a row" + at);
+            low.textFitsSmallTile = false;
+            low.height++;
+            check(ShoalFit.firstRowStep(low, d) == -1, "small tiles for text that does not fit them" + at);
+            low.sliderBelow = true;
+            check(ShoalFit.choose(low, d) == 0, "a slider under the tiles takes nothing from their first row" + at);
 
             for (int s = 1; s < 4; s++) {
                 ShoalFit f = ShoalFit.of(s, d);

@@ -12,7 +12,7 @@
     <string name="sec_ext_oneui6_volume_title">Barra de volumen de One UI (IchthysOS)</string>
     <string name="sec_ext_oneui6_volume_summary">Una barra fina de extremos redondeados muestra el volumen actual en cifras.</string>
     <string name="sec_ext_shoal_qs_title">Panel rápido de IchthysOS (experimental)</string>
-    <string name="sec_ext_shoal_qs_summary">Muestra los botones de ajustes rápidos con el diseño de IchthysOS. Se omiten la cuadrícula y las imágenes de los botones de QuickStar de Good Lock y los ajustes de diseño del panel rápido de One UI. Al cambiar esta opción se reinicia la barra de estado.</string>
+    <string name="sec_ext_shoal_qs_summary">Muestra los ajustes rápidos como IchthysOS. No se aplican la cuadrícula e imágenes de QuickStar ni el diseño del panel de One UI. Al cambiarlo se reinicia la barra de estado.</string>
     <string name="sec_ext_shoal_accent_title">Color de énfasis</string>
     <string name="sec_ext_shoal_accent_summary">Usa el color del tema en los botones activos, los puntos, los segundos del reloj y los controles deslizantes, como en IchthysOS.</string>
     <string name="sec_ext_shoal_clock_title">Reloj en el panel contraído</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">Color de fondo de la barra lateral</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">Color del texto de la barra lateral</string>
     <string name="sec_ext_slim_recents_tips_title">Consejos</string>
-    <string name="sec_ext_slim_recents_tips_summary">Pulsa Recientes otra vez para volver a la aplicación anterior. Mantén pulsada una tarjeta para ver la información de la aplicación, dividir la pantalla o forzar la detención. Mantén pulsado el icono para añadirla a favoritas. Junta dos dedos sobre la lista para cerrar todas las aplicaciones. Si activas Fijar ventanas en los ajustes de seguridad, toca la chincheta para fijar la aplicación actual.</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Aplicación anterior</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Pulsa Recientes otra vez para volver a la aplicación anterior.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opciones de las tarjetas</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Mantén pulsada una tarjeta para ver la información de la aplicación, dividir la pantalla o forzar la detención, o mantén pulsado su icono para añadirla a favoritas.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Cerrar todo</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Junta dos dedos sobre la lista para cerrar todas las aplicaciones.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Fijar una aplicación</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Si activas Fijar ventanas en los ajustes de seguridad, toca la chincheta de la tarjeta de la aplicación actual para fijarla.</string>
     <string name="sec_ext_gpu_driver_add_checking">Comprobando el controlador…</string>
     <string name="sec_ext_kernel_list_title">Núcleo</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (en /vendor)</string>
     <string name="sec_ext_gpu_driver_label_module">Controlador del módulo %1$s</string>
     <string name="sec_ext_gpu_driver_label_added">Controlador añadido</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (añadido: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (módulo %2$s)</string>
     <string name="sec_ext_gpu_driver_missing_title">Controlador de GPU no disponible</string>
     <string name="sec_ext_gpu_driver_missing_summary">Se usa %2$s porque %1$s falta o está dañado.</string>
     <string name="sec_ext_gpu_driver_rejected_title">Controlador de GPU no instalado</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">¿Cambiar a %1$s?</string>
     <string name="sec_ext_kernel_reinstall_title">¿Reinstalar %1$s?</string>
     <string name="sec_ext_kernel_msg_experimental">Núcleo experimental. Es posible que el teléfono no se inicie o que algunas funciones no estén disponibles.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, el kernel anterior, compilado con esta ROM. Root incluido (ReSukiSU con ocultación de root SUSFS). Algunas actualizaciones del sistema de Google Play más recientes no funcionan con él.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 con root (ReSukiSU) como módulo, sin ocultación de root SUSFS. Se han notificado reinicios aleatorios en algunos teléfonos; la solución aún no está confirmada.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, el kernel que esta ROM instala de forma predeterminada. Root (ReSukiSU) y ocultación de root SUSFS integrados. Se han notificado reinicios aleatorios en algunos teléfonos; la solución aún no está confirmada.</string>
     <string name="sec_ext_kernel_msg_how">El teléfono se reiniciará en TWRP, instalará el núcleo y se reiniciará solo (aproximadamente un minuto). No lo toques mientras tanto.</string>
     <string name="sec_ext_kernel_msg_default">Se restaurará el núcleo de esta compilación de la ROM (boot, vendor_boot y dtbo) tal como lo instala la ROM.</string>
     <string name="sec_ext_kernel_msg_rollback">Si el teléfono no se inicia, abre TWRP (apaga el teléfono y, con el cable USB conectado, mantén pulsados los botones de subir volumen y encendido), toca «Install» y flashea %1$s. El archivo seguirá ahí mientras esté seleccionado otro núcleo.</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">No hay suficiente espacio libre en %1$s (%2$d MB disponibles, se necesitan %3$d MB). No se ha cambiado nada.</string>
     <string name="sec_ext_kernel_msg_lock">El teléfono tiene bloqueo de pantalla. Es posible que el modo de recuperación te pida el PIN, patrón o contraseña antes de instalar el núcleo. Introdúcelo allí para continuar.</string>
     <string name="sec_ext_kernel_err_io">No se han podido preparar los archivos de instalación. No se ha cambiado nada.</string>
+    <string name="sec_ext_kernel_err_queued">Ya hay otra tarea de recovery en espera. Reinicie en modo recovery para que se ejecute y vuelva a intentarlo. Si no la inició usted, haga antes una copia de seguridad, porque podría borrar sus datos.</string>
     <string name="sec_ext_kernel_err_reboot">El teléfono no ha podido reiniciarse en TWRP. No se ha cambiado nada.</string>
     <string name="sec_ext_kernel_warn_tethering">Esta ROM no se ha probado con la versión %2$s de Tethering en %1$s. Es posible que el punto de acceso y el anclaje USB no funcionen en %1$s. Todo lo demás no se ve afectado y puedes volver en cualquier momento en Ajustes &gt; Kernel.</string>
     <string name="sec_ext_kernel_switch_anyway">Cambiar de todos modos</string>
     <string name="sec_ext_kernel_err_tethering">Esta ROM no puede confirmar que %1$s admita la versión %2$s de Tethering. Conserva el núcleo actual (%3$s). Flashear %1$s manualmente en TWRP omite esta comprobación y podría provocar un bucle de reinicios. Espera a que haya una compilación compatible de la ROM.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s no puede ejecutar la versión %2$s de Tethering, instalada por una actualización del sistema de Google Play: el teléfono no se iniciaría. Se conserva el núcleo actual (%3$s).</string>
     <string name="sec_ext_kernel_done_title">Núcleo instalado</string>
     <string name="sec_ext_kernel_done_summary">Se está ejecutando %1$s (Linux %2$s).</string>
     <string name="sec_ext_kernel_failed_title">No se ha completado el cambio de núcleo</string>
@@ -188,7 +202,7 @@
     <string name="sec_ext_category_home_clock">Reloj de inicio</string>
     <string name="sec_ext_category_kernel">Kernel</string>
     <string name="sec_ext_category_performance">Batería y memoria</string>
-    <string name="sec_ext_charging_in_use_summary">No reducir la velocidad de carga cuando el teléfono se caliente mientras lo usas. Carga más rápido, pero el teléfono se calienta más. La protección de temperatura de la batería sigue activada.</string>
+    <string name="sec_ext_charging_in_use_summary">No reducir la carga cuando el teléfono se caliente mientras lo usas. Carga más rápido, pero el teléfono se calienta más. La protección de temperatura de la batería sigue activada.</string>
     <string name="sec_ext_charging_in_use_title">Carga rápida durante el uso</string>
     <string name="sec_ext_device_name_title">Nombre del dispositivo</string>
     <string name="sec_ext_dialog_reboot_msg">Es necesario reiniciar tu dispositivo para que se apliquen los cambios.</string>
@@ -217,7 +231,7 @@
     <string name="sec_ext_home_depth_clock_position_title">Posición del reloj</string>
     <string name="sec_ext_home_depth_clock_style_summary">Cámbialo en Fondo de pantalla y estilo &gt; Galería: elige la imagen y, después, Definir como fondo &gt; Pantalla de inicio</string>
     <string name="sec_ext_home_depth_clock_style_title">Estilo de reloj</string>
-    <string name="sec_ext_home_depth_clock_summary">Reloj grande detrás de la persona u objeto en un fondo creado con el editor de fondos de Galería. Solo se muestra en la pantalla de inicio, incluso si el fondo está definido para ambas pantallas.</string>
+    <string name="sec_ext_home_depth_clock_summary">Reloj grande detrás de la persona u objeto en un fondo creado con el editor de fondos de Galería. Solo se muestra en la pantalla de inicio, aunque el fondo esté definido para ambas.</string>
     <string name="sec_ext_home_depth_clock_title">Reloj con profundidad</string>
     <string name="sec_ext_kbhealth_checking">Comprobando…</string>
     <string name="sec_ext_kbhealth_expired">Caducó el %1$s</string>

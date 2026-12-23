@@ -12,4 +12,13 @@
     <string name="ota_alert_downloading">Téléchargement de la mise à jour</string>
     <string name="ota_alert_progress">%1$d %% (%2$d / %3$d Mo)</string>
     <string name="ota_alert_space">Libérez %1$d Mo. Requis : %2$d Mo, disponible : %3$d Mo.</string>
+    <string name="ota_result_channel">Résultats des mises à jour</string>
+    <string name="ota_result_fail_title">Mise à jour non installée</string>
+    <string name="ota_result_ok_title">Logiciel mis à jour</string>
+    <string name="ota_result_ok">Votre téléphone utilise maintenant la version %s.</string>
+    <string name="ota_result_again">Ouvrez Mise à jour logicielle pour réessayer.</string>
+    <string name="ota_result_still">Votre téléphone utilise toujours la version %s.</string>
+    <string name="ota_result_battery">La batterie était trop faible. Rechargez d\'abord le téléphone.</string>
+    <string name="ota_result_file">La recovery n\'a pas pu lire le fichier de mise à jour.</string>
+    <string name="ota_result_installer">Le programme d\'installation de la recovery s\'est arrêté sur une erreur.</string>
 </resources>

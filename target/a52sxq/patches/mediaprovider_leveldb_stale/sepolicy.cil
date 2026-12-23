@@ -5,7 +5,9 @@
 (allow mp_leveldb_cleanup shell_exec (file (read getattr map execute open entrypoint)))
 (allow mp_leveldb_cleanup toolbox_exec (file (read getattr map execute open execute_no_trans)))
 (allow mp_leveldb_cleanup system_file (file (read getattr map open)))
-; neverallow exception (reviewed): it unlinks files in MediaProvider directories owned by an app uid
+; neverallow exception (reviewed): it unlinks files in a 2750 directory owned by an app uid that no longer exists, and
+; removes that directory from MediaProvider's own. Without the capability it would have to loosen the mode of a directory
+; MediaProvider is using. init gives the process this one capability, the rules below allow unlink and rmdir only
 (allow mp_leveldb_cleanup self (capability (dac_override)))
 (allow mp_leveldb_cleanup kmsg_device (chr_file (getattr write open)))
 (allow mp_leveldb_cleanup system_data_root_file (dir (getattr search)))

@@ -15,7 +15,9 @@ public class BootReceiver extends BroadcastReceiver {
         PendingResult r = goAsync();
         new Thread(() -> {
             try {
-                if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) Ota.cleanup(c);
+                // Delivered after the first unlock, so the preferences are readable.
+                if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction()) && Ota.cleanup(c))
+                    DownloadService.announce(c);
                 CheckJobService.schedule(c);
             } finally {
                 r.finish();

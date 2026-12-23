@@ -14,7 +14,7 @@ lines = []
 for line in raw.splitlines():
     if 'package_extract_file' in line and '.img"' in line:
         line = 'ui_print("FALLBACK");'
-    lines.append(line.replace('/system/bin/sh', '/bin/sh').replace('/tmp/k4-keep-', ''))
+    lines.append(line.replace('/system/bin/sh', '/bin/sh').replace('/tmp/k4-keep-', '').replace('/tmp/k4-', ''))
 script = '\n'.join(lines)
 assert '/dev/' not in script and '/tmp/' not in script
 entries = {

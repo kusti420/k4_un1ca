@@ -21,15 +21,46 @@ ok() { PASS=$((PASS + 1)); }
 bad() { FAIL=$((FAIL + 1)); echo "FAIL: $*"; }
 eq() { if [ "$2" = "$3" ]; then ok; else bad "$1: expected <$3>, got <$2>"; fi; }
 has() { if grep -q -F -- "$3" <<< "$2"; then ok; else bad "$1: <$3> not in output"; fi; }
-for t in mkbootimg unpack_bootimg avbtool zip unzip sha256sum; do
+for t in mkbootimg unpack_bootimg avbtool zip unzip sha256sum signapk openssl; do
     command -v "$t" > /dev/null || { echo "missing tool: $t"; exit 2; }
 done
+
+# all_signed <kernels dir> <label>: every kernel zip in it verifies (zipsig.py: what a recovery checks), at least one
+all_signed() {
+    local z n=0
+    for z in "$1"/*.zip; do
+        [ -f "$z" ] || continue
+        n=$((n + 1))
+        python3 -I "$KSEL/zipsig.py" "$z" "$SRC_DIR/security/aosp_testkey.x509.pem" && ok || bad "$2: ${z##*/} is not signed"
+    done
+    [ "$n" -gt 0 ] || bad "$2: no kernel zip to check"
+}
+# same_entries <prebuilt> <shipped>: signing added the certificate entry and changed no file's bytes. signapk writes no
+# unix modes, so nothing may depend on one: only the two entries its consumers make executable themselves may have had
+# it (bin/a52boot: the installer's chmod; update-binary: the recovery and twrp/keep-kernel.sh)
+same_entries() {
+    python3 -I - "$1" "$2" << 'PYEOF'
+import sys, zipfile
+def read(path):
+    with zipfile.ZipFile(path) as z:
+        return {i.filename: z.read(i) for i in z.infolist()}, {i.filename for i in z.infolist() if i.external_attr >> 16 & 0o111 and not i.is_dir()}
+(src, execs), (out, _) = read(sys.argv[1]), read(sys.argv[2])
+out.pop("META-INF/com/android/otacert", None)
+# signapk writes no directory entries; one may go only if it is empty and files under it are still there
+for n in [n for n in src if n.endswith("/") and not src[n] and n not in out and any(o.startswith(n) and not o.endswith("/") for o in out)]:
+    del src[n]
+differ = sorted(n for n in set(src) | set(out) if src.get(n) != out.get(n))
+lost = sorted(execs - {"bin/a52boot", "META-INF/com/google/android/update-binary"})
+sys.exit(0 if not differ and not lost else f"differ: {differ}, executables that lose their mode: {lost}")
+PYEOF
+}
 
 # shellcheck source=/dev/null
 source "$KSEL/lib.sh"
 
 # ---------------------------------------------------------------- lib.sh: the source manifest
 C="$KSEL/kernels.conf"
+python3 -B "$HERE/notes.py" && ok || bad "kernel notes"
 eq "real kernels.conf" "$(KSEL_CHECK_CONF "$C"; echo "rc=$?")" "rc=0"
 # owner 2026-12-19: 6.12 + SUSFS is the default, the ROM zip's own images; 5.4 stays a choice (source=rom)
 eq "default kernel" "$(KSEL_DEFAULT_ID "$C")" "6.12-susfs"
@@ -59,7 +90,7 @@ rc=1"
 sed 's/^\[5.4\]$/[5.4]\npreferred=1/' "$C" > "$T/pref3.conf"
 eq "preferred on the ROM kernel refused" "$(KSEL_CHECK_CONF "$T/pref3.conf"; echo "rc=$?")" "[5.4] preferred=1 is for a prebuilt entry
 rc=1"
-eq "6.12-susfs notes" "$(KSEL_GET "$C" 6.12-susfs notes)" "Linux 6.12 with root built in (ReSukiSU) and SUSFS root hiding. Experimental: proven for one boot on one test phone. Same known issues as 6.12."
+eq "6.12-susfs notes" "$(KSEL_GET "$C" 6.12-susfs notes)" "Linux 6.12, the kernel this ROM installs by default. Root (ReSukiSU) and SUSFS root hiding built in. Random restarts reported on some phones; fix not confirmed yet."
 eq "6.12-susfs experimental" "$(KSEL_GET "$C" 6.12-susfs experimental)" "1"
 eq "6.12-susfs: same uname pattern as 6.12" "$(KSEL_GET "$C" 6.12-susfs uname)" "$(KSEL_GET "$C" 6.12 uname)"
 eq "6.12-susfs marker" "$(KSEL_GET "$C" 6.12-susfs marker)" "ro.boot.a52sxq.susfs=1"
@@ -73,7 +104,7 @@ if [ "$SUS" = 1 ]; then
     eq "6.12-susfs zip passes" "$(KSEL_CHECK_PREBUILT "$KSEL" "$C" 6.12-susfs; echo "rc=$?")" "rc=0"
     grep -q -i "zip pending" "$KSEL/prebuilt/6.12-susfs/PROVENANCE.txt" && bad "6.12-susfs enabled with the PROVENANCE stub" || ok
     [ "$(cut -d ' ' -f 1 "$KSEL/prebuilt/6.12-susfs/SHA256SUMS")" != "$(cut -d ' ' -f 1 "$KSEL/prebuilt/6.12/SHA256SUMS")" ] && ok || bad "6.12-susfs is the 6.12 zip"
-    XLOG="6.12-susfs ($(stat -c %s "$KSEL/prebuilt/6.12-susfs/$FSUS") bytes) "
+    XLOG="6.12-susfs (SUSFS_SIZE bytes) "
 else
     XF=""; XKEPT=""; XRUN=0; XLOG="6.12-susfs (disabled) "
     eq "6.12-susfs slot (disabled: the stub only)" "$(ls "$KSEL/prebuilt/6.12-susfs" | tr '\n' ' ')" "PROVENANCE.txt "
@@ -244,13 +275,14 @@ reset_work
 run_pkg; RC=$?; eq "package.sh runs" "$RC" "0"; [ "$RC" = 0 ] || tail -n 20 "$T/log"
 K="$W/system/system/etc/kernels"
 eq "files" "$(ls "$K" | LC_ALL=C sort | tr '\n' ' ')" "kernel-5.4.zip ${XF}kernel-6.12.zip kernels.conf "
+all_signed "$K" "debug build"
 for p in boot vendor_boot dtbo; do
     avbtool info_image --image "$W/kernel/$p.img" > /dev/null 2>&1 && ok || bad "$p.img not AVB-signed in the work dir"
 done
 eq "boot padded to its partition" "$(stat -c %s "$W/kernel/boot.img")" "$TARGET_BOOT_PARTITION_SIZE"
 mkdir -p "$T/z" && (cd "$T/z" && unzip -q "$K/kernel-5.4.zip")
 eq "zip contents" "$(cd "$T/z" && find . -type f | LC_ALL=C sort | tr '\n' ' ')" \
-    "./META-INF/com/google/android/update-binary ./META-INF/com/google/android/updater-script ./README.txt ./SHA256SUMS ./boot.img ./dtbo.img ./kernel.prop ./vendor_boot.img ./verify.sh "
+    "./META-INF/com/android/otacert ./META-INF/com/google/android/update-binary ./META-INF/com/google/android/updater-script ./README.txt ./SHA256SUMS ./boot.img ./dtbo.img ./kernel.prop ./vendor_boot.img ./verify.sh "
 for p in boot vendor_boot dtbo; do
     cmp -s "$T/z/$p.img" "$W/kernel/$p.img" && ok || bad "$p.img in the zip differs from the work dir's"
 done
@@ -310,9 +342,9 @@ eq "6.12 listed, enabled" "$(KSEL_GET "$M" 6.12 enabled)" "1"
 eq "6.12 not the default" "$(KSEL_GET "$M" 6.12 default)" "0"
 eq "6.12 experimental" "$(KSEL_GET "$M" 6.12 experimental)" "1"
 eq "6.12 package" "$(KSEL_GET "$M" 6.12 package)" "kernel-6.12.zip"
-cmp -s "$K/kernel-6.12.zip" "$KSEL/prebuilt/6.12/$F612" && ok || bad "kernel-6.12.zip is not the prebuilt zip"
-eq "6.12 size" "$(KSEL_GET "$M" 6.12 size)" "$(stat -c %s "$KSEL/prebuilt/6.12/$F612")"
-eq "6.12 sha is the pinned one" "$(KSEL_GET "$M" 6.12 sha256)" "$(cut -d ' ' -f 1 "$KSEL/prebuilt/6.12/SHA256SUMS")"
+same_entries "$KSEL/prebuilt/6.12/$F612" "$K/kernel-6.12.zip" && ok || bad "kernel-6.12.zip is not the prebuilt zip"
+eq "6.12 size" "$(KSEL_GET "$M" 6.12 size)" "$(stat -c %s "$K/kernel-6.12.zip")"
+eq "6.12 sha is the signed zip's" "$(KSEL_GET "$M" 6.12 sha256)" "$(sha256sum "$K/kernel-6.12.zip" | cut -d ' ' -f 1)"
 eq "6.12 has no image hashes" "$(KSEL_GET "$M" 6.12 boot_sha256)" ""
 eq "6.12 notes (Settings' confirm dialog)" "$(KSEL_GET "$M" 6.12 notes)" "$(KSEL_GET "$C" 6.12 notes)"
 [ -n "$(KSEL_GET "$M" 6.12 notes)" ] && ok || bad "6.12 has no notes"
@@ -345,7 +377,7 @@ has "metadata zip" "$(cat "$T/meta")" "system system/etc/kernels/kernel-5.4.zip 
 has "metadata 6.12 zip" "$(cat "$T/meta")" "system system/etc/kernels/kernel-6.12.zip 0 0 644 u:object_r:kernel_pkg_file:s0"
 has "metadata conf" "$(cat "$T/meta")" "system system/etc/kernels/kernels.conf 0 0 644 u:object_r:kernel_pkg_file:s0"
 has "log line" "$(cat "$T/log")" "Kernel selector: 5.4 ("
-has "log line 6.12" "$(cat "$T/log")" "bytes) 6.12 ($(stat -c %s "$KSEL/prebuilt/6.12/$F612") bytes) ${XLOG}- default 5.4"
+has "log line 6.12" "$(cat "$T/log")" "bytes) 6.12 ($(stat -c %s "$K/kernel-6.12.zip") bytes) ${XLOG/SUSFS_SIZE/$(stat -c %s "$K/kernel-6.12-susfs.zip" 2> /dev/null)}- default 5.4"
 SIG1="$(sha256sum "$W/kernel/boot.img")"
 # a second run (images already signed) keeps them byte for byte
 run_pkg; eq "second run" "$?" "0"
@@ -414,8 +446,8 @@ cat "$KSEL/twrp/board.sh" "$KSEL/twrp/keep-kernel.sh" | cmp -s "$ZD/kernels/keep
 cmp -s "$ZD/kernels/kernels.conf" "$K/kernels.conf" && ok || bad "zip: kernels.conf is not the installed manifest"
 # the package the keep step installs is the one in the new system image, checked against this manifest: it must name
 # the pinned prebuilt zip (prebuilt/6.12/SHA256SUMS) and this build's own 5.4 package
-eq "zip: manifest pins the prebuilt 6.12 zip" "$(KSEL_GET "$ZD/kernels/kernels.conf" 6.12 sha256)" "$(cut -d ' ' -f 1 "$KSEL/prebuilt/6.12/SHA256SUMS")"
-eq "zip: the system image's 6.12 package is that zip" "$(sha256sum "$K/kernel-6.12.zip" | cut -d ' ' -f 1)" "$(cut -d ' ' -f 1 "$KSEL/prebuilt/6.12/SHA256SUMS")"
+eq "zip: manifest pins the shipped 6.12 zip" "$(KSEL_GET "$ZD/kernels/kernels.conf" 6.12 sha256)" "$(sha256sum "$K/kernel-6.12.zip" | cut -d ' ' -f 1)"
+same_entries "$KSEL/prebuilt/6.12/$F612" "$K/kernel-6.12.zip" && ok || bad "zip: the system image's 6.12 package is not that zip"
 eq "zip: manifest pins this build's 5.4 package" "$(KSEL_GET "$ZD/kernels/kernels.conf" 5.4 sha256)" "$(sha256sum "$K/kernel-5.4.zip" | cut -d ' ' -f 1)"
 eq "zip: manifest carries the backup directory" "$(KSEL_GET "$ZD/kernels/kernels.conf" 6.12 backups)" "a52s-k612-backup"
 eq "zip: one early-board fallback" "$(find "$ZD" -name '*.zip' | wc -l)" "1"
@@ -1105,13 +1137,18 @@ kk install "$SIM2" 6.12-susfs 9.3.181; eq "install: another kernel than the inst
 eq "Ota.java: one install line" "$(grep -c '"install ' "$SRC_DIR/target/a52sxq/patches/ota_updater/src/com/android/systemupdater/Ota.java")" "1"
 grep -q -i "kernel" "$SRC_DIR/target/a52sxq/patches/ota_updater/src/com/android/systemupdater/Ota.java" && bad "Ota.java mentions a kernel" || ok
 
-# signed zip path (signapk stand-in)
+# signed like any build on a release build; the gate stops a build whose signer leaves a zip unsigned
+reset_work
+( export DEBUG=false; run_pkg ); eq "release build" "$?" "0"
+all_signed "$K" "release build"
 mkdir -p "$T/bin"
-printf '#!/bin/sh\n# signapk -w cert key in out\ncp "$4" "$5"\necho signed >> "%s/signed"\n' "$T" > "$T/bin/signapk"
+printf '#!/bin/sh\n# signapk -w cert key in out\ncp "$4" "$5"\n' > "$T/bin/signapk"
 chmod +x "$T/bin/signapk"
 reset_work
-( export PATH="$T/bin:$PATH" DEBUG=false; run_pkg ); eq "release build" "$?" "0"
-[ -f "$T/signed" ] && ok || bad "zip not signed on a release build"
+: > "$T/log"
+( export PATH="$T/bin:$PATH"; run_pkg ); eq "unsigned kernel zip: package.sh refuses" "$?" "1"
+has "unsigned kernel zip: abort" "$(cat "$T/log")" "shipped kernel zip without a valid signature"
+[ -e "$K/kernels.conf" ] && bad "unsigned kernel zip: manifest installed" || ok
 
 # no AVB signing on targets that disable it
 reset_work
@@ -1139,6 +1176,7 @@ cp -a "$SRC_DIR/scripts/." "$T/kcopy/scripts/"; cp -a "$SRC_DIR/platform/sm7325"
 cp -a "$SRC_DIR/target/a52sxq/config.sh" "$SRC_DIR/target/a52sxq/post_mods.sh" "$T/kcopy/target/a52sxq/"
 cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$T/kcopy/prebuilts/bootable/deprecated-ota/"
 cp -a "$SRC_DIR/security/avb" "$T/kcopy/security/"
+ln -s "$SRC_DIR/security/aosp_testkey.x509.pem" "$SRC_DIR/security/aosp_testkey.pk8" "$T/kcopy/security/"
 P="$KSEL_COPY"
 # customize.sh (build-time part 1) on the copy: the input checks and the sepolicy rules, on a stand-in policy
 CW="$T/cwork"
@@ -1287,8 +1325,9 @@ reset_work
 ( export SRC_DIR="$T/kcopy"; run_pkg ); RC=$?; eq "enabled 6.12-susfs: package.sh" "$RC" "0"; [ "$RC" = 0 ] || tail -n 20 "$T/log"
 eq "three kernels shipped" "$(ls "$K" | LC_ALL=C sort | tr '\n' ' ')" "kernel-5.4.zip kernel-6.12-susfs.zip kernel-6.12.zip kernels.conf "
 eq "6.12-susfs package line" "$(KSEL_GET "$K/kernels.conf" 6.12-susfs package)" "kernel-6.12-susfs.zip"
-cmp -s "$K/kernel-6.12-susfs.zip" "$KSEL_COPY/prebuilt/6.12-susfs/$FSUS" && ok || bad "kernel-6.12-susfs.zip is not its prebuilt zip"
-cmp -s "$K/kernel-6.12.zip" "$KSEL_COPY/prebuilt/6.12/$F612" && ok || bad "kernel-6.12.zip is not its prebuilt zip (next to 6.12-susfs)"
+all_signed "$K" "6.12-susfs as a prebuilt entry"
+same_entries "$KSEL_COPY/prebuilt/6.12-susfs/$FSUS" "$K/kernel-6.12-susfs.zip" && ok || bad "kernel-6.12-susfs.zip is not its prebuilt zip"
+same_entries "$KSEL_COPY/prebuilt/6.12/$F612" "$K/kernel-6.12.zip" && ok || bad "kernel-6.12.zip is not its prebuilt zip (next to 6.12-susfs)"
 eq "6.12-susfs sha" "$(KSEL_GET "$K/kernels.conf" 6.12-susfs sha256)" "$(sha256sum "$K/kernel-6.12-susfs.zip" | cut -d ' ' -f 1)"
 eq "6.12-susfs size" "$(KSEL_GET "$K/kernels.conf" 6.12-susfs size)" "$(stat -c %s "$K/kernel-6.12-susfs.zip")"
 eq "6.12 sha (its own, next to 6.12-susfs)" "$(KSEL_GET "$K/kernels.conf" 6.12 sha256)" "$(sha256sum "$K/kernel-6.12.zip" | cut -d ' ' -f 1)"
@@ -1338,6 +1377,7 @@ if command -v qemu-aarch64 > /dev/null || [ "$(uname -m)" = aarch64 ]; then
     dpkg "default 6.12-susfs" 0
     KREL612="$(unzip -p "$KSEL_REAL/prebuilt/6.12-susfs/$FSUS" a52s-k612.conf | sed -n 's/^KREL=//p')"
     eq "default: files" "$(ls "$K" | LC_ALL=C sort | tr '\n' ' ')" "kernel-5.4.zip kernel-6.12-susfs.zip kernel-6.12.zip kernels.conf "
+    all_signed "$K" "default 6.12-susfs"
     eq "default: one default=1, on 6.12-susfs" "$(grep -c '^default=1$' "$K/kernels.conf") $(KSEL_GET "$K/kernels.conf" 6.12-susfs default)" "1 1"
     eq "default: 5.4 default=0" "$(KSEL_GET "$K/kernels.conf" 5.4 default)" "0"
     eq "default: sources in the manifest (keep-kernel.sh identify)" "$(KSEL_GET "$K/kernels.conf" 5.4 source) $(KSEL_GET "$K/kernels.conf" 6.12-susfs source)" "rom prebuilt"

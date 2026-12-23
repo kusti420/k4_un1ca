@@ -1,0 +1,23 @@
+Subject: [PATCH] DmcService: no VaultKeeper client on a device that has no DMC vault
+
+S26 stores lock and maintenance state in the DMC vault. The A52s trusted app has no such client (stock A52s has no
+DmcService), so every read and write is refused (-4), and reporting the refusal keeps vaultkeeperd waiting 5 s for a
+DSMS service it cannot start. At PHASE_BOOT_COMPLETED that held up sys.boot_completed on every boot.
+All users of mVkm already handle null.
+
+diff --git a/smali/com/android/server/DmcService$LifeCycle.smali b/smali/com/android/server/DmcService$LifeCycle.smali
+--- a/smali/com/android/server/DmcService$LifeCycle.smali
++++ b/smali/com/android/server/DmcService$LifeCycle.smali
+@@ -232,11 +232,7 @@
+ 
+     iput-object v1, v0, Lcom/android/server/DmcService;->mContext:Landroid/content/Context;
+ 
+-    const-string v2, "DMC"
+-
+-    invoke-static {v2}, Lcom/samsung/android/service/vaultkeeper/VaultKeeperManager;->getInstance(Ljava/lang/String;)Lcom/samsung/android/service/vaultkeeper/VaultKeeperManager;
+-
+-    move-result-object v2
++    const/4 v2, 0x0
+ 
+     iput-object v2, v0, Lcom/android/server/DmcService;->mVkm:Lcom/samsung/android/service/vaultkeeper/VaultKeeperManager;
+ 

@@ -36,13 +36,13 @@
         }
     .end annotation
 
-    .line 1674
+    .line 1686
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 1675
+    .line 1687
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1671
+    .line 1683
     new-instance p2, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -51,14 +51,14 @@
 
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->p:Landroid/graphics/Paint;
 
-    .line 1676
+    .line 1688
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->p:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1677
+    .line 1689
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->p:Landroid/graphics/Paint;
 
     const/high16 v0, 0x3fc00000    # 1.5f
@@ -71,7 +71,7 @@
 
     invoke-virtual {p2, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1678
+    .line 1690
     return-void
 .end method
 
@@ -80,24 +80,24 @@
 .method bind(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;)V
     .registers 3
 
-    .line 1681
+    .line 1693
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 1682
+    .line 1694
     iget-object v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->icon:Landroid/graphics/drawable/Drawable;
 
     if-eqz v0, :cond_20
 
-    .line 1683
+    .line 1695
     iget-object v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->icon:Landroid/graphics/drawable/Drawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
 
     move-result-object v0
 
-    .line 1684
+    .line 1696
     if-eqz v0, :cond_18
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->getResources()Landroid/content/res/Resources;
@@ -120,18 +120,18 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->icon:Landroid/graphics/drawable/Drawable;
 
-    .line 1686
+    .line 1698
     :cond_20
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->invalidate()V
 
-    .line 1687
+    .line 1699
     return-void
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 12
 
-    .line 1691
+    .line 1703
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->p:Landroid/graphics/Paint;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -142,7 +142,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1692
+    .line 1704
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->getWidth()I
 
     move-result v0
@@ -155,7 +155,7 @@
 
     int-to-float v1, v1
 
-    .line 1693
+    .line 1705
     const/high16 v2, 0x40000000    # 2.0f
 
     div-float v5, v0, v2
@@ -182,12 +182,12 @@
 
     invoke-virtual {p1, v5, v6, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1694
+    .line 1706
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->icon:Landroid/graphics/drawable/Drawable;
 
     if-eqz v0, :cond_4c
 
-    .line 1696
+    .line 1708
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->icon:Landroid/graphics/drawable/Drawable;
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$IconRing;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -216,7 +216,7 @@
 
     invoke-static/range {v3 .. v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalIcons;->paint(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;FFFFI)V
 
-    .line 1699
+    .line 1711
     :cond_4c
     return-void
 .end method

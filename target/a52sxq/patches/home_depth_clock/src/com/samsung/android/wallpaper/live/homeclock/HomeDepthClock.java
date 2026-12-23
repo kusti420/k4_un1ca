@@ -35,6 +35,7 @@ import java.util.WeakHashMap;
 public final class HomeDepthClock {
     static final String TAG = "SecHomeClock";
     static final String PROP = "persist.sys.home_depth_clock";
+    static final String KEY_ON = "sec_ext_home_clock_on";
     public static final String ACTION_RELOAD = "com.samsung.android.wallpaper.live.homeclock.action.RELOAD";
     /** RELOAD extra (boolean): the sender is about to apply a wallpaper; checked when the engine is shown again or in 6 s. */
     public static final String EXTRA_WALLPAPER_PENDING = "com.samsung.android.wallpaper.live.homeclock.extra.WALLPAPER_PENDING";
@@ -55,8 +56,27 @@ public final class HomeDepthClock {
         }
     }
 
-    public static boolean enabled() {
-        String v = prop(PROP);
+    /**
+     * The switch as stored for the user this process runs for. The owner's is the property (Settings writes it, for the
+     * owner only); a property is one value for the whole phone, so any other user has a setting of their own, which the
+     * Home editor (DressRoom, HomeClock.writeSwitch) writes: off until that person turns the clock on.
+     */
+    static String switchValue(Context context) {
+        if (android.os.Process.myUid() / 100000 == 0) {
+            return prop(PROP);
+        }
+        String v = android.provider.Settings.System.getString(context.getContentResolver(), KEY_ON);
+        return v == null ? "" : v.trim();
+    }
+
+    public static boolean enabled(Context context) {
+        String v;
+        try {
+            v = switchValue(context);
+        } catch (Throwable t) {
+            Log.w(TAG, "clock switch not readable", t);
+            return false;
+        }
         return "1".equals(v) || "true".equalsIgnoreCase(v);
     }
 
@@ -77,7 +97,7 @@ public final class HomeDepthClock {
 
     /** Factory hook: returns {@code stock} unless this is the home-only instance and the switch is on. */
     public static h3.a presenter(h3.a stock, Context context, int which, b source) {
-        if ((which & 3) != 1 || !enabled()) {
+        if ((which & 3) != 1 || !enabled(context)) {
             return stock;
         }
         try {
@@ -100,7 +120,7 @@ public final class HomeDepthClock {
             // keeps redrawing the engine on minute ticks / keyguard changes and a RELOAD sees the truth.
             setClock(p, null);
             built(p, null);
-            if ((p.c & 3) != 3 || !enabled() || !sharedEnabled()) {
+            if ((p.c & 3) != 3 || !enabled(p.a) || !sharedEnabled()) {
                 return;
             }
             g0.a data = p.e;
@@ -191,7 +211,7 @@ public final class HomeDepthClock {
                     android.provider.Settings.System.getString(r, HomeClockItem.KEY),
                     android.provider.Settings.System.getString(r, HomeClockItem.KEY + "_rect"),
                     android.provider.Settings.System.getString(r, HomeClockItem.KEY_BUNDLE),
-                    prop(PROP), prop(PROP + "_shared"), prop(PROP + "_y"), prop(PROP + "_color"));
+                    switchValue(context), prop(PROP + "_shared"), prop(PROP + "_y"), prop(PROP + "_color"));
         } catch (Throwable t) {
             Log.w(TAG, "clock settings fingerprint", t);
             return null;

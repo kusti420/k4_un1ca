@@ -261,7 +261,8 @@ python3 "$MODPATH/check_homepage.py" "$APKTOOL_DIR/system/priv-app/SecSettings/S
 python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" "$MODPATH/SecSettings.apk" \
     $(find "$MODPATH/SecSettings.apk" \( -path "*com/samsung/android/settings/display/gpudriver/GpuDriver*.smali" \
         -o -path "*com/samsung/android/settings/extended/integrity/*.smali" \
-        -o -path "*com/samsung/android/settings/extended/kernel/Kernel*.smali" \)) << 'PYEOF' \
+        -o -path "*com/samsung/android/settings/extended/kernel/Kernel*.smali" \
+        -o -path "*com/samsung/android/settings/extended/EmptyGroups.smali" \)) << 'PYEOF' \
     || ABORT "SecSettings: a UN1CA controller references a method this SecSettings build does not have"
 import glob, os, re, sys
 apk, mod, files = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -283,7 +284,7 @@ for f in files:
 for cls, mem in sorted(refs):
     if cls.startswith(("android/", "java/", "dalvik/", "org/json/")) or \
             cls.startswith(("com/samsung/android/settings/display/gpudriver/GpuDriver", "com/samsung/android/settings/extended/integrity/",
-                            "com/samsung/android/settings/extended/kernel/Kernel")):
+                            "com/samsung/android/settings/extended/kernel/Kernel", "com/samsung/android/settings/extended/EmptyGroups")):
         continue
     c, ok, chain = cls, False, []
     while c and c in idx:
@@ -335,6 +336,14 @@ if ! grep -q -r "ResolutionScaleUtils;->blockScreenZoomClick" \
         '    invoke-static {p0, p1}, Lcom/samsung/android/settings/display/controller/ResolutionScaleUtils;->blockScreenZoomClick(Lcom/android/settings/core/BasePreferenceController;Landroidx/preference/Preference;)Z\n\n    move-result v0\n\n    if-eqz v0, :sec_ext_screen_zoom_allowed\n\n    const/4 p0, 0x1\n\n    return p0\n\n    :sec_ext_screen_zoom_allowed\n    invoke-virtual {p0}, Lcom/android/settings/core/BasePreferenceController;->getPreferenceKey()Ljava/lang/String;' \
         > /dev/null
 fi
+
+# A second user or guest: K4 pages show no header without a row and close when no row is left (EmptyGroups.smali).
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "smali/com/android/settings/dashboard/DashboardFragment.smali" "replace" \
+    'onResume()V' \
+    'invoke-virtual {p0}, Lcom/android/settings/dashboard/DashboardFragment;->updatePreferenceStates()V' \
+    '    invoke-virtual {p0}, Lcom/android/settings/dashboard/DashboardFragment;->updatePreferenceStates()V\n\n    invoke-static {p0}, Lcom/samsung/android/settings/extended/EmptyGroups;->apply(Lcom/android/settings/dashboard/DashboardFragment;)V' \
+    > /dev/null
 
 # Add UN1CA Settings SearchIndexableData registrations
 LOG "- Patching \"smali_classes2/com/android/settings/search/SearchFeatureProviderImpl\$\$ExternalSyntheticLambda0.smali\" in /system/system/priv-app/SecSettings.apk"

@@ -174,7 +174,52 @@ public final class ViewTest {
         }
     }
 
+    private static AccessibilityNodeInfo node(View v) {
+        AccessibilityNodeInfo info = new AccessibilityNodeInfo();
+        if (v.delegate != null) v.delegate.onInitializeAccessibilityNodeInfo(v, info);
+        return info;
+    }
+
+    private static View named(SlimCardView card, String start) {
+        List<View> all = new ArrayList<>();
+        collect(card, View.class, all);
+        for (View v : all) {
+            if (String.valueOf(v.getContentDescription()).startsWith(start)) return v;
+        }
+        throw new AssertionError("nothing named " + start);
+    }
+
+    /** TalkBack: the header button and the options are buttons, the preview says open or closed, a star is spoken. */
+    private static void spokenState() {
+        SlimTasks.Item item = new SlimTasks.Item();
+        item.label = "Maps";
+        SlimCardView c = new SlimCardView(new Context(), item, new SlimTheme(), false, 8,
+                SlimLogic.MODE_AUTO, false, new Host());
+        View icon = named(c, "Maps. ");
+        check(icon.getStateDescription() == null, "not a favorite: no state");
+        c.setFavorite(true);
+        check("Favorite".contentEquals(String.valueOf(icon.getStateDescription())), "a favorite says so");
+        c.setFavorite(false);
+        check(icon.getStateDescription() == null, "state gone with the star");
+
+        View split = splitButton(c);
+        check("android.widget.Button".equals(node(split).className), "an option is a button");
+
+        c = card(new Host());
+        c.setThumbnail(new android.graphics.Bitmap());
+        View expand = named(c, "Show or hide the preview");
+        check("android.widget.Button".equals(node(expand).className), "the header button is a button");
+        boolean open = c.isExpanded();
+        AccessibilityNodeInfo.AccessibilityAction offered = open
+                ? AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE
+                : AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND;
+        check(node(expand).actions.contains(offered), "offers the change of the preview");
+        check(expand.delegate.performAccessibilityAction(expand, offered.getId(), null)
+                && c.isExpanded() != open, "the action opens or closes the preview");
+    }
+
     public static void main(String[] args) {
+        spokenState();
         headerLines();
         dismissAction();
         splitAction();

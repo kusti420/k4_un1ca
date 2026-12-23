@@ -345,7 +345,8 @@ public final class K4Boot extends BroadcastReceiver {
                 + "\nprevious_boot_reset_raw=" + (captured ? safe(p.getString("prev_reset_raw", "")) : "not_captured")
                 + "\n" + factsBlock(p, 0, captured ? "current" : "last_recorded")
                 + factsBlock(p, 1, "previous_recorded")
-                + "reset_cause=" + K4BootEvidence.cause(property("sys.k4.reset_cause")) + "\n";
+                + "reset_cause=" + K4BootEvidence.cause(property("sys.k4.reset_cause")) + "\n"
+                + "reset_history=" + K4BootEvidence.resetHistory(property("persist.sys.bootreset_history")) + "\n";
         // K4Report refuses a boot section over 32768 characters: the console takes only what is left.
         int room = Math.min(CONSOLE, 32000 - out.length());
         String tail = captured ? p.getString("console", "") : "";

@@ -11,4 +11,13 @@
     <string name="ota_alert_downloading">Загрузка обновления</string>
     <string name="ota_alert_progress">%1$d %% (%2$d / %3$d МБ)</string>
     <string name="ota_alert_space">Освободите %1$d МБ. Требуется %2$d МБ, доступно %3$d МБ.</string>
+    <string name="ota_result_channel">Результаты обновлений</string>
+    <string name="ota_result_fail_title">Обновление не установлено</string>
+    <string name="ota_result_ok_title">ПО обновлено</string>
+    <string name="ota_result_ok">Теперь на телефоне версия %s.</string>
+    <string name="ota_result_again">Откройте «Обновление ПО», чтобы повторить попытку.</string>
+    <string name="ota_result_still">На телефоне по-прежнему версия %s.</string>
+    <string name="ota_result_battery">Заряд батареи был слишком низким. Сначала зарядите телефон.</string>
+    <string name="ota_result_file">Recovery не удалось прочитать файл обновления.</string>
+    <string name="ota_result_installer">Установщик в recovery завершился с ошибкой.</string>
 </resources>

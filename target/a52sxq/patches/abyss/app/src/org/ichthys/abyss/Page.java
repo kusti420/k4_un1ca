@@ -21,6 +21,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -29,6 +30,9 @@ import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.provider.Settings;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.SparseArray;
@@ -44,6 +48,7 @@ import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntFunction;
@@ -392,8 +397,9 @@ final class Page {
             if (summary != 0) {
                 r.addView(summary(a.getString(summary)), lp(2));
             }
-            LinearLayout seg = new LinearLayout(a);
-            seg.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout seg = new Segments(a, mTextMedium);
+            // Aligned baselines push a two-line segment down past the row's edge and cut it off.
+            seg.setBaselineAligned(false);
             TextView other = summary(null);
             other.setVisibility(View.GONE);
             Runnable show = () -> {
@@ -413,7 +419,6 @@ final class Page {
                 String value = c.values[i];
                 TextView chip = text(c.label(a, i), 14, R.color.abyss_text, mText);
                 chip.setGravity(Gravity.CENTER);
-                chip.setMaxLines(2);
                 chip.setMinHeight(dp(44));
                 chip.setPadding(dp(8), dp(6), dp(8), dp(6));
                 chip.setBackground(chipDrawable());
@@ -425,7 +430,7 @@ final class Page {
                     }
                 });
                 LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0,
-                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                        ViewGroup.LayoutParams.MATCH_PARENT, 1f);
                 if (i > 0) {
                     l.setMarginStart(dp(8));
                 }
@@ -749,6 +754,66 @@ final class Page {
             g.setStroke(Math.max(1, dp(1)), a.getColor(R.color.abyss_rule));
         }
         return g;
+    }
+
+    /**
+     * A row of equal segments, or one below the other when a label would not fit its share of the row: a long
+     * translation or a large font must not cut a label or break a word in two.
+     */
+    private static final class Segments extends LinearLayout {
+        /** The selected segment's face, the widest one a label is drawn in. */
+        private final Typeface mWidest;
+
+        Segments(Context context, Typeface widest) {
+            super(context);
+            mWidest = widest;
+        }
+
+        @Override
+        protected void onMeasure(int widthSpec, int heightSpec) {
+            int n = getChildCount();
+            int gap = Math.round(8 * getResources().getDisplayMetrics().density);
+            boolean stack = false;
+            if (MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED && n > 1) {
+                int share = (MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight()
+                        - gap * (n - 1)) / n;
+                for (int i = 0; i < n && !stack; i++) {
+                    stack = !fits((TextView) getChildAt(i), share);
+                }
+            }
+            setOrientation(stack ? VERTICAL : HORIZONTAL);
+            for (int i = 0; i < n; i++) {
+                LayoutParams l = (LayoutParams) getChildAt(i).getLayoutParams();
+                l.width = stack ? LayoutParams.MATCH_PARENT : 0;
+                l.height = stack ? LayoutParams.WRAP_CONTENT : LayoutParams.MATCH_PARENT;
+                l.weight = stack ? 0 : 1;
+                l.setMarginStart(!stack && i > 0 ? gap : 0);
+                l.resolveLayoutDirection(getLayoutDirection());      // else the row's gap stays as an indent when stacked
+                l.topMargin = stack && i > 0 ? gap : 0;
+            }
+            super.onMeasure(widthSpec, heightSpec);
+        }
+
+        /** Whether the label takes at most two lines at this segment width, with no word split. */
+        private boolean fits(TextView chip, int width) {
+            int room = width - chip.getPaddingLeft() - chip.getPaddingRight();
+            if (room <= 0) return false;
+            TextPaint paint = new TextPaint((Paint) chip.getPaint());
+            paint.setTypeface(mWidest);
+            String label = chip.getText().toString();
+            BreakIterator words = BreakIterator.getLineInstance(
+                    getResources().getConfiguration().getLocales().get(0));
+            words.setText(label);
+            for (int from = words.first(), to = words.next(); to != BreakIterator.DONE;
+                    from = to, to = words.next()) {
+                if (paint.measureText(label.substring(from, to).trim()) > room) return false;
+            }
+            return StaticLayout.Builder.obtain(label, 0, label.length(), paint, room)
+                    .setBreakStrategy(chip.getBreakStrategy())
+                    .setHyphenationFrequency(chip.getHyphenationFrequency())
+                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                    .build().getLineCount() <= 2;
+        }
     }
 
     /** Segment: outlined pill; selected = the accent's tint, no outline. */

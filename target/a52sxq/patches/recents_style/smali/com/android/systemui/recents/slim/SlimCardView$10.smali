@@ -35,7 +35,7 @@
         }
     .end annotation
 
-    .line 416
+    .line 457
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method private settle()V
     .registers 4
 
-    .line 455
+    .line 496
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
@@ -61,7 +61,7 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->setElevation(F)V
 
-    .line 456
+    .line 497
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-virtual {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->animate()Landroid/view/ViewPropertyAnimator;
@@ -88,7 +88,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 457
+    .line 498
     return-void
 .end method
 
@@ -97,7 +97,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 6
 
-    .line 422
+    .line 463
     :try_start_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -107,17 +107,17 @@
 
     packed-switch v0, :pswitch_data_7c
 
-    .line 446
+    .line 487
     return v1
 
-    .line 443
+    .line 484
     :pswitch_9
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView$10;->settle()V
 
-    .line 444
+    .line 485
     return v1
 
-    .line 429
+    .line 470
     :pswitch_d
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -131,10 +131,10 @@
 
     invoke-virtual {p1, p2}, Lcom/android/systemui/recents/slim/SlimCardView;->setTranslationY(F)V
 
-    .line 430
+    .line 471
     return v1
 
-    .line 432
+    .line 473
     :pswitch_1a
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -144,10 +144,10 @@
 
     sub-float/2addr v0, v2
 
-    .line 433
+    .line 474
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView$10;->settle()V
 
-    .line 434
+    .line 475
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-virtual {v2}, Lcom/android/systemui/recents/slim/SlimCardView;->getHeight()I
@@ -162,18 +162,18 @@
 
     if-eqz v0, :cond_35
 
-    .line 435
+    .line 476
     invoke-virtual {p1}, Landroid/view/View;->performClick()Z
 
     goto :goto_49
 
-    .line 437
+    .line 478
     :cond_35
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->hideOptions(Z)V
 
-    .line 438
+    .line 479
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {p1}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -188,11 +188,11 @@
 
     invoke-interface {p1, v0, p2}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->splitDrop(Lcom/android/systemui/recents/slim/SlimCardView;F)V
 
-    .line 440
+    .line 481
     :goto_49
     return v1
 
-    .line 424
+    .line 465
     :pswitch_4a
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -200,7 +200,7 @@
 
     iput p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->mStartY:F
 
-    .line 425
+    .line 466
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-virtual {p1}, Lcom/android/systemui/recents/slim/SlimCardView;->getParent()Landroid/view/ViewParent;
@@ -217,7 +217,7 @@
 
     invoke-interface {p1, v1}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 426
+    .line 467
     :cond_61
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -235,14 +235,14 @@
     :try_end_6f
     .catchall {:try_start_0 .. :try_end_6f} :catchall_70
 
-    .line 427
+    .line 468
     return v1
 
-    .line 448
+    .line 489
     :catchall_70
     move-exception p1
 
-    .line 449
+    .line 490
     iget-object p2, p0, Lcom/android/systemui/recents/slim/SlimCardView$10;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {p2}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -251,7 +251,7 @@
 
     invoke-interface {p2, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 450
+    .line 491
     const/4 p1, 0x0
 
     return p1

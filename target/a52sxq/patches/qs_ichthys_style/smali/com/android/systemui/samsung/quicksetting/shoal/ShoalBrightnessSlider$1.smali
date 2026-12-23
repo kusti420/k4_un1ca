@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 323
+    .line 328
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
@@ -43,7 +43,7 @@
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 3
 
-    .line 326
+    .line 331
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->-$$Nest$fgetlistening(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;)Z
@@ -64,7 +64,7 @@
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->-$$Nest$mrebindUser(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;)V
 
-    .line 327
+    .line 332
     :cond_15
     return-void
 .end method

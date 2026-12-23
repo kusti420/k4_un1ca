@@ -6,12 +6,14 @@ import android.os.Process;
 import android.util.Log;
 
 import com.android.settings.core.TogglePreferenceController;
+import com.samsung.android.settings.extended.OwnerOnly;
 
 /**
  * K4_UN1CA Settings > UI settings > "One UI 6 volume panel" (patch volume_oneui6_style, fragment settings.sh).
  * Switches the runtime resource overlay com.android.systemui.theme.oneui6volume (the One UI 6 look of Samsung's volume
  * panel: slim dark pill; SystemUI's hooks of the patch follow the overlay) through OverlayManager; hidden when the overlay is not
- * installed. SystemUI takes the change as a CONFIG_ASSETS_PATHS configuration change and rebuilds the volume panel.
+ * installed. The device owner's only: SystemUI, which draws the panel, runs as user 0 and follows user 0's overlay state,
+ * so the row is hidden for every other user and profile. SystemUI takes the change as a CONFIG_ASSETS_PATHS configuration change and rebuilds the volume panel.
  */
 public class OneUi6VolumeController extends TogglePreferenceController implements Runnable {
     private static final String TAG = "OneUi6Volume";
@@ -38,6 +40,7 @@ public class OneUi6VolumeController extends TogglePreferenceController implement
 
     @Override
     public int getAvailabilityStatus() {
+        if (!OwnerOnly.isOwner(mContext)) return 4;   // DISABLED_FOR_USER
         return info() != null ? 0 : 3;   // AVAILABLE : UNSUPPORTED_ON_DEVICE
     }
 
@@ -52,6 +55,7 @@ public class OneUi6VolumeController extends TogglePreferenceController implement
 
     @Override
     public boolean setChecked(boolean checked) {
+        if (!OwnerOnly.isOwner(mContext)) return false;
         boolean start;
         synchronized (OneUi6VolumeController.class) {
             sWant = checked;
@@ -74,7 +78,7 @@ public class OneUi6VolumeController extends TogglePreferenceController implement
             }
             try {
                 OverlayManager om = mContext.getSystemService(OverlayManager.class);
-                om.setEnabled(OVERLAY, want, Process.myUserHandle());
+                if (OwnerOnly.isOwner(mContext)) om.setEnabled(OVERLAY, want, Process.myUserHandle());
             } catch (RuntimeException e) {
                 Log.w(TAG, "Could not switch the One UI 6 volume overlay", e);
             }

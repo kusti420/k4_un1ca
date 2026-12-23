@@ -11,4 +11,13 @@
     <string name="ota_alert_downloading">アップデートをダウンロード中</string>
     <string name="ota_alert_progress">%1$d%%（%2$d / %3$d MB）</string>
     <string name="ota_alert_space">あと%1$d MBの空き容量が必要です。必要な容量：%2$d MB、空き容量：%3$d MB。</string>
+    <string name="ota_result_channel">アップデート結果</string>
+    <string name="ota_result_fail_title">アップデートはインストールされませんでした</string>
+    <string name="ota_result_ok_title">ソフトウェアを更新しました</string>
+    <string name="ota_result_ok">現在のバージョンは%sです。</string>
+    <string name="ota_result_again">もう一度試すには、ソフトウェア更新を開いてください。</string>
+    <string name="ota_result_still">バージョンは%sのままです。</string>
+    <string name="ota_result_battery">電池残量が不足していました。先に充電してください。</string>
+    <string name="ota_result_file">リカバリーがアップデートファイルを読み込めませんでした。</string>
+    <string name="ota_result_installer">リカバリーのインストーラーがエラーで停止しました。</string>
 </resources>

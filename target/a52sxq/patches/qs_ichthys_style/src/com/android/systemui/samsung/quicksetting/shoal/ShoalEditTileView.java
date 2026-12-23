@@ -47,6 +47,12 @@ final class ShoalEditTileView extends View {
     private int labelWidth = -1;
     private final RectF r = new RectF();
     private final float density;
+    /** Set by the box that holds the tile (ShoalEditParts.Names): 0 = the name as at text size 1.0. */
+    private float nameSize;
+    /** Tray only: the common size, which gives the row its height. */
+    private float rowSize;
+    private int nameWidth;
+    private float namePad = ShoalPanelView.WIDE_PADDING, nameTarget = ShoalPanelView.WIDE_ICON_TARGET;
 
     /**
      * ShoalScoopedShape (ShoalTileGrid.kt:328-366) of a big tile: discs of JUNCTION_SCOOP cut out of its inner corners
@@ -103,17 +109,40 @@ final class ShoalEditTileView extends View {
         invalidate();
     }
 
+    private float textSize() {
+        return nameSize > 0f ? nameSize
+                : sp(kind == WIDE ? ShoalEditParts.Names.WIDE_SP : ShoalEditParts.Names.TRAY_SP);
+    }
+
+    private boolean applyTextSize() {
+        float size = textSize();
+        if (size == labelPaint.getTextSize()) return false;
+        labelPaint.setTextSize(size);
+        if (kind == WIDE) labelCentre = (labelPaint.ascent() + labelPaint.descent()) / 2f;
+        labelLayout = null;
+        return true;
+    }
+
+    /** From the holding box's measure: the size all its names share, and this tile's room for it. */
+    void fitName(float size, int width, float pad, float target) {
+        if (size == nameSize && width == nameWidth && pad == namePad && target == nameTarget && !applyTextSize()) return;
+        nameSize = size;
+        nameWidth = width;
+        namePad = pad;
+        nameTarget = target;
+        applyTextSize();
+        labelLayout = null;
+        forceLayout();
+        invalidate();
+    }
+
     /** Takes the tile's icon and label again if they changed. */
     void syncTile() {
         // Both pages retain views across font changes even when the tile label is identical.
-        if (kind == WIDE || kind == TRAY) {
-            float size = sp(kind == WIDE ? ShoalPanelView.WIDE_LABEL_SIZE : 10.5f);
-            if (size != labelPaint.getTextSize()) {
-                labelPaint.setTextSize(size);
-                if (kind == WIDE) labelCentre = (labelPaint.ascent() + labelPaint.descent()) / 2f;
-                labelLayout = null;
-                invalidate();
-            }
+        if ((kind == WIDE || kind == TRAY) && applyTextSize()) {
+            // the shared size is the box's to choose again
+            requestLayout();
+            invalidate();
         }
         if (tile.icon != iconSource) {
             iconSource = tile.icon;
@@ -129,6 +158,7 @@ final class ShoalEditTileView extends View {
         if (tile.label != labelSource) {
             labelSource = tile.label;
             labelLayout = null;
+            requestLayout();
             invalidate();
         }
     }
@@ -174,6 +204,15 @@ final class ShoalEditTileView extends View {
         invalidate();
     }
 
+    /** As fitName for the tray, whose rows keep the height of the common size under a name that shrank. */
+    void fitTrayName(float size, float common, int width) {
+        if (common != rowSize) {
+            rowSize = common;
+            forceLayout();
+        }
+        fitName(size, width, ShoalPanelView.WIDE_PADDING, ShoalPanelView.WIDE_ICON_TARGET);
+    }
+
     /** The circle of a tray tile: 48 dp at the top centre of its 62 dp column. */
     float circleSize() {
         return dp(ShoalPanelView.CELL);
@@ -183,12 +222,17 @@ final class ShoalEditTileView extends View {
     protected void onMeasure(int w, int h) {
         if (kind == TRAY) {
             // circle, 6 dp, two 13 sp lines
-            int width = Math.round(dp(ShoalEditParts.TRAY_ITEM_WIDTH));
-            int height = Math.round(circleSize() + dp(6f) + 2 * sp(13f));
+            int width = nameSize > 0f ? nameWidth : Math.round(dp(ShoalEditParts.TRAY_ITEM_WIDTH));
+            int height = Math.round(circleSize() + dp(6f) + 2 * trayLine(rowSize));
             setMeasuredDimension(resolveSize(width, w), resolveSize(height, h));
             return;
         }
         super.onMeasure(w, h);
+    }
+
+    /** The line height of a tray name of this size: 13 sp at the user's size, 0 for that. */
+    private float trayLine(float size) {
+        return size > 0f ? sp(13f) * size / sp(ShoalEditParts.Names.TRAY_SP) : sp(13f);
     }
 
     @Override
@@ -211,8 +255,8 @@ final class ShoalEditTileView extends View {
                 c.restoreToCount(save);
             }
             c.drawPath(shape, fill);
-            float pad = dp(ShoalPanelView.WIDE_PADDING);
-            float box = dp(ShoalPanelView.WIDE_ICON_TARGET);
+            float pad = dp(namePad);
+            float box = dp(nameTarget);
             float ic = dp(ShoalPanelView.ICON);
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
             // icon at the start of its 36 dp box (contentAlignment CenterStart), vertically centred
@@ -220,6 +264,21 @@ final class ShoalEditTileView extends View {
             drawIcon(c, iconLeft, (h - ic) / 2f, ic);
             float textStart = pad + box + dp(ShoalPanelView.WIDE_ICON_TEXT_GAP);
             float avail = Math.max(0f, w - textStart - pad);
+            if (nameSize > 0f) {
+                // large text: the pill's height holds two lines of the name, broken between words
+                int lw = Math.max(1, (int) avail);
+                if (labelLayout == null || labelWidth != lw) {
+                    labelWidth = lw;
+                    labelLayout = ShoalEditParts.Names.layout(
+                            ShoalEditParts.Names.shorten(tile.label, labelPaint, lw), labelPaint, lw, 0f,
+                            Layout.Alignment.ALIGN_NORMAL, rtl);
+                }
+                int save = c.save();
+                c.translate(rtl ? w - textStart - lw : textStart, (h - labelLayout.getHeight()) / 2f);
+                labelLayout.draw(c);
+                c.restoreToCount(save);
+                return;
+            }
             CharSequence label = TextUtils.ellipsize(tile.label, labelPaint, avail, TextUtils.TruncateAt.END);
             float base = h / 2f - labelCentre;
             float tx = rtl ? w - textStart - labelPaint.measureText(label, 0, label.length()) : textStart;
@@ -243,13 +302,18 @@ final class ShoalEditTileView extends View {
             int lw = Math.max(1, Math.round(w));
             if (labelLayout == null || labelWidth != lw) {
                 labelWidth = lw;
-                labelLayout = StaticLayout.Builder.obtain(tile.label, 0, tile.label.length(), labelPaint, lw)
-                        .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                        .setMaxLines(2)
-                        .setEllipsize(TextUtils.TruncateAt.END)
-                        .setIncludePad(false)
-                        .setLineSpacing(sp(13f) - (labelPaint.descent() - labelPaint.ascent()), 1f)
-                        .build();
+                float extra = trayLine(nameSize) - (labelPaint.descent() - labelPaint.ascent());
+                labelLayout = nameSize > 0f
+                        ? ShoalEditParts.Names.layout(
+                                ShoalEditParts.Names.shorten(tile.label, labelPaint, lw), labelPaint, lw, extra,
+                                Layout.Alignment.ALIGN_CENTER, false)
+                        : StaticLayout.Builder.obtain(tile.label, 0, tile.label.length(), labelPaint, lw)
+                                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                                .setMaxLines(2)
+                                .setEllipsize(TextUtils.TruncateAt.END)
+                                .setIncludePad(false)
+                                .setLineSpacing(extra, 1f)
+                                .build();
             }
             int save = c.save();
             c.translate(0, size + dp(6f));

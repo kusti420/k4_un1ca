@@ -6,6 +6,7 @@ Android listener delivery, persistence, geometry measurement, IPC, scheduled
 tasks, device power and startup costs are outside these numbers. Disabled
 geometry calls are synthetic probes; no callback source runs when disabled.
 """
+import limits
 from pathlib import Path
 import subprocess
 import sys
@@ -153,10 +154,10 @@ def run():
                    + catalog[catalog.index(";", start):])
         cat = Path(work) / "K4Catalog.java"
         cat.write_text(catalog)
-        subprocess.run(["javac", "-J-XX:ActiveProcessorCount=1", "--release", "11",
+        limits.run(["javac", "-J-XX:ActiveProcessorCount=1", "-sourcepath", str(UI.parent/"shared"), "-implicit:none", "--release", "11",
                         "-d", work, *paths, cat], check=True)
         for mode in ("off", "on", "lab"):
-            subprocess.run(["java", "-ea", "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC",
+            limits.run(["java", "-ea", "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC",
                             "-Xms64m", "-Xmx64m", "-Dlab=" + str(mode == "lab").lower(),
                             "-cp", work, PACKAGE + ".Probe", mode], check=True)
 

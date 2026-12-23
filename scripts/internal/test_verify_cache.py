@@ -51,7 +51,7 @@ def check(root):
     job = dict(host=str(host), device="/system/app/test.apk", mode="app", files=[], args=[])
 
     # Force two successful jobs to reach publication before either renames.
-    runner = Runner("/bin/true", str(root / "cache"), 1)
+    runner = Runner("/bin/true", str(root / "cache"))
     barrier = Barrier(2, timeout=5)
     replace = os.replace
 
@@ -70,7 +70,7 @@ def check(root):
         runner.cleanup()
 
     def key(tool):
-        runner = Runner(str(tool), str(root / "cache"), 1)
+        runner = Runner(str(tool), str(root / "cache"))
         try:
             return runner.key(job)
         finally:
@@ -97,7 +97,7 @@ def check_old_results_dropped(root):
     with zipfile.ZipFile(jar, "w") as archive:
         archive.writestr("classes.dex", b"fixture")
     job = {"device": "/system/app.jar", "mode": "app", "host": str(jar), "files": [], "args": []}
-    runner = Runner("/bin/true", str(root / "old-cache"), 1)
+    runner = Runner("/bin/true", str(root / "old-cache"))
     try:
         with patch("verify_dex.CACHE_VERSION", "1"):
             (Path(runner.cache_dir) / (runner.key(job) + ".json")).write_text('{"failures": [], "rc": 0, "seconds": 1}')
@@ -133,7 +133,7 @@ esac
             return [], []
 
     for tool, seen, blind in ((android, 2, None), (silent, 0, "reported nothing"), (broken, 0, "dex2oat failed")):
-        runner = Runner(str(tool), str(root / (tool.name + "-cache")), 1)
+        runner = Runner(str(tool), str(root / (tool.name + "-cache")))
         try:
             assert len(runner.run(job)["failures"]) == seen, tool.name
             why = runner.blind(Tree())
@@ -215,6 +215,18 @@ def check_planted(root, rom, apktool_jar):
     assert code == 1 and failed == expected, "exit %d, missed %s, unexpected %s" % (
         code, sorted(expected - failed), sorted(failed - expected))
     print("PASS %d planted faults rejected" % len(expected))
+    # every one of many errors, not most of them
+    many = {"LMany%d;" % i for i in range(400)}
+    sources = []
+    for name in sorted(many):
+        source = root / (name[1:-1] + ".smali")
+        source.write_text(".class public %s\n.super Ljava/lang/Object;\n.method public static f()V\n.locals 1\n"
+                          "const/4 v0, 0x0\nreturn-object v0\n.end method\n" % name)
+        sources.append(str(source))
+    code, failed = verify("many", sources)
+    failed = {"L%s;" % name.removeprefix("L").rstrip(";") for name in failed}
+    assert code == 1 and failed == many, "exit %d, %d of %d errors lost" % (code, len(many - failed), len(many))
+    print("PASS all of %d errors in one file reported" % len(many))
 
 
 if __name__ == "__main__":

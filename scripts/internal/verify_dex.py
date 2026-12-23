@@ -53,7 +53,7 @@ import threading
 import time
 import zipfile
 
-CACHE_VERSION = "2"  # 1: results of runs that logged nowhere, all empty
+CACHE_VERSION = "3"  # 1: results of runs that logged nowhere, all empty
 INDENT = " " * int(os.environ.get("INDENT_LEVEL", "0") or 0)
 YELLOW, RED, RESET = "\033[0;33m", "\033[0;31m", "\033[0m"
 
@@ -471,12 +471,11 @@ def parse_log(text):
 
 
 class Runner:
-    def __init__(self, dex2oat, cache_dir, threads):
+    def __init__(self, dex2oat, cache_dir):
         self.dex2oat = dex2oat
         self.host_root = os.path.dirname(os.path.dirname(os.path.realpath(dex2oat)))
         self.cache_dir = os.path.join(cache_dir, "results")
         self.work = os.path.join(cache_dir, "run.%d" % os.getpid())
-        self.threads = threads
         os.makedirs(self.cache_dir, exist_ok=True)
         os.makedirs(os.path.join(self.work, "data"), exist_ok=True)
         self.tool_fp = fingerprint(dex2oat)
@@ -533,7 +532,9 @@ class Runner:
             "--base=0x70000000",  # imageless mode wants it even when no image is written
             "--dex-file=" + job["host"], "--dex-location=" + job["device"], "--oat-file=" + out,
             "--compiler-filter=verify", "--instruction-set=arm64", "--avoid-storing-invocation",
-            "-j%d" % self.threads, "--runtime-arg", "-Xuse-stderr-logger"]
+            # One thread per dex2oat: with several, some of the errors never reach its log (2 to 8 of 400, others each
+            # run), and an error not logged is a file passed. The files run next to each other instead.
+            "-j1", "--runtime-arg", "-Xuse-stderr-logger"]
         t = time.time()
         p = subprocess.run(cmd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            errors="replace")
@@ -669,15 +670,14 @@ def main():
 
     jobs = [j for t in targets for j in t if j]
     jobs.sort(key=lambda j: -os.path.getsize(j["host"]))
-    threads = 4
-    runner = Runner(a.dex2oat, a.cache, threads)
+    runner = Runner(a.dex2oat, a.cache)
     results = {}
     try:
         blind = runner.blind(rom)
         if blind:
             err("The ART verifier check is blind: %s. No rebuilt dex file was verified" % blind)
             return 1
-        with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs // threads)) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
             futs = {ex.submit(runner.run, j): id(j) for j in jobs}
             for f in concurrent.futures.as_completed(futs):
                 results[futs[f]] = f.result()

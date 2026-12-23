@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/k4/K4Sims$Change;
+.implements Landroid/os/PowerManager$OnThermalStatusChangedListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final change(Ljava/lang/String;Ljava/lang/String;)V
-    .registers 4
+.method public final onThermalStatusChanged(I)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/k4/K4Network$Session$$ExternalSyntheticLambda7;->f$0:Lcom/android/systemui/k4/K4Network$Session;
 
-    invoke-virtual {v0, p1, p2}, Lcom/android/systemui/k4/K4Network$Session;->change(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/android/systemui/k4/K4Network$Session;->lambda$observe$2$com-android-systemui-k4-K4Network$Session(I)V
 
     return-void
 .end method

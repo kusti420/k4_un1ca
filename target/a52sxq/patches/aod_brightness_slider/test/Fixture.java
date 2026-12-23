@@ -7,12 +7,14 @@ class Intent {} class ControlValue {} class ControlResult {}
 class Controllable {enum ControllableType{NO_INTERACTION}}
 class Preference {
     String getKey(){return "sec_ext_aod_brightness";} void setEnabled(boolean enabled){}
+    String dependency; public void setDependency(String key){dependency=key;}
 }
-class PreferenceScreen {Preference findPreference(String k){return new Preference();}}
+class PreferenceScreen {final Preference row=new Preference(); Preference findPreference(String k){return row;}}
+class LockUtils {static boolean aod=true; static boolean isSupportAodService(){return aod;}}
 class BasePreferenceController {
     Context mContext; String key;
     BasePreferenceController(Context c,String k){mContext=c;key=k;}
-    void displayPreference(PreferenceScreen p){} String getPreferenceKey(){return key;} void updateState(Preference p){}
+    public void displayPreference(PreferenceScreen p){} public int getAvailabilityStatus(){return 0;} String getPreferenceKey(){return key;} void updateState(Preference p){}
 }
 interface DialogInterface {void dismiss();interface OnClickListener{void onClick(DialogInterface dialog,int i);}}
 class AlertDialog implements DialogInterface {
@@ -80,6 +82,13 @@ public class Fixture {
         choices=Arrays.stream(args[1].split(",")).mapToInt(Integer::parseInt).toArray();labels=args[2].split("\\|");legacy=args[3];
         boolean fixed=Boolean.parseBoolean(args[0]);
         var c=new AodBrightnessPreferenceController(new Context(),"sec_ext_aod_brightness");
+        for(boolean aod:new boolean[]{false,true}) {
+            LockUtils.aod=aod;
+            var screen=new PreferenceScreen();
+            c.displayPreference(screen);
+            if(c.getAvailabilityStatus()!=(aod?0:3)) throw new AssertionError("AOD service "+aod+": row availability "+c.getAvailabilityStatus());
+            if(!java.util.Objects.equals(screen.row.dependency,aod?"always_on_screen":null)) throw new AssertionError("AOD service "+aod+": dependency "+screen.row.dependency);
+        }
         String[] cases={null,"text","","-2147483648","-1","0","1","2","3","4","5","6","17","2147483647"};
         for(String saved:cases) {
             SemSystemProperties.saved=saved;

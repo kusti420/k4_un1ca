@@ -2,7 +2,9 @@
 """Fails on a neverallow violation that is ours and not on the reviewed list.
 
 usage: sepolicy_neverallow.py baseline <out dir> <stock firmware dir> <policy cil>...
-       sepolicy_neverallow.py check <secilc -vvv log> <reviewed list> <stock firmware dir> <baseline log> <baseline policy>
+       sepolicy_neverallow.py check <secilc -vvv log> <reviewed list> <stock firmware dir> <baseline log> <baseline policy> [exact]
+
+exact: an entry of the reviewed list that no longer violates fails too.
 
 Ours is an allow rule that no stock firmware CIL has, and also a stock rule that violates only because we put a type
 into an attribute. For the second kind "baseline" writes the policy without the types that no stock firmware has in
@@ -77,7 +79,7 @@ def violations(log):
     return res
 
 
-def check(log, reviewed, fw, base_log, base_policy):
+def check(log, reviewed, fw, base_log, base_policy, exact=""):
     stock = {x for _, x in stock_lines(fw, "(allow")}
     if not stock:
         sys.exit("no stock firmware CIL under %s: cannot tell our rules from stock ones" % fw)
@@ -108,13 +110,14 @@ def check(log, reviewed, fw, base_log, base_policy):
             used.add(key)
         else:
             bad.setdefault(key, never)
-    for key in sorted(listed - used):
-        print("WARNING: reviewed rule no longer violates, drop it from the list: " + key)
+    stale = sorted(listed - used)
+    for key in stale:
+        print(("STALE" if exact else "WARNING") + ": reviewed rule no longer violates, drop it from the list: " + key)
     print("neverallow: %d stock rules violate (not ours), %d reviewed exceptions, %d new" % (len(samsung), len(used), len(bad)))
     for key, never in bad.items():
         why = " (stock rule, violates because of a type we added to an attribute)" if " @" in key else ""
         print("NEW " + key + why + "\n    breaks " + never[:200])
-    return 1 if bad else 0
+    return 1 if bad or (exact and stale) else 0
 
 
 if __name__ == "__main__":

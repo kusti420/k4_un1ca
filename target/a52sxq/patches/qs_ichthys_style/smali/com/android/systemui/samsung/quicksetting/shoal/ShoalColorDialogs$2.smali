@@ -44,7 +44,7 @@
         }
     .end annotation
 
-    .line 536
+    .line 539
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -67,7 +67,7 @@
 .method static synthetic lambda$finished$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;I)V
     .registers 5
 
-    .line 613
+    .line 616
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->isAttachedToWindow()Z
 
     move-result v0
@@ -80,7 +80,7 @@
 
     if-eqz p1, :cond_15
 
-    .line 614
+    .line 617
     const-string p1, "blue_light_filter_opacity"
 
     invoke-static {p2, p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
@@ -89,7 +89,7 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setValue(I)V
 
-    .line 616
+    .line 619
     :cond_15
     return-void
 .end method
@@ -99,7 +99,7 @@
 .method public changed(I)V
     .registers 19
 
-    .line 554
+    .line 557
     move-object/from16 v1, p0
 
     move/from16 v2, p1
@@ -121,7 +121,7 @@
 
     return-void
 
-    .line 555
+    .line 558
     :cond_13
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
@@ -146,7 +146,7 @@
     :cond_21
     move v7, v5
 
-    .line 556
+    .line 559
     :goto_22
     const-string v8, "blue_light_filter_opacity"
 
@@ -170,7 +170,7 @@
     :cond_31
     move v10, v9
 
-    .line 557
+    .line 560
     :goto_32
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
@@ -184,7 +184,7 @@
 
     return-void
 
-    .line 558
+    .line 561
     :cond_3b
     const-string v11, "blue_light_filter_scheduled"
 
@@ -204,7 +204,7 @@
     :cond_48
     move v0, v6
 
-    .line 559
+    .line 562
     :goto_49
     iget-object v12, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
@@ -222,7 +222,7 @@
 
     goto/16 :goto_54a
 
-    .line 560
+    .line 563
     :cond_57
     if-nez v0, :cond_5b
 
@@ -233,11 +233,11 @@
     :cond_5b
     move v12, v5
 
-    .line 561
+    .line 564
     :goto_5c
     nop
 
-    .line 565
+    .line 568
     const-string v13, "night light adaptive restore rejected"
 
     const-string v14, "eye comfort custom handoff rejected"
@@ -257,7 +257,7 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 566
+    .line 569
     invoke-static {v0, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
@@ -274,7 +274,7 @@
 
     if-nez v0, :cond_165
 
-    .line 581
+    .line 584
     :cond_7d
     if-eqz v7, :cond_10e
 
@@ -291,7 +291,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 582
+    .line 585
     invoke-static {v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -302,7 +302,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 583
+    .line 586
     invoke-static {v0, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -317,7 +317,7 @@
 
     if-eqz v0, :cond_10e
 
-    .line 584
+    .line 587
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v6}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -328,14 +328,14 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 585
+    .line 588
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eq v0, v6, :cond_10e
 
-    .line 586
+    .line 589
     :cond_b3
     invoke-static {v4, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_b6
@@ -343,7 +343,7 @@
 
     goto :goto_10e
 
-    .line 590
+    .line 593
     :catchall_b7
     move-exception v0
 
@@ -366,14 +366,14 @@
 
     if-ne v2, v6, :cond_10d
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_ee
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -384,7 +384,7 @@
 
     if-eqz v3, :cond_ee
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -395,20 +395,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_10d
 
-    .line 595
+    .line 598
     :cond_ea
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_10d
 
-    .line 596
+    .line 599
     :cond_ee
     if-nez v2, :cond_10d
 
@@ -432,22 +432,22 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_10d
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 601
+    .line 604
     :cond_10d
     :goto_10d
     throw v0
 
-    .line 590
+    .line 593
     :cond_10e
     :goto_10e
     if-eqz v12, :cond_164
@@ -468,14 +468,14 @@
 
     if-ne v0, v6, :cond_164
 
-    .line 591
+    .line 594
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 592
+    .line 595
     if-ne v0, v6, :cond_144
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -486,7 +486,7 @@
 
     if-eqz v2, :cond_144
 
-    .line 593
+    .line 596
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -497,20 +497,20 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v0, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eqz v0, :cond_163
 
-    .line 595
+    .line 598
     :cond_140
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_163
 
-    .line 596
+    .line 599
     :cond_144
     if-nez v0, :cond_163
 
@@ -534,28 +534,28 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v0, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v0
 
     if-nez v0, :cond_163
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_163
     .catchall {:try_start_ba .. :try_end_163} :catchall_54b
 
-    .line 600
+    .line 603
     :cond_163
     :goto_163
     nop
 
-    .line 566
+    .line 569
     :cond_164
     return-void
 
-    .line 568
+    .line 571
     :cond_165
     :try_start_165
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
@@ -576,7 +576,7 @@
 
     goto/16 :goto_36a
 
-    .line 572
+    .line 575
     :cond_177
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
@@ -588,7 +588,7 @@
 
     if-nez v0, :cond_269
 
-    .line 581
+    .line 584
     if-eqz v7, :cond_212
 
     :try_start_181
@@ -604,7 +604,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 582
+    .line 585
     invoke-static {v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -615,7 +615,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 583
+    .line 586
     invoke-static {v0, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -630,7 +630,7 @@
 
     if-eqz v0, :cond_212
 
-    .line 584
+    .line 587
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v6}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -641,14 +641,14 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 585
+    .line 588
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eq v0, v6, :cond_212
 
-    .line 586
+    .line 589
     :cond_1b5
     invoke-static {v4, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_1b8
@@ -656,7 +656,7 @@
 
     goto :goto_212
 
-    .line 590
+    .line 593
     :catchall_1b9
     move-exception v0
 
@@ -679,14 +679,14 @@
 
     if-ne v2, v6, :cond_10d
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_1f1
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -697,7 +697,7 @@
 
     if-eqz v3, :cond_1f1
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -708,20 +708,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_10d
 
-    .line 595
+    .line 598
     :cond_1ec
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 596
+    .line 599
     :cond_1f1
     if-nez v2, :cond_10d
 
@@ -745,19 +745,19 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_10d
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 590
+    .line 593
     :cond_212
     :goto_212
     if-eqz v12, :cond_268
@@ -778,14 +778,14 @@
 
     if-ne v0, v6, :cond_268
 
-    .line 591
+    .line 594
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 592
+    .line 595
     if-ne v0, v6, :cond_248
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -796,7 +796,7 @@
 
     if-eqz v2, :cond_248
 
-    .line 593
+    .line 596
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -807,20 +807,20 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v0, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eqz v0, :cond_267
 
-    .line 595
+    .line 598
     :cond_244
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_267
 
-    .line 596
+    .line 599
     :cond_248
     if-nez v0, :cond_267
 
@@ -844,32 +844,32 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v0, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v0
 
     if-nez v0, :cond_267
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_267
     .catchall {:try_start_1bc .. :try_end_267} :catchall_54b
 
-    .line 600
+    .line 603
     :cond_267
     :goto_267
     nop
 
-    .line 572
+    .line 575
     :cond_268
     return-void
 
-    .line 573
+    .line 576
     :cond_269
     nop
 
-    .line 574
+    .line 577
     :try_start_26a
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
@@ -879,14 +879,14 @@
 
     if-nez v0, :cond_277
 
-    .line 575
+    .line 578
     const-string v0, "night light strength rejected"
 
     invoke-static {v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_277
     .catchall {:try_start_26a .. :try_end_277} :catchall_365
 
-    .line 581
+    .line 584
     :cond_277
     if-eqz v7, :cond_30c
 
@@ -905,7 +905,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 582
+    .line 585
     invoke-static {v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -916,7 +916,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 583
+    .line 586
     invoke-static {v0, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -931,7 +931,7 @@
 
     if-eqz v0, :cond_30c
 
-    .line 584
+    .line 587
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v6}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -942,14 +942,14 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 585
+    .line 588
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eq v0, v6, :cond_30c
 
-    .line 586
+    .line 589
     :cond_2af
     invoke-static {v4, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_2b2
@@ -957,7 +957,7 @@
 
     goto :goto_30c
 
-    .line 590
+    .line 593
     :catchall_2b3
     move-exception v0
 
@@ -980,14 +980,14 @@
 
     if-ne v2, v6, :cond_10d
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_2eb
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -998,7 +998,7 @@
 
     if-eqz v3, :cond_2eb
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1009,20 +1009,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_10d
 
-    .line 595
+    .line 598
     :cond_2e6
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 596
+    .line 599
     :cond_2eb
     if-nez v2, :cond_10d
 
@@ -1046,19 +1046,19 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_10d
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 590
+    .line 593
     :cond_30c
     :goto_30c
     if-eqz v12, :cond_362
@@ -1079,14 +1079,14 @@
 
     if-ne v0, v6, :cond_362
 
-    .line 591
+    .line 594
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 592
+    .line 595
     if-ne v0, v6, :cond_342
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -1097,7 +1097,7 @@
 
     if-eqz v2, :cond_342
 
-    .line 593
+    .line 596
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1108,20 +1108,20 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v0, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eqz v0, :cond_361
 
-    .line 595
+    .line 598
     :cond_33e
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_361
 
-    .line 596
+    .line 599
     :cond_342
     if-nez v0, :cond_361
 
@@ -1145,31 +1145,31 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v0, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v0
 
     if-nez v0, :cond_361
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_361
     .catchall {:try_start_2b6 .. :try_end_361} :catchall_54b
 
-    .line 600
+    .line 603
     :cond_361
     :goto_361
     nop
 
-    .line 602
+    .line 605
     :cond_362
     nop
 
-    .line 605
+    .line 608
     goto/16 :goto_551
 
-    .line 578
+    .line 581
     :catchall_365
     move-exception v0
 
@@ -1177,7 +1177,7 @@
 
     goto/16 :goto_45c
 
-    .line 569
+    .line 572
     :cond_36a
     :goto_36a
     :try_start_36a
@@ -1187,7 +1187,7 @@
     :try_end_36f
     .catchall {:try_start_36a .. :try_end_36f} :catchall_459
 
-    .line 581
+    .line 584
     if-eqz v7, :cond_402
 
     :try_start_371
@@ -1203,7 +1203,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 582
+    .line 585
     invoke-static {v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -1214,7 +1214,7 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 583
+    .line 586
     invoke-static {v0, v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v0
@@ -1229,7 +1229,7 @@
 
     if-eqz v0, :cond_402
 
-    .line 584
+    .line 587
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v6}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1240,14 +1240,14 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 585
+    .line 588
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eq v0, v6, :cond_402
 
-    .line 586
+    .line 589
     :cond_3a5
     invoke-static {v4, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_3a8
@@ -1255,7 +1255,7 @@
 
     goto :goto_402
 
-    .line 590
+    .line 593
     :catchall_3a9
     move-exception v0
 
@@ -1278,14 +1278,14 @@
 
     if-ne v2, v6, :cond_10d
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_3e1
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -1296,7 +1296,7 @@
 
     if-eqz v3, :cond_3e1
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1307,20 +1307,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_10d
 
-    .line 595
+    .line 598
     :cond_3dc
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 596
+    .line 599
     :cond_3e1
     if-nez v2, :cond_10d
 
@@ -1344,19 +1344,19 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_10d
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 590
+    .line 593
     :cond_402
     :goto_402
     if-eqz v12, :cond_458
@@ -1377,14 +1377,14 @@
 
     if-ne v0, v6, :cond_458
 
-    .line 591
+    .line 594
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 592
+    .line 595
     if-ne v0, v6, :cond_438
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -1395,7 +1395,7 @@
 
     if-eqz v2, :cond_438
 
-    .line 593
+    .line 596
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v0, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1406,20 +1406,20 @@
 
     iget-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v0, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v0
 
     if-eqz v0, :cond_457
 
-    .line 595
+    .line 598
     :cond_434
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_457
 
-    .line 596
+    .line 599
     :cond_438
     if-nez v0, :cond_457
 
@@ -1443,34 +1443,34 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v0, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v0
 
     if-nez v0, :cond_457
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_457
     .catchall {:try_start_3ac .. :try_end_457} :catchall_54b
 
-    .line 600
+    .line 603
     :cond_457
     :goto_457
     nop
 
-    .line 570
+    .line 573
     :cond_458
     return-void
 
-    .line 578
+    .line 581
     :catchall_459
     move-exception v0
 
     move/from16 v16, v5
 
-    .line 581
+    .line 584
     :goto_45c
     if-eqz v7, :cond_4f3
 
@@ -1492,7 +1492,7 @@
 
     iget-object v7, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 582
+    .line 585
     invoke-static {v2, v7, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v2
@@ -1503,7 +1503,7 @@
 
     iget-object v7, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 583
+    .line 586
     invoke-static {v2, v7, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smreadForEdit(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/String;)I
 
     move-result v2
@@ -1518,7 +1518,7 @@
 
     if-eqz v2, :cond_4f3
 
-    .line 584
+    .line 587
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v6}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1529,14 +1529,14 @@
 
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 585
+    .line 588
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
     if-eq v2, v6, :cond_4f3
 
-    .line 586
+    .line 589
     :cond_496
     invoke-static {v4, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_499
@@ -1544,7 +1544,7 @@
 
     goto :goto_4f3
 
-    .line 590
+    .line 593
     :catchall_49a
     move-exception v0
 
@@ -1567,14 +1567,14 @@
 
     if-ne v2, v6, :cond_10d
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_4d2
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -1585,7 +1585,7 @@
 
     if-eqz v3, :cond_4d2
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1596,20 +1596,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_10d
 
-    .line 595
+    .line 598
     :cond_4cd
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 596
+    .line 599
     :cond_4d2
     if-nez v2, :cond_10d
 
@@ -1633,19 +1633,19 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_10d
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto/16 :goto_10d
 
-    .line 590
+    .line 593
     :cond_4f3
     :goto_4f3
     if-eqz v12, :cond_549
@@ -1666,14 +1666,14 @@
 
     if-ne v2, v6, :cond_549
 
-    .line 591
+    .line 594
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v3, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v2
 
-    .line 592
+    .line 595
     if-ne v2, v6, :cond_529
 
     iget-object v3, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
@@ -1684,7 +1684,7 @@
 
     if-eqz v3, :cond_529
 
-    .line 593
+    .line 596
     iget-object v2, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
     invoke-static {v2, v11, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -1695,20 +1695,20 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$cr:Landroid/content/ContentResolver;
 
-    .line 594
+    .line 597
     invoke-static {v1, v11, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smsys(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result v1
 
     if-eqz v1, :cond_548
 
-    .line 595
+    .line 598
     :cond_525
     invoke-static {v4, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     goto :goto_548
 
-    .line 596
+    .line 599
     :cond_529
     if-nez v2, :cond_548
 
@@ -1732,42 +1732,42 @@
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 597
+    .line 600
     invoke-static {v2, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->-$$Nest$smdispatchEye(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)Z
 
     move-result v1
 
     if-nez v1, :cond_548
 
-    .line 598
+    .line 601
     invoke-static {v4, v14}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 600
+    .line 603
     :cond_548
     :goto_548
     nop
 
-    .line 602
+    .line 605
     :cond_549
     throw v0
     :try_end_54a
     .catchall {:try_start_49d .. :try_end_54a} :catchall_54b
 
-    .line 559
+    .line 562
     :cond_54a
     :goto_54a
     return-void
 
-    .line 603
+    .line 606
     :catchall_54b
     move-exception v0
 
-    .line 604
+    .line 607
     const-string v1, "night light strength"
 
     invoke-static {v4, v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 606
+    .line 609
     :goto_551
     return-void
 .end method
@@ -1775,10 +1775,10 @@
 .method public finished(I)V
     .registers 7
 
-    .line 611
+    .line 614
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->initial:I
 
-    .line 612
+    .line 615
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
@@ -1793,14 +1793,14 @@
 
     invoke-virtual {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->post(Ljava/lang/Runnable;)Z
 
-    .line 617
+    .line 620
     return-void
 .end method
 
 .method public started()V
     .registers 11
 
-    .line 541
+    .line 544
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$slider:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->value()I
@@ -1809,7 +1809,7 @@
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->initial:I
 
-    .line 543
+    .line 546
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -1836,14 +1836,14 @@
 
     if-nez v0, :cond_3c
 
-    .line 544
+    .line 547
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$preview:[Z
 
     const/4 v2, 0x1
 
     aput-boolean v2, v0, v1
 
-    .line 545
+    .line 548
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$from:Landroid/view/View;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;->val$tile:Lcom/android/systemui/plugins/qs/QSTile;
@@ -1868,7 +1868,7 @@
 
     aput-boolean v1, v0, v1
 
-    .line 547
+    .line 550
     :cond_3c
     return-void
 .end method

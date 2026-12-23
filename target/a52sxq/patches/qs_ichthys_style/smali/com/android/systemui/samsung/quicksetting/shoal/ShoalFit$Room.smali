@@ -15,13 +15,21 @@
 
 
 # instance fields
+.field circle:I
+
 .field dockGap:I
 
 .field dockShown:Z
 
+.field dockText:I
+
 .field height:I
 
 .field pages:[[I
+
+.field sideFixed:I
+
+.field sliderBelow:Z
 
 .field sliderEdge:I
 
@@ -31,15 +39,19 @@
 
 .field textFitsSmallTile:Z
 
+.field tileInset:I
+
+.field tilesTop:I
+
 
 # direct methods
 .method constructor <init>()V
     .registers 2
 
-    .line 64
+    .line 87
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 73
+    .line 106
     const/4 v0, 0x0
 
     new-array v0, v0, [[I

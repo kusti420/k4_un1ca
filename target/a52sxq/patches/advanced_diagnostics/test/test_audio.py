@@ -1,4 +1,5 @@
 """Offline K4Audio replay. No framework IPC, identifiers, audio or device operations."""
+import limits
 import hashlib
 from pathlib import Path
 import subprocess
@@ -179,9 +180,9 @@ def check(src, mutations):
         file.write_bytes(original)
         compiler = ['javac', '-J-XX:ActiveProcessorCount=1', '-J-Xmx192m', '--release', '11',
                     '-proc:none', '-d', root, '-cp', root]
-        subprocess.run([*compiler, *root.rglob('*.java')], cwd=root, check=True)
+        limits.run([*compiler, *root.rglob('*.java')], cwd=root, check=True)
         cmd = ['java', '-XX:ActiveProcessorCount=1', '-Xmx96m', '-cp', root, PKG+'.AudioTrial']
-        subprocess.run(cmd, cwd=root, check=True)
+        limits.run(cmd, cwd=root, check=True)
         if mutations:
             for name, before, after in [
                 ('stale callbacks', 'current == this && active != null', 'active != null'),
@@ -193,8 +194,8 @@ def check(src, mutations):
                 if text.count(before) != 1:
                     raise RuntimeError('mutation anchor changed for ' + name)
                 file.write_text(text.replace(before, after))
-                subprocess.run([*compiler, file], cwd=root, check=True)
-                result = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+                limits.run([*compiler, file], cwd=root, check=True)
+                result = limits.run(cmd, cwd=root, capture_output=True, text=True)
                 if not result.returncode or 'java.lang.AssertionError: check ' not in result.stderr:
                     raise RuntimeError('expected failed check for ' + name + '\n' + result.stderr)
                 print('Detected', name, result.stderr.splitlines()[0])

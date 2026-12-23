@@ -1,11 +1,13 @@
-# Set default SIM count to 1
-# A52s 5G note (2026-11-01): the A528B exists as single-SIM and /DS (hybrid tray). This only changes the vendor RIL's
-# DEFAULT when the EFS carries no slot configuration: on a /DS unit (owner's PHONE_A_SERIAL, 2 slots) the patched build still
-# reports ro.vendor.multisim.simslotcount=2 / dsds with two phones, i.e. the EFS wins and slot 2 is intact; a single-SIM
-# unit no longer shows a ghost second slot. TARGET_RIL_SIM_CONFIG_MULTISIM_TRAYCOUNT=1 (config.sh) is the number of
-# TRAYS, which is 1 on both variants.
-# Before: [mov w0, #0x2]
-# After: [mov w0, #0x1]
-# A528BXXU5FWK4: one aligned match (0x64e8); 19 other `mov w0, #0x1` already exist, so the match must be unique
-HEX_PATCH_ONCE "$WORK_DIR/vendor/bin/secril_config_svc" "40008052" "20008052" || \
-    ABORT "singlesim: secril_config_svc SIM count patch (mov w0, #0x2 -> #0x1) did not apply"
+# A528BXXU5FWK4 SimConfig runs as radio during fs. Only a successful
+# factory.prop read can identify a single-slot unit. A failed open must
+# keep Samsung's two-slot fallback until the next boot. Tray count is
+# one on both variants. Recheck both paths before accepting new firmware.
+# Single-slot A528N never gets here: sim_model selects it from
+# ro.boot.em.model. On a single-slot unit that falls back, stock
+# libsec-ril writes factory.prop from the modem's SIM count and the
+# framework asks for a reboot ("SIM count mismatch").
+(
+    service="$WORK_DIR/vendor/bin/secril_config_svc"
+    digest=$(sha256sum "$service") || exit 1
+    [[ ${digest%% *} == 2199574eaa4e0347f5b2966ada273039683b033333839d043828edc6226ad3d4 ]]
+) || ABORT "singlesim: missing or unreviewed A528B SIM configuration service"

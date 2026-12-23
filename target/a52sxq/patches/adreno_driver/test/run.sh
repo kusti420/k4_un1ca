@@ -681,7 +681,7 @@ boot; rc_early_boot
 eq "second interruption reverts" "$(prop persist.sys.gpudrv.driver)" 530
 eq "retry failed" "$(prop persist.sys.gpudrv.failed)" 849
 
-for why in "" reboot,rescueparty_warm_reboot reboot,shell reboot,userrequested-extra shutdown,userrequested; do
+for why in "" reboot,rescueparty_warm_reboot reboot,shell reboot,userrequested-extra shutdown,thermal shutdown,battery reboot,recovery-other; do
     CASE="clean restart: reject reason [$why]"
     fresh_device; boot; rc_early_boot
     setp persist.sys.gpudrv.clean_restart 849
@@ -1421,7 +1421,7 @@ MV
 chmod +x "$T/publish/mv"
 cat > "$T/publish/stat" <<'STAT'
 #!/bin/sh
-if [ "$fault" = manifest-stat ] && [ "${PWD##*/}" = .tmp.u_same ] && [ "$3" = egl/libGLESv2_adreno.so ]; then exit 1; fi
+if [ "$fault" = manifest-stat ] && [ "${PWD##*/}" = .tmp.u_same ]; then case " $* " in *" egl/libGLESv2_adreno.so "*) exit 1 ;; esac; fi
 exec /usr/bin/stat "$@"
 STAT
 cat > "$T/publish/chmod" <<'CHMOD'
@@ -2124,6 +2124,169 @@ for obstruction in file dangling removal; do
         eq "$obstruction recorded" "$(prop persist.sys.gpudrv.failed)" u_block
     fi
 done
+
+# Only the user, a new module or different driver files start a trial. Every kind of driver goes through its trial with the
+# real settle once and is then accepted; what follows says whether an event puts it on trial again. The selector does not
+# ask which kernel runs, only whether the start is root-free (last block). -v prints the table.
+MATRIX="$T/matrix"; : > "$MATRIX"
+SLOT=""
+select_kind() { # select_kind <kind>: a phone whose user just chose this driver, before the restart
+    device
+    sed -i 's/^ro\.gpudrv\.drivers=.*/ro.gpudrv.drivers=530 530_55 762 849 863/' "$T/props"
+    case "$1" in
+        added) SLOT=u_0762_0_mine; staged "$SLOT" V@0762.0 mine ;;
+        module) SLOT="$(mslot adreno_mine)"; ksu_module modules adreno_mine V@0762.0 ;;
+        *) SLOT="$1" ;;
+    esac
+    # a new module is selected by the selector itself, everything else by Settings
+    [ "$1" = module ] || { setp persist.sys.gpudrv.driver "$SLOT"; setp persist.sys.gpudrv.trial pending; }
+    setp persist.sys.boot.reason reboot,userrequested
+}
+settle_now() { # settle_now <start count>
+    setp sys.boot_completed 1; setp sys.system_server.start_count "$1"
+    GPUDRV_ROOT="$R" GPUDRV_PROPFILE="$T/props" GPUDRV_KMSG=/dev/null GPUDRV_SLEEP=0 "$SH" "$SCRIPT" settle 150
+}
+accepted() { # accepted <kind>: chosen, tried and accepted
+    select_kind "$1"; boot; rc_early_boot
+    eq "$1: on trial once" "$(prop persist.sys.gpudrv.trial)" testing
+    settle_now 1
+    eq "$1: accepted" "$(prop persist.sys.gpudrv.trial)" ok
+}
+rom_update() { # the same driver files in a new image: new inodes and times. The phone comes from recovery.
+    local f
+    while IFS= read -r f; do cp "$f" "$f.new"; mv "$f.new" "$f"; done < <(find "$R/vendor" -type f)
+    setp persist.sys.boot.reason reboot,recovery
+}
+row() { # row <kind> <event> <expected trial> <expected driver>
+    local t d
+    t="$(prop persist.sys.gpudrv.trial)"; d="$(prop sys.gpudrv.active)"
+    printf '%-8s %-34s trial %-8s driver %s\n' "$1" "$2" "$t" "$d" >> "$MATRIX"
+    eq "$1, $2: trial" "$t" "$3"
+    eq "$1, $2: driver" "$d" "$4"
+}
+# rm that cannot delete what Settings staged (9.3.240: uid system, 0700, no right to override it)
+mkdir -p "$T/keeprm"
+cat > "$T/keeprm/rm" <<'RM'
+#!/bin/sh
+case "$*" in */incoming/u_*) echo "rm: Permission denied" >&2; exit 1 ;; esac
+exec /usr/bin/rm "$@"
+RM
+chmod +x "$T/keeprm/rm"
+
+for kind in 849 530_55 added module; do
+    CASE="trial owner: $kind"
+    accepted "$kind"
+    boot; rc_early_boot; row "$kind" "restart" ok "$SLOT"
+    settle_now 1
+    rom_update; boot; rc_early_boot; row "$kind" "ROM update" ok "$SLOT"
+    # the framework restarts while apps are optimized, then the phone starts again
+    settle_now 2
+    setp persist.sys.boot.reason none; boot; rc_early_boot
+    row "$kind" "soft reboot in ROM update, accepted" ok "$SLOT"
+    # a crash long after the trial is no trial
+    setp persist.sys.boot.reason none; boot; rc_early_boot; row "$kind" "crash, accepted" ok "$SLOT"
+
+    accepted "$kind"
+    # the staged copy cannot be deleted: it is there again on every boot
+    [ "$kind" != added ] || staged "$SLOT" V@0762.0 mine
+    for n in 1 2; do PATH="$T/keeprm:$PATH" boot; rc_early_boot; done
+    row "$kind" "restarts, staged copy undeletable" ok "$SLOT"
+    [ "$kind" != added ] || { [ -d "$R/data/gpudrv/incoming/$SLOT" ] && ok || bad "the staged copy was deleted, nothing tested"; }
+
+    # a driver that really breaks the phone still falls back
+    select_kind "$kind"; boot; rc_early_boot
+    setp persist.sys.boot.reason none; boot; rc_early_boot; row "$kind" "crash on trial" failed 530
+    eq "$kind: recorded" "$(prop persist.sys.gpudrv.failed)" "$SLOT"
+    select_kind "$kind"; boot; rc_early_boot; settle_now 2
+    eq "$kind: framework crash is not accepted" "$(prop persist.sys.gpudrv.trial)" testing
+    setp persist.sys.boot.reason reboot,rescueparty_warm_reboot; boot; rc_early_boot
+    row "$kind" "framework crash on trial" failed 530
+
+    # an orderly end during the trial, once
+    for why in reboot,userrequested shutdown,userrequested reboot,recovery reboot,recovery-update; do
+        select_kind "$kind"; boot; rc_early_boot
+        [ "$(prop sys.gpudrv.can_retry)" = 1 ] && setp persist.sys.gpudrv.clean_restart "$(prop sys.gpudrv.active)"
+        case "$why" in *recovery*) rom_update ;; esac
+        setp persist.sys.boot.reason "$why"; boot; rc_early_boot
+        row "$kind" "$why on trial" testing "$SLOT"
+        eq "$kind: once" "$(prop sys.gpudrv.can_retry)" ""
+        setp persist.sys.boot.reason none; boot; rc_early_boot
+        row "$kind" "then a crash" failed 530
+    done
+
+    # the root-free image runs stock and leaves the stored state alone, the next rooted start goes on with it
+    accepted "$kind"
+    grep '^persist\.sys\.gpudrv' "$T/props" > "$T/before"
+    setp ro.boot.a52sxq.rootfree 1
+    GPUDRV_ROOT="$R" GPUDRV_PROPFILE="$T/props" GPUDRV_FAKEMOUNT="$T/mounts" GPUDRV_NOLABEL=1 GPUDRV_KMSG=/dev/null \
+        "$SH" "$SCRIPT" boot V@0530.0 && ok || bad "root-free start failed"
+    grep '^persist\.sys\.gpudrv' "$T/props" | cmp -s - "$T/before" && ok || bad "$kind: root-free start changed the state"
+    setp ro.boot.a52sxq.rootfree 0; boot; rc_early_boot; row "$kind" "root-free start, then rooted" ok "$SLOT"
+done
+
+CASE="trial owner: an update from a build that could not delete the staged copy"
+for leftover in same different damaged; do
+    accepted added
+    staged "$SLOT" V@0762.0 mine
+    [ "$leftover" != different ] || printf 'other build\n' >> "$R/data/gpudrv/incoming/$SLOT/lib64/libgsl.so"
+    [ "$leftover" != damaged ] || rm "$R/data/gpudrv/store/$SLOT/egl/libEGL_adreno.so"
+    rom_update; boot; rc_early_boot
+    case "$leftover" in same) want=ok ;; *) want=testing ;; esac
+    row added "staged copy left over: $leftover" "$want" "$SLOT"
+    [ ! -e "$R/data/gpudrv/incoming/$SLOT" ] && ok || bad "$leftover: staged copy still there"
+done
+
+CASE="trial owner: the selected module with other file times"
+for change in same different damaged; do
+    accepted module
+    find "$R/data/adb/modules/adreno_mine/vendor" -type f -exec touch -d '2026-02-02' {} +
+    [ "$change" != different ] || printf 'other build\n' >> "$R/data/adb/modules/adreno_mine/vendor/lib64/libgsl.so"
+    [ "$change" != damaged ] || rm "$R/data/gpudrv/store/$SLOT/egl/libEGL_adreno.so"
+    boot; rc_early_boot
+    case "$change" in same) want=ok ;; *) want=testing ;; esac
+    row module "restored with other times: $change" "$want" "$SLOT"
+    [ "$change" != same ] || {
+        boot; rc_early_boot
+        hasnt "the new times are recorded" "other times" "$R/data/gpudrv/boot.log"
+        eq "still accepted" "$(prop persist.sys.gpudrv.trial)" ok
+        [ ! -e "$R/data/gpudrv/store/$SLOT/info.new" ] && ok || bad "info.new left"
+    }
+done
+$VERBOSE && cat "$MATRIX"
+
+# As init runs it: root, group system, with the capabilities of sepolicy.cil and no others, on files Settings staged with
+# umask 077 as uid system. Needs a subuid range (unshare --map-auto).
+CASE="staged by uid system, no right to override file permissions"
+caps="$(sed -n 's/^(allow gpudrv self (capability (\(.*\))))$/\1/p' "$HERE/../sepolicy.cil")"
+case " $caps " in *" dac_"*) bad "gpudrv may override file permissions: $caps" ;; *) ok ;; esac
+as_init() { # as_init <command>: in a user namespace where this user is root
+    unshare --map-auto --map-root-user bash -c "$1" as_init "$R" "$T" "$SH" "$SCRIPT" "$caps"
+}
+device
+staged u_sys V@0744.0 "by system"
+mkdir -p "$R/data/gpudrv/incoming/.tmp_u_half/lib64"; : > "$R/data/gpudrv/incoming/.tmp_u_half/lib64/x"
+staged u_kept V@0744.0 waiting
+echo blocked > "$R/data/gpudrv/store/.repair.u_kept"; ln -s /etc/hostname "$R/data/gpudrv/incoming/link"
+if as_init true 2> /dev/null; then
+    as_init '
+        in="$1/data/gpudrv/incoming"
+        find "$in" -type d -exec chmod 700 {} +; find "$in" -type f -exec chmod 600 {} +
+        chown -hR 1000:1000 "$in"; chmod 770 "$in"
+        set -- "$@" ""; for c in $5; do set -- "$1" "$2" "$3" "$4" "$5" "$6,+$c"; done
+        GPUDRV_ROOT="$1" GPUDRV_PROPFILE="$2/props" GPUDRV_FAKEMOUNT="$2/mounts" GPUDRV_NOLABEL=1 GPUDRV_KMSG=/dev/null \
+            setpriv --regid 1000 --clear-groups --inh-caps=-all --bounding-set="-all$6" "$3" "$4" boot V@0530.0
+        stat -c "%u:%g %a %n" "$in"/* "$in"/u_*/lib64 > "$2/owners" 2> /dev/null
+        chown -hR 0:0 "$1"' > "$T/out" 2>&1
+    has "imported" "u_sys: added V@0744.0" "$R/data/gpudrv/boot.log"
+    [ -f "$R/data/gpudrv/store/u_sys/info" ] && ok || bad "not in the store"
+    [ ! -e "$R/data/gpudrv/incoming/u_sys" ] && ok || bad "the staged copy was not deleted"
+    [ ! -e "$R/data/gpudrv/incoming/.tmp_u_half" ] && ok || bad "an unfinished copy was not deleted"
+    # what stays for a later boot is still open to Settings (group system)
+    has "kept for Settings" "0:1000 770 $R/data/gpudrv/incoming/u_kept/lib64" "$T/owners"
+    has "links are left alone" "1000:1000 777 $R/data/gpudrv/incoming/link" "$T/owners"
+else
+    bad "no user namespace with a subuid range, the import without file permission overrides was not tested"
+fi
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final get()I
+.method public final run()V
     .registers 2
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda26;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$new$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()I
+    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$new$2$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()V
 
-    move-result v0
-
-    return v0
+    return-void
 .end method

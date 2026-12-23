@@ -15,6 +15,12 @@ ota = (here.parent / "src/com/android/systemupdater/Ota.java").read_text()
 power = (here.parent / "src/com/android/systemupdater/InstallPower.java").read_text()
 power = power[power.index("public final class"):].replace("public final class", "static final class")
 methods = ota[ota.index("    private static String script()"):ota.rindex("}")]
+# DownloadService's own answer to "may the download change?"
+service = (here.parent / "src/com/android/systemupdater/DownloadService.java").read_text()
+pending = service[service.index("    private boolean recoveryPending()"):]
+pending = pending[:pending.index("\n    }\n") + 7]
+pending = pending.replace("private boolean", "static boolean").replace("Ota.prefs(this)", "prefs(new Context())")
+pending = pending.replace("Ota.", "")
 kernel = here.parents[4] / "unica/mods/settings/src/com/samsung/android/settings/extended/kernel/KernelModel.java"
 
 fixture = r'''
@@ -41,6 +47,7 @@ class QueueTest {
             }
         }
     }
+    static class Build { static String DISPLAY = System.getProperty("build","old-build"); }
     static class UserHandle { static String getUserHandleForUid(int uid){return "owner";} }
     static class AndroidProcess { static String myUserHandle(){return mode.startsWith("secondary") ? "profile" : "owner";} }
     static class Context {
@@ -67,11 +74,21 @@ class QueueTest {
     static void publish(Path path, Path staged) throws IOException {
         Files.createLink(path, staged);
         if (mode.startsWith("power-") && !Files.exists(Path.of("published"))) Files.createFile(Path.of("published"));
+        if (mode.equals("die-link" + ++links)) Runtime.getRuntime().halt(71);
+    }
+    static int links;
+    static void unpublish(Path path) throws IOException {
+        Files.delete(path);
+        // Stop at a named removal, whatever order the source removes in.
+        boolean command = path.getFileName().toString().equals("command");
+        if (mode.equals("die-retract") || mode.equals("die-cleanup") && command
+                || mode.equals("die-retracted") && !Files.exists(ORS.toPath())
+                        && !Files.exists(ORS.toPath().resolveSibling("command"))) Runtime.getRuntime().halt(71);
     }
     static class PowerManager {
         void reboot(String target) {
             if (!target.equals("recovery")) throw new AssertionError(target);
-            if (mode.startsWith("refuse")) throw new SecurityException("mock refused reboot");
+            if (mode.startsWith("refuse") || mode.startsWith("die-retract")) throw new SecurityException("mock refused reboot");
             Runtime.getRuntime().halt(72); // an accepted reboot does not return through finally
         }
     }
@@ -88,8 +105,13 @@ class QueueTest {
         SharedPreferences putString(String k,String v){data.setProperty(k,v);return this;}
         SharedPreferences putInt(String k,int v){return putString(k,Integer.toString(v));}
         SharedPreferences remove(String k){data.remove(k);return this;}
+        SharedPreferences putLong(String k,long v){return putString(k,Long.toString(v));}
+        long getLong(String k,long def){return Long.parseLong(getString(k,Long.toString(def)));}
         int failedWrites;
         boolean commit(){
+            if (mode.equals("die-stage") && data.containsKey("installing")) Runtime.getRuntime().halt(71);
+            if (mode.equals("queued-failure") && "queued".equals(data.getProperty("install_state"))
+                    && failedWrites++ == 0) return false;
             // Framework commits change memory first. On disk failure, the previous
             // file survives but the changed map can leak to disk on a later write.
             if (mode.equals("prepare-failure") && data.containsKey("installing") && failedWrites++ == 0)
@@ -105,7 +127,7 @@ class QueueTest {
                 catch(IOException e){throw new UncheckedIOException(e);}
             }
             if (mode.equals("die-before-publish")) Runtime.getRuntime().halt(71);
-            if (mode.equals("interleave") && data.containsKey("installing")) {
+            if (mode.equals("interleave") && data.containsKey("installing") && !Files.exists(Path.of("ready"))) {
                 try { Files.createFile(Path.of("ready")); while(!Files.exists(Path.of("continue"))) Thread.sleep(5); }
                 catch(Exception e){throw new AssertionError(e);}
             }
@@ -123,7 +145,9 @@ class QueueTest {
     static class Failure extends IOException { Failure(String detail, Reason reason) { super(detail); } }
     public static void main(String[] args) throws Exception {
         mode=args[0];
-        if(mode.equals("cleanup") || mode.equals("secondary") || mode.equals("missing")) cleanup(new Context());
+        if(mode.equals("pending")) { System.out.println("pending=" + recoveryPending()); return; }
+        if(mode.equals("cleanup") || mode.equals("secondary") || mode.equals("missing")
+                || mode.equals("die-cleanup")) System.out.println("announce=" + cleanup(new Context()));
         else if(mode.equals("kernel")) {
             if (!KernelModel.writeOrs(ORS,"print kernel-test\n")) System.exit(2);
         } else if(mode.equals("legacy")){
@@ -146,8 +170,8 @@ with tempfile.TemporaryDirectory() as d:
     methods = methods.replace("android.os.Process.myUid()", "Ownership.myUid()")
     methods = methods.replace("android.system.Os.", "Ownership.").replace("android.system.ErrnoException", "Ownership.ErrnoException")
     assert methods.count("Files.createLink(") == 1
-    methods = methods.replace("Files.createLink(", "publish(")
-    source.write_text(fixture.replace("/*POWER*/", power) + methods.replace("android.os.Process.", "AndroidProcess.") + "}\n"
+    methods = methods.replace("Files.createLink(", "publish(").replace("Files.delete(", "unpublish(")
+    source.write_text(fixture.replace("/*POWER*/", power) + methods.replace("android.os.Process.", "AndroidProcess.") + pending + "}\n"
                       + (here / "Ownership.java").read_text())
     log = root / "Log.java"
     log.write_text("package android.util; public class Log { public static void w(String a,String b,Throwable c){} }")
@@ -160,14 +184,125 @@ with tempfile.TemporaryDirectory() as d:
         (case/"data/update.zip").write_bytes(b"fixture")
         return case, case/"cache/openrecoveryscript"
 
-    def cmd(mode, boot=1, running="9.3.193"):
-        return ["java",f"-Dboot={boot}",f"-Drunning={running}","-cp",root,
+    def cmd(mode, boot=1, running="9.3.193", build="old-build"):
+        return ["java",f"-Dboot={boot}",f"-Drunning={running}",f"-Dbuild={build}","-cp",root,
                 "com.samsung.android.settings.extended.kernel.QueueTest",mode]
 
     def run(case, mode, rc=0, **kwargs):
         p = subprocess.run(cmd(mode, **kwargs),cwd=case,capture_output=True,timeout=10)
         assert p.returncode == rc,(mode,p.returncode,p.stdout,p.stderr)
         return p.stdout.decode()
+
+    # One row per point where the process, the power or the phone can stop.
+    def row(name, mode, code=71, boot=1):
+        case, queue = test("stop-" + name)
+        (case/"preferences").write_text("result=ok:9.3.190\n")
+        run(case, mode, code, boot=boot)
+        return case, queue
+
+    def saved(case):
+        return (case/"preferences").read_text()
+
+    def reboot(case, android=True, **how):
+        # Android's cleanup after a boot removes the script and our private names but keeps "command".
+        if android:
+            for name in ("openrecoveryscript", "k4-update-script", "k4-update-command"):
+                (case/"cache"/name).unlink(missing_ok=True)
+        how.setdefault("boot", 2)
+        return run(case, "cleanup", **how)
+
+    def silent(case):
+        output = reboot(case)
+        state = saved(case)
+        assert "announce=false" in output and "fail" not in state, (case.name, output, state)
+        assert "install" not in state, (case.name, state)
+        assert not (case/"cache/command").exists() and not (case/"cache/openrecoveryscript").exists()
+
+    def check_stage():
+        case, queue = row("after-stage", "die-stage")
+        assert not queue.exists() and "installing" not in saved(case)
+        assert "pending=false" in run(case, "pending")
+        silent(case)
+
+    def check_commit():
+        case, queue = row("after-commit", "die-before-publish")
+        assert not queue.exists() and not (case/"cache/command").exists()
+        assert "pending=false" in run(case, "pending"), "a job never published blocks the next download"
+        silent(case)
+        case, queue = row("after-commit-retry", "die-before-publish")
+        run(case, "install", 72)
+        assert "install_state=queued" in saved(case) and (case/"cache/command").exists()
+
+    def check_first_link():
+        case, queue = row("after-first-link", "die-link1")
+        assert queue.exists() and not (case/"cache/command").exists()
+        assert "pending=true" in run(case, "pending"), "a published script lost its download"
+        silent(case)
+        case, queue = row("first-link-retry", "die-link1")
+        run(case, "install", 72)
+        assert (case/"cache/command").exists() and "install_state=queued" in saved(case)
+        case, queue = row("first-link-twrp-installed", "die-link1")
+        queue.unlink()   # the user opened TWRP by hand and it installed
+        assert "announce=true" in reboot(case, running="9.3.195", build="new-build")
+
+    def check_second_link():
+        case, queue = row("after-second-link", "die-link2")
+        assert queue.exists() and (case/"cache/command").exists()
+        silent(case)
+        for code, why in ((20, "ota_result_battery"), (999, None)):
+            case, queue = row(f"second-link-recovery-failed-{code}", "die-link2")
+            queue.unlink(); (case/"cache/command").unlink()
+            (case/"cache/last_install").write_text(f"{case/'data/update.zip'}\n0\nerror: {code}\n")
+            assert "announce=true" in reboot(case), "the recovery's own report of a failure was dropped"
+            assert "result=fail" in saved(case) and (why is None) == ("result_why" not in saved(case))
+
+    def check_queued():
+        case, queue = row("after-reboot-accepted", "install", 72)
+        assert "installing" in saved(case) and "pending=true" in run(case, "pending")
+        (case/"cache/command").unlink()   # the recovery ran and left
+        assert "announce=true" in reboot(case) and "result=fail" in saved(case)
+
+    def check_retract():
+        case, queue = row("while-retracting", "die-retract")
+        assert queue.exists() != (case/"cache/command").exists(), "not stopped between the two removals"
+        silent(case)
+        case, queue = row("retracted-receipt-left", "die-retracted")
+        assert not queue.exists() and not (case/"cache/command").exists() and "installing" in saved(case)
+        silent(case)
+        case, queue = row("retracting-retry", "die-retract")
+        run(case, "install", 72)
+        assert queue.exists() and (case/"cache/command").exists()
+
+    def check_cleanup():
+        case, queue = row("queued-for-cleanup", "install", 72)
+        run(case, "die-cleanup", 71, boot=2)
+        assert not (case/"cache/command").exists() and "installing" in saved(case)
+        output = run(case, "cleanup", boot=3)
+        assert "announce=false" in output and "fail" not in saved(case), (output, saved(case))
+
+    def check_queued_write():
+        case, queue = row("queued-write-failed", "queued-failure", 1)
+        assert not queue.exists() and not (case/"cache/command").exists() and "installing" not in saved(case)
+
+    def check_old_receipt():
+        # 242 wrote the receipt with no state: it keeps meaning "queued".
+        case, queue = test("stop-old-receipt")
+        (case/"preferences").write_text("installing=9.3.195\ninstall_boot=1\ninstall_build=old-build\n"
+                                        "install_sha=old\ninstall_log=0\n")
+        assert "pending=true" in run(case, "pending")
+        assert "announce=true" in reboot(case) and "result=fail" in saved(case)
+
+    rows = (check_stage, check_commit, check_first_link, check_second_link, check_queued, check_retract,
+            check_cleanup, check_queued_write, check_old_receipt)
+    wrong = []
+    for check in rows:
+        try:
+            check()
+            print("PASS stop", check.__name__[6:])
+        except AssertionError as error:
+            wrong.append(check.__name__[6:])
+            print("FAIL stop", check.__name__[6:], str(error)[:200])
+    assert not wrong, wrong
 
     case, queue = test("unknown-delivery")
     run(case,"install",72,boot=0)
@@ -178,6 +313,7 @@ with tempfile.TemporaryDirectory() as d:
         assert queue.exists() and state.read_bytes() == original, "unknown delivery cancelled queue"
         run(case,"install",1,boot=boot)
         assert queue.exists() and state.read_bytes() == original, "unknown retry changed queue"
+    (case/"cache/command").unlink()   # the recovery ran and left
     run(case,"cleanup",boot=1)
     assert not queue.exists() and "fail" in state.read_text()
 
@@ -192,6 +328,7 @@ with tempfile.TemporaryDirectory() as d:
         run(case,"cleanup",boot=boot)
         assert queue.samefile(case/"cache/k4-update-script") and "result=" not in state.read_text()
     assert "install_boot=2" in state.read_text()
+    (case/"cache/command").unlink()
     run(case,"cleanup",boot=3)
     assert not queue.exists() and "fail" in state.read_text()
 
@@ -228,7 +365,8 @@ with tempfile.TemporaryDirectory() as d:
 
     case, queue = test("abandoned")
     run(case,"install",72); run(case,"cleanup",boot=2)
-    assert not queue.exists() and "fail" in (case/"preferences").read_text()
+    # No recovery ran it ("command" is still there), so there is no failure to report.
+    assert not queue.exists() and "result=" not in (case/"preferences").read_text()
     run(case,"refuse",1)
     assert not queue.exists() and not (case/"cache/k4-update-script").exists()
     print("PASS abandoned owned queue, failed reboot and retry")
@@ -322,6 +460,7 @@ with tempfile.TemporaryDirectory() as d:
 
     case, queue = test("manual")
     run(case, "install", 72)
+    (case/"cache/command").unlink()
     run(case, "cleanup", boot=2)
     run(case, "cleanup", boot=3, running="9.3.194")
     assert "fail" in (case/"preferences").read_text()
@@ -341,6 +480,7 @@ with tempfile.TemporaryDirectory() as d:
         if install:
             run(case,"install",72)
             queue.unlink()
+            (case/"cache/command").unlink()
         run(case,mode,boot=2,running=running)
         state = (case/"preferences").read_text()
         assert (case/"data/update.zip").exists() != obsolete and part.exists() != obsolete
@@ -446,3 +586,70 @@ with tempfile.TemporaryDirectory() as d:
             failures.append((mode, error.args))
     print("Power handoff: 9 cases, failures", failures)
     assert not failures
+
+    # After the reboot: every way a queued install can end, and what is recorded and announced for it.
+    zip_log = lambda code, package=None: lambda case: (case/"cache/last_install").write_text(
+        f"{package or case/'data/update.zip'}\n0\ntime_total: 3\nerror: {code}\n")
+    def outcome(name, log=None, finished=True, running="9.3.193", build="old-build", before=None):
+        case, queue = test("outcome-" + name)
+        if before: before(case)
+        run(case, "install", 72)
+        if finished: (case/"cache/command").unlink()   # what a recovery does when it leaves
+        if log: log(case)
+        said = run(case, "cleanup", boot=2, running=running, build=build)
+        saved = dict(line.split("=", 1) for line in (case/"preferences").read_text().replace("\\:", ":").splitlines()
+                     if "=" in line)
+        return case, "announce=true" in said, saved.get("result"), saved.get("result_why")
+
+    def unreadable(case):
+        zip_log(20)(case)
+        (case/"cache/last_install").chmod(0)
+    cut = lambda text: lambda case: (case/"cache/last_install").write_text(f"{case/'data/update.zip'}" + text)
+    def old_log(case):
+        zip_log(20)(case)
+        os.utime(case/"cache/last_install", (1, 1))
+    failed, silent = "fail:9.3.195", (False, None, None)
+    table = [
+        ("no-word-from-recovery", {}, (True, failed, None)),
+        ("battery", dict(log=zip_log(20)), (True, failed, "ota_result_battery")),
+        ("damaged", dict(log=zip_log(21)), (True, failed, "ota_result_file")),
+        ("installer", dict(log=zip_log(25)), (True, failed, "ota_result_installer")),
+        ("unknown-code", dict(log=zip_log(999)), (True, failed, None)),
+        ("log-unreadable", dict(log=unreadable), (True, failed, None)),
+        ("log-cut-after-path", dict(log=cut("\\n")), (True, failed, None)),
+        ("log-cut-in-code", dict(log=cut("\\n0\\nerror: 2")), (True, failed, None)),
+        ("log-empty", dict(log=lambda case: (case/"cache/last_install").write_text("")), (True, failed, None)),
+        ("log-is-a-directory", dict(log=lambda case: (case/"cache/last_install").mkdir()), (True, failed, None)),
+        ("log-of-earlier-attempt", dict(before=old_log), (True, failed, None)),
+        ("log-of-other-package", dict(log=zip_log(20, "/sdcard/other.zip")), (True, failed, None)),
+        ("recovery-never-finished", dict(finished=False), silent),
+        ("flashed-another-build", dict(build="other-build"), silent),
+        ("success", dict(running="9.3.195", build="new-build"), (True, "ok:9.3.195", None)),
+    ]
+    import os
+    wrong = []
+    for name, how, want in table:
+        got = outcome(name, **how)[1:]
+        if got != want: wrong.append((name, got, want))
+    assert not wrong, wrong
+    case = outcome("once")[0]
+    assert "announce=false" in run(case, "cleanup", boot=3), "announced a second time"
+    assert "result=fail" in (case/"preferences").read_text(), "failure forgotten without cause"
+    run(case, "cleanup", boot=4, build="other-build")
+    assert "result=fail" not in (case/"preferences").read_text(), "failure kept after another build was flashed"
+    case = outcome("next-attempt")[0]
+    run(case, "install", 72, boot=3)
+    run(case, "cleanup", boot=4)   # this time no recovery finishes the job
+    assert "result=fail" not in (case/"preferences").read_text(), "old failure kept after a new attempt"
+    assert "announce=false" in run(test("outcome-wiped")[0], "cleanup", boot=2)
+    # Queued by the 9.3.241 updater (version and boot count only), finished under this one.
+    for command_left in (False, True):
+        case, queue = test(f"outcome-from-241-{command_left}")
+        (case/"preferences").write_text("installing=9.3.195\ninstall_boot=1\n")
+        if command_left: (case/"cache/command").write_text(f"--update_package={case/'data/update.zip'}\n")
+        assert "announce=true" in run(case, "cleanup", boot=2, running="9.3.195", build="new-build")
+        state = (case/"preferences").read_text()
+        assert "result=ok" in state and "installing" not in state and "result_why" not in state, state
+        assert "announce=false" in run(case, "cleanup", boot=3, running="9.3.195", build="new-build")
+    print("PASS outcomes after the reboot:", len(table), "ways, announced once, cleared by another build or attempt")
+

@@ -1340,6 +1340,7 @@ public class DownloadTimeoutTest {
     }
     static class Notification {
         String title, text;
+        static class BigTextStyle { BigTextStyle bigText(String s) {return this;} }
         static class Builder {
             final Notification value = new Notification();
             Builder(Context c, String channel) {}
@@ -1351,11 +1352,12 @@ public class DownloadTimeoutTest {
             Builder setOngoing(boolean b) {return this;}
             Builder setOnlyAlertOnce(boolean b) {return this;}
             Builder setAutoCancel(boolean b) {return this;}
+            Builder setStyle(BigTextStyle s) {return this;}
             Notification build() {return value;}
         }
     }
     static class NotificationManager {
-        static final int IMPORTANCE_NONE = 0, IMPORTANCE_LOW = 2;
+        static final int IMPORTANCE_NONE = 0, IMPORTANCE_LOW = 2, IMPORTANCE_DEFAULT = 3;
         static boolean failed;
         static Notification failure;
         static int denied, cancels, posts, progressPosts;
@@ -1372,7 +1374,7 @@ public class DownloadTimeoutTest {
             if (test.equals("deny-cancel")) throw new SecurityException();
             available = false;
         }
-        NotificationChannel getNotificationChannel(String s) {return channel;}
+        NotificationChannel getNotificationChannel(String s) {return channel != null && channel.id.equals(s) ? channel : null;}
         void createNotificationChannel(NotificationChannel c) {
             attempts++;
             if (rejectWrite) throw new SecurityException("channel write denied");
@@ -1410,7 +1412,7 @@ public class DownloadTimeoutTest {
         boolean missing;
         int getIdentifier(String name, String type, String pkg) {
             if ("string".equals(type) && "com.android.systemupdater".equals(pkg)) {
-                require(name.matches("(ota_alert|ota_fail|ota_pause)_.*") || name.equals("STR_DM_CONNECT_FAIL"), "wrong alert key");
+                require(name.matches("(ota_alert|ota_fail|ota_pause|ota_result)_.*") || name.equals("ota_last_update_failed") || name.equals("STR_DM_CONNECT_FAIL"), "wrong alert key");
                 names.add(name);
                 return names.size();
             }
@@ -1562,6 +1564,7 @@ public class DownloadTimeoutTest {
         }
         SharedPreferences putString(String k,String v) {checkPublication(k);values.put(k,v);return this;}
         SharedPreferences putLong(String k,long v) {values.put(k,Long.toString(v));return this;}
+        long getLong(String k,long d) {return Long.parseLong(values.getOrDefault(k,Long.toString(d)).toString());}
         SharedPreferences putInt(String k,int v) {return this;}
         SharedPreferences remove(String k) {checkPublication(k);values.remove(k);return this;}
         boolean commit() {return true;}

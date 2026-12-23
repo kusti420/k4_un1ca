@@ -54,7 +54,7 @@ Este proceso puede tardar varios minutos."</string>
     <string name="ota_fail_damaged">El archivo descargado está dañado. Intente descargarlo de nuevo.</string>
     <string name="ota_fail_replaced">La actualización del servidor ha cambiado. Intente descargarla de nuevo.</string>
     <string name="ota_fail_metered">No se pudo descargar con esta red. Conéctese a una red Wi-Fi o inténtelo de nuevo para usar datos móviles.</string>
-    <string name="ota_fail_queued">Ya hay otra tarea de actualización en espera en este teléfono. Inténtelo de nuevo cuando termine.</string>
+    <string name="ota_fail_queued">Ya hay otra tarea de recovery en espera. Reinicie en modo recovery para que se ejecute y vuelva a intentarlo. Si no la inició usted, haga antes una copia de seguridad, porque podría borrar sus datos.</string>
     <string name="ota_fail_other">Se ha producido un error. Inténtelo de nuevo más tarde.</string>
     <string name="ota_pause_time_limit">El sistema puso en pausa la descarga porque alcanzó su límite de tiempo. Ya puede reanudarla.</string>
 </resources>

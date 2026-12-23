@@ -430,6 +430,17 @@
 +
 +    if-eqz p2, :cond_4
 +
++    sget-object v1, Lcom/samsung/android/core/compat/HideDeveloperStatusUtils;->settingsToHide:Ljava/util/Set;
++
++    invoke-interface {v1, p2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_2
++
++    return v0
++
++    :cond_2
 +    invoke-static {}, Lcom/samsung/android/core/compat/HideDeveloperStatusUtils;->isBootCompleted()Z
 +
 +    move-result v1
@@ -452,17 +463,6 @@
 +    return v0
 +
 +    :cond_1
-+    sget-object v1, Lcom/samsung/android/core/compat/HideDeveloperStatusUtils;->settingsToHide:Ljava/util/Set;
-+
-+    invoke-interface {v1, p2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-+
-+    move-result p2
-+
-+    if-nez p2, :cond_2
-+
-+    return v0
-+
-+    :cond_2
 +    invoke-static {p0}, Lcom/samsung/android/core/compat/HideDeveloperStatusUtils;->getApps(Landroid/content/ContentResolver;)Ljava/util/Set;
 +
 +    move-result-object p0

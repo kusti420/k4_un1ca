@@ -53,6 +53,7 @@ JAVA
 sed -n '/^    interface Done {/,/^    void insert(/{ /^    void insert(/!p; }
         /^    void addListener(/,/^    }$/p
         /^    private void publish(/,/^    }$/p
+        /^    private boolean unlocked(Owner user)/,/^    }$/p
         /^    private List<ShoalNotes.Note> read(Owner user)/,/^    }$/p' "$src/ShoalNotesStore.java"
 # On the pre-submission API replay the old store path so baseline runs reach the tap assertions.
 if ! grep -q '^    void submit(' "$src/ShoalNotesStore.java"; then
@@ -106,6 +107,7 @@ cat <<'JAVA'
     boolean refused;
     Editor store = new Editor();
     Done callback;
+    void persist(Object drafts) {} // keeping the draft: notes-draft.py
     Runnable undoTimeout;
     long pendingAt;
     ShoalNotes.Note pending;

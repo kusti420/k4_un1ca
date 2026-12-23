@@ -194,7 +194,12 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         // One UI's own name for auto brightness (IchthysOS ichthys_accessibility_auto_brightness_on/off are not here)
         autoLabel = string(context, "sec_brightness_auto_brightness_title", ShoalBrightnessLabels.text("Adaptive brightness"));
         setContentDescription(label);
-        if (changed) applyNight();
+        if (changed) {
+            lastLabelPercent = -1;
+            updateState();
+            updatePills();
+            applyNight();
+        }
     }
 
     private static CharSequence string(Context c, String name, String fallback) {
@@ -614,7 +619,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         auto.setContentDescription(autoLabel + ", " + (autoMode ? ShoalBrightnessLabels.text("On") : ShoalBrightnessLabels.text("Off")));
         auto.setSelected(autoMode);
         floorPill.active = floorEnabled;
-        floorPill.text = floorEnabled ? ShoalBrightnessMath.percent(floorLevel) + "%" : null;
+        floorPill.text = floorEnabled ? ShoalBrightnessMath.percentText(ShoalBrightnessMath.percent(floorLevel)) : null;
         boolean floorUsable = enabled && autoMode;
         floorPill.enabledLook = floorUsable;
         floorPill.setEnabled(floorUsable);
@@ -740,7 +745,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         boolean rtl = rtl();
         int percent = ShoalBrightnessMath.percent(level);
         if (percent != lastLabelPercent) {
-            labelPercentText = percent + "%";
+            labelPercentText = ShoalBrightnessMath.percentText(percent);
             lastLabelPercent = percent;
         }
         String pct = labelPercentText;
@@ -756,7 +761,8 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         float x = dp(ROW_PAD);
         int save = canvas.save();
         try {
-            canvas.scale(rowFit(rowSpace, lw + dp(LABEL_GAP) + vw), 1f, rtl ? w - x : x, 0f);
+            float fit = rowFit(rowSpace, lw + dp(LABEL_GAP) + vw);
+            canvas.scale(fit, fit, rtl ? w - x : x, rh / 2f);
             if (rtl) {
                 canvas.drawText(t, w - x - lw, lb, labelPaint);
                 canvas.drawText(pct, w - x - lw - dp(LABEL_GAP) - vw, vb, valuePaint);
@@ -1057,7 +1063,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
     // --- accessibility ----------------------------------------------------------------------------------------------
 
     private void updateState() {
-        setStateDescription(ShoalBrightnessMath.percent(level) + "%");
+        setStateDescription(ShoalBrightnessMath.percentText(ShoalBrightnessMath.percent(level)));
     }
 
     @Override

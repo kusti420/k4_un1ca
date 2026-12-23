@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
+# package-board.txt is the board helper inside the r17 packages. It lets r01 install 6.12 by hand;
+# twrp/board.sh is stricter: the ROM itself never moves an r01 phone off 5.4.
 # Replay only the shipped updater's post-unpack decision. Never run partition code.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 - "${1:-twrp/board.sh}" <<'PY'
+python3 - "${1:-test/package-board.txt}" <<'PY'
 import hashlib
+import struct
 import pathlib
 import subprocess
 import sys
@@ -25,6 +28,25 @@ for variant in ("6.12", "6.12-susfs"):
         if archive.namelist().count(name) != 1:
             sys.exit(f"{variant}: missing or duplicate updater")
         script = archive.read(name)
+        # A guard update without matching DTBO entries would strand r01 at boot.
+        raw = archive.read("kernel/dtbo.raw")
+        magic, size, hdr, step, count, off, page, version = struct.unpack_from(">8I", raw)
+        if (magic, hdr, step, count, off, page, version) != (0xd7b7ab1e, 32, 32, 2, 32, 4096, 0):
+            sys.exit(f"{variant}: missing r02/r01 table")
+        with tempfile.TemporaryDirectory() as tmp:
+            dt = pathlib.Path(tmp) / "entry"
+            pos = off + step * count
+            for i, sub in enumerate((2, 1)):
+                length, start = struct.unpack_from(">II", raw, off + i * step)
+                if start != pos or start + length > size:
+                    sys.exit(f"{variant}: invalid entry extent")
+                dt.write_bytes(raw[start:start+length])
+                pos += length
+                board_id = subprocess.check_output(["fdtget", "-tx", dt, "/", "qcom,board-id"]).strip()
+                if board_id != f"22 {sub}".encode():
+                    sys.exit(f"{variant}: incorrect board entry {i}")
+            if pos != size or size > len(raw):
+                sys.exit(f"{variant}: wrong DTBO size")
     subprocess.run(["sh", "-n"], input=script, check=True)
     start = b'\nunpack\n'
     end = b'\nui_print "Package: $TITLE"\n'
@@ -49,9 +71,11 @@ abort() { echo "$*"; exit 42; }
         proc = pathlib.Path(root) / "proc"
         proc.mkdir()
         for rev, config, cmdline, early in [
-            ("0", "", "", True), ("01", "", "", True), ("0x0001", "", "", True),
+            ("0", "", "", True), ("00", "", "", True), ("0x0000", "", "", True),
+            ("01", "", "", False), ("0x0001", "", "", False),
             ("2", "", "", False), ("", "", "", False), ("unknown", "", "", False),
-            ("", 'androidboot.revision = "01"', "", True),
+            ("", 'androidboot.revision = "01"', "", False),
+            ("", 'androidboot.revision = "00"', "", True),
             ("", "", "a=b androidboot.revision=0", True),
             ("2", 'androidboot.revision = "1"', "", False),
         ]:

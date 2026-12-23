@@ -3,10 +3,12 @@ package com.android.systemui.samsung.quicksetting.shoal;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +30,9 @@ import com.android.systemui.statusbar.phone.SystemUIDialog;
  * Used where One UI has no AOSP dialog of the reference's (Bluetooth: no BluetoothDetailsContentViewModel). While it
  * shows the tile listens for details (setDetailListening), as Samsung's SecQSDetail does, and the switch follows the
  * tile. Everything is guarded: false = nothing shown.
+ * <p>
+ * The window is dark in both themes: Samsung's detail views are drawn for its dark panel, their text colours are
+ * near white with no light variant, so on a light dialog they cannot be read.
  */
 final class ShoalDetailDialog implements QSTile.Callback {
     private static ShoalDetailDialog current;
@@ -50,7 +55,7 @@ final class ShoalDetailDialog implements QSTile.Callback {
                 return true;
             }
             if (current != null) current.dismiss();
-            ShoalDetailDialog d = new ShoalDetailDialog(from.getContext(), tile, adapter);
+            ShoalDetailDialog d = new ShoalDetailDialog(from, tile, adapter);
             current = d;
             d.dialog.show();
             Log.i(ShoalQs.TAG, "detail dialog " + tile.getTileSpec());
@@ -61,11 +66,17 @@ final class ShoalDetailDialog implements QSTile.Callback {
         }
     }
 
-    private ShoalDetailDialog(Context c, QSTile tile, DetailAdapter adapter) {
+    private ShoalDetailDialog(View from, QSTile tile, DetailAdapter adapter) {
+        Context c = from.getContext();
         this.tile = tile;
         this.adapter = adapter;
         int theme = c.getResources().getIdentifier("Theme.SystemUI.Dialog", "style", c.getPackageName());
-        dialog = new SystemUIDialog(c, theme, true);
+        Configuration night = new Configuration();
+        night.uiMode = (c.getResources().getConfiguration().uiMode & ~Configuration.UI_MODE_NIGHT_MASK)
+                | Configuration.UI_MODE_NIGHT_YES;
+        ContextThemeWrapper dark = new ContextThemeWrapper(c, 0);
+        dark.applyOverrideConfiguration(night);
+        dialog = new SystemUIDialog(dark, theme, true);
         Context dc = dialog.getContext();
         CharSequence title = adapter.getTitle();
         dialog.setTitle(title != null ? title : tile.getTileLabel());
@@ -83,6 +94,9 @@ final class ShoalDetailDialog implements QSTile.Callback {
             }
         };
         column.setOrientation(LinearLayout.VERTICAL);
+        ShoalDialogKit.onScreenChange(column, () -> {
+            if (current == this && dialog.isShowing()) show(from, tile);
+        });
 
         // the on/off row (BluetoothTileDialog's "Use Bluetooth" row): Samsung's detail header switch
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -91,6 +105,8 @@ final class ShoalDetailDialog implements QSTile.Callback {
         toggleLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         row.addView(toggleLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         toggle = new Switch(dc);
+        // the text beside it only says On or Off: the switch needs the name of what it turns on
+        toggle.setContentDescription(title != null ? title : tile.getTileLabel());
         row.addView(toggle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         row.setOnClickListener(v -> toggle.toggle());
@@ -115,6 +131,18 @@ final class ShoalDetailDialog implements QSTile.Callback {
                 @Override
                 protected void onMeasure(int w, int h) {
                     int max = ShoalLayout.detailHeight(getResources().getDisplayMetrics().heightPixels);
+                    // what the dialog has left after its title and buttons is the tighter limit at large sizes
+                    if (View.MeasureSpec.getMode(h) != View.MeasureSpec.UNSPECIFIED) {
+                        int left = View.MeasureSpec.getSize(h);
+                        // AlertDialog keeps room for one row of buttons only: where the two stack, leave the
+                        // second its row, or it ends up below the dialog's edge
+                        View more = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
+                        View done = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                        if (more != null && done != null
+                                && more.getMeasuredWidth() + done.getMeasuredWidth() > View.MeasureSpec.getSize(w))
+                            left = Math.max(left - more.getMeasuredHeight(), more.getMeasuredHeight());
+                        max = Math.min(max, left);
+                    }
                     super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST));
                 }
             };
@@ -126,7 +154,8 @@ final class ShoalDetailDialog implements QSTile.Callback {
 
         Intent settings = adapter.getSettingsIntent();
         if (settings != null) {
-            dialog.setButton(DialogInterface.BUTTON_NEUTRAL, text(dc, adapter.getSettingsText(), "quick_settings_more_settings",
+            // (SystemUI's quick_settings_more_settings is English only; this one is translated)
+            dialog.setButton(DialogInterface.BUTTON_NEUTRAL, text(dc, adapter.getSettingsText(), "notification_more_settings",
                     "Settings"), (d, w) -> openSettings(settings));
         }
         dialog.setButton(DialogInterface.BUTTON_POSITIVE, text(dc, adapter.getDoneText(), "quick_settings_done", "Done"),

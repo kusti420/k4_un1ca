@@ -87,9 +87,12 @@ class NotesLockReplay {
         void load() { loads++; text=drafts.active.text; }
         void dropFocus() {}
         void focus() { focuses++; }
+        void unfinished() {}
         Object getParent() { return foot.children.contains(this) ? foot : null; }
     }
     Composer composer = new Composer();
+    void persist(Object drafts) {} // keeping the draft: notes-draft.py
+    void loadDrafts() {}
     LinearLayout list = new LinearLayout(context), foot = new LinearLayout(context);
     View emptyView = new View(), emptyMsg = new View(), suggestion = new View();
     View clipRow(Context c) { return suggestion; }

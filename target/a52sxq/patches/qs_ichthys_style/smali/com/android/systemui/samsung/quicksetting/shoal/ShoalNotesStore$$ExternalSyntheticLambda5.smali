@@ -3,42 +3,46 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Transform;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:J
+.field public final synthetic f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;
 
-.field public final synthetic f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;
+.field public final synthetic f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+.field public final synthetic f$2:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;
 
 
 # direct methods
-.method public synthetic constructor <init>(JLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;)V
+.method public synthetic constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;)V
     .registers 4
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-wide p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$0:J
+    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;
 
-    iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
+
+    iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$2:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final apply(Ljava/util/List;)Ljava/util/List;
-    .registers 5
+.method public final run()V
+    .registers 4
 
     .line 0
-    iget-wide v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$0:J
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;
 
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;
 
-    invoke-static {v0, v1, v2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->lambda$update$0(JLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Update;Ljava/util/List;)Ljava/util/List;
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$$ExternalSyntheticLambda5;->f$2:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;
 
-    move-result-object p1
+    invoke-virtual {v0, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore;->lambda$loadDrafts$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesStore(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$Owner;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore$DraftsLoaded;)V
 
-    return-object p1
+    return-void
 .end method

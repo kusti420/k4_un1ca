@@ -1,4 +1,5 @@
 """Run the unmodified Settings activity on a host JVM with controlled event delivery."""
+import limits
 from pathlib import Path
 import runpy
 import tempfile
@@ -9,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'com.samsung.android.settings.extended.ui'
 STUBS = {
-'android.R': 'public class R {public static class string {public static int cancel;} public static class attr {public static int progressBarStyleHorizontal;}}',
+'android.R': 'public class R {public static class string {public static int cancel;} public static class attr {public static int progressBarStyleHorizontal,state_enabled=16842910;}}',
 'android.app.Activity': '''
 public class Activity {
  public void onCreate(android.os.Bundle b){} public void onSaveInstanceState(android.os.Bundle b){}
@@ -22,6 +23,15 @@ public class Activity {
  public boolean isFinishing(){return false;} public Object getApplicationContext(){return this;}
  public Activity getResources(){return this;} public Activity getDisplayMetrics(){return this;}
  public static java.util.Locale locale=java.util.Locale.ENGLISH;
+ // One UI page: resources by name, the window and the action bar.
+ public static int uiMode; public float fontScale=1; public android.graphics.drawable.ColorDrawable windowBackground, barBackground;
+ public boolean titleShown=true; public static final java.util.List<String> names=new java.util.ArrayList<>();
+ public String getPackageName(){return "com.android.settings";} public Object getTheme(){return null;}
+ public Activity getWindow(){return new Activity(){public void setBackgroundDrawable(Object d){Activity.this.windowBackground=(android.graphics.drawable.ColorDrawable)d;}};}
+ public void setBackgroundDrawable(Object d){barBackground=(android.graphics.drawable.ColorDrawable)d;}
+ public void setDisplayShowTitleEnabled(boolean v){titleShown=v;} public void setElevation(float v){}
+ public int getIdentifier(String n,String t,String p){names.add(n);return names.size();}
+ public int getColor(int id,Object theme){return names.get(id-1).hashCode();}
  public Activity getConfiguration(){return this;}
  public java.util.List<java.util.Locale> getLocales(){return java.util.Collections.singletonList(locale);}
  public float density=1; public int shares;
@@ -145,22 +155,40 @@ public class View {
  public boolean enabled=true;
  public void setEnabled(boolean v){enabled=v;} public void setOnApplyWindowInsetsListener(Inset l){}
  public void setPadding(int a,int b,int c,int d){}
+ public View(){} public View(Object c){}
  public final java.util.List<View> children=new java.util.ArrayList<>();
- public void addView(View v){children.add(v);}
+ public void addView(View v){children.add(v);} public Object params; public void addView(View v,Object p){children.add(v);v.params=p;}
+ public Object background; public void setBackground(Object d){background=d;} public void setStateListAnimator(Object a){}
  public void setMinHeight(int x){} public void setAccessibilityLiveRegion(int x){}
  public Click click; public void setOnClickListener(Click l){click=l;}
 }''',
 'android.widget.TextView':'''public class TextView extends android.view.View {
  public String text; public TextView(Object ctx){}
  public void setText(String s){text=s;} public void setTextSize(int n){} public void setTypeface(Object t){}
+ public void setTextSize(int unit,float n){} public void setTextColor(int c){} public void setTextColor(android.content.res.ColorStateList c){}
+ public void setGravity(int g){} public void setAllCaps(boolean v){}
 }''',
 'android.widget.Button':'public class Button extends TextView {public Button(Object c){super(c);}}',
 'android.widget.ProgressBar':'''public class ProgressBar extends android.view.View {
  public boolean moving; public ProgressBar(Object c,Object a,int style){} public void setIndeterminate(boolean v){moving=v;}
+ public void setIndeterminateTintList(android.content.res.ColorStateList c){}
 }''',
+'android.content.res.ColorStateList':'''public class ColorStateList {
+ public int[] colors; public ColorStateList(int[][] s,int[] c){colors=c;}
+ public static ColorStateList valueOf(int c){return new ColorStateList(null,new int[]{c});}
+}''',
+'android.graphics.drawable.ColorDrawable':'public class ColorDrawable {public int color; public ColorDrawable(int c){color=c;}}',
+'android.graphics.drawable.GradientDrawable':'''public class GradientDrawable {public int color; public float radius;
+ public void setColor(int c){color=c;} public void setColor(android.content.res.ColorStateList c){color=c.colors[c.colors.length-1];}
+ public void setCornerRadius(float r){radius=r;}}''',
+'android.graphics.drawable.RippleDrawable':'''public class RippleDrawable {public GradientDrawable content;
+ public RippleDrawable(android.content.res.ColorStateList c,Object content,Object mask){this.content=(GradientDrawable)content;}}''',
+'android.util.TypedValue':'public class TypedValue {public static final int COMPLEX_UNIT_DIP=1;}',
+'android.view.Gravity':'public class Gravity {public static final int CENTER=17;}',
 'android.widget.ScrollView':'public class ScrollView extends android.view.View {public ScrollView(Object c){}}',
 'android.widget.LinearLayout':'''public class LinearLayout extends android.view.View {
  public static int VERTICAL; public LinearLayout(Object c){} public void setOrientation(int n){}
+ public static class LayoutParams {public LayoutParams(int w,int h){} public int left,top,right,bottom; public void setMargins(int a,int b,int c,int d){left=a;top=b;right=c;bottom=d;}}
 }''',
 'android.widget.Switch':'''
 public class Switch extends TextView {
@@ -250,9 +278,17 @@ public class Exercise {
  }
  public static void main(String[] args) {
     try{
+       if(args.length>1&&args[1].equals("look")){look();french();System.exit(0);}
        if(args.length>1){consent(args[0],args[1]);System.exit(0);}
        run(args[0]);System.out.println("Activity checks passed "+checks);System.exit(0);}
     catch(Throwable t){t.printStackTrace();System.exit(1);}
+ }
+ /** Controls and texts, through the cards; the divider lines are plain views. */
+ static void leaves(android.view.View in,java.util.List<android.view.View> out){
+    for(android.view.View v:in.children){
+        if(!v.children.isEmpty())leaves(v,out);
+        else if(v.getClass()!=android.view.View.class)out.add(v);
+    }
  }
  static void consent(String file,String tag)throws Exception{
     android.app.Activity.locale=java.util.Locale.forLanguageTag(tag);
@@ -262,8 +298,9 @@ public class Exercise {
     expect(!K4Boot.active&&!K4Report.active&&K4Report.starts==0,"no implicit recording");
     expect(page.content instanceof ScrollView&&page.content.children.size()==1,"scrollable consent");
     android.view.View list=page.content.children.get(0);
-    expect(list.children.size()==9,"all controls, disclosures and the progress bar attached");
-    for(android.view.View v:list.children)if(v instanceof TextView)System.out.println(((TextView)v).text);
+    java.util.List<android.view.View> leaves=new java.util.ArrayList<>();leaves(list,leaves);
+    expect(leaves.size()==10,"all controls, disclosures and the progress bar attached");
+    for(android.view.View v:leaves)if(v instanceof TextView)System.out.println(((TextView)v).text);
     K4Report.samples=true;
     page.onPause();page.onResume();Handler.step();
     System.out.println(((TextView)field("status")).text);
@@ -280,6 +317,49 @@ public class Exercise {
     System.out.println(AlertDialog.positive);
     AlertDialog.current.click(null,0);
     expect(page.shares==1,"explicit consent");
+ }
+ static android.view.View parent(android.view.View in,android.view.View child){
+    if(in.children.contains(child))return in;
+    for(android.view.View v:in.children){android.view.View found=parent(v,child);if(found!=null)return found;}
+    return null;
+ }
+ static int named(String n){return n.hashCode();}
+ /** One UI look: Settings' own colours, rounded cards, rounded buttons, light and dark. */
+ static void look()throws Exception{
+    for(int mode:new int[]{0x10,0x20}){
+        String suffix=mode==0x20?"_dark":"_light";
+        android.app.Activity.uiMode=mode;android.os.Process.uid=1000;
+        page=new K4DiagnosticsActivity();page.onCreate(null);
+        expect(page.windowBackground!=null&&page.windowBackground.color==named("sec_widget_round_and_bgcolor"),"page background");
+        expect(!page.titleShown&&page.barBackground.color==page.windowBackground.color,"One UI title");
+        android.view.View card=parent(page.content,(android.view.View)field("capture"));
+        expect(card==parent(page.content,(android.view.View)field("status")),"switch and state in one card");
+        android.graphics.drawable.GradientDrawable shape=(android.graphics.drawable.GradientDrawable)card.background;
+        expect(shape!=null&&shape.radius>=24&&shape.color==named("sesl_background_color"+suffix),"rounded card "+suffix);
+        for(String key:new String[]{"share","clear"}){
+            Object background=((android.view.View)field(key)).background;
+            expect(background!=null&&((android.graphics.drawable.RippleDrawable)background).content.radius>=24,"One UI button "+key);
+        }
+        android.widget.LinearLayout.LayoutParams bar=(android.widget.LinearLayout.LayoutParams)((android.view.View)field("working")).params,
+            first=(android.widget.LinearLayout.LayoutParams)((android.view.View)field("share")).params,
+            second=(android.widget.LinearLayout.LayoutParams)((android.view.View)field("clear")).params;
+        expect(bar!=null&&first.left>0&&bar.left==first.left&&bar.right==first.right,"progress line inside the buttons' side margin");
+        int above=first.bottom+bar.top,below=bar.bottom+second.top;
+        expect(above==below&&above>=first.bottom+second.top,"equal space above and below the progress line");
+    }
+    android.app.Activity.uiMode=0;
+ }
+ /** French says what is on, and keeps its punctuation on the line. */
+ static void french()throws Exception{
+    android.app.Activity.locale=java.util.Locale.FRANCE;page=new K4DiagnosticsActivity();
+    String[][] want={{"sysOnText","Enregistrement SystemUI activé"},{"sysOffText","Enregistrement SystemUI désactivé"},
+        {"createText","diagnostic\u00a0?"},{"retainedText","conservés\u00a0: "},{"flaggedText","animations\u00a0: "},
+        {"retentionText","les plus anciens sont supprimés"}};
+    for(String[] pair:want){
+        java.lang.reflect.Method m=K4DiagnosticsActivity.class.getDeclaredMethod(pair[0]);m.setAccessible(true);
+        expect(((String)m.invoke(page)).contains(pair[1]),"French "+pair[0]);
+    }
+    android.app.Activity.locale=java.util.Locale.ENGLISH;
  }
  static void run(String file)throws Exception{
     K4Report.file=new java.io.File(file);
@@ -452,7 +532,8 @@ def run(root=ROOT):
             package, cls = name.rsplit('.', 1)
             (out / (cls + '.java')).write_text(f'package {package};\n{body}')
         src = root / 'src/settings/K4DiagnosticsActivity.java'
-        subprocess.run(['javac', '--release', '11', '-d', out, *out.glob('*.java'), src],
+        page = root / 'src/settings/K4Page.java'
+        limits.run(['javac', '--release', '11', '-d', out, *out.glob('*.java'), src, *([page] if page.exists() else [])],
                        timeout=30, check=True)
         cache = out / 'k4reports'
         cache.mkdir()
@@ -464,8 +545,9 @@ def run(root=ROOT):
         with (cache / 'report-5.zip').open('wb') as large:
             large.truncate(20_000_000)
         cmd = ['java', '-cp', out, PACKAGE+'.Exercise', cache]
+        limits.run([*cmd, 'look'], timeout=15, check=True)
         def consent(tag):
-            return subprocess.check_output([*cmd, tag], timeout=15, text=True).splitlines()
+            return limits.check_output([*cmd, tag], timeout=15, text=True).splitlines()
         english = consent('en-US')
         if english != consent('it-IT') or not {'Record diagnostics','Share anyway','Choose app'} <= set(english):
             raise AssertionError("English fallback or consent actions missing")
@@ -495,7 +577,7 @@ def run(root=ROOT):
                 for literal in ('SystemUI','Good Lock','ROM','ZIP','20','summary.txt'):
                     if literal in old and literal not in new:
                         raise AssertionError((tag, old, new))
-        subprocess.run(['java', '-cp', out, PACKAGE+'.Exercise', cache], timeout=15, check=True)
+        limits.run(['java', '-cp', out, PACKAGE+'.Exercise', cache], timeout=15, check=True)
 
 
 if __name__ == '__main__':

@@ -37,8 +37,10 @@ public final class BootTest {
 
     private static void boot() {
         int starts = SecManagerRepair.starts;
+        int users = SecUserSettings.starts;
         SecFirstBootDefaults.apply(context);
         check(SecManagerRepair.starts == starts + 1, "per-boot work skipped");
+        check(SecUserSettings.starts == users + 1, "later users not followed");
     }
 
     private static void selectionMigration() throws Exception {

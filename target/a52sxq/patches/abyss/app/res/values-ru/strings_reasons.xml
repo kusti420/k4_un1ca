@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">Сеть: только %1$s в домашней сети. Возвращаемые ссылки должны вести на тот же адрес.</string>
+    <string name="zzzzzzz_why_net">Сеть: только %1$s в интернете. Возвращаемые ссылки должны вести на тот же адрес.</string>
+    <string name="zzzzzzz_why_bursts">Wi-Fi в Abyss во время воспроизведения: короткими сеансами время от времени (от 15 секунд до нескольких минут), не постоянно.</string>
+    <string name="zzzzzzz_why_continuous">Wi-Fi в Abyss всё время воспроизведения: прямой эфир держит Wi-Fi включённым и расходует больше заряда, чем музыка на телефоне.</string>
+    <string name="zzzzzzz_why_media">Воспроизводит звук в наушниках.</string>
+    <string name="zzzzzzz_why_loads">Wi-Fi в Abyss на короткое время при открытии одного из списков модуля.</string>
+    <string name="zzzzzzz_why_captures">Сохраняет звучащую песню при нажатии кнопок уменьшения громкости и питания (в «Сохранённые песни»).</string>
+    <string name="zzzzzzz_why_pure">Не выполняет собственный код: экраны отображает и звук воспроизводит Abyss. Ваши файлы, другие модули и ключи ему недоступны.</string>
+    <string name="zzzzzzz_why_needed">Поле «%1$s» обязательно</string>
+    <string name="zzzzzzz_why_text">В поле «%1$s» должен быть текст</string>
+    <string name="zzzzzzz_why_length">%1$s: от %2$s до %3$s символов</string>
+    <string name="zzzzzzz_why_look">%1$s: неверный формат</string>
+    <string name="zzzzzzz_why_number">В поле «%1$s» должно быть число</string>
+    <string name="zzzzzzz_why_whole">В поле «%1$s» должно быть целое число</string>
+    <string name="zzzzzzz_why_range">%1$s: от %2$s до %3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s: от %2$s до %3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">%1$s: допустимо только «вкл.» или «выкл.»</string>
+    <string name="zzzzzzz_why_choice">%1$s: такого варианта нет</string>
+    <string name="zzzzzzz_why_choice_list">В поле «%1$s» должен быть список вариантов</string>
+    <string name="zzzzzzz_why_pick_min">%1$s: выберите не менее %2$s</string>
+    <string name="zzzzzzz_why_pick_max">%1$s: выберите не более %2$s</string>
+</resources>

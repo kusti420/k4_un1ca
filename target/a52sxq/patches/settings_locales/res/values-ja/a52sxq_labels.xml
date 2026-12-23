@@ -12,7 +12,7 @@
     <string name="sec_ext_oneui6_volume_title">One UIの音量調整バー（IchthysOS）</string>
     <string name="sec_ext_oneui6_volume_summary">両端を丸めた細いバーに現在の音量を数値で表示します。</string>
     <string name="sec_ext_shoal_qs_title">IchthysOSクイックパネル（試験機能）</string>
-    <string name="sec_ext_shoal_qs_summary">クイック設定ボタンをIchthysOSのレイアウトで表示します。オンにすると、Good LockのQuickStarのボタングリッドとボタン画像、One UIのクイックパネルのレイアウト設定は適用されません。変更時にステータスバーが再起動します。</string>
+    <string name="sec_ext_shoal_qs_summary">クイック設定ボタンをIchthysOSの配置にします。QuickStarのボタン配置と画像、One UIクイックパネルの配置設定は無効です。変更するとステータスバーが再起動します。</string>
     <string name="sec_ext_shoal_accent_title">アクセントカラー</string>
     <string name="sec_ext_shoal_accent_summary">IchthysOSと同様に、オンのボタン、ドット、時計の秒表示、スライダーにテーマカラーを使います。</string>
     <string name="sec_ext_shoal_clock_title">折りたたみ時の時計</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">サイドバーの背景色</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">サイドバーの文字色</string>
     <string name="sec_ext_slim_recents_tips_title">ヒント</string>
-    <string name="sec_ext_slim_recents_tips_summary">履歴ボタンをもう一度押すと前のアプリに戻ります。カードを長押しするとアプリ情報の表示、分割画面、強制停止を選べます。アイコンを長押しするとお気に入りに追加できます。リスト上で2本の指をつまむとすべてのアプリを閉じます。セキュリティ設定で「ウィンドウを固定」がオンの場合、ピンアイコンで現在のアプリを固定できます。</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">前のアプリ</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">履歴ボタンをもう一度押すと前のアプリに戻ります。</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">カードの操作</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">カードを長押しするとアプリ情報の表示、分割画面、強制停止を選べ、アイコンを長押しするとお気に入りに追加できます。</string>
+    <string name="sec_ext_slim_recents_tips_close_title">すべて閉じる</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">リスト上で2本の指をつまむとすべてのアプリを閉じます。</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">アプリを固定</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">セキュリティ設定で「ウィンドウを固定」がオンの場合、現在のアプリのカードにあるピンアイコンで固定できます。</string>
     <string name="sec_ext_gpu_driver_add_checking">ドライバーを確認中…</string>
     <string name="sec_ext_kernel_list_title">カーネル</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s（/vendor 内）</string>
     <string name="sec_ext_gpu_driver_label_module">モジュール%1$sのドライバー</string>
     <string name="sec_ext_gpu_driver_label_added">追加したドライバー</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s（追加：%2$s）</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s（モジュール：%2$s）</string>
     <string name="sec_ext_gpu_driver_missing_title">GPUドライバーを使用できません</string>
     <string name="sec_ext_gpu_driver_missing_summary">%1$sが見つからないか破損しているため、%2$sを使用しています。</string>
     <string name="sec_ext_gpu_driver_rejected_title">GPUドライバーはインストールされていません</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">%1$sに切り替えますか？</string>
     <string name="sec_ext_kernel_reinstall_title">%1$sを再インストールしますか？</string>
     <string name="sec_ext_kernel_msg_experimental">試験用カーネルです。端末が起動しない場合や一部の機能が動作しない場合があります。</string>
+    <string name="sec_ext_kernel_notes_5_4">以前のカーネル Linux 5.4 で、この ROM と一緒にビルドされています。root 内蔵（ReSukiSU、SUSFS による root 隠蔽付き）。一部の新しい Google Play システム アップデートは動作しません。</string>
+    <string name="sec_ext_kernel_notes_6_12">root（ReSukiSU）をモジュールとして読み込む Linux 6.12 です。SUSFS による root 隠蔽はありません。一部の端末で不規則な再起動が報告されており、修正はまだ確認されていません。</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">この ROM が標準でインストールするカーネル Linux 6.12 です。root（ReSukiSU）と SUSFS による root 隠蔽を内蔵しています。一部の端末で不規則な再起動が報告されており、修正はまだ確認されていません。</string>
     <string name="sec_ext_kernel_msg_how">端末がTWRPで再起動し、カーネルのインストール後に自動で再起動します（約1分）。その間は端末を操作しないでください。</string>
     <string name="sec_ext_kernel_msg_default">このROMのビルドに含まれるカーネル（boot、vendor_boot、dtbo）を、ROMのインストール時と同じ状態に書き戻します。</string>
     <string name="sec_ext_kernel_msg_rollback">端末が起動しない場合は、電源を切り、USBケーブルを接続した状態で音量大キーと電源キーを長押ししてTWRPを開きます。「Install」をタップして%1$sを書き込んでください。別のカーネルが選択されている間はその場所に保存されます。</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">%1$sの空き容量が不足しています（空き%2$d MB、必要%3$d MB）。変更はありません。</string>
     <string name="sec_ext_kernel_msg_lock">画面ロックが設定されています。カーネルのインストール前にリカバリー画面でPIN、パターン、パスワードを求められた場合は、そこで入力して続行してください。</string>
     <string name="sec_ext_kernel_err_io">インストールファイルを準備できませんでした。変更はありません。</string>
+    <string name="sec_ext_kernel_err_queued">別のリカバリー処理が待機しています。リカバリーで再起動して実行させてから、もう一度お試しください。自分で開始した処理でない場合は、データが消去される可能性があるため、先にバックアップしてください。</string>
     <string name="sec_ext_kernel_err_reboot">TWRPで再起動できませんでした。変更はありません。</string>
     <string name="sec_ext_kernel_warn_tethering">この ROM は %1$s で Tethering バージョン %2$s を検証していません。%1$s ではアクセスポイントと USB テザリングが動作しない可能性があります。その他には影響がなく、[設定] &gt; [カーネル] でいつでも戻せます。</string>
     <string name="sec_ext_kernel_switch_anyway">それでも切り替える</string>
     <string name="sec_ext_kernel_err_tethering">このROMでは、%1$sがテザリングのバージョン%2$sに対応するか確認できません。現在のカーネル（%3$s）を維持してください。TWRPで%1$sを手動で書き込むとこの確認が省略され、再起動を繰り返すおそれがあります。対応するROMビルドをお待ちください。</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$sは、Google Playシステムアップデートでインストールされたテザリングのバージョン%2$sを実行できず、スマートフォンが起動しなくなります。現在のカーネル（%3$s）を維持します。</string>
     <string name="sec_ext_kernel_done_title">カーネルをインストールしました</string>
     <string name="sec_ext_kernel_done_summary">%1$sを実行中です（Linux %2$s）。</string>
     <string name="sec_ext_kernel_failed_title">カーネルの切り替えが完了しませんでした</string>

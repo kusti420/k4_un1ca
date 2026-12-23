@@ -108,18 +108,21 @@ if ! grep -q "<allowed-system-preload package=\"$APP_PACKAGE\"" "$PRELOAD_ALLOWL
 fi
 grep -q "<allowed-system-preload package=\"$APP_PACKAGE\"" "$PRELOAD_ALLOWLIST" || ABORT "ota_updater: allowlist not patched"
 
-# SELinux: the app runs as platform_app (ROM platform key; platform_app_36 for targetSdk 36) or priv_app. Stock
-# policy lets only system_server/gmscore/uncrypt into ota_package_file and only priv_app_all into
-# cache_recovery_file. A rule naming a missing type would stop the boot, so every type must exist first.
+# SELinux: the app is signed with the ROM platform key and targets SDK 36, so it runs as platform_app_36. Stock policy
+# lets only system_server/gmscore/uncrypt into ota_package_file and only priv_app_all into cache_recovery_file.
+# (platform_app and priv_app are the domains of apps that target 37 or newer: no rules for them.) A rule naming a missing type would stop the boot, so every type must exist first.
 CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 [ -f "$CIL" ] || ABORT "ota_updater: plat_sepolicy.cil not found"
-for t in platform_app platform_app_36 priv_app ota_package_file cache_recovery_file cache_file; do
+SEAPP="$WORK_DIR/system/system/etc/selinux/plat_seapp_contexts"
+grep -q "^user=_app seinfo=platform domain=platform_app_36 " "$SEAPP" && \
+    grep -q "^user=_app minTargetSdkVersion=37 seinfo=platform domain=platform_app " "$SEAPP" || \
+    ABORT "ota_updater: an app with targetSdkVersion 36 no longer runs as platform_app_36, review the SELinux rules"
+for t in platform_app_36 ota_package_file cache_recovery_file cache_file; do
     grep -q -x -F "(type $t)" "$CIL" || ABORT "ota_updater: type $t not in plat_sepolicy.cil"
 done
 [ -z "$(tail -c 1 "$CIL")" ] || echo >> "$CIL"
-# file link on cache_recovery_file breaks "neverallow priv_app_all file_type:file link" for priv_app: kept (reviewed),
-# Ota.java publishes openrecoveryscript with Files.createLink
-for d in platform_app platform_app_36 priv_app; do
+# link: Ota.java publishes openrecoveryscript with Files.createLink, which never replaces another job
+for d in platform_app_36; do
     for RULE in \
         "(allow $d ota_package_file (dir (ioctl read write getattr lock open watch watch_reads add_name remove_name search)))" \
         "(allow $d ota_package_file (file (ioctl read write create getattr setattr lock append map unlink rename open watch watch_reads)))" \
@@ -131,4 +134,4 @@ for d in platform_app platform_app_36 priv_app; do
     done
 done
 LOG "- SystemUpdater: app, privapp permissions, preload allowlist and sepolicy (ota_package, cache/recovery) added"
-unset APP_DIR APP_APK APP_PACKAGE OUT SDK RELEASE TAG PERM_XML PRELOAD_ALLOWLIST CIL RULE d t
+unset APP_DIR APP_APK APP_PACKAGE OUT SDK RELEASE TAG PERM_XML PRELOAD_ALLOWLIST CIL SEAPP RULE d t

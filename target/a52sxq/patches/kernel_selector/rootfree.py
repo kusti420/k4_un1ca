@@ -10,8 +10,8 @@ import tempfile
 import zipfile
 import zlib
 
-CONTROL = "626e3220b656bc464a98dc49f70f83874516f100f0a73af0cf87866bda9bfb62"
-DONOR = "e68c3020f78535bde615adcbb1f0c59b9651f86e6da0093e184c399b03a65a89"
+CONTROL = "9406540465f78cd79e4cf8c55fd7c576ed6c9aa8632cb8ad04d958841c4d92b9"
+DONOR = "a0157249aac159b0edab4837197f6f665f9eb1e9d8fa0d1d7ccd15bf618f0de5"
 MARKER = b"androidboot.a52sxq.rootfree=1"
 PARTS = ("boot", "vendor_boot", "dtbo")
 

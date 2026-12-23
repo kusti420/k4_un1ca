@@ -1,6 +1,8 @@
 #!/system/bin/sh
 # A52sxq ABL needs a board-id no newer than the hardware. Our 6.12
-# overlay starts at r02. Unknown revisions retain the existing selection.
+# overlay starts at r02. The r17 packages also carry an r01 overlay, but no r01
+# phone has booted it, so nothing here moves one off 5.4. Unknown revisions
+# retain the existing selection.
 ksel_early_board() (
     base=
     if [ "${K4_KEEP_TESTMODE:-0}" = 1 ] || [ "${K4_KSEL_TESTMODE:-0}" = 1 ]; then

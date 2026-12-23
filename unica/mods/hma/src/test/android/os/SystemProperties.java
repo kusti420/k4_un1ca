@@ -1,11 +1,10 @@
 package android.os;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /** Host fake: a property map; like init, a value over 91 characters is refused. */
 public class SystemProperties {
-    public static final Map<String, String> MAP = new HashMap<>();
+    public static final Map<String, String> MAP = new java.util.concurrent.ConcurrentHashMap<>();
     public static int level = 4;
     public static int getInt(String key, int fallback) {
         return key.equals("persist.sys.setup_defaults_v1") ? level : fallback;

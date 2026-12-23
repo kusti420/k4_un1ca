@@ -70,3 +70,10 @@ Image:    strings "susfs is initialized! version: v2.3.0", uname 5.4.302-bone-ma
 Recipe:   k4-source/k4_build.sh (K4_BACKPORTS=1, K4_SUSFS=1) + k4-source/k4-patches/0001-0016,0018; k4-source/susfs/{susfs.config,
           k4_build.sh.diff,build_log_tail.txt}. Userspace: the ReSukiSU manager's SuSFS screen drives it (ksud susfs), no extra module.
           Pinned in kernel_bone_machine for 9.3.103. NOT yet boot-tested in a ROM build at the time of pinning.
+
+2026-12-23: maintenance round of the same 5.4.302 kernel for 9.3.242. Kernel source commit 4cf193d5b09f82e1c6b7beb4983b6c20d9c72d43 (bone-machine 93b49d0ccd89 plus
+  published stable fixes and driver checks), k4-patches 0001-0016 and 0018 as before, 0019 and 0020, ReSukiSU pin unchanged (8770c7e3) plus ksu-prune-54.patch.
+File:     bone-machine_k4_242_susfs_a52sxq.zip
+SHA-256:  9d6ff6928c9db6c01b50dafe3aab80d5e10dd70b2f7fcb10553c81477f5cd435   root Image: a0157249aac159b0edab4837197f6f665f9eb1e9d8fa0d1d7ccd15bf618f0de5
+          Image without KernelSU (K4_ROOTFREE_54_IMAGE): 9406540465f78cd79e4cf8c55fd7c576ed6c9aa8632cb8ad04d958841c4d92b9
+          Both Images use the 84 modules in the vendor_boot of this zip.

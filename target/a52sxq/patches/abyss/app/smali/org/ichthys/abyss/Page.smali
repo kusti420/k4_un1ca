@@ -7,6 +7,7 @@
     value = {
         Lorg/ichthys/abyss/Page$Group;,
         Lorg/ichthys/abyss/Page$Result;,
+        Lorg/ichthys/abyss/Page$Segments;,
         Lorg/ichthys/abyss/Page$Choice;
     }
 .end annotation

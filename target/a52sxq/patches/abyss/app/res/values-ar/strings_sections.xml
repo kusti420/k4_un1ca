@@ -15,7 +15,7 @@
     <string name="state_battery_hours">%1$d %% · نحو %2$s ساعة من الموسيقى</string>
     <string name="state_battery_unknown">غير معروف</string>
     <string name="enter_more">ما يتوقف وما يستمر في العمل ›</string>
-    <string name="enter_note">تنتظر المكالمات والرسائل النصية والمنبهات حتى تعود. للعودة، اختر «Back to Android» من القائمة الجانبية أو اضغط مطولًا على زر التشغيل لمدة 10 ثوانٍ.</string>
+    <string name="enter_note">في Abyss لا تصل المكالمات والرسائل النصية إلى الهاتف ولا ترن المنبهات. للعودة، اختر «Back to Android» من القائمة الجانبية أو اضغط مطولًا على زر التشغيل لمدة 10 ثوانٍ.</string>
 
     <string name="sec_quick">الضبط السريع</string>
     <string name="sec_apps_list">تطبيقات Abyss</string>

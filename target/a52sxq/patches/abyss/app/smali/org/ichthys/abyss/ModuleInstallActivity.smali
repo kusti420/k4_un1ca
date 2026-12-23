@@ -2084,7 +2084,7 @@
 
     if-nez v0, :cond_5
 
-    goto :goto_53
+    goto :goto_57
 
     :cond_5
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
@@ -2107,7 +2107,11 @@
     :goto_16
     iget-object v1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mSpec:Lorg/ichthys/abyss/ModuleSpec;
 
-    invoke-virtual {v1, v0}, Lorg/ichthys/abyss/ModuleSpec;->permissions(Ljava/util/Map;)Ljava/util/List;
+    invoke-static {p0}, Lorg/ichthys/abyss/ModuleUi;->words(Landroid/content/Context;)Lorg/ichthys/abyss/ModuleSpec$Words;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v0, v2}, Lorg/ichthys/abyss/ModuleSpec;->permissions(Ljava/util/Map;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/util/List;
 
     move-result-object v0
 
@@ -2117,12 +2121,12 @@
 
     const/4 v1, 0x1
 
-    :goto_21
+    :goto_25
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_53
+    if-eqz v2, :cond_57
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2152,28 +2156,28 @@
 
     const/4 v3, 0x0
 
-    if-eqz v1, :cond_48
+    if-eqz v1, :cond_4c
 
     move v1, v3
 
-    goto :goto_4e
+    goto :goto_52
 
-    :cond_48
+    :cond_4c
     const/high16 v1, 0x40800000    # 4.0f
 
     invoke-static {p0, v1}, Lorg/ichthys/abyss/ModuleUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    :goto_4e
+    :goto_52
     invoke-virtual {v2, v3, v1, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
     move v1, v3
 
-    goto :goto_21
+    goto :goto_25
 
-    :cond_53
-    :goto_53
+    :cond_57
+    :goto_57
     return-void
 .end method
 

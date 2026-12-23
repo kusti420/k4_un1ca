@@ -9,7 +9,8 @@ MODULE = Path(__file__).resolve().parents[1]
 APK = Path("SecSetupWizard_Global.apk")
 KEY = "disclaimer_sec_ext_description"
 QUALIFIERS = """ar az-rAZ b+sr+Latn be-rBY bg bs de el es-rES es-rUS fa fr hi hu
-id in it ja pl pt-rBR ro ru sq-rAL sr sr-v34 tr uk uz-rUZ vi zh-rCN zh-rTW""".split()
+id in it ja pl pt-rBR ro ru sq-rAL sr sr-v34 tr uk uz-rUZ vi zh-rCN zh-rTW
+ca cs da fi hr ko nb nl pt-rPT sk sv""".split()
 
 # Each digit is one run of Android newline escapes. Existing translations
 # sometimes group sentences differently from the English and Japanese versions.

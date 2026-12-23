@@ -31,8 +31,17 @@ if [ "$1" = twrp ]; then
     exit 0
 fi
 
+# The toggles below are the user's to change in the KernelSU manager, which writes ksud's saved config. So each is
+# turned on here only until the one-time seed (further down) has recorded that default; from then on ksud applies
+# whatever the saved config says, and an "off" stays off.
+# .susfs_defaults_v4 exists only once the saved config is known to be written. The older .susfs_defaults_seeded marker
+# was written even when those commands failed, so it proves nothing.
+SEED4=/data/adb/.susfs_defaults_v4
+
 # 1. Hide ksu/module mounts from /proc/<pid>/{mounts,mountinfo,mountstats} for non-su processes.
-if "$KSUD" susfs hide_sus_mnts_for_non_su_procs 1 2>>"$LOG"; then log "hide_sus_mnts=1"; else log "hide_sus_mnts FAILED"; fi
+if [ ! -f "$SEED4" ]; then
+    if "$KSUD" susfs hide_sus_mnts_for_non_su_procs 1 2>>"$LOG"; then log "hide_sus_mnts=1"; else log "hide_sus_mnts FAILED"; fi
+fi
 
 # NOTE: add_sus_path /data/adb is deliberately NOT used. On this kernel it also blocks unlink/rmdir inside the
 # path for the root (ksu) context - ksud module management and the metamodule would fail to delete files in
@@ -41,7 +50,9 @@ if "$KSUD" susfs hide_sus_mnts_for_non_su_procs 1 2>>"$LOG"; then log "hide_sus_
 # oracle). Removing the divergence beats a spoof that breaks granted root.
 
 # 2. Spoof the 'su' tcontext in kernel AVC denial logs so logcat readers see no ksu-domain denials.
-if "$KSUD" susfs enable_avc_log_spoofing 1 2>>"$LOG"; then log "avc_log_spoofing=1"; else log "avc_log_spoofing FAILED"; fi
+if [ ! -f "$SEED4" ]; then
+    if "$KSUD" susfs enable_avc_log_spoofing 1 2>>"$LOG"; then log "avc_log_spoofing=1"; else log "avc_log_spoofing FAILED"; fi
+fi
 
 # 3. Enable SELinux policy hiding for app UIDs (>= 10000). The kernel takes a snapshot of the
 # pre-KernelSU policy at boot ("backup_sepolicy") and serves it to app processes querying
@@ -51,9 +62,7 @@ if "$KSUD" susfs enable_avc_log_spoofing 1 2>>"$LOG"; then log "avc_log_spoofing
 #   - dirty sepolicy: system_server execmem, zygote->adb_data_file search etc. return DENIED
 #   - seqno split: app processes see the clean pre-modification status page
 # The feature must be in the saved feature config BEFORE boot so the kernel retains the backup
-# policy. The runtime enable here covers the current boot; the persistent seed below ensures
-# ksud loads it on future boots.
-if "$KSUD" feature set selinux_hide 1 2>>"$LOG"; then log "selinux_hide=1"; else log "selinux_hide FAILED (needs reboot if first enable)"; fi
+# policy; the one-time seed at the end of this script puts it there.
 
 # NOTE: uname and /proc/cmdline are deliberately NOT spoofed. A boot-completed uname spoof can never match
 # System.getProperty("os.version"), which is cached from the real uname at zygote start, so spoofing one source
@@ -98,14 +107,18 @@ fi
 "$guard" installed || log "Vector permission rule update failed"
 
 # Seed ksud's persisted SUSFS config once, so ksud re-applies the toggles at post-fs-data on later boots too (the
-# runtime calls above already cover the current boot). Seeded a single time.
-SEED=/data/adb/.susfs_defaults_seeded
-if [ ! -f "$SEED" ]; then
-    "$KSUD" susfs config enable 2>>"$LOG"
-    "$KSUD" susfs config hide_sus_mnts_for_non_su_procs add 2>>"$LOG"
-    "$KSUD" susfs config avc_log_spoofing add 2>>"$LOG"
-    : > "$SEED" 2>/dev/null
-    log "seeded persisted susfs config"
+# runtime calls above cover the current boot). Retried on the next boot until all three writes succeed.
+if [ ! -f "$SEED4" ]; then
+    ok=1
+    "$KSUD" susfs config enable 2>>"$LOG" || ok=0
+    "$KSUD" susfs config hide_sus_mnts_for_non_su_procs add 2>>"$LOG" || ok=0
+    "$KSUD" susfs config avc_log_spoofing add 2>>"$LOG" || ok=0
+    if [ "$ok" = 1 ]; then
+        : > "$SEED4" 2>/dev/null
+        log "seeded persisted susfs config"
+    else
+        log "persisted susfs config incomplete, will retry next boot"
+    fi
 fi
 
 # Seed the selinux_hide KSU feature persistently. Unlike SUSFS toggles (which go in .susfs.json),
@@ -113,18 +126,21 @@ fi
 # and the kernel retains backup_sepolicy only if selinux_hide=1 is present at that time.
 # On upgrade from an older ROM: the first boot has no backup (the kernel dropped it), so the runtime
 # enable fails with EAGAIN. That's fine — the save below ensures the NEXT boot retains the backup.
-# The seed marker is separate because existing installs already have .susfs_defaults_seeded.
-SEED3=/data/adb/.susfs_defaults_v3
-if [ ! -f "$SEED3" ]; then
-    # Write selinux_hide=1 into .feature_config regardless of whether the runtime enable succeeds.
-    # Uses the ksud feature protocol: check → get → set → save. If 'set' returns EAGAIN the value
-    # is still stored in ksud's in-memory state and 'save' writes it to disk for the next boot.
-    if ! "$KSUD" feature get selinux_hide 2>/dev/null | grep -q 'Value: 1'; then
+# .susfs_defaults_v5 exists only once ksud reported the feature as wanted (1; the kernel records that even when it
+# answers EAGAIN) and saved it; otherwise the next boot tries again. The older .susfs_defaults_v3 was written even when it failed,
+# which did not show while every boot turned the feature on; so it proves nothing.
+SEED5=/data/adb/.susfs_defaults_v5
+if [ ! -f "$SEED5" ]; then
+    hide_on() { "$KSUD" feature get selinux_hide 2>/dev/null | grep -q 'Value: 1'; }
+    if ! hide_on; then
         "$KSUD" feature set selinux_hide 1 2>>"$LOG" || log "selinux_hide runtime enable deferred to next reboot"
     fi
-    "$KSUD" feature save 2>>"$LOG" && log "seeded selinux_hide in feature_config" \
-                                    || log "feature save FAILED"
-    : > "$SEED3" 2>/dev/null
+    if "$KSUD" feature save 2>>"$LOG" && hide_on; then
+        : > "$SEED5" 2>/dev/null
+        log "seeded selinux_hide in feature_config"
+    else
+        log "selinux_hide not recorded or not saved, will retry next boot"
+    fi
 fi
 log "done"
 exit 0

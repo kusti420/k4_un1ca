@@ -247,6 +247,19 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/lockscreen/controller/AodBrightnessPreferenceController;->mPreference:Landroidx/preference/Preference;
 
+    invoke-static {}, Lcom/samsung/android/settings/lockscreen/LockUtils;->isSupportAodService()Z
+
+    move-result v0
+
+    if-eqz v0, :no_dependency
+
+    if-eqz p1, :no_dependency
+
+    const-string v0, "always_on_screen"
+
+    invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setDependency(Ljava/lang/String;)V
+
+    :no_dependency
     return-void
 .end method
 
@@ -266,6 +279,17 @@
     return p0
 
     :cond_0
+    invoke-static {}, Lcom/samsung/android/settings/lockscreen/LockUtils;->isSupportAodService()Z
+
+    move-result p0
+
+    if-nez p0, :has_aod
+
+    const/4 p0, 0x3
+
+    return p0
+
+    :has_aod
     const/4 p0, 0x0
 
     return p0

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">Réseau : uniquement %1$s, sur votre réseau domestique. Les liens renvoyés doivent mener à la même adresse.</string>
+    <string name="zzzzzzz_why_net">Réseau : uniquement %1$s, sur Internet. Les liens renvoyés doivent mener à la même adresse.</string>
+    <string name="zzzzzzz_why_bursts">Wi-Fi dans Abyss pendant la lecture : de brèves connexions de temps en temps (15 secondes à quelques minutes), pas en continu.</string>
+    <string name="zzzzzzz_why_continuous">Wi-Fi dans Abyss pendant toute la lecture : un flux en direct maintient le Wi-Fi activé et consomme plus de batterie que la musique du téléphone.</string>
+    <string name="zzzzzzz_why_media">Lit du son dans vos écouteurs.</string>
+    <string name="zzzzzzz_why_loads">Wi-Fi brièvement dans Abyss à l’ouverture d’une de ses listes.</string>
+    <string name="zzzzzzz_why_captures">Enregistre le titre écouté quand vous appuyez sur Volume bas + Marche/Arrêt (dans Captures).</string>
+    <string name="zzzzzzz_why_pure">N’exécute aucun code propre : Abyss affiche ses écrans et lit son audio. Il ne peut lire ni vos fichiers, ni les autres modules, ni vos clés.</string>
+    <string name="zzzzzzz_why_needed">%1$s est obligatoire</string>
+    <string name="zzzzzzz_why_text">%1$s doit être un texte</string>
+    <string name="zzzzzzz_why_length">%1$s : %2$s à %3$s caractères</string>
+    <string name="zzzzzzz_why_look">%1$s : format non valide</string>
+    <string name="zzzzzzz_why_number">%1$s doit être un nombre</string>
+    <string name="zzzzzzz_why_whole">%1$s doit être un nombre entier</string>
+    <string name="zzzzzzz_why_range">%1$s : de %2$s à %3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s : de %2$s à %3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">%1$s doit être activé ou désactivé</string>
+    <string name="zzzzzzz_why_choice">%1$s : choix non proposé</string>
+    <string name="zzzzzzz_why_choice_list">%1$s doit être une liste de choix</string>
+    <string name="zzzzzzz_why_pick_min">%1$s : au moins %2$s à sélectionner</string>
+    <string name="zzzzzzz_why_pick_max">%1$s : %2$s au maximum</string>
+</resources>

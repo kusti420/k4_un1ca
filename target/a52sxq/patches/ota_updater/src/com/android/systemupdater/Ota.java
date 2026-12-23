@@ -443,6 +443,25 @@ final class Ota {
         return failure;
     }
 
+    // The receipt's state, "install_state": "prepared" (saved, the job not yet known to be published), "queued"
+    // (both names published), "withdrawn" (taken back). cleanup() finishes it: it removes the receipt and writes
+    // "result". Only this class writes it. Receipts of 242 and earlier have no state and mean what "queued" does.
+    private static boolean published(SharedPreferences p) {
+        return "queued".equals(p.getString("install_state", "queued"));
+    }
+
+    // Recorded before our names are removed, so a process that stops halfway does not leave a receipt that reads
+    // as "the recovery took the job".
+    private static void withdraw(SharedPreferences p) {
+        if (!p.edit().putString("install_state", "withdrawn").commit())
+            android.util.Log.w("SystemUpdater", "Could not record the withdrawn job", null);
+    }
+
+    /** True while a recovery could still run a job: the download it names must not change. */
+    static boolean recoveryPending(SharedPreferences p) {
+        return ORS.exists() || p.contains("installing") && (published(p) || commandFile().exists());
+    }
+
     /** Publish only a complete script, keeping its inode under our own name as a receipt. */
     static synchronized void installAndReboot(Context c, Meta m) throws Exception {
         if (!systemUser()) throw new IllegalStateException("not the system user");
@@ -471,7 +490,11 @@ final class Ota {
             if (!installPowerOk(c)) throw new LowBatteryException();
             stage(staged, script());
             stage(stagedCommand(), command());
-            if (!p.edit().putString("installing", m.version).putInt("install_boot", boot).commit()) {
+            // What cleanup() needs after the reboot to tell the outcomes apart.
+            if (!p.edit().putString("installing", m.version).putInt("install_boot", boot)
+                    .putString("install_build", Build.DISPLAY).putString("install_sha", m.sha256)
+                    .putLong("install_log", recoveryLog().lastModified())
+                    .putString("install_state", "prepared").commit()) {
                 // Even a failed commit updated the process map. Undo it before
                 // another preference write can persist a job we never queued.
                 discardPreparation(p);
@@ -491,6 +514,9 @@ final class Ota {
             }
         }
         try {
+            // Both names exist from here on. Without this record the next boot reports no failure.
+            if (!p.edit().putString("install_state", "queued").commit())
+                throw new IOException("Could not save update state.");
             // Includes retries of an already published job. The finally block
             // retracts only our own script if power changed after publication.
             if (!installPowerOk(c)) throw new LowBatteryException();
@@ -503,8 +529,10 @@ final class Ota {
     }
 
     private static void clearScript(SharedPreferences p) throws IOException {
-        if (ownsScript()) Files.delete(ORS.toPath());
+        if (p.contains("installing")) withdraw(p);
+        // Reverse of publication: "command" never exists without the script having been published.
         if (ownsCommand()) Files.delete(commandFile().toPath());
+        if (ownsScript()) Files.delete(ORS.toPath());
         discardPreparation(p);
     }
 
@@ -513,7 +541,7 @@ final class Ota {
             // Retry a transient disk failure before a later boot can misreport
             // a cancelled preparation as an installation attempt.
             for (int attempt = 0; attempt < 2; attempt++)
-                if (p.edit().remove("installing").remove("install_boot").commit()) return;
+                if (p.edit().remove("installing").remove("install_boot").remove("install_state").commit()) return;
             throw new IOException("Could not clear cancelled update state.");
         } finally {
             Files.deleteIfExists(stagedScript().toPath());
@@ -551,35 +579,75 @@ final class Ota {
         }
     }
 
-    /** Clean up our own unconsumed job and report the result after a new boot. */
-    static synchronized void cleanup(Context c) {
+    /** K4 and stock recovery describe their last install here. TWRP does not. */
+    private static File recoveryLog() {
+        return new File(ORS.getParentFile(), "last_install");
+    }
+
+    /**
+     * Why the recovery refused or stopped our package, as a string resource name; null when it left no word about
+     * this attempt, "" when it reports our package failed with a code we have no words for. Format: package path, 1 or 0, then lines such as "error: 21" (otautil/error_code.h).
+     */
+    private static String recoveryReason(long before) {
+        try {
+            File log = recoveryLog();
+            if (log.lastModified() == before) return null;
+            String[] lines = new String(Files.readAllBytes(log.toPath()), StandardCharsets.ISO_8859_1).split("\n");
+            if (lines.length < 3 || !lines[0].equals(ZIP.getAbsolutePath()) || !lines[1].equals("0")) return null;
+            for (String line : lines) {
+                switch (line) {
+                    case "error: 20": return "ota_result_battery";
+                    case "error: 21": case "error: 22": case "error: 26": return "ota_result_file";
+                    case "error: 24": case "error: 25": case "error: 27": case "error: 28":
+                        return "ota_result_installer";
+                }
+            }
+            return "";
+        } catch (IOException e) {
+            android.util.Log.w("SystemUpdater", "Could not read the recovery's install log", e);
+        }
+        return null;
+    }
+
+    /**
+     * Clean up our own unconsumed job and record the result after a new boot. This is the only writer of "result".
+     * True when this call recorded one, which happens once per attempt. An attempt is recorded as failed only when a
+     * recovery finished our published job, or itself reports that it ran our package, and the same build is still
+     * running; anything else that is not a success is silent. A job never published leaves the earlier result.
+     */
+    static synchronized boolean cleanup(Context c) {
         // Preferences are per user, but the recovery queue and downloads are shared.
-        if (!systemUser()) return;
+        if (!systemUser()) return false;
         SharedPreferences p = prefs(c);
         String installing = p.getString("installing", null);
         if (installing != null && p.contains("install_boot")) {
             int boot = bootCount(c);
             int queued = p.getInt("install_boot", -1);
-            if (boot < 0 || boot == queued) return;
+            if (boot < 0 || boot == queued) return false;
             if (queued < 0) {
                 // Older jobs could record -1. Establish a baseline, then wait
                 // for a proven boot change before consuming the receipt.
                 p.edit().putInt("install_boot", boot).apply();
-                return;
+                return false;
             }
         }
+        boolean published = published(p);
+        // Both recoveries remove "command" when they leave. Still there: none has finished our job.
+        boolean unfinished;
         try {
+            unfinished = has(commandFile(), command());
             // Older versions have no inode receipt. Their recorded version and exact
             // legacy script are the only evidence that they left work for us to remove.
             if (installing != null && !p.contains("install_boot") && has(ORS, script()))
                 Files.delete(ORS.toPath());
-            if (ownsScript()) Files.delete(ORS.toPath());
+            if (unfinished && installing != null) withdraw(p);
             if (has(commandFile(), command())) Files.delete(commandFile().toPath());
+            if (ownsScript()) Files.delete(ORS.toPath());
             Files.deleteIfExists(stagedScript().toPath());
             Files.deleteIfExists(stagedCommand().toPath());
         } catch (IOException e) {
             android.util.Log.w("SystemUpdater", "Could not clean up recovery job", e);
-            return;
+            return false;
         }
         Meta m = cached(c);
         // A later check can advertise a different build, including a rollback.
@@ -593,12 +661,32 @@ final class Ota {
         }
         if (installing == null) {
             String result = p.getString("result", "");
-            if (result.startsWith("fail:") && compare(currentVersion(), result.substring(5)) >= 0)
+            String failedOn = p.getString("result_build", null);
+            // Updated since, by any route: the failure is no longer about this system.
+            if (result.startsWith("fail:") && (compare(currentVersion(), result.substring(5)) >= 0
+                    || failedOn != null && !failedOn.equals(Build.DISPLAY)))
                 p.edit().remove("result").apply();
-        } else {
-            p.edit().remove("installing").remove("install_boot")
-                    .putString("result", compare(currentVersion(), installing) >= 0 ? "ok:" + installing : "fail:" + installing)
-                    .apply();
+            return false;
         }
+        var edit = p.edit();
+        String outcome = null;
+        if (compare(currentVersion(), installing) >= 0) {
+            outcome = "ok:" + installing;
+        } else if (!unfinished && Build.DISPLAY.equals(p.getString("install_build", null))) {
+            String why = recoveryReason(p.getLong("install_log", 0));
+            // Without the "queued" record only the recovery's own report says that it ran our package.
+            if (published || why != null) {
+                outcome = "fail:" + installing;
+                if (why == null || why.isEmpty()) edit.remove("result_why"); else edit.putString("result_why", why);
+                edit.putString("result_build", Build.DISPLAY)
+                        .putString("result_sha", p.getString("install_sha", null));
+            }
+        }
+        if (outcome != null) edit.putString("result", outcome);
+        else if (published || !Build.DISPLAY.equals(p.getString("install_build", null))) edit.remove("result");
+        boolean saved = edit.remove("installing").remove("install_boot").remove("install_build")
+                .remove("install_sha").remove("install_log")
+                .remove("install_state").commit();
+        return saved && outcome != null;
     }
 }

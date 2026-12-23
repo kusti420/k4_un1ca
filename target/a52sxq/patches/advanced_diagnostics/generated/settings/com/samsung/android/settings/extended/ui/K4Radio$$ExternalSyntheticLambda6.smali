@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda6;->f$0:Landroid/telephony/TelephonyManager;
 
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$4(Landroid/telephony/TelephonyManager;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$10(Landroid/telephony/TelephonyManager;)Ljava/lang/String;
 
     move-result-object v0
 

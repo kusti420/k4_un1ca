@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 -B test/summary_fit.py
 resource=system/priv-app/SecSettings/SecSettings.apk/res
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -32,7 +33,7 @@ def tags(node):
 shared=ET.parse(repo/keys.SHARED/'values/strings.xml')
 markup={x.attrib['name']:tags(x) for x in shared.findall('string')}
 problems=[]
-for lang in keys.LANGS:
+for lang in keys.LANGS+keys.PARTIAL:
     path=root/('values-'+lang)/'a52sxq_labels.xml'
     if not path.exists():
         problems.append('%s: no pack, %d untranslated: %s'%(lang,len(wanted[lang]),' '.join(sorted(wanted[lang]))))
@@ -41,7 +42,9 @@ for lang in keys.LANGS:
     names=[x.attrib['name'] for x in xml]
     assert len(set(names))==len(names),(lang,'duplicate',{k for k in names if names.count(k)>1})
     missing,extra=wanted[lang]-set(names),set(names)-wanted[lang]
-    if missing:
+    if missing and lang in keys.PARTIAL:
+        print('%s: %d texts stay English: %s'%(lang,len(missing),' '.join(sorted(missing))))
+    elif missing:
         problems.append('%s: %d untranslated: %s'%(lang,len(missing),' '.join(sorted(missing))))
     if extra:
         problems.append('%s: %d keys nobody adds, or another module translates: %s'%(lang,len(extra),' '.join(sorted(extra))))
@@ -60,12 +63,13 @@ for lang in keys.LANGS:
             assert node.tag=='string-array' and len(items)==len(arrays[k]) and all(items),(lang,k)
             assert len(set(items))==len(set(arrays[k])),(lang,k,'two list entries read the same')
 installed=re.findall(r'for lang in (.+); do',Path('customize.sh').read_text())[0].split()
-if sorted(installed)!=sorted(keys.LANGS):
+if sorted(installed)!=sorted(keys.LANGS+keys.PARTIAL):
     problems.append('customize.sh installs only %s'%installed)
+problems+=map(str,keys.copies(repo,defaults)+keys.java_gaps(repo))
 assert not problems,'untranslated or surplus keys\n'+'\n'.join(problems)
 
 # Properties of particular texts.
-for lang in keys.LANGS:
+for lang in keys.LANGS+keys.PARTIAL:
     xml=ET.parse(root/('values-'+lang)/'a52sxq_labels.xml')
     strings={x.attrib['name']:x.text for x in xml.findall('string')}
     found={x.attrib['name']:[i.text for i in x] for x in xml.findall('string-array')}

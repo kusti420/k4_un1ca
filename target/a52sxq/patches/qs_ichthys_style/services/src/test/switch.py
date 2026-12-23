@@ -24,11 +24,21 @@ FAKES = {
     "android.content.ContentResolver": """public class ContentResolver {
         public int registrations, reads;
         public boolean fail;
+        public String forcedOff;
+        public java.util.Set<String> watched=new java.util.HashSet<>();
         public int outage;
         public String enabled="1", floor=".65";
-        public android.os.Bundle call(String uri,String op,String key,android.os.Bundle args){
+        public android.os.Bundle call(android.net.Uri u,String op,String key,android.os.Bundle args){
             assert android.os.Binder.identity==0;
-            assert op.equals("GET_system") && uri.equals(key);
+            assert u.s.equals(key);
+            if(op.equals("GET_global")){
+                assert key.equals("k4_shoal_forced_off");
+                if(fail) throw new SecurityException();
+                android.os.Bundle g=new android.os.Bundle();
+                g.value=forcedOff;
+                return g;
+            }
+            assert op.equals("GET_system");
             int user=args.user==-2?android.provider.Settings.System.current:args.user;
             boolean toggle=key.equals("auto_brightness_min_floor_enabled");
             assert toggle || key.equals("auto_brightness_min_floor");
@@ -40,8 +50,8 @@ FAKES = {
             return reply;
         }
         public android.database.ContentObserver observer;
-        public void registerContentObserver(String uri,boolean tree,android.database.ContentObserver o,int user) {
-            assert user == -1; registrations++; observer=o;
+        public void registerContentObserver(android.net.Uri u,boolean tree,android.database.ContentObserver o,int user) {
+            assert user == -1; registrations++; watched.add(u.s); observer=o;
         }
         public void unregisterContentObserver(android.database.ContentObserver o) {}
     }""",
@@ -49,16 +59,27 @@ FAKES = {
         public ContentObserver(Object handler) {}
         public abstract void onChange(boolean self);
     }""",
+    "android.net.Uri": "public class Uri { public final String s; public Uri(String s){this.s=s;} }",
     "android.os.SystemClock": """public class SystemClock {
         public static long now=2000;
         public static long uptimeMillis(){return now;}
     }""",
+    "android.os.SystemProperties": """public class SystemProperties {
+        public static String style="shoal";
+        public static String get(String k,String d){
+            assert k.equals("persist.sys.qs_panel_style");
+            return style==null?d:style;
+        }
+    }""",
     "android.util.Log": "public class Log { public static int i(String tag,String msg){return 0;} }",
     "android.provider.Settings": """import android.content.ContentResolver;
     public class Settings {
+        public static class Global {
+            public static android.net.Uri getUriFor(String k){return new android.net.Uri(k);}
+        }
         public static class System {
             public static int current;
-            public static String getUriFor(String k){return k;}
+            public static android.net.Uri getUriFor(String k){return new android.net.Uri(k);}
             public static int getIntForUser(ContentResolver cr,String k,int def,int user){
                 cr.reads++;
                 if(cr.outage==1)return def;
@@ -102,7 +123,29 @@ FAKES = {
             assert android.os.Binder.identity==42;
             if(got!=expected)throw new AssertionError("floor expected "+expected+" got "+got);
         }
+        // The floor is the Shoal panel's: in force only while that panel is wanted; the stored keys are never written.
+        static void panel() throws Exception {
+            AutomaticBrightnessController c=new AutomaticBrightnessController();
+            android.content.ContentResolver cr=c.mContext.cr;
+            check(c,.65f);
+            assert cr.watched.contains("k4_qs_style_restart") && cr.watched.contains("k4_shoal_forced_off");
+            for(String off:new String[]{"off","",null}){
+                android.os.SystemProperties.style=off;
+                check(c,.1f);
+                android.os.SystemProperties.style="shoal";
+                check(c,.65f); // the stored value returns with the panel
+            }
+            cr.forcedOff="1"; // the crash guard, even if the property write failed
+            cr.observer.onChange(false);
+            c.drain();
+            check(c,.1f);
+            cr.forcedOff=null;
+            cr.observer.onChange(false);
+            c.drain();
+            check(c,.65f);
+        }
         public static void main(String[] args) throws Exception {
+            panel();
             AutomaticBrightnessController c=new AutomaticBrightnessController();
             check(c,.65f);
             switchTo(c,10);
@@ -134,7 +177,7 @@ FAKES = {
             switchTo(c,0);
             c.drain();
             check(c,.65f);
-            assert updates==c.updates && c.mContext.cr.registrations==2;
+            assert updates==c.updates && c.mContext.cr.registrations==4;
             AutomaticBrightnessController cold=new AutomaticBrightnessController();
             switchTo(cold,10);
             Settings.System.current=0; // the display has the authoritative ID before first apply

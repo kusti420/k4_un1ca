@@ -317,339 +317,343 @@
 .end method
 
 .method static extraDim(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)Z
-    .registers 28
-
-    .line 645
-    const-string v0, "reduce_bright_colors_persist_across_reboots"
-
-    const-string v1, "reduce_bright_colors_activated"
-
-    const-string v2, "extra dim dialog"
-
-    const-string v3, "ShoalQs"
-
-    const/4 v4, 0x0
-
-    :try_start_9
-    invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    .line 647
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->capture(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
-
-    move-result-object v8
+    .registers 29
 
     .line 648
-    if-nez v8, :cond_14
+    move-object/from16 v5, p1
 
-    return v4
+    const-string v6, "reduce_bright_colors_persist_across_reboots"
 
-    .line 649
-    :cond_14
-    iget-object v6, v8, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->context:Landroid/content/Context;
+    const-string v7, "reduce_bright_colors_activated"
 
-    .line 650
-    invoke-virtual {v6}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    const-string v8, "extra dim dialog"
 
-    move-result-object v9
+    const-string v9, "ShoalQs"
 
-    .line 651
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->newDialog(Landroid/content/Context;)Lcom/android/systemui/statusbar/phone/SystemUIDialog;
+    const/4 v10, 0x0
 
-    move-result-object v12
-
-    .line 652
-    invoke-virtual {v12}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->getContext()Landroid/content/Context;
-
-    move-result-object v14
-
-    .line 653
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->theme(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
-
-    move-result-object v15
-
-    .line 654
-    const-string v5, "reduce_bright_colors_feature_name"
-
-    const-string v6, "sec_reduce_bright_colors_feature_name"
-
-    const-string v7, "Extra dim"
-
-    .line 655
-    invoke-static {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-static {v14, v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v6
-
-    invoke-static {v6}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 654
-    invoke-static {v14, v5, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v5
-
-    .line 656
-    invoke-virtual {v12, v5}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setTitle(Ljava/lang/CharSequence;)V
-
-    .line 657
-    invoke-static {v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v13
-
-    .line 658
-    const/4 v6, 0x1
-
-    new-array v7, v6, [Z
-
-    aput-boolean v4, v7, v4
-
-    .line 659
-    invoke-static {v9, v1, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-
-    move-result v10
-
-    if-eqz v10, :cond_50
-
-    move v10, v6
-
-    goto :goto_51
-
-    :cond_50
-    move v10, v4
-
-    :goto_51
-    move v11, v6
-
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda7;
-
-    move v4, v10
-
-    move/from16 v23, v11
-
-    move-object/from16 v10, p0
-
-    move-object/from16 v11, p1
-
-    invoke-direct/range {v6 .. v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda7;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
-
-    move-object/from16 v25, v7
-
-    move-object v7, v6
-
-    move-object/from16 v6, v25
-
-    invoke-static {v13, v15, v5, v4, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
-
-    move-result-object v4
-
-    .line 663
-    const/high16 v7, 0x41400000    # 12.0f
-
-    invoke-static {v13, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
-
-    .line 664
-    move-object v10, v13
-
-    new-instance v13, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
-
-    const-string v11, "Intensity"
-
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v16
-
-    new-instance v20, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda8;
-
-    invoke-direct/range {v20 .. v20}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda8;-><init>()V
-
-    const-string v11, "Dimmer"
-
-    .line 665
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v21
-
-    const-string v11, "Brighter"
-
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v22
-
-    const/16 v17, 0x0
-
-    const/16 v18, 0x64
-
-    const/16 v19, 0x1
-
-    invoke-direct/range {v13 .. v22}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;IIILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
-
-    .line 666
-    invoke-virtual {v10, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 667
-    invoke-static {v10, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
-
-    .line 668
-    const-string v7, "Keep on after restart"
-
-    invoke-static {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    .line 669
-    const/4 v11, 0x0
-
-    invoke-static {v9, v0, v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-
-    move-result v16
-
-    if-eqz v16, :cond_a5
-
-    move/from16 v11, v23
-
-    goto :goto_a6
-
-    :cond_a5
-    const/4 v11, 0x0
-
-    :goto_a6
-    move-object/from16 v16, v0
-
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda9;
-
-    invoke-direct {v0, v6, v8, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda9;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;)V
-
-    invoke-static {v10, v15, v7, v11, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
+    :try_start_b
+    invoke-virtual/range {p0 .. p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 690
-    const-string v11, "Hold volume keys to toggle"
+    .line 650
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->capture(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    invoke-static {v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+
+    .line 651
+    if-nez v2, :cond_16
+
+    return v10
+
+    .line 652
+    :cond_16
+    iget-object v1, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->context:Landroid/content/Context;
+
+    .line 653
+    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v3
+
+    .line 654
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->newDialog(Landroid/content/Context;)Lcom/android/systemui/statusbar/phone/SystemUIDialog;
+
+    move-result-object v13
+
+    .line 655
+    invoke-virtual {v13}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->getContext()Landroid/content/Context;
+
+    move-result-object v15
+
+    .line 656
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->theme(Landroid/content/Context;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object v11
 
-    .line 691
-    move-object/from16 v17, v13
+    .line 657
+    const-string v0, "reduce_bright_colors_feature_name"
 
-    new-instance v13, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;
+    const-string v1, "sec_reduce_bright_colors_feature_name"
 
-    invoke-direct {v13, v8, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;[Z)V
+    const-string v4, "Extra dim"
 
-    .line 692
-    move-object/from16 v18, v1
+    .line 658
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->-$$Nest$fgetsaved(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;)Z
+    move-result-object v4
 
-    move-result v1
-
-    invoke-static {v13}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-object/from16 v19, v6
-
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda10;
-
-    invoke-direct {v6, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda10;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;)V
-
-    invoke-static {v10, v15, v11, v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
+    invoke-static {v15, v1, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v1
 
-    .line 693
-    invoke-virtual {v4, v5}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    .line 694
-    invoke-virtual {v0, v7}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
+    move-result-object v1
 
-    .line 695
-    invoke-virtual {v1, v11}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
+    .line 657
+    invoke-static {v15, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
-    .line 696
-    const-string v5, "Extra dim settings"
+    move-result-object v12
 
-    invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    .line 659
+    invoke-virtual {v13, v12}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setTitle(Ljava/lang/CharSequence;)V
 
-    move-result-object v5
+    .line 660
+    invoke-static {v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda11;
+    move-result-object v14
 
-    move-object/from16 v11, p1
+    .line 661
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda7;
 
-    invoke-direct {v6, v8, v11, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+    move-object/from16 v4, p0
 
-    invoke-static {v10, v15, v5, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->link(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+    invoke-direct {v0, v13, v2, v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
 
-    .line 700
-    invoke-static {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->scroll(Landroid/widget/LinearLayout;)Landroid/widget/ScrollView;
+    invoke-static {v14, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->onScreenChange(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
 
-    move-result-object v5
+    .line 664
+    const/4 v0, 0x1
 
-    invoke-virtual {v12, v5}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setView(Landroid/view/View;)V
+    new-array v1, v0, [Z
 
-    .line 701
-    const-string v5, "quick_settings_done"
+    aput-boolean v10, v1, v10
 
-    const-string v6, "Done"
+    .line 665
+    invoke-static {v3, v7, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
-    invoke-static {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    move-result v16
+
+    if-eqz v16, :cond_5b
+
+    move v10, v0
+
+    :cond_5b
+    move/from16 v16, v0
+
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda8;
+
+    move/from16 v25, v16
+
+    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda8;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+
+    move-object/from16 v26, v1
+
+    move-object v1, v0
+
+    move-object/from16 v0, v26
+
+    invoke-static {v14, v11, v12, v10, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
+
+    move-result-object v10
+
+    .line 669
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-static {v14, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
+
+    .line 670
+    new-instance v20, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
+
+    const-string v4, "Intensity"
+
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v17
+
+    new-instance v21, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda9;
+
+    invoke-direct/range {v21 .. v21}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda9;-><init>()V
+
+    const-string v4, "Dimmer"
+
+    .line 671
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v22
+
+    const-string v4, "Brighter"
+
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v23
+
+    const/16 v18, 0x0
+
+    const/16 v19, 0x64
+
+    move-object v4, v14
+
+    move-object/from16 v14, v20
+
+    const/16 v20, 0x1
+
+    move-object/from16 v16, v11
+
+    invoke-direct/range {v14 .. v23}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;IIILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
+
+    .line 672
+    invoke-virtual {v4, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 673
+    invoke-static {v4, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
+
+    .line 674
+    const-string v1, "Keep on after restart"
+
+    invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 675
+    move-object/from16 v21, v7
+
+    const/4 v7, 0x0
+
+    invoke-static {v3, v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+    move-result v16
+
+    if-eqz v16, :cond_b1
+
+    move/from16 v7, v25
+
+    goto :goto_b2
+
+    :cond_b1
+    const/4 v7, 0x0
+
+    :goto_b2
+    move-object/from16 v22, v6
+
+    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda10;
+
+    invoke-direct {v6, v0, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda10;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;)V
+
+    invoke-static {v4, v11, v1, v7, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
 
     move-result-object v6
 
-    invoke-static {v14, v5, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+    .line 696
+    const-string v7, "Hold volume keys to toggle"
 
-    move-result-object v5
+    invoke-static {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda12;
+    move-result-object v7
 
-    invoke-direct {v6, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+    .line 697
+    move-object/from16 v20, v14
 
-    const/4 v7, -0x1
+    new-instance v14, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;
 
-    invoke-virtual {v12, v7, v5, v6}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
+    invoke-direct {v14, v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;[Z)V
 
-    .line 703
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;
+    .line 698
+    move-object/from16 v16, v0
 
-    move-object/from16 v10, p0
+    invoke-static {v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->-$$Nest$fgetsaved(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;)Z
 
-    move-object/from16 v7, v17
+    move-result v0
 
-    invoke-direct/range {v6 .. v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+    invoke-static {v14}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-object v15, v7
+    move-object/from16 v17, v3
 
-    iput-object v6, v15, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Listener;
+    new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda11;
 
-    .line 735
-    new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda13;
+    invoke-direct {v3, v14}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;)V
 
-    move-object v14, v1
+    invoke-static {v4, v11, v7, v0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->switchRow(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;ZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
 
-    move-object v10, v4
+    move-result-object v0
 
-    move-object v7, v8
+    .line 699
+    invoke-virtual {v10, v12}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-object v11, v9
+    .line 700
+    invoke-virtual {v6, v1}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-object v8, v12
+    .line 701
+    invoke-virtual {v0, v7}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    move-object/from16 v9, v19
+    .line 702
+    const-string v1, "Extra dim settings"
 
-    move-object v12, v0
+    invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-direct/range {v6 .. v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda13;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;[ZLandroid/widget/Switch;Landroid/content/ContentResolver;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
+    move-result-object v1
 
-    move-object v9, v11
+    new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda12;
 
-    .line 747
-    invoke-static/range {v18 .. v18}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+    invoke-direct {v3, v2, v5, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+
+    invoke-static {v4, v11, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->link(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
+
+    .line 706
+    invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->scroll(Landroid/widget/LinearLayout;)Landroid/widget/ScrollView;
+
+    move-result-object v1
+
+    invoke-virtual {v13, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setView(Landroid/view/View;)V
+
+    .line 707
+    const-string v1, "quick_settings_done"
+
+    const-string v3, "Done"
+
+    invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v15, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda13;
+
+    invoke-direct {v3, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda13;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+
+    const/4 v4, -0x1
+
+    invoke-virtual {v13, v4, v1, v3}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
+
+    .line 709
+    move-object/from16 v19, v0
+
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;
+
+    move-object/from16 v4, p0
+
+    move-object/from16 v3, v17
+
+    move-object/from16 v1, v20
+
+    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+
+    iput-object v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Listener;
+
+    .line 741
+    new-instance v11, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda14;
+
+    move-object/from16 v20, v1
+
+    move-object v12, v2
+
+    move-object/from16 v17, v6
+
+    move-object v15, v10
+
+    move-object/from16 v18, v14
+
+    move-object/from16 v14, v16
+
+    move-object/from16 v16, v3
+
+    invoke-direct/range {v11 .. v20}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda14;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;[ZLandroid/widget/Switch;Landroid/content/ContentResolver;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
+
+    .line 753
+    invoke-static/range {v21 .. v21}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0
 
@@ -659,45 +663,45 @@
 
     move-result-object v1
 
-    .line 748
-    invoke-static/range {v16 .. v16}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+    .line 754
+    invoke-static/range {v22 .. v22}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    const-string v4, "accessibility_shortcut_target_service"
+
+    invoke-static {v4}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v4
 
-    const-string v5, "accessibility_shortcut_target_service"
-
-    invoke-static {v5}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v5
-
-    filled-new-array {v0, v1, v4, v5}, [Landroid/net/Uri;
+    filled-new-array {v0, v1, v2, v4}, [Landroid/net/Uri;
 
     move-result-object v0
 
-    .line 747
+    .line 753
     const/4 v1, 0x0
 
-    invoke-static {v8, v9, v6, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->follow(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/ContentResolver;Ljava/lang/Runnable;Ljava/lang/Runnable;[Landroid/net/Uri;)V
+    invoke-static {v13, v3, v11, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->follow(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/ContentResolver;Ljava/lang/Runnable;Ljava/lang/Runnable;[Landroid/net/Uri;)V
 
-    .line 749
-    invoke-virtual {v8}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->show()V
+    .line 755
+    invoke-virtual {v13}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->show()V
 
-    .line 750
-    invoke-static {v3, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_143
-    .catchall {:try_start_9 .. :try_end_143} :catchall_144
+    .line 756
+    invoke-static {v9, v8}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_153
+    .catchall {:try_start_b .. :try_end_153} :catchall_154
 
-    .line 751
-    return v23
+    .line 757
+    return v25
 
-    .line 752
-    :catchall_144
+    .line 758
+    :catchall_154
     move-exception v0
 
-    .line 753
-    invoke-static {v3, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 759
+    invoke-static {v9, v8, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 754
+    .line 760
     const/16 v24, 0x0
 
     return v24
@@ -899,7 +903,7 @@
 
     .line 107
     :cond_23
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda22;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda24;
 
     move-object v4, p0
 
@@ -909,7 +913,7 @@
 
     move-object v1, p4
 
-    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda22;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Lcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Landroid/content/Context;)V
+    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda24;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Lcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Landroid/content/Context;)V
 
     iput-object v0, v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$EyeClick;->completion:Ljava/lang/Runnable;
 
@@ -957,11 +961,11 @@
     if-eqz p1, :cond_56
 
     .line 122
-    new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda23;
+    new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda25;
 
     move-object/from16 v4, p6
 
-    invoke-direct {v5, v4, p4, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda23;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;)V
+    invoke-direct {v5, v4, p4, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda25;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;)V
 
     move-object v0, p0
 
@@ -1453,7 +1457,7 @@
     nop
 
     .line 326
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda28;
 
     move-object v5, p0
 
@@ -1463,7 +1467,7 @@
 
     move-object v6, p4
 
-    invoke-direct/range {v1 .. v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;-><init>(Ljava/lang/Object;ILcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Ljava/lang/Runnable;II)V
+    invoke-direct/range {v1 .. v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda28;-><init>(Ljava/lang/Object;ILcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Ljava/lang/Runnable;II)V
 
     invoke-static {p3, v4, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs;->requestEyeChange(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$EyeAction;)Z
 
@@ -1660,16 +1664,16 @@
     invoke-direct {v0, v1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$1;-><init>(Landroid/os/Handler;Ljava/lang/Runnable;)V
 
     .line 456
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda24;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;
 
-    invoke-direct {v1, p4, p1, v0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda24;-><init>([Landroid/net/Uri;Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;)V
+    invoke-direct {v1, p4, p1, v0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;-><init>([Landroid/net/Uri;Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;)V
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
 
     .line 464
-    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda25;
+    new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda27;
 
-    invoke-direct {p2, p1, v0, p3, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda25;-><init>(Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+    invoke-direct {p2, p1, v0, p3, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda27;-><init>(Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
 
     invoke-virtual {p0, p2}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
@@ -1677,10 +1681,37 @@
     return-void
 .end method
 
-.method static synthetic lambda$extraDim$0([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/widget/CompoundButton;Z)V
+.method static synthetic lambda$extraDim$0(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+    .registers 5
+
+    .line 662
+    sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->current:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
+
+    if-ne v0, p0, :cond_13
+
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->isShowing()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_13
+
+    invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_13
+
+    invoke-static {p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->extraDim(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)Z
+
+    .line 663
+    :cond_13
+    return-void
+.end method
+
+.method static synthetic lambda$extraDim$1([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/widget/CompoundButton;Z)V
     .registers 7
 
-    .line 660
+    .line 666
     const/4 p5, 0x0
 
     aget-boolean p0, p0, p5
@@ -1695,7 +1726,7 @@
 
     goto :goto_1b
 
-    .line 661
+    .line 667
     :cond_c
     const-string p0, "reduce_bright_colors_activated"
 
@@ -1712,45 +1743,20 @@
 
     invoke-static {p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->click(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
 
-    .line 662
+    .line 668
     :cond_1a
     return-void
 
-    .line 660
+    .line 666
     :cond_1b
     :goto_1b
     return-void
 .end method
 
-.method static synthetic lambda$extraDim$1(I)Ljava/lang/CharSequence;
-    .registers 2
-
-    .line 665
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    const-string v0, "%"
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
 .method static synthetic lambda$extraDim$2([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/content/ContentResolver;Landroid/widget/CompoundButton;Z)V
     .registers 11
 
-    .line 671
+    .line 677
     const-string v0, "ShoalQs"
 
     const-string v1, "reduce_bright_colors_persist_across_reboots"
@@ -1769,7 +1775,7 @@
 
     goto :goto_4a
 
-    .line 673
+    .line 679
     :cond_10
     const/4 v3, 0x1
 
@@ -1790,27 +1796,27 @@
 
     if-nez v4, :cond_21
 
-    .line 674
+    .line 680
     const-string v4, "extra dim keep on rejected"
 
     invoke-static {v0, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_21
     .catchall {:try_start_16 .. :try_end_21} :catchall_22
 
-    .line 678
+    .line 684
     :cond_21
     goto :goto_28
 
-    .line 676
+    .line 682
     :catchall_22
     move-exception v4
 
-    .line 677
+    .line 683
     const-string v5, "extra dim keep on"
 
     invoke-static {v0, v5, v4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 680
+    .line 686
     :goto_28
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
@@ -1820,7 +1826,7 @@
 
     return-void
 
-    .line 681
+    .line 687
     :cond_2f
     xor-int/lit8 p1, p4, 0x1
 
@@ -1837,41 +1843,41 @@
     :cond_39
     move p1, v2
 
-    .line 682
+    .line 688
     :goto_3a
     if-ne p1, p4, :cond_3d
 
     return-void
 
-    .line 683
+    .line 689
     :cond_3d
     aput-boolean v3, p0, v2
 
-    .line 685
+    .line 691
     :try_start_3f
     invoke-virtual {p3, p1}, Landroid/widget/CompoundButton;->setChecked(Z)V
     :try_end_42
     .catchall {:try_start_3f .. :try_end_42} :catchall_46
 
-    .line 687
+    .line 693
     aput-boolean v2, p0, v2
 
-    .line 688
+    .line 694
     nop
 
-    .line 689
+    .line 695
     return-void
 
-    .line 687
+    .line 693
     :catchall_46
     move-exception p1
 
     aput-boolean v2, p0, v2
 
-    .line 688
+    .line 694
     throw p1
 
-    .line 671
+    .line 677
     :cond_4a
     :goto_4a
     return-void
@@ -1880,7 +1886,7 @@
 .method static synthetic lambda$extraDim$3(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/view/View;)V
     .registers 4
 
-    .line 697
+    .line 703
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result p0
@@ -1895,18 +1901,18 @@
 
     invoke-static {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->start(Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Intent;)V
 
-    .line 698
+    .line 704
     :cond_10
     invoke-virtual {p2}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
-    .line 699
+    .line 705
     return-void
 .end method
 
 .method static synthetic lambda$extraDim$4(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 702
+    .line 708
     invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
     return-void
@@ -1915,20 +1921,20 @@
 .method static synthetic lambda$extraDim$5(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;[ZLandroid/widget/Switch;Landroid/content/ContentResolver;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;Landroid/widget/Switch;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
     .registers 10
 
-    .line 736
+    .line 742
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result p0
 
     if-nez p0, :cond_a
 
-    .line 737
+    .line 743
     invoke-virtual {p1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
-    .line 738
+    .line 744
     return-void
 
-    .line 740
+    .line 746
     :cond_a
     const/4 p0, 0x0
 
@@ -1936,7 +1942,7 @@
 
     aput-boolean p1, p2, p0
 
-    .line 741
+    .line 747
     const-string v0, "reduce_bright_colors_activated"
 
     invoke-static {p4, v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
@@ -1955,7 +1961,7 @@
     :goto_19
     invoke-virtual {p3, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 742
+    .line 748
     const-string p3, "reduce_bright_colors_persist_across_reboots"
 
     invoke-static {p4, p3, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
@@ -1972,13 +1978,13 @@
     :goto_26
     invoke-virtual {p5, p1}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 743
+    .line 749
     invoke-virtual {p6, p7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->sync(Landroid/widget/CompoundButton;)V
 
-    .line 744
+    .line 750
     aput-boolean p0, p2, p0
 
-    .line 745
+    .line 751
     const-string p1, "reduce_bright_colors_level"
 
     invoke-static {p4, p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->sec(Landroid/content/ContentResolver;Ljava/lang/String;I)I
@@ -1991,7 +1997,7 @@
 
     invoke-virtual {p8, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setValue(I)V
 
-    .line 746
+    .line 752
     return-void
 .end method
 
@@ -2719,10 +2725,37 @@
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$0(I)Ljava/lang/CharSequence;
+.method static synthetic lambda$showNightLight$0(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+    .registers 5
+
+    .line 500
+    sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->current:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
+
+    if-ne v0, p0, :cond_13
+
+    invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->isShowing()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_13
+
+    invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_13
+
+    invoke-static {p2, p3, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->showNightLight(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;)Z
+
+    .line 501
+    :cond_13
+    return-void
+.end method
+
+.method static synthetic lambda$showNightLight$1(I)Ljava/lang/CharSequence;
     .registers 1
 
-    .line 506
+    .line 509
     invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p0
@@ -2730,10 +2763,10 @@
     return-object p0
 .end method
 
-.method static synthetic lambda$showNightLight$1(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/view/View;)V
+.method static synthetic lambda$showNightLight$2(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/view/View;)V
     .registers 6
 
-    .line 510
+    .line 513
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result p0
@@ -2758,40 +2791,40 @@
 
     invoke-static {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->start(Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Intent;)V
 
-    .line 512
+    .line 515
     :cond_1b
     invoke-virtual {p2}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
-    .line 513
+    .line 516
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$2(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/DialogInterface;I)V
+.method static synthetic lambda$showNightLight$3(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 516
+    .line 519
     invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$3(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;[ZLandroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
+.method static synthetic lambda$showNightLight$4(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;[ZLandroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
     .registers 6
 
-    .line 520
+    .line 523
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result p0
 
     if-nez p0, :cond_a
 
-    .line 521
+    .line 524
     invoke-virtual {p1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->dismiss()V
 
-    .line 522
+    .line 525
     return-void
 
-    .line 525
+    .line 528
     :cond_a
     const/4 p0, 0x0
 
@@ -2809,7 +2842,7 @@
     :goto_14
     invoke-virtual {p2, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;->setSelected(I)V
 
-    .line 526
+    .line 529
     const-string p0, "blue_light_filter_opacity"
 
     const/4 p1, 0x5
@@ -2820,14 +2853,14 @@
 
     invoke-virtual {p5, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->setValue(I)V
 
-    .line 527
+    .line 530
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$4(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;[ZLjava/lang/Runnable;I)V
+.method static synthetic lambda$showNightLight$5(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;[ZLjava/lang/Runnable;I)V
     .registers 7
 
-    .line 530
+    .line 533
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result v0
@@ -2836,37 +2869,37 @@
 
     return-void
 
-    .line 531
+    .line 534
     :cond_7
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda21;
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda15;
 
-    invoke-direct {v0, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda21;-><init>([ZLjava/lang/Runnable;)V
+    invoke-direct {v0, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda15;-><init>([ZLjava/lang/Runnable;)V
 
     invoke-static {p1, p2, p5, p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->eyeComfortSetMode(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Ljava/lang/Runnable;)V
 
-    .line 535
+    .line 538
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$5([ZLjava/lang/Runnable;)V
+.method static synthetic lambda$showNightLight$6([ZLjava/lang/Runnable;)V
     .registers 3
 
-    .line 532
+    .line 535
     const/4 v0, 0x0
 
     aput-boolean v0, p0, v0
 
-    .line 533
+    .line 536
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 534
+    .line 537
     return-void
 .end method
 
-.method static synthetic lambda$showNightLight$6([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Context;Landroid/content/ContentResolver;)V
+.method static synthetic lambda$showNightLight$7([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Context;Landroid/content/ContentResolver;)V
     .registers 13
 
-    .line 621
+    .line 624
     const/4 v0, 0x0
 
     aget-boolean v1, p0, v0
@@ -2875,18 +2908,18 @@
 
     return-void
 
-    .line 622
+    .line 625
     :cond_6
     aput-boolean v0, p0, v0
 
-    .line 623
+    .line 626
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
 
     move-result p0
 
     if-eqz p0, :cond_18
 
-    .line 624
+    .line 627
     const/4 v3, 0x0
 
     const/4 v6, 0x1
@@ -2903,13 +2936,13 @@
 
     goto :goto_1c
 
-    .line 627
+    .line 630
     :cond_18
     move-object v5, p1
 
     invoke-static {p5, v5, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->undoPreview(Landroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Z)V
 
-    .line 629
+    .line 632
     :goto_1c
     return-void
 .end method
@@ -2982,9 +3015,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda20;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda23;
 
-    invoke-direct {v1, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda20;-><init>(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+    invoke-direct {v1, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda23;-><init>(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
 
     invoke-static {v0, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs;->requestEyeChange(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$EyeAction;)Z
 
@@ -3276,7 +3309,7 @@
 .method private static setVolumeShortcut(Landroid/content/Context;ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;)Z
     .registers 10
 
-    .line 863
+    .line 869
     const/4 v0, 0x0
 
     :try_start_1
@@ -3286,7 +3319,7 @@
 
     move-result-object p0
 
-    .line 864
+    .line 870
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -3309,12 +3342,12 @@
 
     move-result-object v1
 
-    .line 866
+    .line 872
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 867
+    .line 873
     const-string v3, "com.android.server.accessibility/ReduceBrightColors"
 
     invoke-static {v3}, Landroid/content/ComponentName;->unflattenFromString(Ljava/lang/String;)Landroid/content/ComponentName;
@@ -3329,10 +3362,10 @@
     :try_end_2f
     .catchall {:try_start_1 .. :try_end_2f} :catchall_62
 
-    .line 869
+    .line 875
     nop
 
-    .line 871
+    .line 877
     :try_start_30
     const-string v3, "com.android.internal.accessibility.common.ShortcutConstants$UserShortcutType"
 
@@ -3340,7 +3373,7 @@
 
     move-result-object v3
 
-    .line 872
+    .line 878
     const-string v4, "HARDWARE"
 
     invoke-virtual {v3, v4}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -3355,16 +3388,16 @@
     :try_end_41
     .catchall {:try_start_30 .. :try_end_41} :catchall_42
 
-    .line 874
+    .line 880
     goto :goto_44
 
-    .line 873
+    .line 879
     :catchall_42
     move-exception v3
 
     const/4 v3, 0x2
 
-    .line 875
+    .line 881
     :goto_44
     :try_start_44
     invoke-virtual {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
@@ -3375,7 +3408,7 @@
 
     return v0
 
-    .line 876
+    .line 882
     :cond_4b
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
@@ -3399,28 +3432,28 @@
     :try_end_60
     .catchall {:try_start_44 .. :try_end_60} :catchall_62
 
-    .line 877
+    .line 883
     const/4 p0, 0x1
 
     return p0
 
-    .line 878
+    .line 884
     :catchall_62
     move-exception p0
 
-    .line 879
+    .line 885
     const-string p1, "ShoalQs"
 
     const-string p2, "extra dim volume shortcut"
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 880
+    .line 886
     return v0
 .end method
 
 .method private static showNightLight(Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;)Z
-    .registers 28
+    .registers 29
 
     .line 489
     move-object/from16 v3, p1
@@ -3506,80 +3539,92 @@
     move-result-object v5
 
     .line 499
+    new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda16;
+
+    move-object/from16 v8, p0
+
+    invoke-direct {v7, v6, v2, v8, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda16;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;)V
+
+    invoke-static {v5, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->onScreenChange(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
+
+    .line 502
     new-instance v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;
 
-    const/4 v8, 0x3
+    const/4 v9, 0x3
 
-    new-array v8, v8, [Ljava/lang/CharSequence;
+    new-array v9, v9, [Ljava/lang/CharSequence;
 
-    const-string v9, "Off"
-
-    .line 500
-    invoke-static {v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    aput-object v9, v8, v13
-
-    const-string v9, "On"
-
-    invoke-static {v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    const/4 v10, 0x1
-
-    aput-object v9, v8, v10
-
-    const-string v9, "Scheduled"
-
-    invoke-static {v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    const/4 v15, 0x2
-
-    aput-object v9, v8, v15
-
-    invoke-direct {v7, v1, v0, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;[Ljava/lang/CharSequence;)V
-
-    .line 501
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v9, -0x2
-
-    const/4 v15, -0x1
-
-    invoke-direct {v8, v15, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v5, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const-string v10, "Off"
 
     .line 503
-    const/high16 v8, 0x41a00000    # 20.0f
+    invoke-static {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {v5, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
+    move-result-object v10
+
+    aput-object v10, v9, v13
+
+    const-string v10, "On"
+
+    invoke-static {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const/4 v15, 0x1
+
+    aput-object v10, v9, v15
+
+    const-string v10, "Scheduled"
+
+    invoke-static {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const/16 v16, 0x2
+
+    aput-object v10, v9, v16
+
+    invoke-direct {v7, v1, v0, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;[Ljava/lang/CharSequence;)V
 
     .line 504
-    move v8, v15
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+    :try_end_6d
+    .catchall {:try_start_9 .. :try_end_6d} :catchall_13e
 
-    new-instance v15, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
+    const/4 v10, -0x2
+
+    move/from16 v25, v13
+
+    const/4 v13, -0x1
+
+    :try_start_71
+    invoke-direct {v9, v13, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v5, v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 506
+    const/high16 v9, 0x41a00000    # 20.0f
+
+    invoke-static {v5, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
+
+    .line 507
+    new-instance v10, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;
 
     const-string v9, "bluelightfilter_detail_seekbar"
 
     const-string v16, "Color temperature"
 
-    .line 505
+    .line 508
     invoke-static/range {v16 .. v16}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v15
 
-    invoke-static {v1, v9, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {v1, v9, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v18
 
-    new-instance v22, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda14;
+    new-instance v22, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda17;
 
-    invoke-direct/range {v22 .. v22}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda14;-><init>()V
+    invoke-direct/range {v22 .. v22}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda17;-><init>()V
 
     const/16 v23, 0x0
 
@@ -3595,49 +3640,44 @@
 
     move-object/from16 v16, v1
 
-    const/4 v8, -0x1
+    move-object v15, v10
+
+    const/4 v0, 0x1
 
     invoke-direct/range {v15 .. v24}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;-><init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;IIILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Format;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 
-    move-object/from16 v0, v16
+    move-object/from16 v9, v17
 
-    move-object/from16 v1, v17
-
-    .line 507
+    .line 510
     invoke-virtual {v5, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 508
-    const/high16 v9, 0x41000000    # 8.0f
+    .line 511
+    const/high16 v10, 0x41000000    # 8.0f
 
-    invoke-static {v5, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
+    invoke-static {v5, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->gap(Landroid/widget/LinearLayout;F)V
 
-    .line 509
-    const-string v9, "Schedule settings"
+    .line 512
+    const-string v10, "Schedule settings"
 
-    invoke-static {v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessLabels;->text(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
-    :try_end_a7
-    .catchall {:try_start_9 .. :try_end_a7} :catchall_133
+    move-result-object v10
 
-    move/from16 v16, v13
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda18;
 
-    :try_start_a9
-    new-instance v13, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda15;
+    invoke-direct {v0, v2, v3, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda18;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
 
-    invoke-direct {v13, v2, v3, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda15;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+    invoke-static {v5, v9, v10, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->link(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
-    invoke-static {v5, v1, v9, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->link(Landroid/widget/LinearLayout;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;Ljava/lang/CharSequence;Landroid/view/View$OnClickListener;)Landroid/widget/TextView;
-
-    .line 514
+    .line 517
     invoke-static {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->scroll(Landroid/widget/LinearLayout;)Landroid/widget/ScrollView;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v6, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setView(Landroid/view/View;)V
+    invoke-virtual {v6, v0}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setView(Landroid/view/View;)V
 
-    .line 515
-    const-string v1, "quick_settings_done"
+    .line 518
+    const-string v0, "quick_settings_done"
 
     const-string v5, "Done"
 
@@ -3645,23 +3685,25 @@
 
     move-result-object v5
 
-    invoke-static {v0, v1, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-static {v1, v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda16;
+    new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda19;
 
-    invoke-direct {v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda16;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
+    invoke-direct {v1, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda19;-><init>(Lcom/android/systemui/statusbar/phone/SystemUIDialog;)V
 
-    invoke-virtual {v6, v8, v0, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
+    invoke-virtual {v6, v13, v0, v1}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
 
-    .line 518
-    new-array v1, v10, [Z
+    .line 521
+    const/4 v0, 0x1
 
-    aput-boolean v16, v1, v16
+    new-array v1, v0, [Z
 
-    .line 519
-    new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda17;
+    aput-boolean v25, v1, v25
+
+    .line 522
+    new-instance v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda20;
 
     move-object v8, v1
 
@@ -3669,20 +3711,20 @@
 
     move-object v4, v5
 
-    move v13, v10
-
     move-object v10, v15
 
     move-object v5, v2
 
-    invoke-direct/range {v4 .. v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda17;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;[ZLandroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
+    invoke-direct/range {v4 .. v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda20;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Lcom/android/systemui/statusbar/phone/SystemUIDialog;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;[ZLandroid/content/ContentResolver;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;)V
 
     move-object v8, v6
 
     move-object v6, v9
 
-    .line 529
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda18;
+    .line 532
+    move/from16 v17, v0
+
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda21;
 
     move-object/from16 v2, p0
 
@@ -3692,7 +3734,7 @@
 
     move-object/from16 v1, p2
 
-    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda18;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;[ZLjava/lang/Runnable;)V
+    invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda21;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;[ZLjava/lang/Runnable;)V
 
     move-object v1, v4
 
@@ -3700,7 +3742,7 @@
 
     iput-object v0, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented;->onSelect:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$Segmented$OnSelect;
 
-    .line 536
+    .line 539
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$2;
 
     move-object/from16 v3, p1
@@ -3727,8 +3769,8 @@
 
     iput-object v0, v15, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider;->listener:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit$PillSlider$Listener;
 
-    .line 620
-    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda19;
+    .line 623
+    new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda22;
 
     move-object/from16 v3, p0
 
@@ -3736,9 +3778,9 @@
 
     move-object/from16 v2, p2
 
-    invoke-direct/range {v0 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda19;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Context;Landroid/content/ContentResolver;)V
+    invoke-direct/range {v0 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda22;-><init>([ZLcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;Landroid/view/View;Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Context;Landroid/content/ContentResolver;)V
 
-    .line 630
+    .line 633
     const-string v1, "blue_light_filter"
 
     invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
@@ -3753,7 +3795,7 @@
 
     const-string v3, "blue_light_filter_type"
 
-    .line 631
+    .line 634
     invoke-static {v3}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v3
@@ -3768,37 +3810,37 @@
 
     move-result-object v1
 
-    .line 630
+    .line 633
     invoke-static {v8, v6, v9, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->follow(Lcom/android/systemui/statusbar/phone/SystemUIDialog;Landroid/content/ContentResolver;Ljava/lang/Runnable;Ljava/lang/Runnable;[Landroid/net/Uri;)V
 
-    .line 632
+    .line 635
     invoke-virtual {v8}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->show()V
 
-    .line 633
-    invoke-static {v12, v11}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_130
-    .catchall {:try_start_a9 .. :try_end_130} :catchall_131
-
-    .line 634
-    return v13
-
-    .line 635
-    :catchall_131
-    move-exception v0
-
-    goto :goto_136
-
-    :catchall_133
-    move-exception v0
-
-    move/from16 v16, v13
-
     .line 636
-    :goto_136
-    invoke-static {v12, v11, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v12, v11}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_13b
+    .catchall {:try_start_71 .. :try_end_13b} :catchall_13c
 
     .line 637
-    return v16
+    return v17
+
+    .line 638
+    :catchall_13c
+    move-exception v0
+
+    goto :goto_141
+
+    :catchall_13e
+    move-exception v0
+
+    move/from16 v25, v13
+
+    .line 639
+    :goto_141
+    invoke-static {v12, v11, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 640
+    return v25
 .end method
 
 .method private static start(Lcom/android/systemui/plugins/qs/QSTile;Landroid/content/Intent;)V
@@ -4023,7 +4065,7 @@
 .method private static volumeShortcut(Landroid/content/ContentResolver;Z)Z
     .registers 9
 
-    .line 761
+    .line 767
     :try_start_0
     const-string v0, "accessibility_shortcut_target_service"
 
@@ -4031,14 +4073,14 @@
 
     move-result-object p0
 
-    .line 762
+    .line 768
     const/4 v0, 0x0
 
     if-nez p0, :cond_a
 
     return v0
 
-    .line 763
+    .line 769
     :cond_a
     const-string v1, ":"
 
@@ -4055,14 +4097,14 @@
 
     aget-object v3, p0, v2
 
-    .line 764
+    .line 770
     invoke-static {v3}, Landroid/content/ComponentName;->unflattenFromString(Ljava/lang/String;)Landroid/content/ComponentName;
 
     move-result-object v4
     :try_end_1a
     .catchall {:try_start_0 .. :try_end_1a} :catchall_36
 
-    .line 765
+    .line 771
     const-string v5, "com.android.server.accessibility/ReduceBrightColors"
 
     const/4 v6, 0x1
@@ -4082,7 +4124,7 @@
 
     return v6
 
-    .line 766
+    .line 772
     :cond_2a
     invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -4094,30 +4136,30 @@
 
     return v6
 
-    .line 763
+    .line 769
     :cond_31
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_12
 
-    .line 771
+    .line 777
     :cond_34
     nop
 
-    .line 772
+    .line 778
     return v0
 
-    .line 768
+    .line 774
     :catchall_36
     move-exception p0
 
-    .line 769
+    .line 775
     const-string v0, "ShoalQs"
 
     const-string v1, "extra dim read volume shortcut"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 770
+    .line 776
     return p1
 .end method

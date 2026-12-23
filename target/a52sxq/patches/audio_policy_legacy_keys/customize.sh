@@ -118,5 +118,15 @@ LOG "- AudioPolicyManager sends connect/disconnect/format to the HAL again"
 LIB="$WORK_DIR/system/system/lib64/libaudioflinger.so"
 [ -f "$LIB" ] || ABORT "audio_policy_legacy_keys: $LIB not found"
 python3 -c "$PYCODE" "flinger" "$LIB" || ABORT "Failed to patch libaudioflinger.so"
+
+# The S26 Ultra's audioserver has AudioFlinger linked in and never loads libaudioflinger.so: the copy that runs is in the
+# binary, so it needs the same key. An audioserver that still loads the library (S25, Fold8) has no such string.
+LIB="$WORK_DIR/system/system/bin/audioserver"
+[ -f "$LIB" ] || ABORT "audio_policy_legacy_keys: $LIB not found"
+if grep -qaF "l_device_connect" "$LIB"; then
+    python3 -c "$PYCODE" "flinger" "$LIB" || ABORT "Failed to patch audioserver"
+elif ! grep -qaF "libaudioflinger.so" "$LIB"; then
+    ABORT "audio_policy_legacy_keys: audioserver neither contains AudioFlinger's connect key nor loads libaudioflinger.so"
+fi
 LOG "- AudioFlinger tracks A2DP connections by the connect key"
 unset LIB PYCODE

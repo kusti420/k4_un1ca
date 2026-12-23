@@ -41,7 +41,8 @@ import java.util.Locale;
  * The Shoal header (IchthysOS ShadeHeader.kt:440-611 ShoalShadeHeader + IchthysHeaderClock.kt as a plain View), in the
  * expanded Quick Settings form (showRinger = true): "20:14" in the mono face at 30 sp with ":37" at 18 sp in the accent
  * (guarded as text on the ink), the date below at 13 sp, muted; the weather (ShoalHeaderWeather) at the end; Mute |
- * Vibrate | Ring (ShoalRingerPill.kt) centred at the bottom, 24 dp below the date's line. One UI's own status icons
+ * Vibrate | Ring (ShoalRingerPill.kt) centred at the bottom, 24 dp below the date's line, or on the clock's line
+ * in a landscape panel too low for a row of tiles otherwise ({@link #setPillBeside}). One UI's own status icons
  * and battery stay in Samsung's status row above the panel, so they are not repeated here.
  *
  * Settings and Power are not in this header in IchthysOS: they are the footer actions at the bottom of the panel
@@ -75,6 +76,10 @@ final class ShoalHeader extends ViewGroup {
     private static final float PILL_SEGMENT = 34f;
     private static final float PILL_HEIGHT = 24f;
     private static final float PILL_ICON = 15f;
+    /** The least space between the pill and what stands next to it on the clock's line ({@link #setPillBeside}). */
+    private static final float PILL_SIDE_GAP = 12f;
+    /** Below the date when the pill stands on the clock's line: room for the tails of scripts deeper than Latin. */
+    private static final float PILL_SIDE_BOTTOM = 4f;
     /** ShadeHeader.kt:611 ShoalDatePattern. */
     private static final String DATE_PATTERN = "EEE, d MMMM";
     /** AudioManager.INTERNAL_RINGER_MODE_CHANGED_ACTION (hidden); ShoalRingerPill.kt:89-93 listens to it alone. */
@@ -110,7 +115,16 @@ final class ShoalHeader extends ViewGroup {
     private boolean receiversOn;
     private boolean ticking;
     private boolean shownNow;
-    private float textWidth, clockW, secondsW, clockH, dateH, textBlockH;
+    /**
+     * Landscape: clock and date share this height (dp) at every text size, as the player's lines do beside its buttons
+     * (ShoalMediaDock.sizeLines): what the side column leaves them under a player. It is more than they need at text
+     * size 1.3, so only larger text is drawn smaller, and never smaller than at 1.0. The same in one and in two
+     * columns, so measuring for the one (ShoalColumn.sideFixed) does not change the other.
+     */
+    private static final float LOW_LINES = 62f;
+    private float textWidth, clockW, secondsW, dateW, clockH, dateH, textBlockH;
+    /** ShoalPanelView.syncFit: the pill stands on the clock's line, so that the header is no taller than that. */
+    private boolean pillBeside;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -368,6 +382,36 @@ final class ShoalHeader extends ViewGroup {
         return Math.min(weather, Math.max(available - clock, available * 0.4f));
     }
 
+    /** In the narrow side column the pill stands under the date, not beside it: it needs a gap of its own. */
+    private int pillClear(int width) {
+        return width < px(300) ? px(5) : 0;
+    }
+
+    /** Set by ShoalPanelView.syncFit alone. */
+    void setPillBeside(boolean on) {
+        if (pillBeside == on) return;
+        pillBeside = on;
+        requestLayout();
+    }
+
+    /**
+     * In a header {@code w} px wide the pill has room at its place in the middle between the clock / date and the
+     * weather, all of them at their full size. The same answer wherever the pill stands now.
+     */
+    boolean pillFits(int w) {
+        float half = (w - 3 * px(PILL_SEGMENT)) / 2f - px(PILL_SIDE_GAP);
+        float start = Math.max(clockW + secondsW, dateW) + Math.max(getPaddingLeft(), getPaddingRight());
+        float end = weather.getVisibility() == GONE ? 0f
+                : weather.getMeasuredWidth() + px(WEATHER_END) + Math.max(getPaddingLeft(), getPaddingRight());
+        return Math.max(start, end) <= half;
+    }
+
+    /** The header's height at {@code w} px with the pill beside the clock or below the date; the same whichever it is now. */
+    int heightWith(int w, boolean beside) {
+        // the pill hangs PILL_DROP below the content (into the bottom padding and beyond): laid out inside
+        return px(PAD_TOP) + contentHeight() + (beside ? px(PILL_SIDE_BOTTOM) : Math.max(px(PAD_BOTTOM), px(PILL_DROP) + pillClear(w)));
+    }
+
     private static float fitWidth(float available, float text) {
         return text <= available ? 1f : Math.max(0f, available) / text;
     }
@@ -382,13 +426,18 @@ final class ShoalHeader extends ViewGroup {
             secondsPaint.setTextSize(sp(SECONDS_SP));
             secondsPaint.setLetterSpacing(0f);
             datePaint.setTextSize(sp(DATE_SP));
+            if (!collapsed && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                shareLines(px(LOW_LINES));
+            }
             // fixed templates: the size never depends on the digits shown
             clockW = clockPaint.measureText("00:00");
             secondsW = secondsPaint.measureText(clock.secondsAt(0));
+            clock.update(System.currentTimeMillis());
+            dateW = datePaint.measureText(clock.date);
             // == GEOMETRY == the line boxes of IchthysOS's own faces (ShoalLayout.headerLines), not of the fallback
             // faces One UI draws them with: the clock / date / pill land where IchthysOS puts them (+7..13 px)
-            clockH = (ShoalLayout.MONO_ASCENT + ShoalLayout.MONO_DESCENT) * clockPaint.getTextSize();
-            dateH = (ShoalLayout.TEXT_ASCENT + ShoalLayout.TEXT_DESCENT) * datePaint.getTextSize();
+            clockH = clockLine(clockPaint.getTextSize());
+            dateH = dateLine(datePaint.getTextSize());
             textBlockH = clockH + dateH;
             // == /GEOMETRY ==
             if (!collapsed) {
@@ -397,13 +446,34 @@ final class ShoalHeader extends ViewGroup {
             }
             weather.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
                     MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-            int content = Math.max((int) Math.ceil(textBlockH), weather.getMeasuredHeight());
-            // the pill hangs PILL_DROP below the content (into the bottom padding and beyond): laid out inside
-            h = collapsed ? content : px(PAD_TOP) + content + Math.max(px(PAD_BOTTOM), px(PILL_DROP));
+            h = collapsed ? contentHeight() : heightWith(w, pillBeside && pillFits(w));
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "header measure", t);
         }
         setMeasuredDimension(w, h);
+    }
+
+    private static float clockLine(float size) {
+        return (ShoalLayout.MONO_ASCENT + ShoalLayout.MONO_DESCENT) * size;
+    }
+
+    private static float dateLine(float size) {
+        return (ShoalLayout.TEXT_ASCENT + ShoalLayout.TEXT_DESCENT) * size;
+    }
+
+    /** Takes from clock and date what they are over {@code room}, each the same share of what it has over text size 1.0. */
+    private void shareLines(float room) {
+        float lines = clockLine(clockPaint.getTextSize()) + dateLine(datePaint.getTextSize());
+        float least = clockLine(CLOCK_SP * density) + dateLine(DATE_SP * density);
+        if (lines <= room || lines <= least) return;
+        float keep = Math.max(0f, room - least) / (lines - least);
+        shrink(clockPaint, CLOCK_SP * density, keep);
+        shrink(secondsPaint, SECONDS_SP * density, keep);
+        shrink(datePaint, DATE_SP * density, keep);
+    }
+
+    private static void shrink(Paint paint, float least, float keep) {
+        paint.setTextSize(least + (paint.getTextSize() - least) * keep);
     }
 
     private int contentHeight() {
@@ -427,14 +497,20 @@ final class ShoalHeader extends ViewGroup {
             // Keep the weather's transformed touch target aligned with its visual end.
             weather.setPivotX(rtl ? 0f : ww);
             weather.setScaleX(fitWidth(visible, ww));
+            weather.setScaleY(weather.getScaleX());
             int wy = top + (content - wh) / 2;
             int end = rtl ? getPaddingLeft() + px(WEATHER_END) : w - getPaddingRight() - px(WEATHER_END);
             if (rtl) weather.layout(end, wy, end + ww, wy + wh); else weather.layout(end - ww, wy, end, wy + wh);
             if (collapsed) return;
             // ShadeHeader.kt:579-588: BottomCenter of the whole header (the screen's centre), PILL_DROP below the date
             int pw = ringer.getMeasuredWidth(), ph = ringer.getMeasuredHeight();
-            int pillBottom = top + content + px(PILL_DROP);
+            int pillBottom = top + content + px(PILL_DROP) + pillClear(w);
             int px0 = (w - pw) / 2;
+            if (pillBeside && pillFits(w)) {
+                pillBottom = top + (content + ph) / 2;
+                // a date that grew at midnight is drawn narrower until the next measure, never under the pill
+                textWidth = Math.min(textWidth, px0 - px(PILL_SIDE_GAP) - (rtl ? getPaddingRight() : getPaddingLeft()));
+            }
             ringer.layout(px0, pillBottom - ph, px0 + pw, pillBottom);
         } catch (Throwable e) {
             Log.w(ShoalQs.TAG, "header layout", e);
@@ -466,7 +542,8 @@ final class ShoalHeader extends ViewGroup {
             // Fit only overflowing rows. Keep the date and spoken description complete.
             int save = canvas.save();
             try {
-                canvas.scale(fitWidth(textWidth, hmW + ssW), 1f, start, clockBase);
+                float fclockBase = fitWidth(textWidth, hmW + ssW);
+                canvas.scale(fclockBase, fclockBase, start, clockBase);
                 canvas.drawText(hm, rtl ? start - hmW - ssW : start, clockBase, clockPaint);
                 canvas.drawText(ss, rtl ? start - ssW : start + hmW, clockBase, secondsPaint);
             } finally {
@@ -475,7 +552,8 @@ final class ShoalHeader extends ViewGroup {
             float dateBase = lines[1];
             save = canvas.save();
             try {
-                canvas.scale(fitWidth(textWidth, dw), 1f, start, dateBase);
+                float fdateBase = fitWidth(textWidth, dw);
+                canvas.scale(fdateBase, fdateBase, start, dateBase);
                 canvas.drawText(date, rtl ? start - dw : start, dateBase, datePaint);
             } finally {
                 canvas.restoreToCount(save);
@@ -584,6 +662,42 @@ final class ShoalHeader extends ViewGroup {
                     : dots.getVisibility() != GONE ? dots : null;
         }
 
+        /** Set by ShoalColumn while the row stands in its side column. */
+        boolean beside;
+        /** Set by ShoalColumn while the player stands in this row, between the page dots and Settings. */
+        boolean withDock;
+        private boolean offCentre;
+
+        /** The space at the row's start that Edit takes, its gap to the next included. */
+        private int editSpace() {
+            return side + (edit.getVisibility() == GONE ? 0 : px(BUTTON) + 2 * px(BUTTON_PAD));
+        }
+
+        /** What stands in the middle, as wide as a touch target at least. */
+        private int middleWidth(View m) {
+            return Math.max(px(48f), m == dots ? dots.naturalWidth() : indicator.naturalWidth());
+        }
+
+        /**
+         * Where the player goes in a row {@code w} px wide: {start, width}, counted from the reading side. No width
+         * when the dots need a row of their own.
+         */
+        int[] dockPlace(int w) {
+            View m = middle();
+            int from = editSpace(), to = w - side - 2 * px(BUTTON) - 4 * px(BUTTON_PAD);
+            if (m != null) {
+                int natural = m == dots ? dots.naturalWidth() : indicator.naturalWidth();
+                if (natural > ShoalLayout.footerMiddle(w, side, px(BUTTON), px(BUTTON_PAD))) return new int[] {from, 0};
+                from += middleWidth(m) + 2 * px(BUTTON_PAD);
+            }
+            return new int[] {from, Math.max(0, to - from)};
+        }
+
+        /** The buttons' centre line, where the player stands with {@link #withDock}. */
+        int centreY() {
+            return px(TOP) + px(BUTTON) / 2;
+        }
+
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
             int w = MeasureSpec.getSize(widthSpec), b = MeasureSpec.makeMeasureSpec(px(BUTTON), MeasureSpec.EXACTLY);
@@ -594,7 +708,15 @@ final class ShoalHeader extends ViewGroup {
             if (m != null) {
                 int natural = m == dots ? dots.naturalWidth() : indicator.naturalWidth();
                 int room = ShoalLayout.footerMiddle(w, side, px(BUTTON), px(BUTTON_PAD));
-                ownRow = natural > room;
+                // in the side column (ShoalColumn) the space left between Edit and Settings is room enough
+                int gap = Math.max(0, w - 2 * side - 3 * px(BUTTON) - 2 * px(BUTTON_PAD));
+                // there the indicator never takes a row of its own: the side column has no height for one (with three
+                // pages and a player the whole panel fell back to stacked, the tiles squeezed to a sliver). Wider
+                // than the gap it draws itself smaller.
+                offCentre = beside && natural > room;
+                if (offCentre) room = gap;
+                if (withDock) room = middleWidth(m);
+                ownRow = !beside && !withDock && natural > room;
                 m.measure(MeasureSpec.makeMeasureSpec(ownRow ? Math.max(0, w - 2 * side) : room, MeasureSpec.EXACTLY),
                         MeasureSpec.makeMeasureSpec(ownRow ? px(DOTS_ROW) : row, MeasureSpec.EXACTLY));
                 if (ownRow) h += px(DOTS_ROW);
@@ -616,6 +738,12 @@ final class ShoalHeader extends ViewGroup {
             View m = middle();
             if (m != null) {
                 int x = (w - m.getMeasuredWidth()) / 2, y = ownRow ? 0 : px(TOP) + bs / 2 - m.getMeasuredHeight() / 2;
+                if (withDock) {
+                    x = rtl ? w - editSpace() - m.getMeasuredWidth() : editSpace();
+                } else if (offCentre) {
+                    int from = side + bs + (w - 2 * side - 3 * bs - 2 * px(BUTTON_PAD) - m.getMeasuredWidth()) / 2;
+                    x = rtl ? w - from - m.getMeasuredWidth() : from;
+                }
                 m.layout(x, y, x + m.getMeasuredWidth(), y + m.getMeasuredHeight());
             }
         }

@@ -15,7 +15,7 @@
     <string name="state_battery_hours">%1$d %% · yaklaşık %2$s saat müzik</string>
     <string name="state_battery_unknown">Bilinmiyor</string>
     <string name="enter_more">Neler durur, neler devam eder? ›</string>
-    <string name="enter_note">Aramalar, SMS ve alarmlar siz dönene kadar bekler. Geri dönmek için yan menüden “Back to Android” seçeneğini seçin veya güç tuşunu 10 saniye basılı tutun.</string>
+    <string name="enter_note">Abyss’teyken aramalar ve SMS’ler telefona ulaşmaz, alarmlar çalmaz. Geri dönmek için yan menüden “Back to Android” seçeneğini seçin veya güç tuşunu 10 saniye basılı tutun.</string>
 
     <string name="sec_quick">Hızlı ayarlar</string>
     <string name="sec_apps_list">Abyss uygulamaları</string>

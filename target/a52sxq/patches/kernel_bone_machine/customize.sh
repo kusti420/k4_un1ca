@@ -14,8 +14,8 @@
 # still parked) plus SUSFS v2.3.0 (k4-patches/0018-susfs-v2.3.0-for-5.4.patch, KSU_SUSFS=y with ReSukiSU's inline hook, see
 # prebuilts/kernel/bone-machine/k4-source/susfs/). Same uname, boot.img byte-size identical (avb padding). Owner asked for
 # SUSFS so root-hiding/SELinux checks pass; ReSukiSU's own selinux_hide stays the SELinux sanitizer.
-KZIP="$SRC_DIR/prebuilts/kernel/bone-machine/bone-machine_k4btf_ringbuf_su_pt_uvc8_susfs_a52sxq.zip"
-KSHA="6db9ab9ab13f5db84871f60a76b8f9ab79738396a673dab0a06a322fa99eb956"
+KZIP="$SRC_DIR/prebuilts/kernel/bone-machine/bone-machine_k4_242_susfs_a52sxq.zip"
+KSHA="9d6ff6928c9db6c01b50dafe3aab80d5e10dd70b2f7fcb10553c81477f5cd435"
 KVER="5.4.302-bone-machine-qgki"
 [ -f "$KZIP" ] || ABORT "kernel_bone_machine: $KZIP not found"
 [ "$(sha256sum "$KZIP" | cut -d " " -f 1)" = "$KSHA" ] || ABORT "kernel_bone_machine: sha256 mismatch for $KZIP"

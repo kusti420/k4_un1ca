@@ -693,190 +693,192 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const/4 v4, 0x2
-
     if-eqz v1, :cond_33
 
-    iget-object v5, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+    iget-object v4, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    iget-object v6, v5, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
+    iget-object v5, v4, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
 
-    invoke-virtual {v6, v1}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
+    invoke-virtual {v5, v1}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {v5, v1}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
+    invoke-virtual {v4, v1}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    iget-object v5, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    invoke-virtual {v5, v4}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    :cond_33
-    new-instance v1, Landroid/widget/LinearLayout;
-
-    iget-object v5, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    iget-object v5, v5, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
-
-    invoke-direct {v1, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v5, 0x0
-
-    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    iget-object v6, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    const/4 v7, 0x0
-
-    invoke-virtual {v6, v7}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
-
-    move-result-object v6
-
-    const/16 v7, 0x8
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setVisibility(I)V
-
-    new-instance v8, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda4;
-
-    invoke-direct {v8, v0, v2, v1, v6}, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda4;-><init>(Lorg/ichthys/abyss/Page$Group;Lorg/ichthys/abyss/Page$Choice;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V
-
-    move v9, v5
-
-    :goto_52
-    invoke-virtual {v2}, Lorg/ichthys/abyss/Page$Choice;->size()I
-
-    move-result v10
-
-    if-ge v9, v10, :cond_da
-
-    iget-object v10, v2, Lorg/ichthys/abyss/Page$Choice;->values:[Ljava/lang/String;
-
-    aget-object v10, v10, v9
-
-    iget-object v11, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    iget-object v12, v11, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
-
-    invoke-virtual {v2, v12, v9}, Lorg/ichthys/abyss/Page$Choice;->label(Landroid/content/Context;I)Ljava/lang/CharSequence;
-
-    move-result-object v12
-
-    iget-object v13, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    invoke-static {v13}, Lorg/ichthys/abyss/Page;->-$$Nest$fgetmText(Lorg/ichthys/abyss/Page;)Landroid/graphics/Typeface;
-
-    move-result-object v13
-
-    const/high16 v14, 0x41600000    # 14.0f
-
-    const v15, 0x7f010008
-
-    invoke-virtual {v11, v12, v14, v15, v13}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
-
-    move-result-object v11
-
-    const/16 v12, 0x11
-
-    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setGravity(I)V
-
-    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setMaxLines(I)V
-
-    iget-object v12, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    const/high16 v13, 0x42300000    # 44.0f
-
-    invoke-virtual {v12, v13}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v12
-
-    invoke-virtual {v11, v12}, Landroid/widget/TextView;->setMinHeight(I)V
-
-    iget-object v12, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    const/high16 v13, 0x41000000    # 8.0f
-
-    invoke-virtual {v12, v13}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v12
-
-    iget-object v14, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    const/high16 v15, 0x40c00000    # 6.0f
-
-    invoke-virtual {v14, v15}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v14
-
     iget-object v4, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v4, v13}, Lorg/ichthys/abyss/Page;->dp(F)I
+    const/4 v5, 0x2
 
-    move-result v4
-
-    iget-object v7, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    invoke-virtual {v7, v15}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v7
-
-    invoke-virtual {v11, v12, v14, v4, v7}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    iget-object v4, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
-
-    invoke-static {v4}, Lorg/ichthys/abyss/Page;->-$$Nest$mchipDrawable(Lorg/ichthys/abyss/Page;)Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v4, v5}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
 
-    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v3, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/4 v4, 0x1
+    :cond_33
+    new-instance v1, Lorg/ichthys/abyss/Page$Segments;
 
-    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setClickable(Z)V
+    iget-object v4, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setFocusable(Z)V
+    iget-object v4, v4, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
 
-    new-instance v4, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda5;
+    iget-object v5, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    invoke-direct {v4, v0, v2, v10, v8}, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda5;-><init>(Lorg/ichthys/abyss/Page$Group;Lorg/ichthys/abyss/Page$Choice;Ljava/lang/String;Ljava/lang/Runnable;)V
+    invoke-static {v5}, Lorg/ichthys/abyss/Page;->-$$Nest$fgetmTextMedium(Lorg/ichthys/abyss/Page;)Landroid/graphics/Typeface;
 
-    invoke-virtual {v11, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    move-result-object v5
 
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v1, v4, v5}, Lorg/ichthys/abyss/Page$Segments;-><init>(Landroid/content/Context;Landroid/graphics/Typeface;)V
 
-    const/4 v7, -0x2
+    const/4 v4, 0x0
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
 
-    invoke-direct {v4, v5, v7, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    iget-object v5, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    if-lez v9, :cond_d0
+    const/4 v6, 0x0
 
-    iget-object v7, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+    invoke-virtual {v5, v6}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    invoke-virtual {v7, v13}, Lorg/ichthys/abyss/Page;->dp(F)I
+    move-result-object v5
 
-    move-result v7
+    const/16 v6, 0x8
 
-    invoke-virtual {v4, v7}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    :cond_d0
-    invoke-virtual {v1, v11, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v7, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda4;
 
-    add-int/lit8 v9, v9, 0x1
+    invoke-direct {v7, v0, v2, v1, v5}, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda4;-><init>(Lorg/ichthys/abyss/Page$Group;Lorg/ichthys/abyss/Page$Choice;Landroid/widget/LinearLayout;Landroid/widget/TextView;)V
 
-    const/4 v4, 0x2
+    move v8, v4
 
-    const/16 v7, 0x8
+    :goto_58
+    invoke-virtual {v2}, Lorg/ichthys/abyss/Page$Choice;->size()I
 
-    goto/16 :goto_52
+    move-result v9
 
-    :cond_da
+    if-ge v8, v9, :cond_dc
+
+    iget-object v9, v2, Lorg/ichthys/abyss/Page$Choice;->values:[Ljava/lang/String;
+
+    aget-object v9, v9, v8
+
+    iget-object v10, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    iget-object v11, v10, Lorg/ichthys/abyss/Page;->a:Landroid/app/Activity;
+
+    invoke-virtual {v2, v11, v8}, Lorg/ichthys/abyss/Page$Choice;->label(Landroid/content/Context;I)Ljava/lang/CharSequence;
+
+    move-result-object v11
+
+    iget-object v12, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    invoke-static {v12}, Lorg/ichthys/abyss/Page;->-$$Nest$fgetmText(Lorg/ichthys/abyss/Page;)Landroid/graphics/Typeface;
+
+    move-result-object v12
+
+    const/high16 v13, 0x41600000    # 14.0f
+
+    const v14, 0x7f010008
+
+    invoke-virtual {v10, v11, v13, v14, v12}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+
+    move-result-object v10
+
+    const/16 v11, 0x11
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setGravity(I)V
+
+    iget-object v11, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    const/high16 v12, 0x42300000    # 44.0f
+
+    invoke-virtual {v11, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v11
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setMinHeight(I)V
+
+    iget-object v11, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    const/high16 v12, 0x41000000    # 8.0f
+
+    invoke-virtual {v11, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v11
+
+    iget-object v13, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    const/high16 v14, 0x40c00000    # 6.0f
+
+    invoke-virtual {v13, v14}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v13
+
+    iget-object v15, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v15, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v15
+
+    iget-object v6, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v6, v14}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v10, v11, v13, v15, v6}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    iget-object v6, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    invoke-static {v6}, Lorg/ichthys/abyss/Page;->-$$Nest$mchipDrawable(Lorg/ichthys/abyss/Page;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v6
+
+    invoke-virtual {v10, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v10, v6}, Landroid/widget/TextView;->setClickable(Z)V
+
+    invoke-virtual {v10, v6}, Landroid/widget/TextView;->setFocusable(Z)V
+
+    new-instance v6, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda5;
+
+    invoke-direct {v6, v0, v2, v9, v7}, Lorg/ichthys/abyss/Page$Group$$ExternalSyntheticLambda5;-><init>(Lorg/ichthys/abyss/Page$Group;Lorg/ichthys/abyss/Page$Choice;Ljava/lang/String;Ljava/lang/Runnable;)V
+
+    invoke-virtual {v10, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v9, -0x1
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    invoke-direct {v6, v4, v9, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    if-lez v8, :cond_d3
+
+    iget-object v9, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v9, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v9
+
+    invoke-virtual {v6, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+
+    :cond_d3
+    invoke-virtual {v1, v10, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    add-int/lit8 v8, v8, 0x1
+
+    const/16 v6, 0x8
+
+    goto/16 :goto_58
+
+    :cond_dc
     iget-object v2, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
     const/16 v4, 0xc
@@ -895,11 +897,11 @@
 
     move-result-object v1
 
-    invoke-virtual {v3, v6, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     iget-object v1, v0, Lorg/ichthys/abyss/Page$Group;->this$0:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v1, v8}, Lorg/ichthys/abyss/Page;->onRefresh(Ljava/lang/Runnable;)V
+    invoke-virtual {v1, v7}, Lorg/ichthys/abyss/Page;->onRefresh(Ljava/lang/Runnable;)V
 
     invoke-direct {v0, v3}, Lorg/ichthys/abyss/Page$Group;->add(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 

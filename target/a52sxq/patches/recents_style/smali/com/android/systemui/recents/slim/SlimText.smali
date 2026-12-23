@@ -51,10 +51,10 @@
 
     move-result p0
 
-    sparse-switch p0, :sswitch_data_2d6
+    sparse-switch p0, :sswitch_data_2f6
 
     :cond_1f
-    goto/16 :goto_117
+    goto/16 :goto_123
 
     :sswitch_21
     const-string p0, "Force stop"
@@ -65,36 +65,12 @@
 
     if-eqz p0, :cond_1f
 
-    const/4 v0, 0x7
+    const/16 v0, 0x8
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_2c
+    :sswitch_2d
     const-string p0, "RAM: %s MB free"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/16 v0, 0xd
-
-    goto/16 :goto_118
-
-    :sswitch_38
-    const-string p0, "Recents settings unavailable. Try again."
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    goto/16 :goto_118
-
-    :sswitch_42
-    const-string p0, "%s closed"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -104,10 +80,21 @@
 
     const/16 v0, 0xe
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_4e
-    const-string p0, "Open another app to split the screen with"
+    :sswitch_39
+    const-string p0, "Recents settings unavailable. Try again."
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    goto/16 :goto_124
+
+    :sswitch_43
+    const-string p0, "%s closed"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -117,9 +104,22 @@
 
     const/16 v0, 0xf
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_5a
+    :sswitch_4f
+    const-string p0, "Open another app to split the screen with"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/16 v0, 0x10
+
+    goto/16 :goto_124
+
+    :sswitch_5b
     const-string p0, "App info"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -128,11 +128,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/4 v0, 0x6
+    const/4 v0, 0x7
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_65
+    :sswitch_66
     const-string p0, "Pin this app"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -143,23 +143,10 @@
 
     const/4 v0, 0x3
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_70
-    const-string p0, "No recent items"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/16 v0, 0xc
-
-    goto/16 :goto_118
-
-    :sswitch_7c
-    const-string p0, "Options"
+    :sswitch_71
+    const-string p0, "Favorite"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -169,9 +156,35 @@
 
     const/4 v0, 0x4
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_87
+    :sswitch_7c
+    const-string p0, "No recent items"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/16 v0, 0xd
+
+    goto/16 :goto_124
+
+    :sswitch_88
+    const-string p0, "Options"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/4 v0, 0x5
+
+    goto/16 :goto_124
+
+    :sswitch_93
     const-string p0, "Done"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -180,11 +193,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0x8
+    const/16 v0, 0x9
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_93
+    :sswitch_9f
     const-string p0, "Unpin the screen to view recents"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -193,11 +206,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0x15
+    const/16 v0, 0x16
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_9f
+    :sswitch_ab
     const-string p0, "Split screen is not available"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -206,11 +219,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0x11
+    const/16 v0, 0x12
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_ab
+    :sswitch_b7
     const-string p0, "Canceled app launch"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -221,62 +234,10 @@
 
     const/4 v0, 0x1
 
-    goto/16 :goto_118
+    goto/16 :goto_124
 
-    :sswitch_b6
+    :sswitch_c2
     const-string p0, "Content hidden"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/16 v0, 0x13
-
-    goto :goto_118
-
-    :sswitch_c1
-    const-string p0, "Show or hide the preview"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/4 v0, 0x5
-
-    goto :goto_118
-
-    :sswitch_cb
-    const-string p0, "Split screen. Tap, or drag onto another app"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/16 v0, 0x9
-
-    goto :goto_118
-
-    :sswitch_d6
-    const-string p0, "Memory. Touch and hold to close all apps"
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1f
-
-    const/16 v0, 0xb
-
-    goto :goto_118
-
-    :sswitch_e1
-    const-string p0, "Unlock your device to view recents"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -286,9 +247,61 @@
 
     const/16 v0, 0x14
 
-    goto :goto_118
+    goto :goto_124
 
-    :sswitch_ec
+    :sswitch_cd
+    const-string p0, "Show or hide the preview"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/4 v0, 0x6
+
+    goto :goto_124
+
+    :sswitch_d7
+    const-string p0, "Split screen. Tap, or drag onto another app"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/16 v0, 0xa
+
+    goto :goto_124
+
+    :sswitch_e2
+    const-string p0, "Memory. Touch and hold to close all apps"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/16 v0, 0xc
+
+    goto :goto_124
+
+    :sswitch_ed
+    const-string p0, "Unlock your device to view recents"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1f
+
+    const/16 v0, 0x15
+
+    goto :goto_124
+
+    :sswitch_f8
     const-string p0, "Screen pinning is not available"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -297,11 +310,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0x12
+    const/16 v0, 0x13
 
-    goto :goto_118
+    goto :goto_124
 
-    :sswitch_f7
+    :sswitch_103
     const-string p0, "Launch %s after closing recents"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -312,9 +325,9 @@
 
     const/4 v0, 0x2
 
-    goto :goto_118
+    goto :goto_124
 
-    :sswitch_101
+    :sswitch_10d
     const-string p0, "App does not support split screen"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -323,11 +336,11 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0x10
+    const/16 v0, 0x11
 
-    goto :goto_118
+    goto :goto_124
 
-    :sswitch_10c
+    :sswitch_118
     const-string p0, "%s. Touch and hold to add to or remove from favorites"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -336,23 +349,23 @@
 
     if-eqz p0, :cond_1f
 
-    const/16 v0, 0xa
+    const/16 v0, 0xb
 
-    goto :goto_118
+    goto :goto_124
 
-    :goto_117
+    :goto_123
     const/4 v0, -0x1
 
-    :goto_118
-    packed-switch v0, :pswitch_data_330
+    :goto_124
+    packed-switch v0, :pswitch_data_354
 
-    .line 214
+    .line 223
     move-object v2, p1
 
     return-object v2
 
-    .line 206
-    :pswitch_11d
+    .line 215
+    :pswitch_129
     const-string v8, "\u041e\u0442\u043a\u0440\u0435\u043f\u0438\u0442\u0435 \u044d\u043a\u0440\u0430\u043d \u0434\u043b\u044f \u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0430 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439"
 
     const-string v9, "D\u00e9s\u00e9pinglez l\'\u00e9cran pour voir les applis r\u00e9centes"
@@ -375,8 +388,8 @@
 
     return-object p0
 
-    .line 197
-    :pswitch_131
+    .line 206
+    :pswitch_13d
     move-object v2, p1
 
     const-string v8, "\u0420\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u0443\u0439\u0442\u0435 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043b\u044f \u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0430 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439"
@@ -399,8 +412,8 @@
 
     return-object p0
 
-    .line 188
-    :pswitch_145
+    .line 197
+    :pswitch_151
     move-object v2, p1
 
     const-string v8, "\u0421\u043e\u0434\u0435\u0440\u0436\u0438\u043c\u043e\u0435 \u0441\u043a\u0440\u044b\u0442\u043e"
@@ -423,8 +436,8 @@
 
     return-object p0
 
-    .line 179
-    :pswitch_159
+    .line 188
+    :pswitch_165
     move-object v2, p1
 
     const-string v8, "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u0435 \u044d\u043a\u0440\u0430\u043d\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e"
@@ -447,8 +460,8 @@
 
     return-object p0
 
-    .line 170
-    :pswitch_16d
+    .line 179
+    :pswitch_179
     move-object v2, p1
 
     const-string v8, "\u0420\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u044d\u043a\u0440\u0430\u043d\u0430 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e"
@@ -471,8 +484,8 @@
 
     return-object p0
 
-    .line 161
-    :pswitch_181
+    .line 170
+    :pswitch_18d
     move-object v2, p1
 
     const-string v8, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0440\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u044d\u043a\u0440\u0430\u043d\u0430"
@@ -495,8 +508,8 @@
 
     return-object p0
 
-    .line 152
-    :pswitch_195
+    .line 161
+    :pswitch_1a1
     move-object v2, p1
 
     const-string v8, "\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u043e\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0434\u043b\u044f \u0440\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u044f \u044d\u043a\u0440\u0430\u043d\u0430"
@@ -519,8 +532,8 @@
 
     return-object p0
 
-    .line 143
-    :pswitch_1a9
+    .line 152
+    :pswitch_1b5
     move-object v2, p1
 
     const-string v8, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 %s \u0437\u0430\u043a\u0440\u044b\u0442\u043e"
@@ -543,8 +556,8 @@
 
     return-object p0
 
-    .line 134
-    :pswitch_1bd
+    .line 143
+    :pswitch_1c9
     move-object v2, p1
 
     const-string v8, "\u041e\u0417\u0423: \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u043e %s \u041c\u0411"
@@ -567,8 +580,8 @@
 
     return-object p0
 
-    .line 125
-    :pswitch_1d1
+    .line 134
+    :pswitch_1dd
     move-object v2, p1
 
     const-string v8, "\u041d\u0435\u0442 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432"
@@ -591,8 +604,8 @@
 
     return-object p0
 
-    .line 116
-    :pswitch_1e5
+    .line 125
+    :pswitch_1f1
     move-object v2, p1
 
     const-string v8, "\u041f\u0430\u043c\u044f\u0442\u044c. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0438 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0432\u0441\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f"
@@ -615,8 +628,8 @@
 
     return-object p0
 
-    .line 107
-    :pswitch_1f9
+    .line 116
+    :pswitch_205
     move-object v2, p1
 
     const-string v8, "%s. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0438 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438\u043b\u0438 \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0438\u0437 \u043d\u0435\u0433\u043e"
@@ -639,8 +652,8 @@
 
     return-object p0
 
-    .line 98
-    :pswitch_20d
+    .line 107
+    :pswitch_219
     move-object v2, p1
 
     const-string v8, "\u0420\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u0438\u0435 \u044d\u043a\u0440\u0430\u043d\u0430. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u043d\u0430 \u0434\u0440\u0443\u0433\u043e\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435"
@@ -663,8 +676,8 @@
 
     return-object p0
 
-    .line 89
-    :pswitch_221
+    .line 98
+    :pswitch_22d
     move-object v2, p1
 
     const-string v8, "\u0413\u043e\u0442\u043e\u0432\u043e"
@@ -687,8 +700,8 @@
 
     return-object p0
 
-    .line 80
-    :pswitch_235
+    .line 89
+    :pswitch_241
     move-object v2, p1
 
     const-string v8, "\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043f\u0440\u0438\u043d\u0443\u0434\u0438\u0442\u0435\u043b\u044c\u043d\u043e"
@@ -711,8 +724,8 @@
 
     return-object p0
 
-    .line 71
-    :pswitch_249
+    .line 80
+    :pswitch_255
     move-object v2, p1
 
     const-string v8, "\u041e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438"
@@ -735,8 +748,8 @@
 
     return-object p0
 
-    .line 62
-    :pswitch_25d
+    .line 71
+    :pswitch_269
     move-object v2, p1
 
     const-string v8, "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0438\u043b\u0438 \u0441\u043a\u0440\u044b\u0442\u044c \u043f\u0440\u0435\u0434\u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440"
@@ -759,8 +772,8 @@
 
     return-object p0
 
-    .line 53
-    :pswitch_271
+    .line 62
+    :pswitch_27d
     move-object v2, p1
 
     const-string v8, "\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b"
@@ -783,8 +796,32 @@
 
     return-object p0
 
+    .line 53
+    :pswitch_291
+    move-object v2, p1
+
+    const-string v8, "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435"
+
+    const-string v9, "Favori"
+
+    const-string v3, "Favori"
+
+    const-string v4, "\u304a\u6c17\u306b\u5165\u308a"
+
+    const-string v5, "\u0627\u0644\u0645\u0641\u0636\u0644\u0629"
+
+    const-string v6, "Favorit"
+
+    const-string v7, "Favorito"
+
+    invoke-static/range {v1 .. v9}, Lcom/android/systemui/recents/slim/SlimText;->pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
     .line 44
-    :pswitch_285
+    :pswitch_2a5
     move-object v2, p1
 
     const-string v8, "\u0417\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u044c \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435"
@@ -808,7 +845,7 @@
     return-object p0
 
     .line 35
-    :pswitch_299
+    :pswitch_2b9
     move-object v2, p1
 
     const-string v8, "\u041f\u043e\u0441\u043b\u0435 \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u044f \u0441\u043f\u0438\u0441\u043a\u0430 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439 \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f %s"
@@ -832,7 +869,7 @@
     return-object p0
 
     .line 26
-    :pswitch_2ad
+    :pswitch_2cd
     move-object v2, p1
 
     const-string v8, "\u0417\u0430\u043f\u0443\u0441\u043a \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u043e\u0442\u043c\u0435\u043d\u0451\u043d"
@@ -856,7 +893,7 @@
     return-object p0
 
     .line 17
-    :pswitch_2c1
+    :pswitch_2e1
     move-object v2, p1
 
     const-string v8, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u043d\u0435\u0434\u0430\u0432\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
@@ -881,63 +918,65 @@
 
     nop
 
-    :sswitch_data_2d6
+    :sswitch_data_2f6
     .sparse-switch
-        -0x7953e588 -> :sswitch_10c
-        -0x78262e08 -> :sswitch_101
-        -0x6894b73c -> :sswitch_f7
-        -0x6711462f -> :sswitch_ec
-        -0x61d3e177 -> :sswitch_e1
-        -0x5b7a5586 -> :sswitch_d6
-        -0x578177e0 -> :sswitch_cb
-        -0x5285cbab -> :sswitch_c1
-        -0x358eacaf -> :sswitch_b6
-        -0x1d0473a7 -> :sswitch_ab
-        -0x1a9f44ac -> :sswitch_9f
-        -0xf64c83f -> :sswitch_93
-        0x2097a2 -> :sswitch_87
-        0x18bf1e7e -> :sswitch_7c
-        0x1acf6d9a -> :sswitch_70
-        0x428f4fea -> :sswitch_65
-        0x45f96b6d -> :sswitch_5a
-        0x5edc6ef2 -> :sswitch_4e
-        0x63e87cde -> :sswitch_42
-        0x7787df40 -> :sswitch_38
-        0x7b2a8389 -> :sswitch_2c
+        -0x7953e588 -> :sswitch_118
+        -0x78262e08 -> :sswitch_10d
+        -0x6894b73c -> :sswitch_103
+        -0x6711462f -> :sswitch_f8
+        -0x61d3e177 -> :sswitch_ed
+        -0x5b7a5586 -> :sswitch_e2
+        -0x578177e0 -> :sswitch_d7
+        -0x5285cbab -> :sswitch_cd
+        -0x358eacaf -> :sswitch_c2
+        -0x1d0473a7 -> :sswitch_b7
+        -0x1a9f44ac -> :sswitch_ab
+        -0xf64c83f -> :sswitch_9f
+        0x2097a2 -> :sswitch_93
+        0x18bf1e7e -> :sswitch_88
+        0x1acf6d9a -> :sswitch_7c
+        0x427c2dbc -> :sswitch_71
+        0x428f4fea -> :sswitch_66
+        0x45f96b6d -> :sswitch_5b
+        0x5edc6ef2 -> :sswitch_4f
+        0x63e87cde -> :sswitch_43
+        0x7787df40 -> :sswitch_39
+        0x7b2a8389 -> :sswitch_2d
         0x7b626437 -> :sswitch_21
     .end sparse-switch
 
-    :pswitch_data_330
+    :pswitch_data_354
     .packed-switch 0x0
-        :pswitch_2c1
-        :pswitch_2ad
-        :pswitch_299
-        :pswitch_285
-        :pswitch_271
-        :pswitch_25d
-        :pswitch_249
-        :pswitch_235
-        :pswitch_221
-        :pswitch_20d
-        :pswitch_1f9
-        :pswitch_1e5
-        :pswitch_1d1
-        :pswitch_1bd
-        :pswitch_1a9
-        :pswitch_195
-        :pswitch_181
-        :pswitch_16d
-        :pswitch_159
-        :pswitch_145
-        :pswitch_131
-        :pswitch_11d
+        :pswitch_2e1
+        :pswitch_2cd
+        :pswitch_2b9
+        :pswitch_2a5
+        :pswitch_291
+        :pswitch_27d
+        :pswitch_269
+        :pswitch_255
+        :pswitch_241
+        :pswitch_22d
+        :pswitch_219
+        :pswitch_205
+        :pswitch_1f1
+        :pswitch_1dd
+        :pswitch_1c9
+        :pswitch_1b5
+        :pswitch_1a1
+        :pswitch_18d
+        :pswitch_179
+        :pswitch_165
+        :pswitch_151
+        :pswitch_13d
+        :pswitch_129
     .end packed-switch
 .end method
 
 .method private static pick(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 10
 
-    .line 220
+    .line 229
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
     move-result v0
@@ -1044,34 +1083,34 @@
     :goto_4f
     packed-switch p0, :pswitch_data_78
 
-    .line 228
+    .line 237
     return-object p1
 
-    .line 227
+    .line 236
     :pswitch_53
     return-object p8
 
-    .line 226
+    .line 235
     :pswitch_54
     return-object p7
 
-    .line 225
+    .line 234
     :pswitch_55
     return-object p6
 
-    .line 224
+    .line 233
     :pswitch_56
     return-object p5
 
-    .line 223
+    .line 232
     :pswitch_57
     return-object p4
 
-    .line 222
+    .line 231
     :pswitch_58
     return-object p3
 
-    .line 221
+    .line 230
     :pswitch_59
     return-object p2
 

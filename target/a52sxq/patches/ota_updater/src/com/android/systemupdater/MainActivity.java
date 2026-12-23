@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
         if (checked > 0) d.append('\n').append(str("ota_last_checked", formatDate(checked)));
         String result = Ota.prefs(this).getString("result", null);
         if (result != null && result.startsWith("fail:"))
-            d.append("\n\n").append(str("ota_last_update_failed", result.substring(5)));
+            d.append("\n\n").append(DownloadService.failureText(this, result.substring(5)));
         infoDetail.setText(d);
         buttons(null, null, str("STR_BTN_CHECK_FOR_UPDATES"), this::check, which != Info.CHECKING, which == Info.CHECKING);
 
@@ -351,7 +351,9 @@ public class MainActivity extends Activity {
     /** An offer screen says first that installing this very build failed last time (Ota.cleanup records that). */
     private CharSequence offerBody(CharSequence text) {
         if (!("fail:" + meta.version).equals(Ota.prefs(this).getString("result", null))) return text;
-        String failed = str("ota_last_update_failed", meta.version);
+        String sha = Ota.prefs(this).getString("result_sha", null);
+        if (sha != null && !sha.equals(meta.sha256)) return text; // the version was published again
+        String failed = DownloadService.failureText(this, meta.version);
         return text == null ? failed : failed + "\n\n" + text;
     }
 

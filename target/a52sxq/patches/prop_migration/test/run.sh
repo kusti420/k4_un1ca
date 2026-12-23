@@ -393,6 +393,19 @@ done
 CASE=clear_text
 eq "no retired token" "$(grep -c -i -E 'k4|unica|miracle|monsterrom|kusti' "$H/prop_migration.sh")" 0
 
+# 7b. the real device path: a plain file stands for /dev/kmsg. A sentinel that survives means it was opened for append.
+CASE=kmsg_open_mode
+printf 'sentinel\n' > "$T/devkmsg"
+sed "s|/dev/kmsg|$T/devkmsg|g" "$H/prop_migration.sh" > "$T/pm_dev"
+: > "$T/calls"; echo "${O}wifiwatch=0" > "$T/props"
+env -u PM_KMSG PM_T="$T" PM_RESETPROP="$T/rp" PM_ABYSS_DIR="$T/abyss" sh "$T/pm_dev"
+grep -q "^prop_migration: " "$T/devkmsg" && ok || bad "no line in the kernel log"
+mode=write; grep -q -x sentinel "$T/devkmsg" && mode=append
+got="$(sed -n 's/.*(allow vbmeta_props kmsg_device (chr_file (\(.*\)))).*/\1/p' "$H/customize.sh")"
+for need in open "$mode"; do
+    case " $got " in *" $need "*) ok ;; *) bad "vbmeta_props may not $need /dev/kmsg, it has: $got" ;; esac
+done
+
 # 8. migration, then the reset script, over three boots: every reason stays in the history
 CASE=reset_history
 RR="$H/../reset_reason/k4_reset_reason"

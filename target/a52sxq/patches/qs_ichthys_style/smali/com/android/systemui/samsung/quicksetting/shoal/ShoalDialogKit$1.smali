@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 431
+    .line 446
     invoke-direct {p0}, Landroid/view/View$AccessibilityDelegate;-><init>()V
 
     return-void
@@ -29,14 +29,14 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 3
 
-    .line 434
+    .line 449
     invoke-super {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 435
+    .line 450
     const-string p1, "android.widget.Button"
 
     invoke-virtual {p2, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 436
+    .line 451
     return-void
 .end method

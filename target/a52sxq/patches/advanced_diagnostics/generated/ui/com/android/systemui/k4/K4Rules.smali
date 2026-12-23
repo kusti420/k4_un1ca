@@ -235,7 +235,17 @@
 
     const-string v6, "after_"
 
-    if-nez v0, :cond_66
+    if-nez v0, :cond_70
+
+    const-string v0, "screen_on"
+
+    iget-object v7, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
+
+    invoke-virtual {v0, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_70
 
     iget-object v0, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
 
@@ -243,9 +253,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_7d
 
-    :cond_66
+    :cond_70
     iget-object v0, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
     .line 97
@@ -257,12 +267,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_7d
 
     return v4
 
     .line 98
-    :cond_73
+    :cond_7d
     iget-object v0, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
     iget-object v7, p1, Lcom/android/systemui/k4/K4Rules$Rule;->key:Ljava/lang/String;
@@ -282,7 +292,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_90
+    if-eqz v7, :cond_9a
 
     const-string v7, "bad"
 
@@ -290,12 +300,12 @@
 
     move-result v7
 
-    if-nez v7, :cond_90
+    if-nez v7, :cond_9a
 
     return v4
 
     .line 101
-    :cond_90
+    :cond_9a
     const-string v7, "wifi_fw"
 
     iget-object v8, p1, Lcom/android/systemui/k4/K4Rules$Rule;->key:Ljava/lang/String;
@@ -304,7 +314,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_a3
+    if-eqz v7, :cond_ad
 
     const-string v7, "stuck"
 
@@ -312,12 +322,12 @@
 
     move-result v7
 
-    if-nez v7, :cond_a3
+    if-nez v7, :cond_ad
 
     return v4
 
     .line 102
-    :cond_a3
+    :cond_ad
     iget-object v7, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
 
     invoke-virtual {v7, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -326,7 +336,7 @@
 
     const/4 v8, 0x1
 
-    if-eqz v7, :cond_b6
+    if-eqz v7, :cond_c0
 
     iget-object v7, p1, Lcom/android/systemui/k4/K4Rules$Rule;->expected:Ljava/lang/String;
 
@@ -334,12 +344,12 @@
 
     move-result v7
 
-    if-eqz v7, :cond_b6
+    if-eqz v7, :cond_c0
 
     iput-boolean v8, p1, Lcom/android/systemui/k4/K4Rules$Rule;->armed:Z
 
     .line 103
-    :cond_b6
+    :cond_c0
     iget-object v7, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
 
     const-string v9, "wake_request"
@@ -350,14 +360,14 @@
 
     const-string v10, "on"
 
-    if-eqz v7, :cond_e9
+    if-eqz v7, :cond_f3
 
     .line 104
     invoke-virtual {p2, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_ce
+    if-eqz p2, :cond_d8
 
     invoke-static {p3}, Lcom/android/systemui/k4/K4Rules;->active(Ljava/lang/String;)Z
 
@@ -366,12 +376,12 @@
     iput-boolean p2, p1, Lcom/android/systemui/k4/K4Rules$Rule;->armed:Z
 
     .line 105
-    :cond_ce
+    :cond_d8
     invoke-virtual {v10, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-nez p2, :cond_e4
+    if-nez p2, :cond_ee
 
     iget-object p2, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
@@ -387,20 +397,20 @@
 
     move-result p2
 
-    if-eqz p2, :cond_e6
+    if-eqz p2, :cond_f0
 
-    :cond_e4
+    :cond_ee
     iput-boolean v4, p1, Lcom/android/systemui/k4/K4Rules$Rule;->armed:Z
 
     .line 106
-    :cond_e6
+    :cond_f0
     iget-boolean p1, p1, Lcom/android/systemui/k4/K4Rules$Rule;->armed:Z
 
     return p1
 
     .line 108
-    :cond_e9
-    if-eqz v0, :cond_17d
+    :cond_f3
+    if-eqz v0, :cond_187
 
     iget-object p3, p1, Lcom/android/systemui/k4/K4Rules$Rule;->expected:Ljava/lang/String;
 
@@ -408,42 +418,42 @@
 
     move-result p3
 
-    if-eqz p3, :cond_f5
+    if-eqz p3, :cond_ff
 
-    goto/16 :goto_17d
+    goto/16 :goto_187
 
     .line 109
-    :cond_f5
+    :cond_ff
     iget-object p3, p1, Lcom/android/systemui/k4/K4Rules$Rule;->key:Ljava/lang/String;
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_104
+    if-eqz p3, :cond_10e
 
     invoke-direct {p0, p1, p4}, Lcom/android/systemui/k4/K4Rules;->exception(Lcom/android/systemui/k4/K4Rules$Rule;Ljava/lang/String;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_104
+    if-eqz p3, :cond_10e
 
     return v4
 
     .line 110
-    :cond_104
+    :cond_10e
     const-string p3, "unknown"
 
     invoke-direct {p0, p1, p3}, Lcom/android/systemui/k4/K4Rules;->exception(Lcom/android/systemui/k4/K4Rules$Rule;Ljava/lang/String;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_10d
+    if-eqz p3, :cond_117
 
     return v4
 
     .line 111
-    :cond_10d
+    :cond_117
     const-string p3, "unchanged"
 
     iget-object p4, p1, Lcom/android/systemui/k4/K4Rules$Rule;->kind:Ljava/lang/String;
@@ -452,7 +462,7 @@
 
     move-result p3
 
-    if-eqz p3, :cond_122
+    if-eqz p3, :cond_12c
 
     iget-object p3, p1, Lcom/android/systemui/k4/K4Rules$Rule;->key:Ljava/lang/String;
 
@@ -460,65 +470,65 @@
 
     move-result p2
 
-    if-nez p2, :cond_122
+    if-nez p2, :cond_12c
 
     iget-boolean p1, p1, Lcom/android/systemui/k4/K4Rules$Rule;->fired:Z
 
     return p1
 
     .line 112
-    :cond_122
+    :cond_12c
     iget-object p2, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
 
     invoke-virtual {p2}, Ljava/lang/String;->hashCode()I
 
     move-result p3
 
-    sparse-switch p3, :sswitch_data_17e
+    sparse-switch p3, :sswitch_data_188
 
-    :cond_12b
-    goto :goto_146
+    :cond_135
+    goto :goto_150
 
-    :sswitch_12c
+    :sswitch_136
     invoke-virtual {p2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_12b
+    if-eqz p2, :cond_135
 
     move p2, v4
 
-    goto :goto_147
+    goto :goto_151
 
-    :sswitch_134
+    :sswitch_13e
     invoke-virtual {p2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_12b
+    if-eqz p2, :cond_135
 
     const/4 p2, 0x2
 
-    goto :goto_147
+    goto :goto_151
 
-    :sswitch_13c
+    :sswitch_146
     const-string p3, "screen_off"
 
     invoke-virtual {p2, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_12b
+    if-eqz p2, :cond_135
 
     move p2, v8
 
-    goto :goto_147
+    goto :goto_151
 
-    :goto_146
+    :goto_150
     const/4 p2, -0x1
 
-    :goto_147
-    packed-switch p2, :pswitch_data_18c
+    :goto_151
+    packed-switch p2, :pswitch_data_196
 
     .line 116
     iget-object p2, p1, Lcom/android/systemui/k4/K4Rules$Rule;->applies:Ljava/lang/String;
@@ -527,16 +537,16 @@
 
     move-result p2
 
-    if-eqz p2, :cond_17b
+    if-eqz p2, :cond_185
 
     iget-boolean p1, p1, Lcom/android/systemui/k4/K4Rules$Rule;->armed:Z
 
-    if-eqz p1, :cond_17c
+    if-eqz p1, :cond_186
 
-    goto :goto_17b
+    goto :goto_185
 
     .line 115
-    :pswitch_157
+    :pswitch_161
     iget-object p1, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
     invoke-interface {p1, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -552,7 +562,7 @@
     return p1
 
     .line 114
-    :pswitch_163
+    :pswitch_16d
     iget-object p1, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
     invoke-interface {p1, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -566,7 +576,7 @@
     return p1
 
     .line 113
-    :pswitch_16e
+    :pswitch_178
     iget-object p1, p0, Lcom/android/systemui/k4/K4Rules;->state:Ljava/util/Map;
 
     const-string p2, "wifi"
@@ -582,30 +592,30 @@
     return p1
 
     .line 116
-    :cond_17b
-    :goto_17b
+    :cond_185
+    :goto_185
     move v4, v8
 
-    :cond_17c
+    :cond_186
     return v4
 
     .line 108
-    :cond_17d
-    :goto_17d
+    :cond_187
+    :goto_187
     return v4
 
-    :sswitch_data_17e
+    :sswitch_data_188
     .sparse-switch
-        -0x18db78e4 -> :sswitch_13c
-        0x58e7985 -> :sswitch_134
-        0x5000ef49 -> :sswitch_12c
+        -0x18db78e4 -> :sswitch_146
+        0x58e7985 -> :sswitch_13e
+        0x5000ef49 -> :sswitch_136
     .end sparse-switch
 
-    :pswitch_data_18c
+    :pswitch_data_196
     .packed-switch 0x0
-        :pswitch_16e
-        :pswitch_163
-        :pswitch_157
+        :pswitch_178
+        :pswitch_16d
+        :pswitch_161
     .end packed-switch
 .end method
 

@@ -13,7 +13,7 @@ trap 'rm -r "$tmp"' EXIT
 javac --release 11 -cp "$lib" -d "$tmp/stubs" stubs/*.java
 for part in ui settings; do
     mkdir "$tmp/$part-dex"
-    javac --release 11 -cp "$lib:$tmp/stubs" -d "$tmp/$part" "$part"/*.java
+    javac --release 11 -cp "$lib:$tmp/stubs" -sourcepath shared -implicit:none -d "$tmp/$part" "$part"/*.java
     "$sdk/build-tools/36.0.0/d8" --min-api 34 --lib "$lib" --classpath "$tmp/stubs" --output "$tmp/$part-dex" $(find "$tmp/$part" -name '*.class' | LC_ALL=C sort)
     java -cp "$tool" com.android.tools.smali.baksmali.Main d -o "$tmp/output/$part" "$tmp/$part-dex/classes.dex"
 done

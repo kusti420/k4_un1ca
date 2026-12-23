@@ -1,4 +1,5 @@
 """Work on private copies of actual decoded classes. --full reassembles every affected DEX."""
+import limits
 import argparse
 import hashlib
 import os
@@ -43,7 +44,7 @@ def assemble(dst,jar,full):
         for d in sorted(folder.glob('smali_classes*')):
             if not any(d.iterdir()): continue
             dex=dst/f'{i}-{d.name}.dex'
-            subprocess.run(['java','-Xmx3g','-cp',jar,'com.android.tools.smali.smali.Main','a','-j','4','-a','34',
+            limits.run(['java','-Xmx3g','-cp',jar,'com.android.tools.smali.smali.Main','a','-j','4','-a','34',
                             '-o',dex,d],check=True,timeout=240)
             raw=dex.read_bytes()
             count=struct.unpack_from('<I',raw,88)[0]
@@ -79,10 +80,10 @@ def resources(dst):
     manifest=dst/"AndroidManifest.xml"
     manifest.write_text(f'<manifest {namespace} package="com.android.settings"><application>'
                         +patch.PAGE+patch.PROVIDER+'</application></manifest>')
-    subprocess.run([tool,'compile','--dir',dst/'res','-o',dst/'page.zip'],check=True,timeout=20)
-    subprocess.run([tool,'link','--min-sdk-version','34','-I',sdk/'platforms/android-36/android.jar','--manifest',manifest,
+    limits.run([tool,'compile','--dir',dst/'res','-o',dst/'page.zip'],check=True,timeout=20)
+    limits.run([tool,'link','--min-sdk-version','34','-I',sdk/'platforms/android-36/android.jar','--manifest',manifest,
                     '-o',dst/'linked.zip',dst/'page.zip'],check=True,timeout=20)
-    dump=subprocess.run([tool,'dump','resources',dst/'linked.zip'],capture_output=True,text=True,check=True,timeout=20)
+    dump=limits.run([tool,'dump','resources',dst/'linked.zip'],capture_output=True,text=True,check=True,timeout=20)
     for locale,title,summary in [
         ('','Advanced diagnostics','Record device events and share a diagnostic ZIP'),
         ('ar','التشخيص المتقدم','سجّل أحداث الجهاز وشارك ملف ZIP للتشخيص'),
@@ -98,7 +99,7 @@ def resources(dst):
     need(expected+' xml/k4_report_paths' in dump.stdout and ids['file_paths']+' xml/screen' in dump.stdout,
          'linked XML ID changed')
     for name,value in [('res/xml/screen.xml',patch.ACTIVITY),('AndroidManifest.xml',patch.AUTHORITY),('AndroidManifest.xml',patch.REPORT_AUTH),('AndroidManifest.xml',patch.BOOT),('res/xml/k4_report_paths.xml','k4reports/')]:
-        linked=subprocess.run([tool.with_name('aapt'),'dump','xmltree',dst/'linked.zip',name],
+        linked=limits.run([tool.with_name('aapt'),'dump','xmltree',dst/'linked.zip',name],
                               capture_output=True,text=True,check=True,timeout=20)
         need(value in linked.stdout,'linked XML missing '+value)
 
@@ -161,6 +162,13 @@ def run(out,full):
         finally:
             os.environ['K4_DIAGNOSTICS_LAB'],os.environ['K4_DIAGNOSTICS_OWNER']=previous
             patch.apply(dst)
+        public=dst/patch.S/'res/values/public.xml'
+        saved=public.read_text()
+        public.write_text(saved.replace('name="sesl_background_color_dark"','name="renamed_background"',1))
+        try: patch.apply(dst)
+        except ValueError as error: need('sesl_background_color_dark' in str(error),'wrong missing colour report')
+        else: raise AssertionError('missing Settings colour escaped')
+        finally: public.write_text(saved)
         manifest=dst/patch.S/'AndroidManifest.xml'
         inventory=dst/'generated-fixture'
         inventory.mkdir()
@@ -168,6 +176,7 @@ def run(out,full):
         for part in ('settings','ui'):
             shutil.copytree(patch.ROOT/'generated'/part,inventory/'generated'/part)
         shutil.copyfile(patch.ROOT/'generated/sha256.txt',inventory/'generated/sha256.txt')
+        shutil.copyfile(patch.ROOT/'K4ReportProvider.smali',inventory/'K4ReportProvider.smali')
         helper=next((inventory/'generated').rglob('*.smali'))
         saved=patch.ROOT
         try:

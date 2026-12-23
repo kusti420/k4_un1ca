@@ -32,8 +32,9 @@
 (allow kbhealth adb_data_file (file (read getattr open)))
 (allow kbhealth adb_data_file (lnk_file (read getattr)))
 (allow kbhealth system_file (file (read getattr open)))
-; neverallow exception (reviewed, needs a phone run): the root manager's keybox files under /data/adb may not be
-; readable by their owner bits; read-only, so dac_read_search only
+; neverallow exception (reviewed): users put the keybox under /data/adb themselves, and `mv` from shared storage keeps
+; the owner and mode 0660 of an app or media_rw. The attestation module reads it as unrestricted root, so without this
+; the report would call a working keybox missing. Read-only, so dac_read_search and not dac_override
 (allow kbhealth self (capability (dac_read_search)))
 
 ; the report

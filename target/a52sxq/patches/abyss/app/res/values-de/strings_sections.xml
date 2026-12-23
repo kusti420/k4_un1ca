@@ -15,7 +15,7 @@
     <string name="state_battery_hours">%1$d %% · ca. %2$s Std. Musik</string>
     <string name="state_battery_unknown">Unbekannt</string>
     <string name="enter_more">Was pausiert und was weiterläuft ›</string>
-    <string name="enter_note">Anrufe, SMS und Wecker warten bis zu deiner Rückkehr. Wähle im Seitenmenü „Back to Android“ oder halte die Ein/Aus-Taste 10 Sekunden gedrückt.</string>
+    <string name="enter_note">In Abyss erreichen Anrufe und SMS das Telefon nicht und Wecker klingeln nicht. Wähle im Seitenmenü „Back to Android“ oder halte die Ein/Aus-Taste 10 Sekunden gedrückt.</string>
 
     <string name="sec_quick">Schnelleinstellungen</string>
     <string name="sec_apps_list">Apps in Abyss</string>

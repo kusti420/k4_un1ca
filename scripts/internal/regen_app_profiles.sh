@@ -65,7 +65,8 @@ REGEN_PROFILE()
     if [ -f "$SOURCE_PROFILE" ] && [ -f "$SOURCE_FILE" ]; then
         if ! "$PROFMAN" --dump-classes-and-methods --profile-file="$SOURCE_PROFILE" --apk="$SOURCE_FILE" \
                 --dex-location="$LOCATION" >> "$TMP/profile.txt" 2> "$TMP/err.txt"; then
-            LOGW "Failed to dump the source $NAME.prof ($(head -n 1 "$TMP/err.txt"))"
+            LOGE "Failed to dump the source $NAME.prof ($(head -n 1 "$TMP/err.txt"))"
+            exit 1
         fi
     fi
     if [ -f "$EXTRA" ]; then
@@ -80,8 +81,8 @@ REGEN_PROFILE()
     rm -f "$TMP/new.prof"
     if ! "$PROFMAN" --create-profile-from="$TMP/profile.txt" --apk="$TARGET_FILE" --dex-location="$LOCATION" \
             --reference-profile-file="$TMP/new.prof" > /dev/null 2> "$TMP/err.txt"; then
-        LOGW "Failed to create $NAME.prof ($(head -n 1 "$TMP/err.txt"))"
-        return 0
+        LOGE "Failed to create $NAME.prof ($(head -n 1 "$TMP/err.txt"))"
+        exit 1
     fi
     "$PROFMAN" --dump-classes-and-methods --profile-file="$TMP/new.prof" --apk="$TARGET_FILE" \
         --dex-location="$LOCATION" > "$TMP/check.txt" 2> /dev/null

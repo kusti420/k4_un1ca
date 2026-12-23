@@ -16,7 +16,7 @@
 .method private static choose(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 10
 
-    .line 215
+    .line 217
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object v0
@@ -131,34 +131,34 @@
     :goto_57
     packed-switch v0, :pswitch_data_80
 
-    .line 223
+    .line 225
     return-object p0
 
-    .line 222
+    .line 224
     :pswitch_5b
     return-object p6
 
-    .line 221
+    .line 223
     :pswitch_5c
     return-object p7
 
-    .line 220
+    .line 222
     :pswitch_5d
     return-object p5
 
-    .line 219
+    .line 221
     :pswitch_5e
     return-object p4
 
-    .line 218
+    .line 220
     :pswitch_5f
     return-object p3
 
-    .line 217
+    .line 219
     :pswitch_60
     return-object p2
 
-    .line 216
+    .line 218
     :pswitch_61
     return-object p1
 
@@ -212,10 +212,10 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_bbe
+    sparse-switch v0, :sswitch_data_bde
 
     :cond_7
-    goto/16 :goto_460
+    goto/16 :goto_46c
 
     :sswitch_9
     const-string v0, "All Quick Settings tiles will reset to the device\u2019s original settings"
@@ -226,9 +226,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x51
+    const/16 v0, 0x52
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_15
     const-string v0, "Connectivity"
@@ -239,9 +239,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x54
+    const/16 v0, 0x55
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_21
     const-string v0, "no free place in the panel"
@@ -252,9 +252,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x2e
+    const/16 v0, 0x2f
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2d
     const-string v0, "Delete"
@@ -267,7 +267,7 @@
 
     const/16 v0, 0xe
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_39
     const-string v0, "Copied"
@@ -280,7 +280,7 @@
 
     const/4 v0, 0x6
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_44
     const-string v0, "Pinned \u00b7 unlock to read"
@@ -293,7 +293,7 @@
 
     const/4 v0, 0x3
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_4f
     const-string v0, "Notes page"
@@ -304,9 +304,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x1f
+    const/16 v0, 0x20
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_5b
     const-string v0, "Checklist item"
@@ -319,7 +319,7 @@
 
     const/16 v0, 0x15
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_67
     const-string v0, "Unlock to read"
@@ -332,7 +332,7 @@
 
     const/16 v0, 0x13
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_73
     const-string v0, "Page right"
@@ -343,9 +343,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x23
+    const/16 v0, 0x24
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_7f
     const-string v0, "circle, row %1$d"
@@ -356,9 +356,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x49
+    const/16 v0, 0x4a
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_8b
     const-string v0, "Could not save. Try again."
@@ -371,7 +371,7 @@
 
     const/16 v0, 0x1a
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_97
     const-string v0, "Notes you pin here stay one swipe away, on every screen."
@@ -384,7 +384,7 @@
 
     const/4 v0, 0x1
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_a2
     const-string v0, "for junction %1$d"
@@ -395,9 +395,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x40
+    const/16 v0, 0x41
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_ae
     const-string v0, "Fewer tiles per row"
@@ -408,9 +408,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x31
+    const/16 v0, 0x32
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_ba
     const-string v0, "Removed \u201c%1$s\u201d"
@@ -421,9 +421,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x1c
+    const/16 v0, 0x1d
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_c6
     const-string v0, "Add %1$s to the last position"
@@ -434,9 +434,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x52
+    const/16 v0, 0x53
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_d2
     const-string v0, "tap to add or drag up"
@@ -447,9 +447,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x44
+    const/16 v0, 0x45
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_de
     const-string v0, "Big tiles"
@@ -460,9 +460,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x37
+    const/16 v0, 0x38
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_ea
     const-string v0, "Open player"
@@ -473,9 +473,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x5c
+    const/16 v0, 0x5d
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_f6
     const-string v0, "Hide locked"
@@ -488,7 +488,7 @@
 
     const/16 v0, 0xc
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_102
     const-string v0, "Unknown"
@@ -499,9 +499,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x5b
+    const/16 v0, 0x5c
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_10e
     const-string v0, "Privacy"
@@ -512,9 +512,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x57
+    const/16 v0, 0x58
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_11a
     const-string v0, "Note, unlock to read"
@@ -527,7 +527,7 @@
 
     const/16 v0, 0xf
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_126
     const-string v0, "Available"
@@ -538,9 +538,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x43
+    const/16 v0, 0x44
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_132
     const-string v0, "Stop editing"
@@ -553,7 +553,7 @@
 
     const/16 v0, 0x16
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_13e
     const-string v0, "Collapsed panel, free place"
@@ -564,9 +564,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x36
+    const/16 v0, 0x37
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_14a
     const-string v0, "%1$s is selected. The marked junctions can take it."
@@ -577,9 +577,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3e
+    const/16 v0, 0x3f
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_156
     const-string v0, "To junction"
@@ -590,9 +590,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x42
+    const/16 v0, 0x43
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_162
     const-string v0, "Deselect"
@@ -603,9 +603,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4d
+    const/16 v0, 0x4e
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_16e
     const-string v0, "Pin something\u2026"
@@ -618,7 +618,7 @@
 
     const/16 v0, 0x14
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_17a
     const-string v0, "Per row"
@@ -629,9 +629,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x2f
+    const/16 v0, 0x30
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_186
     const-string v0, "\u2713  Done"
@@ -644,7 +644,7 @@
 
     const/16 v0, 0x19
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_192
     const-string v0, "Fewer rows"
@@ -655,9 +655,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x33
+    const/16 v0, 0x34
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_19e
     const-string v0, "junction %1$d"
@@ -668,9 +668,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x41
+    const/16 v0, 0x42
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1aa
     const-string v0, "Make small"
@@ -681,9 +681,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4b
+    const/16 v0, 0x4c
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1b6
     const-string v0, "Junction %1$s, empty"
@@ -694,9 +694,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x26
+    const/16 v0, 0x27
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1c2
     const-string v0, "Readable on the lock screen"
@@ -709,7 +709,7 @@
 
     const/4 v0, 0x4
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1cd
     const-string v0, "Accessibility"
@@ -720,9 +720,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x58
+    const/16 v0, 0x59
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1d9
     const-string v0, "Follow expanded panel"
@@ -733,9 +733,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x2c
+    const/16 v0, 0x2d
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1e5
     const-string v0, "Clipboard"
@@ -748,7 +748,7 @@
 
     const/16 v0, 0x10
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1f1
     const-string v0, "More tiles per row"
@@ -759,9 +759,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x32
+    const/16 v0, 0x33
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_1fd
     const-string v0, "Hold a tile to move it. Tap one for its options."
@@ -772,9 +772,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3c
+    const/16 v0, 0x3d
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_209
     const-string v0, "On lock"
@@ -787,7 +787,7 @@
 
     const/16 v0, 0xd
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_215
     const-string v0, "big tile, row %1$d right"
@@ -798,9 +798,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x48
+    const/16 v0, 0x49
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_221
     const-string v0, "Drop a tile here to make it big"
@@ -811,9 +811,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3a
+    const/16 v0, 0x3b
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_22d
     const-string v0, "Make big"
@@ -824,9 +824,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4c
+    const/16 v0, 0x4d
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_239
     const-string v0, "Unpin"
@@ -839,7 +839,7 @@
 
     const/16 v0, 0x8
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_245
     const-string v0, "Tiles"
@@ -850,9 +850,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x2b
+    const/16 v0, 0x2c
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_251
     const-string v0, "Share"
@@ -865,7 +865,7 @@
 
     const/16 v0, 0xb
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_25d
     const-string v0, "Reset"
@@ -876,9 +876,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4f
+    const/16 v0, 0x50
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_269
     const-string v0, "Notes"
@@ -891,7 +891,7 @@
 
     const/4 v0, 0x0
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_274
     const-string v0, "Color"
@@ -904,7 +904,7 @@
 
     const/16 v0, 0x17
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_280
     const-string v0, "Undo"
@@ -917,7 +917,7 @@
 
     const/16 v0, 0x12
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_28c
     const-string v0, "Tick"
@@ -930,7 +930,7 @@
 
     const/4 v0, 0x7
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_297
     const-string v0, "Rows"
@@ -941,9 +941,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x30
+    const/16 v0, 0x31
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2a3
     const-string v0, "Done"
@@ -954,9 +954,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x28
+    const/16 v0, 0x29
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2af
     const-string v0, "Copy"
@@ -969,7 +969,7 @@
 
     const/16 v0, 0xa
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2bb
     const-string v0, "Tab"
@@ -980,9 +980,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x24
+    const/16 v0, 0x25
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2c7
     const-string v0, "Pin"
@@ -995,7 +995,7 @@
 
     const/16 v0, 0x9
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2d3
     const-string v0, "All"
@@ -1006,9 +1006,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x46
+    const/16 v0, 0x47
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2df
     const-string v0, "drag to reorder"
@@ -1019,9 +1019,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x39
+    const/16 v0, 0x3a
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2eb
     const-string v0, "drop here to remove"
@@ -1032,9 +1032,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x45
+    const/16 v0, 0x46
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_2f7
     const-string v0, "collapsed panel, row %1$d"
@@ -1045,9 +1045,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4a
+    const/16 v0, 0x4b
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_303
     const-string v0, "Page %1$s of %2$s"
@@ -1058,9 +1058,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x21
+    const/16 v0, 0x22
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_30f
     const-string v0, "Quick settings tiles, page %1$s of %2$s"
@@ -1071,9 +1071,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x20
+    const/16 v0, 0x21
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_31b
     const-string v0, "Pick a tile below for junction %1$d."
@@ -1084,9 +1084,9 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3f
+    const/16 v0, 0x40
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_327
     const-string v0, "Keep at the top"
@@ -1099,7 +1099,7 @@
 
     const/16 v0, 0x18
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_333
     const-string v0, "%1$s is selected."
@@ -1110,64 +1110,12 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3d
+    const/16 v0, 0x3e
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
     :sswitch_33f
-    const-string v0, "Collapsed"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    const/16 v0, 0x2a
-
-    goto/16 :goto_461
-
-    :sswitch_34b
-    const-string v0, "%1$s, junction %2$s"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    const/16 v0, 0x25
-
-    goto/16 :goto_461
-
-    :sswitch_357
-    const-string v0, "More rows"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    const/16 v0, 0x34
-
-    goto/16 :goto_461
-
-    :sswitch_363
-    const-string v0, "big tile, row %1$d left"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    const/16 v0, 0x47
-
-    goto/16 :goto_461
-
-    :sswitch_36f
-    const-string v0, "No color"
+    const-string v0, "Finish this note first"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1177,9 +1125,74 @@
 
     const/16 v0, 0x1b
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
+
+    :sswitch_34b
+    const-string v0, "Collapsed"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x2b
+
+    goto/16 :goto_46d
+
+    :sswitch_357
+    const-string v0, "%1$s, junction %2$s"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x26
+
+    goto/16 :goto_46d
+
+    :sswitch_363
+    const-string v0, "More rows"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x35
+
+    goto/16 :goto_46d
+
+    :sswitch_36f
+    const-string v0, "big tile, row %1$d left"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x48
+
+    goto/16 :goto_46d
 
     :sswitch_37b
+    const-string v0, "No color"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x1c
+
+    goto/16 :goto_46d
+
+    :sswitch_387
     const-string v0, "Limit of %1$s notes reached."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1188,11 +1201,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x1d
+    const/16 v0, 0x1e
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_387
+    :sswitch_393
     const-string v0, "Display"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1201,11 +1214,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x56
+    const/16 v0, 0x57
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_393
+    :sswitch_39f
     const-string v0, "Dismiss"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1216,9 +1229,9 @@
 
     const/16 v0, 0x11
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_39f
+    :sswitch_3ab
     const-string v0, "From system apps"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1227,11 +1240,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x59
+    const/16 v0, 0x5a
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3ab
+    :sswitch_3b7
     const-string v0, "Color %1$s"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1240,11 +1253,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x1e
+    const/16 v0, 0x1f
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3b7
+    :sswitch_3c3
     const-string v0, "These are the first tiles of the expanded panel. Add, move or remove one to give this panel tiles of its own."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1253,11 +1266,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x2d
+    const/16 v0, 0x2e
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3c3
+    :sswitch_3cf
     const-string v0, "Utilities"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1266,11 +1279,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x55
+    const/16 v0, 0x56
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3cf
+    :sswitch_3db
     const-string v0, "Older notes stay separate if we can\u2019t verify who owns them."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1281,9 +1294,9 @@
 
     const/4 v0, 0x2
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3da
+    :sswitch_3e6
     const-string v0, "Close player"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1292,11 +1305,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x5d
+    const/16 v0, 0x5e
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3e6
+    :sswitch_3f2
     const-string v0, "Reset all tiles?"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1305,11 +1318,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x50
+    const/16 v0, 0x51
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3f2
+    :sswitch_3fe
     const-string v0, "From apps you installed"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1318,11 +1331,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x5a
+    const/16 v0, 0x5b
 
-    goto/16 :goto_461
+    goto/16 :goto_46d
 
-    :sswitch_3fe
+    :sswitch_40a
     const-string v0, "Drop a tile here to make it a circle"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1331,11 +1344,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x3b
+    const/16 v0, 0x3c
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_409
+    :sswitch_415
     const-string v0, "Page left"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1344,11 +1357,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x22
+    const/16 v0, 0x23
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_414
+    :sswitch_420
     const-string v0, "%1$s, collapsed panel, place %2$d"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1357,11 +1370,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x35
+    const/16 v0, 0x36
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_41f
+    :sswitch_42b
     const-string v0, "Tap to edit tiles"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1370,11 +1383,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x27
+    const/16 v0, 0x28
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_42a
+    :sswitch_436
     const-string v0, "Edit tiles"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1383,11 +1396,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x4e
+    const/16 v0, 0x4f
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_435
+    :sswitch_441
     const-string v0, "Circles"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1396,11 +1409,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x38
+    const/16 v0, 0x39
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_440
+    :sswitch_44c
     const-string v0, "Remove"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1409,11 +1422,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x53
+    const/16 v0, 0x54
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_44b
+    :sswitch_457
     const-string v0, "Expanded"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1422,11 +1435,11 @@
 
     if-eqz v0, :cond_7
 
-    const/16 v0, 0x29
+    const/16 v0, 0x2a
 
-    goto :goto_461
+    goto :goto_46d
 
-    :sswitch_456
+    :sswitch_462
     const-string v0, "Pinned"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1437,21 +1450,21 @@
 
     const/4 v0, 0x5
 
-    goto :goto_461
+    goto :goto_46d
 
-    :goto_460
+    :goto_46c
     const/4 v0, -0x1
 
-    :goto_461
-    packed-switch v0, :pswitch_data_d38
+    :goto_46d
+    packed-switch v0, :pswitch_data_d5c
 
-    .line 209
+    .line 211
     move-object v0, p0
 
     return-object v0
 
-    .line 207
-    :pswitch_466
+    .line 209
+    :pswitch_472
     const-string v7, "\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u043f\u0440\u043e\u0438\u0433\u0440\u044b\u0432\u0430\u0442\u0435\u043b\u044c"
 
     const-string v8, "Fermer le lecteur"
@@ -1474,8 +1487,8 @@
 
     return-object p0
 
-    .line 204
-    :pswitch_47a
+    .line 206
+    :pswitch_486
     move-object v0, p0
 
     const-string v6, "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043f\u0440\u043e\u0438\u0433\u0440\u044b\u0432\u0430\u0442\u0435\u043b\u044c"
@@ -1498,8 +1511,8 @@
 
     return-object p0
 
-    .line 202
-    :pswitch_48e
+    .line 204
+    :pswitch_49a
     move-object v0, p0
 
     const-string v6, "\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e"
@@ -1522,8 +1535,8 @@
 
     return-object p0
 
-    .line 200
-    :pswitch_4a2
+    .line 202
+    :pswitch_4ae
     move-object v0, p0
 
     const-string v6, "\u0418\u0437 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439"
@@ -1546,8 +1559,8 @@
 
     return-object p0
 
-    .line 198
-    :pswitch_4b6
+    .line 200
+    :pswitch_4c2
     move-object v0, p0
 
     const-string v6, "\u0418\u0437 \u0441\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0445 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0439"
@@ -1570,8 +1583,8 @@
 
     return-object p0
 
-    .line 196
-    :pswitch_4ca
+    .line 198
+    :pswitch_4d6
     move-object v0, p0
 
     const-string v6, "\u0421\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0441\u0442\u0438"
@@ -1594,8 +1607,8 @@
 
     return-object p0
 
-    .line 194
-    :pswitch_4de
+    .line 196
+    :pswitch_4ea
     move-object v0, p0
 
     const-string v6, "\u041a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c"
@@ -1618,8 +1631,8 @@
 
     return-object p0
 
-    .line 192
-    :pswitch_4f2
+    .line 194
+    :pswitch_4fe
     move-object v0, p0
 
     const-string v6, "\u042d\u043a\u0440\u0430\u043d"
@@ -1642,8 +1655,8 @@
 
     return-object p0
 
-    .line 190
-    :pswitch_506
+    .line 192
+    :pswitch_512
     move-object v0, p0
 
     const-string v6, "\u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -1666,8 +1679,8 @@
 
     return-object p0
 
-    .line 188
-    :pswitch_51a
+    .line 190
+    :pswitch_526
     move-object v0, p0
 
     const-string v6, "\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f"
@@ -1690,8 +1703,8 @@
 
     return-object p0
 
-    .line 186
-    :pswitch_52e
+    .line 188
+    :pswitch_53a
     move-object v0, p0
 
     const-string v6, "\u0423\u0434\u0430\u043b\u0438\u0442\u044c"
@@ -1714,8 +1727,8 @@
 
     return-object p0
 
-    .line 184
-    :pswitch_542
+    .line 186
+    :pswitch_54e
     move-object v0, p0
 
     const-string v6, "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c %1$s \u0432 \u043a\u043e\u043d\u0435\u0446"
@@ -1738,8 +1751,8 @@
 
     return-object p0
 
-    .line 182
-    :pswitch_556
+    .line 184
+    :pswitch_562
     move-object v0, p0
 
     const-string v6, "\u0412\u0441\u0435 \u043f\u043b\u0438\u0442\u043a\u0438 \u0431\u044b\u0441\u0442\u0440\u044b\u0445 \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043a \u0432\u0435\u0440\u043d\u0443\u0442\u0441\u044f \u043a \u0438\u0441\u0445\u043e\u0434\u043d\u044b\u043c \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u043c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430"
@@ -1762,8 +1775,8 @@
 
     return-object p0
 
-    .line 180
-    :pswitch_56a
+    .line 182
+    :pswitch_576
     move-object v0, p0
 
     const-string v6, "\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0432\u0441\u0435 \u043f\u043b\u0438\u0442\u043a\u0438?"
@@ -1786,8 +1799,8 @@
 
     return-object p0
 
-    .line 178
-    :pswitch_57e
+    .line 180
+    :pswitch_58a
     move-object v0, p0
 
     const-string v6, "\u0421\u0431\u0440\u043e\u0441"
@@ -1810,8 +1823,8 @@
 
     return-object p0
 
-    .line 176
-    :pswitch_592
+    .line 178
+    :pswitch_59e
     move-object v0, p0
 
     const-string v6, "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043f\u043b\u0438\u0442\u043a\u0438"
@@ -1834,8 +1847,8 @@
 
     return-object p0
 
-    .line 174
-    :pswitch_5a6
+    .line 176
+    :pswitch_5b2
     move-object v0, p0
 
     const-string v6, "\u0421\u043d\u044f\u0442\u044c \u0432\u044b\u0434\u0435\u043b\u0435\u043d\u0438\u0435"
@@ -1858,8 +1871,8 @@
 
     return-object p0
 
-    .line 172
-    :pswitch_5ba
+    .line 174
+    :pswitch_5c6
     move-object v0, p0
 
     const-string v6, "\u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c"
@@ -1882,8 +1895,8 @@
 
     return-object p0
 
-    .line 170
-    :pswitch_5ce
+    .line 172
+    :pswitch_5da
     move-object v0, p0
 
     const-string v6, "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u0442\u044c"
@@ -1906,8 +1919,8 @@
 
     return-object p0
 
-    .line 168
-    :pswitch_5e2
+    .line 170
+    :pswitch_5ee
     move-object v0, p0
 
     const-string v6, "\u043a\u0440\u0430\u0442\u043a\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c, \u0440\u044f\u0434 %1$d"
@@ -1930,8 +1943,8 @@
 
     return-object p0
 
-    .line 166
-    :pswitch_5f6
+    .line 168
+    :pswitch_602
     move-object v0, p0
 
     const-string v6, "\u043a\u0440\u0443\u0433, \u0440\u044f\u0434 %1$d"
@@ -1954,8 +1967,8 @@
 
     return-object p0
 
-    .line 164
-    :pswitch_60a
+    .line 166
+    :pswitch_616
     move-object v0, p0
 
     const-string v6, "\u043a\u0440\u0443\u043f\u043d\u0430\u044f \u043f\u043b\u0438\u0442\u043a\u0430, \u0440\u044f\u0434 %1$d \u0441\u043f\u0440\u0430\u0432\u0430"
@@ -1978,8 +1991,8 @@
 
     return-object p0
 
-    .line 162
-    :pswitch_61e
+    .line 164
+    :pswitch_62a
     move-object v0, p0
 
     const-string v6, "\u043a\u0440\u0443\u043f\u043d\u0430\u044f \u043f\u043b\u0438\u0442\u043a\u0430, \u0440\u044f\u0434 %1$d \u0441\u043b\u0435\u0432\u0430"
@@ -2002,8 +2015,8 @@
 
     return-object p0
 
-    .line 160
-    :pswitch_632
+    .line 162
+    :pswitch_63e
     move-object v0, p0
 
     const-string v6, "\u0412\u0441\u0435"
@@ -2026,8 +2039,8 @@
 
     return-object p0
 
-    .line 158
-    :pswitch_646
+    .line 160
+    :pswitch_652
     move-object v0, p0
 
     const-string v6, "\u0441\u044e\u0434\u0430 \u0434\u043b\u044f \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u044f"
@@ -2050,8 +2063,8 @@
 
     return-object p0
 
-    .line 156
-    :pswitch_65a
+    .line 158
+    :pswitch_666
     move-object v0, p0
 
     const-string v6, "\u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u0438\u043b\u0438 \u0442\u044f\u043d\u0438\u0442\u0435 \u0432\u0432\u0435\u0440\u0445"
@@ -2074,8 +2087,8 @@
 
     return-object p0
 
-    .line 154
-    :pswitch_66e
+    .line 156
+    :pswitch_67a
     move-object v0, p0
 
     const-string v6, "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e"
@@ -2098,8 +2111,8 @@
 
     return-object p0
 
-    .line 152
-    :pswitch_682
+    .line 154
+    :pswitch_68e
     move-object v0, p0
 
     const-string v6, "\u041a \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u044e"
@@ -2122,8 +2135,8 @@
 
     return-object p0
 
-    .line 150
-    :pswitch_696
+    .line 152
+    :pswitch_6a2
     move-object v0, p0
 
     const-string v6, "\u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 %1$d"
@@ -2146,8 +2159,8 @@
 
     return-object p0
 
-    .line 148
-    :pswitch_6aa
+    .line 150
+    :pswitch_6b6
     move-object v0, p0
 
     const-string v6, "\u0434\u043b\u044f \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u044f %1$d"
@@ -2170,8 +2183,8 @@
 
     return-object p0
 
-    .line 146
-    :pswitch_6be
+    .line 148
+    :pswitch_6ca
     move-object v0, p0
 
     const-string v6, "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u043d\u0438\u0437\u0443 \u043f\u043b\u0438\u0442\u043a\u0443 \u0434\u043b\u044f \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u044f %1$d."
@@ -2194,8 +2207,8 @@
 
     return-object p0
 
-    .line 144
-    :pswitch_6d2
+    .line 146
+    :pswitch_6de
     move-object v0, p0
 
     const-string v6, "\u0412\u044b\u0431\u0440\u0430\u043d\u043e: %1$s. \u041c\u043e\u0436\u043d\u043e \u043f\u043e\u043c\u0435\u0441\u0442\u0438\u0442\u044c \u0432 \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0435 \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u044f."
@@ -2218,8 +2231,8 @@
 
     return-object p0
 
-    .line 142
-    :pswitch_6e6
+    .line 144
+    :pswitch_6f2
     move-object v0, p0
 
     const-string v6, "\u0412\u044b\u0431\u0440\u0430\u043d\u043e: %1$s."
@@ -2242,8 +2255,8 @@
 
     return-object p0
 
-    .line 140
-    :pswitch_6fa
+    .line 142
+    :pswitch_706
     move-object v0, p0
 
     const-string v6, "\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439\u0442\u0435 \u0434\u043b\u044f \u043f\u0435\u0440\u0435\u043c\u0435\u0449\u0435\u043d\u0438\u044f. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0434\u043b\u044f \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043a."
@@ -2266,8 +2279,8 @@
 
     return-object p0
 
-    .line 138
-    :pswitch_70e
+    .line 140
+    :pswitch_71a
     move-object v0, p0
 
     const-string v6, "\u041f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0441\u044e\u0434\u0430 \u0434\u043b\u044f \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u044f \u043a\u0440\u0443\u0433\u0430"
@@ -2290,8 +2303,8 @@
 
     return-object p0
 
-    .line 136
-    :pswitch_722
+    .line 138
+    :pswitch_72e
     move-object v0, p0
 
     const-string v6, "\u041f\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0441\u044e\u0434\u0430 \u0434\u043b\u044f \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u044f"
@@ -2314,8 +2327,8 @@
 
     return-object p0
 
-    .line 134
-    :pswitch_736
+    .line 136
+    :pswitch_742
     move-object v0, p0
 
     const-string v6, "\u0442\u044f\u043d\u0438\u0442\u0435 \u0434\u043b\u044f \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0438"
@@ -2338,8 +2351,8 @@
 
     return-object p0
 
-    .line 132
-    :pswitch_74a
+    .line 134
+    :pswitch_756
     move-object v0, p0
 
     const-string v6, "\u041a\u0440\u0443\u0433\u0438"
@@ -2362,8 +2375,8 @@
 
     return-object p0
 
-    .line 130
-    :pswitch_75e
+    .line 132
+    :pswitch_76a
     move-object v0, p0
 
     const-string v6, "\u041a\u0440\u0443\u043f\u043d\u044b\u0435"
@@ -2386,8 +2399,8 @@
 
     return-object p0
 
-    .line 128
-    :pswitch_772
+    .line 130
+    :pswitch_77e
     move-object v0, p0
 
     const-string v6, "\u041a\u0440\u0430\u0442\u043a\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c, \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u043e\u0435 \u043c\u0435\u0441\u0442\u043e"
@@ -2410,8 +2423,8 @@
 
     return-object p0
 
-    .line 126
-    :pswitch_786
+    .line 128
+    :pswitch_792
     move-object v0, p0
 
     const-string v6, "%1$s, \u043a\u0440\u0430\u0442\u043a\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c, \u043c\u0435\u0441\u0442\u043e %2$d"
@@ -2434,8 +2447,8 @@
 
     return-object p0
 
-    .line 124
-    :pswitch_79a
+    .line 126
+    :pswitch_7a6
     move-object v0, p0
 
     const-string v6, "\u0411\u043e\u043b\u044c\u0448\u0435 \u0440\u044f\u0434\u043e\u0432"
@@ -2458,8 +2471,8 @@
 
     return-object p0
 
-    .line 122
-    :pswitch_7ae
+    .line 124
+    :pswitch_7ba
     move-object v0, p0
 
     const-string v6, "\u041c\u0435\u043d\u044c\u0448\u0435 \u0440\u044f\u0434\u043e\u0432"
@@ -2482,8 +2495,8 @@
 
     return-object p0
 
-    .line 120
-    :pswitch_7c2
+    .line 122
+    :pswitch_7ce
     move-object v0, p0
 
     const-string v6, "\u0411\u043e\u043b\u044c\u0448\u0435 \u043f\u043b\u0438\u0442\u043e\u043a \u0432 \u0440\u044f\u0434\u0443"
@@ -2506,8 +2519,8 @@
 
     return-object p0
 
-    .line 118
-    :pswitch_7d6
+    .line 120
+    :pswitch_7e2
     move-object v0, p0
 
     const-string v6, "\u041c\u0435\u043d\u044c\u0448\u0435 \u043f\u043b\u0438\u0442\u043e\u043a \u0432 \u0440\u044f\u0434\u0443"
@@ -2530,8 +2543,8 @@
 
     return-object p0
 
-    .line 116
-    :pswitch_7ea
+    .line 118
+    :pswitch_7f6
     move-object v0, p0
 
     const-string v6, "\u0420\u044f\u0434\u044b"
@@ -2554,8 +2567,8 @@
 
     return-object p0
 
-    .line 114
-    :pswitch_7fe
+    .line 116
+    :pswitch_80a
     move-object v0, p0
 
     const-string v6, "\u0412 \u0440\u044f\u0434\u0443"
@@ -2578,8 +2591,8 @@
 
     return-object p0
 
-    .line 112
-    :pswitch_812
+    .line 114
+    :pswitch_81e
     move-object v0, p0
 
     const-string v6, "\u043d\u0435\u0442 \u043c\u0435\u0441\u0442\u0430 \u043d\u0430 \u043f\u0430\u043d\u0435\u043b\u0438"
@@ -2602,8 +2615,8 @@
 
     return-object p0
 
-    .line 110
-    :pswitch_826
+    .line 112
+    :pswitch_832
     move-object v0, p0
 
     const-string v6, "\u042d\u0442\u043e \u043f\u0435\u0440\u0432\u044b\u0435 \u043f\u043b\u0438\u0442\u043a\u0438 \u043f\u043e\u043b\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438. \u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435, \u043f\u0435\u0440\u0435\u043c\u0435\u0441\u0442\u0438\u0442\u0435 \u0438\u043b\u0438 \u0443\u0434\u0430\u043b\u0438\u0442\u0435 \u043f\u043b\u0438\u0442\u043a\u0443, \u0447\u0442\u043e\u0431\u044b \u043d\u0430\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u044d\u0442\u0443 \u043f\u0430\u043d\u0435\u043b\u044c \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e."
@@ -2626,8 +2639,8 @@
 
     return-object p0
 
-    .line 108
-    :pswitch_83a
+    .line 110
+    :pswitch_846
     move-object v0, p0
 
     const-string v6, "\u041a\u0430\u043a \u0432 \u043f\u043e\u043b\u043d\u043e\u0439"
@@ -2650,8 +2663,8 @@
 
     return-object p0
 
-    .line 106
-    :pswitch_84e
+    .line 108
+    :pswitch_85a
     move-object v0, p0
 
     const-string v6, "\u041f\u043b\u0438\u0442\u043a\u0438"
@@ -2674,8 +2687,8 @@
 
     return-object p0
 
-    .line 104
-    :pswitch_862
+    .line 106
+    :pswitch_86e
     move-object v0, p0
 
     const-string v6, "\u041a\u0440\u0430\u0442\u043a\u0430\u044f"
@@ -2698,8 +2711,8 @@
 
     return-object p0
 
-    .line 102
-    :pswitch_876
+    .line 104
+    :pswitch_882
     move-object v0, p0
 
     const-string v6, "\u041f\u043e\u043b\u043d\u0430\u044f"
@@ -2722,8 +2735,8 @@
 
     return-object p0
 
-    .line 100
-    :pswitch_88a
+    .line 102
+    :pswitch_896
     move-object v0, p0
 
     const-string v6, "\u0413\u043e\u0442\u043e\u0432\u043e"
@@ -2746,8 +2759,8 @@
 
     return-object p0
 
-    .line 98
-    :pswitch_89e
+    .line 100
+    :pswitch_8aa
     move-object v0, p0
 
     const-string v6, "\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0434\u043b\u044f \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043f\u043b\u0438\u0442\u043e\u043a"
@@ -2770,8 +2783,8 @@
 
     return-object p0
 
-    .line 96
-    :pswitch_8b2
+    .line 98
+    :pswitch_8be
     move-object v0, p0
 
     const-string v6, "\u0421\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 %1$s, \u043f\u0443\u0441\u0442\u043e"
@@ -2794,8 +2807,8 @@
 
     return-object p0
 
-    .line 94
-    :pswitch_8c6
+    .line 96
+    :pswitch_8d2
     move-object v0, p0
 
     const-string v6, "%1$s, \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 %2$s"
@@ -2818,8 +2831,8 @@
 
     return-object p0
 
-    .line 92
-    :pswitch_8da
+    .line 94
+    :pswitch_8e6
     move-object v0, p0
 
     const-string v6, "\u0412\u043a\u043b\u0430\u0434\u043a\u0430"
@@ -2842,8 +2855,8 @@
 
     return-object p0
 
-    .line 90
-    :pswitch_8ee
+    .line 92
+    :pswitch_8fa
     move-object v0, p0
 
     const-string v6, "\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u0441\u043f\u0440\u0430\u0432\u0430"
@@ -2866,8 +2879,8 @@
 
     return-object p0
 
-    .line 88
-    :pswitch_902
+    .line 90
+    :pswitch_90e
     move-object v0, p0
 
     const-string v6, "\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u0441\u043b\u0435\u0432\u0430"
@@ -2890,8 +2903,8 @@
 
     return-object p0
 
-    .line 86
-    :pswitch_916
+    .line 88
+    :pswitch_922
     move-object v0, p0
 
     const-string v6, "\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 %1$s \u0438\u0437 %2$s"
@@ -2914,8 +2927,8 @@
 
     return-object p0
 
-    .line 84
-    :pswitch_92a
+    .line 86
+    :pswitch_936
     move-object v0, p0
 
     const-string v6, "\u041f\u043b\u0438\u0442\u043a\u0438 \u0431\u044b\u0441\u0442\u0440\u044b\u0445 \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043a, \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0430 %1$s \u0438\u0437 %2$s"
@@ -2938,8 +2951,8 @@
 
     return-object p0
 
-    .line 82
-    :pswitch_93e
+    .line 84
+    :pswitch_94a
     move-object v0, p0
 
     const-string v6, "\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u0437\u0430\u043c\u0435\u0442\u043e\u043a"
@@ -2962,8 +2975,8 @@
 
     return-object p0
 
-    .line 80
-    :pswitch_952
+    .line 82
+    :pswitch_95e
     move-object v0, p0
 
     const-string v6, "\u0426\u0432\u0435\u0442 %1$s"
@@ -2986,8 +2999,8 @@
 
     return-object p0
 
-    .line 78
-    :pswitch_966
+    .line 80
+    :pswitch_972
     move-object v0, p0
 
     const-string v6, "\u0414\u043e\u0441\u0442\u0438\u0433\u043d\u0443\u0442 \u043f\u0440\u0435\u0434\u0435\u043b \u0437\u0430\u043c\u0435\u0442\u043e\u043a (%1$s)."
@@ -3010,8 +3023,8 @@
 
     return-object p0
 
-    .line 76
-    :pswitch_97a
+    .line 78
+    :pswitch_986
     move-object v0, p0
 
     const-string v6, "\u0423\u0434\u0430\u043b\u0435\u043d\u043e \u00ab%1$s\u00bb"
@@ -3034,8 +3047,8 @@
 
     return-object p0
 
-    .line 74
-    :pswitch_98e
+    .line 76
+    :pswitch_99a
     move-object v0, p0
 
     const-string v6, "\u0411\u0435\u0437 \u0446\u0432\u0435\u0442\u0430"
@@ -3058,8 +3071,32 @@
 
     return-object p0
 
+    .line 74
+    :pswitch_9ae
+    move-object v0, p0
+
+    const-string v6, "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u044d\u0442\u0443 \u0437\u0430\u043c\u0435\u0442\u043a\u0443"
+
+    const-string v7, "Terminez d\u2019abord cette note"
+
+    const-string v1, "\u00d6nce bu notu bitirin"
+
+    const-string v2, "\u5148\u306b\u3053\u306e\u30e1\u30e2\u3092\u5b8c\u4e86\u3057\u3066\u304f\u3060\u3055\u3044"
+
+    const-string v3, "\u0623\u0643\u0645\u0644 \u0647\u0630\u0647 \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0629 \u0623\u0648\u0644\u064b\u0627"
+
+    const-string v4, "Zuerst diese Notiz abschlie\u00dfen"
+
+    const-string v5, "Primero termina esta nota"
+
+    invoke-static/range {v0 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->choose(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
     .line 72
-    :pswitch_9a2
+    :pswitch_9c2
     move-object v0, p0
 
     const-string v6, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443."
@@ -3083,7 +3120,7 @@
     return-object p0
 
     .line 70
-    :pswitch_9b6
+    :pswitch_9d6
     move-object v0, p0
 
     const-string v6, "\u2713  \u0413\u043e\u0442\u043e\u0432\u043e"
@@ -3107,7 +3144,7 @@
     return-object p0
 
     .line 68
-    :pswitch_9ca
+    :pswitch_9ea
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u044c \u0432\u0432\u0435\u0440\u0445\u0443"
@@ -3131,7 +3168,7 @@
     return-object p0
 
     .line 66
-    :pswitch_9de
+    :pswitch_9fe
     move-object v0, p0
 
     const-string v6, "\u0426\u0432\u0435\u0442"
@@ -3155,7 +3192,7 @@
     return-object p0
 
     .line 64
-    :pswitch_9f2
+    :pswitch_a12
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
@@ -3179,7 +3216,7 @@
     return-object p0
 
     .line 62
-    :pswitch_a06
+    :pswitch_a26
     move-object v0, p0
 
     const-string v6, "\u041f\u0443\u043d\u043a\u0442 \u0441\u043f\u0438\u0441\u043a\u0430"
@@ -3203,7 +3240,7 @@
     return-object p0
 
     .line 60
-    :pswitch_a1a
+    :pswitch_a3a
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0443\u2026"
@@ -3227,7 +3264,7 @@
     return-object p0
 
     .line 58
-    :pswitch_a2e
+    :pswitch_a4e
     move-object v0, p0
 
     const-string v6, "\u0420\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u0443\u0439\u0442\u0435 \u0434\u043b\u044f \u0447\u0442\u0435\u043d\u0438\u044f"
@@ -3251,7 +3288,7 @@
     return-object p0
 
     .line 56
-    :pswitch_a42
+    :pswitch_a62
     move-object v0, p0
 
     const-string v6, "\u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c"
@@ -3275,7 +3312,7 @@
     return-object p0
 
     .line 54
-    :pswitch_a56
+    :pswitch_a76
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u044b\u0442\u044c"
@@ -3299,7 +3336,7 @@
     return-object p0
 
     .line 52
-    :pswitch_a6a
+    :pswitch_a8a
     move-object v0, p0
 
     const-string v6, "\u0411\u0443\u0444\u0435\u0440 \u043e\u0431\u043c\u0435\u043d\u0430"
@@ -3323,7 +3360,7 @@
     return-object p0
 
     .line 50
-    :pswitch_a7e
+    :pswitch_a9e
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043c\u0435\u0442\u043a\u0430, \u0440\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u0443\u0439\u0442\u0435 \u0434\u043b\u044f \u0447\u0442\u0435\u043d\u0438\u044f"
@@ -3347,7 +3384,7 @@
     return-object p0
 
     .line 48
-    :pswitch_a92
+    :pswitch_ab2
     move-object v0, p0
 
     const-string v6, "\u0423\u0434\u0430\u043b\u0438\u0442\u044c"
@@ -3371,7 +3408,7 @@
     return-object p0
 
     .line 46
-    :pswitch_aa6
+    :pswitch_ac6
     move-object v0, p0
 
     const-string v6, "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u043f\u0440\u0438 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0435"
@@ -3395,7 +3432,7 @@
     return-object p0
 
     .line 44
-    :pswitch_aba
+    :pswitch_ada
     move-object v0, p0
 
     const-string v6, "\u0421\u043a\u0440\u044b\u0442\u044c \u043f\u0440\u0438 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0435"
@@ -3419,7 +3456,7 @@
     return-object p0
 
     .line 42
-    :pswitch_ace
+    :pswitch_aee
     move-object v0, p0
 
     const-string v6, "\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f"
@@ -3443,7 +3480,7 @@
     return-object p0
 
     .line 40
-    :pswitch_ae2
+    :pswitch_b02
     move-object v0, p0
 
     const-string v6, "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c"
@@ -3467,7 +3504,7 @@
     return-object p0
 
     .line 38
-    :pswitch_af6
+    :pswitch_b16
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u0438\u0442\u044c"
@@ -3491,7 +3528,7 @@
     return-object p0
 
     .line 36
-    :pswitch_b0a
+    :pswitch_b2a
     move-object v0, p0
 
     const-string v6, "\u041e\u0442\u043a\u0440\u0435\u043f\u0438\u0442\u044c"
@@ -3515,7 +3552,7 @@
     return-object p0
 
     .line 34
-    :pswitch_b1e
+    :pswitch_b3e
     move-object v0, p0
 
     const-string v6, "\u041e\u0442\u043c\u0435\u0442\u0438\u0442\u044c"
@@ -3539,7 +3576,7 @@
     return-object p0
 
     .line 32
-    :pswitch_b32
+    :pswitch_b52
     move-object v0, p0
 
     const-string v6, "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e"
@@ -3563,7 +3600,7 @@
     return-object p0
 
     .line 30
-    :pswitch_b46
+    :pswitch_b66
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0435\u043d\u043e"
@@ -3587,7 +3624,7 @@
     return-object p0
 
     .line 28
-    :pswitch_b5a
+    :pswitch_b7a
     move-object v0, p0
 
     const-string v6, "\u0412\u0438\u0434\u043d\u043e \u043d\u0430 \u044d\u043a\u0440\u0430\u043d\u0435 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043a\u0438"
@@ -3611,7 +3648,7 @@
     return-object p0
 
     .line 26
-    :pswitch_b6e
+    :pswitch_b8e
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0435\u043d\u043e \u00b7 \u0420\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u0443\u0439\u0442\u0435 \u0434\u043b\u044f \u0447\u0442\u0435\u043d\u0438\u044f"
@@ -3635,7 +3672,7 @@
     return-object p0
 
     .line 19
-    :pswitch_b82
+    :pswitch_ba2
     move-object v0, p0
 
     const-string v6, "\u0421\u0442\u0430\u0440\u044b\u0435 \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u0445\u0440\u0430\u043d\u044f\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e, \u0435\u0441\u043b\u0438 \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c, \u043a\u043e\u043c\u0443 \u043e\u043d\u0438 \u043f\u0440\u0438\u043d\u0430\u0434\u043b\u0435\u0436\u0430\u0442."
@@ -3659,7 +3696,7 @@
     return-object p0
 
     .line 17
-    :pswitch_b96
+    :pswitch_bb6
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u044b\u0435 \u0437\u0434\u0435\u0441\u044c \u0437\u0430\u043c\u0435\u0442\u043a\u0438 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b \u043e\u0434\u043d\u0438\u043c \u0441\u043c\u0430\u0445\u0438\u0432\u0430\u043d\u0438\u0435\u043c \u0441 \u043b\u044e\u0431\u043e\u0433\u043e \u044d\u043a\u0440\u0430\u043d\u0430."
@@ -3683,7 +3720,7 @@
     return-object p0
 
     .line 15
-    :pswitch_baa
+    :pswitch_bca
     move-object v0, p0
 
     const-string v6, "\u0417\u0430\u043c\u0435\u0442\u043a\u0438"
@@ -3706,33 +3743,34 @@
 
     return-object p0
 
-    :sswitch_data_bbe
+    :sswitch_data_bde
     .sparse-switch
-        -0x71810008 -> :sswitch_456
-        -0x6fb9ef27 -> :sswitch_44b
-        -0x6e501b5c -> :sswitch_440
-        -0x6e1c8a7d -> :sswitch_435
-        -0x6c9bcdf1 -> :sswitch_42a
-        -0x61b81129 -> :sswitch_41f
-        -0x5ddab9fa -> :sswitch_414
-        -0x575a7128 -> :sswitch_409
-        -0x5045caf7 -> :sswitch_3fe
-        -0x4b45685f -> :sswitch_3f2
-        -0x49e823b6 -> :sswitch_3e6
-        -0x4793add7 -> :sswitch_3da
-        -0x456cff9d -> :sswitch_3cf
-        -0x42872916 -> :sswitch_3c3
-        -0x4237102f -> :sswitch_3b7
-        -0x3febaec8 -> :sswitch_3ab
-        -0x3a3fd993 -> :sswitch_39f
-        -0x3923b596 -> :sswitch_393
-        -0x39224f5e -> :sswitch_387
-        -0x343f05c4 -> :sswitch_37b
-        -0x2d4e5f9c -> :sswitch_36f
-        -0x28df8a0d -> :sswitch_363
-        -0x1fefdc5c -> :sswitch_357
-        -0x1bc26d47 -> :sswitch_34b
-        -0x187c8dc9 -> :sswitch_33f
+        -0x71810008 -> :sswitch_462
+        -0x6fb9ef27 -> :sswitch_457
+        -0x6e501b5c -> :sswitch_44c
+        -0x6e1c8a7d -> :sswitch_441
+        -0x6c9bcdf1 -> :sswitch_436
+        -0x61b81129 -> :sswitch_42b
+        -0x5ddab9fa -> :sswitch_420
+        -0x575a7128 -> :sswitch_415
+        -0x5045caf7 -> :sswitch_40a
+        -0x4b45685f -> :sswitch_3fe
+        -0x49e823b6 -> :sswitch_3f2
+        -0x4793add7 -> :sswitch_3e6
+        -0x456cff9d -> :sswitch_3db
+        -0x42872916 -> :sswitch_3cf
+        -0x4237102f -> :sswitch_3c3
+        -0x3febaec8 -> :sswitch_3b7
+        -0x3a3fd993 -> :sswitch_3ab
+        -0x3923b596 -> :sswitch_39f
+        -0x39224f5e -> :sswitch_393
+        -0x343f05c4 -> :sswitch_387
+        -0x2d4e5f9c -> :sswitch_37b
+        -0x28df8a0d -> :sswitch_36f
+        -0x1fefdc5c -> :sswitch_363
+        -0x1bc26d47 -> :sswitch_357
+        -0x187c8dc9 -> :sswitch_34b
+        -0x1855dda9 -> :sswitch_33f
         -0x132a78fe -> :sswitch_333
         -0x11d0de6c -> :sswitch_327
         -0x116ea230 -> :sswitch_31b
@@ -3804,101 +3842,102 @@
         0x7f56cd3d -> :sswitch_9
     .end sparse-switch
 
-    :pswitch_data_d38
+    :pswitch_data_d5c
     .packed-switch 0x0
-        :pswitch_baa
-        :pswitch_b96
-        :pswitch_b82
-        :pswitch_b6e
-        :pswitch_b5a
-        :pswitch_b46
-        :pswitch_b32
-        :pswitch_b1e
-        :pswitch_b0a
-        :pswitch_af6
-        :pswitch_ae2
-        :pswitch_ace
-        :pswitch_aba
-        :pswitch_aa6
-        :pswitch_a92
-        :pswitch_a7e
-        :pswitch_a6a
-        :pswitch_a56
-        :pswitch_a42
-        :pswitch_a2e
-        :pswitch_a1a
-        :pswitch_a06
-        :pswitch_9f2
-        :pswitch_9de
-        :pswitch_9ca
-        :pswitch_9b6
-        :pswitch_9a2
-        :pswitch_98e
-        :pswitch_97a
-        :pswitch_966
-        :pswitch_952
-        :pswitch_93e
-        :pswitch_92a
-        :pswitch_916
-        :pswitch_902
-        :pswitch_8ee
-        :pswitch_8da
-        :pswitch_8c6
-        :pswitch_8b2
-        :pswitch_89e
-        :pswitch_88a
-        :pswitch_876
-        :pswitch_862
-        :pswitch_84e
-        :pswitch_83a
-        :pswitch_826
-        :pswitch_812
-        :pswitch_7fe
-        :pswitch_7ea
-        :pswitch_7d6
-        :pswitch_7c2
-        :pswitch_7ae
-        :pswitch_79a
-        :pswitch_786
-        :pswitch_772
-        :pswitch_75e
-        :pswitch_74a
-        :pswitch_736
-        :pswitch_722
-        :pswitch_70e
-        :pswitch_6fa
-        :pswitch_6e6
-        :pswitch_6d2
-        :pswitch_6be
-        :pswitch_6aa
-        :pswitch_696
-        :pswitch_682
-        :pswitch_66e
-        :pswitch_65a
-        :pswitch_646
-        :pswitch_632
-        :pswitch_61e
-        :pswitch_60a
-        :pswitch_5f6
-        :pswitch_5e2
-        :pswitch_5ce
-        :pswitch_5ba
-        :pswitch_5a6
-        :pswitch_592
-        :pswitch_57e
-        :pswitch_56a
-        :pswitch_556
-        :pswitch_542
-        :pswitch_52e
-        :pswitch_51a
-        :pswitch_506
-        :pswitch_4f2
-        :pswitch_4de
-        :pswitch_4ca
-        :pswitch_4b6
-        :pswitch_4a2
-        :pswitch_48e
-        :pswitch_47a
-        :pswitch_466
+        :pswitch_bca
+        :pswitch_bb6
+        :pswitch_ba2
+        :pswitch_b8e
+        :pswitch_b7a
+        :pswitch_b66
+        :pswitch_b52
+        :pswitch_b3e
+        :pswitch_b2a
+        :pswitch_b16
+        :pswitch_b02
+        :pswitch_aee
+        :pswitch_ada
+        :pswitch_ac6
+        :pswitch_ab2
+        :pswitch_a9e
+        :pswitch_a8a
+        :pswitch_a76
+        :pswitch_a62
+        :pswitch_a4e
+        :pswitch_a3a
+        :pswitch_a26
+        :pswitch_a12
+        :pswitch_9fe
+        :pswitch_9ea
+        :pswitch_9d6
+        :pswitch_9c2
+        :pswitch_9ae
+        :pswitch_99a
+        :pswitch_986
+        :pswitch_972
+        :pswitch_95e
+        :pswitch_94a
+        :pswitch_936
+        :pswitch_922
+        :pswitch_90e
+        :pswitch_8fa
+        :pswitch_8e6
+        :pswitch_8d2
+        :pswitch_8be
+        :pswitch_8aa
+        :pswitch_896
+        :pswitch_882
+        :pswitch_86e
+        :pswitch_85a
+        :pswitch_846
+        :pswitch_832
+        :pswitch_81e
+        :pswitch_80a
+        :pswitch_7f6
+        :pswitch_7e2
+        :pswitch_7ce
+        :pswitch_7ba
+        :pswitch_7a6
+        :pswitch_792
+        :pswitch_77e
+        :pswitch_76a
+        :pswitch_756
+        :pswitch_742
+        :pswitch_72e
+        :pswitch_71a
+        :pswitch_706
+        :pswitch_6f2
+        :pswitch_6de
+        :pswitch_6ca
+        :pswitch_6b6
+        :pswitch_6a2
+        :pswitch_68e
+        :pswitch_67a
+        :pswitch_666
+        :pswitch_652
+        :pswitch_63e
+        :pswitch_62a
+        :pswitch_616
+        :pswitch_602
+        :pswitch_5ee
+        :pswitch_5da
+        :pswitch_5c6
+        :pswitch_5b2
+        :pswitch_59e
+        :pswitch_58a
+        :pswitch_576
+        :pswitch_562
+        :pswitch_54e
+        :pswitch_53a
+        :pswitch_526
+        :pswitch_512
+        :pswitch_4fe
+        :pswitch_4ea
+        :pswitch_4d6
+        :pswitch_4c2
+        :pswitch_4ae
+        :pswitch_49a
+        :pswitch_486
+        :pswitch_472
     .end packed-switch
 .end method

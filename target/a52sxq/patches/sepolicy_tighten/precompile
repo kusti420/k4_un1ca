@@ -1,0 +1,2 @@
+Presence of this file makes scripts/internal/precompile_sepolicy.sh put a precompiled SELinux policy of the finished
+work dir into /vendor/etc/selinux (see that script for what init compares and why the policy is not in /odm).

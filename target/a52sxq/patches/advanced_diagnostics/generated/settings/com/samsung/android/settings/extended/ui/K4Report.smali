@@ -29,7 +29,7 @@
 .method static constructor <clinit>()V
     .registers 17
 
-    .line 44
+    .line 45
     const-string v0, "k4-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}[.](zip|part)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -38,7 +38,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->MANAGED:Ljava/util/regex/Pattern;
 
-    .line 46
+    .line 47
     const-string v0, "(active|lost|events|gaps|sampledOut|rows|startElapsed|nowElapsed|seq|ms|id|res|container|width|measured|icons|budget|wanted|shown|inBounds|blocked|ignored|dots|hiddenParent|clipped|partial|zero|batteryWidth|batteryMeasured|batteryVisible|clockPair|rtl|height|parent|spec|field|vis)=-?[0-9]{1,16}|(alpha|value|x)=-?[0-9]{1,12}([.][0-9]{1,12})?(E-?[0-9]{1,3})?|kind=(row|measure|write)|check=(bad_counts|no_eligible|ancestor_hidden|zero_budget|none_visible|hidden_or_clipped|overflow_or_dot|ok)|(children|screen|boxes)=(none|[-0-9,;]{1,8192})|callers=(unknown|((android|com[.]android[.]systemui)[.][A-Za-z0-9_.$<>-]+@-?[0-9]{1,10},?){1,4})"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -47,8 +47,8 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->FIELD:Ljava/util/regex/Pattern;
 
-    .line 55
-    const-string v0, "(off_)?(baseline|reboot|recorder|standby_wifi|standby|display|wifi_fw|wifi_loss|data_loss|data_cause|sim[01]?_loss|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|(radio|svc|ps|rej|pdn|rat|vrat)[01]|data_slot|data_on|screen|wake|call|battery|charging|thermal|font_scale|rotation|tuning|touch_sensitivity|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|hotspot|update|watch|status_icons)"
+    .line 56
+    const-string v0, "(off_)?(standby_wifi|standby_why|standby|display|wifi_fw|wifi_dp|wifi_valid|wifi_restart|default_net|wifi_loss|data_loss|data_cause|data_flow|sim[01]?_loss|mo_(sim|svc|radio|rej|sig)[01]|mo_(data|cause)[01]?|mo_more_(data[01]?|(sim|svc|radio|rej)[01])|log_(sim_error[01]|card[01]|radio[01]|radio_off[01]?|held[01]|sim_slots|modem|rild|read)|elapsed_ms|uptime_ms|suspend_ms|airplane|subscriptions|wifi|wifi_network|data|sim[01]?|(radio|svc|ps|rej|pdn|rat|vrat)[01]|data_slot|data_on|screen|wake|call|battery|sim_boot|wifi_off|wifi_rx|drain|charging|thermal|font_scale|rotation|tuning|touch_sensitivity|property|default_home|default_dialer|doze|permission|abyss|dex|package_version|camera|hotspot|update|watch|status_icons|baseline|reboot|recorder)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -56,8 +56,8 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_KEY:Ljava/util/regex/Pattern;
 
-    .line 59
-    const-string v0, "on|off|connected|disconnected|present|absent|interactive|active|idle|low|normal|same|changed|good|bad|begin|end|ok|recovering|stuck|in|out|emergency|suspended|unavailable|none|cause_[0-9]{1,6}|[2-5]g|wifi|unknown|[0-6]"
+    .line 57
+    const-string v0, "on|off|connected|disconnected|present|absent|interactive|active|idle|yes|no|partial|captive|cellular|vpn|other|restarting|recovered|failed|low|normal|same|changed|good|bad|begin|end|ok|recovering|stuck|after_call|skipped|cut|in|out|emergency|suspended|unavailable|none|charging|hotspot|call|audio|denied|(cause|reason|count)_[0-9]{1,6}(_ago_[0-9]{1,7})?|(present|absent|error|on|off|unavailable|card_swap|sim_count_unreadable|cp_[a-z_]+|modem_[a-z_]+)_ago_[0-9]{1,7}|no_rx|unvalidated|level_([0-4]_ago_[0-9]{1,7}|unknown)_rat_([2-5]g|unknown)|[2-5]g|wifi|unknown|[0-6]"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -65,7 +65,7 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_VALUE:Ljava/util/regex/Pattern;
 
-    .line 62
+    .line 58
     const-string v15, "settings_helper_exit_reasons"
 
     const-string v16, "systemui_helper_exit_reasons"
@@ -104,8 +104,8 @@
 
     sput-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->KEYS:[Ljava/lang/String;
 
-    .line 202
-    const-string v0, "[a-z0-9_]+=[a-z0-9_,]+|[0-9]{1,13}\\t[a-z0-9_]+( (dir|slot|error|cause|reason|step|errno)=[A-Za-z0-9_-]+){0,4}"
+    .line 208
+    const-string v0, "[a-z0-9_]+=[a-z0-9_,]+|[0-9]{1,13}\\t[a-z0-9_]+( (dir|slot|error|cause|reason|state|step|errno)=[A-Za-z0-9_-]+){0,4}"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
@@ -119,16 +119,39 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 39
+    .line 40
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
+.method private static anr(Landroid/content/Context;)Ljava/lang/String;
+    .registers 1
+
+    .line 227
+    :try_start_0
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Anr;->report(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_4
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_4} :catch_5
+    .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_4} :catch_5
+
+    return-object p0
+
+    .line 228
+    :catch_5
+    move-exception p0
+
+    const-string p0, "K4ANR v1\nstatus=unavailable\n"
+
+    return-object p0
+.end method
+
 .method private static checked(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 70
+    .line 66
     if-eqz p0, :cond_9
 
     invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -158,16 +181,16 @@
 
     monitor-enter v0
 
-    .line 340
+    .line 386
     :try_start_3
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
     move-result-object p0
 
-    .line 341
+    .line 387
     if-eqz p0, :cond_3f
 
-    .line 342
+    .line 388
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object p0
@@ -178,7 +201,7 @@
 
     move-result-object p0
 
-    .line 343
+    .line 389
     sget-object v1, Ljava/nio/file/LinkOption;->NOFOLLOW_LINKS:Ljava/nio/file/LinkOption;
 
     filled-new-array {v1}, [Ljava/nio/file/LinkOption;
@@ -197,7 +220,7 @@
 
     return-void
 
-    .line 344
+    .line 390
     :cond_21
     :try_start_21
     sget-object v1, Ljava/nio/file/LinkOption;->NOFOLLOW_LINKS:Ljava/nio/file/LinkOption;
@@ -212,7 +235,7 @@
 
     if-eqz v1, :cond_37
 
-    .line 345
+    .line 391
     invoke-interface {p0}, Ljava/nio/file/Path;->toFile()Ljava/io/File;
 
     move-result-object p0
@@ -223,12 +246,12 @@
     :try_end_35
     .catchall {:try_start_21 .. :try_end_35} :catchall_47
 
-    .line 346
+    .line 392
     monitor-exit v0
 
     return-void
 
-    .line 344
+    .line 390
     :cond_37
     :try_start_37
     new-instance p0, Ljava/io/IOException;
@@ -239,7 +262,7 @@
 
     throw p0
 
-    .line 341
+    .line 387
     :cond_3f
     new-instance p0, Ljava/io/IOException;
 
@@ -249,7 +272,7 @@
 
     throw p0
 
-    .line 339
+    .line 385
     :catchall_47
     move-exception p0
 
@@ -268,7 +291,7 @@
         }
     .end annotation
 
-    .line 376
+    .line 422
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -292,16 +315,16 @@
 
     monitor-enter v0
 
-    .line 380
+    .line 426
     :try_start_3
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
     move-result-object v1
 
-    .line 381
+    .line 427
     if-eqz v1, :cond_e2
 
-    .line 382
+    .line 428
     invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v1
@@ -312,7 +335,7 @@
 
     move-result-object v1
 
-    .line 383
+    .line 429
     sget-object v2, Ljava/nio/file/LinkOption;->NOFOLLOW_LINKS:Ljava/nio/file/LinkOption;
 
     filled-new-array {v2}, [Ljava/nio/file/LinkOption;
@@ -325,15 +348,15 @@
 
     if-nez v2, :cond_30
 
-    .line 384
+    .line 430
     const-string v2, "rwx------"
 
-    .line 385
+    .line 431
     invoke-static {v2}, Ljava/nio/file/attribute/PosixFilePermissions;->fromString(Ljava/lang/String;)Ljava/util/Set;
 
     move-result-object v2
 
-    .line 384
+    .line 430
     invoke-static {v2}, Ljava/nio/file/attribute/PosixFilePermissions;->asFileAttribute(Ljava/util/Set;)Ljava/nio/file/attribute/FileAttribute;
 
     move-result-object v2
@@ -344,7 +367,7 @@
 
     invoke-static {v1, v2}, Ljava/nio/file/Files;->createDirectory(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
 
-    .line 387
+    .line 433
     :cond_30
     sget-object v2, Ljava/nio/file/LinkOption;->NOFOLLOW_LINKS:Ljava/nio/file/LinkOption;
 
@@ -358,7 +381,7 @@
 
     if-eqz v2, :cond_da
 
-    .line 388
+    .line 434
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
     move-result-object v2
@@ -385,7 +408,7 @@
 
     move-result-object v2
 
-    .line 389
+    .line 435
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -410,12 +433,12 @@
 
     const-string v4, "rw-------"
 
-    .line 390
+    .line 436
     invoke-static {v4}, Ljava/nio/file/attribute/PosixFilePermissions;->fromString(Ljava/lang/String;)Ljava/util/Set;
 
     move-result-object v4
 
-    .line 389
+    .line 435
     invoke-static {v4}, Ljava/nio/file/attribute/PosixFilePermissions;->asFileAttribute(Ljava/util/Set;)Ljava/nio/file/attribute/FileAttribute;
 
     move-result-object v4
@@ -428,7 +451,7 @@
 
     move-result-object v3
 
-    .line 391
+    .line 437
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -453,16 +476,16 @@
     :try_end_97
     .catchall {:try_start_3 .. :try_end_97} :catchall_ea
 
-    .line 393
+    .line 439
     :try_start_97
     invoke-static {p0, v3, p1}, Lcom/samsung/android/settings/extended/ui/K4Report;->write(Landroid/content/Context;Ljava/nio/file/Path;Ljava/lang/StringBuilder;)V
 
-    .line 394
+    .line 440
     invoke-static {v3}, Ljava/nio/file/Files;->size(Ljava/nio/file/Path;)J
 
     move-result-wide p0
 
-    .line 395
+    .line 441
     const-wide/16 v4, 0x0
 
     cmp-long v4, p0, v4
@@ -475,7 +498,7 @@
 
     if-gez p0, :cond_cd
 
-    .line 396
+    .line 442
     const/4 p0, 0x1
 
     new-array p0, p0, [Ljava/nio/file/CopyOption;
@@ -496,7 +519,7 @@
     :try_end_bb
     .catchall {:try_start_97 .. :try_end_bb} :catchall_d5
 
-    .line 398
+    .line 444
     :try_start_bb
     invoke-interface {v1}, Ljava/nio/file/Path;->toFile()Ljava/io/File;
 
@@ -508,32 +531,32 @@
     .catch Ljava/lang/RuntimeException; {:try_start_bb .. :try_end_c2} :catch_c8
     .catchall {:try_start_bb .. :try_end_c2} :catchall_d5
 
-    .line 399
+    .line 445
     nop
 
-    .line 405
+    .line 451
     :try_start_c3
     invoke-static {v3}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
     :try_end_c6
     .catchall {:try_start_c3 .. :try_end_c6} :catchall_ea
 
-    .line 399
+    .line 445
     monitor-exit v0
 
     return-object p0
 
-    .line 400
+    .line 446
     :catch_c8
     move-exception p0
 
-    .line 401
+    .line 447
     :try_start_c9
     invoke-static {v2}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
 
-    .line 402
+    .line 448
     throw p0
 
-    .line 395
+    .line 441
     :cond_cd
     new-instance p0, Ljava/io/IOException;
 
@@ -545,17 +568,17 @@
     :try_end_d5
     .catchall {:try_start_c9 .. :try_end_d5} :catchall_d5
 
-    .line 405
+    .line 451
     :catchall_d5
     move-exception p0
 
     :try_start_d6
     invoke-static {v3}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
 
-    .line 406
+    .line 452
     throw p0
 
-    .line 387
+    .line 433
     :cond_da
     new-instance p0, Ljava/io/IOException;
 
@@ -565,7 +588,7 @@
 
     throw p0
 
-    .line 381
+    .line 427
     :cond_e2
     new-instance p0, Ljava/io/IOException;
 
@@ -575,7 +598,7 @@
 
     throw p0
 
-    .line 379
+    .line 425
     :catchall_ea
     move-exception p0
 
@@ -586,144 +609,667 @@
     throw p0
 .end method
 
-.method private static local(Landroid/content/Context;Z)Ljava/lang/String;
-    .registers 8
+.method private static known(Ljava/lang/String;Z)Z
+    .registers 9
 
-    .line 189
-    const-string v0, "\n"
+    .line 246
+    const-string v0, "\t"
 
-    const/4 v1, 0x0
+    const/4 v1, -0x1
 
-    if-eqz p1, :cond_a
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
-    :try_start_5
+    move-result-object p0
+
+    .line 247
+    array-length v0, p0
+
+    const/4 v1, 0x4
+
+    const/4 v2, 0x0
+
+    if-ne v0, v1, :cond_164
+
+    aget-object v0, p0, v2
+
+    const-string v1, "[0-9]{1,16}"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_164
+
+    const/4 v0, 0x3
+
+    aget-object v1, p0, v0
+
+    .line 248
+    const-string v3, "unknown|user|settings|samsung|patch|system"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_23
+
+    goto/16 :goto_164
+
+    .line 249
+    :cond_23
+    const-string v1, "unknown"
+
+    const/4 v3, 0x1
+
+    if-nez p1, :cond_3b
+
+    aget-object v4, p0, v3
+
+    const-string v5, "call_window|owner_foreground|camera_other|user_switch|call_phase|audio_mode|mic_mute|comm_route|audio_gap"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_3b
+
+    aget-object v4, p0, v0
+
+    .line 250
+    invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_3b
+
+    return v2
+
+    .line 251
+    :cond_3b
+    const/4 v4, 0x2
+
+    if-eqz p1, :cond_51
+
+    .line 252
+    aget-object p1, p0, v3
+
+    invoke-static {p1}, Lcom/samsung/android/settings/extended/ui/K4RuleIds;->valid(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_50
+
+    aget-object p0, p0, v4
+
+    const-string p1, "info|warn|error|critical"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    :cond_50
+    return v2
+
+    .line 253
+    :cond_51
+    const-string p1, "call_phase"
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_66
+
+    .line 254
+    aget-object p0, p0, v4
+
+    const-string p1, "idle|ringing|offhook|unknown"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 255
+    :cond_66
+    const-string p1, "audio_mode"
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_7b
+
+    .line 256
+    aget-object p0, p0, v4
+
+    const-string p1, "normal|ringtone|call|communication|other|unknown"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 257
+    :cond_7b
+    const-string p1, "mic_mute"
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    const-string v5, "on|off|unknown"
+
+    if-eqz p1, :cond_90
+
+    .line 258
+    aget-object p0, p0, v4
+
+    invoke-virtual {p0, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 259
+    :cond_90
+    const-string p1, "comm_route"
+
+    aget-object v6, p0, v3
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_a5
+
+    .line 260
+    aget-object p0, p0, v4
+
+    const-string p1, "earpiece|speaker|wired|bluetooth|usb|other|none|unknown"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 261
+    :cond_a5
+    const-string p1, "audio_gap"
+
+    aget-object v6, p0, v3
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_ba
+
+    .line 262
+    aget-object p0, p0, v4
+
+    const-string p1, "dropped|unknown"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 263
+    :cond_ba
+    const-string p1, "owner_foreground"
+
+    aget-object v6, p0, v3
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_15a
+
+    const-string p1, "call_window"
+
+    aget-object v6, p0, v3
+
+    invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_d0
+
+    goto/16 :goto_15a
+
+    .line 265
+    :cond_d0
+    const-string p1, "camera_other"
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_13d
+
+    const-string p1, "camera"
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_e5
+
+    goto :goto_13d
+
+    .line 268
+    :cond_e5
+    const-string p1, "user_switch"
+
+    aget-object v0, p0, v3
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_fa
+
+    .line 269
+    aget-object p0, p0, v4
+
+    const-string p1, "changed"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 270
+    :cond_fa
+    aget-object p1, p0, v3
+
+    const-string v0, "drain_s|drain_q0|drain_q1|drain_c0|drain_c1"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p1
+
+    const-string v0, "[0-9]{1,10}"
+
+    if-eqz p1, :cond_10d
+
+    .line 271
+    aget-object p0, p0, v4
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 272
+    :cond_10d
+    sget-object p1, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_KEY:Ljava/util/regex/Pattern;
+
+    aget-object v1, p0, v3
+
+    invoke-virtual {p1, v1}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_13c
+
+    aget-object p1, p0, v3
+
+    const-string v1, "off_"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_12e
+
+    aget-object p0, p0, v4
+
+    .line 273
+    invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_13c
+
+    goto :goto_163
+
+    :cond_12e
+    sget-object p1, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_VALUE:Ljava/util/regex/Pattern;
+
+    aget-object p0, p0, v4
+
+    invoke-virtual {p1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    :cond_13c
+    return v2
+
+    .line 266
+    :cond_13d
+    :goto_13d
+    aget-object p1, p0, v4
+
+    const-string v5, "active|observed_end|unknown|idle"
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_159
+
+    aget-object p1, p0, v4
+
+    .line 267
+    const-string v4, "observed_end"
+
+    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_163
+
+    aget-object p0, p0, v0
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    :cond_159
+    return v2
+
+    .line 264
+    :cond_15a
+    :goto_15a
+    aget-object p0, p0, v4
+
+    invoke-virtual {p0, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_163
+
+    return v2
+
+    .line 274
+    :cond_163
+    :goto_163
+    return v3
+
+    .line 248
+    :cond_164
+    :goto_164
+    return v2
+.end method
+
+.method private static local(Landroid/content/Context;Z[I)Ljava/lang/String;
+    .registers 9
+
+    .line 185
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_8
+
+    :try_start_3
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->summary(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 
-    goto :goto_e
+    goto :goto_c
 
-    :cond_a
+    :cond_8
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4State;->summary(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 190
-    :goto_e
-    if-eqz p0, :cond_5d
+    .line 186
+    :goto_c
+    if-eqz p0, :cond_6f
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_5d
+    if-nez v1, :cond_6f
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v2
+    move-result v1
 
-    if-eqz p1, :cond_20
+    if-eqz p1, :cond_1e
 
-    const v3, 0x8000
+    const v2, 0x8000
 
-    goto :goto_22
+    goto :goto_20
 
-    :cond_20
-    const/16 v3, 0x3000
+    :cond_1e
+    const/16 v2, 0x3000
 
-    :goto_22
-    if-gt v2, v3, :cond_5d
+    :goto_20
+    if-le v1, v2, :cond_23
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    goto :goto_6f
 
-    move-result v2
+    .line 187
+    :cond_23
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    if-nez v2, :cond_2b
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    goto :goto_5d
+    .line 188
+    const-string v2, "\n"
 
-    .line 191
-    :cond_2b
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    const/4 v3, -0x1
 
-    move-result-object v0
+    invoke-virtual {p0, v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
-    array-length v2, v0
+    move-result-object p0
 
-    const/4 v3, 0x0
+    .line 189
+    const/4 v2, 0x0
+
+    move v3, v2
 
     :goto_31
-    if-ge v3, v2, :cond_5c
+    array-length v4, p0
 
-    aget-object v4, v0, v3
+    add-int/lit8 v4, v4, -0x1
 
-    .line 192
-    if-eqz p1, :cond_50
+    if-ge v3, v4, :cond_53
 
-    const-string v5, "boot_device_"
+    .line 190
+    aget-object v4, p0, v3
 
-    invoke-virtual {v4, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_47
-
-    const-string v5, "previous_boot_device_"
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_50
-
-    .line 193
-    :cond_47
-    const-string v5, "[a-z0-9_]+=[a-zA-Z0-9._,: /-]+"
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+    invoke-static {v4, p1}, Lcom/samsung/android/settings/extended/ui/K4Report;->plain(Ljava/lang/String;Z)Z
 
     move-result v4
 
-    if-nez v4, :cond_59
+    if-eqz v4, :cond_4a
 
-    return-object v1
+    aget-object v4, p0, v3
 
-    .line 194
-    :cond_50
-    const-string v5, "[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+"
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+    move-result-object v4
 
-    move-result v4
-    :try_end_56
-    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_56} :catch_5e
-    .catch Ljava/lang/LinkageError; {:try_start_5 .. :try_end_56} :catch_5e
+    const/16 v5, 0xa
 
-    if-nez v4, :cond_59
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    return-object v1
+    goto :goto_50
 
     .line 191
-    :cond_59
+    :cond_4a
+    aget v4, p2, v2
+
+    add-int/lit8 v4, v4, 0x1
+
+    aput v4, p2, v2
+
+    .line 189
+    :goto_50
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_31
 
-    .line 196
-    :cond_5c
-    return-object p0
+    .line 193
+    :cond_53
+    array-length p1, p0
 
-    .line 190
-    :cond_5d
-    :goto_5d
-    return-object v1
+    add-int/lit8 p1, p1, -0x1
 
-    .line 197
-    :catch_5e
+    aget-object p0, p0, p1
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_64
+
+    aget p0, p2, v2
+
+    add-int/lit8 p0, p0, 0x1
+
+    aput p0, p2, v2
+
+    .line 194
+    :cond_64
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_6e
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_6e
+    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_6e} :catch_70
+    .catch Ljava/lang/LinkageError; {:try_start_3 .. :try_end_6e} :catch_70
+
+    :cond_6e
+    return-object v0
+
+    .line 186
+    :cond_6f
+    :goto_6f
+    return-object v0
+
+    .line 195
+    :catch_70
     move-exception p0
 
-    .line 198
-    return-object v1
+    .line 196
+    return-object v0
+.end method
+
+.method private static plain(Ljava/lang/String;Z)Z
+    .registers 3
+
+    .line 201
+    if-eqz p1, :cond_19
+
+    const-string v0, "boot_device_"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    const-string v0, "previous_boot_device_"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    .line 202
+    :cond_12
+    const-string p1, "[a-z0-9_]+=[a-zA-Z0-9._,: /-]+"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 203
+    :cond_19
+    if-eqz p1, :cond_2a
+
+    const-string p1, "reset_cause="
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2a
+
+    .line 204
+    const-string p1, "reset_cause=[a-zA-Z0-9_,:.=()-]+"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 205
+    :cond_2a
+    const-string p1, "[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method private static prune(Ljava/io/File;Ljava/io/File;)V
@@ -734,15 +1280,15 @@
         }
     .end annotation
 
-    .line 351
+    .line 397
     invoke-virtual {p0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object p0
 
-    .line 352
+    .line 398
     if-eqz p0, :cond_ba
 
-    .line 353
+    .line 399
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -751,12 +1297,12 @@
 
     sub-long/2addr v0, v2
 
-    .line 354
+    .line 400
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 355
+    .line 401
     array-length v3, p0
 
     const/4 v4, 0x0
@@ -768,7 +1314,7 @@
 
     aget-object v6, p0, v5
 
-    .line 356
+    .line 402
     invoke-virtual {v6, p1}, Ljava/io/File;->equals(Ljava/lang/Object;)Z
 
     move-result v7
@@ -793,11 +1339,11 @@
 
     goto/16 :goto_b5
 
-    .line 357
+    .line 403
     :cond_32
     if-nez p1, :cond_54
 
-    .line 358
+    .line 404
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v7
@@ -814,17 +1360,17 @@
 
     if-nez v7, :cond_4c
 
-    .line 360
+    .line 406
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v6
 
     invoke-static {v6}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
 
-    .line 361
+    .line 407
     goto :goto_b5
 
-    .line 359
+    .line 405
     :cond_4c
     new-instance p0, Ljava/io/IOException;
 
@@ -834,7 +1380,7 @@
 
     throw p0
 
-    .line 363
+    .line 409
     :cond_54
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -854,7 +1400,7 @@
 
     goto :goto_b5
 
-    .line 364
+    .line 410
     :cond_65
     invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
 
@@ -878,11 +1424,11 @@
 
     goto :goto_ae
 
-    .line 367
+    .line 413
     :cond_7a
     move v7, v4
 
-    .line 368
+    .line 414
     :goto_7b
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
@@ -912,11 +1458,11 @@
 
     goto :goto_7b
 
-    .line 369
+    .line 415
     :cond_96
     invoke-virtual {v2, v7, v6}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
 
-    .line 370
+    .line 416
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v6
@@ -939,7 +1485,7 @@
 
     goto :goto_b5
 
-    .line 365
+    .line 411
     :cond_ae
     :goto_ae
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
@@ -948,18 +1494,18 @@
 
     invoke-static {v6}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
 
-    .line 355
+    .line 401
     :cond_b5
     :goto_b5
     add-int/lit8 v5, v5, 0x1
 
     goto/16 :goto_16
 
-    .line 373
+    .line 419
     :cond_b9
     return-void
 
-    .line 352
+    .line 398
     :cond_ba
     new-instance p0, Ljava/io/IOException;
 
@@ -970,101 +1516,158 @@
     throw p0
 .end method
 
-.method private static radio(Landroid/content/Context;)Ljava/lang/String;
-    .registers 7
+.method private static radio(Landroid/content/Context;[I)Ljava/lang/String;
+    .registers 8
 
-    .line 207
-    const-string v0, "\n"
+    .line 213
+    const/4 v0, 0x0
 
-    const/4 v1, 0x0
-
-    :try_start_3
+    :try_start_1
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->summary(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 208
-    if-eqz p0, :cond_39
+    .line 214
+    if-eqz p0, :cond_68
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v2
+    move-result v1
 
-    if-nez v2, :cond_39
+    if-nez v1, :cond_68
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v2
+    move-result v1
 
-    const/high16 v3, 0x10000
+    const/high16 v2, 0x10000
 
-    if-gt v2, v3, :cond_39
+    if-le v1, v2, :cond_16
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    goto :goto_68
 
-    move-result v2
+    .line 215
+    :cond_16
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    if-nez v2, :cond_1e
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    goto :goto_39
+    .line 216
+    const-string v2, "\n"
 
-    .line 209
-    :cond_1e
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    const/4 v3, -0x1
 
-    move-result-object v0
+    invoke-virtual {p0, v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
-    array-length v2, v0
+    move-result-object p0
 
-    const/4 v3, 0x0
+    .line 217
+    const/4 v2, 0x0
+
+    move v3, v2
 
     :goto_24
-    if-ge v3, v2, :cond_38
+    array-length v4, p0
 
-    aget-object v4, v0, v3
+    add-int/lit8 v4, v4, -0x1
 
-    sget-object v5, Lcom/samsung/android/settings/extended/ui/K4Report;->RADIO:Ljava/util/regex/Pattern;
+    if-ge v3, v4, :cond_4c
 
-    invoke-virtual {v5, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    .line 218
+    sget-object v4, Lcom/samsung/android/settings/extended/ui/K4Report;->RADIO:Ljava/util/regex/Pattern;
+
+    aget-object v5, p0, v3
+
+    invoke-virtual {v4, v5}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v4
 
     invoke-virtual {v4}, Ljava/util/regex/Matcher;->matches()Z
 
     move-result v4
-    :try_end_32
-    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_32} :catch_3a
-    .catch Ljava/lang/LinkageError; {:try_start_3 .. :try_end_32} :catch_3a
 
-    if-nez v4, :cond_35
+    if-eqz v4, :cond_43
 
-    return-object v1
+    aget-object v4, p0, v3
 
-    :cond_35
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const/16 v5, 0xa
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_49
+
+    .line 219
+    :cond_43
+    aget v4, p1, v2
+
+    add-int/lit8 v4, v4, 0x1
+
+    aput v4, p1, v2
+
+    .line 217
+    :goto_49
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_24
 
-    .line 210
-    :cond_38
-    return-object p0
+    .line 221
+    :cond_4c
+    array-length v3, p0
 
-    .line 208
-    :cond_39
-    :goto_39
-    return-object v1
+    add-int/lit8 v3, v3, -0x1
 
-    .line 211
-    :catch_3a
+    aget-object p0, p0, v3
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_5d
+
+    aget p0, p1, v2
+
+    add-int/lit8 p0, p0, 0x1
+
+    aput p0, p1, v2
+
+    .line 222
+    :cond_5d
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_67
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_67
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_67} :catch_69
+    .catch Ljava/lang/LinkageError; {:try_start_1 .. :try_end_67} :catch_69
+
+    :cond_67
+    return-object v0
+
+    .line 214
+    :cond_68
+    :goto_68
+    return-object v0
+
+    .line 223
+    :catch_69
     move-exception p0
 
-    return-object v1
+    return-object v0
 .end method
 
 .method private static read(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     .registers 21
 
-    .line 75
+    .line 71
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -1261,14 +1864,14 @@
 
     packed-switch v3, :pswitch_data_2b0
 
-    .line 123
+    .line 119
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
     goto/16 :goto_1ff
 
-    .line 103
+    .line 99
     :pswitch_a0
     const-string v3, "_helper_"
 
@@ -1276,7 +1879,7 @@
 
     move-result v3
 
-    .line 104
+    .line 100
     const-string v4, "settings_"
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1294,7 +1897,7 @@
     :cond_b3
     const-string v1, "com.android.systemui"
 
-    .line 106
+    .line 102
     :goto_b5
     const-class v4, Landroid/app/ActivityManager;
 
@@ -1304,20 +1907,20 @@
 
     check-cast v0, Landroid/app/ActivityManager;
 
-    .line 107
+    .line 103
     invoke-virtual {v0, v1, v10, v10}, Landroid/app/ActivityManager;->getHistoricalProcessExitReasons(Ljava/lang/String;II)Ljava/util/List;
 
     move-result-object v0
 
-    .line 108
+    .line 104
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 109
+    .line 105
     nop
 
-    .line 110
+    .line 106
     move v6, v10
 
     move v7, v6
@@ -1331,19 +1934,19 @@
 
     if-ge v7, v5, :cond_142
 
-    .line 111
+    .line 107
     invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v8
 
     check-cast v8, Landroid/app/ApplicationExitInfo;
 
-    .line 112
+    .line 108
     invoke-static {v8, v1}, Lcom/samsung/android/settings/extended/ui/K4Exits;->helper(Landroid/app/ApplicationExitInfo;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v13
 
-    .line 113
+    .line 109
     if-eqz v13, :cond_df
 
     move v14, v9
@@ -1358,7 +1961,7 @@
 
     goto :goto_13f
 
-    .line 114
+    .line 110
     :cond_e3
     add-int/lit8 v14, v7, 0x1
 
@@ -1368,7 +1971,7 @@
 
     invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 115
+    .line 111
     :cond_ec
     if-eqz v3, :cond_f7
 
@@ -1380,20 +1983,20 @@
 
     invoke-virtual {v7, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 116
+    .line 112
     :cond_f7
     invoke-virtual {v8}, Landroid/app/ApplicationExitInfo;->getTimestamp()J
 
     move-result-wide v15
 
-    .line 117
+    .line 113
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v17
 
     sub-long v17, v17, v15
 
-    .line 118
+    .line 114
     invoke-virtual {v8}, Landroid/app/ApplicationExitInfo;->getReason()I
 
     move-result v7
@@ -1418,7 +2021,7 @@
 
     goto :goto_139
 
-    .line 119
+    .line 115
     :cond_118
     const-wide/32 v15, 0xea60
 
@@ -1457,7 +2060,7 @@
 
     goto :goto_13b
 
-    .line 118
+    .line 114
     :cond_139
     :goto_139
     const-string v8, "unknown"
@@ -1467,13 +2070,13 @@
 
     move v7, v14
 
-    .line 110
+    .line 106
     :goto_13f
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_c9
 
-    .line 121
+    .line 117
     :cond_142
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->length()I
 
@@ -1493,13 +2096,13 @@
     :goto_14f
     return-object v0
 
-    .line 94
+    .line 90
     :pswitch_150
     new-instance v1, Landroid/app/ActivityManager$MemoryInfo;
 
     invoke-direct {v1}, Landroid/app/ActivityManager$MemoryInfo;-><init>()V
 
-    .line 95
+    .line 91
     const-class v3, Landroid/app/ActivityManager;
 
     invoke-virtual {v0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
@@ -1510,7 +2113,7 @@
 
     invoke-virtual {v0, v1}, Landroid/app/ActivityManager;->getMemoryInfo(Landroid/app/ActivityManager$MemoryInfo;)V
 
-    .line 96
+    .line 92
     iget-wide v3, v1, Landroid/app/ActivityManager$MemoryInfo;->totalMem:J
 
     cmp-long v0, v3, v11
@@ -1525,7 +2128,7 @@
 
     goto :goto_19f
 
-    .line 97
+    .line 93
     :cond_16d
     iget-wide v3, v1, Landroid/app/ActivityManager$MemoryInfo;->availMem:J
 
@@ -1579,12 +2182,12 @@
 
     return-object v0
 
-    .line 96
+    .line 92
     :cond_19f
     :goto_19f
     return-object v2
 
-    .line 92
+    .line 88
     :pswitch_1a0
     const-class v1, Landroid/os/PowerManager;
 
@@ -1604,7 +2207,7 @@
 
     return-object v0
 
-    .line 90
+    .line 86
     :pswitch_1b1
     const-class v1, Landroid/os/PowerManager;
 
@@ -1624,7 +2227,7 @@
 
     return-object v0
 
-    .line 88
+    .line 84
     :pswitch_1c2
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -1640,7 +2243,7 @@
 
     return-object v0
 
-    .line 85
+    .line 81
     :pswitch_1ce
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -1650,7 +2253,7 @@
 
     move-result v0
 
-    .line 86
+    .line 82
     if-gez v0, :cond_1d9
 
     goto :goto_1dd
@@ -1663,7 +2266,7 @@
     :goto_1dd
     return-object v2
 
-    .line 83
+    .line 79
     :pswitch_1de
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -1673,7 +2276,7 @@
 
     return-object v0
 
-    .line 80
+    .line 76
     :pswitch_1e5
     const-string v0, "ro.build.version.rom_commit"
 
@@ -1689,7 +2292,7 @@
 
     return-object v0
 
-    .line 77
+    .line 73
     :pswitch_1f2
     const-string v0, "ro.build.version.rom_release"
 
@@ -1705,13 +2308,13 @@
 
     return-object v0
 
-    .line 123
+    .line 119
     :goto_1ff
     invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
     move-result-object v0
 
-    .line 124
+    .line 120
     invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
 
     move-result v3
@@ -1777,10 +2380,10 @@
     :goto_233
     packed-switch v4, :pswitch_data_2de
 
-    .line 136
+    .line 132
     goto :goto_27a
 
-    .line 134
+    .line 130
     :pswitch_237
     invoke-virtual {v0}, Landroid/content/res/Configuration;->getLayoutDirection()I
 
@@ -1800,7 +2403,7 @@
 
     return-object v0
 
-    .line 132
+    .line 128
     :pswitch_244
     invoke-virtual {v0}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
 
@@ -1822,7 +2425,7 @@
 
     return-object v0
 
-    .line 129
+    .line 125
     :pswitch_257
     iget v1, v0, Landroid/content/res/Configuration;->densityDpi:I
 
@@ -1837,7 +2440,7 @@
     :cond_261
     return-object v2
 
-    .line 126
+    .line 122
     :pswitch_262
     iget v1, v0, Landroid/content/res/Configuration;->fontScale:F
 
@@ -1855,7 +2458,7 @@
 
     if-lez v1, :cond_278
 
-    .line 127
+    .line 123
     iget v0, v0, Landroid/content/res/Configuration;->fontScale:F
 
     invoke-static {v0}, Ljava/lang/Float;->toString(F)Ljava/lang/String;
@@ -1870,19 +2473,19 @@
     :cond_278
     nop
 
-    .line 126
+    .line 122
     :goto_279
     return-object v2
 
-    .line 136
+    .line 132
     :goto_27a
     return-object v2
 
-    .line 139
+    .line 135
     :catch_27b
     move-exception v0
 
-    .line 141
+    .line 137
     return-object v2
 
     nop
@@ -1944,12 +2547,12 @@
         }
     .end annotation
 
-    .line 179
+    .line 175
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
-    .line 180
+    .line 176
     const-string v0, "content://com.android.systemui.k4diagnostics"
 
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -1960,7 +2563,7 @@
 
     move-result-object p0
 
-    .line 181
+    .line 177
     const/4 v0, 0x0
 
     if-nez p0, :cond_12
@@ -1975,17 +2578,17 @@
     :try_end_16
     .catchall {:try_start_12 .. :try_end_16} :catchall_1c
 
-    .line 182
+    .line 178
     :goto_16
     if-eqz p0, :cond_1b
 
     invoke-virtual {p0}, Landroid/content/ContentProviderClient;->close()V
 
-    .line 181
+    .line 177
     :cond_1b
     return-object v0
 
-    .line 179
+    .line 175
     :catchall_1c
     move-exception p1
 
@@ -2008,17 +2611,17 @@
     throw p1
 .end method
 
-.method private static timeline(Ljava/lang/String;Z)Ljava/lang/String;
-    .registers 15
+.method private static timeline(Ljava/lang/String;ZLjava/lang/StringBuilder;[I)Ljava/lang/String;
+    .registers 9
 
-    .line 215
+    .line 233
     if-nez p0, :cond_5
 
     const-string p0, "unavailable"
 
     return-object p0
 
-    .line 216
+    .line 234
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
@@ -2030,7 +2633,7 @@
 
     return-object p0
 
-    .line 217
+    .line 235
     :cond_e
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -2040,33 +2643,13 @@
 
     const-string v2, "invalid"
 
-    if-gt v0, v1, :cond_18f
+    if-le v0, v1, :cond_19
 
+    return-object v2
+
+    .line 236
+    :cond_19
     const-string v0, "\n"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_22
-
-    goto/16 :goto_18f
-
-    .line 218
-    :cond_22
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    const/4 v3, 0x1
-
-    sub-int/2addr v1, v3
-
-    const/4 v4, 0x0
-
-    invoke-virtual {p0, v4, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object p0
 
     const/4 v1, -0x1
 
@@ -2074,447 +2657,98 @@
 
     move-result-object p0
 
-    array-length v0, p0
+    .line 237
+    const/4 v0, 0x0
 
-    move v5, v4
+    move v1, v0
 
-    :goto_34
-    if-ge v5, v0, :cond_18c
+    :goto_22
+    array-length v3, p0
 
-    aget-object v6, p0, v5
+    add-int/lit8 v3, v3, -0x1
 
-    .line 219
-    const-string v7, "\t"
-
-    invoke-virtual {v6, v7, v1}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 220
-    array-length v7, v6
-
-    const/4 v8, 0x4
-
-    if-ne v7, v8, :cond_18b
-
-    aget-object v7, v6, v4
-
-    const-string v8, "[0-9]{1,16}"
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_18b
-
-    const/4 v7, 0x3
-
-    aget-object v8, v6, v7
-
-    .line 221
-    const-string v9, "unknown|user|settings|samsung|patch|system"
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_59
-
-    goto/16 :goto_18b
-
-    .line 222
-    :cond_59
-    const-string v8, "unknown"
-
-    if-nez p1, :cond_70
-
-    aget-object v9, v6, v3
-
-    const-string v10, "call_window|owner_foreground|camera_other|user_switch|call_phase|audio_mode|mic_mute|comm_route|audio_gap"
-
-    invoke-virtual {v9, v10}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_70
-
-    aget-object v9, v6, v7
-
-    .line 223
-    invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v9
-
-    if-nez v9, :cond_70
-
-    return-object v2
-
-    .line 224
-    :cond_70
-    const/4 v9, 0x2
-
-    if-eqz p1, :cond_86
-
-    .line 225
-    aget-object v7, v6, v3
-
-    invoke-static {v7}, Lcom/samsung/android/settings/extended/ui/K4RuleIds;->valid(Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_85
-
-    aget-object v6, v6, v9
-
-    const-string v7, "info|warn|error|critical"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    :cond_85
-    return-object v2
-
-    .line 226
-    :cond_86
-    const-string v10, "call_phase"
-
-    aget-object v11, v6, v3
-
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_9b
-
-    .line 227
-    aget-object v6, v6, v9
-
-    const-string v7, "idle|ringing|offhook|unknown"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 228
-    :cond_9b
-    const-string v10, "audio_mode"
-
-    aget-object v11, v6, v3
-
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_b0
-
-    .line 229
-    aget-object v6, v6, v9
-
-    const-string v7, "normal|ringtone|call|communication|other|unknown"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 230
-    :cond_b0
-    const-string v10, "mic_mute"
-
-    aget-object v11, v6, v3
-
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    const-string v11, "on|off|unknown"
-
-    if-eqz v10, :cond_c5
-
-    .line 231
-    aget-object v6, v6, v9
-
-    invoke-virtual {v6, v11}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 232
-    :cond_c5
-    const-string v10, "comm_route"
-
-    aget-object v12, v6, v3
-
-    invoke-virtual {v10, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_da
-
-    .line 233
-    aget-object v6, v6, v9
-
-    const-string v7, "earpiece|speaker|wired|bluetooth|usb|other|none|unknown"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 234
-    :cond_da
-    const-string v10, "audio_gap"
-
-    aget-object v12, v6, v3
-
-    invoke-virtual {v10, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_ef
-
-    .line 235
-    aget-object v6, v6, v9
-
-    const-string v7, "dropped|unknown"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 236
-    :cond_ef
-    const-string v10, "owner_foreground"
-
-    aget-object v12, v6, v3
-
-    invoke-virtual {v10, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-nez v10, :cond_17e
-
-    const-string v10, "call_window"
-
-    aget-object v12, v6, v3
-
-    invoke-virtual {v10, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_105
-
-    goto/16 :goto_17e
+    if-ge v1, v3, :cond_44
 
     .line 238
-    :cond_105
-    const-string v10, "camera_other"
+    aget-object v3, p0, v1
 
-    aget-object v11, v6, v3
+    invoke-static {v3, p1}, Lcom/samsung/android/settings/extended/ui/K4Report;->known(Ljava/lang/String;Z)Z
 
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
 
-    move-result v10
+    if-eqz v3, :cond_3b
 
-    if-nez v10, :cond_161
+    aget-object v3, p0, v1
 
-    const-string v10, "camera"
+    invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget-object v11, v6, v3
+    move-result-object v3
 
-    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const/16 v4, 0xa
 
-    move-result v10
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    if-eqz v10, :cond_11a
-
-    goto :goto_161
-
-    .line 241
-    :cond_11a
-    const-string v7, "user_switch"
-
-    aget-object v8, v6, v3
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_12f
-
-    .line 242
-    const-string v7, "changed"
-
-    aget-object v6, v6, v9
-
-    invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    return-object v2
-
-    .line 243
-    :cond_12f
-    sget-object v7, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_KEY:Ljava/util/regex/Pattern;
-
-    aget-object v8, v6, v3
-
-    invoke-virtual {v7, v8}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_160
-
-    aget-object v7, v6, v3
-
-    const-string v8, "off_"
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_152
-
-    aget-object v6, v6, v9
-
-    .line 244
-    const-string v7, "[0-9]{1,10}"
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_160
-
-    goto :goto_187
-
-    :cond_152
-    sget-object v7, Lcom/samsung/android/settings/extended/ui/K4Report;->EVENT_VALUE:Ljava/util/regex/Pattern;
-
-    aget-object v6, v6, v9
-
-    invoke-virtual {v7, v6}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    :cond_160
-    return-object v2
+    goto :goto_41
 
     .line 239
-    :cond_161
-    :goto_161
-    aget-object v10, v6, v9
+    :cond_3b
+    aget v3, p3, v0
 
-    const-string v11, "active|idle|observed_end|unknown"
+    add-int/lit8 v3, v3, 0x1
 
-    invoke-virtual {v10, v11}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_17d
-
-    aget-object v9, v6, v9
-
-    .line 240
-    const-string v10, "observed_end"
-
-    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_187
-
-    aget-object v6, v6, v7
-
-    invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_187
-
-    :cond_17d
-    return-object v2
+    aput v3, p3, v0
 
     .line 237
-    :cond_17e
-    :goto_17e
-    aget-object v6, v6, v9
+    :goto_41
+    add-int/lit8 v1, v1, 0x1
 
-    invoke-virtual {v6, v11}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+    goto :goto_22
 
-    move-result v6
+    .line 241
+    :cond_44
+    array-length p1, p0
 
-    if-nez v6, :cond_187
+    add-int/lit8 p1, p1, -0x1
 
-    return-object v2
+    aget-object p0, p0, p1
 
-    .line 218
-    :cond_187
-    :goto_187
-    add-int/lit8 v5, v5, 0x1
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    goto/16 :goto_34
+    move-result p0
 
-    .line 221
-    :cond_18b
-    :goto_18b
-    return-object v2
+    if-nez p0, :cond_55
 
-    .line 246
-    :cond_18c
-    const-string p0, "received"
+    aget p0, p3, v0
 
-    return-object p0
+    add-int/lit8 p0, p0, 0x1
 
-    .line 217
-    :cond_18f
-    :goto_18f
+    aput p0, p3, v0
+
+    .line 242
+    :cond_55
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_5d
+
+    const-string v2, "received"
+
+    :cond_5d
     return-object v2
 .end method
 
 .method private static validate(Ljava/lang/String;)Ljava/lang/String;
     .registers 12
 
-    .line 148
+    .line 144
     if-nez p0, :cond_5
 
     const-string p0, "missing"
 
     return-object p0
 
-    .line 149
+    .line 145
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -2528,7 +2762,7 @@
 
     return-object p0
 
-    .line 150
+    .line 146
     :cond_11
     const-string v0, "K4TRACE v1\n"
 
@@ -2550,7 +2784,7 @@
 
     goto/16 :goto_a0
 
-    .line 151
+    .line 147
     :cond_25
     const/4 v2, -0x1
 
@@ -2558,12 +2792,12 @@
 
     move-result-object p0
 
-    .line 152
+    .line 148
     array-length v0, p0
 
     add-int/lit8 v0, v0, -0x3
 
-    .line 153
+    .line 149
     const/4 v3, 0x1
 
     if-lt v0, v3, :cond_9f
@@ -2598,11 +2832,11 @@
 
     goto :goto_9f
 
-    .line 154
+    .line 150
     :cond_4e
     nop
 
-    .line 155
+    .line 151
     move v5, v2
 
     move v4, v3
@@ -2610,7 +2844,7 @@
     :goto_51
     if-gt v4, v0, :cond_94
 
-    .line 156
+    .line 152
     aget-object v6, p0, v4
 
     const-string v7, " "
@@ -2628,7 +2862,7 @@
 
     aget-object v9, v6, v8
 
-    .line 157
+    .line 153
     sget-object v10, Lcom/samsung/android/settings/extended/ui/K4Report;->FIELD:Ljava/util/regex/Pattern;
 
     invoke-virtual {v10, v9}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -2643,7 +2877,7 @@
 
     return-object v1
 
-    .line 158
+    .line 154
     :cond_6e
     if-ne v4, v3, :cond_8e
 
@@ -2655,14 +2889,14 @@
 
     if-eqz v10, :cond_8e
 
-    .line 159
+    .line 155
     const/4 v10, 0x7
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 160
+    .line 156
     if-ne v5, v2, :cond_8d
 
     const-string v5, "[0-9]{1,9}"
@@ -2675,7 +2909,7 @@
 
     goto :goto_8d
 
-    .line 161
+    .line 157
     :cond_88
     invoke-static {v9}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -2683,31 +2917,31 @@
 
     goto :goto_8e
 
-    .line 160
+    .line 156
     :cond_8d
     :goto_8d
     return-object v1
 
-    .line 156
+    .line 152
     :cond_8e
     :goto_8e
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_5d
 
-    .line 155
+    .line 151
     :cond_91
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_51
 
-    .line 165
+    .line 161
     :cond_94
     if-gez v5, :cond_97
 
     return-object v1
 
-    .line 166
+    .line 162
     :cond_97
     if-nez v5, :cond_9c
 
@@ -2721,649 +2955,922 @@
     :goto_9e
     return-object p0
 
-    .line 153
+    .line 149
     :cond_9f
     :goto_9f
     return-object v1
 
-    .line 150
+    .line 146
     :cond_a0
     :goto_a0
     return-object v1
 .end method
 
 .method private static write(Landroid/content/Context;Ljava/nio/file/Path;Ljava/lang/StringBuilder;)V
-    .registers 33
+    .registers 41
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
         }
     .end annotation
 
-    .line 250
+    .line 278
     move-object/from16 v1, p0
 
     move-object/from16 v2, p2
 
-    .line 251
+    const-string v3, "\n"
+
+    .line 279
     nop
 
-    .line 254
-    const/4 v3, 0x0
+    .line 280
+    const-string v4, ""
 
-    const/4 v4, -0x1
+    .line 283
+    const/4 v5, 0x2
 
-    :try_start_7
+    const/4 v8, -0x1
+
+    :try_start_b
     const-string v0, "snapshot"
 
     invoke-static {v1, v0}, Lcom/samsung/android/settings/extended/ui/K4Report;->request(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object v0
 
-    .line 255
-    if-eqz v0, :cond_5a
+    .line 284
+    if-eqz v0, :cond_a7
 
-    .line 256
-    const-string v5, "trace"
+    .line 285
+    const-string v9, "trace"
 
-    invoke-virtual {v0, v5}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v9}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
-    :try_end_15
-    .catch Landroid/os/RemoteException; {:try_start_7 .. :try_end_15} :catch_6d
-    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_15} :catch_6d
-    .catch Ljava/lang/LinkageError; {:try_start_7 .. :try_end_15} :catch_6d
+    move-result-object v9
+    :try_end_19
+    .catch Landroid/os/RemoteException; {:try_start_b .. :try_end_19} :catch_bd
+    .catch Ljava/lang/RuntimeException; {:try_start_b .. :try_end_19} :catch_bd
+    .catch Ljava/lang/LinkageError; {:try_start_b .. :try_end_19} :catch_bd
 
-    .line 257
-    :try_start_15
-    const-string v6, "incident"
+    .line 286
+    :try_start_19
+    const-string v10, "incident"
+
+    invoke-virtual {v0, v10}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+    :try_end_1f
+    .catch Landroid/os/RemoteException; {:try_start_19 .. :try_end_1f} :catch_a0
+    .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_1f} :catch_a0
+    .catch Ljava/lang/LinkageError; {:try_start_19 .. :try_end_1f} :catch_a0
+
+    .line 287
+    :try_start_1f
+    const-string v11, "events"
+
+    invoke-virtual {v0, v11}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+    :try_end_25
+    .catch Landroid/os/RemoteException; {:try_start_1f .. :try_end_25} :catch_99
+    .catch Ljava/lang/RuntimeException; {:try_start_1f .. :try_end_25} :catch_99
+    .catch Ljava/lang/LinkageError; {:try_start_1f .. :try_end_25} :catch_99
+
+    .line 288
+    :try_start_25
+    const-string v12, "export_wifi_fw"
+
+    const-string v13, "export_wifi_dp"
+
+    filled-new-array {v12, v13}, [Ljava/lang/String;
+
+    move-result-object v12
+    :try_end_2d
+    .catch Landroid/os/RemoteException; {:try_start_25 .. :try_end_2d} :catch_92
+    .catch Ljava/lang/RuntimeException; {:try_start_25 .. :try_end_2d} :catch_92
+    .catch Ljava/lang/LinkageError; {:try_start_25 .. :try_end_2d} :catch_92
+
+    move-object v14, v4
+
+    const/4 v13, 0x0
+
+    :goto_2f
+    if-ge v13, v5, :cond_6c
+
+    :try_start_31
+    aget-object v15, v12, v13
+
+    .line 289
+    invoke-virtual {v0, v15}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+    :try_end_37
+    .catch Landroid/os/RemoteException; {:try_start_31 .. :try_end_37} :catch_68
+    .catch Ljava/lang/RuntimeException; {:try_start_31 .. :try_end_37} :catch_68
+    .catch Ljava/lang/LinkageError; {:try_start_31 .. :try_end_37} :catch_68
+
+    .line 290
+    if-eqz v7, :cond_63
+
+    const/16 v17, 0x0
+
+    :try_start_3b
+    const-string v6, "[a-z]{1,20}"
+
+    invoke-virtual {v7, v6}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_65
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    const-string v15, "="
+
+    invoke-virtual {v6, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    goto :goto_65
+
+    :cond_63
+    const/16 v17, 0x0
+
+    .line 288
+    :cond_65
+    :goto_65
+    add-int/lit8 v13, v13, 0x1
+
+    goto :goto_2f
+
+    .line 297
+    :catch_68
+    move-exception v0
+
+    const/16 v17, 0x0
+
+    goto :goto_96
+
+    .line 292
+    :cond_6c
+    const/16 v17, 0x0
+
+    const-string v6, "rules"
 
     invoke-virtual {v0, v6}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
-    :try_end_1b
-    .catch Landroid/os/RemoteException; {:try_start_15 .. :try_end_1b} :catch_54
-    .catch Ljava/lang/RuntimeException; {:try_start_15 .. :try_end_1b} :catch_54
-    .catch Ljava/lang/LinkageError; {:try_start_15 .. :try_end_1b} :catch_54
+    :try_end_74
+    .catch Landroid/os/RemoteException; {:try_start_3b .. :try_end_74} :catch_90
+    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_74} :catch_90
+    .catch Ljava/lang/LinkageError; {:try_start_3b .. :try_end_74} :catch_90
 
-    .line 258
-    :try_start_1b
-    const-string v7, "events"
+    .line 293
+    :try_start_74
+    const-string v7, "events_lost"
 
-    invoke-virtual {v0, v7}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v7, v8}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
-    move-result-object v7
-    :try_end_21
-    .catch Landroid/os/RemoteException; {:try_start_1b .. :try_end_21} :catch_4f
-    .catch Ljava/lang/RuntimeException; {:try_start_1b .. :try_end_21} :catch_4f
-    .catch Ljava/lang/LinkageError; {:try_start_1b .. :try_end_21} :catch_4f
+    move-result v7
+    :try_end_7a
+    .catch Landroid/os/RemoteException; {:try_start_74 .. :try_end_7a} :catch_8d
+    .catch Ljava/lang/RuntimeException; {:try_start_74 .. :try_end_7a} :catch_8d
+    .catch Ljava/lang/LinkageError; {:try_start_74 .. :try_end_7a} :catch_8d
 
-    .line 259
-    :try_start_21
-    const-string v8, "rules"
+    .line 294
+    :try_start_7a
+    const-string v12, "rules_lost"
 
-    invoke-virtual {v0, v8}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v12, v8}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
-    move-result-object v8
-    :try_end_27
-    .catch Landroid/os/RemoteException; {:try_start_21 .. :try_end_27} :catch_4b
-    .catch Ljava/lang/RuntimeException; {:try_start_21 .. :try_end_27} :catch_4b
-    .catch Ljava/lang/LinkageError; {:try_start_21 .. :try_end_27} :catch_4b
+    move-result v8
+    :try_end_80
+    .catch Landroid/os/RemoteException; {:try_start_7a .. :try_end_80} :catch_86
+    .catch Ljava/lang/RuntimeException; {:try_start_7a .. :try_end_80} :catch_86
+    .catch Ljava/lang/LinkageError; {:try_start_7a .. :try_end_80} :catch_86
 
-    .line 260
-    :try_start_27
-    const-string v9, "events_lost"
+    move/from16 v37, v8
 
-    invoke-virtual {v0, v9, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
+    move v8, v7
 
-    move-result v9
-    :try_end_2d
-    .catch Landroid/os/RemoteException; {:try_start_27 .. :try_end_2d} :catch_48
-    .catch Ljava/lang/RuntimeException; {:try_start_27 .. :try_end_2d} :catch_48
-    .catch Ljava/lang/LinkageError; {:try_start_27 .. :try_end_2d} :catch_48
+    move/from16 v7, v37
 
-    .line 261
-    :try_start_2d
-    const-string v10, "rules_lost"
+    goto :goto_af
 
-    invoke-virtual {v0, v10, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-
-    move-result v4
-    :try_end_33
-    .catch Landroid/os/RemoteException; {:try_start_2d .. :try_end_33} :catch_3d
-    .catch Ljava/lang/RuntimeException; {:try_start_2d .. :try_end_33} :catch_3d
-    .catch Ljava/lang/LinkageError; {:try_start_2d .. :try_end_33} :catch_3d
-
-    move-object/from16 v29, v5
-
-    move v5, v4
-
-    move v4, v9
-
-    move-object v9, v8
-
-    move-object v8, v7
-
-    move-object v7, v6
-
-    move-object/from16 v6, v29
-
-    goto :goto_5f
-
-    .line 264
-    :catch_3d
+    .line 297
+    :catch_86
     move-exception v0
 
-    move-object/from16 v29, v5
+    move/from16 v37, v8
 
-    move v5, v4
+    move v8, v7
 
-    move v4, v9
+    move/from16 v7, v37
 
-    move-object v9, v8
+    goto :goto_c6
 
-    move-object v8, v7
-
-    move-object v7, v6
-
-    move-object/from16 v6, v29
-
-    goto :goto_73
-
-    :catch_48
+    :catch_8d
     move-exception v0
 
-    move-object v9, v8
+    move v7, v8
 
-    goto :goto_4d
+    goto :goto_c6
 
-    :catch_4b
+    :catch_90
     move-exception v0
 
-    move-object v9, v3
+    goto :goto_96
 
-    :goto_4d
-    move-object v8, v7
-
-    goto :goto_52
-
-    :catch_4f
+    :catch_92
     move-exception v0
 
-    move-object v8, v3
+    const/16 v17, 0x0
 
-    move-object v9, v8
+    move-object v14, v4
 
-    :goto_52
-    move-object v7, v6
+    :goto_96
+    move v7, v8
 
-    goto :goto_58
+    const/4 v6, 0x0
 
-    :catch_54
+    goto :goto_c6
+
+    :catch_99
     move-exception v0
 
-    move-object v7, v3
+    const/16 v17, 0x0
 
-    move-object v8, v7
+    move-object v14, v4
 
-    move-object v9, v8
+    move v7, v8
 
-    :goto_58
-    move-object v6, v5
+    const/4 v6, 0x0
 
-    goto :goto_72
+    goto :goto_c5
 
-    .line 255
-    :cond_5a
-    move-object v6, v3
+    :catch_a0
+    move-exception v0
 
-    move-object v7, v6
+    const/16 v17, 0x0
 
-    move-object v8, v7
+    move-object v14, v4
 
-    move-object v9, v8
+    move v7, v8
 
-    move v5, v4
+    const/4 v6, 0x0
 
-    .line 263
-    :goto_5f
-    :try_start_5f
-    invoke-static {v6}, Lcom/samsung/android/settings/extended/ui/K4Report;->validate(Ljava/lang/String;)Ljava/lang/String;
+    goto :goto_c4
+
+    .line 284
+    :cond_a7
+    const/16 v17, 0x0
+
+    move-object v14, v4
+
+    move v7, v8
+
+    const/4 v6, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    .line 296
+    :goto_af
+    :try_start_af
+    invoke-static {v9}, Lcom/samsung/android/settings/extended/ui/K4Report;->validate(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
-    :try_end_63
-    .catch Landroid/os/RemoteException; {:try_start_5f .. :try_end_63} :catch_6b
-    .catch Ljava/lang/RuntimeException; {:try_start_5f .. :try_end_63} :catch_6b
-    .catch Ljava/lang/LinkageError; {:try_start_5f .. :try_end_63} :catch_6b
+    :try_end_b3
+    .catch Landroid/os/RemoteException; {:try_start_af .. :try_end_b3} :catch_bb
+    .catch Ljava/lang/RuntimeException; {:try_start_af .. :try_end_b3} :catch_bb
+    .catch Ljava/lang/LinkageError; {:try_start_af .. :try_end_b3} :catch_bb
 
-    .line 266
+    .line 299
+    move-object v12, v11
+
+    move-object v11, v10
+
     move-object v10, v9
 
-    move-object v9, v8
+    move v9, v8
 
-    move-object v8, v7
-
-    move-object v7, v6
-
-    move v6, v5
-
-    move v5, v4
-
-    move-object v4, v0
-
-    goto :goto_7c
-
-    .line 264
-    :catch_6b
-    move-exception v0
-
-    goto :goto_73
-
-    :catch_6d
-    move-exception v0
-
-    move-object v6, v3
+    move v8, v7
 
     move-object v7, v6
 
-    move-object v8, v7
+    move-object v6, v0
 
-    move-object v9, v8
+    goto :goto_cf
 
-    :goto_72
-    move v5, v4
+    .line 297
+    :catch_bb
+    move-exception v0
 
-    .line 265
-    :goto_73
+    goto :goto_c6
+
+    :catch_bd
+    move-exception v0
+
+    const/16 v17, 0x0
+
+    move-object v14, v4
+
+    move v7, v8
+
+    const/4 v6, 0x0
+
+    const/4 v9, 0x0
+
+    :goto_c4
+    const/4 v10, 0x0
+
+    :goto_c5
+    const/4 v11, 0x0
+
+    .line 298
+    :goto_c6
     const-string v0, "read_failed"
 
+    move-object v12, v11
+
+    move-object v11, v10
+
     move-object v10, v9
 
-    move-object v9, v8
+    move v9, v8
 
-    move-object v8, v7
+    move v8, v7
 
     move-object v7, v6
 
-    move v6, v5
+    move-object v6, v0
 
-    move v5, v4
-
-    move-object v4, v0
-
-    .line 268
-    :goto_7c
-    :try_start_7c
+    .line 301
+    :goto_cf
+    :try_start_cf
     const-string v0, "previous"
 
     invoke-static {v1, v0}, Lcom/samsung/android/settings/extended/ui/K4Report;->request(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object v0
 
-    .line 269
-    if-eqz v0, :cond_93
+    .line 302
+    if-eqz v0, :cond_e7
 
-    .line 270
-    const-string v11, "events_previous"
+    .line 303
+    const-string v13, "events_previous"
 
-    invoke-virtual {v0, v11}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v13}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v13
 
-    .line 271
-    const-string v12, "events_previous_start"
+    .line 304
+    const-string v15, "events_previous_start"
 
-    invoke-virtual {v0, v12}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v15}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
-    :try_end_90
-    .catch Landroid/os/RemoteException; {:try_start_7c .. :try_end_90} :catch_95
-    .catch Ljava/lang/RuntimeException; {:try_start_7c .. :try_end_90} :catch_95
-    .catch Ljava/lang/LinkageError; {:try_start_7c .. :try_end_90} :catch_95
+    move-result-object v0
+    :try_end_e3
+    .catch Landroid/os/RemoteException; {:try_start_cf .. :try_end_e3} :catch_ed
+    .catch Ljava/lang/RuntimeException; {:try_start_cf .. :try_end_e3} :catch_ed
+    .catch Ljava/lang/LinkageError; {:try_start_cf .. :try_end_e3} :catch_ed
 
-    move-object v0, v3
+    move-object/from16 v16, v0
 
-    move-object v3, v11
+    move-object v4, v13
 
-    goto :goto_94
+    goto :goto_ea
 
-    .line 269
-    :cond_93
-    move-object v0, v3
+    .line 302
+    :cond_e7
+    const/4 v4, 0x0
 
-    .line 275
-    :goto_94
-    goto :goto_9d
+    const/16 v16, 0x0
 
-    .line 273
-    :catch_95
+    .line 308
+    :goto_ea
+    move-object/from16 v0, v16
+
+    goto :goto_ef
+
+    .line 306
+    :catch_ed
     move-exception v0
 
-    .line 274
-    const-string v0, ""
+    .line 307
+    const/4 v0, 0x0
 
-    move-object/from16 v29, v3
+    .line 309
+    :goto_ef
+    new-instance v13, Ljava/lang/StringBuilder;
 
-    move-object v3, v0
+    const-string v15, "K4REPORT v1\n"
 
-    move-object/from16 v0, v29
+    invoke-direct {v13, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 276
-    :goto_9d
-    new-instance v11, Ljava/lang/StringBuilder;
+    .line 310
+    const-string v15, "systemui="
 
-    const-string v12, "K4REPORT v1\n"
+    invoke-virtual {v13, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    move-result-object v15
 
-    .line 277
-    const-string v12, "systemui="
+    invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    invoke-virtual {v12, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v12
-
-    const/16 v13, 0xa
-
-    invoke-virtual {v12, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 278
-    const-string v12, "none"
-
-    if-nez v8, :cond_b9
-
-    move-object v14, v12
-
-    goto :goto_bd
-
-    :cond_b9
-    invoke-static {v8}, Lcom/samsung/android/settings/extended/ui/K4Report;->validate(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v14
-
-    .line 279
-    :goto_bd
-    const-string v15, "snapshot_received"
-
-    invoke-virtual {v15, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v16
-
-    if-eqz v16, :cond_f8
-
-    const-string v13, " rows=0 "
-
-    invoke-virtual {v7, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v13
-
-    if-eqz v13, :cond_ce
-
-    goto :goto_f8
-
-    .line 281
-    :cond_ce
-    const-string v13, " lost=0 "
-
-    invoke-virtual {v7, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v13
-
-    if-eqz v13, :cond_f2
-
-    const-string v13, " gaps=0 "
-
-    invoke-virtual {v7, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v13
-
-    if-eqz v13, :cond_f2
-
-    .line 282
-    const-string v13, " sampledOut=0 "
-
-    invoke-virtual {v7, v13}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v13
-
-    if-eqz v13, :cond_f2
-
-    invoke-virtual {v12, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v13
-
-    if-nez v13, :cond_fd
-
-    invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v13
-
-    if-nez v13, :cond_fd
-
-    .line 283
-    :cond_f2
-    const-string v13, "Some events were skipped or overwritten. The report is partial."
-
-    invoke-virtual {v2, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    goto :goto_fd
-
-    .line 280
-    :cond_f8
-    :goto_f8
-    const-string v13, "No usable status bar samples. The ZIP still contains system details."
-
-    invoke-virtual {v2, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 285
-    :cond_fd
-    :goto_fd
-    const-string v13, "incident="
-
-    invoke-virtual {v11, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
-
-    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
-
-    move/from16 v17, v5
+    move-result-object v15
 
     const/16 v5, 0xa
 
-    invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v15, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 286
-    const/4 v5, 0x1
+    .line 311
+    const-string v15, "none"
 
-    invoke-static {v1, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->local(Landroid/content/Context;Z)Ljava/lang/String;
+    if-nez v11, :cond_10b
 
-    move-result-object v13
+    move-object v5, v15
 
-    const/4 v5, 0x0
+    goto :goto_111
 
-    move/from16 v18, v6
+    :cond_10b
+    invoke-static {v11}, Lcom/samsung/android/settings/extended/ui/K4Report;->validate(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {v1, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->local(Landroid/content/Context;Z)Ljava/lang/String;
+    move-result-object v18
 
-    move-result-object v6
+    move-object/from16 v5, v18
 
-    move-object/from16 v19, v12
+    .line 312
+    :goto_111
+    move/from16 v18, v8
 
-    invoke-static {v1}, Lcom/samsung/android/settings/extended/ui/K4Report;->radio(Landroid/content/Context;)Ljava/lang/String;
+    const-string v8, "snapshot_received"
 
-    move-result-object v12
+    invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 287
-    move-object/from16 v20, v12
+    move-result v19
 
-    invoke-static {v9, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;Z)Ljava/lang/String;
+    if-eqz v19, :cond_150
 
-    move-result-object v12
+    move/from16 v19, v9
 
-    move-object/from16 v22, v9
+    const-string v9, " rows=0 "
 
-    const/4 v5, 0x1
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    invoke-static {v10, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;Z)Ljava/lang/String;
+    move-result v9
+
+    if-eqz v9, :cond_126
+
+    goto :goto_152
+
+    .line 314
+    :cond_126
+    const-string v9, " lost=0 "
+
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_14a
+
+    const-string v9, " gaps=0 "
+
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_14a
+
+    .line 315
+    const-string v9, " sampledOut=0 "
+
+    invoke-virtual {v10, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_14a
+
+    invoke-virtual {v15, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_157
+
+    invoke-virtual {v8, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_157
+
+    .line 316
+    :cond_14a
+    const-string v9, "Some events were skipped or overwritten. The report is partial."
+
+    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_157
+
+    .line 312
+    :cond_150
+    move/from16 v19, v9
+
+    .line 313
+    :goto_152
+    const-string v9, "No usable status bar samples. The ZIP still contains system details."
+
+    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 318
+    :cond_157
+    :goto_157
+    const-string v9, "incident="
+
+    invoke-virtual {v13, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v9
 
-    .line 289
-    if-nez v3, :cond_130
+    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto :goto_135
+    move-result-object v9
 
-    :cond_130
-    const/4 v5, 0x0
+    move-object/from16 v20, v15
 
-    invoke-static {v3, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;Z)Ljava/lang/String;
+    const/16 v15, 0xa
 
-    move-result-object v19
+    invoke-virtual {v9, v15}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    :goto_135
-    move-object/from16 v5, v19
+    .line 320
+    const-string v25, "rules"
 
-    .line 290
+    const-string v26, "events_previous"
+
+    const-string v21, "boot"
+
+    const-string v22, "state"
+
+    const-string v23, "radio"
+
+    const-string v24, "events"
+
+    filled-new-array/range {v21 .. v26}, [Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 321
+    move-object/from16 v21, v9
+
+    const/4 v15, 0x2
+
+    new-array v9, v15, [I
+
+    const/4 v15, 0x1
+
+    aput v15, v9, v15
+
+    const/4 v15, 0x6
+
+    aput v15, v9, v17
+
+    sget-object v15, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    invoke-static {v15, v9}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;[I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, [[I
+
+    .line 322
+    aget-object v15, v9, v17
+
+    move-object/from16 v24, v9
+
+    const/4 v9, 0x1
+
+    invoke-static {v1, v9, v15}, Lcom/samsung/android/settings/extended/ui/K4Report;->local(Landroid/content/Context;Z[I)Ljava/lang/String;
+
+    move-result-object v15
+
+    move/from16 v22, v9
+
+    aget-object v9, v24, v22
+
+    move-object/from16 v25, v11
+
+    move/from16 v11, v17
+
+    invoke-static {v1, v11, v9}, Lcom/samsung/android/settings/extended/ui/K4Report;->local(Landroid/content/Context;Z[I)Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 323
+    const/16 v16, 0x2
+
+    aget-object v11, v24, v16
+
+    invoke-static {v1, v11}, Lcom/samsung/android/settings/extended/ui/K4Report;->radio(Landroid/content/Context;[I)Ljava/lang/String;
+
+    move-result-object v11
+
+    move-object/from16 v16, v11
+
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/ui/K4Report;->anr(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v11
+
+    .line 324
+    move-object/from16 v26, v11
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    move-object/from16 v27, v9
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    move-object/from16 v28, v5
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 325
+    const/16 v29, 0x3
+
+    move-object/from16 v30, v10
+
+    aget-object v10, v24, v29
+
+    move-object/from16 v29, v6
+
+    const/4 v6, 0x0
+
+    invoke-static {v12, v6, v11, v10}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;ZLjava/lang/StringBuilder;[I)Ljava/lang/String;
+
+    move-result-object v10
+
+    const/4 v12, 0x4
+
+    aget-object v12, v24, v12
+
+    const/4 v6, 0x1
+
+    invoke-static {v7, v6, v9, v12}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;ZLjava/lang/StringBuilder;[I)Ljava/lang/String;
+
+    move-result-object v12
+
+    .line 327
+    if-nez v4, :cond_1df
+
+    move-object/from16 v6, v20
+
+    move-object/from16 v20, v7
+
+    goto :goto_1e9
+
+    :cond_1df
+    const/4 v6, 0x5
+
+    aget-object v6, v24, v6
+
+    move-object/from16 v20, v7
+
+    const/4 v7, 0x0
+
+    invoke-static {v4, v7, v5, v6}, Lcom/samsung/android/settings/extended/ui/K4Report;->timeline(Ljava/lang/String;ZLjava/lang/StringBuilder;[I)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 328
+    :goto_1e9
     nop
 
-    .line 291
-    const-wide/16 v23, -0x1
+    .line 329
+    const-wide/16 v31, -0x1
 
-    if-eqz v0, :cond_14d
+    if-eqz v0, :cond_1fc
 
-    move-object/from16 v19, v3
+    :try_start_1ee
+    const-string v7, "[0-9]{1,12}"
 
-    :try_start_13e
-    const-string v3, "[0-9]{1,12}"
+    invoke-virtual {v0, v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
-    invoke-virtual {v0, v3}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+    move-result v7
 
-    move-result v3
-
-    if-eqz v3, :cond_14f
+    if-eqz v7, :cond_1fc
 
     invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
 
-    move-result-wide v23
-    :try_end_14a
-    .catch Ljava/lang/NumberFormatException; {:try_start_13e .. :try_end_14a} :catch_14b
+    move-result-wide v31
+    :try_end_1fa
+    .catch Ljava/lang/NumberFormatException; {:try_start_1ee .. :try_end_1fa} :catch_1fb
 
-    goto :goto_14f
+    goto :goto_1fc
 
-    .line 292
-    :catch_14b
+    .line 330
+    :catch_1fb
     move-exception v0
 
-    goto :goto_14f
-
-    .line 291
-    :cond_14d
-    move-object/from16 v19, v3
-
-    .line 292
-    :cond_14f
-    :goto_14f
+    :cond_1fc
+    :goto_1fc
     nop
 
-    .line 293
+    .line 331
     const-string v0, "boot="
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v3, "unavailable"
+    const-string v7, "unavailable"
 
-    move-object/from16 v25, v3
+    move-object/from16 v33, v4
 
-    const-string v3, "received"
+    const-string v4, "received"
 
-    move-object/from16 v26, v10
+    move-object/from16 v34, v5
 
-    if-nez v13, :cond_163
+    if-nez v15, :cond_20f
 
-    move-object/from16 v10, v25
+    move-object v5, v7
 
-    goto :goto_164
+    goto :goto_210
 
-    :cond_163
-    move-object v10, v3
+    :cond_20f
+    move-object v5, v4
 
-    :goto_164
+    :goto_210
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/16 v5, 0xa
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 332
+    const-string v5, "state="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-nez v27, :cond_224
+
+    move-object v5, v7
+
+    goto :goto_225
+
+    :cond_224
+    move-object v5, v4
+
+    :goto_225
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/16 v5, 0xa
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 333
+    const-string v5, "radio="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-nez v16, :cond_239
+
+    move-object v5, v7
+
+    goto :goto_23a
+
+    :cond_239
+    move-object v5, v4
+
+    :goto_23a
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/16 v5, 0xa
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 334
+    const-string v5, "events="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
     invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const/16 v10, 0xa
+    const/16 v5, 0xa
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 294
-    const-string v10, "state="
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    if-nez v6, :cond_179
+    .line 335
+    const-string v5, "events_lost="
 
-    move-object/from16 v10, v25
-
-    goto :goto_17a
-
-    :cond_179
-    move-object v10, v3
-
-    :goto_17a
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const/16 v10, 0xa
+    if-gez v19, :cond_25e
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    move-object v5, v7
 
-    move-result-object v0
+    goto :goto_262
 
-    .line 295
-    const-string v10, "radio="
+    :cond_25e
+    invoke-static/range {v19 .. v19}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v5
 
-    move-result-object v0
-
-    if-nez v20, :cond_18f
-
-    move-object/from16 v10, v25
-
-    goto :goto_190
-
-    :cond_18f
-    move-object v10, v3
-
-    :goto_190
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :goto_262
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const/16 v10, 0xa
+    const/16 v5, 0xa
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 296
-    const-string v10, "events="
+    .line 336
+    const-string v5, "rules_lost="
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    if-gez v18, :cond_276
+
+    move-object v5, v7
+
+    goto :goto_27a
+
+    :cond_276
+    invoke-static/range {v18 .. v18}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    :goto_27a
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/16 v5, 0xa
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 337
+    const-string v5, "rules="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -3371,220 +3878,199 @@
 
     move-result-object v0
 
-    const/16 v10, 0xa
+    const/16 v5, 0xa
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object v0
-
-    .line 297
-    const-string v10, "events_lost="
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    if-gez v17, :cond_1b5
-
-    move-object/from16 v10, v25
-
-    goto :goto_1b9
-
-    :cond_1b5
-    invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
-
-    move-result-object v10
-
-    :goto_1b9
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const/16 v10, 0xa
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 298
-    const-string v10, "rules_lost="
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    if-gez v18, :cond_1ce
-
-    move-object/from16 v10, v25
-
-    goto :goto_1d2
-
-    :cond_1ce
-    invoke-static/range {v18 .. v18}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
-
-    move-result-object v10
-
-    :goto_1d2
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const/16 v10, 0xa
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    .line 299
-    const-string v10, "rules="
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const/16 v10, 0xa
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 301
-    if-eqz v19, :cond_223
+    .line 339
+    if-eqz v33, :cond_2c9
 
     const-string v0, "events_previous="
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 340
+    const-string v5, "events_previous_boot_utc_minute="
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    const-wide/16 v35, 0x0
+
+    cmp-long v5, v31, v35
+
+    if-gez v5, :cond_2b0
+
+    goto :goto_2ba
+
+    :cond_2b0
+    const-wide/16 v35, 0x3c
+
+    rem-long v35, v31, v35
+
+    sub-long v31, v31, v35
+
+    invoke-static/range {v31 .. v32}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
+
+    move-result-object v7
+
+    :goto_2ba
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 302
-    const-string v10, "events_previous_boot_utc_minute="
+    const/16 v5, 0xa
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-wide/16 v27, 0x0
-
-    cmp-long v10, v23, v27
-
-    if-gez v10, :cond_20a
-
-    move-object/from16 v10, v25
-
-    goto :goto_214
-
-    :cond_20a
-    const-wide/16 v27, 0x3c
-
-    rem-long v27, v23, v27
-
-    sub-long v23, v23, v27
-
-    invoke-static/range {v23 .. v24}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
-
-    move-result-object v10
-
-    :goto_214
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const/16 v10, 0xa
+    .line 341
+    const-string v5, "events_previous_scope=last_recorded_boot\n"
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 342
+    :cond_2c9
+    nop
+
+    .line 343
+    const/4 v0, 0x0
+
+    const/4 v5, 0x0
+
+    :goto_2cc
+    const/4 v7, 0x6
+
+    if-ge v5, v7, :cond_2f5
+
+    .line 344
+    aget-object v23, v24, v5
+
+    const/16 v17, 0x0
+
+    aget v23, v23, v17
+
+    if-nez v23, :cond_2d8
+
+    goto :goto_2f2
+
+    .line 345
+    :cond_2d8
+    aget-object v0, v21, v5
+
+    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 303
-    const-string v10, "events_previous_scope=last_recorded_boot\n"
+    const-string v7, "_dropped="
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 304
-    :cond_223
-    if-nez v17, :cond_23b
+    move-result-object v0
 
-    if-eqz v26, :cond_229
+    aget-object v7, v24, v5
 
-    if-nez v18, :cond_23b
+    aget v7, v7, v17
 
-    :cond_229
-    if-eqz v13, :cond_23b
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    if-eqz v6, :cond_23b
+    move-result-object v0
 
-    .line 305
-    invoke-virtual {v3, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const/16 v7, 0xa
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 346
+    const/4 v0, 0x1
+
+    .line 343
+    :goto_2f2
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_2cc
+
+    .line 348
+    :cond_2f5
+    if-nez v0, :cond_30f
+
+    if-nez v19, :cond_30f
+
+    if-eqz v20, :cond_2fd
+
+    if-nez v18, :cond_30f
+
+    :cond_2fd
+    if-eqz v15, :cond_30f
+
+    if-eqz v27, :cond_30f
+
+    .line 349
+    invoke-virtual {v4, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_23b
+    if-eqz v0, :cond_30f
 
     const-string v0, "invalid"
 
-    invoke-virtual {v0, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_240
+    if-eqz v0, :cond_314
 
-    .line 306
-    :cond_23b
+    .line 350
+    :cond_30f
     const-string v0, " Some diagnostic sections are incomplete. See summary.txt."
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 309
-    :cond_240
-    if-eqz v13, :cond_280
+    .line 353
+    :cond_314
+    if-eqz v15, :cond_34e
 
-    .line 310
-    const-string v0, "\n"
-
-    invoke-virtual {v13, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    .line 354
+    invoke-virtual {v15, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
 
-    array-length v10, v0
+    array-length v3, v0
 
-    move-object/from16 v17, v0
+    const/4 v5, 0x0
 
-    const/4 v0, 0x0
+    :goto_31c
+    if-ge v5, v3, :cond_34e
 
-    :goto_24c
-    if-ge v0, v10, :cond_280
+    aget-object v7, v0, v5
 
-    move/from16 v18, v0
+    .line 355
+    move-object/from16 v18, v0
 
-    aget-object v0, v17, v18
+    const-string v0, "boot_reason="
 
-    .line 311
-    move/from16 v23, v10
+    invoke-virtual {v7, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    const-string v10, "boot_reason="
+    move-result v19
 
-    invoke-virtual {v0, v10}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    if-eqz v19, :cond_349
 
-    move-result v24
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
 
-    if-eqz v24, :cond_27b
+    move-result v0
 
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    invoke-virtual {v0, v10}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    invoke-virtual {v7, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3592,123 +4078,114 @@
 
     move-result v0
 
-    if-eqz v0, :cond_27b
+    if-eqz v0, :cond_349
 
-    .line 312
+    .line 356
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
 
     move-result v0
 
-    if-lez v0, :cond_275
+    if-lez v0, :cond_343
 
     const/16 v0, 0x20
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 313
-    :cond_275
+    .line 357
+    :cond_343
     const-string v0, "After an unexpected restart, please also save a full Android bug report. It may contain private information. Review it before sharing."
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 314
-    goto :goto_280
+    .line 358
+    goto :goto_34e
 
-    .line 310
-    :cond_27b
-    add-int/lit8 v0, v18, 0x1
+    .line 354
+    :cond_349
+    add-int/lit8 v5, v5, 0x1
 
-    move/from16 v10, v23
+    move-object/from16 v0, v18
 
-    goto :goto_24c
+    goto :goto_31c
 
-    .line 318
-    :cond_280
-    :goto_280
+    .line 362
+    :cond_34e
+    :goto_34e
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 363
     sget-object v0, Lcom/samsung/android/settings/extended/ui/K4Report;->KEYS:[Ljava/lang/String;
 
     array-length v2, v0
 
-    const/4 v10, 0x0
+    const/4 v3, 0x0
 
-    :goto_284
-    if-ge v10, v2, :cond_2ad
+    :goto_355
+    if-ge v3, v2, :cond_373
 
-    move-object/from16 p2, v0
+    aget-object v5, v0, v3
 
-    aget-object v0, p2, v10
+    invoke-virtual {v13, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move/from16 v17, v2
+    move-result-object v7
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/16 v14, 0x3d
 
-    move-result-object v2
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move/from16 v18, v10
+    move-result-object v7
 
-    const/16 v10, 0x3d
+    invoke-static {v1, v5}, Lcom/samsung/android/settings/extended/ui/K4Report;->read(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    move-result-object v5
 
-    move-result-object v2
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v1, v0}, Lcom/samsung/android/settings/extended/ui/K4Report;->read(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
-    move-result-object v0
+    const/16 v7, 0xa
 
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    add-int/lit8 v3, v3, 0x1
 
-    const/16 v10, 0xa
+    goto :goto_355
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    add-int/lit8 v0, v18, 0x1
-
-    move v10, v0
-
-    move/from16 v2, v17
-
-    move-object/from16 v0, p2
-
-    goto :goto_284
-
-    .line 319
-    :cond_2ad
+    .line 364
+    :cond_373
     invoke-static {v1}, Lcom/samsung/android/settings/extended/ui/K4DeviceFacts;->summary(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 320
+    .line 365
     const-string v0, "Values describe export time. SystemUI history is bounded and may have gaps or losses.\n"
 
-    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 321
+    .line 366
     const-string v1, "Missing or empty history cannot rule out failures. This report does not determine cause.\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 322
+    .line 367
     const-string v1, "Up to eight exits per host, reason@age at export. History can predate capture. boot.txt includes crash lines from the previous boot (fixed kernel crash and reset patterns only).\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 323
+    .line 368
     const-string v1, "The private cache keeps up to four reports and prunes files older than one day on export.\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 324
+    .line 369
     new-instance v1, Ljava/util/zip/ZipOutputStream;
 
     const/4 v2, 0x1
@@ -3717,9 +4194,9 @@
 
     sget-object v2, Ljava/nio/file/StandardOpenOption;->WRITE:Ljava/nio/file/StandardOpenOption;
 
-    const/16 v21, 0x0
+    const/16 v17, 0x0
 
-    aput-object v2, v0, v21
+    aput-object v2, v0, v17
 
     move-object/from16 v2, p1
 
@@ -3729,9 +4206,101 @@
 
     invoke-direct {v1, v0}, Ljava/util/zip/ZipOutputStream;-><init>(Ljava/io/OutputStream;)V
 
-    .line 325
-    :try_start_2df
+    .line 370
+    :try_start_3a5
     const-string v0, "summary.txt"
+
+    invoke-virtual {v13}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 371
+    move-object/from16 v2, v29
+
+    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3be
+
+    const-string v0, "incomplete_no_events"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3c5
+
+    .line 372
+    :cond_3be
+    const-string v0, "systemui.txt"
+
+    move-object/from16 v2, v30
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 374
+    :cond_3c5
+    move-object/from16 v2, v28
+
+    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3d4
+
+    const-string v0, "incident.txt"
+
+    move-object/from16 v2, v25
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 375
+    :cond_3d4
+    if-eqz v15, :cond_3db
+
+    const-string v0, "boot.txt"
+
+    invoke-static {v1, v0, v15}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 376
+    :cond_3db
+    if-eqz v27, :cond_3e4
+
+    const-string v0, "state.txt"
+
+    move-object/from16 v2, v27
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 377
+    :cond_3e4
+    if-eqz v16, :cond_3ed
+
+    const-string v0, "radio.txt"
+
+    move-object/from16 v2, v16
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 378
+    :cond_3ed
+    const-string v0, "anr.txt"
+
+    move-object/from16 v2, v26
+
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 379
+    invoke-virtual {v4, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_403
+
+    const-string v0, "events.txt"
 
     invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -3739,135 +4308,66 @@
 
     invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 326
-    invoke-virtual {v15, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 380
+    :cond_403
+    invoke-virtual {v4, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2f6
-
-    const-string v0, "incomplete_no_events"
-
-    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2fb
-
-    .line 327
-    :cond_2f6
-    const-string v0, "systemui.txt"
-
-    invoke-static {v1, v0, v7}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 329
-    :cond_2fb
-    invoke-virtual {v15, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_306
-
-    const-string v0, "incident.txt"
-
-    invoke-static {v1, v0, v8}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 330
-    :cond_306
-    if-eqz v13, :cond_30d
-
-    const-string v0, "boot.txt"
-
-    invoke-static {v1, v0, v13}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 331
-    :cond_30d
-    if-eqz v6, :cond_314
-
-    const-string v0, "state.txt"
-
-    invoke-static {v1, v0, v6}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 332
-    :cond_314
-    if-eqz v20, :cond_31d
-
-    const-string v0, "radio.txt"
-
-    move-object/from16 v2, v20
-
-    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 333
-    :cond_31d
-    invoke-virtual {v3, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_32a
-
-    const-string v0, "events.txt"
-
-    move-object/from16 v8, v22
-
-    invoke-static {v1, v0, v8}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 334
-    :cond_32a
-    invoke-virtual {v3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_337
+    if-eqz v0, :cond_412
 
     const-string v0, "rules.txt"
 
-    move-object/from16 v9, v26
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v1, v0, v9}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    move-result-object v2
 
-    .line 335
-    :cond_337
-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 381
+    :cond_412
+    invoke-virtual {v4, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_344
+    if-eqz v0, :cond_421
 
     const-string v0, "events_previous.txt"
 
-    move-object/from16 v3, v19
+    invoke-virtual/range {v34 .. v34}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v1, v0, v3}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_344
-    .catchall {:try_start_2df .. :try_end_344} :catchall_348
+    move-result-object v2
 
-    .line 336
-    :cond_344
+    invoke-static {v1, v0, v2}, Lcom/samsung/android/settings/extended/ui/K4Report;->writeEntry(Ljava/util/zip/ZipOutputStream;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_421
+    .catchall {:try_start_3a5 .. :try_end_421} :catchall_425
+
+    .line 382
+    :cond_421
     invoke-virtual {v1}, Ljava/util/zip/ZipOutputStream;->close()V
 
-    .line 337
+    .line 383
     return-void
 
-    .line 324
-    :catchall_348
+    .line 369
+    :catchall_425
     move-exception v0
 
     move-object v2, v0
 
-    :try_start_34a
+    :try_start_427
     invoke-virtual {v1}, Ljava/util/zip/ZipOutputStream;->close()V
-    :try_end_34d
-    .catchall {:try_start_34a .. :try_end_34d} :catchall_34e
+    :try_end_42a
+    .catchall {:try_start_427 .. :try_end_42a} :catchall_42b
 
-    goto :goto_352
+    goto :goto_42f
 
-    :catchall_34e
+    :catchall_42b
     move-exception v0
 
     invoke-virtual {v2, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_352
+    :goto_42f
     throw v2
 .end method
 
@@ -3879,20 +4379,20 @@
         }
     .end annotation
 
-    .line 170
+    .line 166
     new-instance v0, Ljava/util/zip/ZipEntry;
 
     invoke-direct {v0, p1}, Ljava/util/zip/ZipEntry;-><init>(Ljava/lang/String;)V
 
-    .line 171
+    .line 167
     const-wide/16 v1, 0x0
 
     invoke-virtual {v0, v1, v2}, Ljava/util/zip/ZipEntry;->setTime(J)V
 
-    .line 172
+    .line 168
     invoke-virtual {p0, v0}, Ljava/util/zip/ZipOutputStream;->putNextEntry(Ljava/util/zip/ZipEntry;)V
 
-    .line 173
+    .line 169
     sget-object p1, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
@@ -3901,9 +4401,9 @@
 
     invoke-virtual {p0, p1}, Ljava/util/zip/ZipOutputStream;->write([B)V
 
-    .line 174
+    .line 170
     invoke-virtual {p0}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
 
-    .line 175
+    .line 171
     return-void
 .end method

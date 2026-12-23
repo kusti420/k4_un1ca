@@ -24,16 +24,16 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;Ljava/lang/String;)V
     .registers 4
 
-    .line 371
+    .line 395
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 372
+    .line 396
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->description:Ljava/lang/String;
 
-    .line 373
+    .line 397
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 374
+    .line 398
     return-void
 .end method
 
@@ -42,7 +42,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 7
 
-    .line 384
+    .line 408
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->getWidth()I
 
     move-result v0
@@ -57,7 +57,7 @@
 
     int-to-float v0, v0
 
-    .line 385
+    .line 409
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->getWidth()I
 
     move-result v1
@@ -92,29 +92,29 @@
 
     invoke-virtual {p1, v1, v3, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 386
+    .line 410
     return-void
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 3
 
-    .line 390
+    .line 414
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 391
+    .line 415
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->description:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 392
+    .line 416
     return-void
 .end method
 
 .method restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
     .registers 3
 
-    .line 377
+    .line 401
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -127,7 +127,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->dash:Landroid/graphics/Paint;
 
-    .line 378
+    .line 402
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->dash:Landroid/graphics/Paint;
 
     const/high16 v0, 0x43190000    # 153.0f
@@ -138,9 +138,9 @@
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 379
+    .line 403
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Slot;->invalidate()V
 
-    .line 380
+    .line 404
     return-void
 .end method

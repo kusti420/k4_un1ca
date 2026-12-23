@@ -8,11 +8,21 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.icu.text.BreakIterator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextDirectionHeuristics;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.TextView;
+
+import java.util.Collections;
+import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The small pieces of the Shoal tile editor (IchthysOS ShoalEditTileGrid.kt "region pieces", lines 1861-2092): the
@@ -98,11 +108,220 @@ final class ShoalEditParts {
             c.dotInactive = t.dotInactive;
             c.accent = t.tileActiveFill;
             c.onAccent = t.tileActiveContent;
-            c.accentText = t.tileActiveFill;
-            c.accentGraphic = t.tileActiveFill;
+            // a fill colour: as small text (the counts) it needs its readable tone on the editor's grounds
+            c.accentText = ShoalColor.readable(t.tileActiveFill, 4.6, t.notesCard,
+                    ShoalColor.over(t.container, t.notesCard));
             return c;
         }
         // == /COLORS ==
+    }
+
+    // --- tile names -------------------------------------------------------------------------------------------------
+
+    /**
+     * The one place that sizes the editor's tile names, as ShoalTileView.wordScale and ShoalGrid do for the panel: one
+     * shared size, the user's at most and never below the size at text size 1.0, at which the longest word fits. At
+     * text size 1.0 and below nothing is changed.
+     */
+    static final class Names {
+        /** The tray's columns at large text, when TRAY_COLUMNS do not leave the names clearly larger than at 1.0. */
+        static final int LARGE_COLUMNS = 4, LONG_WORD_COLUMNS = 3;
+        static final float WIDE_SP = ShoalPanelView.WIDE_LABEL_SIZE, TRAY_SP = 10.5f;
+        private static final float CLEARLY_LARGER = 1.25f;
+        /** dp between neighbouring tray names, so that two long words do not run together. */
+        private static final float TRAY_SPACE = 4f;
+
+        static float spPx(Context c, float v) {
+            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, c.getResources().getDisplayMetrics());
+        }
+
+        static boolean large(Context c, float size) {
+            return spPx(c, size) > dp(c, size) + .01f;
+        }
+
+        /**
+         * The next place where Android's line breaker breaks between words. Unlike BreakIterator it does not break
+         * after a hyphen inside a word: "One-handed" is one piece.
+         */
+        private static int next(BreakIterator words, String s) {
+            int to = words.next();
+            while (to != BreakIterator.DONE && to < s.length() && s.charAt(to - 1) == '-') to = words.next();
+            return to;
+        }
+
+        /** The widest piece of any name that a line may not be broken inside (a word; in Japanese, a character). */
+        private static float widest(TextPaint p, Iterable<? extends CharSequence> names) {
+            float widest = 0f;
+            BreakIterator words = BreakIterator.getLineInstance();
+            for (CharSequence name : names) {
+                String s = name.toString();
+                words.setText(s);
+                int from = words.first();
+                for (int to = next(words, s); to != BreakIterator.DONE; from = to, to = next(words, s)) {
+                    widest = Math.max(widest, p.measureText(s.substring(from, to).trim()));
+                }
+            }
+            return widest;
+        }
+
+        /** The largest size from {@code user} down to {@code least} at which every word fits {@code room} px. */
+        private static float fit(TextPaint p, Iterable<? extends CharSequence> names, float room, float user,
+                float least) {
+            // advances are not proportional to the size (hinting), so each size is measured, a pixel apart
+            for (float s = user; s > least; s -= 1f) {
+                p.setTextSize(s);
+                if (widest(p, names) <= room - 1f) return s;
+            }
+            return least;
+        }
+
+        /** The tray's plan: columns, the common text size (0: the drawing of text size 1.0), a name's width. */
+        static final class Tray {
+            final int columns, width;
+            final float size;
+            private final TextPaint paint;
+            private final float user, least;
+
+            private Tray(int columns, float size, int width, TextPaint paint, float user, float least) {
+                this.columns = columns;
+                this.size = size;
+                this.width = width;
+                this.paint = paint;
+                this.user = user;
+                this.least = least;
+            }
+
+            /** The size of this name: the common one, or its own smaller one, never below the size at 1.0. */
+            float sizeOf(CharSequence name) {
+                if (size == 0f) return 0f;
+                float whole = whole(paint, name, width, user, least);
+                return whole == 0f ? least : Math.min(size, whole);
+            }
+        }
+
+        /** The largest size from {@code user} down to {@code least} that shows the name whole; 0 if none does. */
+        private static float whole(TextPaint p, CharSequence name, int width, float user, float least) {
+            for (float s = user; ; s -= 1f) {
+                s = Math.max(s, least);
+                p.setTextSize(s);
+                if (widest(p, Collections.singletonList(name)) <= width - 1f && lines(name, p, width, 0f,
+                        Layout.Alignment.ALIGN_CENTER, false).build().getLineCount() <= 2) return s;
+                if (s == least) return 0f;
+            }
+        }
+
+        /**
+         * The tray {@code inner} px wide with these names. At large text three quarters of the names are whole at the
+         * common size, and only the others shrink on their own: one long word does not take the size from all. A column
+         * is given up only while that size is less than CLEARLY_LARGER times the one of text size 1.0 (or less than the
+         * user's, if that is smaller). A word too long even for the widest cell at 1.0 has no say in either.
+         */
+        static Tray tray(Context c, List<? extends CharSequence> names, int inner) {
+            if (!large(c, TRAY_SP)) return new Tray(TRAY_COLUMNS, 0f, 0, null, 0f, 0f);
+            TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            p.setTypeface(mono(NORMAL));
+            float user = spPx(c, TRAY_SP), least = dp(c, TRAY_SP);
+            p.setTextSize(least);
+            float widestCell = inner / LONG_WORD_COLUMNS - px(c, TRAY_SPACE) - 1f;
+            List<CharSequence> counted = new ArrayList<>();
+            for (CharSequence name : names) {
+                if (widest(p, Collections.singletonList(name)) <= widestCell) counted.add(name);
+            }
+            for (int columns : new int[] {TRAY_COLUMNS, LARGE_COLUMNS, LONG_WORD_COLUMNS}) {
+                int width = inner / columns - px(c, TRAY_SPACE);
+                float size = user;
+                if (!counted.isEmpty()) {
+                    float[] whole = new float[counted.size()];
+                    for (int i = 0; i < whole.length; i++) whole[i] = whole(p, counted.get(i), width, user, least);
+                    Arrays.sort(whole);
+                    // the largest size that at least three quarters of them reach
+                    size = Math.max(least, whole[whole.length / 4]);
+                }
+                if (size >= Math.min(user, CLEARLY_LARGER * least) || columns == LONG_WORD_COLUMNS) {
+                    return new Tray(columns, size, width, p, user, least);
+                }
+            }
+            throw new IllegalStateException();   // the last column count always returns
+        }
+
+        /** A tray name with each word that is wider than the line shortened, so that no rest of it wraps alone. */
+        static CharSequence shorten(CharSequence name, TextPaint p, int width) {
+            String s = name.toString();
+            BreakIterator words = BreakIterator.getLineInstance();
+            words.setText(s);
+            StringBuilder out = new StringBuilder();
+            int from = words.first();
+            for (int to = next(words, s); to != BreakIterator.DONE; from = to, to = next(words, s)) {
+                String piece = s.substring(from, to), word = piece.trim();
+                if (p.measureText(word) <= width - 1f) out.append(piece);
+                else out.append(TextUtils.ellipsize(word, p, width - 1f, TextUtils.TruncateAt.END))
+                        .append(piece.substring(piece.indexOf(word) + word.length()));
+            }
+            return out;
+        }
+
+        /**
+         * Big tiles {@code width} px wide with these names: {text size, padding, icon box}, the last two in dp. Size 0
+         * means the drawing of text size 1.0. The height limit and the narrow tile's insets are ShoalTileView's.
+         */
+        static float[] wide(Context c, List<? extends CharSequence> names, int width) {
+            float pad = ShoalPanelView.WIDE_PADDING, target = ShoalPanelView.WIDE_ICON_TARGET;
+            if (!large(c, WIDE_SP)) return new float[] {0f, pad, target};
+            if (width < dp(c, ShoalTileView.NARROW)) {
+                pad = ShoalTileView.NARROW_PAD;
+                target = ShoalTileView.NARROW_TARGET;
+            }
+            // both of the panel's lines must fit the pill (ShoalTileView.heightFit, 5 dp inset)
+            float heightFit = Math.min(1f, dp(c, ShoalPanelView.WIDE_HEIGHT - 10f)
+                    / (spPx(c, ShoalPanelView.WIDE_LABEL_LINE_HEIGHT)
+                            + spPx(c, ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT)));
+            float user = heightFit * spPx(c, WIDE_SP);
+            float room = width - 2 * px(c, pad) - px(c, target) - px(c, ShoalPanelView.WIDE_ICON_TEXT_GAP);
+            TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            p.setTypeface(text(SEMI_BOLD));
+            // a word that fits at no size is shortened, and has no say in the size of the others
+            float least = Math.min(user, dp(c, WIDE_SP));
+            p.setTextSize(least);
+            List<CharSequence> counted = new ArrayList<>();
+            for (CharSequence name : names) {
+                if (widest(p, Collections.singletonList(name)) <= room - 1f) counted.add(name);
+            }
+            return new float[] {fit(p, counted, room, user, least), pad, target};
+        }
+
+        /** Two lines, then an ellipsis at a word's end. Only a word wider than the line is broken. */
+        static StaticLayout layout(CharSequence name, TextPaint p, int width, float extra, Layout.Alignment align,
+                boolean rtl) {
+            StaticLayout full = lines(name, p, width, extra, align, rtl).build();
+            if (full.getLineCount() <= 2) return full;
+            String s = name.toString();
+            BreakIterator words = BreakIterator.getLineInstance();
+            words.setText(s);
+            words.last();
+            for (int k = words.previous(); k > 0 && k != BreakIterator.DONE; k = words.previous()) {
+                String cut = s.substring(0, k).trim() + "\u2026";
+                StaticLayout l = lines(cut, p, width, extra, align, rtl).build();
+                if (l.getLineCount() == 1 || l.getLineCount() == 2 && wordEnd(cut, l.getLineEnd(0))) return l;
+            }
+            // not even the first word fits two lines
+            return lines(name, p, width, extra, align, rtl).setMaxLines(2)
+                    .setEllipsize(TextUtils.TruncateAt.END).build();
+        }
+
+        private static boolean wordEnd(String s, int at) {
+            BreakIterator words = BreakIterator.getLineInstance();
+            words.setText(s);
+            return words.isBoundary(at);
+        }
+
+        private static StaticLayout.Builder lines(CharSequence s, TextPaint p, int width, float extra,
+                Layout.Alignment align, boolean rtl) {
+            return StaticLayout.Builder.obtain(s, 0, s.length(), p, Math.max(1, width))
+                    .setAlignment(align)
+                    .setTextDirection(rtl ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.FIRSTSTRONG_LTR)
+                    .setIncludePad(false)
+                    .setLineSpacing(extra, 1f);
+        }
     }
 
     // --- type (ShoalQsTheme.kt:265-292: display Syne, mono JetBrains Mono, text Instrument Sans) -------------------
@@ -141,6 +360,48 @@ final class ShoalEditParts {
 
     static int px(Context c, float v) {
         return Math.round(dp(c, v));
+    }
+
+    /** Sp text in the editor's top bar stops growing here, as One UI's own title bars do. */
+    static float barSp(Context c, float sp) {
+        return sp * Math.min(1.3f, c.getResources().getConfiguration().fontScale)
+                * c.getResources().getDisplayMetrics().density;
+    }
+
+    /**
+     * The top bar's title: two lines between the buttons, and smaller text (down to 10 dp) rather than a word broken or
+     * cut off.
+     */
+    static final class Title extends TextView {
+        Title(Context c, Typeface face, int color) {
+            super(c);
+            setTypeface(face);
+            setTextColor(color);
+            setIncludeFontPadding(false);
+            setMaxLines(2);
+            setEllipsize(TextUtils.TruncateAt.END);
+            setGravity(Gravity.CENTER_VERTICAL);
+            setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+            setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            int room = View.MeasureSpec.getSize(w) - getCompoundPaddingLeft() - getCompoundPaddingRight();
+            String words = getText().toString();
+            float min = px(getContext(), 10f);
+            float size = Math.max(min, barSp(getContext(), 16f));
+            TextPaint paint = new TextPaint(getPaint());
+            for (; size > min; size--) {
+                paint.setTextSize(size);
+                boolean fits = StaticLayout.Builder.obtain(words, 0, words.length(), paint, Math.max(1, room))
+                        .setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE).build().getLineCount() <= 2;
+                for (String word : words.split(" ")) fits &= paint.measureText(word) <= room;
+                if (fits) break;
+            }
+            if (size != getTextSize()) setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
+            super.onMeasure(w, h);
+        }
     }
 
     /** A one-line (or {@code lines}-line) label in the given face, size in sp, colour. */
@@ -404,6 +665,20 @@ final class ShoalEditParts {
             setBackground(bg);
             setClickable(true);
             setFocusable(true);
+        }
+
+        /**
+         * TextView centres its line box only while the box fits and pins a taller one to the top: the Arabic fallback
+         * font's box at large text is taller than the chip, so its glyphs sat low. Centre that box too.
+         */
+        @Override
+        protected void onDraw(android.graphics.Canvas canvas) {
+            android.text.Layout l = getLayout();
+            int over = l == null ? 0 : l.getHeight() - (getHeight() - getCompoundPaddingTop() - getCompoundPaddingBottom());
+            int save = canvas.save();
+            if (over > 0) canvas.translate(0, -(over / 2));
+            super.onDraw(canvas);
+            canvas.restoreToCount(save);
         }
 
         /** SETG:1941-1942: Role.Tab with its selected state. */

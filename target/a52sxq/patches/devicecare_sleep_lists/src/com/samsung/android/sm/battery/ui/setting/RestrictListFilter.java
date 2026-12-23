@@ -56,6 +56,13 @@ public final class RestrictListFilter {
     private static final String[] ROLES = {"android.app.role.DIALER", "android.app.role.SMS", "android.app.role.HOME",
             "android.app.role.ASSISTANT", "android.app.role.WALLET", "android.app.role.SYSTEM_GALLERY"};
 
+    /**
+     * Settings.Global, one key per package: the uid of an app an Add took off the doze allowlist, i.e. whose
+     * "Unrestricted" we owe back. system_server (K4DeepSleepGuard.forgetUnrestricted) drops it on every later allowlist
+     * add or remove, so a newer choice in App info, or an uninstall, always wins.
+     */
+    private static final String UNRESTRICTED = "k4_unrestricted_before_sleep:";
+
     /** Main thread only: set while the stock body runs for a list that enter() already prepared. */
     private static boolean sReplay;
     private static ExecutorService sWorker;
@@ -195,6 +202,7 @@ public final class RestrictListFilter {
                         if (allowed == null) restoreExemption(e.a);
                         continue;
                     }
+                    remember(c, e.a, e.c);
                     // Register before inserting. A failed provider reply may still have created the row.
                     pending.add(e);
                 } catch (RuntimeException t) {
@@ -259,6 +267,7 @@ public final class RestrictListFilter {
     // A false batch result can mean a partial commit or a lost reply. MARs owns
     // policy. Reconcile only the packages whose exemptions this call removed.
     public static List finish(List list, SemAppRestrictionManager m, boolean accepted, String reason) {
+        giveBack(list, m);  // asks MARs where each app is now, so a refused or unrelated update changes nothing
         // Only manual Add is synchronous here. A MARs-specific request can be queued.
         if (accepted || !(list instanceof Prepared) || !"added_from_user_manual".equals(reason)) return list;
         Prepared batch = (Prepared) list;
@@ -301,6 +310,39 @@ public final class RestrictListFilter {
             if (attempt < 2) call(idle, "addPowerSaveWhitelistApp", pkg);
         }
         Log.w(TAG, "could not confirm restored Doze exemption for " + pkg);
+    }
+
+    private static void remember(Context c, String pkg, int uid) {
+        try {
+            Settings.Global.putString(c.getContentResolver(), UNRESTRICTED + pkg, String.valueOf(uid));
+        } catch (RuntimeException t) {
+            Log.w(TAG, "remembering Unrestricted " + pkg, t);
+        }
+    }
+
+    /** A recorded app that is now in neither sleep list gets "Unrestricted" back. */
+    private static void giveBack(List list, SemAppRestrictionManager m) {
+        Context c = context(m);
+        if (c == null) return;
+        for (Object row : list) {
+            if (!(row instanceof kc.d)) continue;
+            kc.d e = (kc.d) row;
+            // this Add's own apps are settled by committed()
+            if (list instanceof Prepared && ((Prepared) list).converted.containsKey(e.a)) continue;
+            try {
+                if (!String.valueOf(e.c).equals(Settings.Global.getString(c.getContentResolver(), UNRESTRICTED + e.a))) continue;
+                if (mayBeListed(m, 0, e.a, e.c) || mayBeListed(m, 1, e.a, e.c)) continue;
+                restoreExemption(e.a);  // the add itself makes system_server drop the record
+            } catch (RuntimeException t) {
+                Log.w(TAG, "giving back Unrestricted " + e.a, t);
+            }
+        }
+    }
+
+    /** True unless MARs positively says the app is not in that list (0 none, 2 switched off). */
+    private static boolean mayBeListed(SemAppRestrictionManager m, int type, String pkg, int uid) {
+        SemAppRestrictionManager.RestrictionInfo policy = m.getRestrictionInfo(type, pkg, uid);
+        return policy == null || (policy.getState() != 0 && policy.getState() != 2);
     }
 
     /** canRestrict(1, ...) is exactly "current user and a MARs target" (MARsPolicyManager.canRestrictBySEP...). */
@@ -380,6 +422,8 @@ public final class RestrictListFilter {
     /** Mirror of MARs' manual deep sleep chain (filters 9,10,11,14,22,25,30), without widget/tile. null = no objection. */
     public static String protection(Context c, String pkg, int uid) {
         if (uid % 100000 == 1000) return "system uid";
+        // MARs' own answer first: it refuses what Samsung protects from deep sleep, tracked or not.
+        if ((new SemAppRestrictionManager(c).canRestrictWithReason(0, pkg, uid) & ~SOFT) != 0L) return "MARs protects it";
         try {
             DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
             List<ComponentName> admins = dpm == null ? null : dpm.getActiveAdmins();

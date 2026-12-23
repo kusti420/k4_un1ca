@@ -11,6 +11,9 @@ import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.database.ContentObserver;
 import android.hardware.display.DisplayManager;
+import android.media.AudioManager;
+import android.media.AudioPlaybackConfiguration;
+import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.view.Display;
@@ -22,6 +25,7 @@ import android.telecom.TelecomManager;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 
 /** Opt-in, passive. All callbacks and lifecycle operations run on main. Values
  * are relative to the first readable sample in this session. A change does
@@ -175,6 +179,67 @@ public final class K4Watch {
             } catch (RuntimeException | LinkageError unavailable) { send("display",UNKNOWN); }
         }
 
+        // Why little sleep would say nothing about a fault. This is the one owner of
+        // the standby verdict: sampled at both edges, extended by events in between.
+        private final String[] reasons = {"charging","hotspot","call","audio"};
+        private int awake;
+        private boolean blind, deaf;
+
+        void reason(int i) { if (offElapsed >= 0) awake |= 1 << i; }
+
+        int accessPoint() {
+            try {
+                return (Integer) WifiManager.class.getMethod("getWifiApState")
+                        .invoke(context.getSystemService(WifiManager.class));
+            } catch (Exception | LinkageError e) { return -1; }
+        }
+
+        // 11 is disabled; 10, 12 and 13 had the access point up.
+        void accessPoint(int raw) {
+            if (raw == 10 || raw == 12 || raw == 13) reason(1);
+            else if (raw != 11) blind = true;
+        }
+
+        void look() {
+            try {
+                int plugged = context.registerReceiver(null,
+                        new IntentFilter(Intent.ACTION_BATTERY_CHANGED)).getIntExtra("plugged",-1);
+                if (plugged > 0) reason(0);
+                else if (plugged < 0) blind = true;
+            } catch (RuntimeException | LinkageError e) { blind = true; }
+            accessPoint(accessPoint());
+            try {
+                AudioManager audio = context.getSystemService(AudioManager.class);
+                int mode = audio.getMode();
+                if (mode > 0) reason(2);
+                else if (mode < 0) blind = true;
+                if (audio.isMusicActive()) reason(3);
+            } catch (RuntimeException | LinkageError e) { blind = true; }
+        }
+
+        // Callbacks only. They arrive when audio changes and schedule nothing.
+        void listen() {
+            try {
+                AudioManager audio = context.getSystemService(AudioManager.class);
+                AudioManager.OnModeChangedListener calls = mode -> {
+                    if (current == this && mode > 0) reason(2);
+                };
+                audio.addOnModeChangedListener(context.getMainExecutor(),calls);
+                cleanup.add(() -> audio.removeOnModeChangedListener(calls));
+                AudioManager.AudioPlaybackCallback playback = new AudioManager.AudioPlaybackCallback() {
+                    @Override public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> list) {
+                        if (current == Session.this && audio.isMusicActive()) reason(3);
+                    }
+                };
+                audio.registerAudioPlaybackCallback(playback,main);
+                cleanup.add(() -> audio.unregisterAudioPlaybackCallback(playback));
+            } catch (RuntimeException | LinkageError e) {
+                // An unobserved interval can never be called bad.
+                deaf = true;
+                android.util.Log.w("K4Watch", "Audio observer unavailable");
+            }
+        }
+
         // Difference of monotonic clocks between the two callbacks. Not a wake
         // request timestamp or attribution to any particular suspend blocker.
         void interval(long nowElapsed, long nowUptime) {
@@ -182,6 +247,7 @@ public final class K4Watch {
             long uptime = nowUptime - offUptime;
             boolean valid = offElapsed >= 0 && elapsed >= 0 && elapsed <= 9999999999L
                     && uptime >= 0 && uptime <= elapsed;
+            if (valid) look();
             offElapsed = -1;
             if (!valid) {
                 send("standby",UNKNOWN);
@@ -191,7 +257,17 @@ public final class K4Watch {
             send("off_elapsed_ms",Long.toString(elapsed));
             send("off_uptime_ms",Long.toString(uptime));
             send("off_suspend_ms",Long.toString(elapsed - uptime));
-            send("standby",elapsed >= 60000 && elapsed == uptime ? "bad" : "ok");
+            // Asleep for under a tenth of at least a minute. Saved intervals split
+            // into 0-6 percent and 18 percent or more, with nothing between.
+            String verdict = "ok";
+            if (elapsed >= 60000 && (elapsed - uptime) * 10 < elapsed) {
+                String why = blind || deaf ? UNKNOWN : "none";
+                for (int i = reasons.length - 1; i >= 0; i--)
+                    if ((awake & 1 << i) != 0) why = reasons[i];
+                send("standby_why",why);
+                verdict = "none".equals(why) ? "bad" : UNKNOWN;
+            }
+            send("standby",verdict);
         }
 
         void send(String key, String value) {
@@ -313,7 +389,8 @@ public final class K4Watch {
             for (String action : new String[] {Intent.ACTION_SCREEN_ON, Intent.ACTION_SCREEN_OFF,
                     SWITCH, Intent.ACTION_CONFIGURATION_CHANGED, "android.intent.action.ACTION_PREFERRED_ACTIVITY_CHANGED",
                     "android.os.action.POWER_SAVE_WHITELIST_CHANGED",
-                    "android.telecom.action.DEFAULT_DIALER_CHANGED", HOTSPOT})
+                    "android.telecom.action.DEFAULT_DIALER_CHANGED", Intent.ACTION_POWER_CONNECTED,
+                    HOTSPOT})
                 events.addAction(action);
             try {
                 context.registerReceiver(this, events, Context.RECEIVER_NOT_EXPORTED);
@@ -344,10 +421,11 @@ public final class K4Watch {
             }
             cleanup.add(() -> context.getContentResolver().unregisterContentObserver(observer));
             attempt(this::watchCamera);
+            listen();
             if (interactive) {
                 foreground();
                 emit("camera_other", UNKNOWN);
-                emit("hotspot", UNKNOWN);
+                emit("hotspot", State.hotspot(accessPoint()));
                 emit("camera", UNKNOWN);
                 sample();
             }
@@ -365,6 +443,9 @@ public final class K4Watch {
                 if (!interactive) return;
                 offElapsed = SystemClock.elapsedRealtime();
                 offUptime = SystemClock.uptimeMillis();
+                awake = 0;
+                blind = false;
+                look();
                 main.removeCallbacks(confirmDisplay);
                 send("screen","off");
                 state.cameras.clear();
@@ -390,8 +471,16 @@ public final class K4Watch {
                 last.remove("camera");
                 emit("camera_other", UNKNOWN);
                 emit("camera", UNKNOWN);
-                emit("hotspot", UNKNOWN);
+                emit("hotspot", State.hotspot(accessPoint()));
                 sample();
+                return;
+            }
+            if (Intent.ACTION_POWER_CONNECTED.equals(action)) {
+                reason(0);
+                return;
+            }
+            if (HOTSPOT.equals(action) && !interactive) {
+                accessPoint(intent.getIntExtra("wifi_state", -1));
                 return;
             }
             if (!ready()) return;

@@ -53,17 +53,17 @@
 .method constructor <init>()V
     .registers 2
 
-    .line 67
+    .line 71
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 68
+    .line 72
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/k4/K4Watch$State;->baseline:Ljava/util/HashMap;
 
-    .line 69
+    .line 73
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -76,7 +76,7 @@
 .method static abyss(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 97
+    .line 101
     const-string v0, "off"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -89,7 +89,7 @@
 
     return-object p0
 
-    .line 98
+    .line 102
     :cond_b
     const-string v0, "entering"
 
@@ -107,7 +107,7 @@
 
     if-nez v0, :cond_27
 
-    .line 99
+    .line 103
     const-string v0, "leaving"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -118,13 +118,13 @@
 
     goto :goto_27
 
-    .line 100
+    .line 104
     :cond_24
     const-string p0, "unknown"
 
     return-object p0
 
-    .line 99
+    .line 103
     :cond_27
     :goto_27
     return-object v1
@@ -133,7 +133,7 @@
 .method static hotspot(I)Ljava/lang/String;
     .registers 2
 
-    .line 103
+    .line 107
     const/16 v0, 0xd
 
     if-ne p0, v0, :cond_7
@@ -161,7 +161,7 @@
 .method static synthetic lambda$camera$0(Ljava/lang/Integer;)Ljava/util/HashSet;
     .registers 1
 
-    .line 85
+    .line 89
     new-instance p0, Ljava/util/HashSet;
 
     invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
@@ -172,7 +172,7 @@
 .method static pinned(ILjava/lang/String;J)Ljava/lang/String;
     .registers 7
 
-    .line 106
+    .line 110
     if-eqz p1, :cond_49
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -183,7 +183,7 @@
 
     goto :goto_49
 
-    .line 107
+    .line 111
     :cond_9
     invoke-static {}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$sfgetAPK()[Ljava/lang/String;
 
@@ -191,7 +191,7 @@
 
     aget-object v0, v0, p0
 
-    .line 108
+    .line 112
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -234,10 +234,10 @@
 
     if-nez p1, :cond_3b
 
-    .line 109
+    .line 113
     return-object v0
 
-    .line 110
+    .line 114
     :cond_3b
     const/4 p1, 0x1
 
@@ -257,7 +257,7 @@
     :goto_48
     return-object v0
 
-    .line 106
+    .line 110
     :cond_49
     :goto_49
     const-string p0, "unknown"
@@ -270,7 +270,7 @@
 .method camera(ILjava/lang/String;Z)Ljava/lang/String;
     .registers 7
 
-    .line 81
+    .line 85
     const-string v0, "unknown"
 
     if-ltz p1, :cond_60
@@ -285,7 +285,7 @@
 
     goto :goto_60
 
-    .line 85
+    .line 89
     :cond_d
     const-string v1, "active"
 
@@ -311,7 +311,7 @@
 
     goto :goto_4a
 
-    .line 87
+    .line 91
     :cond_26
     iget-object p3, p0, Lcom/android/systemui/k4/K4Watch$State;->cameras:Ljava/util/HashMap;
 
@@ -325,7 +325,7 @@
 
     check-cast p3, Ljava/util/HashSet;
 
-    .line 88
+    .line 92
     if-eqz p3, :cond_55
 
     invoke-virtual {p3, p2}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
@@ -336,7 +336,7 @@
 
     goto :goto_55
 
-    .line 90
+    .line 94
     :cond_3b
     invoke-virtual {p3}, Ljava/util/HashSet;->isEmpty()Z
 
@@ -352,7 +352,7 @@
 
     invoke-virtual {p2, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 94
+    .line 98
     :cond_4a
     :goto_4a
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$State;->cameras:Ljava/util/HashMap;
@@ -368,7 +368,7 @@
     :cond_54
     return-object v1
 
-    .line 89
+    .line 93
     :cond_55
     :goto_55
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$State;->cameras:Ljava/util/HashMap;
@@ -387,21 +387,21 @@
     :goto_5f
     return-object v0
 
-    .line 82
+    .line 86
     :cond_60
     :goto_60
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$State;->cameras:Ljava/util/HashMap;
 
     invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
 
-    .line 83
+    .line 87
     return-object v0
 .end method
 
 .method count()V
     .registers 3
 
-    .line 72
+    .line 76
     iget v0, p0, Lcom/android/systemui/k4/K4Watch$State;->off:I
 
     const v1, 0x7fffffff
@@ -414,7 +414,7 @@
 
     iput v0, p0, Lcom/android/systemui/k4/K4Watch$State;->off:I
 
-    .line 73
+    .line 77
     :cond_d
     return-void
 .end method
@@ -422,7 +422,7 @@
 .method relative(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 75
+    .line 79
     if-eqz p2, :cond_20
 
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
@@ -433,7 +433,7 @@
 
     goto :goto_20
 
-    .line 76
+    .line 80
     :cond_9
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$State;->baseline:Ljava/util/HashMap;
 
@@ -443,7 +443,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 77
+    .line 81
     if-eqz p1, :cond_1d
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -466,7 +466,7 @@
     :goto_1f
     return-object p1
 
-    .line 75
+    .line 79
     :cond_20
     :goto_20
     const-string p1, "unknown"

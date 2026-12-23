@@ -3,6 +3,7 @@ package com.android.systemui.k4;
 import android.content.Context;
 import android.telephony.NetworkRegistrationInfo;
 import android.telephony.ServiceState;
+import android.telephony.SignalStrength;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyCallback;
 import android.telephony.TelephonyManager;
@@ -145,13 +146,17 @@ final class K4Sims {
 
     static String reject(ServiceState state) {
         int found = 0;
+        boolean denied = false;
         for (int domain : new int[]{NetworkRegistrationInfo.DOMAIN_CS,NetworkRegistrationInfo.DOMAIN_PS}) {
             NetworkRegistrationInfo info = cellular(state,domain);
             Object cause = info == null ? null : system(info,"getRejectCause");
             if (!(cause instanceof Integer)) return UNKNOWN;
             if (found == 0) found = (Integer) cause;
+            // 3 is REGISTRATION_STATE_DENIED; some refusals carry no cause number.
+            Object registration = system(info,"getRegistrationState");
+            denied |= registration instanceof Integer && (Integer) registration == 3;
         }
-        return found == 0 ? "none" : found > 0 && found <= 999 ? "cause_"+found : UNKNOWN;
+        return found == 0 ? denied ? "denied" : "none" : found > 0 && found <= 999 ? "cause_"+found : UNKNOWN;
     }
 
     static String radio(TelephonyManager manager) {
@@ -166,7 +171,8 @@ final class K4Sims {
     }
 
     private final class Slot extends TelephonyCallback
-            implements TelephonyCallback.ServiceStateListener, TelephonyCallback.DataConnectionStateListener {
+            implements TelephonyCallback.ServiceStateListener, TelephonyCallback.DataConnectionStateListener,
+            TelephonyCallback.SignalStrengthsListener {
         final TelephonyManager manager;
         final int index, sub;
 
@@ -177,6 +183,13 @@ final class K4Sims {
         }
 
         void remove() { unregister(manager,this); }
+
+        // The level only, never dBm or a cell. The modem stops these reports while the
+        // screen is off and not charging, so the last one carries its age.
+        @Override public void onSignalStrengthsChanged(SignalStrength strength) {
+            if (slots[index] != this || strength == null) return;
+            out.change("sig"+index,Integer.toString(strength.getLevel()));
+        }
 
         @Override public void onServiceStateChanged(ServiceState state) {
             // Queued callbacks survive unregister, also when the same SIM returns.

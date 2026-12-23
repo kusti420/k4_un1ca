@@ -1,0 +1,35 @@
+; a52sxq_gc_dexopt (target/a52sxq/patches/perf_tuning): a /system process, so a platform domain. It reads the preopted
+; odex headers, calls PackageManager/ART through cmd and owns one property.
+(type a52sxq_gc_dexopt)
+(roletype r a52sxq_gc_dexopt)
+(type a52sxq_gc_dexopt_prop)
+(roletype object_r a52sxq_gc_dexopt_prop)
+(allow init a52sxq_gc_dexopt (process (transition rlimitinh siginh)))
+(dontaudit init a52sxq_gc_dexopt (process (noatsecure)))
+(allow a52sxq_gc_dexopt shell_exec (file (read getattr map execute open entrypoint)))
+(allow a52sxq_gc_dexopt toolbox_exec (file (read getattr map execute open execute_no_trans)))
+; /system/bin/cmd, and the script and the preopted odex
+(allow a52sxq_gc_dexopt system_file (file (read getattr map execute open execute_no_trans)))
+(allow a52sxq_gc_dexopt system_file (dir (getattr search read open)))
+; which boot classpath APEXes are updated ones
+(allow a52sxq_gc_dexopt apex_info_file (file (read getattr open)))
+; pipes of $(...), which system_server writes the command output into
+(allow a52sxq_gc_dexopt self (fifo_file (read write getattr ioctl)))
+(allow a52sxq_gc_dexopt kmsg_device (chr_file (getattr write open)))
+; binder call to the package service
+(allow a52sxq_gc_dexopt binder_device (chr_file (ioctl read write open getattr map)))
+(allow a52sxq_gc_dexopt servicemanager (binder (call transfer)))
+(allow servicemanager a52sxq_gc_dexopt (binder (call transfer)))
+(allow servicemanager a52sxq_gc_dexopt (dir (search)))
+(allow servicemanager a52sxq_gc_dexopt (file (read open)))
+(allow servicemanager a52sxq_gc_dexopt (process (getattr)))
+(allow a52sxq_gc_dexopt package_service (service_manager (find)))
+(allow a52sxq_gc_dexopt system_server (binder (call transfer)))
+(allow system_server a52sxq_gc_dexopt (binder (call transfer)))
+(allow system_server a52sxq_gc_dexopt (fd (use)))
+(allow system_server a52sxq_gc_dexopt (fifo_file (write getattr)))
+; its own state property
+(allow a52sxq_gc_dexopt a52sxq_gc_dexopt_prop (file (read getattr map open)))
+(allow a52sxq_gc_dexopt a52sxq_gc_dexopt_prop (property_service (set)))
+(allow a52sxq_gc_dexopt property_socket (sock_file (write)))
+(allow a52sxq_gc_dexopt init (unix_stream_socket (connectto)))

@@ -36,16 +36,16 @@
         }
     .end annotation
 
-    .line 1007
+    .line 1135
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
-    .line 1008
+    .line 1136
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1009
+    .line 1137
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->id:I
 
-    .line 1010
+    .line 1138
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;->-$$Nest$fgetlabels(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;)[Ljava/lang/String;
 
     move-result-object p1
@@ -54,15 +54,15 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 1011
+    .line 1139
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->setClickable(Z)V
 
-    .line 1012
+    .line 1140
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->setFocusable(Z)V
 
-    .line 1013
+    .line 1141
     return-void
 .end method
 
@@ -71,7 +71,7 @@
 .method synthetic lambda$performClick$0$com-android-systemui-samsung-quicksetting-shoal-ShoalHeader$RingerPill$Segment()V
     .registers 3
 
-    .line 1018
+    .line 1146
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->id:I
@@ -84,15 +84,15 @@
 .method public onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
     .registers 4
 
-    .line 1025
+    .line 1153
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
 
-    .line 1026
+    .line 1154
     const-string v0, "android.widget.RadioButton"
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityEvent;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 1027
+    .line 1155
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->id:I
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
@@ -113,37 +113,37 @@
     :goto_15
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityEvent;->setChecked(Z)V
 
-    .line 1028
+    .line 1156
     return-void
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 10
 
-    .line 1032
+    .line 1160
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 1033
+    .line 1161
     const-string v0, "android.widget.RadioButton"
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 1034
+    .line 1162
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCheckable(Z)V
 
-    .line 1036
+    .line 1164
     sget-object v1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SELECT:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->removeAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)Z
 
-    .line 1037
+    .line 1165
     sget-object v1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_CLEAR_SELECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->removeAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)Z
 
-    .line 1038
+    .line 1166
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->id:I
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill;
@@ -162,13 +162,13 @@
     :goto_22
     move v7, v0
 
-    .line 1039
+    .line 1167
     invoke-virtual {p1, v7}, Landroid/view/accessibility/AccessibilityNodeInfo;->setChecked(Z)V
 
-    .line 1040
+    .line 1168
     invoke-virtual {p1, v7}, Landroid/view/accessibility/AccessibilityNodeInfo;->setSelected(Z)V
 
-    .line 1041
+    .line 1169
     new-instance v1, Landroid/view/accessibility/AccessibilityNodeInfo$CollectionItemInfo;
 
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->id:I
@@ -185,14 +185,14 @@
 
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCollectionItemInfo(Landroid/view/accessibility/AccessibilityNodeInfo$CollectionItemInfo;)V
 
-    .line 1043
+    .line 1171
     return-void
 .end method
 
 .method public performClick()Z
     .registers 3
 
-    .line 1017
+    .line 1145
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment;->isEnabled()Z
 
     move-result v0
@@ -203,7 +203,7 @@
 
     return v0
 
-    .line 1018
+    .line 1146
     :cond_8
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$RingerPill$Segment$$ExternalSyntheticLambda0;
 
@@ -213,10 +213,10 @@
 
     invoke-static {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->-$$Nest$smguarded(Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 1019
+    .line 1147
     invoke-super {p0}, Landroid/view/View;->performClick()Z
 
-    .line 1020
+    .line 1148
     const/4 v0, 0x1
 
     return v0

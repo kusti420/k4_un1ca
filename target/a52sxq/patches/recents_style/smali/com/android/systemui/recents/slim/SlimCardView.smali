@@ -7,6 +7,7 @@
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
         Lcom/android/systemui/recents/slim/SlimCardView$Host;,
+        Lcom/android/systemui/recents/slim/SlimCardView$ButtonRole;,
         Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
     }
 .end annotation
@@ -85,6 +86,26 @@
     .registers 2
 
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->dp(F)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic -$$Nest$mpreviewAction(Lcom/android/systemui/recents/slim/SlimCardView;)Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+    .registers 1
+
+    invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->previewAction()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$mpreviewButton(Lcom/android/systemui/recents/slim/SlimCardView;Landroid/view/View;)Z
+    .registers 2
+
+    invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->previewButton(Landroid/view/View;)Z
 
     move-result p0
 
@@ -552,6 +573,17 @@
     .line 153
     iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
+    new-instance v8, Lcom/android/systemui/recents/slim/SlimCardView$ButtonRole;
+
+    const/4 v9, 0x0
+
+    invoke-direct {v8, v0, v9}, Lcom/android/systemui/recents/slim/SlimCardView$ButtonRole;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;Lcom/android/systemui/recents/slim/SlimCardView-IA;)V
+
+    invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
+
+    .line 154
+    iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
+
     const/high16 v8, 0x40a00000    # 5.0f
 
     invoke-direct {v0, v8}, Lcom/android/systemui/recents/slim/SlimCardView;->dp(F)I
@@ -572,14 +604,14 @@
 
     invoke-virtual {v6, v9, v10, v11, v8}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 154
+    .line 155
     iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     sget-object v8, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 155
+    .line 156
     iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mHeader:Landroid/widget/LinearLayout;
 
     iget-object v8, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
@@ -600,7 +632,7 @@
 
     invoke-virtual {v6, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 156
+    .line 157
     iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     new-instance v8, Lcom/android/systemui/recents/slim/SlimCardView$2;
@@ -609,36 +641,36 @@
 
     invoke-virtual {v6, v8}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 167
+    .line 168
     new-instance v6, Landroid/widget/LinearLayout;
 
     invoke-direct {v6, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
-    .line 168
+    .line 169
     iget-object v6, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 169
+    .line 170
     iget-object v5, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     const/16 v6, 0x11
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 170
+    .line 171
     iget-object v5, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 171
+    .line 172
     iget-object v5, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v12}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 172
+    .line 173
     iget-object v5, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
@@ -649,21 +681,21 @@
 
     invoke-virtual {v3, v5, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 175
+    .line 176
     new-instance v3, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     invoke-direct {v3, v1}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;-><init>(Landroid/content/Context;)V
 
     iput-object v3, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
-    .line 176
+    .line 177
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
 
     invoke-direct {v1, v11, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 177
+    .line 178
     const/high16 v3, 0x40800000    # 4.0f
 
     invoke-direct {v0, v3}, Lcom/android/systemui/recents/slim/SlimCardView;->dp(F)I
@@ -684,12 +716,12 @@
 
     invoke-virtual {v1, v5, v6, v7, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 178
+    .line 179
     iget-object v3, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     invoke-virtual {v0, v3, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 180
+    .line 181
     iget v1, v2, Lcom/android/systemui/recents/slim/SlimTasks$Item;->state:I
 
     invoke-static {v1, v4}, Lcom/android/systemui/recents/slim/SlimLogic;->isExpanded(II)Z
@@ -698,36 +730,36 @@
 
     iput-boolean v1, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
-    .line 181
+    .line 182
     invoke-direct {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->updateButton()V
 
-    .line 182
+    .line 183
     iget-object v1, v0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     invoke-virtual {v1, v12}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->setVisibility(I)V
 
-    .line 184
+    .line 185
     new-instance v1, Lcom/android/systemui/recents/slim/SlimCardView$3;
 
     invoke-direct {v1, v0}, Lcom/android/systemui/recents/slim/SlimCardView$3;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 194
+    .line 195
     new-instance v1, Lcom/android/systemui/recents/slim/SlimCardView$4;
 
     invoke-direct {v1, v0}, Lcom/android/systemui/recents/slim/SlimCardView$4;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
-    .line 205
+    .line 206
     return-void
 .end method
 
 .method private addOption(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
     .registers 4
 
-    .line 381
+    .line 422
     invoke-direct {p0, p1, p2}, Lcom/android/systemui/recents/slim/SlimCardView;->option(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageView;
 
     move-result-object p1
@@ -738,14 +770,14 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 396
+    .line 437
     return-void
 .end method
 
 .method private addSplitOption()V
     .registers 3
 
-    .line 403
+    .line 444
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -762,46 +794,46 @@
 
     move-result-object v0
 
-    .line 405
+    .line 446
     new-instance v1, Lcom/android/systemui/recents/slim/SlimCardView$9;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/recents/slim/SlimCardView$9;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 416
+    .line 457
     new-instance v1, Lcom/android/systemui/recents/slim/SlimCardView$10;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/recents/slim/SlimCardView$10;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 459
+    .line 500
     return-void
 .end method
 
 .method private beginDrag()V
     .registers 3
 
-    .line 473
+    .line 514
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
-    .line 474
+    .line 515
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->cancelLongPress()V
 
-    .line 475
+    .line 516
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mIcon:Landroid/widget/ImageView;
 
     invoke-virtual {v1}, Landroid/widget/ImageView;->cancelLongPress()V
 
-    .line 476
+    .line 517
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->setPressed(Z)V
 
-    .line 477
+    .line 518
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
@@ -814,7 +846,7 @@
 
     invoke-interface {v1, v0}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 478
+    .line 519
     :cond_1c
     return-void
 .end method
@@ -822,14 +854,14 @@
 .method private bindHeader()V
     .registers 5
 
-    .line 208
+    .line 209
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->label:Ljava/lang/CharSequence;
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 209
+    .line 210
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mIcon:Landroid/widget/ImageView;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
@@ -838,7 +870,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 210
+    .line 211
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mIcon:Landroid/widget/ImageView;
 
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
@@ -867,7 +899,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 211
+    .line 212
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mName:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
@@ -876,28 +908,31 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 212
+    .line 213
+    invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->speakFavorite()V
+
+    .line 214
     return-void
 .end method
 
 .method private buttonClicked()V
     .registers 5
 
-    .line 262
+    .line 301
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
 
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_b
 
-    .line 263
+    .line 302
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     invoke-interface {v0, p0}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->pin(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     goto :goto_69
 
-    .line 264
+    .line 303
     :cond_b
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
 
@@ -905,12 +940,12 @@
 
     if-ne v0, v1, :cond_14
 
-    .line 265
+    .line 304
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->showOptions()V
 
     goto :goto_69
 
-    .line 266
+    .line 305
     :cond_14
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
 
@@ -918,34 +953,34 @@
 
     if-ne v0, v1, :cond_69
 
-    .line 269
+    .line 308
     new-instance v0, Landroid/transition/Fade;
 
     invoke-direct {v0}, Landroid/transition/Fade;-><init>()V
 
-    .line 270
+    .line 309
     const-wide/16 v2, 0x96
 
     invoke-virtual {v0, v2, v3}, Landroid/transition/Fade;->setDuration(J)Landroid/transition/Transition;
 
-    .line 271
+    .line 310
     invoke-static {p0, v0}, Landroid/transition/TransitionManager;->beginDelayedTransition(Landroid/view/ViewGroup;Landroid/transition/Transition;)V
 
-    .line 272
+    .line 311
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
     xor-int/2addr v0, v1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
-    .line 273
+    .line 312
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
     invoke-interface {v0, p0, v1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->expandChanged(Lcom/android/systemui/recents/slim/SlimCardView;Z)V
 
-    .line 274
+    .line 313
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
     if-eqz v0, :cond_41
@@ -960,7 +995,7 @@
 
     invoke-interface {v0, p0}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->wantsThumbnail(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
-    .line 275
+    .line 314
     :cond_41
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
@@ -986,7 +1021,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 276
+    .line 315
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
@@ -1009,7 +1044,7 @@
     :goto_66
     invoke-virtual {v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->setVisibility(I)V
 
-    .line 278
+    .line 317
     :cond_69
     :goto_69
     return-void
@@ -1018,7 +1053,7 @@
 .method private dp(F)I
     .registers 3
 
-    .line 228
+    .line 235
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1041,7 +1076,7 @@
 .method private headerVisible(Z)V
     .registers 6
 
-    .line 365
+    .line 405
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mIcon:Landroid/widget/ImageView;
 
     const/4 v1, 0x0
@@ -1060,7 +1095,7 @@
     :goto_a
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 366
+    .line 406
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mName:Landroid/widget/TextView;
 
     if-eqz p1, :cond_13
@@ -1075,7 +1110,7 @@
     :goto_14
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 367
+    .line 407
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mStar:Landroid/widget/ImageView;
 
     if-eqz p1, :cond_23
@@ -1096,7 +1131,7 @@
     :goto_24
     invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 368
+    .line 408
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     if-eqz p1, :cond_30
@@ -1113,14 +1148,14 @@
     :goto_31
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 369
+    .line 409
     return-void
 .end method
 
 .method private option(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/ImageView;
     .registers 7
 
-    .line 372
+    .line 412
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
@@ -1129,7 +1164,7 @@
 
     invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 373
+    .line 413
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -1142,15 +1177,24 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 374
+    .line 414
     sget-object p1, Landroid/widget/ImageView$ScaleType;->CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 375
+    .line 415
     invoke-virtual {v0, p2}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 376
+    .line 416
+    new-instance p1, Lcom/android/systemui/recents/slim/SlimCardView$ButtonRole;
+
+    const/4 p2, 0x0
+
+    invoke-direct {p1, p0, p2}, Lcom/android/systemui/recents/slim/SlimCardView$ButtonRole;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;Lcom/android/systemui/recents/slim/SlimCardView-IA;)V
+
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
+
+    .line 417
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
@@ -1165,29 +1209,73 @@
 
     invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 377
+    .line 418
     return-object v0
+.end method
+
+.method private previewAction()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+    .registers 2
+
+    .line 296
+    iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
+
+    if-eqz v0, :cond_7
+
+    sget-object v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_COLLAPSE:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+
+    goto :goto_9
+
+    .line 297
+    :cond_7
+    sget-object v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_EXPAND:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+
+    .line 296
+    :goto_9
+    return-object v0
+.end method
+
+.method private previewButton(Landroid/view/View;)Z
+    .registers 3
+
+    .line 292
+    iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
+
+    if-ne p1, v0, :cond_a
+
+    iget p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_a
+
+    goto :goto_b
+
+    :cond_a
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
 .end method
 
 .method private releaseTracker()V
     .registers 2
 
-    .line 574
+    .line 615
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     if-eqz v0, :cond_c
 
-    .line 575
+    .line 616
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     invoke-virtual {v0}, Landroid/view/VelocityTracker;->recycle()V
 
-    .line 576
+    .line 617
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
-    .line 578
+    .line 619
     :cond_c
     return-void
 .end method
@@ -1195,17 +1283,17 @@
 .method private showOptions()V
     .registers 5
 
-    .line 308
+    .line 348
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     invoke-interface {v0, p0}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->optionsShown(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
-    .line 309
+    .line 349
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 310
+    .line 350
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1224,7 +1312,7 @@
 
     invoke-direct {p0, v2, v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->addOption(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 316
+    .line 356
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-boolean v0, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->dockable:Z
@@ -1233,7 +1321,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->addSplitOption()V
 
-    .line 317
+    .line 357
     :cond_27
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
@@ -1253,7 +1341,7 @@
 
     invoke-direct {p0, v2, v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->addOption(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 323
+    .line 363
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1270,14 +1358,14 @@
 
     invoke-direct {p0, v2, v0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->addOption(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
 
-    .line 324
+    .line 364
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 325
+    .line 365
     new-instance v0, Landroid/view/animation/AlphaAnimation;
 
     const/4 v2, 0x0
@@ -1286,34 +1374,68 @@
 
     invoke-direct {v0, v2, v3}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
 
-    .line 326
+    .line 366
     new-instance v2, Landroid/view/animation/DecelerateInterpolator;
 
     invoke-direct {v2}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
 
     invoke-virtual {v0, v2}, Landroid/view/animation/AlphaAnimation;->setInterpolator(Landroid/view/animation/Interpolator;)V
 
-    .line 327
+    .line 367
     const-wide/16 v2, 0x15e
 
     invoke-virtual {v0, v2, v3}, Landroid/view/animation/AlphaAnimation;->setDuration(J)V
 
-    .line 328
+    .line 368
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 329
+    .line 369
     invoke-direct {p0, v1}, Lcom/android/systemui/recents/slim/SlimCardView;->headerVisible(Z)V
 
-    .line 330
+    .line 370
+    return-void
+.end method
+
+.method private speakFavorite()V
+    .registers 4
+
+    .line 218
+    iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mIcon:Landroid/widget/ImageView;
+
+    iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
+
+    iget-boolean v1, v1, Lcom/android/systemui/recents/slim/SlimTasks$Item;->favorite:Z
+
+    if-eqz v1, :cond_13
+
+    invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    const-string v2, "Favorite"
+
+    invoke-static {v1, v2}, Lcom/android/systemui/recents/slim/SlimText;->get(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_14
+
+    :cond_13
+    const/4 v1, 0x0
+
+    :goto_14
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setStateDescription(Ljava/lang/CharSequence;)V
+
+    .line 219
     return-void
 .end method
 
 .method private startsDragRaw(Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 506
+    .line 547
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v0
@@ -1330,7 +1452,7 @@
 
     sub-float/2addr p1, v1
 
-    .line 507
+    .line 548
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -1369,7 +1491,7 @@
 .method private track(Landroid/view/MotionEvent;)V
     .registers 4
 
-    .line 464
+    .line 505
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     if-nez v0, :cond_a
@@ -1380,13 +1502,13 @@
 
     iput-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
-    .line 466
+    .line 507
     :cond_a
     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
     move-result-object v0
 
-    .line 467
+    .line 508
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v1
@@ -1397,22 +1519,22 @@
 
     invoke-virtual {v0, v1, p1}, Landroid/view/MotionEvent;->setLocation(FF)V
 
-    .line 468
+    .line 509
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     invoke-virtual {p1, v0}, Landroid/view/VelocityTracker;->addMovement(Landroid/view/MotionEvent;)V
 
-    .line 469
+    .line 510
     invoke-virtual {v0}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 470
+    .line 511
     return-void
 .end method
 
 .method private updateButton()V
     .registers 5
 
-    .line 235
+    .line 242
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iget-boolean v0, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->top:Z
@@ -1431,13 +1553,13 @@
 
     iput v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
 
-    .line 236
+    .line 243
     nop
 
-    .line 237
+    .line 244
     nop
 
-    .line 238
+    .line 245
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
 
     packed-switch v0, :pswitch_data_94
@@ -1448,7 +1570,7 @@
 
     goto :goto_61
 
-    .line 244
+    .line 251
     :pswitch_1c
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
@@ -1462,7 +1584,7 @@
 
     move-result-object v0
 
-    .line 245
+    .line 252
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -1473,10 +1595,10 @@
 
     move-result-object v1
 
-    .line 246
+    .line 253
     goto :goto_61
 
-    .line 240
+    .line 247
     :pswitch_33
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
@@ -1490,7 +1612,7 @@
 
     move-result-object v0
 
-    .line 241
+    .line 248
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -1501,10 +1623,10 @@
 
     move-result-object v1
 
-    .line 242
+    .line 249
     goto :goto_61
 
-    .line 248
+    .line 255
     :pswitch_4a
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
@@ -1518,7 +1640,7 @@
 
     move-result-object v0
 
-    .line 249
+    .line 256
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -1529,21 +1651,21 @@
 
     move-result-object v1
 
-    .line 250
+    .line 257
     nop
 
-    .line 254
+    .line 261
     :goto_61
     iget-object v2, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     invoke-virtual {v2, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 255
+    .line 262
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 256
+    .line 263
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
@@ -1566,7 +1688,7 @@
     :goto_7a
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setRotation(F)V
 
-    .line 257
+    .line 264
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButton:Landroid/widget/ImageView;
 
     iget v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mButtonKind:I
@@ -1581,7 +1703,7 @@
 
     if-eqz v1, :cond_8d
 
-    .line 258
+    .line 265
     const/4 v1, 0x0
 
     goto :goto_8f
@@ -1589,11 +1711,11 @@
     :cond_8d
     const/16 v1, 0x8
 
-    .line 257
+    .line 264
     :goto_8f
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 259
+    .line 266
     return-void
 
     nop
@@ -1611,7 +1733,7 @@
 .method hasThumbnail()Z
     .registers 2
 
-    .line 285
+    .line 324
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mBitmap:Landroid/graphics/Bitmap;
@@ -1632,7 +1754,7 @@
 .method hideOptions(Z)V
     .registers 4
 
-    .line 338
+    .line 378
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
@@ -1643,31 +1765,31 @@
 
     return-void
 
-    .line 339
+    .line 379
     :cond_9
     const/4 v0, 0x1
 
     invoke-direct {p0, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->headerVisible(Z)V
 
-    .line 340
+    .line 380
     if-eqz p1, :cond_1c
 
-    .line 341
+    .line 381
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->clearAnimation()V
 
-    .line 342
+    .line 382
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     const/16 v0, 0x8
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 343
+    .line 383
     return-void
 
-    .line 345
+    .line 385
     :cond_1c
     new-instance p1, Landroid/view/animation/AlphaAnimation;
 
@@ -1677,38 +1799,38 @@
 
     invoke-direct {p1, v0, v1}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
 
-    .line 346
+    .line 386
     new-instance v0, Landroid/view/animation/AccelerateInterpolator;
 
     invoke-direct {v0}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
 
     invoke-virtual {p1, v0}, Landroid/view/animation/AlphaAnimation;->setInterpolator(Landroid/view/animation/Interpolator;)V
 
-    .line 347
+    .line 387
     const-wide/16 v0, 0x12c
 
     invoke-virtual {p1, v0, v1}, Landroid/view/animation/AlphaAnimation;->setDuration(J)V
 
-    .line 348
+    .line 388
     new-instance v0, Lcom/android/systemui/recents/slim/SlimCardView$7;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/recents/slim/SlimCardView$7;-><init>(Lcom/android/systemui/recents/slim/SlimCardView;)V
 
     invoke-virtual {p1, v0}, Landroid/view/animation/AlphaAnimation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 360
+    .line 400
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 361
+    .line 401
     return-void
 .end method
 
 .method isExpanded()Z
     .registers 2
 
-    .line 281
+    .line 320
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mExpanded:Z
 
     return v0
@@ -1717,20 +1839,20 @@
 .method leave(F)V
     .registers 4
 
-    .line 582
+    .line 623
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mLeaving:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 583
+    .line 624
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mLeaving:Z
 
-    .line 584
+    .line 625
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -1759,45 +1881,45 @@
 
     move-result-object p1
 
-    .line 593
+    .line 634
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 594
+    .line 635
     return-void
 .end method
 
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 3
 
-    .line 554
+    .line 595
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 555
+    .line 596
     iget-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mLeaving:Z
 
     if-eqz v0, :cond_8
 
     return-void
 
-    .line 556
+    .line 597
     :cond_8
     sget-object v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_DISMISS:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
 
-    .line 557
+    .line 598
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setDismissable(Z)V
 
-    .line 558
+    .line 599
     return-void
 .end method
 
 .method public onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 4
 
-    .line 483
+    .line 524
     const/4 v0, 0x0
 
     :try_start_1
@@ -1809,7 +1931,7 @@
 
     return p1
 
-    .line 484
+    .line 525
     :cond_7
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -1820,11 +1942,11 @@
     :pswitch_e
     goto :goto_32
 
-    .line 492
+    .line 533
     :pswitch_f
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->track(Landroid/view/MotionEvent;)V
 
-    .line 493
+    .line 534
     iget-boolean v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
     if-nez v1, :cond_32
@@ -1839,7 +1961,7 @@
 
     goto :goto_32
 
-    .line 486
+    .line 527
     :pswitch_20
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
@@ -1847,23 +1969,23 @@
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDownX:F
 
-    .line 487
+    .line 528
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v1
 
     iput v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDownY:F
 
-    .line 488
+    .line 529
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
-    .line 489
+    .line 530
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->track(Landroid/view/MotionEvent;)V
 
-    .line 490
+    .line 531
     nop
 
-    .line 498
+    .line 539
     :cond_32
     :goto_32
     iget-boolean p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
@@ -1872,16 +1994,16 @@
 
     return p1
 
-    .line 499
+    .line 540
     :catchall_35
     move-exception p1
 
-    .line 500
+    .line 541
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     invoke-interface {v1, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 501
+    .line 542
     return v0
 
     :pswitch_data_3c
@@ -1895,7 +2017,7 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 12
 
-    .line 513
+    .line 554
     const/4 v0, 0x0
 
     :try_start_1
@@ -1907,37 +2029,37 @@
 
     return v2
 
-    .line 514
+    .line 555
     :cond_7
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v1
 
-    .line 515
+    .line 556
     if-nez v1, :cond_1b
 
-    .line 516
+    .line 557
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result v3
 
     iput v3, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDownX:F
 
-    .line 517
+    .line 558
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v3
 
     iput v3, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDownY:F
 
-    .line 518
+    .line 559
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
-    .line 520
+    .line 561
     :cond_1b
     invoke-direct {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->track(Landroid/view/MotionEvent;)V
 
-    .line 521
+    .line 562
     iget-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
     const/4 v4, 0x2
@@ -1954,7 +2076,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->beginDrag()V
 
-    .line 522
+    .line 563
     :cond_2e
     iget-boolean v3, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
@@ -1962,12 +2084,12 @@
 
     if-nez v3, :cond_3f
 
-    .line 523
+    .line 564
     invoke-super {p0, p1}, Landroid/widget/LinearLayout;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
     move-result p1
 
-    .line 524
+    .line 565
     if-eq v1, v2, :cond_3b
 
     if-ne v1, v5, :cond_3e
@@ -1975,11 +2097,11 @@
     :cond_3b
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->releaseTracker()V
 
-    .line 525
+    .line 566
     :cond_3e
     return p1
 
-    .line 527
+    .line 568
     :cond_3f
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawX()F
 
@@ -1989,13 +2111,13 @@
 
     sub-float/2addr p1, v3
 
-    .line 528
+    .line 569
     if-ne v1, v4, :cond_59
 
-    .line 529
+    .line 570
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->setTranslationX(F)V
 
-    .line 530
+    .line 571
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getWidth()I
 
     move-result v1
@@ -2010,7 +2132,7 @@
 
     goto/16 :goto_cd
 
-    .line 531
+    .line 572
     :cond_59
     const/4 v3, 0x0
 
@@ -2022,27 +2144,27 @@
 
     if-ne v1, v2, :cond_ad
 
-    .line 532
+    .line 573
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     const/16 v5, 0x3e8
 
     invoke-virtual {v1, v5}, Landroid/view/VelocityTracker;->computeCurrentVelocity(I)V
 
-    .line 533
+    .line 574
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mVelocity:Landroid/view/VelocityTracker;
 
     invoke-virtual {v1}, Landroid/view/VelocityTracker;->getXVelocity()F
 
     move-result v1
 
-    .line 534
+    .line 575
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
-    .line 535
+    .line 576
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->releaseTracker()V
 
-    .line 536
+    .line 577
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getWidth()I
 
     move-result v5
@@ -2085,7 +2207,7 @@
 
     goto :goto_cc
 
-    .line 537
+    .line 578
     :cond_95
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -2111,17 +2233,17 @@
 
     goto :goto_cc
 
-    .line 538
+    .line 579
     :cond_ad
     if-ne v1, v5, :cond_cc
 
-    .line 539
+    .line 580
     iput-boolean v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mDragging:Z
 
-    .line 540
+    .line 581
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->releaseTracker()V
 
-    .line 541
+    .line 582
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -2148,32 +2270,32 @@
 
     goto :goto_cd
 
-    .line 538
+    .line 579
     :cond_cc
     :goto_cc
     nop
 
-    .line 543
+    .line 584
     :goto_cd
     return v2
 
-    .line 544
+    .line 585
     :catchall_ce
     move-exception p1
 
-    .line 545
+    .line 586
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     invoke-interface {v1, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 546
+    .line 587
     return v0
 .end method
 
 .method optionsVisible()Z
     .registers 2
 
-    .line 333
+    .line 373
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
@@ -2196,7 +2318,7 @@
 .method public performAccessibilityAction(ILandroid/os/Bundle;)Z
     .registers 4
 
-    .line 562
+    .line 603
     const/high16 v0, 0x100000
 
     if-eq p1, v0, :cond_9
@@ -2207,7 +2329,7 @@
 
     return p1
 
-    .line 563
+    .line 604
     :cond_9
     iget-boolean p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mLeaving:Z
 
@@ -2217,7 +2339,7 @@
 
     return p2
 
-    .line 565
+    .line 606
     :cond_f
     :try_start_f
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getWidth()I
@@ -2230,36 +2352,36 @@
     :try_end_17
     .catchall {:try_start_f .. :try_end_17} :catchall_19
 
-    .line 566
+    .line 607
     const/4 p1, 0x1
 
     return p1
 
-    .line 567
+    .line 608
     :catchall_19
     move-exception p1
 
-    .line 568
+    .line 609
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mHost:Lcom/android/systemui/recents/slim/SlimCardView$Host;
 
     invoke-interface {v0, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 569
+    .line 610
     return p2
 .end method
 
 .method redact(Lcom/android/systemui/recents/slim/SlimTheme;)V
     .registers 4
 
-    .line 216
+    .line 223
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->bindHeader()V
 
-    .line 217
+    .line 224
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/recents/slim/SlimCardView;->hideOptions(Z)V
 
-    .line 218
+    .line 225
     iget v0, p1, Lcom/android/systemui/recents/slim/SlimTheme;->card:I
 
     const/4 v1, 0x0
@@ -2268,7 +2390,7 @@
 
     move-result v0
 
-    .line 219
+    .line 226
     invoke-virtual {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->getBackground()Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
@@ -2277,12 +2399,12 @@
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 220
+    .line 227
     iget-object v1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mOptions:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 221
+    .line 228
     iget p1, p1, Lcom/android/systemui/recents/slim/SlimTheme;->title:I
 
     invoke-static {v0, p1}, Lcom/android/systemui/recents/slim/SlimLogic;->contentColor(II)I
@@ -2291,34 +2413,34 @@
 
     iput p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mContentColor:I
 
-    .line 222
+    .line 229
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mName:Landroid/widget/TextView;
 
     iget v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mContentColor:I
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 223
+    .line 230
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/recents/slim/SlimCardView;->setThumbnail(Landroid/graphics/Bitmap;)V
 
-    .line 224
+    .line 231
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->updateButton()V
 
-    .line 225
+    .line 232
     return-void
 .end method
 
 .method setFavorite(Z)V
     .registers 3
 
-    .line 301
+    .line 340
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->item:Lcom/android/systemui/recents/slim/SlimTasks$Item;
 
     iput-boolean p1, v0, Lcom/android/systemui/recents/slim/SlimTasks$Item;->favorite:Z
 
-    .line 302
+    .line 341
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mStar:Landroid/widget/ImageView;
 
     if-eqz p1, :cond_12
@@ -2341,14 +2463,17 @@
     :goto_14
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 303
+    .line 342
+    invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->speakFavorite()V
+
+    .line 343
     return-void
 .end method
 
 .method setThumbnail(Landroid/graphics/Bitmap;)V
     .registers 4
 
-    .line 293
+    .line 332
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     iget-object v0, v0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mBitmap:Landroid/graphics/Bitmap;
@@ -2357,13 +2482,13 @@
 
     return-void
 
-    .line 294
+    .line 333
     :cond_7
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     iput-object p1, v0, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->mBitmap:Landroid/graphics/Bitmap;
 
-    .line 295
+    .line 334
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     if-eqz p1, :cond_21
@@ -2394,14 +2519,14 @@
     :goto_23
     invoke-virtual {v0, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->setVisibility(I)V
 
-    .line 296
+    .line 335
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView;->mThumb:Lcom/android/systemui/recents/slim/SlimCardView$Thumb;
 
     invoke-virtual {p1}, Lcom/android/systemui/recents/slim/SlimCardView$Thumb;->invalidate()V
 
-    .line 297
+    .line 336
     invoke-direct {p0}, Lcom/android/systemui/recents/slim/SlimCardView;->updateButton()V
 
-    .line 298
+    .line 337
     return-void
 .end method

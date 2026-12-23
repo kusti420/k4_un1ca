@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 LANGS = ('tr', 'ja', 'ar', 'de', 'ru', 'es', 'fr')
+# Also translated here, but a text added later may stay English until someone translates it (run.sh counts them).
+PARTIAL = ('in',)
 ME = 'target/a52sxq/patches/settings_locales/'
 P = 'target/a52sxq/patches/'
 SHARED = 'unica/mods/settings/SecSettings.apk/res/'
@@ -22,6 +24,23 @@ EXEMPT = {
     'sec_ext_screen_resolution_entry': 'only a number format: name (width x height)',
     'sec_ext_home_depth_clock_position_values': 'stored values of the list, not shown',
     'sec_ext_home_depth_clock_color_values': 'stored values of the list, not shown',
+}
+
+# Translations that read like the English text on purpose: names, loanwords, pure formats.
+SAME_AS_ENGLISH = {
+    'sec_ext_abyss_enabled_title': LANGS + PARTIAL,
+    'sec_ext_pif_title': LANGS + PARTIAL,
+    'sec_ext_kernel_running': LANGS + PARTIAL,
+    'sec_ext_category_experimental': ('es',),
+    'sec_ext_category_kernel': ('de', 'es', 'in'),
+    'sec_ext_gpu_driver_failed_button': ('de', 'fr', 'in', 'ja'),
+    'sec_ext_gpu_driver_label_vendor': ('de',),
+    'sec_ext_gpu_driver_module_name': ('fr',),
+    'sec_ext_kbhealth_warning_title': ('fr',),
+    'sec_ext_kernel_list_title': ('de', 'in'),
+    'sec_ext_kernel_ok': ('de', 'fr', 'in', 'ja'),
+    'sec_ext_slim_recents_panel_category': ('es', 'in', 'tr'),
+    'sec_ext_slim_recents_tips_title': ('in',),
 }
 
 # Scripts that write SecSettings strings: the variables that hold them.
@@ -97,7 +116,7 @@ def hfr_labels(text):
 def collect(repo):
     repo = Path(repo)
     defaults, arrays = {}, {}
-    translated = {lang: set() for lang in LANGS}
+    translated = {lang: set() for lang in LANGS + PARTIAL}
     seen_writers, seen_dirs, references = set(), set(), {}
     for top in ('target/a52sxq', 'unica'):
         for path in sorted((repo / top).rglob('*')):
@@ -163,8 +182,68 @@ def collect(repo):
     return defaults, arrays, translated, missing
 
 
+def copies(repo, defaults):
+    """Translations that are the English text although no list above says they may be."""
+    found = []
+    for top in ('target/a52sxq', 'unica'):
+        for path in sorted((Path(repo) / top).rglob('res/values-*/*.xml')):
+            lang = path.parent.name[7:]
+            if lang not in LANGS + PARTIAL or '/abyss/' in path.as_posix():
+                continue
+            for node in ET.parse(path).getroot().findall('string'):
+                name = node.get('name')
+                if ''.join(node.itertext()) == defaults.get(name) and lang not in SAME_AS_ENGLISH.get(name, ()):
+                    found.append((lang, name, 'same as English'))
+    return found
+
+
+# Java that puts text on a screen itself, not through string resources.
+JAVA_UI = ('unica/mods/settings/src/com', P + 'quick_panel_page/src/com', P + 'advanced_diagnostics/src/settings')
+QUOTED = r'"(?:\\.|[^"\\])*"'
+
+
+def java_gaps(repo):
+    """Hard-coded texts of our Java screens that stay English in one of LANGS."""
+    repo, found = Path(repo), []
+    for top in JAVA_UI:
+        sources = sorted((repo / top).rglob('*.java'))
+        assert sources, (top, 'Java moved')
+        for path in sources:
+            for line in path.read_text().splitlines():
+                if re.search(r'\b(setTitle|setSummary|setText|setMessage|set\w+Button|makeText)\(', line):
+                    if any(re.search(r'[A-Za-z]{2}', q.replace('\\n', '')) and not re.fullmatch(r'"[a-z0-9_]+"', q)
+                           for q in re.findall(QUOTED, line)):
+                        found.append((path.name, 'literal on screen', line.strip()))
+    k4 = repo / P / 'advanced_diagnostics/src/settings'
+    page, boot, report = [(k4 / ('K4%s.java' % n)).read_text() for n in ('DiagnosticsActivity', 'Boot', 'Report')]
+    for name, text, method in (('K4DiagnosticsActivity', page, 'wording'), ('K4Boot', boot, 'reminderText')):
+        body = re.search(r'String(?:\[\])? %s\(.*?\n    }' % method, text, re.S).group()
+        cases = re.findall(r'case "([a-z]+)"', body)
+        if sorted(cases) != sorted(LANGS):
+            found.append((name, method, 'languages', cases))
+    calls = re.findall(r'return wording\(\s*((?:%s[\s,+]*)+)\)' % QUOTED, page)
+    assert len(calls) > 30, 'wording() calls moved'
+    for call in calls:
+        texts = [''.join(re.findall(QUOTED, t)) for t in re.findall(r'(?:%s(?:\s*\+\s*)?)+' % QUOTED, call)]
+        assert len(texts) == len(LANGS) + 1, texts[0]
+        found += [('K4DiagnosticsActivity', 'same as English', texts[0])] * texts[1:].count(texts[0])
+    reminders = boot.split('reminderText(Context', 1)[1]
+    english = set(re.findall(QUOTED, re.search(r'default: return new String\[\]{(.*?)};', reminders).group(1)))
+    for lang, row in re.findall(r'case "([a-z]+)": return new String\[\]{(.*?)};', reminders):
+        found += [('K4Boot', lang, 'same as English', t) for t in re.findall(QUOTED, row) if t in english]
+    # The report's warnings are English; the page replaces each one it knows.
+    notices = re.findall(r'notice\.append\((%s)\)' % QUOTED, report)
+    assert notices, 'report notices moved'
+    found += [('K4Report', 'notice without translation', n) for n in notices if '.replace(%s,' % n.replace('" ', '"') not in page]
+    entry = (repo / P / 'advanced_diagnostics/apply.py').read_text()
+    table = ast.literal_eval(re.search(r'^ENTRY_STRINGS=({.*?^})', entry, re.M | re.S).group(1))
+    if sorted(table) != sorted([''] + ['-' + l for l in LANGS]):
+        found.append(('apply.py', 'ENTRY_STRINGS', sorted(table)))
+    return found
+
+
 def required(defaults, arrays, translated):
-    return {lang: (set(defaults) | set(arrays)) - set(EXEMPT) - translated[lang] for lang in LANGS}
+    return {lang: (set(defaults) | set(arrays)) - set(EXEMPT) - translated[lang] for lang in LANGS + PARTIAL}
 
 
 if __name__ == '__main__':

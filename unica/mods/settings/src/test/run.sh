@@ -8,6 +8,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 python3 "$HERE/../../check_homepage.py" "$HERE/../../SecSettings.apk/res/xml/sec_top_level_settings.xml"
 python3 "$HERE/photos_switch.py"
+python3 "$HERE/gpu_label.py"
 JDK="${JDK:-$HOME/jdk17}"
 JAVAC="$JDK/bin/javac"; [ -x "$JAVAC" ] || JAVAC=javac
 JAVA="$JDK/bin/java"; [ -x "$JAVA" ] || JAVA=java

@@ -31,7 +31,13 @@ fi
 # $1 = work dir name, $2 = init.rc to start from
 setup() {
     local w="$T/$1" d
-    mkdir -p "$w/system/system/etc/init/hw" "$w/vendor/etc/hyper" "$w/vendor/etc/k6x/hyper"
+    mkdir -p "$w/system/system/etc/init/hw" "$w/vendor/etc/hyper" "$w/vendor/etc/k6x/hyper" "$w/system/system/bin" "$w/system/system/etc/selinux"
+    # the policy lines a52sxq_gc_dexopt's build step edits
+    { for d in init shell shell_exec toolbox_exec system_file kmsg_device binder_device servicemanager system_server \
+          package_service property_socket apex_info_file; do echo "(type $d)"; done
+      for d in domain coredomain property_type system_property_type system_internal_property_type; do
+          echo "(typeattributeset $d (init ))"; done; } > "$w/system/system/etc/selinux/plat_sepolicy.cil"
+    echo "persist.other. u:object_r:default_prop:s0" > "$w/system/system/etc/selinux/plat_property_contexts"
     cp "$2" "$w/system/system/etc/init/hw/init.rc"
     : > "$w/system/system/build.prop"
     for d in hyper:silver k6x/hyper:gold; do
@@ -52,6 +58,7 @@ run_module() (
     SET_PROP() { printf '%s=%s\n' "$2" "$3" >> "$WORK_DIR/system/system/build.prop"; }
     SET_METADATA() { echo "$*" >> "$WORK_DIR/metadata"; }
     EVAL() { eval "$1"; }
+    source <(sed -n '/^SEPOLICY_ADD_TO_ATTRIBUTE()/,/^}/p' "$TREE/scripts/utils/module_utils.sh")
     # the hyper cap is edited once per work dir: put the stock value back for a second run
     sed -i 's/"2035200"/"90#"/' "$WORK_DIR"/vendor/etc/hyper/config_vendor.json "$WORK_DIR"/vendor/etc/k6x/hyper/config_vendor.json
     source "$HERE/customize.sh"
@@ -121,9 +128,19 @@ check "ro prop stays false" grep -q -x "ro.dalvik.vm.enable_uffd_gc=false" "$T/w
 check "rc labelled" grep -q "a52sxq_uffd_gc.rc 0 0 644 u:object_r:system_file:s0" "$T/w/metadata"
 check "ro.a52s.uffd_gc hidden from apps" grep -q -E "^ro\.a52s\.uffd_gc +u:object_r:ui_config_prop:s0 exact string$" "$HERE/../ui_props/sepolicy/property_contexts"
 
-cp "$RC" "$T/once.rc"
+W="$T/w/system/system"
+check "gc_dexopt: script installed" cmp -s "$HERE/a52sxq_gc_dexopt" "$W/bin/a52sxq_gc_dexopt"
+check "gc_dexopt: rc installed" cmp -s "$HERE/a52sxq_gc_dexopt.rc" "$W/etc/init/a52sxq_gc_dexopt.rc"
+check "gc_dexopt: labelled" [ "$(grep -c 'a52sxq_gc_dexopt.*u:object_r:system_file:s0' "$T/w/metadata")" = 2 ]
+for a in domain coredomain; do
+    check "gc_dexopt: in $a" grep -q "^(typeattributeset $a (.*a52sxq_gc_dexopt " "$W/etc/selinux/plat_sepolicy.cil"
+done
+check "gc_dexopt: may read the APEX list, rule once" [ "$(grep -c '^(allow a52sxq_gc_dexopt apex_info_file ' "$W/etc/selinux/plat_sepolicy.cil")" = 1 ]
+check "gc_dexopt: state property labelled once" [ "$(grep -c -x 'persist.a52sxq.gc_apps u:object_r:a52sxq_gc_dexopt_prop:s0 exact string' "$W/etc/selinux/plat_property_contexts")" = 1 ]
+cp "$RC" "$T/once.rc"; cp "$W/etc/selinux/plat_sepolicy.cil" "$T/once.cil"
 check "second run succeeds" run_module w
 check "second run changes nothing" cmp -s "$T/once.rc" "$RC"
+check "second run leaves the policy alone" cmp -s "$T/once.cil" "$W/etc/selinux/plat_sepolicy.cil"
 
 # the build must stop when the anchor is not there exactly once
 abort_case() {
@@ -136,6 +153,8 @@ abort_case() {
 sed '/^ *start odsign$/d' "$T/stock.rc" > "$T/missing.rc"; abort_case missing
 sed 's/^\( *\)start odsign$/&\n&/' "$T/stock.rc" > "$T/twice.rc"; abort_case twice
 sed '/^ *load_persist_props$/d' "$T/stock.rc" > "$T/noload.rc"; abort_case noload
+
+check "a52sxq_gc_dexopt host test" bash "$HERE/test/gc_dexopt.sh"
 
 echo "$pass passed, $failn failed"
 [ "$failn" = 0 ]

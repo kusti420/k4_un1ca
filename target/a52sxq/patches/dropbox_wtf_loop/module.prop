@@ -1,0 +1,4 @@
+id=a52sxq_dropbox_wtf_loop
+name=No WTF loop before DropBox is published
+author=K4
+description=ActivityManagerService.addErrorToDropBox asked for DropBoxManager before system_server had published the dropbox service. That lookup itself raises a Log.wtf, which posts another addErrorToDropBox, so one early WTF (UniversalCredentialManager reads device_policy too early) looped hundreds of times per boot until StartDropBoxManager, filling the main and events buffers. It now returns while there is no dropbox service; there is nothing to write to then, and the first WTF still reaches the log.

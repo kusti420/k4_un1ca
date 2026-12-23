@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zzzzzzz_why_net_lan">Red: solo %1$s, en tu red doméstica. Los enlaces que devuelva deben apuntar a la misma dirección.</string>
+    <string name="zzzzzzz_why_net">Red: solo %1$s, en Internet. Los enlaces que devuelva deben apuntar a la misma dirección.</string>
+    <string name="zzzzzzz_why_bursts">Wi-Fi en Abyss durante la reproducción: conexiones breves cada cierto tiempo (de 15 segundos a unos minutos), no todo el rato.</string>
+    <string name="zzzzzzz_why_continuous">Wi-Fi en Abyss durante toda la reproducción: la emisión en directo mantiene el Wi-Fi activado y gasta más batería que la música del teléfono.</string>
+    <string name="zzzzzzz_why_media">Reproduce audio en tus auriculares.</string>
+    <string name="zzzzzzz_why_loads">Wi-Fi en Abyss un momento al abrir una de sus listas.</string>
+    <string name="zzzzzzz_why_captures">Guarda la canción que oyes al pulsar Bajar volumen + Encendido (en Canciones guardadas).</string>
+    <string name="zzzzzzz_why_pure">No ejecuta código propio: Abyss muestra sus pantallas y reproduce su audio. No puede leer tus archivos, otros módulos ni tus claves.</string>
+    <string name="zzzzzzz_why_needed">%1$s es obligatorio</string>
+    <string name="zzzzzzz_why_text">%1$s debe ser texto</string>
+    <string name="zzzzzzz_why_length">%1$s: de %2$s a %3$s caracteres</string>
+    <string name="zzzzzzz_why_look">%1$s: formato no válido</string>
+    <string name="zzzzzzz_why_number">%1$s debe ser un número</string>
+    <string name="zzzzzzz_why_whole">%1$s debe ser un número entero</string>
+    <string name="zzzzzzz_why_range">%1$s: de %2$s a %3$s</string>
+    <string name="zzzzzzz_why_range_unit">%1$s: de %2$s a %3$s %4$s</string>
+    <string name="zzzzzzz_why_on_off">%1$s debe estar activado o desactivado</string>
+    <string name="zzzzzzz_why_choice">%1$s: no es una de las opciones</string>
+    <string name="zzzzzzz_why_choice_list">%1$s debe ser una lista de opciones</string>
+    <string name="zzzzzzz_why_pick_min">%1$s: selecciona %2$s como mínimo</string>
+    <string name="zzzzzzz_why_pick_max">%1$s: selecciona %2$s como máximo</string>
+</resources>

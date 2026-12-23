@@ -496,6 +496,9 @@ final class ShoalColorDialogs {
             d.setTitle(name != null ? name : ShoalDialogKit.str(dc, "quick_settings_eyecomfortshield_detail_title",
                     ShoalBrightnessLabels.text("Eye comfort shield")));
             LinearLayout col = column(dc);
+            ShoalDialogKit.onScreenChange(col, () -> {
+                if (current == d && d.isShowing() && user.active()) showNightLight(from, tile, user);
+            });
             ShoalDialogKit.Segmented modes = new ShoalDialogKit.Segmented(dc, t,
                     ShoalBrightnessLabels.text("Off"), ShoalBrightnessLabels.text("On"), ShoalBrightnessLabels.text("Scheduled"));
             col.addView(modes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -655,6 +658,9 @@ final class ShoalColorDialogs {
                     String.valueOf(ShoalDialogKit.str(dc, "sec_reduce_bright_colors_feature_name", ShoalBrightnessLabels.text("Extra dim"))));
             d.setTitle(title);
             LinearLayout col = column(dc);
+            ShoalDialogKit.onScreenChange(col, () -> {
+                if (current == d && d.isShowing() && user.active()) extraDim(from, tile);
+            });
             final boolean[] syncing = {false};
             Switch onOff = ShoalDialogKit.switchRow(col, t, title, sec(cr, RBC_ON, 0) != 0, (b, on) -> {
                 if (syncing[0] || !user.active()) return;
@@ -662,7 +668,7 @@ final class ShoalColorDialogs {
             });
             ShoalDialogKit.gap(col, 12f);
             ShoalDialogKit.PillSlider slider = new ShoalDialogKit.PillSlider(dc, t, ShoalBrightnessLabels.text("Intensity"), 0, 100, 1,
-                    v -> v + "%", ShoalBrightnessLabels.text("Dimmer"), ShoalBrightnessLabels.text("Brighter"));
+                    ShoalBrightnessMath::percentText, ShoalBrightnessLabels.text("Dimmer"), ShoalBrightnessLabels.text("Brighter"));
             col.addView(slider);
             ShoalDialogKit.gap(col, 12f);
             String keepLabel = ShoalBrightnessLabels.text("Keep on after restart");

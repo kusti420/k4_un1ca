@@ -46,13 +46,13 @@
         }
     .end annotation
 
-    .line 1778
+    .line 1876
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 1779
+    .line 1877
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1774
+    .line 1872
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -61,30 +61,30 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->p:Landroid/graphics/Paint;
 
-    .line 1775
+    .line 1873
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->path:Landroid/graphics/Path;
 
-    .line 1776
+    .line 1874
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->r:Landroid/graphics/RectF;
 
-    .line 1780
+    .line 1878
     iput-boolean p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->done:Z
 
-    .line 1781
+    .line 1879
     iput p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->mark:I
 
-    .line 1782
+    .line 1880
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->setClickable(Z)V
 
-    .line 1783
+    .line 1881
     return-void
 .end method
 
@@ -93,7 +93,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 1787
+    .line 1885
     const-string v0, "android.widget.CheckBox"
 
     return-object v0
@@ -102,7 +102,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 14
 
-    .line 1799
+    .line 1897
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     const/high16 v1, 0x41800000    # 16.0f
@@ -131,7 +131,7 @@
 
     div-float/2addr v3, v2
 
-    .line 1800
+    .line 1898
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->r:Landroid/graphics/RectF;
 
     div-float/2addr v0, v2
@@ -146,14 +146,14 @@
 
     invoke-virtual {v4, v5, v6, v7, v0}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1801
+    .line 1899
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->p:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1802
+    .line 1900
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->p:Landroid/graphics/Paint;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -168,7 +168,7 @@
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1803
+    .line 1901
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->p:Landroid/graphics/Paint;
 
     iget-boolean v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->done:Z
@@ -191,7 +191,7 @@
     :goto_4a
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1804
+    .line 1902
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -216,19 +216,19 @@
 
     invoke-virtual {p1, v0, v4, v6, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1805
+    .line 1903
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->done:Z
 
     if-eqz v0, :cond_ba
 
-    .line 1806
+    .line 1904
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->p:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1807
+    .line 1905
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -249,7 +249,7 @@
 
     invoke-virtual {v0, v4, v6}, Landroid/graphics/RectF;->inset(FF)V
 
-    .line 1808
+    .line 1906
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -274,7 +274,7 @@
 
     invoke-virtual {p1, v0, v4, v6, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1809
+    .line 1907
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     const/high16 v4, 0x41300000    # 11.0f
@@ -285,7 +285,7 @@
 
     int-to-float v8, v0
 
-    .line 1810
+    .line 1908
     div-float v0, v8, v2
 
     sub-float v6, v1, v0
@@ -310,7 +310,7 @@
 
     invoke-static/range {v4 .. v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesGlyphs;->draw(Landroid/graphics/Canvas;IFFFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 1812
+    .line 1910
     :cond_ba
     return-void
 .end method
@@ -318,19 +318,19 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 3
 
-    .line 1792
+    .line 1890
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 1793
+    .line 1891
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCheckable(Z)V
 
-    .line 1794
+    .line 1892
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$CheckBox;->done:Z
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setChecked(Z)V
 
-    .line 1795
+    .line 1893
     return-void
 .end method

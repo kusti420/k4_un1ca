@@ -46,13 +46,13 @@
         }
     .end annotation
 
-    .line 1822
+    .line 1920
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 1823
+    .line 1921
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1819
+    .line 1917
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -61,14 +61,14 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
-    .line 1820
+    .line 1918
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->r:Landroid/graphics/RectF;
 
-    .line 1824
+    .line 1922
     if-nez p4, :cond_18
 
     const/4 p1, 0x0
@@ -85,10 +85,10 @@
     :goto_1b
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->frac:F
 
-    .line 1825
+    .line 1923
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->mark:I
 
-    .line 1826
+    .line 1924
     return-void
 .end method
 
@@ -97,7 +97,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 16
 
-    .line 1830
+    .line 1928
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetdensity(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)F
@@ -108,7 +108,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 1831
+    .line 1929
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->r:Landroid/graphics/RectF;
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -133,19 +133,19 @@
 
     invoke-virtual {v1, v2, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1832
+    .line 1930
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1833
+    .line 1931
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1834
+    .line 1932
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -158,7 +158,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1835
+    .line 1933
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->r:Landroid/graphics/RectF;
 
     const/4 v6, 0x0
@@ -173,7 +173,7 @@
 
     invoke-virtual/range {v2 .. v7}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 1836
+    .line 1934
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->frac:F
 
     const/4 v0, 0x0
@@ -182,21 +182,21 @@
 
     if-lez p1, :cond_69
 
-    .line 1837
+    .line 1935
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->mark:I
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1838
+    .line 1936
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->p:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 1839
+    .line 1937
     iget-object v9, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;->r:Landroid/graphics/RectF;
 
     const/high16 p1, 0x43b40000    # 360.0f
@@ -215,7 +215,7 @@
 
     invoke-virtual/range {v8 .. v13}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 1841
+    .line 1939
     :cond_69
     return-void
 .end method

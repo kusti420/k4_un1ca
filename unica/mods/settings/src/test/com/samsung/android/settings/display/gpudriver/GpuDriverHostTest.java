@@ -380,6 +380,15 @@ public final class GpuDriverHostTest {
         eq("deleted", st.exists(), false);
         eq("selection back to prev", p.get(GpuDriverModel.PROP_SELECTED), "849");
 
+        section = "model: label parts for display";
+        eq("added", String.join("|", GpuDriverModel.labelParts(GpuDriverModel.ADDED, "V@0849.0 (added: a (2))")),
+                "V@0849.0|a (2)");
+        eq("staged", String.join("|", GpuDriverModel.labelParts(GpuDriverModel.STAGED,
+                GpuDriverModel.addedLabel("V@1", "x"))), "V@1|x");
+        eq("module", String.join("|", GpuDriverModel.labelParts(GpuDriverModel.MODULE, "V@0744.0 (module m)")),
+                "V@0744.0|m");
+        eq("another shape stays", GpuDriverModel.labelParts(GpuDriverModel.ADDED, "V@1"), null);
+        eq("built-in stays", GpuDriverModel.labelParts(GpuDriverModel.BUILTIN, "V@1 (added: x)"), null);
         section = "model: remove an added driver (at the next boot)";
         p.set(GpuDriverModel.PROP_ACTIVE, "u_0849_0_k3");
         p.set(GpuDriverModel.PROP_SELECTED, "u_0849_0_k3");

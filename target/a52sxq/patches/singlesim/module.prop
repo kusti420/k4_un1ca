@@ -1,4 +1,4 @@
 id=singlesim
-name=Single SIM fix
+name=SIM slot configuration check
 author=salvogiangri
-description=Fixes wrong SIM count on single SIM variants.
+description=Keep factory SIM counts and the stock fallback on EFS read errors.

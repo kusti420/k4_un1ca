@@ -10,14 +10,16 @@
 # Every 10 s while wlan0 has a default route in any routing table (`ip route show table all`: so also under a VPN, whose
 # tun0 holds the main default - the Wi-Fi uplink underneath still matters - but not while Wi-Fi is off, not connected,
 # or still in DHCP; a restart can briefly drop a VPN; defer while sharing Wi-Fi):
-#   dead = the gateway's neighbour entry is FAILED/INCOMPLETE/missing AND tx packets grew AND rx packets did not.
+#   dead = the gateway's neighbour entry is FAILED/INCOMPLETE/missing AND tx packets grew AND rx packets did not,
+#   and it stays so after the link was asked for an answer (probe_link).
 # Two dead samples in a row (20 s; the first 30 s after the route appears are ignored) -> un-wedge:
 #   1. ask Android to revalidate the affected Wi-Fi network and restart Wi-Fi
 #      (svc wifi disable/enable: a new association; on PHONE_A_SERIAL the dead ones were the 2.4 GHz BSS of a dual-band
 #      router and the restart usually lands on the healthy 5 GHz BSS; it also clears the framework's 10-minute
 #      "repeated NUD failures" lockout of the network)
 #   2. if still dead 20 s later: one more restart
-#   3. if still dead: give up for 10 minutes (log), then start over.
+#   3. if still dead: give up (log). No new round on this gateway until it is seen REACHABLE with rx moving, or the
+#      route stays away for 10 minutes: restarts that did not help would otherwise repeat for as long as it is silent.
 # Opt-out: setprop persist.sys.wifi_dp_watchdog 0 (adb shell). Status: sys.wifi_dp_watchdog, logcat tag wifi_dp_watchdog.
 # Cost: the loop never holds a wake lock (sleep is a plain timer, it does not wake the SoC from suspend). While Wi-Fi is
 # not the default route (off, cellular, hotspot only) it only looks once a minute; the status property is written on a
@@ -40,7 +42,7 @@ read_legacy_watch() {
 NEED=2        # consecutive dead samples
 TICK=10
 GRACE=30      # seconds after the wlan0 default route appears
-COOLDOWN=600  # seconds to stay quiet after both actions failed
+COOLDOWN=600  # seconds to stay quiet after both actions failed; also the absence that forgets them
 
 # logcat, not /dev/kmsg: the service runs u:r:shell, which may not write kmsg_device (every line was lost there).
 # liblog never blocks the writer, and a failed line must not change anything the watchdog does.
@@ -256,6 +258,36 @@ wlan_defaults() {
     return 0
 }
 
+# Ping gateway $1 $2 times: 0 = it answered, 1 = no answer, 2 = it could not be asked. Never mistake 2 for 1.
+# Binding to wlan0 needs CAP_NET_RAW on kernel 5.4 (not on 6.12), which the shell domain does not have: ping then exits
+# with 2 before it sends anything. The plain ping is used only while the kernel routes this gateway through wlan0, so
+# not under a VPN or with mobile data as default. Both callers judge by the counters and neighbor entry of wlan0, which
+# an answer from another interface cannot change.
+ask_gateway() {
+    ping -I wlan0 -c "$2" -W 1 "$1" > /dev/null 2>&1
+    asked=$?
+    [ "$asked" -ge 2 ] || return "$asked"
+    asked_route="$(ip -4 route get "$1" 2> /dev/null)" || return 2
+    case "$asked_route " in *" dev wlan0 "*) ;; *) return 2 ;; esac
+    ping -c "$2" -W 1 "$1" > /dev/null 2>&1
+    asked=$?
+    [ "$asked" -ge 2 ] || return "$asked"
+    return 2
+}
+
+# A quiet link is not a dead one: with nothing to receive, rx stays flat and a neighbor nobody asks for stays
+# FAILED or missing. Ask the gateway before judging: the ping forces ARP even on a router that ignores ICMP, and its
+# answer moves rx and the neighbor entry, which vetoes the restart below. Only the gateway's unicast answer counts.
+# In the stuck state the AP takes the phone for asleep and holds back unicast while multicast can still arrive, so
+# traffic provoked by a multicast ping would hide exactly the failure this watchdog is for.
+probe_link() {
+    ask_gateway "$gw" 3
+    [ $? -eq 2 ] || return 0
+    log "gateway $gw could not be asked (ping cannot run on wlan0): judging by traffic alone"
+    status "unasked"
+    return 0
+}
+
 still_stalled() {
     # Confirm the target still exists and no alternate gateway looks usable.
     routes="$(wlan_defaults)" || return 1
@@ -412,8 +444,9 @@ alive() {
     # The shell domain can read neighbors but cannot flush them.
     r0="$(counters | cut -d ' ' -f 1)"
     probe_current || return 1
-    ping -I wlan0 -c 2 -W 1 "$1" > /dev/null 2>&1
+    ask_gateway "$1" 2
     ping_result=$?
+    [ "$ping_result" -ne 2 ] || log "gateway $1 could not be asked after the restart: recovery unconfirmed"
     sleep 1
     [ "$ping_result" = 0 ] || return 1
     r1="$(counters | cut -d ' ' -f 1)"
@@ -438,7 +471,8 @@ actions=0
 last_poll=0
 quiet_until=0
 restart_gw=
-roam_credit_at=0
+credit_at=0
+gave_up=       # gateway that two restarts did not bring back
 status idle
 log "started"
 while true; do
@@ -481,7 +515,7 @@ while true; do
         continue
     fi
     if [ "$route_lost_at" -ne 0 ]; then
-        [ $((now - route_lost_at)) -lt "$COOLDOWN" ] || actions=0
+        [ $((now - route_lost_at)) -lt "$COOLDOWN" ] || { actions=0; gave_up=; }
         route_lost_at=0
     fi
     # A new default gateway may appear between polls without a route gap.
@@ -509,11 +543,11 @@ while true; do
         # Count traffic only after its first poll, on a confirmed reachable
         # route. Limit this extra credit if associations keep flapping.
         if [ "$actions" -gt 0 ] && [ -n "$restart_gw" ] && [ "$gw" != "$restart_gw" ] &&
-           [ "$now" -ge "$roam_credit_at" ] && [ "$now" -ge "$quiet_until" ] &&
+           [ "$now" -ge "$credit_at" ] && [ "$now" -ge "$quiet_until" ] &&
            [ "$now" -gt "$since" ] && [ "$drx" -gt 0 ] && [ "$dtx" -gt 0 ] &&
            [ "$(gw_state "$gw")" = REACHABLE ] && [ "$(gw_ip)" = "$gw" ]; then
             actions=0
-            roam_credit_at=$((now + COOLDOWN))
+            credit_at=$((now + COOLDOWN))
             status ok
         fi
         dead=0
@@ -535,13 +569,22 @@ while true; do
         REACHABLE | STALE | DELAY | PROBE | PERMANENT)
             dead=0
             # Only a confirmed neighbor can restore the passive retry budget.
-            if [ "$st" = REACHABLE ] && [ "$drx" -gt 0 ]; then actions=0; fi
+            if [ "$st" = REACHABLE ] && [ "$drx" -gt 0 ]; then actions=0; gave_up=; fi
             status ok ;;
         *) dead=0 ;;
     esac
     [ "$dead" -ge $NEED ] || continue
 
     dead=0
+    if paused; then continue; fi
+    if [ "$gw" = "$gave_up" ]; then status failed; continue; fi
+    probe_link
+    # The pings take seconds; do not take them out of the restart decision's time limit below. A longer gap means
+    # suspend, where the samples no longer belong together.
+    read -r probed _ < /proc/uptime || continue
+    probed=${probed%%.*}
+    [ $((probed - now)) -lt "$TICK" ] || continue
+    now=$probed
     still_stalled || continue
     # Remember a brief opt-out here too, so the next poll restarts grace.
     if paused; then
@@ -779,10 +822,17 @@ while true; do
         if alive "$gw"; then
             log "recovered by the Wi-Fi restart"
             status "recovered:wifi"
-            actions=0
+            # One probe round is short evidence. If the link keeps dying right after each restart, crediting
+            # every round would restart Wi-Fi without end. Share the roam credit limit. A link that still
+            # receives after the grace period earns its budget back in the neighbor check above.
+            if [ "$now" -ge "$credit_at" ]; then
+                actions=0
+                credit_at=$((now + COOLDOWN))
+            fi
         fi
     else
-        log "still dead after both actions: giving up for $COOLDOWN s"
+        log "still dead after both actions: giving up until the gateway answers"
+        gave_up=$gw
         status "failed"
         quiet_until=$((now + COOLDOWN))
         actions=0

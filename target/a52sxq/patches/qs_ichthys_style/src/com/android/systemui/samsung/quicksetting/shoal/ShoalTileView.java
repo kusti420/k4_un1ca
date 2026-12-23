@@ -77,11 +77,15 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
     private CharSequence sub = "";
     private CharSequence labelFit, subFit;
     private int fitWidth = -1;
+    /** The label took the second line. */
+    boolean wrapped;
     private final float[] textCentres = new float[2];
-    // Paint font and size are configured once in the constructor.
-    private final float labelCentre, subCentre, labelHeight, subHeight;
+    // Follow the text size: sizeText.
+    private float labelCentre, subCentre, labelHeight, subHeight;
     /** Shrinks both lines together where large text would not fit the pill's fixed height; 1 at normal sizes. */
-    private final float textFit;
+    private float textFit;
+    /** textFit from the pill's height alone. The grid may ask for less (setTextScale). */
+    private final float heightFit;
     private int contentColor;
     private float downX = -1f;
     private boolean blockVisibility;
@@ -220,21 +224,70 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
         ripple = new RippleDrawable(ColorStateList.valueOf(0), null, rippleMask);
         setForeground(ripple);
         // (a lower tile is only used where the text fits it as it is: textFits)
-        textFit = Math.min(1f, dp(ShoalPanelView.WIDE_HEIGHT - 2 * WIDE_TEXT_INSET)
+        heightFit = Math.min(1f, dp(ShoalPanelView.WIDE_HEIGHT - 2 * WIDE_TEXT_INSET)
                 / (sp(ShoalPanelView.WIDE_LABEL_LINE_HEIGHT) + sp(ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT)));
-        labelPaint.setTextSize(textFit * sp(ShoalPanelView.WIDE_LABEL_SIZE));
         labelPaint.setTypeface(textFace(600));
-        subPaint.setTextSize(textFit * sp(ShoalPanelView.WIDE_SUBTITLE_SIZE));
         subPaint.setTypeface(textFace(400));
+        sizeText(heightFit);
+        setClickable(true);
+        setLongClickable(true);
+        setFocusable(true);
+    }
+
+    private void sizeText(float fit) {
+        textFit = fit;
+        labelPaint.setTextSize(textFit * sp(ShoalPanelView.WIDE_LABEL_SIZE));
+        subPaint.setTextSize(textFit * sp(ShoalPanelView.WIDE_SUBTITLE_SIZE));
         float labelAscent = labelPaint.ascent(), labelDescent = labelPaint.descent();
         float subAscent = subPaint.ascent(), subDescent = subPaint.descent();
         labelCentre = (labelAscent + labelDescent) / 2f;
         subCentre = (subAscent + subDescent) / 2f;
         labelHeight = labelDescent - labelAscent;
         subHeight = subDescent - subAscent;
-        setClickable(true);
-        setLongClickable(true);
-        setFocusable(true);
+        fitWidth = -1;
+    }
+
+    /**
+     * The text scale at which the longest word of this narrow tile's label fits a tile {@code width} px wide: at most
+     * 1 (the user's size), and never below the label's size at text size 1.0. ShoalGrid gives all its big tiles the
+     * smallest of these, so that they keep one size.
+     */
+    float wordScale(int width) {
+        float avail = narrowRoom(width);
+        float size = heightFit * sp(ShoalPanelView.WIDE_LABEL_SIZE);
+        float least = Math.min(size, dp(ShoalPanelView.WIDE_LABEL_SIZE));
+        String[] words = label.toString().split(" ");
+        TextPaint p = new TextPaint(labelPaint);
+        // Advances are not proportional to the size (hinting), so each size is measured, a pixel apart.
+        for (float s = size; s > least; s -= 1f) {
+            p.setTextSize(s);
+            float widest = 0f;
+            for (String word : words) widest = Math.max(widest, p.measureText(word));
+            if (widest <= avail - 1f) return s / size;
+        }
+        return least / size;
+    }
+
+    /** Whether a narrow tile {@code width} px wide shows its name: the longest word whole, or at least half of it. */
+    boolean nameFits(int width) {
+        float avail = narrowRoom(width), widest = 0f;
+        TextPaint p = new TextPaint(labelPaint);
+        p.setTextSize(Math.min(sp(ShoalPanelView.WIDE_LABEL_SIZE), dp(ShoalPanelView.WIDE_LABEL_SIZE)));
+        for (String word : label.toString().split(" ")) widest = Math.max(widest, p.measureText(word));
+        return widest <= avail || avail - p.measureText("\u2026") >= widest / 2f;
+    }
+
+    /** What a narrow tile leaves for its label. */
+    private float narrowRoom(int width) {
+        return width - 2 * Math.round(dp(NARROW_PAD)) - Math.round(dp(NARROW_TARGET))
+                - Math.round(dp(ShoalPanelView.WIDE_ICON_TEXT_GAP));
+    }
+
+    /** Set by ShoalGrid on every measure: 1, or the scale its narrow tiles share. */
+    void setTextScale(float scale) {
+        if (heightFit * scale == textFit) return;
+        sizeText(heightFit * scale);
+        invalidateContent();
     }
 
     /** Whether the two lines of a big tile fit {@code height} px at the current text size, with the usual inset. */
@@ -475,7 +528,12 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
                 l = null;
             }
         }
+        CharSequence was = label;
         label = l != null ? ShoalIcons.oneLine(l) : "";
+        if (wide && !TextUtils.equals(was, label)) {
+            if (panel.beside()) requestLayout();     // wordScale
+            panel.nameChanged();
+        }
         sub = s != null && s.secondaryLabel != null ? ShoalIcons.oneLine(s.secondaryLabel) : "";
         fitWidth = -1;
 
@@ -604,8 +662,8 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
             // ShoalWideTile (:524-616): Row padding(horizontal = 14 dp), CenterVertically; a 36 dp icon target with
             // the 20 dp glyph CenterStart; Spacer 6 dp; Column(weight 1, Center) of label over subtitle
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
-            int pad = Math.round(dp(ShoalPanelView.WIDE_PADDING));
-            int target = Math.round(dp(ShoalPanelView.WIDE_ICON_TARGET));
+            int pad = Math.round(dp(widePad()));
+            int target = Math.round(dp(wideTarget()));
             int lead = pad + target + Math.round(dp(ShoalPanelView.WIDE_ICON_TEXT_GAP));
             float iconCx = rtl ? w - pad - iconSize / 2f : pad + iconSize / 2f;
             drawIcon(canvas, ShoalMotion.lerp(w / 2f, iconCx, progress), h / 2f, iconSize, target);
@@ -617,14 +675,29 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
             float reveal = ShoalMotion.ramp(progress, .36f, .90f);
             if (reveal == 0f) return;
             int textSave = canvas.save();
-            canvas.clipRect(textLeft, 0, textRight, h);
+            // A glyph may reach past its advance width (Arabic does, at either end): the icon gap and the tile's own
+            // padding are free for it.
+            int over = Math.round(dp(ShoalPanelView.WIDE_ICON_TEXT_GAP));
+            canvas.clipRect(textLeft - over, 0, textRight + over, h);
             int labelAlpha = labelPaint.getAlpha(), subAlpha = subPaint.getAlpha();
             labelPaint.setAlpha(Math.round(labelAlpha * reveal));
             subPaint.setAlpha(Math.round(subAlpha * reveal));
             if (fitWidth != avail) {
                 // maxLines 1, TextOverflow.Ellipsis (:597-598, :611-612)
                 labelFit = TextUtils.ellipsize(label, labelPaint, avail, TextUtils.TruncateAt.END);
-                subFit = TextUtils.ellipsize(sub, subPaint, avail, TextUtils.TruncateAt.END);
+                CharSequence second = sub;
+                wrapped = false;
+                // a narrow tile without a second line of its own gives a long label that line, cut at a space
+                if (narrow() && TextUtils.isEmpty(sub) && !labelFit.toString().contentEquals(label)) {
+                    int cut = labelPaint.breakText(label, 0, label.length(), true, avail, null);
+                    int space = TextUtils.lastIndexOf(label, ' ', cut);
+                    if (space > 0) {
+                        labelFit = label.subSequence(0, space);
+                        second = label.subSequence(space + 1, label.length());
+                        wrapped = true;
+                    }
+                }
+                subFit = TextUtils.ellipsize(second, wrapped ? labelPaint : subPaint, avail, TextUtils.TruncateAt.END);
                 fitWidth = avail;
             }
             labelPaint.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
@@ -633,10 +706,12 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
             // 17 / 14 sp lines with LineHeightStyle(Center, Trim.Both) (:392-393), the Column centred (:585)
             float[] c = textCentres;
             ShoalLayout.textCentres(c, h, textFit * sp(ShoalPanelView.WIDE_LABEL_LINE_HEIGHT), labelHeight,
-                    TextUtils.isEmpty(sub) ? Float.NaN : textFit * sp(ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT),
+                    TextUtils.isEmpty(sub) && !wrapped ? Float.NaN : textFit * sp(ShoalPanelView.WIDE_SUBTITLE_LINE_HEIGHT),
                     subHeight);
             canvas.drawText(labelFit, 0, labelFit.length(), x, c[0] - labelCentre, labelPaint);
-            if (!TextUtils.isEmpty(sub)) {
+            if (wrapped) {
+                canvas.drawText(subFit, 0, subFit.length(), x, c[1] - labelCentre, labelPaint);
+            } else if (!TextUtils.isEmpty(sub)) {
                 canvas.drawText(subFit, 0, subFit.length(), x, c[1] - subCentre, subPaint);
             }
             labelPaint.setAlpha(labelAlpha);
@@ -848,8 +923,27 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
         return handled;
     }
 
+    /**
+     * Big tiles under 150 dp beside the circles in two columns: less room around the glyph, so more of the label shows.
+     * The stacked sheet keeps its look, however narrow a small or zoomed screen makes its tiles.
+     */
+    private boolean narrow() {
+        return panel.beside() && getWidth() < dp(NARROW);
+    }
+
+    /** dp: a big tile under NARROW wide in two columns, its padding and its icon's room. */
+    static final float NARROW = 150f, NARROW_PAD = 10f, NARROW_TARGET = 22f;
+
+    private float widePad() {
+        return narrow() ? NARROW_PAD : ShoalPanelView.WIDE_PADDING;
+    }
+
+    private float wideTarget() {
+        return narrow() ? NARROW_TARGET : ShoalPanelView.WIDE_ICON_TARGET;
+    }
+
     private boolean onIcon(float x) {
-        float zone = dp(ShoalPanelView.WIDE_PADDING + ShoalPanelView.WIDE_ICON_TARGET);
+        float zone = dp(widePad() + wideTarget());
         return getLayoutDirection() == LAYOUT_DIRECTION_RTL ? x >= getWidth() - zone : x <= zone;
     }
 

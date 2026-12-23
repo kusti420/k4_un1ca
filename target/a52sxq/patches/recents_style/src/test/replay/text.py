@@ -15,6 +15,7 @@ fling = sidebar[sidebar.index('boolean cancel = mQueued == e;'):sidebar.index('m
 pin = re.search(r'^\s+what = (.*?);', card, re.M).group(1)
 bar = panel[panel.index('bar.setElevation('):panel.index('mContent.addView(bar,')].split(';', 1)[1]
 bar = re.sub(r'new View.OnLongClickListener.*?\n +}\);', 'true);', bar, flags=re.S)
+free = re.search(r'mMemText\.setText\((.*)\);', panel).group(1)
 helper = src / 'SlimText.java'
 probe = '''
 import java.util.Locale;
@@ -80,6 +81,11 @@ class Probe {
             if (tag.equals("de-DE") && !pin.equals("Diese App anheften"))
                 throw new AssertionError(tag + " pin: " + pin);
             new Probe().checkFling(tag, fallback);
+            int mMemFree = 1234;
+            String ram = FREE_EXPR;
+            String digits = String.format(mCtx.locale, "%d", mMemFree);
+            if (!ram.contains(digits))
+                throw new AssertionError(tag + " free memory digits: " + ram);
             checkMemory(false);
             checkMemory(true);
             for (String label : args) {
@@ -94,7 +100,7 @@ class Probe {
 }
 '''
 code = helper.read_text().split('final class SlimText {', 1)[1].rsplit('}', 1)[0] if helper.exists() else ''
-probe = (probe.replace('FLING', fling).replace('MEMORY', bar).replace('PIN_EXPR', pin).replace('TRANSLATE', 'SlimText.get(mCtx, label)' if code else 'label')
+probe = (probe.replace('FLING', fling).replace('MEMORY', bar).replace('PIN_EXPR', pin).replace('FREE_EXPR', free).replace('TRANSLATE', 'SlimText.get(mCtx, label)' if code else 'label')
          .replace('HELPER', 'static class SlimText {' + code + '}'))
 labels = re.findall(r'SlimText.get\([^,]+, "([^"]+)"\)', card + panel + sidebar)
 labels += re.findall(r'toast\("([^"]+)"\)', panel)
@@ -105,10 +111,10 @@ with tempfile.TemporaryDirectory() as d:
     java.write_text(probe)
     subprocess.run(['java', str(java), *labels], check=True)
 
-assert len(set(labels)) == 22, labels
+assert len(set(labels)) == 23, labels
 assert 'msg.setText(SlimText.get(mCtx, restriction))' in panel
 assert 'Toast.makeText(mApp, SlimText.get(mApp, text),' in panel
-for name, count in [('SlimCardView', 8), ('SlimPanel', 7), ('SlimSidebar', 2)]:
+for name, count in [('SlimCardView', 9), ('SlimPanel', 7), ('SlimSidebar', 2)]:
     smali = (root.parent / 'smali' / pkg / (name + '.smali')).read_text()
     assert smali.count('SlimText;->get(') == count, name
-print('Slim text: 22 labels, 8 locales, queue and cancel with mixed-script app name passed')
+print('Slim text: 23 labels, 8 locales, queue and cancel with mixed-script app name passed')

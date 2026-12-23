@@ -28,10 +28,10 @@
 .method constructor <init>(Landroid/content/Context;Ljava/lang/String;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
     .registers 6
 
-    .line 338
+    .line 362
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 334
+    .line 358
     new-instance v0, Landroid/text/TextPaint;
 
     const/4 v1, 0x1
@@ -40,17 +40,17 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
 
-    .line 335
+    .line 359
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->r:Landroid/graphics/RectF;
 
-    .line 339
+    .line 363
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->text:Ljava/lang/String;
 
-    .line 340
+    .line 364
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
 
     const/16 v0, 0x190
@@ -61,7 +61,7 @@
 
     invoke-virtual {p2, v0}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 341
+    .line 365
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -82,10 +82,10 @@
 
     invoke-virtual {p2, p1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 342
+    .line 366
     invoke-virtual {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
 
-    .line 343
+    .line 367
     return-void
 .end method
 
@@ -94,7 +94,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 14
 
-    .line 354
+    .line 378
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->dash:Landroid/graphics/Paint;
 
     invoke-virtual {v0}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -105,7 +105,7 @@
 
     div-float/2addr v0, v1
 
-    .line 355
+    .line 379
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -122,7 +122,7 @@
 
     sub-float/2addr v2, v0
 
-    .line 356
+    .line 380
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->r:Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->getWidth()I
@@ -143,14 +143,14 @@
 
     invoke-virtual {v3, v0, v0, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 357
+    .line 381
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->r:Landroid/graphics/RectF;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->dash:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v2, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 358
+    .line 382
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->text:Ljava/lang/String;
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
@@ -167,7 +167,7 @@
 
     move-result-object v6
 
-    .line 359
+    .line 383
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->getWidth()I
 
     move-result v0
@@ -190,14 +190,14 @@
 
     div-float v9, v0, v1
 
-    .line 360
+    .line 384
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0}, Landroid/text/TextPaint;->getFontMetrics()Landroid/graphics/Paint$FontMetrics;
 
     move-result-object v0
 
-    .line 361
+    .line 385
     invoke-interface {v6}, Ljava/lang/CharSequence;->length()I
 
     move-result v8
@@ -228,14 +228,14 @@
 
     invoke-virtual/range {v5 .. v11}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
-    .line 362
+    .line 386
     return-void
 .end method
 
 .method restyle(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;)V
     .registers 4
 
-    .line 346
+    .line 370
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -248,7 +248,7 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->dash:Landroid/graphics/Paint;
 
-    .line 347
+    .line 371
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->dash:Landroid/graphics/Paint;
 
     const/high16 v1, 0x43190000    # 153.0f
@@ -259,16 +259,16 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 348
+    .line 372
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->tp:Landroid/text/TextPaint;
 
     iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;->muted:I
 
     invoke-virtual {v0, p1}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 349
+    .line 373
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Empty;->invalidate()V
 
-    .line 350
+    .line 374
     return-void
 .end method

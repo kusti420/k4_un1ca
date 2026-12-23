@@ -93,7 +93,7 @@ final class K4Rules {
         if("awake".equals(r.applies) && "screen".equals(k) && "off".equals(v)) return false;
         if(("boot".equals(r.applies)||"awake".equals(r.applies)||"export".equals(r.applies))
                 && !k.equals(r.key)) return r.fired;
-        if(("wifi_on".equals(r.applies)||r.applies.startsWith("after_"))
+        if(("wifi_on".equals(r.applies)||"screen_on".equals(r.applies)||r.applies.startsWith("after_"))
                 && "off".equals(state.get("screen"))) return false;
         String actual=state.get(r.key);
         if("display".equals(r.key) && !"bad".equals(actual)) return false;

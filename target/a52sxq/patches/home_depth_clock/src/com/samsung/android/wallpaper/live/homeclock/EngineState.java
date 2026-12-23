@@ -99,7 +99,7 @@ final class EngineState {
 
     private void check(f3.a e) {
         int which = e.getWhich();
-        boolean enabled = HomeDepthClock.enabled();
+        boolean enabled = HomeDepthClock.enabled(context);
         boolean shared = HomeDepthClock.sharedEnabled();
         if ((which & 1) == 0) {
             // no longer a home screen engine (a shared wallpaper left on the lock screen after a new home one: 7 -> 6,

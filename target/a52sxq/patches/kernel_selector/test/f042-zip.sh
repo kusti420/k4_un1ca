@@ -23,6 +23,8 @@ cp "$k"/twrp/{verify.sh,README.txt.in,updater-script.in} twrp/
 cp "${1:-$k/twrp/board.sh}" twrp/board.sh
 KSEL_GET() { echo "$2"; }
 source <(sed -n '/^KSEL_PACK()$/,/^}$/p' "$k/package.sh")
+source <(sed -n '/^KSEL_SIGN()$/,/^}$/p' "$k/package.sh")
+KSEL_KEY=$k/../../../../security/aosp_testkey
 for p in $KSEL_PARTS; do printf '%s' "$p" > "$p.img"; done
 KSEL_DEVS=$(for p in $KSEL_PARTS; do echo "$p=/dev/block/by-name/$p"; done)
 cat >getprop <<'SH'

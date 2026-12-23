@@ -11,4 +11,13 @@
     <string name="ota_alert_downloading">Descargando actualización</string>
     <string name="ota_alert_progress">%1$d %% (%2$d / %3$d MB)</string>
     <string name="ota_alert_space">Libera %1$d MB. Se necesitan %2$d MB y hay %3$d MB disponibles.</string>
+    <string name="ota_result_channel">Resultados de actualización</string>
+    <string name="ota_result_fail_title">Actualización no instalada</string>
+    <string name="ota_result_ok_title">Software actualizado</string>
+    <string name="ota_result_ok">Tu teléfono ahora tiene la versión %s.</string>
+    <string name="ota_result_again">Abre Actualización de software para volver a intentarlo.</string>
+    <string name="ota_result_still">Tu teléfono sigue con la versión %s.</string>
+    <string name="ota_result_battery">La batería estaba demasiado baja. Carga primero el teléfono.</string>
+    <string name="ota_result_file">El recovery no pudo leer el archivo de actualización.</string>
+    <string name="ota_result_installer">El instalador del recovery se detuvo con un error.</string>
 </resources>

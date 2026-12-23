@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 358
+    .line 367
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -45,7 +45,7 @@
 .method synthetic lambda$onChange$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage$2()V
     .registers 3
 
-    .line 362
+    .line 371
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetprefsObserver(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Landroid/database/ContentObserver;
@@ -78,21 +78,21 @@
 
     goto :goto_2a
 
-    .line 363
+    .line 372
     :cond_1f
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mreadPrefs(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
 
-    .line 364
+    .line 373
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mrender(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
 
-    .line 365
+    .line 374
     return-void
 
-    .line 362
+    .line 371
     :cond_2a
     :goto_2a
     return-void
@@ -101,13 +101,13 @@
 .method public onChange(Z)V
     .registers 2
 
-    .line 361
+    .line 370
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2$$ExternalSyntheticLambda0;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$2;)V
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 366
+    .line 375
     return-void
 .end method

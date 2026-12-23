@@ -55,10 +55,10 @@
 .method static alphaBox([IIII)[F
     .registers 13
 
-    .line 325
+    .line 337
     nop
 
-    .line 326
+    .line 338
     const/4 v0, -0x1
 
     const/4 v1, 0x0
@@ -74,16 +74,16 @@
     :goto_7
     if-ge v3, p2, :cond_26
 
-    .line 327
+    .line 339
     mul-int v6, v3, p1
 
-    .line 328
+    .line 340
     move v7, v1
 
     :goto_c
     if-ge v7, p1, :cond_23
 
-    .line 329
+    .line 341
     add-int v8, v6, v7
 
     aget v8, p0, v8
@@ -92,40 +92,40 @@
 
     if-le v8, p3, :cond_20
 
-    .line 330
+    .line 342
     if-ge v7, v4, :cond_19
 
     move v4, v7
 
-    .line 331
+    .line 343
     :cond_19
     if-le v7, v0, :cond_1c
 
     move v0, v7
 
-    .line 332
+    .line 344
     :cond_1c
     if-ge v3, v5, :cond_1f
 
     move v5, v3
 
-    .line 333
+    .line 345
     :cond_1f
     move v2, v3
 
-    .line 328
+    .line 340
     :cond_20
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_c
 
-    .line 326
+    .line 338
     :cond_23
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_7
 
-    .line 337
+    .line 349
     :cond_26
     if-gez v0, :cond_2a
 
@@ -133,7 +133,7 @@
 
     return-object p0
 
-    .line 338
+    .line 350
     :cond_2a
     int-to-float p0, v4
 
@@ -183,15 +183,15 @@
 .method static alternating(II)[[I
     .registers 9
 
-    .line 38
+    .line 46
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 39
+    .line 47
     nop
 
-    .line 40
+    .line 48
     const/4 v1, 0x0
 
     move v2, v1
@@ -199,7 +199,7 @@
     :goto_8
     if-lez p0, :cond_3a
 
-    .line 41
+    .line 49
     rem-int/lit8 v3, v2, 0x2
 
     if-nez v3, :cond_10
@@ -216,10 +216,10 @@
 
     move-result v3
 
-    .line 43
+    .line 51
     sub-int v4, p1, v3
 
-    .line 44
+    .line 52
     if-lez v2, :cond_2f
 
     add-int/lit8 v5, v2, -0x1
@@ -247,7 +247,7 @@
     :cond_2e
     add-int/2addr v4, v6
 
-    .line 45
+    .line 53
     :cond_2f
     filled-new-array {v3, v4}, [I
 
@@ -255,15 +255,15 @@
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 46
+    .line 54
     sub-int/2addr p0, v3
 
-    .line 40
+    .line 48
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_8
 
-    .line 48
+    .line 56
     :cond_3a
     new-array p0, v1, [[I
 
@@ -293,10 +293,43 @@
     return p0
 .end method
 
+.method static editInGrid(II)Z
+    .registers 3
+
+    .line 32
+    const/4 v0, 0x1
+
+    if-ne p0, v0, :cond_12
+
+    add-int/lit8 p0, p1, 0x1
+
+    invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->rows(I)[[I
+
+    move-result-object p0
+
+    array-length p0, p0
+
+    invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->rows(I)[[I
+
+    move-result-object p1
+
+    array-length p1, p1
+
+    if-ne p0, p1, :cond_12
+
+    goto :goto_13
+
+    :cond_12
+    const/4 v0, 0x0
+
+    :goto_13
+    return v0
+.end method
+
 .method static footerMiddle(IIII)I
     .registers 4
 
-    .line 269
+    .line 281
     mul-int/lit8 p2, p2, 0x2
 
     add-int/2addr p1, p2
@@ -321,7 +354,7 @@
 .method static glyphPlacement([FFFFFFFF)Z
     .registers 12
 
-    .line 311
+    .line 323
     sub-float v0, p3, p1
 
     sub-float v1, p4, p2
@@ -330,7 +363,7 @@
 
     move-result v0
 
-    .line 312
+    .line 324
     const/4 v1, 0x0
 
     cmpl-float v2, v0, v1
@@ -345,11 +378,11 @@
 
     goto :goto_27
 
-    .line 313
+    .line 325
     :cond_13
     div-float/2addr p7, v0
 
-    .line 314
+    .line 326
     add-float/2addr p1, p3
 
     mul-float/2addr p1, p7
@@ -362,7 +395,7 @@
 
     aput p5, p0, v3
 
-    .line 315
+    .line 327
     add-float/2addr p2, p4
 
     mul-float/2addr p2, p7
@@ -375,15 +408,15 @@
 
     aput p6, p0, p1
 
-    .line 316
+    .line 328
     const/4 p2, 0x2
 
     aput p7, p0, p2
 
-    .line 317
+    .line 329
     return p1
 
-    .line 312
+    .line 324
     :cond_27
     :goto_27
     return v3
@@ -392,25 +425,25 @@
 .method static headerLines(FFFF)[F
     .registers 7
 
-    .line 360
+    .line 372
     const v0, 0x3fa8f5c2    # 1.3199999f
 
     mul-float/2addr v0, p1
 
-    .line 361
+    .line 373
     const v1, 0x3f9c28f6    # 1.22f
 
     mul-float/2addr v1, p2
 
-    .line 362
+    .line 374
     add-float/2addr v1, v0
 
-    .line 363
+    .line 375
     invoke-static {v1, p3}, Ljava/lang/Math;->max(FF)F
 
     move-result p3
 
-    .line 364
+    .line 376
     sub-float v1, p3, v1
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -419,7 +452,7 @@
 
     add-float/2addr p0, v1
 
-    .line 365
+    .line 377
     const v1, 0x3f828f5c    # 1.02f
 
     mul-float/2addr p1, v1
@@ -454,25 +487,49 @@
 .end method
 
 .method static honeycomb([[IIIFIF)[I
-    .registers 25
+    .registers 13
 
-    .line 174
+    .line 182
+    const/4 v6, 0x6
+
+    move-object v0, p0
+
+    move v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move v4, p4
+
+    move v5, p5
+
+    invoke-static/range {v0 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->honeycomb([[IIIFIFI)[I
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static honeycomb([[IIIFIFI)[I
+    .registers 26
+
+    .line 187
     move-object/from16 v0, p0
 
     move/from16 v1, p1
 
-    .line 175
     invoke-static/range {p3 .. p3}, Ljava/lang/Math;->round(F)I
 
     move-result v2
 
-    const/4 v3, 0x5
+    add-int/lit8 v3, p6, -0x1
 
     mul-int v3, v3, p4
 
     sub-int v4, p2, v3
 
-    div-int/lit8 v4, v4, 0x6
+    div-int v4, v4, p6
 
     invoke-static {v2, v4}, Ljava/lang/Math;->min(II)I
 
@@ -484,7 +541,7 @@
 
     move-result v2
 
-    .line 176
+    .line 188
     int-to-float v5, v2
 
     mul-float v5, v5, p5
@@ -493,11 +550,11 @@
 
     float-to-int v5, v5
 
-    .line 177
+    .line 189
     add-int v6, v2, p4
 
-    .line 178
-    mul-int/lit8 v7, v2, 0x6
+    .line 190
+    mul-int v7, p6, v2
 
     add-int/2addr v7, v3
 
@@ -505,24 +562,24 @@
 
     div-int/lit8 v3, v3, 0x2
 
-    .line 179
+    .line 191
     sub-int v7, v2, v5
 
     invoke-static {v4, v7}, Ljava/lang/Math;->max(II)I
 
     move-result v7
 
-    .line 180
+    .line 192
     mul-int/lit8 v8, v1, 0x2
 
     add-int/lit8 v8, v8, 0x2
 
     new-array v8, v8, [I
 
-    .line 181
+    .line 193
     nop
 
-    .line 182
+    .line 194
     const/4 v9, 0x0
 
     const/4 v10, -0x1
@@ -531,14 +588,14 @@
 
     move v12, v11
 
-    :goto_38
+    :goto_39
     array-length v13, v0
 
-    if-ge v11, v13, :cond_68
+    if-ge v11, v13, :cond_69
 
-    if-ge v12, v1, :cond_68
+    if-ge v12, v1, :cond_69
 
-    .line 183
+    .line 195
     aget-object v13, v0, v11
 
     aget v13, v13, v4
@@ -549,19 +606,19 @@
 
     add-int/2addr v13, v3
 
-    .line 184
+    .line 196
     move v14, v9
 
-    :goto_46
+    :goto_47
     aget-object v15, v0, v11
 
     aget v15, v15, v9
 
-    if-ge v14, v15, :cond_65
+    if-ge v14, v15, :cond_66
 
-    if-ge v12, v1, :cond_65
+    if-ge v12, v1, :cond_66
 
-    .line 185
+    .line 197
     mul-int/lit8 v10, v12, 0x2
 
     add-int/lit8 v15, v10, 0x2
@@ -572,64 +629,64 @@
 
     aput v16, v8, v15
 
-    .line 186
+    .line 198
     add-int/lit8 v10, v10, 0x3
 
     mul-int v15, v11, v7
 
     aput v15, v8, v10
 
-    .line 187
+    .line 199
     add-int/lit8 v12, v12, 0x1
 
-    .line 188
+    .line 200
     nop
 
-    .line 184
+    .line 196
     add-int/lit8 v14, v14, 0x1
 
     move v10, v11
 
-    goto :goto_46
+    goto :goto_47
 
-    .line 182
-    :cond_65
+    .line 194
+    :cond_66
     add-int/lit8 v11, v11, 0x1
 
-    goto :goto_38
+    goto :goto_39
 
-    .line 192
-    :cond_68
+    .line 204
+    :cond_69
     array-length v11, v0
 
     move v13, v9
 
-    .line 193
-    :goto_6a
-    if-ge v12, v1, :cond_9e
+    .line 205
+    :goto_6b
+    if-ge v12, v1, :cond_9f
 
-    .line 194
+    .line 206
     array-length v10, v0
 
     sub-int v10, v11, v10
 
-    .line 195
+    .line 207
     mul-int/lit8 v14, v12, 0x2
 
     add-int/lit8 v15, v14, 0x2
 
     rem-int/lit8 v10, v10, 0x2
 
-    if-nez v10, :cond_7a
+    if-nez v10, :cond_7b
 
     move/from16 v16, v9
 
-    goto :goto_7c
+    goto :goto_7d
 
-    :cond_7a
+    :cond_7b
     div-int/lit8 v16, v6, 0x2
 
-    :goto_7c
+    :goto_7d
     add-int v16, v3, v16
 
     mul-int v17, v13, v6
@@ -638,77 +695,77 @@
 
     aput v16, v8, v15
 
-    .line 196
+    .line 208
     add-int/lit8 v14, v14, 0x3
 
     mul-int v15, v11, v7
 
     aput v15, v8, v14
 
-    .line 197
+    .line 209
     add-int/lit8 v12, v12, 0x1
 
-    .line 198
+    .line 210
     nop
 
-    .line 199
+    .line 211
     add-int/2addr v13, v4
 
-    rsub-int/lit8 v10, v10, 0x6
+    sub-int v10, p6, v10
 
-    if-ne v13, v10, :cond_97
+    if-ne v13, v10, :cond_98
 
-    .line 200
+    .line 212
     nop
 
-    .line 201
+    .line 213
     add-int/lit8 v10, v11, 0x1
 
     move v13, v9
 
-    goto :goto_98
+    goto :goto_99
 
-    .line 199
-    :cond_97
+    .line 211
+    :cond_98
     move v10, v11
 
-    .line 203
-    :goto_98
+    .line 215
+    :goto_99
     move/from16 v18, v11
 
     move v11, v10
 
     move/from16 v10, v18
 
-    goto :goto_6a
+    goto :goto_6b
 
-    .line 204
-    :cond_9e
+    .line 216
+    :cond_9f
     aput v2, v8, v9
 
-    .line 205
-    if-gez v10, :cond_a3
+    .line 217
+    if-gez v10, :cond_a4
 
-    goto :goto_a7
+    goto :goto_a8
 
-    :cond_a3
+    :cond_a4
     add-int/2addr v10, v4
 
     mul-int/2addr v10, v7
 
     add-int v9, v10, v5
 
-    :goto_a7
+    :goto_a8
     aput v9, v8, v4
 
-    .line 206
+    .line 218
     return-object v8
 .end method
 
 .method static honeycombRows(II)[[I
     .registers 8
 
-    .line 56
+    .line 64
     const/4 v0, 0x0
 
     if-gtz p0, :cond_6
@@ -717,7 +774,7 @@
 
     return-object p0
 
-    .line 57
+    .line 65
     :cond_6
     add-int v1, p0, p1
 
@@ -725,12 +782,12 @@
 
     div-int/2addr v1, p1
 
-    .line 58
+    .line 66
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout$Search;
 
     invoke-direct {v2, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout$Search;-><init>(II)V
 
-    .line 59
+    .line 67
     move v3, v1
 
     :goto_11
@@ -738,10 +795,10 @@
 
     if-gt v3, v4, :cond_28
 
-    .line 60
+    .line 68
     invoke-virtual {v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout$Search;->run(I)V
 
-    .line 61
+    .line 69
     iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout$Search;->best:[[I
 
     if-eqz v4, :cond_25
@@ -756,13 +813,13 @@
 
     goto :goto_28
 
-    .line 59
+    .line 67
     :cond_25
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_11
 
-    .line 63
+    .line 71
     :cond_28
     :goto_28
     iget-object v3, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout$Search;->best:[[I
@@ -773,17 +830,17 @@
 
     return-object p0
 
-    .line 64
+    .line 72
     :cond_2f
     new-array v2, v1, [[I
 
-    .line 65
+    .line 73
     nop
 
     :goto_32
     if-ge v0, v1, :cond_47
 
-    .line 66
+    .line 74
     mul-int v3, v0, p1
 
     sub-int v3, p0, v3
@@ -792,7 +849,7 @@
 
     move-result v3
 
-    .line 67
+    .line 75
     sub-int v4, p1, v3
 
     filled-new-array {v3, v4}, [I
@@ -801,12 +858,12 @@
 
     aput-object v3, v2, v0
 
-    .line 65
+    .line 73
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_32
 
-    .line 69
+    .line 77
     :cond_47
     return-object v2
 .end method
@@ -814,7 +871,7 @@
 .method static insetOverlap(II)I
     .registers 3
 
-    .line 281
+    .line 293
     const/4 v0, 0x0
 
     invoke-static {v0, p1}, Ljava/lang/Math;->max(II)I
@@ -833,12 +890,12 @@
 .method static junctionCentre(IIIII)[F
     .registers 6
 
-    .line 241
+    .line 253
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions;->rowAbove(I)I
 
     move-result p0
 
-    .line 242
+    .line 254
     int-to-float p1, p1
 
     int-to-float p3, p3
@@ -883,7 +940,7 @@
 .method static materialCanvas(FF)Z
     .registers 3
 
-    .line 300
+    .line 312
     const/high16 v0, 0x41800000    # 16.0f
 
     cmpl-float v0, p0, v0
@@ -953,7 +1010,7 @@
 .method static rows(I)[[I
     .registers 3
 
-    .line 29
+    .line 37
     sget v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->sCachedCount:I
 
     if-ne p0, v0, :cond_8
@@ -962,7 +1019,7 @@
 
     if-nez v0, :cond_1a
 
-    .line 30
+    .line 38
     :cond_8
     const/16 v0, 0x30
 
@@ -984,10 +1041,10 @@
     :goto_16
     sput-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->sCachedRows:[[I
 
-    .line 31
+    .line 39
     sput p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->sCachedCount:I
 
-    .line 33
+    .line 41
     :cond_1a
     sget-object p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalLayout;->sCachedRows:[[I
 
@@ -997,7 +1054,7 @@
 .method static scoopCentres(IIIIZ)[F
     .registers 6
 
-    .line 260
+    .line 272
     int-to-float p2, p2
 
     const/high16 v0, 0x40000000    # 2.0f
@@ -1008,7 +1065,7 @@
 
     div-float/2addr p3, v0
 
-    .line 261
+    .line 273
     if-eqz p4, :cond_b
 
     int-to-float p0, p0
@@ -1049,12 +1106,12 @@
 .method static scooped(I[I)Z
     .registers 6
 
-    .line 247
+    .line 259
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions;->below(I)I
 
     move-result p0
 
-    .line 248
+    .line 260
     const/4 v0, -0x1
 
     const/4 v1, 0x0
@@ -1065,7 +1122,7 @@
 
     goto :goto_19
 
-    .line 249
+    .line 261
     :cond_b
     array-length v0, p1
 
@@ -1087,11 +1144,11 @@
 
     goto :goto_d
 
-    .line 250
+    .line 262
     :cond_18
     return v1
 
-    .line 248
+    .line 260
     :cond_19
     :goto_19
     return v1
@@ -1100,7 +1157,7 @@
 .method static textCentres([FFFFFF)V
     .registers 10
 
-    .line 218
+    .line 230
     invoke-static {p4}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v0
@@ -1113,20 +1170,20 @@
 
     if-eqz v0, :cond_12
 
-    .line 219
+    .line 231
     div-float/2addr p1, v3
 
     aput p1, p0, v2
 
-    .line 220
+    .line 232
     const/high16 p1, 0x7fc00000    # Float.NaN
 
     aput p1, p0, v1
 
-    .line 221
+    .line 233
     return-void
 
-    .line 223
+    .line 235
     :cond_12
     add-float/2addr p2, p3
 
@@ -1142,14 +1199,14 @@
 
     div-float/2addr p1, v3
 
-    .line 224
+    .line 236
     div-float/2addr p3, v3
 
     add-float/2addr p3, p1
 
     aput p3, p0, v2
 
-    .line 225
+    .line 237
     add-float/2addr p1, p2
 
     div-float/2addr p4, v3
@@ -1158,14 +1215,14 @@
 
     aput p1, p0, v1
 
-    .line 226
+    .line 238
     return-void
 .end method
 
 .method static wideBlockHeight(III)I
     .registers 4
 
-    .line 232
+    .line 244
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Ljava/lang/Math;->max(II)I
@@ -1176,7 +1233,7 @@
 
     div-int/lit8 p0, p0, 0x2
 
-    .line 233
+    .line 245
     if-nez p0, :cond_c
 
     goto :goto_12

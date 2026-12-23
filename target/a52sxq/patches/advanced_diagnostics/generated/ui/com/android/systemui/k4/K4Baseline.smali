@@ -113,7 +113,7 @@
 .method static erase(Landroid/content/SharedPreferences$Editor;)Landroid/content/SharedPreferences$Editor;
     .registers 2
 
-    .line 29
+    .line 30
     const-string v0, "lab_boot"
 
     invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
@@ -121,6 +121,24 @@
     move-result-object p0
 
     const-string v0, "lab_radios"
+
+    invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "slot_used"
+
+    invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "slot_boot"
+
+    invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "slot_done"
 
     invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
@@ -134,14 +152,14 @@
 .method observe(Ljava/lang/String;Ljava/lang/String;)V
     .registers 8
 
-    .line 51
+    .line 52
     iget v0, p0, Lcom/android/systemui/k4/K4Baseline;->boot:I
 
     if-gez v0, :cond_5
 
     return-void
 
-    .line 52
+    .line 53
     :cond_5
     const/4 v0, 0x0
 
@@ -152,12 +170,12 @@
 
     if-ge v1, v2, :cond_58
 
-    .line 53
+    .line 54
     sget-object v2, Lcom/android/systemui/k4/K4Baseline;->STATES:[[Ljava/lang/String;
 
     aget-object v2, v2, v1
 
-    .line 54
+    .line 55
     aget-object v3, v2, v0
 
     invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -166,12 +184,12 @@
 
     if-nez v3, :cond_19
 
-    .line 52
+    .line 53
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_7
 
-    .line 55
+    .line 56
     :cond_19
     const/4 p1, 0x1
 
@@ -200,7 +218,7 @@
 
     move v0, v4
 
-    .line 56
+    .line 57
     :cond_2e
     :goto_2e
     iget p1, p0, Lcom/android/systemui/k4/K4Baseline;->radios:I
@@ -219,15 +237,15 @@
 
     or-int/2addr p1, p2
 
-    .line 57
+    .line 58
     iget p2, p0, Lcom/android/systemui/k4/K4Baseline;->radios:I
 
     if-eq p1, p2, :cond_57
 
-    .line 58
+    .line 59
     iput p1, p0, Lcom/android/systemui/k4/K4Baseline;->radios:I
 
-    .line 59
+    .line 60
     iget-object p1, p0, Lcom/android/systemui/k4/K4Baseline;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -252,11 +270,11 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 61
+    .line 62
     :cond_57
     return-void
 
-    .line 63
+    .line 64
     :cond_58
     return-void
 .end method
@@ -264,7 +282,7 @@
 .method restore(Lcom/android/systemui/k4/K4Network$Sink;)V
     .registers 13
 
-    .line 33
+    .line 34
     iget-object v0, p0, Lcom/android/systemui/k4/K4Baseline;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "lab_boot"
@@ -285,7 +303,7 @@
 
     move-result v1
 
-    .line 35
+    .line 36
     iget-object v2, p0, Lcom/android/systemui/k4/K4Baseline;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -298,7 +316,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 36
+    .line 37
     if-ltz v0, :cond_8d
 
     iget v2, p0, Lcom/android/systemui/k4/K4Baseline;->boot:I
@@ -321,7 +339,7 @@
 
     goto :goto_8d
 
-    .line 37
+    .line 38
     :cond_32
     move v2, v3
 
@@ -347,7 +365,7 @@
 
     goto :goto_33
 
-    .line 38
+    .line 39
     :cond_42
     const-string v2, "baseline"
 
@@ -355,20 +373,20 @@
 
     invoke-interface {p1, v2, v6}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 39
+    .line 40
     move v7, v3
 
     :goto_4a
     if-ge v7, v4, :cond_65
 
-    .line 40
+    .line 41
     mul-int/lit8 v8, v7, 0x2
 
     shr-int v8, v1, v8
 
     and-int/2addr v8, v5
 
-    .line 41
+    .line 42
     if-eqz v8, :cond_62
 
     sget-object v9, Lcom/android/systemui/k4/K4Baseline;->STATES:[[Ljava/lang/String;
@@ -385,13 +403,13 @@
 
     invoke-interface {p1, v9, v8}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 39
+    .line 40
     :cond_62
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_4a
 
-    .line 43
+    .line 44
     :cond_65
     iget v1, p0, Lcom/android/systemui/k4/K4Baseline;->boot:I
 
@@ -401,7 +419,7 @@
 
     invoke-interface {p1, v4, v6}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 45
+    .line 46
     :cond_6e
     sget-object v1, Lcom/android/systemui/k4/K4Baseline;->STATES:[[Ljava/lang/String;
 
@@ -424,7 +442,7 @@
 
     goto :goto_72
 
-    .line 46
+    .line 47
     :cond_80
     iget v1, p0, Lcom/android/systemui/k4/K4Baseline;->boot:I
 
@@ -434,14 +452,14 @@
 
     invoke-interface {p1, v4, v3}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 47
+    .line 48
     :cond_89
     invoke-interface {p1, v2, v3}, Lcom/android/systemui/k4/K4Network$Sink;->event(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 48
+    .line 49
     return-void
 
-    .line 36
+    .line 37
     :cond_8d
     :goto_8d
     return-void

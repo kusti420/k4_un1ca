@@ -339,6 +339,14 @@ run_script "$A" "$W" "$MOD/settings.sh"; eq "settings.sh again status" "$?" "0"
 eq "second run changes nothing" "$(sums "$S")" "$SUM2"
 rm -rf "$A/product"
 run_script "$A" "$W" "$MOD/settings.sh"; eq "settings.sh without the overlay sources" "$?" "1"
+# the controller calls OwnerOnly: a SecSettings without it would crash the page, so nothing may be installed
+CASE="settings without OwnerOnly"
+mk_settings "$T/noowner"; mkdir -p "$T/noowner/product/overlay/OneUi6Volume/OneUi6Volume.apk"
+find "$T/noowner" -name OwnerOnly.smali -delete
+BEFORE="$(sums "$T/noowner")"
+run_script "$T/noowner" "$W" "$MOD/settings.sh"; eq "status" "$?" "1"
+eq "nothing written" "$(sums "$T/noowner")" "$BEFORE"
+CASE="settings"
 cp -r "$MOD/settings" "$T/settings_src"
 APKTOOL_JAR="$APKTOOL_JAR" SRC_DIR="$SRC_DIR" bash "$T/settings_src/build.sh" > "$T/build.log" 2>&1 && ok || bad "settings/build.sh: $(tail -5 "$T/build.log")"
 cmp -s "$T/settings_src/OneUi6VolumeController.smali" "$MOD/settings/OneUi6VolumeController.smali" && ok \

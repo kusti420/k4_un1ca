@@ -138,6 +138,9 @@ with tempfile.TemporaryDirectory() as d:
 # Exercise the real form, including binding and listeners. Programmatic initial
 # checks happen before the user listener is attached, just as on Android.
 spec = (app / "ModuleSpec.java").read_text()
+# The sentences check() words, as they are in ModuleSpec; the form gets the English ones.
+words = section(spec, "interface Words {", "\n    }") + "\n" + "\n".join(
+    line for line in spec.splitlines() if line.startswith(("    static final Words ENGLISH", "    static final String "))) + "\n"
 fields = """
 import java.util.*;
 import java.util.regex.Pattern;
@@ -165,7 +168,9 @@ class Fields {
         Context getContext() { return new Context(); }
         void addView(Object v, int layout) {}
     }
+    static ModuleSpec.Words words(Context c) { return ModuleSpec.ENGLISH; }
     static class TextView {
+        Context getContext() { return new Context(); }
         String text="";
         void setText(Object t) { text=t.toString(); }
         void setTextColor(int c) {}
@@ -274,7 +279,7 @@ class Fields {
         System.out.println("Optional set and bool form values, validation and draft restoration passed");
     }
 }
-""".replace("SETTING_CLASS", section(spec, "static final class Setting {", "\n    }")).replace(
+""".replace("SETTING_CLASS", words + section(spec, "static final class Setting {", "\n    }")).replace(
     "FORMAT_METHOD", section(spec, "static String fmt(Double d)", "\n    }")).replace(
     "FORM_CLASS", section(ui, "static final class SettingsForm {", "\n    }"))
 with tempfile.TemporaryDirectory() as d:

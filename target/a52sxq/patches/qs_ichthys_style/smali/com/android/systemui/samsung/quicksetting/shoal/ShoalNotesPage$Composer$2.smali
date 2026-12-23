@@ -40,14 +40,14 @@
         }
     .end annotation
 
-    .line 1629
+    .line 1726
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->val$idx:I
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1630
+    .line 1727
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -56,14 +56,14 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
-    .line 1631
+    .line 1728
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->path:Landroid/graphics/Path;
 
-    .line 1629
+    .line 1726
     return-void
 .end method
 
@@ -72,7 +72,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 13
 
-    .line 1635
+    .line 1732
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->getWidth()I
 
     move-result v0
@@ -83,7 +83,7 @@
 
     div-float/2addr v0, v1
 
-    .line 1636
+    .line 1733
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->val$idx:I
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
@@ -107,7 +107,7 @@
     :cond_1a
     const/4 v2, 0x0
 
-    .line 1637
+    .line 1734
     :goto_1b
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
@@ -115,7 +115,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1638
+    .line 1735
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
@@ -140,7 +140,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1639
+    .line 1736
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
     if-eqz v2, :cond_43
@@ -167,7 +167,7 @@
     :goto_4b
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1640
+    .line 1737
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -182,12 +182,12 @@
 
     invoke-virtual {p1, v0, v0, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1641
+    .line 1738
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->val$idx:I
 
     if-nez v1, :cond_96
 
-    .line 1642
+    .line 1739
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -246,7 +246,7 @@
 
     goto :goto_bf
 
-    .line 1645
+    .line 1742
     :cond_96
     move-object v3, p1
 
@@ -256,7 +256,7 @@
 
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1646
+    .line 1743
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->p:Landroid/graphics/Paint;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
@@ -271,7 +271,7 @@
 
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1647
+    .line 1744
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer$2;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;
 
     iget-object p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Composer;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -290,7 +290,7 @@
 
     invoke-virtual {v3, v0, v0, p1, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1649
+    .line 1746
     :goto_bf
     return-void
 .end method

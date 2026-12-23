@@ -3,38 +3,40 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/BiConsumer;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/lang/StringBuilder;
+.field public final synthetic f$0:Ljava/lang/Process;
+
+.field public final synthetic f$1:Ljava/util/concurrent/atomic/AtomicBoolean;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/StringBuilder;)V
-    .registers 2
+.method public synthetic constructor <init>(Ljava/lang/Process;Ljava/util/concurrent/atomic/AtomicBoolean;)V
+    .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$0:Ljava/lang/StringBuilder;
+    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$0:Ljava/lang/Process;
+
+    iput-object p2, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$1:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;Ljava/lang/Object;)V
-    .registers 4
+.method public final run()V
+    .registers 3
 
     .line 0
-    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$0:Ljava/lang/StringBuilder;
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$0:Ljava/lang/Process;
 
-    check-cast p1, Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda1;->f$1:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    check-cast p2, Ljava/lang/Integer;
-
-    invoke-static {v0, p1, p2}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$parse$0(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/Integer;)V
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$moment$0(Ljava/lang/Process;Ljava/util/concurrent/atomic/AtomicBoolean;)V
 
     return-void
 .end method

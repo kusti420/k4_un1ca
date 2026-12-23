@@ -48,7 +48,7 @@
 .method private static accelerate(F)F
     .registers 1
 
-    .line 89
+    .line 94
     mul-float/2addr p0, p0
 
     return p0
@@ -88,7 +88,7 @@
 .method static clampToFloor(FFZ)F
     .registers 3
 
-    .line 52
+    .line 57
     if-eqz p2, :cond_a
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->clamp01(F)F
@@ -106,7 +106,7 @@
 .method static cornerDp(IF)F
     .registers 4
 
-    .line 70
+    .line 75
     const/4 v0, 0x0
 
     invoke-static {p1, v0}, Ljava/lang/Math;->max(FF)F
@@ -117,17 +117,17 @@
 
     div-float v1, p1, v1
 
-    .line 71
+    .line 76
     packed-switch p0, :pswitch_data_16
 
-    .line 74
+    .line 79
     return v1
 
-    .line 73
+    .line 78
     :pswitch_d
     return v0
 
-    .line 72
+    .line 77
     :pswitch_e
     const/high16 p0, 0x3e800000    # 0.25f
 
@@ -149,7 +149,7 @@
 .method static dragScale(FF)F
     .registers 4
 
-    .line 94
+    .line 99
     invoke-static {p0}, Ljava/lang/Math;->abs(F)F
 
     move-result p0
@@ -166,7 +166,7 @@
 
     move-result p0
 
-    .line 95
+    .line 100
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->clamp01(F)F
 
     move-result p1
@@ -183,14 +183,14 @@
 
     add-float/2addr p1, v0
 
-    .line 96
+    .line 101
     const v0, 0x3e19999a    # 0.15f
 
     mul-float/2addr p0, v0
 
     add-float/2addr p1, p0
 
-    .line 97
+    .line 102
     float-to-double p0, p1
 
     const-wide v0, 0x3ff1fa3f40000000L    # 1.1235954761505127
@@ -211,14 +211,14 @@
 .method static dragTick(JJFFJZ)Z
     .registers 10
 
-    .line 113
+    .line 118
     const/4 v0, 0x1
 
     if-eqz p8, :cond_4
 
     return v0
 
-    .line 114
+    .line 119
     :cond_4
     sub-long/2addr p0, p2
 
@@ -254,7 +254,7 @@
 .method static edgeScale(F)F
     .registers 5
 
-    .line 102
+    .line 107
     invoke-static {p0}, Ljava/lang/Math;->abs(F)F
 
     move-result p0
@@ -271,7 +271,7 @@
 
     move-result p0
 
-    .line 103
+    .line 108
     const v0, 0x3f733333    # 0.95f
 
     mul-float/2addr p0, v0
@@ -280,7 +280,7 @@
 
     add-float/2addr p0, v0
 
-    .line 104
+    .line 109
     float-to-double v0, p0
 
     const-wide v2, 0x3ff1fa3f40000000L    # 1.1235954761505127
@@ -301,7 +301,7 @@
 .method static floorX(FFFZ)F
     .registers 4
 
-    .line 57
+    .line 62
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->clamp01(F)F
 
     move-result p0
@@ -335,7 +335,7 @@
 .method static grabsFloor(FFFFZF)Z
     .registers 6
 
-    .line 62
+    .line 67
     invoke-static {p1, p2, p3, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessMath;->floorX(FFFZ)F
 
     move-result p1
@@ -397,10 +397,35 @@
     return p0
 .end method
 
+.method static percentText(I)Ljava/lang/String;
+    .registers 6
+
+    .line 47
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/text/NumberFormat;->getPercentInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
+
+    move-result-object v0
+
+    int-to-double v1, p0
+
+    const-wide/high16 v3, 0x4059000000000000L    # 100.0
+
+    div-double/2addr v1, v3
+
+    invoke-virtual {v0, v1, v2}, Ljava/text/NumberFormat;->format(D)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static showFloor(ZZ)Z
     .registers 2
 
-    .line 47
+    .line 52
     if-eqz p0, :cond_6
 
     if-eqz p1, :cond_6

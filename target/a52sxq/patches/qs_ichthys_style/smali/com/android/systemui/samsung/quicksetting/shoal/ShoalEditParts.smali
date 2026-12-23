@@ -9,6 +9,8 @@
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Chip;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$RoundButton;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pill;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Title;,
+        Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names;,
         Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Pal;
     }
 .end annotation
@@ -110,7 +112,7 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 66
+    .line 76
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$$ExternalSyntheticLambda0;
 
     invoke-direct {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$$ExternalSyntheticLambda0;-><init>()V
@@ -123,29 +125,68 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 23
+    .line 33
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
+.method static barSp(Landroid/content/Context;F)F
+    .registers 4
+
+    .line 367
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/content/res/Configuration;->fontScale:F
+
+    const v1, 0x3fa66666    # 1.3f
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    mul-float/2addr p1, v0
+
+    .line 368
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    mul-float/2addr p1, p0
+
+    .line 367
+    return p1
+.end method
+
 .method static boundsIn(Landroid/view/View;Landroid/view/View;)Landroid/graphics/RectF;
     .registers 5
 
-    .line 445
+    .line 720
     const/4 v0, 0x2
 
     new-array v1, v0, [I
 
     new-array v0, v0, [I
 
-    .line 446
+    .line 721
     invoke-virtual {p0, v1}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 447
+    .line 722
     invoke-virtual {p1, v0}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 448
+    .line 723
     const/4 p1, 0x0
 
     aget v2, v1, p1
@@ -166,7 +207,7 @@
 
     int-to-float v0, v1
 
-    .line 449
+    .line 724
     new-instance v1, Landroid/graphics/RectF;
 
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
@@ -193,19 +234,19 @@
 .method static dashed(Landroid/content/Context;I)Landroid/graphics/Paint;
     .registers 8
 
-    .line 184
+    .line 445
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 185
+    .line 446
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 186
+    .line 447
     const/high16 v2, 0x3fc00000    # 1.5f
 
     invoke-static {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->dp(Landroid/content/Context;F)F
@@ -214,7 +255,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 187
+    .line 448
     new-instance v2, Landroid/graphics/DashPathEffect;
 
     const/high16 v3, 0x40800000    # 4.0f
@@ -245,17 +286,17 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
 
-    .line 188
+    .line 449
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 189
+    .line 450
     return-object v0
 .end method
 
 .method static display(I)Landroid/graphics/Typeface;
     .registers 3
 
-    .line 120
+    .line 339
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sDisplay:Landroid/graphics/Typeface;
 
     if-nez v0, :cond_e
@@ -270,7 +311,7 @@
 
     sput-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sDisplay:Landroid/graphics/Typeface;
 
-    .line 121
+    .line 340
     :cond_e
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sDisplay:Landroid/graphics/Typeface;
 
@@ -286,7 +327,7 @@
 .method static dp(Landroid/content/Context;F)F
     .registers 2
 
-    .line 139
+    .line 358
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -305,7 +346,7 @@
 .method private static drawUndo(Landroid/graphics/Canvas;FFFLandroid/graphics/Paint;Z)V
     .registers 22
 
-    .line 291
+    .line 552
     move-object/from16 v0, p0
 
     move-object/from16 v1, p4
@@ -314,19 +355,19 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 292
+    .line 553
     new-instance v2, Landroid/graphics/Path;
 
     invoke-direct {v2}, Landroid/graphics/Path;-><init>()V
 
-    .line 293
+    .line 554
     const/high16 v3, 0x43a00000    # 320.0f
 
     const/high16 v4, 0x443e0000    # 760.0f
 
     invoke-virtual {v2, v3, v4}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 294
+    .line 555
     const v5, 0x443b2000    # 748.5f
 
     const v6, 0x43978000    # 303.0f
@@ -335,7 +376,7 @@
 
     invoke-virtual {v2, v6, v4, v7, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 295
+    .line 556
     const/high16 v5, 0x438c0000    # 280.0f
 
     const v8, 0x44384000    # 737.0f
@@ -344,24 +385,24 @@
 
     invoke-virtual {v2, v5, v8, v5, v9}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 296
+    .line 557
     const v8, 0x442fc000    # 703.0f
 
     const v10, 0x442ce000    # 691.5f
 
     invoke-virtual {v2, v5, v8, v7, v10}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 297
+    .line 558
     const/high16 v5, 0x442a0000    # 680.0f
 
     invoke-virtual {v2, v6, v5, v3, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 298
+    .line 559
     const/high16 v6, 0x440d0000    # 564.0f
 
     invoke-virtual {v2, v6, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 299
+    .line 560
     const/high16 v7, 0x44200000    # 640.0f
 
     const v8, 0x441cc000    # 627.0f
@@ -370,38 +411,38 @@
 
     invoke-virtual {v2, v8, v5, v10, v7}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 300
+    .line 561
     const/high16 v5, 0x44160000    # 600.0f
 
     const/high16 v7, 0x44070000    # 540.0f
 
     invoke-virtual {v2, v9, v5, v9, v7}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 301
+    .line 562
     const/high16 v5, 0x43dc0000    # 440.0f
 
     const/high16 v11, 0x43f00000    # 480.0f
 
     invoke-virtual {v2, v9, v11, v10, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 302
+    .line 563
     const/high16 v5, 0x43c80000    # 400.0f
 
     invoke-virtual {v2, v8, v5, v6, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 303
+    .line 564
     const/high16 v8, 0x439c0000    # 312.0f
 
     invoke-virtual {v2, v8, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 304
+    .line 565
     const/high16 v5, 0x43ee0000    # 476.0f
 
     const/high16 v9, 0x43c20000    # 388.0f
 
     invoke-virtual {v2, v9, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 305
+    .line 566
     const v5, 0x43f38000    # 487.0f
 
     const/high16 v10, 0x43fc0000    # 504.0f
@@ -410,14 +451,14 @@
 
     invoke-virtual {v2, v12, v5, v12, v10}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 306
+    .line 567
     const v5, 0x44024000    # 521.0f
 
     const/high16 v10, 0x44050000    # 532.0f
 
     invoke-virtual {v2, v12, v5, v9, v10}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 307
+    .line 568
     const v5, 0x43bc8000    # 377.0f
 
     const v10, 0x4407c000    # 543.0f
@@ -426,7 +467,7 @@
 
     invoke-virtual {v2, v5, v10, v13, v10}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 308
+    .line 569
     const/high16 v5, 0x44050000    # 532.0f
 
     const v14, 0x43ab8000    # 343.0f
@@ -435,12 +476,12 @@
 
     invoke-virtual {v2, v14, v10, v15, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 309
+    .line 570
     const/high16 v5, 0x433c0000    # 188.0f
 
     invoke-virtual {v2, v5, v9}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 310
+    .line 571
     const v10, 0x43338000    # 179.5f
 
     const v14, 0x43bb8000    # 375.0f
@@ -451,14 +492,14 @@
 
     invoke-virtual {v2, v11, v4, v10, v14}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 311
+    .line 572
     const/high16 v4, 0x43b80000    # 368.0f
 
     const/high16 v10, 0x43310000    # 177.0f
 
     invoke-virtual {v2, v10, v4, v10, v13}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 312
+    .line 573
     const v4, 0x43338000    # 179.5f
 
     const v11, 0x43ac8000    # 345.0f
@@ -467,47 +508,47 @@
 
     invoke-virtual {v2, v10, v14, v4, v11}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 313
+    .line 574
     const/high16 v4, 0x43360000    # 182.0f
 
     const/high16 v11, 0x43a90000    # 338.0f
 
     invoke-virtual {v2, v4, v11, v5, v15}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 314
+    .line 575
     invoke-virtual {v2, v15, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 315
+    .line 576
     const v4, 0x43ab8000    # 343.0f
 
     invoke-virtual {v2, v4, v10, v13, v10}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 316
+    .line 577
     const v4, 0x43bc8000    # 377.0f
 
     invoke-virtual {v2, v4, v10, v9, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 317
+    .line 578
     const/high16 v4, 0x43470000    # 199.0f
 
     const/high16 v5, 0x43580000    # 216.0f
 
     invoke-virtual {v2, v12, v4, v12, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 318
+    .line 579
     const/high16 v4, 0x43690000    # 233.0f
 
     const/high16 v5, 0x43740000    # 244.0f
 
     invoke-virtual {v2, v12, v4, v9, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 319
+    .line 580
     invoke-virtual {v2, v8, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 320
+    .line 581
     invoke-virtual {v2, v6, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 321
+    .line 582
     const v4, 0x4436a000    # 730.5f
 
     const v5, 0x43bf8000    # 383.0f
@@ -516,14 +557,14 @@
 
     invoke-virtual {v2, v8, v3, v4, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 322
+    .line 583
     const/high16 v4, 0x43df0000    # 446.0f
 
     const/high16 v5, 0x44480000    # 800.0f
 
     invoke-virtual {v2, v5, v4, v5, v7}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 323
+    .line 584
     const v4, 0x4436a000    # 730.5f
 
     const v7, 0x442e4000    # 697.0f
@@ -532,35 +573,35 @@
 
     invoke-virtual {v2, v5, v8, v4, v7}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 324
+    .line 585
     const v4, 0x44254000    # 661.0f
 
     const/high16 v5, 0x443e0000    # 760.0f
 
     invoke-virtual {v2, v4, v5, v6, v5}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 325
+    .line 586
     invoke-virtual {v2, v3, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 326
+    .line 587
     invoke-virtual {v2}, Landroid/graphics/Path;->close()V
 
-    .line 327
+    .line 588
     invoke-virtual {v0}, Landroid/graphics/Canvas;->save()I
 
     move-result v3
 
-    .line 328
+    .line 589
     invoke-virtual/range {p0 .. p2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 329
+    .line 590
     const/high16 v4, 0x44700000    # 960.0f
 
     div-float v4, p3, v4
 
     invoke-virtual {v0, v4, v4}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 330
+    .line 591
     if-eqz p5, :cond_124
 
     const/high16 v4, -0x40800000    # -1.0f
@@ -571,21 +612,21 @@
 
     invoke-virtual {v0, v4, v5, v6, v6}, Landroid/graphics/Canvas;->scale(FFFF)V
 
-    .line 331
+    .line 592
     :cond_124
     invoke-virtual {v0, v2, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 332
+    .line 593
     invoke-virtual {v0, v3}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 333
+    .line 594
     return-void
 .end method
 
 .method private static family(Ljava/lang/String;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
     .registers 4
 
-    .line 114
+    .line 333
     const/4 v0, 0x0
 
     move-object v1, v0
@@ -598,12 +639,12 @@
 
     move-result-object v0
 
-    .line 115
+    .line 334
     invoke-static {p0, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object p0
 
-    .line 116
+    .line 335
     if-eqz p0, :cond_12
 
     if-eq p0, v0, :cond_12
@@ -617,26 +658,26 @@
 .method static glyph(Landroid/graphics/Canvas;Landroid/content/Context;IFFFI)V
     .registers 17
 
-    .line 266
+    .line 527
     new-instance v4, Landroid/graphics/Paint;
 
     const/4 v6, 0x1
 
     invoke-direct {v4, v6}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 267
+    .line 528
     move/from16 v0, p6
 
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 268
+    .line 529
     const/4 v7, 0x0
 
     const/4 v0, 0x4
 
     if-ne p2, v0, :cond_28
 
-    .line 269
+    .line 530
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -658,7 +699,7 @@
     :cond_1f
     move v5, v7
 
-    .line 270
+    .line 531
     :goto_20
     move-object v0, p0
 
@@ -670,16 +711,16 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->drawUndo(Landroid/graphics/Canvas;FFFLandroid/graphics/Paint;Z)V
 
-    .line 271
+    .line 532
     return-void
 
-    .line 273
+    .line 534
     :cond_28
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v4, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 274
+    .line 535
     const v1, 0x3fe66666    # 1.8f
 
     invoke-static {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->dp(Landroid/content/Context;F)F
@@ -688,17 +729,17 @@
 
     invoke-virtual {v4, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 275
+    .line 536
     sget-object p1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v4, p1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 277
+    .line 538
     const/4 p1, 0x2
 
     packed-switch p2, :pswitch_data_9e
 
-    .line 281
+    .line 542
     new-array p2, p1, [[F
 
     new-array v1, v0, [F
@@ -715,7 +756,7 @@
 
     goto :goto_7c
 
-    .line 280
+    .line 541
     :pswitch_51
     new-array p2, p1, [[F
 
@@ -733,7 +774,7 @@
 
     goto :goto_7c
 
-    .line 279
+    .line 540
     :pswitch_62
     new-array p2, v6, [[F
 
@@ -745,7 +786,7 @@
 
     goto :goto_7c
 
-    .line 278
+    .line 539
     :pswitch_6c
     new-array p2, p1, [[F
 
@@ -761,7 +802,7 @@
 
     aput-object v0, p2, v6
 
-    .line 283
+    .line 544
     :goto_7c
     array-length v8, p2
 
@@ -812,7 +853,7 @@
 
     goto :goto_7e
 
-    .line 284
+    .line 545
     :cond_9d
     return-void
 
@@ -883,7 +924,7 @@
 .method static synthetic lambda$static$0(F)F
     .registers 7
 
-    .line 67
+    .line 77
     const/4 v0, 0x0
 
     cmpg-float v1, p0, v0
@@ -892,7 +933,7 @@
 
     return v0
 
-    .line 68
+    .line 78
     :cond_6
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -902,7 +943,7 @@
 
     return v0
 
-    .line 69
+    .line 79
     :cond_d
     const-wide/high16 v0, 0x4034000000000000L    # 20.0
 
@@ -914,7 +955,7 @@
 
     mul-double/2addr v2, v0
 
-    .line 70
+    .line 80
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     add-double v4, v2, v0
@@ -937,7 +978,7 @@
 .method static lineHeight(Landroid/widget/TextView;F)V
     .registers 4
 
-    .line 166
+    .line 427
     invoke-virtual {p0}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -952,7 +993,7 @@
 
     move-result p1
 
-    .line 167
+    .line 428
     invoke-virtual {p0}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v0
@@ -961,7 +1002,7 @@
 
     move-result-object v0
 
-    .line 168
+    .line 429
     iget v1, v0, Landroid/graphics/Paint$FontMetricsInt;->descent:I
 
     iget v0, v0, Landroid/graphics/Paint$FontMetricsInt;->ascent:I
@@ -976,14 +1017,14 @@
 
     invoke-virtual {p0, p1, v0}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 169
+    .line 430
     return-void
 .end method
 
 .method static mono(I)Landroid/graphics/Typeface;
     .registers 3
 
-    .line 125
+    .line 344
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sMono:Landroid/graphics/Typeface;
 
     if-nez v0, :cond_e
@@ -998,7 +1039,7 @@
 
     sput-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sMono:Landroid/graphics/Typeface;
 
-    .line 126
+    .line 345
     :cond_e
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sMono:Landroid/graphics/Typeface;
 
@@ -1014,7 +1055,7 @@
 .method static px(Landroid/content/Context;F)I
     .registers 2
 
-    .line 143
+    .line 362
     invoke-static {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->dp(Landroid/content/Context;F)F
 
     move-result p0
@@ -1029,7 +1070,7 @@
 .method static space(Landroid/content/Context;)Landroid/view/View;
     .registers 2
 
-    .line 440
+    .line 715
     new-instance v0, Landroid/view/View;
 
     invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -1040,7 +1081,7 @@
 .method static str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 174
+    .line 435
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1054,7 +1095,7 @@
 
     move-result p1
 
-    .line 175
+    .line 436
     if-eqz p1, :cond_13
 
     invoke-virtual {p0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
@@ -1065,15 +1106,15 @@
 
     return-object p0
 
-    .line 177
+    .line 438
     :cond_13
     goto :goto_15
 
-    .line 176
+    .line 437
     :catchall_14
     move-exception p0
 
-    .line 178
+    .line 439
     :goto_15
     return-object p2
 .end method
@@ -1081,7 +1122,7 @@
 .method static text(I)Landroid/graphics/Typeface;
     .registers 3
 
-    .line 130
+    .line 349
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sText:Landroid/graphics/Typeface;
 
     if-nez v0, :cond_e
@@ -1096,7 +1137,7 @@
 
     sput-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sText:Landroid/graphics/Typeface;
 
-    .line 131
+    .line 350
     :cond_e
     sget-object v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->sText:Landroid/graphics/Typeface;
 
@@ -1112,43 +1153,43 @@
 .method static text(Landroid/content/Context;Landroid/graphics/Typeface;FII)Landroid/widget/TextView;
     .registers 6
 
-    .line 148
+    .line 409
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 149
+    .line 410
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 150
+    .line 411
     const/4 p0, 0x2
 
     invoke-virtual {v0, p0, p2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 151
+    .line 412
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 152
+    .line 413
     const/4 p0, 0x0
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 153
+    .line 414
     invoke-virtual {v0, p4}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 154
+    .line 415
     sget-object p0, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 155
+    .line 416
     const/4 p0, 0x1
 
     if-ne p4, p0, :cond_21
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 156
+    .line 417
     :cond_21
     return-object v0
 .end method
@@ -1156,9 +1197,9 @@
 .method static tracking(Landroid/widget/TextView;F)V
     .registers 2
 
-    .line 161
+    .line 422
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 162
+    .line 423
     return-void
 .end method

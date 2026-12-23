@@ -3,74 +3,52 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$EyeAction;
+.implements Landroid/content/DialogInterface$OnShowListener;
 
 
 # instance fields
-.field public final synthetic f$0:Ljava/lang/Object;
+.field public final synthetic f$0:[Landroid/net/Uri;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Landroid/content/ContentResolver;
 
-.field public final synthetic f$2:Lcom/android/systemui/plugins/qs/QSTile;
+.field public final synthetic f$2:Landroid/database/ContentObserver;
 
-.field public final synthetic f$3:Landroid/view/View;
-
-.field public final synthetic f$4:Ljava/lang/Runnable;
-
-.field public final synthetic f$5:I
-
-.field public final synthetic f$6:I
+.field public final synthetic f$3:Ljava/lang/Runnable;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Object;ILcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Ljava/lang/Runnable;II)V
-    .registers 8
+.method public synthetic constructor <init>([Landroid/net/Uri;Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;)V
+    .registers 5
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$0:Ljava/lang/Object;
+    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$0:[Landroid/net/Uri;
 
-    iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$1:I
+    iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$1:Landroid/content/ContentResolver;
 
-    iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$2:Lcom/android/systemui/plugins/qs/QSTile;
+    iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$2:Landroid/database/ContentObserver;
 
-    iput-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$3:Landroid/view/View;
-
-    iput-object p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$4:Ljava/lang/Runnable;
-
-    iput p6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$5:I
-
-    iput p7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$6:I
+    iput-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$3:Ljava/lang/Runnable;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final open(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;)Z
-    .registers 10
+.method public final onShow(Landroid/content/DialogInterface;)V
+    .registers 6
 
     .line 0
-    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$0:Ljava/lang/Object;
+    iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$0:[Landroid/net/Uri;
 
-    iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$1:I
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$1:Landroid/content/ContentResolver;
 
-    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$2:Lcom/android/systemui/plugins/qs/QSTile;
+    iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$2:Landroid/database/ContentObserver;
 
-    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$3:Landroid/view/View;
+    iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$3:Ljava/lang/Runnable;
 
-    iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$4:Ljava/lang/Runnable;
+    invoke-static {v0, v1, v2, v3, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->lambda$follow$0([Landroid/net/Uri;Landroid/content/ContentResolver;Landroid/database/ContentObserver;Ljava/lang/Runnable;Landroid/content/DialogInterface;)V
 
-    iget v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$5:I
-
-    iget v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$$ExternalSyntheticLambda26;->f$6:I
-
-    move-object v7, p1
-
-    invoke-static/range {v0 .. v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs;->lambda$eyeComfortSetMode$0(Ljava/lang/Object;ILcom/android/systemui/plugins/qs/QSTile;Landroid/view/View;Ljava/lang/Runnable;IILcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;)Z
-
-    move-result p1
-
-    return p1
+    return-void
 .end method

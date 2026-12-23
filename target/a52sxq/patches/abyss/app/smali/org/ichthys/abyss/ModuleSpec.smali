@@ -10,7 +10,8 @@
         Lorg/ichthys/abyss/ModuleSpec$Invalid;,
         Lorg/ichthys/abyss/ModuleSpec$Ctx;,
         Lorg/ichthys/abyss/ModuleSpec$MenuCheck;,
-        Lorg/ichthys/abyss/ModuleSpec$Permission;
+        Lorg/ichthys/abyss/ModuleSpec$Permission;,
+        Lorg/ichthys/abyss/ModuleSpec$Words;
     }
 .end annotation
 
@@ -26,6 +27,10 @@
     .end annotation
 .end field
 
+.field static final BURSTS:Ljava/lang/String; = "Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time."
+
+.field static final CAPTURES:Ljava/lang/String; = "Saves the song you hear when you press Volume Down + Power (to Captures)."
+
 .field static final CATEGORIES:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,7 +41,15 @@
     .end annotation
 .end field
 
+.field static final CHOICE:Ljava/lang/String; = "%1$s: not one of the choices"
+
+.field static final CHOICE_LIST:Ljava/lang/String; = "%1$s must be a list of choices"
+
+.field static final CONTINUOUS:Ljava/lang/String; = "Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone."
+
 .field private static final DURATION:Ljava/util/regex/Pattern;
+
+.field static final ENGLISH:Lorg/ichthys/abyss/ModuleSpec$Words;
 
 .field private static final ENV:Ljava/util/regex/Pattern;
 
@@ -88,6 +101,8 @@
     .end annotation
 .end field
 
+.field static final LENGTH:Ljava/lang/String; = "%1$s: %2$s to %3$s characters"
+
 .field private static final LINE_STYLES:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -97,6 +112,10 @@
         }
     .end annotation
 .end field
+
+.field static final LOADS:Ljava/lang/String; = "Wi-Fi in Abyss for a moment when you open one of its lists."
+
+.field static final LOOK:Ljava/lang/String; = "%1$s doesn\'t look right"
 
 .field private static final MANIFEST_KEYS:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
@@ -108,6 +127,8 @@
     .end annotation
 .end field
 
+.field static final MEDIA:Ljava/lang/String; = "Plays audio through your headphones."
+
 .field private static final MOBILE_KEYS:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -117,6 +138,26 @@
         }
     .end annotation
 .end field
+
+.field static final NEEDED:Ljava/lang/String; = "%1$s is needed"
+
+.field static final NET:Ljava/lang/String; = "Network: only %1$s, on the internet. Links it hands back must point to the same address."
+
+.field static final NET_LAN:Ljava/lang/String; = "Network: only %1$s, on your home network. Links it hands back must point to the same address."
+
+.field static final NUMBER:Ljava/lang/String; = "%1$s must be a number"
+
+.field static final ON_OFF:Ljava/lang/String; = "%1$s must be on or off"
+
+.field static final PICK_MAX:Ljava/lang/String; = "%1$s: pick at most %2$s"
+
+.field static final PICK_MIN:Ljava/lang/String; = "%1$s: pick at least %2$s"
+
+.field static final PURE:Ljava/lang/String; = "Runs no code of its own: Abyss draws its screens and plays its audio. It can\'t read your files, other modules or your keys."
+
+.field static final RANGE:Ljava/lang/String; = "%1$s must be %2$s to %3$s"
+
+.field static final RANGE_UNIT:Ljava/lang/String; = "%1$s must be %2$s to %3$s %4$s"
 
 .field private static final RESERVED_ENV:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
@@ -193,6 +234,10 @@
         }
     .end annotation
 .end field
+
+.field static final TEXT:Ljava/lang/String; = "%1$s must be text"
+
+.field static final WHOLE:Ljava/lang/String; = "%1$s must be a whole number"
 
 
 # instance fields
@@ -1003,6 +1048,12 @@
 
     sput-object v0, Lorg/ichthys/abyss/ModuleSpec;->DURATION:Ljava/util/regex/Pattern;
 
+    new-instance v0, Lorg/ichthys/abyss/ModuleSpec$$ExternalSyntheticLambda1;
+
+    invoke-direct {v0}, Lorg/ichthys/abyss/ModuleSpec$$ExternalSyntheticLambda1;-><init>()V
+
+    sput-object v0, Lorg/ichthys/abyss/ModuleSpec;->ENGLISH:Lorg/ichthys/abyss/ModuleSpec$Words;
+
     return-void
 .end method
 
@@ -1345,6 +1396,18 @@
 
     :catch_80
     return v0
+.end method
+
+.method static synthetic lambda$static$0(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    .registers 3
+
+    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-static {v0, p0, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method private static needFeature(Lorg/ichthys/abyss/ModuleSpec$Ctx;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
@@ -4832,15 +4895,17 @@
     return-object v0
 .end method
 
-.method permissions(Ljava/util/Map;)Ljava/util/List;
-    .registers 9
+.method permissions(Ljava/util/Map;Lorg/ichthys/abyss/ModuleSpec$Words;)Ljava/util/List;
+    .registers 10
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Ljava/util/Map<",
             "Ljava/lang/String;",
             "Ljava/lang/Object;",
-            ">;)",
+            ">;",
+            "Lorg/ichthys/abyss/ModuleSpec$Words;",
+            ")",
             "Ljava/util/List<",
             "Lorg/ichthys/abyss/ModuleSpec$Permission;",
             ">;"
@@ -4864,7 +4929,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_62
+    if-eqz v1, :cond_51
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -4878,33 +4943,21 @@
 
     move-result v3
 
-    const-string v4, "Network: only "
+    if-eqz v3, :cond_24
 
-    if-eqz v3, :cond_2e
+    const-string v3, "Network: only %1$s, on your home network. Links it hands back must point to the same address."
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    goto :goto_26
 
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    :cond_24
+    const-string v3, "Network: only %1$s, on the internet. Links it hands back must point to the same address."
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :goto_26
+    filled-new-array {v1}, [Ljava/lang/Object;
 
-    const-string v4, ", on your home network. Links it hands back must point to the same address."
+    move-result-object v4
 
-    goto :goto_38
-
-    :cond_2e
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v4, ", on the internet. Links it hands back must point to the same address."
-
-    :goto_38
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p2, v3, v4}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -4912,16 +4965,16 @@
 
     move-result v4
 
-    if-eqz v4, :cond_48
+    if-eqz v4, :cond_37
 
     const-string v4, " lan"
 
-    goto :goto_4a
+    goto :goto_39
 
-    :cond_48
+    :cond_37
     const-string v4, ""
 
-    :goto_4a
+    :goto_39
     new-instance v5, Ljava/lang/StringBuilder;
 
     const-string v6, "net "
@@ -4942,89 +4995,127 @@
 
     goto :goto_d
 
-    :cond_62
+    :cond_51
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec;->bursts:Z
 
-    if-eqz p1, :cond_72
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_68
 
     new-instance p1, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
-    const-string v1, "Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time."
+    const-string v2, "Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time."
 
-    const-string v2, "lease wifi bursts while playing"
+    new-array v3, v1, [Ljava/lang/Object;
 
-    invoke-direct {p1, v1, v2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "lease wifi bursts while playing"
+
+    invoke-direct {p1, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_72
+    :cond_68
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec;->continuous:Z
 
-    if-eqz p1, :cond_82
+    if-eqz p1, :cond_7e
 
     new-instance p1, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
-    const-string v1, "Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone."
+    const-string v2, "Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone."
 
-    const-string v2, "lease wifi while playing"
+    new-array v3, v1, [Ljava/lang/Object;
 
-    invoke-direct {p1, v1, v2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "lease wifi while playing"
+
+    invoke-direct {p1, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_82
+    :cond_7e
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec;->streams:Z
 
-    if-eqz p1, :cond_92
+    if-eqz p1, :cond_94
 
     new-instance p1, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
-    const-string v1, "Plays audio through your headphones."
+    const-string v2, "Plays audio through your headphones."
 
-    const-string v2, "needs media"
+    new-array v3, v1, [Ljava/lang/Object;
 
-    invoke-direct {p1, v1, v2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "needs media"
+
+    invoke-direct {p1, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_92
+    :cond_94
     iget-boolean p1, p0, Lorg/ichthys/abyss/ModuleSpec;->loads:Z
 
-    if-eqz p1, :cond_a2
+    if-eqz p1, :cond_aa
 
     new-instance p1, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
-    const-string v1, "Wi-Fi in Abyss for a moment when you open one of its lists."
+    const-string v2, "Wi-Fi in Abyss for a moment when you open one of its lists."
 
-    const-string v2, "lease wifi while a screen loads"
+    new-array v3, v1, [Ljava/lang/Object;
 
-    invoke-direct {p1, v1, v2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "lease wifi while a screen loads"
+
+    invoke-direct {p1, v2, v3}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_a2
+    :cond_aa
     iget-boolean p0, p0, Lorg/ichthys/abyss/ModuleSpec;->captures:Z
 
-    if-eqz p0, :cond_b2
+    if-eqz p0, :cond_c0
 
     new-instance p0, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
     const-string p1, "Saves the song you hear when you press Volume Down + Power (to Captures)."
 
-    const-string v1, "post capture"
+    new-array v2, v1, [Ljava/lang/Object;
 
-    invoke-direct {p0, p1, v1}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, p1, v2}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v2, "post capture"
+
+    invoke-direct {p0, p1, v2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_b2
+    :cond_c0
     new-instance p0, Lorg/ichthys/abyss/ModuleSpec$Permission;
 
     const-string p1, "Runs no code of its own: Abyss draws its screens and plays its audio. It can\'t read your files, other modules or your keys."
 
-    const-string v1, "runtime pure"
+    new-array v1, v1, [Ljava/lang/Object;
 
-    invoke-direct {p0, p1, v1}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-interface {p2, p1, v1}, Lorg/ichthys/abyss/ModuleSpec$Words;->say(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p2, "runtime pure"
+
+    invoke-direct {p0, p1, p2}, Lorg/ichthys/abyss/ModuleSpec$Permission;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-interface {v0, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 

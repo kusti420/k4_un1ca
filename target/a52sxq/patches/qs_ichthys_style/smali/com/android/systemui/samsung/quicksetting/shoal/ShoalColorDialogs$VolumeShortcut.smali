@@ -49,10 +49,10 @@
 .method constructor <init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;[Z)V
     .registers 5
 
-    .line 787
+    .line 793
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 782
+    .line 788
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -63,13 +63,13 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->handler:Landroid/os/Handler;
 
-    .line 788
+    .line 794
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
-    .line 789
+    .line 795
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->syncing:[Z
 
-    .line 790
+    .line 796
     iget-object p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->context:Landroid/content/Context;
 
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -78,7 +78,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->cr:Landroid/content/ContentResolver;
 
-    .line 791
+    .line 797
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->cr:Landroid/content/ContentResolver;
 
     const/4 p2, 0x0
@@ -89,24 +89,24 @@
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->saved:Z
 
-    .line 792
+    .line 798
     return-void
 .end method
 
 .method private clear()V
     .registers 2
 
-    .line 809
+    .line 815
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->handler:Landroid/os/Handler;
 
     invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 810
+    .line 816
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
-    .line 811
+    .line 817
     return-void
 .end method
 
@@ -115,7 +115,7 @@
 .method change(Landroid/widget/CompoundButton;Z)V
     .registers 5
 
-    .line 795
+    .line 801
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->syncing:[Z
 
     const/4 v1, 0x0
@@ -134,11 +134,11 @@
 
     goto :goto_35
 
-    .line 796
+    .line 802
     :cond_10
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->clear()V
 
-    .line 797
+    .line 803
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->context:Landroid/content/Context;
@@ -151,13 +151,13 @@
 
     if-eqz v0, :cond_31
 
-    .line 798
+    .line 804
     iput-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->requested:Z
 
-    .line 799
+    .line 805
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
-    .line 800
+    .line 806
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->handler:Landroid/os/Handler;
 
     const-wide/16 v0, 0x5dc
@@ -168,20 +168,20 @@
 
     if-nez p2, :cond_31
 
-    .line 801
+    .line 807
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->run()V
 
-    .line 802
+    .line 808
     return-void
 
-    .line 805
+    .line 811
     :cond_31
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->sync(Landroid/widget/CompoundButton;)V
 
-    .line 806
+    .line 812
     return-void
 
-    .line 795
+    .line 801
     :cond_35
     :goto_35
     return-void
@@ -190,35 +190,35 @@
 .method public run()V
     .registers 3
 
-    .line 848
+    .line 854
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 849
+    .line 855
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->sync(Landroid/widget/CompoundButton;)V
 
-    .line 850
+    .line 856
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
     if-eqz v0, :cond_18
 
-    .line 851
+    .line 857
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->clear()V
 
-    .line 852
+    .line 858
     const-string v0, "ShoalQs"
 
     const-string v1, "extra dim volume shortcut not confirmed"
 
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 854
+    .line 860
     :cond_18
     return-void
 .end method
@@ -226,7 +226,7 @@
 .method sync(Landroid/widget/CompoundButton;)V
     .registers 8
 
-    .line 814
+    .line 820
     const-string v0, "ShoalQs"
 
     const-string v1, "accessibility_shortcut_dialog_shown"
@@ -239,13 +239,13 @@
 
     if-nez v2, :cond_10
 
-    .line 815
+    .line 821
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->clear()V
 
-    .line 816
+    .line 822
     return-void
 
-    .line 819
+    .line 825
     :cond_10
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->cr:Landroid/content/ContentResolver;
 
@@ -280,7 +280,7 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->saved:Z
 
-    .line 820
+    .line 826
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->user:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;
 
     invoke-virtual {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalDialogs$DialogUser;->active()Z
@@ -289,13 +289,13 @@
 
     if-nez v2, :cond_34
 
-    .line 821
+    .line 827
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->clear()V
 
-    .line 822
+    .line 828
     return-void
 
-    .line 824
+    .line 830
     :cond_34
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->pending:Landroid/widget/CompoundButton;
 
@@ -307,15 +307,15 @@
 
     if-ne v2, v3, :cond_61
 
-    .line 825
+    .line 831
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->clear()V
 
-    .line 826
+    .line 832
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->saved:Z
 
     if-eqz v2, :cond_61
 
-    .line 828
+    .line 834
     :try_start_45
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->cr:Landroid/content/ContentResolver;
 
@@ -333,7 +333,7 @@
 
     if-eq v1, v4, :cond_5a
 
-    .line 829
+    .line 835
     :cond_55
     const-string v1, "extra dim shortcut confirmation rejected"
 
@@ -341,20 +341,20 @@
     :try_end_5a
     .catchall {:try_start_45 .. :try_end_5a} :catchall_5b
 
-    .line 833
+    .line 839
     :cond_5a
     goto :goto_61
 
-    .line 831
+    .line 837
     :catchall_5b
     move-exception v1
 
-    .line 832
+    .line 838
     const-string v2, "extra dim shortcut confirmation"
 
     invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 836
+    .line 842
     :cond_61
     :goto_61
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isAttachedToWindow()Z
@@ -365,18 +365,18 @@
 
     return-void
 
-    .line 837
+    .line 843
     :cond_68
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->syncing:[Z
 
     aget-boolean v0, v0, v5
 
-    .line 838
+    .line 844
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->syncing:[Z
 
     aput-boolean v4, v1, v5
 
-    .line 840
+    .line 846
     :try_start_70
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->saved:Z
 
@@ -384,18 +384,18 @@
     :try_end_75
     .catchall {:try_start_70 .. :try_end_75} :catchall_7b
 
-    .line 842
+    .line 848
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs$VolumeShortcut;->syncing:[Z
 
     aput-boolean v0, p1, v5
 
-    .line 843
+    .line 849
     nop
 
-    .line 844
+    .line 850
     return-void
 
-    .line 842
+    .line 848
     :catchall_7b
     move-exception p1
 
@@ -403,6 +403,6 @@
 
     aput-boolean v0, v1, v5
 
-    .line 843
+    .line 849
     throw p1
 .end method

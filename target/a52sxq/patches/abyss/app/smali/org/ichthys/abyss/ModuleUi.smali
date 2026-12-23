@@ -172,6 +172,16 @@
     return-object v1
 .end method
 
+.method static synthetic lambda$words$0(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    .registers 3
+
+    invoke-static {p0, p1, p2}, Lorg/ichthys/abyss/ModuleUi;->say(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static lp(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
     .registers 5
 
@@ -346,6 +356,606 @@
     return-object v1
 .end method
 
+.method private static say(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    .registers 5
+
+    invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
+
+    invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    sparse-switch v0, :sswitch_data_1cc
+
+    goto/16 :goto_11a
+
+    :sswitch_d
+    const-string v0, "%1$s: pick at least %2$s"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_17
+
+    goto/16 :goto_11a
+
+    :cond_17
+    const/16 v1, 0x14
+
+    goto/16 :goto_11a
+
+    :sswitch_1b
+    const-string v0, "Network: only %1$s, on the internet. Links it hands back must point to the same address."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_25
+
+    goto/16 :goto_11a
+
+    :cond_25
+    const/16 v1, 0x13
+
+    goto/16 :goto_11a
+
+    :sswitch_29
+    const-string v0, "%1$s doesn\'t look right"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_33
+
+    goto/16 :goto_11a
+
+    :cond_33
+    const/16 v1, 0x12
+
+    goto/16 :goto_11a
+
+    :sswitch_37
+    const-string v0, "Saves the song you hear when you press Volume Down + Power (to Captures)."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_41
+
+    goto/16 :goto_11a
+
+    :cond_41
+    const/16 v1, 0x11
+
+    goto/16 :goto_11a
+
+    :sswitch_45
+    const-string v0, "%1$s must be a list of choices"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4f
+
+    goto/16 :goto_11a
+
+    :cond_4f
+    const/16 v1, 0x10
+
+    goto/16 :goto_11a
+
+    :sswitch_53
+    const-string v0, "Network: only %1$s, on your home network. Links it hands back must point to the same address."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5d
+
+    goto/16 :goto_11a
+
+    :cond_5d
+    const/16 v1, 0xf
+
+    goto/16 :goto_11a
+
+    :sswitch_61
+    const-string v0, "Runs no code of its own: Abyss draws its screens and plays its audio. It can\'t read your files, other modules or your keys."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6b
+
+    goto/16 :goto_11a
+
+    :cond_6b
+    const/16 v1, 0xe
+
+    goto/16 :goto_11a
+
+    :sswitch_6f
+    const-string v0, "%1$s: not one of the choices"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_79
+
+    goto/16 :goto_11a
+
+    :cond_79
+    const/16 v1, 0xd
+
+    goto/16 :goto_11a
+
+    :sswitch_7d
+    const-string v0, "Wi-Fi in Abyss the whole time it plays: a live stream keeps Wi-Fi on, so it uses more battery than music on the phone."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_87
+
+    goto/16 :goto_11a
+
+    :cond_87
+    const/16 v1, 0xc
+
+    goto/16 :goto_11a
+
+    :sswitch_8b
+    const-string v0, "%1$s must be %2$s to %3$s %4$s"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_95
+
+    goto/16 :goto_11a
+
+    :cond_95
+    const/16 v1, 0xb
+
+    goto/16 :goto_11a
+
+    :sswitch_99
+    const-string v0, "%1$s: %2$s to %3$s characters"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_a3
+
+    goto/16 :goto_11a
+
+    :cond_a3
+    const/16 v1, 0xa
+
+    goto/16 :goto_11a
+
+    :sswitch_a7
+    const-string v0, "%1$s must be a whole number"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b1
+
+    goto/16 :goto_11a
+
+    :cond_b1
+    const/16 v1, 0x9
+
+    goto/16 :goto_11a
+
+    :sswitch_b5
+    const-string v0, "%1$s must be text"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_bf
+
+    goto/16 :goto_11a
+
+    :cond_bf
+    const/16 v1, 0x8
+
+    goto/16 :goto_11a
+
+    :sswitch_c3
+    const-string v0, "Plays audio through your headphones."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_cc
+
+    goto :goto_11a
+
+    :cond_cc
+    const/4 v1, 0x7
+
+    goto :goto_11a
+
+    :sswitch_ce
+    const-string v0, "%1$s: pick at most %2$s"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_d7
+
+    goto :goto_11a
+
+    :cond_d7
+    const/4 v1, 0x6
+
+    goto :goto_11a
+
+    :sswitch_d9
+    const-string v0, "%1$s must be on or off"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_e2
+
+    goto :goto_11a
+
+    :cond_e2
+    const/4 v1, 0x5
+
+    goto :goto_11a
+
+    :sswitch_e4
+    const-string v0, "Wi-Fi in Abyss for a moment when you open one of its lists."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_ed
+
+    goto :goto_11a
+
+    :cond_ed
+    const/4 v1, 0x4
+
+    goto :goto_11a
+
+    :sswitch_ef
+    const-string v0, "Wi-Fi in Abyss while it plays: a short burst every so often (15 seconds to a few minutes), not all the time."
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_f8
+
+    goto :goto_11a
+
+    :cond_f8
+    const/4 v1, 0x3
+
+    goto :goto_11a
+
+    :sswitch_fa
+    const-string v0, "%1$s must be a number"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_103
+
+    goto :goto_11a
+
+    :cond_103
+    const/4 v1, 0x2
+
+    goto :goto_11a
+
+    :sswitch_105
+    const-string v0, "%1$s is needed"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_10e
+
+    goto :goto_11a
+
+    :cond_10e
+    const/4 v1, 0x1
+
+    goto :goto_11a
+
+    :sswitch_110
+    const-string v0, "%1$s must be %2$s to %3$s"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_119
+
+    goto :goto_11a
+
+    :cond_119
+    const/4 v1, 0x0
+
+    :goto_11a
+    packed-switch v1, :pswitch_data_222
+
+    sget-object p0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-static {p0, p1, p2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_124
+    const p1, 0x7f040156
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_12c
+    const p1, 0x7f040151
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_134
+    const p1, 0x7f04014e
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_13c
+    const p1, 0x7f040148
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_144
+    const p1, 0x7f04014a
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_14c
+    const p1, 0x7f040152
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_154
+    const p1, 0x7f040157
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_15c
+    const p1, 0x7f040149
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_164
+    const p1, 0x7f04014b
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_16c
+    const p1, 0x7f040159
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_174
+    const p1, 0x7f04014c
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_17c
+    const p1, 0x7f04015b
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_184
+    const p1, 0x7f04015a
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_18c
+    const p1, 0x7f04014f
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_194
+    const p1, 0x7f040155
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_19c
+    const p1, 0x7f040154
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1a4
+    const p1, 0x7f04014d
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1ac
+    const p1, 0x7f040147
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1b4
+    const p1, 0x7f040153
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1bc
+    const p1, 0x7f040150
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1c4
+    const p1, 0x7f040158
+
+    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :sswitch_data_1cc
+    .sparse-switch
+        -0x60091037 -> :sswitch_110
+        -0x5a840bfa -> :sswitch_105
+        -0x4811fd6d -> :sswitch_fa
+        -0x34614d19 -> :sswitch_ef
+        -0x25a7f6f8 -> :sswitch_e4
+        -0x200e7a38 -> :sswitch_d9
+        -0x2004ca16 -> :sswitch_ce
+        -0x18e5189e -> :sswitch_c3
+        -0x16e5eea8 -> :sswitch_b5
+        -0xc6ca264 -> :sswitch_a7
+        0xf73452b -> :sswitch_99
+        0x18d90fb5 -> :sswitch_8b
+        0x1cd6a12d -> :sswitch_7d
+        0x212ab502 -> :sswitch_6f
+        0x244393cc -> :sswitch_61
+        0x2f8e889e -> :sswitch_53
+        0x420b5e61 -> :sswitch_45
+        0x43e95e3c -> :sswitch_37
+        0x58f694fe -> :sswitch_29
+        0x5af06f24 -> :sswitch_1b
+        0x6cc53e82 -> :sswitch_d
+    .end sparse-switch
+
+    :pswitch_data_222
+    .packed-switch 0x0
+        :pswitch_1c4
+        :pswitch_1bc
+        :pswitch_1b4
+        :pswitch_1ac
+        :pswitch_1a4
+        :pswitch_19c
+        :pswitch_194
+        :pswitch_18c
+        :pswitch_184
+        :pswitch_17c
+        :pswitch_174
+        :pswitch_16c
+        :pswitch_164
+        :pswitch_15c
+        :pswitch_154
+        :pswitch_14c
+        :pswitch_144
+        :pswitch_13c
+        :pswitch_134
+        :pswitch_12c
+        :pswitch_124
+    .end packed-switch
+.end method
+
 .method static section(Landroid/view/ViewGroup;Ljava/lang/CharSequence;)Landroid/widget/TextView;
     .registers 4
 
@@ -452,4 +1062,14 @@
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
     return-object p1
+.end method
+
+.method static words(Landroid/content/Context;)Lorg/ichthys/abyss/ModuleSpec$Words;
+    .registers 2
+
+    new-instance v0, Lorg/ichthys/abyss/ModuleUi$$ExternalSyntheticLambda0;
+
+    invoke-direct {v0, p0}, Lorg/ichthys/abyss/ModuleUi$$ExternalSyntheticLambda0;-><init>(Landroid/content/Context;)V
+
+    return-object v0
 .end method

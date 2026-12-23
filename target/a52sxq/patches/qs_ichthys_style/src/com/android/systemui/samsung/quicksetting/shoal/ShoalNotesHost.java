@@ -241,16 +241,37 @@ final class ShoalNotesHost extends FrameLayout {
             return w + px(SPACE);
         }
 
+        /** The space between marks as drawn (ShoalPageDots.spacing); the pill's room is kept while notes show. */
+        private float space() {
+            return ShoalPageDots.spacing(getWidth(), px(PIN + PILL + (pages - 1) * DOT), pages + 1, px(SPACE));
+        }
+
+        /** The drawn width before scaling, outer half spaces included. */
+        private float drawnWidth() {
+            return totalWidth() - (pages + 1) * (px(SPACE) - space());
+        }
+
+        private float fit() {
+            return Math.min(1f, getWidth() / drawnWidth());
+        }
+
+        /** The drawn diameter of a dot in dp. */
+        float drawnDot() {
+            return DOT * fit();
+        }
+
         @Override
         protected void onDraw(Canvas c) {
             ShoalTheme t = panel.theme;
-            float x = (getWidth() - totalWidth()) / 2f + px(SPACE / 2f), cy = getHeight() / 2f;
+            float space = space(), fit = fit();
+            float x = (getWidth() - drawnWidth()) / 2f + space / 2f, cy = getHeight() / 2f;
+            c.scale(fit, fit, getWidth() / 2f, cy);
             ShoalNotesGlyphs.draw(c, ShoalNotesGlyphs.PIN, x, cy - px(PIN) / 2f, px(PIN),
                     notesOn ? t.shoalAccentGraphic : t.dotInactive, p, path);
-            x += px(PIN + SPACE);
+            x += px(PIN) + space;
             p.setStyle(Paint.Style.FILL);
             for (int i = 0; i < pages; i++) {
-                if (i > 0) x += px(SPACE);
+                if (i > 0) x += space;
                 boolean active = !notesOn && i == page;
                 float w = active ? px(PILL) : px(DOT);
                 p.setColor(active ? t.shoalAccentGraphic : t.dotInactive);
@@ -262,8 +283,9 @@ final class ShoalNotesHost extends FrameLayout {
         @Override
         public boolean onTouchEvent(MotionEvent e) {
             if (e.getActionMasked() == MotionEvent.ACTION_UP && host != null) {
-                float start = (getWidth() - totalWidth()) / 2f;
-                boolean pin = e.getX() < start + px(PIN + SPACE * 1.5f);
+                float start = (getWidth() - drawnWidth()) / 2f;
+                float x = getWidth() / 2f + (e.getX() - getWidth() / 2f) / fit();       // as drawn
+                boolean pin = x < start + px(PIN) + space() * 1.5f;
                 ShoalMediaDock.guarded(() -> host.showNotes(pin, true));
                 super.performClick();       // the accessibility event only
             }

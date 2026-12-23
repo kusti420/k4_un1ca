@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final get()I
-    .registers 2
+.method public final onClick(Landroid/view/View;)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$$ExternalSyntheticLambda16;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$clipRow$1$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage()I
+    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->lambda$clipRow$0$com-android-systemui-samsung-quicksetting-shoal-ShoalNotesPage(Landroid/view/View;)V
 
-    move-result v0
-
-    return v0
+    return-void
 .end method

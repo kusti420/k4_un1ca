@@ -668,6 +668,48 @@
 
 .field public static final zzzzzz_net_mark_failed:I = 0x7f040146
 
+.field public static final zzzzzzz_why_bursts:I = 0x7f040147
+
+.field public static final zzzzzzz_why_captures:I = 0x7f040148
+
+.field public static final zzzzzzz_why_choice:I = 0x7f040149
+
+.field public static final zzzzzzz_why_choice_list:I = 0x7f04014a
+
+.field public static final zzzzzzz_why_continuous:I = 0x7f04014b
+
+.field public static final zzzzzzz_why_length:I = 0x7f04014c
+
+.field public static final zzzzzzz_why_loads:I = 0x7f04014d
+
+.field public static final zzzzzzz_why_look:I = 0x7f04014e
+
+.field public static final zzzzzzz_why_media:I = 0x7f04014f
+
+.field public static final zzzzzzz_why_needed:I = 0x7f040150
+
+.field public static final zzzzzzz_why_net:I = 0x7f040151
+
+.field public static final zzzzzzz_why_net_lan:I = 0x7f040152
+
+.field public static final zzzzzzz_why_number:I = 0x7f040153
+
+.field public static final zzzzzzz_why_on_off:I = 0x7f040154
+
+.field public static final zzzzzzz_why_pick_max:I = 0x7f040155
+
+.field public static final zzzzzzz_why_pick_min:I = 0x7f040156
+
+.field public static final zzzzzzz_why_pure:I = 0x7f040157
+
+.field public static final zzzzzzz_why_range:I = 0x7f040158
+
+.field public static final zzzzzzz_why_range_unit:I = 0x7f040159
+
+.field public static final zzzzzzz_why_text:I = 0x7f04015a
+
+.field public static final zzzzzzz_why_whole:I = 0x7f04015b
+
 
 # direct methods
 .method public constructor <init>()V

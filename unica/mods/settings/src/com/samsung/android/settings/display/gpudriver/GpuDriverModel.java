@@ -305,6 +305,17 @@ final class GpuDriverModel {
         return version + " (added: " + name + ")";
     }
 
+    /**
+     * {version, name} of an added driver's label or a module driver's, to word it in the phone's language; null for a
+     * label of another shape. The stored label stays as gpudrv writes it (duplicateOf compares it).
+     */
+    static String[] labelParts(int kind, String label) {
+        String mark = kind == ADDED || kind == STAGED ? " (added: " : kind == MODULE ? " (module " : null;
+        int at = mark == null || label == null ? -1 : label.indexOf(mark);
+        if (at < 0 || !label.endsWith(")")) return null;
+        return new String[] {label.substring(0, at), label.substring(at + mark.length(), label.length() - 1)};
+    }
+
     static boolean isSlot(String s) {
         return (s.startsWith("m_") || s.startsWith("u_")) && s.length() > 2 && s.matches("[A-Za-z0-9._+-]+");
     }

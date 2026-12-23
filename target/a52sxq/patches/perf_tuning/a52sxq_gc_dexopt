@@ -1,0 +1,114 @@
+#!/system/bin/sh
+# target/a52sxq/patches/perf_tuning. The collector follows the kernel (CMC on 6.12, CC on 5.4) and ART rejects compiled
+# code made for the other one. It also rejects all code made before an update of ART or another boot classpath APEX from
+# Play, this build's /system code included. A kernel switch alone recompiles nothing, an APEX update only SystemUI, the
+# launcher and six Samsung apps, and a ROM update only apps with a profile, so the other preopted system apps would run
+# from dex until background dexopt (idle and charging) or, without a profile, for good. After such a boot, ask ART for them.
+#
+# $1 = ro.a52s.uffd_gc as init expands it (a52sxq_gc_dexopt.rc): "true" = CMC, anything else = CC.
+# $2 = ro.build.version.rom, version and commit of this ROM (Samsung's build date and number are the same in all of ours).
+# persist.a52sxq.gc_apps = COLLECTOR:APEXES:ROM these apps were last compiled for. This script is its only writer, and only
+# after ART answered for every app: an interrupted run is repeated at the next boot. Not set, or written under another ROM =
+# what this build's own /system code was compiled for, CC and the ROM's own APEXes.
+
+# APEXES, the comparison ART makes for compiled code (Runtime::GetApexVersions): "rom" when no boot classpath APEX is an
+# updated one, else a digest of the updated ones and their update times. "unknown" when that cannot be read.
+apexes=unknown
+read_apexes() {
+    local info entry name version updated= art= key= jar IFS='<'
+    [ -n "$BOOTCLASSPATH" ] || return
+    info=$(</apex/apex-info-list.xml) || return
+    case $info in *'</apex-info-list>'*) ;; *) return ;; esac
+    set -f
+    # only short strings are cut: the ROM's shell takes seconds for ${...#*...} on the whole list
+    for entry in $info; do
+        case $entry in 'apex-info '*' isActive="true"'*) ;; *) continue ;; esac
+        name=${entry#*' moduleName="'}
+        name=${name%%\"*}
+        [ "$name" != com.android.art ] || art=1
+        case $entry in *' isFactory="false"'*) ;; *) continue ;; esac
+        # the update time, as in ART: the same version installed again is another APEX to it
+        case $entry in
+            *' lastUpdateMillis="'*) version=${entry#*' lastUpdateMillis="'} ;;
+            *) version=${entry#*' versionCode="'} ;;
+        esac
+        updated="$updated$name=${version%%\"*}:"
+    done
+    [ -n "$art" ] || { set +f; return; }
+    IFS=:
+    # in the order of the boot classpath, as in ART: the list promises none
+    for jar in $BOOTCLASSPATH; do
+        case $jar in /apex/*/*) ;; *) continue ;; esac
+        name=${jar#/apex/}
+        name=${name%%/*}
+        for entry in $updated; do
+            case $entry in "$name="*) key="$key $entry" ;; esac
+        done
+    done
+    set +f
+    [ -n "$key" ] || { apexes=rom; return; }
+    key=$(echo "$key" | md5sum)
+    key=${key%% *}
+    [ ${#key} != 32 ] || apexes=$key
+}
+read_apexes 2>/dev/null
+
+if [ "$1" = true ]; then gc=cmc; else gc=cc; fi
+now=$gc:$apexes
+last=$(getprop persist.a52sxq.gc_apps)
+case $last in *":$2") have=${last%":$2"} ;; *) have=cc:rom ;; esac
+[ "$have" != "$now" ] || exit 0
+# versions not readable: only a collector change counts
+[ "$apexes" != unknown ] || [ "${have%%:*}" != "$gc" ] || exit 0
+
+log() { echo "a52sxq_gc_dexopt: $*" > /dev/kmsg; }
+die() { log "$*; the state stays ${last:-unset}, next boot tries again"; exit 1; }
+
+# The apps come from the phone itself, so no list can go stale: the factory APK of every installed system package (a
+# removed or debloated one is not listed) with compiled code next to it. The odex header says which filter the build used.
+# Verify-only odex hold no compiled code.
+pkgs=$(cmd package list packages -f --factory-only </dev/null) || die "cannot list the packages"
+todo=
+# for loops, no here-documents: the ROM's shell writes those to a temporary file, which this domain has no place for
+IFS='
+'
+for line in $pkgs; do
+    case $line in package:/*=*) ;; *) continue ;; esac
+    pkg=${line##*=}
+    apk=${line#package:}
+    apk=${apk%=*}
+    # a resource overlay holds no code, and this domain may not look into /vendor/overlay
+    case $apk in */overlay/*) continue ;; esac
+    for odex in "${apk%/*}"/oat/*/*.odex; do
+        [ -f "$odex" ] || continue
+        filter=$(head -c 16384 "$odex" | tr '\000' '\n' | grep -x -A1 compiler-filter | grep -x -e speed -e speed-profile)
+        [ -z "$filter" ] || todo="$todo$pkg $filter
+"
+        break
+    done
+done
+[ -n "$todo" ] || die "no preopted system app found"
+
+log "collector and APEXes $have -> $now (state ${last:-unset}, ROM $2), asking ART for the preopted apps"
+asked=0 failed=0 unanswered=0
+for item in $todo; do
+    pkg=${item% *}
+    filter=${item#* }
+    asked=$((asked + 1))
+    # no -f: ART compiles only where no usable code exists, so a repeated run costs little
+    out=$(cmd package compile -m "$filter" -p PRIORITY_BACKGROUND "$pkg" </dev/null 2>&1)
+    if echo "$out" | grep -q -x Success; then
+        :
+    elif echo "$out" | grep -q -e '^Failure$' -e '^Error: ' -e '^Exception occurred'; then
+        # ART's own answer for this app. Asking again at every boot would not change it; background dexopt still tries.
+        failed=$((failed + 1))
+        log "FAILED $pkg ($filter): $(echo "$out" | head -n 3 | tr '\n' ' ')"
+    else
+        # no answer (service gone, shutting down): not handled
+        unanswered=$((unanswered + 1))
+        log "no answer for $pkg: $(echo "$out" | head -n 3 | tr '\n' ' ')"
+    fi
+done
+[ "$unanswered" = 0 ] || die "$unanswered of $asked apps unanswered"
+setprop persist.a52sxq.gc_apps "$now:$2" || die "cannot store the state"
+log "done, $asked apps, $failed failed, state $now:$2"

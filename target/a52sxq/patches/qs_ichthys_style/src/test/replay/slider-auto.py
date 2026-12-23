@@ -103,7 +103,7 @@ class Probe extends Parent {
     }
     static class Log {static void e(Object... o){} static void w(Object... o){}}
     static class ShoalQs {static String TAG;}
-    static class ShoalBrightnessMath {static int SHAPE_DEFAULT=0;static int percent(float v){return Math.round(v*100);}}
+    static class ShoalBrightnessMath {static int SHAPE_DEFAULT=0;static int percent(float v){return Math.round(v*100);}static String percentText(int p){return p+"%";}}
     static class ShoalBrightnessLabels {static String text(String s){return s;}}
     static class Pill {
         boolean active, enabled, selected, enabledLook, pressed, pending;

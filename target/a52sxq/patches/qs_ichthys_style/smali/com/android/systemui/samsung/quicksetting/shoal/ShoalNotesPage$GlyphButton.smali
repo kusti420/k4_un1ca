@@ -50,13 +50,13 @@
         }
     .end annotation
 
-    .line 1738
+    .line 1836
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 1739
+    .line 1837
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1733
+    .line 1831
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 p2, 0x1
@@ -65,29 +65,29 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
-    .line 1734
+    .line 1832
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->path:Landroid/graphics/Path;
 
-    .line 1740
+    .line 1838
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->glyph:I
 
-    .line 1741
+    .line 1839
     iput-boolean p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->outlined:Z
 
-    .line 1742
+    .line 1840
     invoke-virtual {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 1743
+    .line 1841
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->setClickable(Z)V
 
-    .line 1744
+    .line 1842
     invoke-virtual {p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->setFocusable(Z)V
 
-    .line 1745
+    .line 1843
     return-void
 .end method
 
@@ -96,7 +96,7 @@
 .method public getAccessibilityClassName()Ljava/lang/CharSequence;
     .registers 2
 
-    .line 1749
+    .line 1847
     const-string v0, "android.widget.Button"
 
     return-object v0
@@ -105,7 +105,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 13
 
-    .line 1754
+    .line 1852
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->getWidth()I
 
     move-result v0
@@ -116,19 +116,19 @@
 
     div-float/2addr v0, v1
 
-    .line 1755
+    .line 1853
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->filled:Z
 
     if-eqz v2, :cond_26
 
-    .line 1756
+    .line 1854
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1757
+    .line 1855
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -141,27 +141,27 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1758
+    .line 1856
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v0, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     goto :goto_5b
 
-    .line 1759
+    .line 1857
     :cond_26
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->outlined:Z
 
     if-eqz v2, :cond_5b
 
-    .line 1760
+    .line 1858
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1761
+    .line 1859
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -178,7 +178,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1762
+    .line 1860
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -189,7 +189,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1763
+    .line 1861
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -204,7 +204,7 @@
 
     invoke-virtual {p1, v0, v0, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1765
+    .line 1863
     :cond_5b
     :goto_5b
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
@@ -217,7 +217,7 @@
 
     int-to-float v7, v2
 
-    .line 1766
+    .line 1864
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->filled:Z
 
     if-eqz v2, :cond_72
@@ -253,7 +253,7 @@
 
     goto :goto_70
 
-    .line 1767
+    .line 1865
     :goto_80
     iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphButton;->glyph:I
 
@@ -271,6 +271,6 @@
 
     invoke-static/range {v3 .. v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesGlyphs;->draw(Landroid/graphics/Canvas;IFFFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 1768
+    .line 1866
     return-void
 .end method

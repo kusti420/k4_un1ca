@@ -13,7 +13,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 36
+    .registers 40
 
     .line 4
     const-string v0, "false"
@@ -34,9 +34,9 @@
     sput-boolean v0, Lcom/android/systemui/k4/K4Catalog;->OWNER:Z
 
     .line 6
-    const-string v34, "display_stuck_off\talways\tdisplay\ton\tawake\t0\tnone\terror\tcamera_stability"
+    const-string v38, "wifi_rx_stall\talways\twifi_rx\tok\tobserved\t0\tairplane,abyss,hotspot\twarn\tadvanced_diagnostics"
 
-    const-string v35, "wifi_fw_stuck\talways\twifi_fw\tok\tawake\t0\tnone\terror\twifi_watchdog"
+    const-string v39, "active_discharge\talways\tdrain\tok\tobserved\t0\tnone\twarn\tadvanced_diagnostics"
 
     const-string v1, "rescueparty\talways\trescueparty\tok\tboot\t0\tnone\tcritical\tabyss"
 
@@ -104,7 +104,15 @@
 
     const-string v33, "standby_no_suspend\talways\tstandby\tok\tawake\t0\tcharging,call,hotspot\twarn\twifi_wowlan_suspend"
 
-    filled-new-array/range {v1 .. v35}, [Ljava/lang/String;
+    const-string v34, "display_stuck_off\talways\tdisplay\ton\tawake\t0\tnone\terror\tcamera_stability"
+
+    const-string v35, "wifi_fw_stuck\talways\twifi_fw\tok\tawake\t0\tnone\terror\twifi_watchdog"
+
+    const-string v36, "sim_boot_readiness\talways\tsim_boot\tok\tscreen_on\t60000\tairplane,abyss\terror\tadvanced_diagnostics"
+
+    const-string v37, "wifi_unexpected_off\talways\twifi_off\tok\tscreen_on\t30000\tairplane,abyss,hotspot\twarn\tadvanced_diagnostics"
+
+    filled-new-array/range {v1 .. v39}, [Ljava/lang/String;
 
     move-result-object v0
 

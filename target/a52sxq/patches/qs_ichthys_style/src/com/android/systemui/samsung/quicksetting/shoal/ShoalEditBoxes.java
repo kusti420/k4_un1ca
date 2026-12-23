@@ -119,6 +119,12 @@ final class ShoalEditBoxes {
             }
             int tw = Math.max(1, (w - gap()) / 2);
             int scoop = px(ShoalPanelView.JUNCTION_SCOOP);
+            List<CharSequence> names = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                View v = getChildAt(i);
+                if (v instanceof ShoalEditTileView) names.add(((ShoalEditTileView) v).tile.label);
+            }
+            float[] name = ShoalEditParts.Names.wide(getContext(), names, tw);
             int wide = 0;
             for (int i = 0; i < n; i++) {
                 View v = getChildAt(i);
@@ -127,6 +133,7 @@ final class ShoalEditBoxes {
                             MeasureSpec.makeMeasureSpec(scoop, MeasureSpec.EXACTLY));
                 } else {
                     wide++;
+                    if (v instanceof ShoalEditTileView) ((ShoalEditTileView) v).fitName(name[0], 0, name[1], name[2]);
                     v.measure(MeasureSpec.makeMeasureSpec(tw, MeasureSpec.EXACTLY),
                             MeasureSpec.makeMeasureSpec(rowHeight(), MeasureSpec.EXACTLY));
                 }
@@ -283,8 +290,17 @@ final class ShoalEditBoxes {
 
     /** The tray's tiles: TRAY_COLUMNS fixed columns, each tile at the top centre of its cell, rows 10 dp apart. */
     static final class TrayGrid extends Box {
+        /** Every available tile's name, shown or not: a category chip must not change the columns or the size. */
+        private List<CharSequence> names = new ArrayList<>();
+        private int columns = ShoalEditParts.TRAY_COLUMNS;
+
         TrayGrid(Context c) {
             super(c);
+        }
+
+        void setNames(List<CharSequence> all) {
+            names = all;
+            requestLayout();
         }
 
         @Override
@@ -292,13 +308,21 @@ final class ShoalEditBoxes {
             int width = MeasureSpec.getSize(ws);
             int n = getChildCount();
             int rowH = 0;
+            // from every name, not from the tiles shown: a size changes neither with scrolling nor with a category chip
+            ShoalEditParts.Names.Tray plan = ShoalEditParts.Names.tray(getContext(), names,
+                    width - getPaddingLeft() - getPaddingRight());
+            columns = plan.columns;
             for (int i = 0; i < n; i++) {
                 View v = getChildAt(i);
+                if (v instanceof ShoalEditTileView) {
+                    ShoalEditTileView tile = (ShoalEditTileView) v;
+                    tile.fitTrayName(plan.sizeOf(tile.tile.label), plan.size, plan.width);
+                }
                 v.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
                         MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
                 rowH = Math.max(rowH, v.getMeasuredHeight());
             }
-            int rows = (n + ShoalEditParts.TRAY_COLUMNS - 1) / ShoalEditParts.TRAY_COLUMNS;
+            int rows = (n + columns - 1) / columns;
             int gap = px(10f);
             setMeasuredDimension(width, rows == 0 ? 0
                     : getPaddingTop() + getPaddingBottom() + rows * rowH + (rows - 1) * gap);
@@ -308,17 +332,17 @@ final class ShoalEditBoxes {
         protected void onLayout(boolean changed, int l, int t, int r, int b) {
             int n = getChildCount();
             int inner = (r - l) - getPaddingLeft() - getPaddingRight();
-            float cell = inner / (float) ShoalEditParts.TRAY_COLUMNS;
+            float cell = inner / (float) columns;
             int gap = px(10f);
             int rowH = 0;
             for (int i = 0; i < n; i++) rowH = Math.max(rowH, getChildAt(i).getMeasuredHeight());
             boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
             for (int i = 0; i < n; i++) {
                 View v = getChildAt(i);
-                int col = i % ShoalEditParts.TRAY_COLUMNS;
-                if (rtl) col = ShoalEditParts.TRAY_COLUMNS - 1 - col;
+                int col = i % columns;
+                if (rtl) col = columns - 1 - col;
                 int x = Math.round(getPaddingLeft() + col * cell + (cell - v.getMeasuredWidth()) / 2f);
-                int y = getPaddingTop() + (i / ShoalEditParts.TRAY_COLUMNS) * (rowH + gap);
+                int y = getPaddingTop() + (i / columns) * (rowH + gap);
                 v.layout(x, y, x + v.getMeasuredWidth(), y + v.getMeasuredHeight());
             }
         }

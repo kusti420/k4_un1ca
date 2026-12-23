@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 575
+    .line 655
     move-object/from16 v0, p0
 
     move-object/from16 v2, p1
@@ -45,15 +45,15 @@
 
     iput-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
-    .line 576
+    .line 656
     invoke-direct {v0, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 577
+    .line 657
     const/4 v8, 0x1
 
     invoke-virtual {v0, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card;->setOrientation(I)V
 
-    .line 578
+    .line 658
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetheldId(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)J
 
     move-result-wide v4
@@ -95,7 +95,7 @@
     :cond_2f
     move v1, v9
 
-    .line 579
+    .line 659
     :goto_30
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetheldId(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)J
 
@@ -121,22 +121,22 @@
     :goto_43
     invoke-virtual {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card;->setAlpha(F)V
 
-    .line 580
+    .line 660
     iget v4, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->tint:I
 
     invoke-static {v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mmark(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;I)I
 
     move-result v12
 
-    .line 581
+    .line 661
     new-instance v13, Landroid/widget/LinearLayout;
 
     invoke-direct {v13, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 582
+    .line 662
     invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 583
+    .line 663
     if-nez v10, :cond_60
 
     if-eqz v1, :cond_59
@@ -169,7 +169,7 @@
 
     invoke-virtual {v13, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 584
+    .line 664
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetgrid(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
     move-result v1
@@ -215,37 +215,37 @@
 
     invoke-virtual {v13, v1, v5, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 585
+    .line 665
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda2;
 
     invoke-direct {v1, v2, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
 
     invoke-virtual {v13, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 590
+    .line 670
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda3;
 
     invoke-direct {v1, v2, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
 
     invoke-virtual {v13, v1}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
-    .line 600
+    .line 680
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 601
+    .line 681
     invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 602
+    .line 682
     new-instance v4, Landroid/widget/LinearLayout;
 
     invoke-direct {v4, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 603
+    .line 683
     invoke-virtual {v4, v8}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 604
+    .line 684
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v6, -0x2
@@ -254,12 +254,12 @@
 
     invoke-virtual {v1, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 605
+    .line 685
     invoke-virtual {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->title()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 606
+    .line 686
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetcolours(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
     move-result v16
@@ -277,21 +277,21 @@
     :cond_d1
     move v8, v9
 
-    .line 607
+    .line 687
     :goto_d2
     const/16 v11, 0x10
 
     if-eqz v5, :cond_114
 
-    .line 608
+    .line 688
     new-instance v9, Landroid/widget/LinearLayout;
 
     invoke-direct {v9, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 609
+    .line 689
     invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 610
+    .line 690
     if-eqz v8, :cond_eb
 
     invoke-static {v2, v3, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mtintDot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;I)Landroid/view/View;
@@ -304,7 +304,7 @@
 
     invoke-virtual {v9, v15, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 611
+    .line 691
     :cond_eb
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetgrid(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
@@ -326,7 +326,7 @@
 
     move-result-object v14
 
-    .line 612
+    .line 692
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object v15
@@ -335,29 +335,29 @@
 
     invoke-virtual {v14, v15}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 613
+    .line 693
     const/4 v15, 0x2
 
     invoke-virtual {v14, v15}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 614
+    .line 694
     sget-object v15, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v14, v15}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 615
+    .line 695
     invoke-virtual {v9, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 616
+    .line 696
     invoke-virtual {v4, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 618
+    .line 698
     :cond_114
     invoke-virtual {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->bodyLines()Ljava/util/List;
 
     move-result-object v9
 
-    .line 619
+    .line 699
     invoke-interface {v9}, Ljava/util/List;->isEmpty()Z
 
     move-result v14
@@ -368,27 +368,27 @@
 
     if-nez v14, :cond_15a
 
-    .line 620
+    .line 700
     new-instance v14, Landroid/widget/LinearLayout;
 
     invoke-direct {v14, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 621
+    .line 701
     if-nez v18, :cond_13d
 
     if-eqz v8, :cond_13d
 
-    .line 622
+    .line 702
     invoke-static {v2, v3, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mtintDot(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;I)Landroid/view/View;
 
     move-result-object v8
 
-    .line 623
+    .line 703
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mdotParams(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v11
 
-    .line 624
+    .line 704
     const/high16 v15, 0x40e00000    # 7.0f
 
     invoke-static {v2, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
@@ -397,24 +397,24 @@
 
     iput v15, v11, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 625
+    .line 705
     invoke-virtual {v14, v8, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 627
+    .line 707
     :cond_13d
     invoke-static {v2, v3, v9, v12, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mentityText(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;Ljava/util/List;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)Landroid/widget/TextView;
 
     move-result-object v8
 
-    .line 628
+    .line 708
     invoke-virtual {v14, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 629
+    .line 709
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v8, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 630
+    .line 710
     invoke-virtual {v4}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v9
@@ -429,11 +429,11 @@
 
     iput v11, v8, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 631
+    .line 711
     :cond_157
     invoke-virtual {v4, v14, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 633
+    .line 713
     :cond_15a
     iget-boolean v4, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->pinned:Z
 
@@ -456,24 +456,24 @@
 
     goto/16 :goto_1f0
 
-    .line 634
+    .line 714
     :cond_16b
     :goto_16b
     new-instance v11, Landroid/widget/LinearLayout;
 
     invoke-direct {v11, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 635
+    .line 715
     const/16 v4, 0x10
 
     invoke-virtual {v11, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 636
+    .line 716
     iget-boolean v4, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->onLock:Z
 
     if-eqz v4, :cond_1a7
 
-    .line 637
+    .line 717
     move-object v4, v1
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;
@@ -494,7 +494,7 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;IFLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;)V
 
-    .line 638
+    .line 718
     const-string v3, "Readable on the lock screen"
 
     invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
@@ -503,7 +503,7 @@
 
     invoke-virtual {v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 639
+    .line 719
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x41600000    # 14.0f
@@ -522,19 +522,19 @@
 
     goto :goto_1a9
 
-    .line 636
+    .line 716
     :cond_1a7
     move-object v15, v1
 
     move v14, v6
 
-    .line 641
+    .line 721
     :goto_1a9
     iget-boolean v1, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->pinned:Z
 
     if-eqz v1, :cond_1df
 
-    .line 642
+    .line 722
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;
 
     new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda5;
@@ -549,7 +549,7 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;IFLcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$ColorOf;)V
 
-    .line 643
+    .line 723
     const-string v4, "Pinned"
 
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
@@ -558,7 +558,7 @@
 
     invoke-virtual {v1, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 644
+    .line 724
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x41500000    # 13.0f
@@ -573,48 +573,48 @@
 
     invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 645
+    .line 725
     invoke-static {v2, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
 
     move-result v5
 
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 646
+    .line 726
     invoke-virtual {v11, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_1e1
 
-    .line 641
+    .line 721
     :cond_1df
     move-object/from16 v3, p2
 
-    .line 648
+    .line 728
     :goto_1e1
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 649
+    .line 729
     invoke-static {v2, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
 
     move-result v4
 
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    .line 650
+    .line 730
     invoke-virtual {v15, v11, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 652
+    .line 732
     :goto_1f0
     invoke-virtual {v13, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 654
+    .line 734
     invoke-virtual {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->items()Ljava/util/List;
 
     move-result-object v11
 
-    .line 655
+    .line 735
     invoke-interface {v11}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -625,7 +625,7 @@
 
     if-nez v1, :cond_276
 
-    .line 656
+    .line 736
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetticked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)I
 
     move-result v1
@@ -634,7 +634,7 @@
 
     move-result-object v1
 
-    .line 657
+    .line 737
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v5
@@ -657,7 +657,7 @@
 
     move-result v5
 
-    .line 658
+    .line 738
     const/4 v6, 0x0
 
     :goto_21b
@@ -683,7 +683,7 @@
 
     goto :goto_21b
 
-    .line 659
+    .line 739
     :cond_231
     invoke-interface {v1}, Ljava/util/List;->size()I
 
@@ -691,7 +691,7 @@
 
     if-ge v5, v6, :cond_276
 
-    .line 660
+    .line 740
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v1
@@ -720,14 +720,14 @@
 
     move-result-object v1
 
-    .line 661
+    .line 741
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
     move-result-object v5
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 662
+    .line 742
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object v5
@@ -736,7 +736,7 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 663
+    .line 743
     const/high16 v5, 0x41d00000    # 26.0f
 
     invoke-static {v2, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
@@ -753,10 +753,10 @@
 
     invoke-virtual {v1, v5, v6, v8, v8}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 664
+    .line 744
     invoke-virtual {v13, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 667
+    .line 747
     :cond_276
     invoke-interface {v11}, Ljava/util/List;->isEmpty()Z
 
@@ -781,7 +781,7 @@
     :cond_289
     const/16 v17, 0x0
 
-    .line 668
+    .line 748
     :goto_28b
     if-eqz v1, :cond_295
 
@@ -793,18 +793,18 @@
 
     if-eqz v17, :cond_39c
 
-    .line 669
+    .line 749
     :cond_295
     new-instance v4, Landroid/widget/LinearLayout;
 
     invoke-direct {v4, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 670
+    .line 750
     const/16 v5, 0x10
 
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 671
+    .line 751
     invoke-static {v2, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
 
     move-result v5
@@ -813,10 +813,10 @@
 
     invoke-virtual {v4, v6, v5, v6, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 672
+    .line 752
     if-nez v1, :cond_30f
 
-    .line 673
+    .line 753
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Ring;
 
     move-object v5, v4
@@ -859,7 +859,7 @@
 
     invoke-virtual {v8, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 674
+    .line 754
     invoke-virtual {v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->doneCount()I
 
     move-result v4
@@ -894,14 +894,14 @@
 
     move-result-object v4
 
-    .line 675
+    .line 755
     invoke-static {v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 676
+    .line 756
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object v5
@@ -910,7 +910,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 677
+    .line 757
     invoke-static {v2, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
 
     move-result v5
@@ -919,12 +919,12 @@
 
     invoke-virtual {v4, v5, v6, v6, v6}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 678
+    .line 758
     invoke-virtual {v8, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto :goto_314
 
-    .line 672
+    .line 752
     :cond_30f
     move-object v8, v4
 
@@ -934,7 +934,7 @@
 
     const/16 v12, 0x190
 
-    .line 680
+    .line 760
     :goto_314
     new-instance v4, Landroid/view/View;
 
@@ -950,10 +950,10 @@
 
     invoke-virtual {v8, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 681
+    .line 761
     if-eqz v17, :cond_369
 
-    .line 682
+    .line 762
     new-instance v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$GlyphView;
 
     new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda6;
@@ -986,7 +986,7 @@
 
     invoke-virtual {v8, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 683
+    .line 763
     const-string v1, "Copied"
 
     invoke-static {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelLabels;->text(Ljava/lang/String;)Ljava/lang/String;
@@ -997,17 +997,17 @@
 
     move-result-object v1
 
-    .line 684
+    .line 764
     invoke-static {v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
     move-result-object v4
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 685
+    .line 765
     invoke-virtual {v1, v9}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 686
+    .line 766
     const/high16 v9, 0x40800000    # 4.0f
 
     invoke-static {v2, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
@@ -1018,12 +1018,12 @@
 
     invoke-virtual {v1, v4, v6, v6, v6}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 
-    .line 687
+    .line 767
     invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto :goto_398
 
-    .line 688
+    .line 768
     :cond_369
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgettime(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
@@ -1031,7 +1031,7 @@
 
     if-eqz v1, :cond_398
 
-    .line 689
+    .line 769
     iget-wide v4, v7, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;->updatedAt:J
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -1052,14 +1052,14 @@
 
     move-result-object v1
 
-    .line 691
+    .line 771
     invoke-static {v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;->mono(I)Landroid/graphics/Typeface;
 
     move-result-object v4
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 692
+    .line 772
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object v4
@@ -1068,25 +1068,25 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 693
+    .line 773
     invoke-virtual {v8, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto :goto_399
 
-    .line 688
+    .line 768
     :cond_398
     :goto_398
     nop
 
-    .line 695
+    .line 775
     :goto_399
     invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 697
+    .line 777
     :cond_39c
     invoke-virtual {v0, v13}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card;->addView(Landroid/view/View;)V
 
-    .line 698
+    .line 778
     if-eqz v10, :cond_3bd
 
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
@@ -1095,7 +1095,7 @@
 
     if-nez v1, :cond_3bd
 
-    .line 699
+    .line 779
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -1104,7 +1104,7 @@
 
     invoke-direct {v1, v4, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 700
+    .line 780
     const/high16 v4, 0x41000000    # 8.0f
 
     invoke-static {v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mpx(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;F)I
@@ -1113,14 +1113,14 @@
 
     iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 701
+    .line 781
     invoke-static/range {p1 .. p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mactionsRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)Landroid/view/View;
 
     move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 703
+    .line 783
     :cond_3bd
     return-void
 .end method
@@ -1128,7 +1128,7 @@
 .method static synthetic lambda$new$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)V
     .registers 3
 
-    .line 585
+    .line 665
     new-instance p2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda0;
 
     invoke-direct {p2, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
@@ -1141,7 +1141,7 @@
 .method static synthetic lambda$new$1(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
     .registers 6
 
-    .line 586
+    .line 666
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetheldId(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)J
 
     move-result-wide v0
@@ -1158,7 +1158,7 @@
 
     goto :goto_19
 
-    .line 587
+    .line 667
     :cond_10
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
@@ -1168,26 +1168,26 @@
 
     invoke-static {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$medit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;)V
 
-    .line 588
+    .line 668
     :cond_19
     :goto_19
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mrender(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
 
-    .line 589
+    .line 669
     return-void
 .end method
 
 .method static synthetic lambda$new$2(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)Z
     .registers 4
 
-    .line 591
+    .line 671
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage$Card$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 597
+    .line 677
     const/4 p0, 0x1
 
     return p0
@@ -1196,7 +1196,7 @@
 .method static synthetic lambda$new$3(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotes$Note;Landroid/view/View;)V
     .registers 7
 
-    .line 592
+    .line 672
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetlocked(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Z
 
     move-result v0
@@ -1211,13 +1211,13 @@
 
     goto :goto_27
 
-    .line 593
+    .line 673
     :cond_d
     const/4 v0, 0x0
 
     invoke-virtual {p2, v0}, Landroid/view/View;->performHapticFeedback(I)Z
 
-    .line 594
+    .line 674
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgetheldId(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)J
 
     move-result-wide v0
@@ -1238,13 +1238,13 @@
     :goto_20
     invoke-static {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fputheldId(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;J)V
 
-    .line 595
+    .line 675
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$mrender(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)V
 
-    .line 596
+    .line 676
     return-void
 
-    .line 592
+    .line 672
     :cond_27
     :goto_27
     return-void
@@ -1253,7 +1253,7 @@
 .method static synthetic lambda$new$4(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)I
     .registers 1
 
-    .line 637
+    .line 717
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->-$$Nest$fgett(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
 
     move-result-object p0
@@ -1266,13 +1266,13 @@
 .method static synthetic lambda$new$5(I)I
     .registers 1
 
-    .line 642
+    .line 722
     return p0
 .end method
 
 .method static synthetic lambda$new$6(I)I
     .registers 1
 
-    .line 682
+    .line 762
     return p0
 .end method

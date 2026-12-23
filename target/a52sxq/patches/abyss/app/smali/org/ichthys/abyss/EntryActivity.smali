@@ -33,6 +33,8 @@
 
 .field private mOff:Z
 
+.field private mOtherUser:Z
+
 .field private mOutput:Landroid/widget/TextView;
 
 .field private mPage:Lorg/ichthys/abyss/Page;
@@ -2130,7 +2132,7 @@
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
-    .registers 4
+    .registers 5
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
@@ -2158,25 +2160,19 @@
 
     iput-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-static {}, Lorg/ichthys/abyss/Enter;->enabled()Z
+    invoke-static {p0}, Lorg/ichthys/abyss/Enter;->systemUser(Landroid/content/Context;)Z
 
     move-result p1
 
     xor-int/lit8 v0, p1, 0x1
 
-    iput-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOff:Z
-
-    if-nez p1, :cond_5c
-
-    invoke-static {p0}, Lorg/ichthys/abyss/Enter;->owner(Landroid/content/Context;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_39
-
-    iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iput-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOtherUser:Z
 
     const v0, 0x7f0400b3
+
+    if-nez p1, :cond_33
+
+    iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
@@ -2186,7 +2182,34 @@
 
     return-void
 
-    :cond_39
+    :cond_33
+    invoke-static {}, Lorg/ichthys/abyss/Enter;->enabled()Z
+
+    move-result p1
+
+    xor-int/lit8 v2, p1, 0x1
+
+    iput-boolean v2, p0, Lorg/ichthys/abyss/EntryActivity;->mOff:Z
+
+    if-nez p1, :cond_70
+
+    invoke-static {p0}, Lorg/ichthys/abyss/Enter;->owner(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_4d
+
+    iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Lorg/ichthys/abyss/Page;->intro(Ljava/lang/CharSequence;)Landroid/widget/TextView;
+
+    return-void
+
+    :cond_4d
     iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
     const v0, 0x7f0400b2
@@ -2219,7 +2242,7 @@
 
     return-void
 
-    :cond_5c
+    :cond_70
     iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
     const v0, 0x7f040055
@@ -2288,6 +2311,13 @@
 
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
+    iget-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOtherUser:Z
+
+    if-eqz v0, :cond_8
+
+    goto :goto_1a
+
+    :cond_8
     iget-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOff:Z
 
     invoke-static {}, Lorg/ichthys/abyss/Enter;->enabled()Z
@@ -2296,20 +2326,21 @@
 
     xor-int/lit8 v1, v1, 0x1
 
-    if-eq v0, v1, :cond_11
+    if-eq v0, v1, :cond_16
 
     invoke-virtual {p0}, Lorg/ichthys/abyss/EntryActivity;->recreate()V
 
     return-void
 
-    :cond_11
+    :cond_16
     iget-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOff:Z
 
-    if-eqz v0, :cond_16
+    if-eqz v0, :cond_1b
 
+    :goto_1a
     return-void
 
-    :cond_16
+    :cond_1b
     iget-object v0, p0, Lorg/ichthys/abyss/EntryActivity;->mAudioManager:Landroid/media/AudioManager;
 
     iget-object v1, p0, Lorg/ichthys/abyss/EntryActivity;->mDeviceCallback:Landroid/media/AudioDeviceCallback;

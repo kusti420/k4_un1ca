@@ -240,12 +240,12 @@
     return-object v0
 .end method
 
-.method static declared-synchronized cleanup(Landroid/content/Context;)V
-    .registers 9
+.method static declared-synchronized cleanup(Landroid/content/Context;)Z
+    .registers 13
 
-    const-string v0, "ok:"
+    const-string v0, "fail:"
 
-    const-string v1, "fail:"
+    const-string v1, "ok:"
 
     const-class v2, Lcom/android/systemupdater/Ota;
 
@@ -256,58 +256,60 @@
 
     move-result v3
     :try_end_b
-    .catchall {:try_start_7 .. :try_end_b} :catchall_13e
+    .catchall {:try_start_7 .. :try_end_b} :catchall_1e7
 
-    if-nez v3, :cond_f
+    const/4 v4, 0x0
+
+    if-nez v3, :cond_10
 
     monitor-exit v2
 
-    return-void
+    return v4
 
-    :cond_f
-    :try_start_f
+    :cond_10
+    :try_start_10
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v3
 
-    const-string v4, "installing"
+    const-string v5, "installing"
 
-    const/4 v5, 0x0
+    const/4 v6, 0x0
 
-    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {v3, v5, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v5
 
-    if-eqz v4, :cond_47
+    if-eqz v5, :cond_48
 
-    const-string v5, "install_boot"
+    const-string v7, "install_boot"
 
-    invoke-interface {v3, v5}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    invoke-interface {v3, v7}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
-    move-result v5
+    move-result v7
 
-    if-eqz v5, :cond_47
+    if-eqz v7, :cond_48
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->bootCount(Landroid/content/Context;)I
 
-    move-result v5
+    move-result v7
 
-    const-string v6, "install_boot"
+    const-string v8, "install_boot"
 
-    const/4 v7, -0x1
+    const/4 v9, -0x1
 
-    invoke-interface {v3, v6, v7}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    invoke-interface {v3, v8, v9}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
-    move-result v6
+    move-result v8
 
-    if-ltz v5, :cond_45
+    if-ltz v7, :cond_46
 
-    if-ne v5, v6, :cond_34
+    if-ne v7, v8, :cond_35
 
-    goto :goto_45
+    goto :goto_46
 
-    :cond_34
-    if-gez v6, :cond_47
+    :cond_35
+    if-gez v8, :cond_48
 
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -315,161 +317,187 @@
 
     const-string v0, "install_boot"
 
-    invoke-interface {p0, v0, v5}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0, v0, v7}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    :try_end_43
-    .catchall {:try_start_f .. :try_end_43} :catchall_13e
+    :try_end_44
+    .catchall {:try_start_10 .. :try_end_44} :catchall_1e7
 
     monitor-exit v2
 
-    return-void
+    return v4
 
-    :cond_45
-    :goto_45
+    :cond_46
+    :goto_46
     monitor-exit v2
 
-    return-void
+    return v4
 
-    :cond_47
-    if-eqz v4, :cond_64
+    :cond_48
+    :try_start_48
+    invoke-static {v3}, Lcom/android/systemupdater/Ota;->published(Landroid/content/SharedPreferences;)Z
 
-    :try_start_49
-    const-string v5, "install_boot"
+    move-result v7
+    :try_end_4c
+    .catchall {:try_start_48 .. :try_end_4c} :catchall_1e7
 
-    invoke-interface {v3, v5}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_64
-
-    sget-object v5, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
-
-    invoke-static {}, Lcom/android/systemupdater/Ota;->script()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-static {v5, v6}, Lcom/android/systemupdater/Ota;->has(Ljava/io/File;Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_64
-
-    invoke-virtual {v5}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
-
-    move-result-object v5
-
-    invoke-static {v5}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
-
-    :cond_64
-    invoke-static {}, Lcom/android/systemupdater/Ota;->ownsScript()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_73
-
-    sget-object v5, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
-
-    invoke-virtual {v5}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
-
-    move-result-object v5
-
-    invoke-static {v5}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
-
-    :cond_73
+    :try_start_4c
     invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
 
-    move-result-object v5
+    move-result-object v8
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->command()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v9
 
-    invoke-static {v5, v6}, Lcom/android/systemupdater/Ota;->has(Ljava/io/File;Ljava/lang/String;)Z
+    invoke-static {v8, v9}, Lcom/android/systemupdater/Ota;->has(Ljava/io/File;Ljava/lang/String;)Z
 
-    move-result v5
+    move-result v8
 
-    if-eqz v5, :cond_8c
+    if-eqz v5, :cond_75
+
+    const-string v9, "install_boot"
+
+    invoke-interface {v3, v9}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+
+    move-result v9
+
+    if-nez v9, :cond_75
+
+    sget-object v9, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->script()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-static {v9, v10}, Lcom/android/systemupdater/Ota;->has(Ljava/io/File;Ljava/lang/String;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_75
+
+    invoke-virtual {v9}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+
+    move-result-object v9
+
+    invoke-static {v9}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
+
+    :cond_75
+    if-eqz v8, :cond_7c
+
+    if-eqz v5, :cond_7c
+
+    invoke-static {v3}, Lcom/android/systemupdater/Ota;->withdraw(Landroid/content/SharedPreferences;)V
+
+    :cond_7c
+    invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
+
+    move-result-object v9
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->command()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-static {v9, v10}, Lcom/android/systemupdater/Ota;->has(Ljava/io/File;Ljava/lang/String;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_95
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-virtual {v5}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+    invoke-virtual {v9}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-static {v5}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
+    invoke-static {v9}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
 
-    :cond_8c
+    :cond_95
+    invoke-static {}, Lcom/android/systemupdater/Ota;->ownsScript()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_a4
+
+    sget-object v9, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+
+    invoke-virtual {v9}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+
+    move-result-object v9
+
+    invoke-static {v9}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
+
+    :cond_a4
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedScript()Ljava/io/File;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-virtual {v5}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+    invoke-virtual {v9}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-static {v5}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
+    invoke-static {v9}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedCommand()Ljava/io/File;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-virtual {v5}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+    invoke-virtual {v9}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-static {v5}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
-    :try_end_a2
-    .catch Ljava/io/IOException; {:try_start_49 .. :try_end_a2} :catch_134
-    .catchall {:try_start_49 .. :try_end_a2} :catchall_13e
+    invoke-static {v9}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
+    :try_end_ba
+    .catch Ljava/io/IOException; {:try_start_4c .. :try_end_ba} :catch_1dd
+    .catchall {:try_start_4c .. :try_end_ba} :catchall_1e7
 
-    :try_start_a2
+    :try_start_ba
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->cached(Landroid/content/Context;)Lcom/android/systemupdater/Ota$Meta;
 
     move-result-object p0
 
-    if-eqz p0, :cond_ab
+    if-eqz p0, :cond_c3
 
-    iget-object v5, p0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+    iget-object v9, p0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
-    goto :goto_ac
+    goto :goto_c4
 
-    :cond_ab
-    move-object v5, v4
+    :cond_c3
+    move-object v9, v5
 
-    :goto_ac
-    sget-object v6, Lcom/android/systemupdater/Ota;->ZIP:Ljava/io/File;
+    :goto_c4
+    sget-object v10, Lcom/android/systemupdater/Ota;->ZIP:Ljava/io/File;
 
-    const-string v7, "verified"
+    const-string v11, "verified"
 
-    invoke-static {v3, v6, v7, p0, v5}, Lcom/android/systemupdater/Ota;->cleanupDownload(Landroid/content/SharedPreferences;Ljava/io/File;Ljava/lang/String;Lcom/android/systemupdater/Ota$Meta;Ljava/lang/String;)V
+    invoke-static {v3, v10, v11, p0, v9}, Lcom/android/systemupdater/Ota;->cleanupDownload(Landroid/content/SharedPreferences;Ljava/io/File;Ljava/lang/String;Lcom/android/systemupdater/Ota$Meta;Ljava/lang/String;)V
 
-    sget-object v6, Lcom/android/systemupdater/Ota;->PART:Ljava/io/File;
+    sget-object v10, Lcom/android/systemupdater/Ota;->PART:Ljava/io/File;
 
-    const-string v7, "part"
+    const-string v11, "part"
 
-    invoke-static {v3, v6, v7, p0, v5}, Lcom/android/systemupdater/Ota;->cleanupDownload(Landroid/content/SharedPreferences;Ljava/io/File;Ljava/lang/String;Lcom/android/systemupdater/Ota$Meta;Ljava/lang/String;)V
+    invoke-static {v3, v10, v11, p0, v9}, Lcom/android/systemupdater/Ota;->cleanupDownload(Landroid/content/SharedPreferences;Ljava/io/File;Ljava/lang/String;Lcom/android/systemupdater/Ota$Meta;Ljava/lang/String;)V
 
-    if-nez p0, :cond_c9
+    if-nez p0, :cond_e1
 
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    const-string v5, "verified_sha"
+    const-string v9, "verified_sha"
 
-    invoke-interface {p0, v5}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0, v9}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    :cond_c9
-    if-nez v4, :cond_f8
+    :cond_e1
+    if-nez v5, :cond_121
 
     const-string p0, "result"
 
@@ -479,30 +507,47 @@
 
     move-result-object p0
 
-    const-string v0, "fail:"
+    const-string v0, "result_build"
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_132
-
-    invoke-static {}, Lcom/android/systemupdater/Ota;->currentVersion()Ljava/lang/String;
+    invoke-interface {v3, v0, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    const/4 v1, 0x5
+    const-string v1, "fail:"
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_11f
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->currentVersion()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v5, 0x5
+
+    invoke-virtual {p0, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-static {v0, p0}, Lcom/android/systemupdater/Ota;->compare(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v1, p0}, Lcom/android/systemupdater/Ota;->compare(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
 
-    if-ltz p0, :cond_132
+    if-gez p0, :cond_112
 
+    if-eqz v0, :cond_11f
+
+    sget-object p0, Landroid/os/Build;->DISPLAY:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_11f
+
+    :cond_112
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -513,101 +558,243 @@
 
     move-result-object p0
 
-    :goto_f4
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_11f
+    .catchall {:try_start_ba .. :try_end_11f} :catchall_1e7
 
-    goto :goto_132
+    :cond_11f
+    monitor-exit v2
 
-    :cond_f8
+    return v4
+
+    :cond_121
+    :try_start_121
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    const-string v3, "installing"
-
-    invoke-interface {p0, v3}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p0
-
-    const-string v3, "install_boot"
-
-    invoke-interface {p0, v3}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p0
-
-    const-string v3, "result"
-
     invoke-static {}, Lcom/android/systemupdater/Ota;->currentVersion()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v9
 
-    invoke-static {v5, v4}, Lcom/android/systemupdater/Ota;->compare(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v9, v5}, Lcom/android/systemupdater/Ota;->compare(Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v5
+    move-result v9
 
-    if-ltz v5, :cond_121
+    if-ltz v9, :cond_13c
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    goto :goto_12d
-
-    :cond_121
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_12d
-    invoke-interface {p0, v3, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    goto :goto_191
+
+    :cond_13c
+    if-nez v8, :cond_190
+
+    sget-object v1, Landroid/os/Build;->DISPLAY:Ljava/lang/String;
+
+    const-string v8, "install_build"
+
+    invoke-interface {v3, v8, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v1, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_190
+
+    const-string v1, "install_log"
+
+    const-wide/16 v8, 0x0
+
+    invoke-interface {v3, v1, v8, v9}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v8
+
+    invoke-static {v8, v9}, Lcom/android/systemupdater/Ota;->recoveryReason(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-nez v7, :cond_15c
+
+    if-eqz v1, :cond_190
+
+    :cond_15c
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v1, :cond_177
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_171
+
+    goto :goto_177
+
+    :cond_171
+    const-string v5, "result_why"
+
+    invoke-interface {p0, v5, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    goto :goto_17c
+
+    :cond_177
+    :goto_177
+    const-string v1, "result_why"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    :goto_17c
+    const-string v1, "result_build"
+
+    sget-object v5, Landroid/os/Build;->DISPLAY:Ljava/lang/String;
+
+    invoke-interface {p0, v1, v5}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v5, "result_sha"
+
+    const-string v8, "install_sha"
+
+    invoke-interface {v3, v8, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-interface {v1, v5, v8}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    goto :goto_191
+
+    :cond_190
+    move-object v0, v6
+
+    :goto_191
+    if-eqz v0, :cond_199
+
+    const-string v1, "result"
+
+    invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    goto :goto_1ae
+
+    :cond_199
+    if-nez v7, :cond_1a9
+
+    sget-object v1, Landroid/os/Build;->DISPLAY:Ljava/lang/String;
+
+    const-string v5, "install_build"
+
+    invoke-interface {v3, v5, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1ae
+
+    :cond_1a9
+    const-string v1, "result"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    :cond_1ae
+    :goto_1ae
+    const-string v1, "installing"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
-    :try_end_131
-    .catchall {:try_start_a2 .. :try_end_131} :catchall_13e
 
-    goto :goto_f4
+    const-string v1, "install_boot"
 
-    :cond_132
-    :goto_132
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v1, "install_build"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v1, "install_sha"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v1, "install_log"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v1, "install_state"
+
+    invoke-interface {p0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p0
+    :try_end_1d6
+    .catchall {:try_start_121 .. :try_end_1d6} :catchall_1e7
+
+    if-eqz p0, :cond_1db
+
+    if-eqz v0, :cond_1db
+
+    const/4 v4, 0x1
+
+    :cond_1db
     monitor-exit v2
 
-    return-void
+    return v4
 
-    :catch_134
+    :catch_1dd
     move-exception p0
 
-    :try_start_135
+    :try_start_1de
     const-string v0, "SystemUpdater"
 
     const-string v1, "Could not clean up recovery job"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_13c
-    .catchall {:try_start_135 .. :try_end_13c} :catchall_13e
+    :try_end_1e5
+    .catchall {:try_start_1de .. :try_end_1e5} :catchall_1e7
 
     monitor-exit v2
 
-    return-void
+    return v4
 
-    :catchall_13e
+    :catchall_1e7
     move-exception p0
 
-    :try_start_13f
+    :try_start_1e8
     monitor-exit v2
-    :try_end_140
-    .catchall {:try_start_13f .. :try_end_140} :catchall_13e
+    :try_end_1e9
+    .catchall {:try_start_1e8 .. :try_end_1e9} :catchall_1e7
 
     throw p0
 .end method
@@ -742,26 +929,22 @@
         }
     .end annotation
 
-    invoke-static {}, Lcom/android/systemupdater/Ota;->ownsScript()Z
+    const-string v0, "installing"
+
+    invoke-interface {p0, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_b
 
-    sget-object v0, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->withdraw(Landroid/content/SharedPreferences;)V
 
-    invoke-virtual {v0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
-
-    :cond_f
+    :cond_b
     invoke-static {}, Lcom/android/systemupdater/Ota;->ownsCommand()Z
 
     move-result v0
 
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_1c
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
 
@@ -773,7 +956,22 @@
 
     invoke-static {v0}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
 
-    :cond_20
+    :cond_1c
+    invoke-static {}, Lcom/android/systemupdater/Ota;->ownsScript()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2b
+
+    sget-object v0, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+
+    invoke-virtual {v0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
+
+    :cond_2b
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->discardPreparation(Landroid/content/SharedPreferences;)V
 
     return-void
@@ -1036,7 +1234,7 @@
     :goto_1
     const/4 v1, 0x2
 
-    if-ge v0, v1, :cond_34
+    if-ge v0, v1, :cond_3a
 
     :try_start_4
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1055,13 +1253,19 @@
 
     move-result-object v1
 
+    const-string v2, "install_state"
+
+    invoke-interface {v1, v2}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     move-result v1
-    :try_end_18
-    .catchall {:try_start_4 .. :try_end_18} :catchall_3c
+    :try_end_1e
+    .catchall {:try_start_4 .. :try_end_1e} :catchall_42
 
-    if-eqz v1, :cond_31
+    if-eqz v1, :cond_37
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedScript()Ljava/io/File;
 
@@ -1085,13 +1289,13 @@
 
     return-void
 
-    :cond_31
+    :cond_37
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    :cond_34
-    :try_start_34
+    :cond_3a
+    :try_start_3a
     new-instance p0, Ljava/io/IOException;
 
     const-string v0, "Could not clear cancelled update state."
@@ -1099,10 +1303,10 @@
     invoke-direct {p0, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p0
-    :try_end_3c
-    .catchall {:try_start_34 .. :try_end_3c} :catchall_3c
+    :try_end_42
+    .catchall {:try_start_3a .. :try_end_42} :catchall_42
 
-    :catchall_3c
+    :catchall_42
     move-exception p0
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedScript()Ljava/io/File;
@@ -1267,7 +1471,7 @@
 .end method
 
 .method static declared-synchronized installAndReboot(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)V
-    .registers 10
+    .registers 11
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -1283,13 +1487,13 @@
 
     move-result v1
 
-    if-eqz v1, :cond_132
+    if-eqz v1, :cond_173
 
     invoke-static {p0, p1}, Lcom/android/systemupdater/Ota;->readyFor(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_12a
+    if-eqz v1, :cond_16b
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -1303,7 +1507,7 @@
 
     move-result v3
 
-    if-ltz v3, :cond_122
+    if-ltz v3, :cond_163
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
 
@@ -1315,22 +1519,22 @@
 
     move-result v6
 
-    if-nez v6, :cond_94
+    if-nez v6, :cond_bb
 
     invoke-static {v4}, Lcom/android/systemupdater/Ota;->exists(Ljava/io/File;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_30
+    if-eqz v6, :cond_31
 
-    goto :goto_94
+    goto/16 :goto_bb
 
-    :cond_30
+    :cond_31
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->installPowerOk(Landroid/content/Context;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_8e
+    if-eqz v6, :cond_b5
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->script()Ljava/lang/String;
 
@@ -1354,15 +1558,53 @@
 
     const-string v7, "installing"
 
-    iget-object p1, p1, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+    iget-object v8, p1, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
-    invoke-interface {v6, v7, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v6, v7, v8}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v6
+
+    const-string v7, "install_boot"
+
+    invoke-interface {v6, v7, v3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v6, "install_build"
+
+    sget-object v7, Landroid/os/Build;->DISPLAY:Ljava/lang/String;
+
+    invoke-interface {v3, v6, v7}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v3
+
+    const-string v6, "install_sha"
+
+    iget-object p1, p1, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
+
+    invoke-interface {v3, v6, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
-    const-string v6, "install_boot"
+    const-string v3, "install_log"
 
-    invoke-interface {p1, v6, v3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    invoke-static {}, Lcom/android/systemupdater/Ota;->recoveryLog()Ljava/io/File;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v6
+
+    invoke-interface {p1, v3, v6, v7}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v3, "install_state"
+
+    const-string v6, "prepared"
+
+    invoke-interface {p1, v3, v6}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
 
@@ -1370,17 +1612,17 @@
 
     move-result p1
 
-    if-eqz p1, :cond_83
+    if-eqz p1, :cond_aa
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->installPowerOk(Landroid/content/Context;)Z
 
     move-result p1
-    :try_end_64
-    .catchall {:try_start_3 .. :try_end_64} :catchall_13a
+    :try_end_8b
+    .catchall {:try_start_3 .. :try_end_8b} :catchall_17b
 
-    if-eqz p1, :cond_7a
+    if-eqz p1, :cond_a1
 
-    :try_start_66
+    :try_start_8d
     invoke-static {v5, v2}, Lcom/android/systemupdater/Ota;->link(Ljava/io/File;Ljava/io/File;)V
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedCommand()Ljava/io/File;
@@ -1388,16 +1630,16 @@
     move-result-object p1
 
     invoke-static {v4, p1}, Lcom/android/systemupdater/Ota;->link(Ljava/io/File;Ljava/io/File;)V
-    :try_end_70
-    .catch Ljava/io/IOException; {:try_start_66 .. :try_end_70} :catch_71
-    .catchall {:try_start_66 .. :try_end_70} :catchall_13a
+    :try_end_97
+    .catch Ljava/io/IOException; {:try_start_8d .. :try_end_97} :catch_98
+    .catchall {:try_start_8d .. :try_end_97} :catchall_17b
 
-    goto :goto_e1
+    goto :goto_108
 
-    :catch_71
+    :catch_98
     move-exception p0
 
-    :try_start_72
+    :try_start_99
     invoke-static {v1}, Lcom/android/systemupdater/Ota;->clearScript(Landroid/content/SharedPreferences;)V
 
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->queueFailure(Ljava/io/IOException;)Lcom/android/systemupdater/Ota$Failure;
@@ -1406,7 +1648,7 @@
 
     throw p0
 
-    :cond_7a
+    :cond_a1
     invoke-static {v1}, Lcom/android/systemupdater/Ota;->discardPreparation(Landroid/content/SharedPreferences;)V
 
     new-instance p0, Lcom/android/systemupdater/Ota$LowBatteryException;
@@ -1415,7 +1657,7 @@
 
     throw p0
 
-    :cond_83
+    :cond_aa
     invoke-static {v1}, Lcom/android/systemupdater/Ota;->discardPreparation(Landroid/content/SharedPreferences;)V
 
     new-instance p0, Ljava/io/IOException;
@@ -1426,41 +1668,41 @@
 
     throw p0
 
-    :cond_8e
+    :cond_b5
     new-instance p0, Lcom/android/systemupdater/Ota$LowBatteryException;
 
     invoke-direct {p0}, Lcom/android/systemupdater/Ota$LowBatteryException;-><init>()V
 
     throw p0
 
-    :cond_94
-    :goto_94
+    :cond_bb
+    :goto_bb
     invoke-static {v5}, Lcom/android/systemupdater/Ota;->exists(Ljava/io/File;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_a0
+    if-eqz v6, :cond_c7
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->ownsScript()Z
 
     move-result v6
 
-    if-eqz v6, :cond_118
+    if-eqz v6, :cond_159
 
-    :cond_a0
+    :cond_c7
     invoke-static {v4}, Lcom/android/systemupdater/Ota;->exists(Ljava/io/File;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_ac
+    if-eqz v6, :cond_d3
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->ownsCommand()Z
 
     move-result v6
 
-    if-eqz v6, :cond_118
+    if-eqz v6, :cond_159
 
-    :cond_ac
+    :cond_d3
     iget-object p1, p1, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
     const-string v6, "installing"
@@ -1475,7 +1717,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_118
+    if-eqz p1, :cond_159
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -1490,44 +1732,62 @@
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     move-result p1
-    :try_end_c9
-    .catchall {:try_start_72 .. :try_end_c9} :catchall_13a
+    :try_end_f0
+    .catchall {:try_start_99 .. :try_end_f0} :catchall_17b
 
-    if-eqz p1, :cond_110
+    if-eqz p1, :cond_151
 
-    :try_start_cb
+    :try_start_f2
     invoke-static {v5}, Lcom/android/systemupdater/Ota;->exists(Ljava/io/File;)Z
 
     move-result p1
 
-    if-nez p1, :cond_d4
+    if-nez p1, :cond_fb
 
     invoke-static {v5, v2}, Lcom/android/systemupdater/Ota;->link(Ljava/io/File;Ljava/io/File;)V
 
-    :cond_d4
+    :cond_fb
     invoke-static {v4}, Lcom/android/systemupdater/Ota;->exists(Ljava/io/File;)Z
 
     move-result p1
 
-    if-nez p1, :cond_e1
+    if-nez p1, :cond_108
 
     invoke-static {}, Lcom/android/systemupdater/Ota;->stagedCommand()Ljava/io/File;
 
     move-result-object p1
 
     invoke-static {v4, p1}, Lcom/android/systemupdater/Ota;->link(Ljava/io/File;Ljava/io/File;)V
-    :try_end_e1
-    .catch Ljava/io/IOException; {:try_start_cb .. :try_end_e1} :catch_107
-    .catchall {:try_start_cb .. :try_end_e1} :catchall_13a
+    :try_end_108
+    .catch Ljava/io/IOException; {:try_start_f2 .. :try_end_108} :catch_148
+    .catchall {:try_start_f2 .. :try_end_108} :catchall_17b
 
-    :cond_e1
-    :goto_e1
-    :try_start_e1
+    :cond_108
+    :goto_108
+    :try_start_108
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    const-string v2, "install_state"
+
+    const-string v3, "queued"
+
+    invoke-interface {p1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_13b
+
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->installPowerOk(Landroid/content/Context;)Z
 
     move-result p1
 
-    if-nez p1, :cond_ed
+    if-nez p1, :cond_126
 
     new-instance p0, Lcom/android/systemupdater/Ota$LowBatteryException;
 
@@ -1535,7 +1795,7 @@
 
     throw p0
 
-    :cond_ed
+    :cond_126
     const-class p1, Landroid/os/PowerManager;
 
     invoke-virtual {p0, p1}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
@@ -1555,18 +1815,27 @@
     invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p0
-    :try_end_102
-    .catchall {:try_start_e1 .. :try_end_102} :catchall_102
 
-    :catchall_102
+    :cond_13b
+    new-instance p0, Ljava/io/IOException;
+
+    const-string p1, "Could not save update state."
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+    :try_end_143
+    .catchall {:try_start_108 .. :try_end_143} :catchall_143
+
+    :catchall_143
     move-exception p0
 
-    :try_start_103
+    :try_start_144
     invoke-static {v1}, Lcom/android/systemupdater/Ota;->clearScript(Landroid/content/SharedPreferences;)V
 
     throw p0
 
-    :catch_107
+    :catch_148
     move-exception p0
 
     invoke-static {v1}, Lcom/android/systemupdater/Ota;->clearScript(Landroid/content/SharedPreferences;)V
@@ -1577,7 +1846,7 @@
 
     throw p0
 
-    :cond_110
+    :cond_151
     new-instance p0, Ljava/io/IOException;
 
     const-string p1, "Could not save update state."
@@ -1586,7 +1855,7 @@
 
     throw p0
 
-    :cond_118
+    :cond_159
     new-instance p0, Lcom/android/systemupdater/Ota$Failure;
 
     const-string p1, "Another recovery operation is already queued."
@@ -1597,7 +1866,7 @@
 
     throw p0
 
-    :cond_122
+    :cond_163
     new-instance p0, Ljava/io/IOException;
 
     const-string p1, "Could not save update state."
@@ -1606,7 +1875,7 @@
 
     throw p0
 
-    :cond_12a
+    :cond_16b
     new-instance p0, Ljava/lang/IllegalStateException;
 
     const-string p1, "update not downloaded and verified"
@@ -1615,7 +1884,7 @@
 
     throw p0
 
-    :cond_132
+    :cond_173
     new-instance p0, Ljava/lang/IllegalStateException;
 
     const-string p1, "not the system user"
@@ -1624,12 +1893,12 @@
 
     throw p0
 
-    :catchall_13a
+    :catchall_17b
     move-exception p0
 
     monitor-exit v0
-    :try_end_13c
-    .catchall {:try_start_103 .. :try_end_13c} :catchall_13a
+    :try_end_17d
+    .catchall {:try_start_144 .. :try_end_17d} :catchall_17b
 
     throw p0
 .end method
@@ -1826,6 +2095,24 @@
     move-result-object p0
 
     return-object p0
+.end method
+
+.method private static published(Landroid/content/SharedPreferences;)Z
+    .registers 3
+
+    const-string v0, "install_state"
+
+    const-string v1, "queued"
+
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method static query(Lcom/android/systemupdater/Ota$Transfer;)Lcom/android/systemupdater/Ota$Meta;
@@ -2101,6 +2388,347 @@
     const/4 p0, 0x0
 
     return p0
+.end method
+
+.method private static recoveryLog()Ljava/io/File;
+    .registers 3
+
+    new-instance v0, Ljava/io/File;
+
+    sget-object v1, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+
+    invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object v1
+
+    const-string v2, "last_install"
+
+    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method static recoveryPending(Landroid/content/SharedPreferences;)Z
+    .registers 2
+
+    sget-object v0, Lcom/android/systemupdater/Ota;->ORS:Ljava/io/File;
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-nez v0, :cond_23
+
+    const-string v0, "installing"
+
+    invoke-interface {p0, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_21
+
+    invoke-static {p0}, Lcom/android/systemupdater/Ota;->published(Landroid/content/SharedPreferences;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_23
+
+    invoke-static {}, Lcom/android/systemupdater/Ota;->commandFile()Ljava/io/File;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_21
+
+    goto :goto_23
+
+    :cond_21
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_23
+    :goto_23
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method private static recoveryReason(J)Ljava/lang/String;
+    .registers 9
+
+    const/4 v0, 0x0
+
+    :try_start_1
+    invoke-static {}, Lcom/android/systemupdater/Ota;->recoveryLog()Ljava/io/File;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v2
+
+    cmp-long p0, v2, p0
+
+    if-nez p0, :cond_e
+
+    return-object v0
+
+    :cond_e
+    new-instance p0, Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
+
+    move-result-object p1
+
+    invoke-static {p1}, Ljava/nio/file/Files;->readAllBytes(Ljava/nio/file/Path;)[B
+
+    move-result-object p1
+
+    sget-object v1, Ljava/nio/charset/StandardCharsets;->ISO_8859_1:Ljava/nio/charset/Charset;
+
+    invoke-direct {p0, p1, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+
+    const-string p1, "\n"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    array-length p1, p0
+
+    const/4 v1, 0x3
+
+    if-lt p1, v1, :cond_b4
+
+    const/4 p1, 0x0
+
+    aget-object v2, p0, p1
+
+    sget-object v3, Lcom/android/systemupdater/Ota;->ZIP:Ljava/io/File;
+
+    invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_b4
+
+    const/4 v2, 0x1
+
+    aget-object v3, p0, v2
+
+    const-string v4, "0"
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_43
+
+    goto/16 :goto_b4
+
+    :cond_43
+    array-length v3, p0
+
+    move v4, p1
+
+    :goto_45
+    if-ge v4, v3, :cond_b1
+
+    aget-object v5, p0, v4
+
+    invoke-virtual {v5}, Ljava/lang/String;->hashCode()I
+
+    move-result v6
+
+    packed-switch v6, :pswitch_data_be
+
+    :pswitch_50
+    goto :goto_a1
+
+    :pswitch_51
+    const-string v6, "error: 28"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    const/4 v5, 0x7
+
+    goto :goto_a2
+
+    :pswitch_5b
+    const-string v6, "error: 27"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    const/4 v5, 0x6
+
+    goto :goto_a2
+
+    :pswitch_65
+    const-string v6, "error: 26"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    move v5, v1
+
+    goto :goto_a2
+
+    :pswitch_6f
+    const-string v6, "error: 25"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    const/4 v5, 0x5
+
+    goto :goto_a2
+
+    :pswitch_79
+    const-string v6, "error: 24"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    const/4 v5, 0x4
+
+    goto :goto_a2
+
+    :pswitch_83
+    const-string v6, "error: 22"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    const/4 v5, 0x2
+
+    goto :goto_a2
+
+    :pswitch_8d
+    const-string v6, "error: 21"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    move v5, v2
+
+    goto :goto_a2
+
+    :pswitch_97
+    const-string v6, "error: 20"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a1
+
+    move v5, p1
+
+    goto :goto_a2
+
+    :cond_a1
+    :goto_a1
+    const/4 v5, -0x1
+
+    :goto_a2
+    packed-switch v5, :pswitch_data_d4
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_45
+
+    :pswitch_a8
+    const-string p0, "ota_result_installer"
+
+    return-object p0
+
+    :pswitch_ab
+    const-string p0, "ota_result_file"
+
+    return-object p0
+
+    :pswitch_ae
+    const-string p0, "ota_result_battery"
+
+    return-object p0
+
+    :cond_b1
+    const-string p0, ""
+    :try_end_b3
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_b3} :catch_b5
+
+    return-object p0
+
+    :cond_b4
+    :goto_b4
+    return-object v0
+
+    :catch_b5
+    move-exception p0
+
+    const-string p1, "SystemUpdater"
+
+    const-string v1, "Could not read the recovery\'s install log"
+
+    invoke-static {p1, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    return-object v0
+
+    :pswitch_data_be
+    .packed-switch 0x139769ec
+        :pswitch_97
+        :pswitch_8d
+        :pswitch_83
+        :pswitch_50
+        :pswitch_79
+        :pswitch_6f
+        :pswitch_65
+        :pswitch_5b
+        :pswitch_51
+    .end packed-switch
+
+    :pswitch_data_d4
+    .packed-switch 0x0
+        :pswitch_ae
+        :pswitch_ab
+        :pswitch_ab
+        :pswitch_ab
+        :pswitch_a8
+        :pswitch_a8
+        :pswitch_a8
+        :pswitch_a8
+    .end packed-switch
 .end method
 
 .method static reusableBytes(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)J
@@ -2515,4 +3143,37 @@
     const/4 p0, 0x0
 
     return p0
+.end method
+
+.method private static withdraw(Landroid/content/SharedPreferences;)V
+    .registers 3
+
+    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    const-string v0, "install_state"
+
+    const-string v1, "withdrawn"
+
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1a
+
+    const-string p0, "Could not record the withdrawn job"
+
+    const/4 v0, 0x0
+
+    const-string v1, "SystemUpdater"
+
+    invoke-static {v1, p0, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_1a
+    return-void
 .end method

@@ -23,7 +23,7 @@ GAG_SRC="$FW_DIR/$SOURCE_FIRMWARE_PATH"
 [ -d "$GAG_SRC/system/system/apex" ] || ABORT "play_system_updates: source firmware apex dir not found ($GAG_SRC)"
 # module name without its container suffix, to tell "differs" from "shipped as another container"
 GAG_BASE() { local b="${1##*/}"; b="${b%.capex}"; b="${b%.apex}"; echo "${b%_compressed}"; }
-GAG_N=0; GAG_NSRC=0; GAG_BAD=""
+GAG_N=0; GAG_NSRC=0; GAG_BAD=""; GAG_GONE=""
 for GAG_DIR in system/apex system_ext/apex product/apex; do
     case "$GAG_DIR" in
         system/apex) GAG_W="$WORK_DIR/system/system/apex"; GAG_S="$GAG_SRC/system/system/apex" ;;
@@ -68,17 +68,18 @@ for GAG_DIR in system/apex system_ext/apex product/apex; do
             if [[ " ${GAG_INTENDED[*]} " == *" -$GAG_NAME "* ]]; then
                 LOG "- $GAG_NAME: removed on purpose (listed in google_apex_guard.sh)"
             else
-                LOGW "play_system_updates: $GAG_NAME of the source firmware is not in the ROM - Play cannot update that module"
+                GAG_GONE="$GAG_GONE $GAG_NAME"
             fi
         fi
     done
 done
 [ -z "$GAG_BAD" ] || ABORT "play_system_updates: Google APEX not byte-identical to the source firmware, Play system updates for it would fail:$GAG_BAD - ship the source's file, or list it in play_system_updates/google_apex_guard.sh if that is intended"
+[ -z "$GAG_GONE" ] || ABORT "play_system_updates: Google APEX of the source firmware missing from the ROM, Play cannot update that module:$GAG_GONE - ship it, or list it with a leading - in play_system_updates/google_apex_guard.sh"
 if [ "$GAG_NSRC" = 0 ]; then
     LOG "- The source firmware ships no Google APEX: nothing for the Google APEX guard to check"
 else
     [ "$GAG_N" -gt 0 ] || ABORT "play_system_updates: the source firmware has $GAG_NSRC Google APEXes but none of them is in the work dir (path changed?)"
     LOG "- $GAG_N Google APEXes are byte-identical to the source firmware (Play system updates can install over them)"
 fi
-unset GAG_INTENDED GAG_SRC GAG_N GAG_NSRC GAG_BAD GAG_DIR GAG_W GAG_S GAG_F GAG_NAME GAG_SEEN GAG_O GAG_OTHER
+unset GAG_INTENDED GAG_SRC GAG_N GAG_NSRC GAG_BAD GAG_GONE GAG_DIR GAG_W GAG_S GAG_F GAG_NAME GAG_SEEN GAG_O GAG_OTHER
 unset -f GAG_BASE

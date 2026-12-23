@@ -11,8 +11,8 @@
     <string name="sec_ext_pure_black_summary">Apps mit dem dunklen Android-Design verwenden Schwarz statt Dunkelgrau. Karten und Bereiche von One UI bleiben unverändert.</string>
     <string name="sec_ext_oneui6_volume_title">One UI-Lautstärkeregler (IchthysOS)</string>
     <string name="sec_ext_oneui6_volume_summary">Ein schmaler, abgerundeter Regler zeigt die aktuelle Lautstärke als Zahl an.</string>
-    <string name="sec_ext_shoal_qs_title">IchthysOS-Schnellzugriff (experimentell)</string>
-    <string name="sec_ext_shoal_qs_summary">Ordnet die Schnelleinstellungen wie in IchthysOS an. Das Tastenraster und die Tastenbilder von Good Lock QuickStar sowie die Layout-Einstellungen für den One UI-Schnellzugriff werden dabei ignoriert. Beim Ändern dieser Option startet die Statusleiste neu.</string>
+    <string name="sec_ext_shoal_qs_title">Schnellzugriff wie in IchthysOS (experimentell)</string>
+    <string name="sec_ext_shoal_qs_summary">Zeigt die Schnelleinstellungen wie in IchthysOS an. Raster und Bilder von QuickStar und das Schnellzugriff-Layout von One UI gelten dann nicht. Beim Ändern startet die Statusleiste neu.</string>
     <string name="sec_ext_shoal_accent_title">Akzentfarbe</string>
     <string name="sec_ext_shoal_accent_summary">Aktive Tasten, Punkte, Sekundenanzeige und Schieberegler wie in IchthysOS in der Designfarbe anzeigen.</string>
     <string name="sec_ext_shoal_clock_title">Uhr in der kompakten Ansicht</string>
@@ -68,7 +68,14 @@
     <string name="sec_ext_slim_recents_sidebar_bg_title">Hintergrundfarbe der Seitenleiste</string>
     <string name="sec_ext_slim_recents_sidebar_text_title">Textfarbe der Seitenleiste</string>
     <string name="sec_ext_slim_recents_tips_title">Tipps</string>
-    <string name="sec_ext_slim_recents_tips_summary">Drücke erneut auf die Taste für aktuelle Apps, um zur vorherigen App zu wechseln. Halte die Karte für App-Info, geteilten Bildschirm oder erzwungenen Stopp gedrückt. Halte das Symbol gedrückt, um die App als Favoriten zu markieren. Ziehe zwei Finger auf der Liste zusammen, um alle Apps zu schließen. Wenn in den Sicherheitseinstellungen „Fenster anheften“ aktiv ist, kannst du die aktuelle App über die Stecknadel anheften.</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Vorherige App</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Drücke erneut auf die Taste für aktuelle Apps, um zur vorherigen App zu wechseln.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kartenoptionen</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Halte eine Karte für App-Info, geteilten Bildschirm und erzwungenen Stopp gedrückt, oder halte ihr Symbol gedrückt, um die App als Favoriten zu markieren.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Alle Apps schließen</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Ziehe zwei Finger auf der Liste zusammen, um alle Apps zu schließen.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">App anheften</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Wenn in den Sicherheitseinstellungen „Fenster anheften“ aktiv ist, kannst du die aktuelle App über die Stecknadel auf ihrer Karte anheften.</string>
     <string name="sec_ext_gpu_driver_add_checking">Treiber wird geprüft…</string>
     <string name="sec_ext_kernel_list_title">Kernel</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -102,6 +109,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (in /vendor)</string>
     <string name="sec_ext_gpu_driver_label_module">Treiber des Moduls %1$s</string>
     <string name="sec_ext_gpu_driver_label_added">Hinzugefügter Treiber</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (hinzugefügt: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (Modul %2$s)</string>
     <string name="sec_ext_gpu_driver_missing_title">GPU-Treiber nicht verfügbar</string>
     <string name="sec_ext_gpu_driver_missing_summary">%1$s fehlt oder ist beschädigt. Daher wird %2$s verwendet.</string>
     <string name="sec_ext_gpu_driver_rejected_title">GPU-Treiber nicht installiert</string>
@@ -142,6 +151,9 @@
     <string name="sec_ext_kernel_switch_title">Zu %1$s wechseln?</string>
     <string name="sec_ext_kernel_reinstall_title">%1$s erneut installieren?</string>
     <string name="sec_ext_kernel_msg_experimental">Experimenteller Kernel. Möglicherweise startet das Telefon nicht oder einige Funktionen sind nicht verfügbar.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, der ältere Kernel, mit diesem ROM gebaut. Root ist enthalten (ReSukiSU mit SUSFS-Root-Verbergung). Einige neuere Google-Play-Systemupdates funktionieren damit nicht.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 mit Root (ReSukiSU) als Modul, ohne SUSFS-Root-Verbergung. Auf einigen Telefonen wurden zufällige Neustarts gemeldet; eine Lösung ist noch nicht bestätigt.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, der Kernel, den dieses ROM standardmäßig installiert. Root (ReSukiSU) und SUSFS-Root-Verbergung sind eingebaut. Auf einigen Telefonen wurden zufällige Neustarts gemeldet; eine Lösung ist noch nicht bestätigt.</string>
     <string name="sec_ext_kernel_msg_how">Das Telefon startet in TWRP neu, installiert den Kernel und startet von selbst neu (etwa eine Minute). Berühre es währenddessen nicht.</string>
     <string name="sec_ext_kernel_msg_default">Hiermit wird der Kernel dieser ROM-Version (boot, vendor_boot und dtbo) genau so wiederhergestellt, wie ihn das ROM installiert.</string>
     <string name="sec_ext_kernel_msg_rollback">Falls das Telefon nicht startet, öffne TWRP (ausschalten, dann bei angeschlossenem USB-Kabel Lauter und Ein/Aus gedrückt halten), tippe auf „Install“ und flashe %1$s. Die Datei bleibt dort, solange ein anderer Kernel ausgewählt ist.</string>
@@ -156,10 +168,12 @@
     <string name="sec_ext_kernel_err_space_at">Nicht genügend freier Speicherplatz in %1$s (%2$d MB frei, %3$d MB erforderlich). Es wurde nichts geändert.</string>
     <string name="sec_ext_kernel_msg_lock">Die Bildschirmsperre ist aktiviert. Vor der Kernelinstallation wirst du im Wiederherstellungsmodus eventuell nach deiner PIN, deinem Muster oder deinem Passwort gefragt. Gib es dort ein, um fortzufahren.</string>
     <string name="sec_ext_kernel_err_io">Die Installationsdateien konnten nicht vorbereitet werden. Es wurde nichts geändert.</string>
+    <string name="sec_ext_kernel_err_queued">Es wartet bereits eine andere Recovery-Aufgabe. Starte das Telefon in die Recovery neu, damit sie ausgeführt wird, und versuche es dann erneut. Wenn sie nicht von dir stammt, sichere vorher deine Daten, denn sie könnte sie löschen.</string>
     <string name="sec_ext_kernel_err_reboot">Das Telefon konnte nicht in TWRP neu starten. Es wurde nichts geändert.</string>
     <string name="sec_ext_kernel_warn_tethering">Dieses ROM wurde mit der Tethering-Version %2$s auf %1$s nicht getestet. Hotspot und USB-Tethering funktionieren auf %1$s möglicherweise nicht. Alles andere ist nicht betroffen, und du kannst jederzeit unter Einstellungen &gt; Kernel zurückwechseln.</string>
     <string name="sec_ext_kernel_switch_anyway">Trotzdem wechseln</string>
     <string name="sec_ext_kernel_err_tethering">Dieses ROM kann nicht bestätigen, dass %1$s die Tethering-Version %2$s unterstützt. Behalte deinen aktuellen Kernel (%3$s). Wenn du %1$s manuell in TWRP flashst, wird diese Prüfung übersprungen und das Telefon startet möglicherweise immer wieder neu. Warte auf eine kompatible ROM-Version.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s kann die Tethering-Version %2$s, die durch ein Google Play-Systemupdate installiert wurde, nicht ausführen: Das Telefon würde nicht starten. Dein aktueller Kernel (%3$s) bleibt erhalten.</string>
     <string name="sec_ext_kernel_done_title">Kernel installiert</string>
     <string name="sec_ext_kernel_done_summary">%1$s ist aktiv (Linux %2$s).</string>
     <string name="sec_ext_kernel_failed_title">Kernelwechsel nicht abgeschlossen</string>
@@ -202,7 +216,7 @@
     <string name="sec_ext_home_depth_clock_position_title">Position der Uhr</string>
     <string name="sec_ext_home_depth_clock_style_summary">Ändern unter Hintergrundbild und Stil &gt; Galerie: Bild auswählen, dann Als Hintergrund festlegen &gt; Startbildschirm</string>
     <string name="sec_ext_home_depth_clock_style_title">Uhrenstil</string>
-    <string name="sec_ext_home_depth_clock_summary">Große Uhr hinter der Person oder dem Objekt auf einem Hintergrundbild, das mit dem Hintergrundbild-Editor der Galerie erstellt wurde. Wird nur auf dem Startbildschirm angezeigt, auch wenn das Hintergrundbild für beide Bildschirme festgelegt ist.</string>
+    <string name="sec_ext_home_depth_clock_summary">Zeigt eine große Uhr hinter der Person oder dem Objekt auf einem Bild aus dem Galerie-Hintergrundeditor. Sie erscheint nur auf dem Startbildschirm, auch wenn das Bild für beide gilt.</string>
     <string name="sec_ext_home_depth_clock_title">Tiefenuhr auf Startbildschirm</string>
     <string name="sec_ext_kbhealth_checking">Wird geprüft…</string>
     <string name="sec_ext_kbhealth_expired">Abgelaufen am %1$s</string>

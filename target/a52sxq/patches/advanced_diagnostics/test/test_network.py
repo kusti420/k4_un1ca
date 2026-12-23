@@ -1,4 +1,5 @@
 """Use the production class against local callback fakes. No SDK, Binder or phone."""
+import limits
 import subprocess, tempfile
 from pathlib import Path
 import sys
@@ -10,41 +11,72 @@ FAKES = {
  K4Sims(android.content.Context c,Change out){last=out;}
  void bind(android.telephony.TelephonyManager t,int slots){binds++;} void close(){closes++;}
 }''',
+'com.android.systemui.k4.K4SimBoot': '''class K4SimBoot {
+ static final java.util.List<String> samples=new java.util.ArrayList<>(); static String next;
+ K4SimBoot(android.content.Context c){}
+ String sample(int slots,String[] presence,boolean quiet){samples.add(slots+","+presence[0]+","+presence[1]+","+quiet);return next;}
+}''',
+'com.android.systemui.k4.K4Discharge': '''class K4Discharge {
+ static final java.util.List<String> calls=new java.util.ArrayList<>(); static K4Network.Sink out; static boolean speaks;
+ K4Discharge(android.content.Context c,K4Network.Sink s){out=s;}
+ void battery(int plug,int deci){calls.add("battery "+plug+" "+deci);}
+ void wake(){calls.add("wake");if(speaks)out.event("drain","ok");} void sleep(){calls.add("sleep");if(speaks)out.event("drain","unknown");}
+}''',
+'com.android.systemui.k4.K4Flow': '''class K4Flow {
+ static final java.util.List<Boolean> screens=new java.util.ArrayList<>(); static int stops;
+ static java.util.List<Boolean> wifis=new java.util.ArrayList<>();
+ K4Flow(android.content.Context c,K4Network.Sink s){}
+ void wifi(boolean w){wifis.add(w);}
+ static final java.util.List<Boolean> mobiles=new java.util.ArrayList<>();
+ void screen(boolean on){screens.add(on);} void mobile(boolean carries){mobiles.add(carries);} void stop(){stops++;}
+}''',
 'com.android.systemui.k4.K4Audio': '''class K4Audio {
  K4Audio(android.content.Context c,K4Network.Sink s){}
  void open(){} void close(){} void phase(String p){}
 }''',
-'android.provider.Settings':'public class Settings {public static class Global { public static String AIRPLANE_MODE_ON="mode"; public static int getInt(Object c,String key,int fallback){return 0;} }}',
+'android.provider.Settings':'public class Settings {public static class Global { public static String AIRPLANE_MODE_ON="mode"; public static int wifiOn=0; public static int getInt(Object c,String key,int fallback){return "wifi_on".equals(key)?wifiOn:0;} }}',
 'android.content.Context': '''import java.util.*;
 public class Context {
- public static final int RECEIVER_NOT_EXPORTED=4;
+ public static final int RECEIVER_EXPORTED=2, RECEIVER_NOT_EXPORTED=4;
+ static final String CARD="android.telephony.action.SIM_CARD_STATE_CHANGED";
+ public Map<BroadcastReceiver,IntentFilter> filters=new LinkedHashMap<>(); public Map<BroadcastReceiver,Integer> flags=new HashMap<>();
  public Object getContentResolver(){return null;}
  public Map<Class<?>,Object> services=new HashMap<>();
  public BroadcastReceiver receiver;
  public <T> T getSystemService(Class<T> t){return t.cast(services.get(t));}
  public void registerReceiver(BroadcastReceiver r,IntentFilter f,int flags){
-   if(flags!=4 || receiver!=null)throw new AssertionError(); receiver=r;
+   // The card broadcast has its own exported receiver for that action alone; the rest stay private.
+   boolean card=f.actions.contains(CARD);
+   if(filters.containsKey(r) || flags!=(card?2:4) || (card && f.actions.size()!=1))throw new AssertionError("receiver "+flags+" "+f.actions);
+   filters.put(r,f); this.flags.put(r,flags); if(!card){if(receiver!=null)throw new AssertionError(); receiver=r;}
  }
- public void unregisterReceiver(BroadcastReceiver r){if(receiver!=r)throw new AssertionError(); receiver=null;}
+ public void unregisterReceiver(BroadcastReceiver r){if(filters.remove(r)==null)throw new AssertionError(); if(receiver==r)receiver=null;}
  public java.util.concurrent.Executor getMainExecutor(){return Runnable::run;}
  public void fire(String action,int value){receiver.onReceive(this,new Intent(action,value));}
+ public void card(int slot,int state){Intent i=new Intent("android.telephony.action.SIM_CARD_STATE_CHANGED",-1);
+  i.extras.put("android.telephony.extra.SLOT_INDEX",slot);i.extras.put("android.telephony.extra.SIM_STATE",state);
+  // The phone process is uid radio: only an exported receiver gets its broadcast.
+  for(Map.Entry<BroadcastReceiver,IntentFilter> e:new ArrayList<>(filters.entrySet()))
+   if(e.getValue().actions.contains(CARD) && flags.get(e.getKey())==2)e.getKey().onReceive(this,i);}
 }''',
 'android.content.BroadcastReceiver': 'public abstract class BroadcastReceiver{public abstract void onReceive(Context c,Intent i);}',
-'android.content.IntentFilter': 'public class IntentFilter{public IntentFilter(String a){} public void addAction(String a){}}',
+'android.content.IntentFilter': 'public class IntentFilter{public final java.util.Set<String> actions=new java.util.HashSet<>(); public IntentFilter(String a){actions.add(a);} public void addAction(String a){actions.add(a);}}',
 'android.content.Intent': '''public class Intent{
  public static final String ACTION_AIRPLANE_MODE_CHANGED="air",ACTION_SCREEN_ON="on", ACTION_SCREEN_OFF="off",ACTION_BATTERY_CHANGED="battery";
  String action; int value;
  public Intent(String a,int i){action=a;value=i;}
  public String getAction(){return action;}
- public int getIntExtra(String k,int d){return value;}
+ public final java.util.Map<String,Integer> extras=new java.util.HashMap<>();
+ public int getIntExtra(String k,int d){return extras.getOrDefault(k,value);}
  public boolean getBooleanExtra(String k,boolean d){return value==0;}
  public boolean hasExtra(String k){return true;}
  public String toString(){return "PERSONAL_SSID";}
 }''',
-'android.os.SemSystemProperties':'public class SemSystemProperties{public static String fw=""; public static String get(String k){if(!"sys.wifi_fw_recovery".equals(k))throw new AssertionError(k); return fw;}}',
+'android.os.SemSystemProperties':'public class SemSystemProperties{public static String fw=""; public static String dp=""; public static String get(String k){if("sys.wifi_dp_watchdog".equals(k))return dp; if(!"sys.wifi_fw_recovery".equals(k))throw new AssertionError(k); return fw;}}',
+'android.os.Bundle':'public class Bundle{public java.util.Map<String,String> m=new java.util.HashMap<>(); public void putString(String k,String v){m.put(k,v);}}',
 'android.os.Looper':'public class Looper{public static Looper getMainLooper(){return null;}}',
 'android.os.Handler':'public class Handler{public Handler(Looper l){}}',
-'android.os.BatteryManager':'public class BatteryManager{public static final String EXTRA_PLUGGED="p",EXTRA_BATTERY_LOW="low";}',
+'android.os.BatteryManager':'public class BatteryManager{public static final String EXTRA_PLUGGED="p",EXTRA_BATTERY_LOW="low",EXTRA_TEMPERATURE="t";}',
 'android.os.PowerManager':'''public class PowerManager{
  public interface OnThermalStatusChangedListener{void update(int v);}
  public OnThermalStatusChangedListener t;
@@ -54,6 +86,10 @@ public class Context {
  public void removeThermalStatusListener(OnThermalStatusChangedListener l){t=null;}
 }''',
 'android.net.wifi.WifiManager':'''public class WifiManager{
+ public static abstract class SubsystemRestartTrackingCallback{public abstract void onSubsystemRestarting(); public abstract void onSubsystemRestarted();}
+ public SubsystemRestartTrackingCallback restart;
+ public void registerSubsystemRestartTrackingCallback(java.util.concurrent.Executor e,SubsystemRestartTrackingCallback c){restart=c;}
+ public void unregisterSubsystemRestartTrackingCallback(SubsystemRestartTrackingCallback c){restart=null;}
  public static final int WIFI_STATE_DISABLING=0,WIFI_STATE_ENABLED=3,WIFI_STATE_DISABLED=1,WIFI_STATE_UNKNOWN=4;
  public static final String WIFI_STATE_CHANGED_ACTION="wifi", EXTRA_WIFI_STATE="w";
  public int getWifiState(){return WIFI_STATE_ENABLED;}
@@ -70,12 +106,16 @@ public class Context {
 'android.net.Network':'public class Network{ public String toString(){return "PERSONAL_SSID";} }',
 'android.net.NetworkCapabilities':'''public class NetworkCapabilities{
  public static final int TRANSPORT_WIFI=1,TRANSPORT_CELLULAR=0,NET_CAPABILITY_INTERNET=2,
- NET_CAPABILITY_TRUSTED=3,NET_CAPABILITY_NOT_VPN=4,NET_CAPABILITY_NOT_RESTRICTED=5;
- public boolean hasTransport(int t){return t==1;}
- public boolean hasCapability(int c){return true;}
+ NET_CAPABILITY_TRUSTED=3,NET_CAPABILITY_NOT_VPN=4,NET_CAPABILITY_NOT_RESTRICTED=5,
+ NET_CAPABILITY_VALIDATED=16,NET_CAPABILITY_CAPTIVE_PORTAL=17,TRANSPORT_VPN=4;
+ public java.util.List<Integer> caps, transports;
+ public boolean hasTransport(int t){return transports==null?t==1:transports.contains(t);}
+ public boolean hasCapability(int c){return caps==null||caps.contains(c);}
 }''',
 'android.net.ConnectivityManager':'''public class ConnectivityManager {
- public static class NetworkCallback{public void onAvailable(Network n){} public void onLost(Network n){}}
+ public static class NetworkCallback{public void onAvailable(Network n){} public void onLost(Network n){} public void onCapabilitiesChanged(Network n,NetworkCapabilities c){}}
+ public NetworkCallback def;
+ public void registerDefaultNetworkCallback(NetworkCallback c,android.os.Handler h){def=c;}
  public Network a=new Network();
  public int scans;
  public Network[] getAllNetworks(){scans++;return new Network[]{a};}
@@ -84,7 +124,7 @@ public class Context {
  public void registerNetworkCallback(NetworkRequest r,NetworkCallback c,android.os.Handler h){
    if(cb[r.type]!=null)throw new AssertionError();cb[r.type]=c;
  }
- public void unregisterNetworkCallback(NetworkCallback c){for(int i=0;i<2;i++)if(cb[i]==c)cb[i]=null;}
+ public void unregisterNetworkCallback(NetworkCallback c){if(def==c)def=null; for(int i=0;i<2;i++)if(cb[i]==c)cb[i]=null;}
 }''',
 'android.telephony.TelephonyCallback':'public class TelephonyCallback{public interface UserMobileDataStateListener{void onUserMobileDataStateChanged(boolean on);} public interface CallStateListener{void onCallStateChanged(int s);} public interface PreciseDataConnectionStateListener{void onPreciseDataConnectionStateChanged(PreciseDataConnectionState s);}}',
 'android.telephony.data.ApnSetting':'''public class ApnSetting{public static final int TYPE_DEFAULT=17;
@@ -146,6 +186,95 @@ public class Trial {
  // the case requests two. The passive Wi-Fi handle stays connected throughout.
  // The user's data switch has its own list: the exact checks on transport events stay as they are.
  static final List<String> switches=new ArrayList<>();
+ static NetworkCapabilities caps(List<Integer> transports,Integer... c){
+    NetworkCapabilities n=new NetworkCapabilities(); n.transports=transports; n.caps=List.of(c); return n;
+ }
+ // Wi-Fi off, the SIM samples and the discharge owner as K4Network feeds them.
+ static void inputs() {
+    Context c=new Context();
+    TelephonyManager t=new TelephonyManager(); PowerManager p=new PowerManager(); WifiManager wifi=new WifiManager();
+    SubscriptionManager s=new SubscriptionManager();
+    for(Object svc:new Object[]{t,s,new ConnectivityManager(),p,wifi}) c.services.put(svc.getClass(),svc);
+    List<String> events=new ArrayList<>();
+    android.os.SemSystemProperties.fw=""; android.os.SemSystemProperties.dp="";
+    K4Discharge.calls.clear(); K4SimBoot.samples.clear(); K4SimBoot.next="bad";
+    android.provider.Settings.Global.wifiOn=1; K4Discharge.speaks=true;
+    K4Network recorder=new K4Network(c,(key,value)->events.add(key+"="+value));
+    recorder.start();
+    assert events.contains("sim_boot=bad") && K4SimBoot.samples.get(0).startsWith("2,"):events+" "+K4SimBoot.samples;
+    assert events.indexOf("screen=on")<events.indexOf("drain=ok"):events;
+    events.clear(); c.fire("off",0);
+    assert events.indexOf("drain=unknown")>=0 && events.indexOf("drain=unknown")<events.indexOf("screen=off"):events;
+    c.fire("on",0);
+    c.fire("battery",0);
+    assert K4Discharge.calls.contains("battery 0 0"):K4Discharge.calls;
+    // wifi_on still says on: nobody asked. 0 is the user or the watchdog, 3 is airplane mode.
+    String[][] cases={{"1","","","bad"},{"0","","","ok"},{"3","","","ok"},{"1","started","","unknown"},
+                      {"1","","unwedge:wifi1","unknown"},{"-1","","","unknown"}};
+    for(String[] k:cases) {
+        android.provider.Settings.Global.wifiOn=1; android.os.SemSystemProperties.fw=""; android.os.SemSystemProperties.dp="";
+        c.fire("wifi",WifiManager.WIFI_STATE_ENABLED); events.clear();
+        android.provider.Settings.Global.wifiOn=Integer.parseInt(k[0]);
+        android.os.SemSystemProperties.fw=k[1]; android.os.SemSystemProperties.dp=k[2];
+        c.fire("wifi",WifiManager.WIFI_STATE_DISABLED);
+        String got="ok";
+        for(String e:events) if(e.startsWith("wifi_off=")) got=e.substring(9);
+        assert got.equals(k[3]):List.of(k)+" "+events;
+    }
+    android.provider.Settings.Global.wifiOn=1; android.os.SemSystemProperties.fw=""; android.os.SemSystemProperties.dp="";
+    c.fire("wifi",WifiManager.WIFI_STATE_ENABLED);
+    c.fire("air",0); events.clear(); c.fire("wifi",WifiManager.WIFI_STATE_DISABLED);
+    assert !events.contains("wifi_off=bad"):events;
+    recorder.stop();
+    android.provider.Settings.Global.wifiOn=0; K4SimBoot.next=null; K4Discharge.speaks=false;
+ }
+ // "Connected without internet": Android's verdict, the default network and the helpers, from callbacks only.
+ static void wifiVerdict() {
+    Context c=new Context();
+    ConnectivityManager cm=new ConnectivityManager();
+    WifiManager wifi=new WifiManager();
+    for(Object svc:new Object[]{new TelephonyManager(),new SubscriptionManager(),cm,new PowerManager(),wifi})
+        c.services.put(svc.getClass(),svc);
+    List<String> events=new ArrayList<>();
+    android.os.SemSystemProperties.fw=""; android.os.SemSystemProperties.dp="";
+    K4Network recorder=new K4Network(c,(key,value)->events.add(key+"="+value));
+    recorder.start();
+    Network n=cm.a;
+    cm.cb[1].onAvailable(n);
+    events.clear();
+    cm.cb[1].onCapabilitiesChanged(n,caps(List.of(1),2,16));
+    assert events.equals(List.of("wifi_valid=yes")):events;
+    events.clear();
+    cm.cb[1].onCapabilitiesChanged(n,caps(List.of(1),2,16));
+    assert events.isEmpty():events;
+    cm.cb[1].onCapabilitiesChanged(n,caps(List.of(1),2,24));
+    cm.cb[1].onCapabilitiesChanged(n,caps(List.of(1),2,17));
+    android.os.SemSystemProperties.dp="unwedge:wifi1";
+    cm.cb[1].onCapabilitiesChanged(n,caps(List.of(1),2));
+    assert events.equals(List.of("wifi_valid=partial","wifi_valid=captive","wifi_valid=no","wifi_dp=restarting")):events;
+    events.clear();
+    cm.def.onCapabilitiesChanged(n,caps(List.of(1),2));
+    cm.def.onCapabilitiesChanged(n,caps(List.of(0),2));
+    cm.def.onCapabilitiesChanged(n,caps(List.of(1,4),2));
+    cm.def.onLost(n);
+    assert events.equals(List.of("default_net=wifi","default_net=cellular","default_net=vpn","default_net=none")):events;
+    assert K4Flow.mobiles.contains(true) && !K4Flow.mobiles.get(K4Flow.mobiles.size()-1) : K4Flow.mobiles;
+    events.clear();
+    wifi.restart.onSubsystemRestarting(); wifi.restart.onSubsystemRestarted();
+    assert events.equals(List.of("wifi_restart=begin","wifi_restart=end")):events;
+    events.clear();
+    android.os.SemSystemProperties.dp="PERSONAL_SSID";
+    cm.cb[1].onLost(n);
+    assert events.contains("wifi_valid=unknown") && events.contains("wifi_dp=unknown")
+        && !events.toString().contains("PERSONAL"):events;
+    recorder.stop();
+    assert cm.def==null && wifi.restart==null;
+    android.os.SemSystemProperties.fw="stuck"; android.os.SemSystemProperties.dp="recovered:wifi1";
+    android.os.Bundle now=new android.os.Bundle();
+    K4Network.atExport(now);
+    assert now.m.get("export_wifi_fw").equals("stuck") && now.m.get("export_wifi_dp").equals("recovered"):now.m;
+    android.os.SemSystemProperties.fw=""; android.os.SemSystemProperties.dp="";
+ }
  static void policy(boolean off, boolean first, boolean denied, boolean dual, boolean disable) {
     Context c=new Context();
     switches.clear();
@@ -398,6 +527,8 @@ public class Trial {
     SubscriptionManager.slotId=7;
  }
  public static void main(String[] args) {
+    inputs();
+    wifiVerdict();
     for(int mode=0;mode<8;mode++) for(int timing=0;timing<3;timing++)
         for(int phase=1;phase<=2;phase++) callWindow(timing,mode,phase);
     for(int mode=0;mode<9;mode++) for(int slot=0;slot<2;slot++)
@@ -423,8 +554,14 @@ public class Trial {
     PowerManager p=new PowerManager();
     for(Object svc:new Object[]{t,s,cm,p,new WifiManager()})c.services.put(svc.getClass(),svc);
     List<String> events=new ArrayList<>();
-    K4Network recorder=new K4Network(c,(key,value)->(key.endsWith("data_on")?switches:events).add(key+"="+value));
-    assert c.receiver==null && events.isEmpty();
+    List<String> moments=new ArrayList<>();
+    List<String> timed=new ArrayList<>();
+    K4Network recorder=new K4Network(c,new K4Network.Sink(){
+        public void moment(String key,String value){if(key.startsWith("sim"))moments.add(key+"="+value);
+            else if(key.startsWith("data")||key.startsWith("sig"))timed.add(key+"="+value);}
+        public void event(String key,String value){(key.endsWith("data_on")?switches:events).add(key+"="+value);}
+    });
+    assert c.filters.isEmpty() && events.isEmpty();
     recorder.start();recorder.start();
     assert events.containsAll(List.of("screen=on","airplane=off","wifi=on","data=disconnected","wifi_network=connected",
         "sim0=absent","sim1=present","sim=present")):events;
@@ -445,17 +582,28 @@ public class Trial {
     c.fire("off",0);
     int baseline=t.reads;
     events.clear();
+    timed.clear(); K4Sims.last.change("sig0","3"); K4Sims.last.change("sig0","3");
+    assert timed.equals(List.of("sig0=3","sig0=3")) && events.isEmpty():timed+" "+events;
+    timed.clear();
     Network d=new Network();
     old.onAvailable(d);old.onLost(b);old.onLost(b);
     cm.cb[0].onAvailable(d);cm.cb[0].onLost(b);
     old.onLost(d);old.onAvailable(b);old.onLost(b);
     cm.cb[0].onLost(d);cm.cb[0].onAvailable(b);
+    // Mobile data loss and return reach the moments at once, and each new network says so.
+    assert timed.equals(List.of("data_network=available","data=disconnected","data=connected","data_network=available")):timed;
     t.states[1]=1;s.cb.onSubscriptionsChanged();s.cb.onSubscriptionsChanged();
+    // A card change while dark reaches the moments at once, from the broadcast alone.
+    moments.clear();
+    c.card(0,1);c.card(1,11);c.card(0,11);c.card(0,0);c.card(5,1);
+    assert moments.equals(List.of("sim0=absent","sim1=present","sim0=present")):moments;
     assert events.isEmpty() && t.reads==baseline && cm.scans==1;
     c.fire("on",0);
-    assert events.containsAll(List.of("standby_wifi=bad","off_wifi_loss=2","off_wifi_network=3","off_data_loss=1",
+    assert events.containsAll(List.of("standby_wifi=bad","off_wifi_loss=2","off_wifi_network=3",
         "off_data=2","off_sim_loss=1","off_sim1_loss=1","off_subscriptions=2","sim=absent")):events;
     assert !events.contains("off_sim0_loss=1");
+    // The moments own mobile data loss; the dark counter is gone, and signal is never an event.
+    assert events.stream().noneMatch(v->v.startsWith("off_data_loss")||v.contains("sig")):events;
     t.states[1]=5;s.cb.onSubscriptionsChanged();
     old.onAvailable(b);
     c.fire("off",0);
@@ -527,7 +675,7 @@ public class Trial {
     events.clear();
     recorder.stop();recorder.stop();
     old.onAvailable(b);
-    assert events.isEmpty() && t.policy==null && t.listener==null && c.receiver==null && cm.cb[0]==null &&
+    assert events.isEmpty() && t.policy==null && t.listener==null && c.filters.isEmpty() && cm.cb[0]==null &&
         cm.cb[1]==null && p.t==null && s.cb==null;
     p.interactive=false;
     recorder.start();
@@ -558,8 +706,8 @@ def check(src):
             f.parent.mkdir(parents=True,exist_ok=True)
             f.write_text('package '+key.rsplit('.',1)[0]+';\n'+body)
         (work/'Trial.java').write_text(TEST)
-        subprocess.run(['javac','--release','11','-d',work,*work.rglob('*.java'),src,src.parent/'K4Rules.java',src.parent/'K4Catalog.java'], check=True)
-        subprocess.run(['java','-ea','-cp',work,'com.android.systemui.k4.Trial'], check=True)
+        limits.run(['javac','--release','11','-d',work,*work.rglob('*.java'),src,src.parent/'K4Rules.java',src.parent/'K4Catalog.java'], check=True)
+        limits.run(['java','-ea','-cp',work,'com.android.systemui.k4.Trial'], check=True)
 
 if __name__ == '__main__':
     here = Path(__file__).resolve().parent

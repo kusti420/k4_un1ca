@@ -208,6 +208,151 @@ final class ShoalNotesStore {
         });
     }
 
+    // --- unconfirmed text --------------------------------------------------------------------------------------------
+    // What the composer holds without "Done", in its own file beside the notes: the notes file keeps its format, so an
+    // older build reads every note (and ignores the drafts). Same storage, same atomic write, same worker thread.
+
+    /** One unconfirmed text. */
+    static final class SavedDraft {
+        String text = "";
+        int tint;
+        boolean pinned;
+        /** Typed on the lock screen: the only kind a locked phone may show. */
+        boolean lockScreen;
+        /** The note being edited, as it was opened; null for a new note. */
+        ShoalNotes.Note original;
+        /** When saving only: a newer baseline, set by an edit queued before this write. */
+        java.util.function.Supplier<ShoalNotes.Note> newer;
+    }
+
+    interface DraftsLoaded {
+        /** Null = cannot tell (still locked, unreadable): keep the file, ask again later. */
+        void loaded(List<SavedDraft> drafts);
+    }
+
+    void loadDrafts(Owner user, DraftsLoaded done) {
+        bg.post(() -> {
+            List<SavedDraft> found = null;
+            try {
+                if (user.id >= 0 && user.equals(currentUser(context))) found = readDrafts(user);
+            } catch (Throwable e) {
+                Log.w(ShoalQs.TAG, "notes: drafts unreadable, left as they are", e);
+            }
+            final List<SavedDraft> result = found;
+            main.post(() -> ShoalMediaDock.guarded(() -> done.loaded(user.equals(currentUser(context)) ? result : null)));
+        });
+    }
+
+    /** The whole set of one user, oldest first; an empty set removes the file. Writes only on a change. */
+    void saveDrafts(Owner user, List<SavedDraft> drafts) {
+        bg.post(() -> {
+            try {
+                if (user.id < 0 || !unlocked(user)) return;
+                JSONArray array = new JSONArray();
+                for (SavedDraft d : drafts) {
+                    ShoalNotes.Note o = d.newer != null && d.newer.get() != null ? d.newer.get() : d.original;
+                    JSONObject j = new JSONObject().put("t", d.text).put("c", d.tint).put("p", d.pinned)
+                            .put("k", d.lockScreen);
+                    if (o != null) j.put("o", new JSONArray(encode(Collections.singletonList(o))).get(0));
+                    array.put(j);
+                }
+                File f = draftFile(user);
+                boolean exists = f.exists() || new File(f.getPath() + ".bak").exists();
+                if (drafts.isEmpty()) {
+                    if (exists) new AtomicFile(f).delete();
+                    return;
+                }
+                byte[] bytes = array.toString().getBytes(StandardCharsets.UTF_8);
+                if (exists && java.util.Arrays.equals(bytes, new AtomicFile(f).readFully())) return;
+                writeFile(f, bytes);
+            } catch (Throwable e) {
+                Log.w(ShoalQs.TAG, "notes: could not keep the draft", e);
+            }
+        });
+    }
+
+    private List<SavedDraft> readDrafts(Owner user) throws Exception {
+        // The notes first: a draft is compared with them.
+        List<ShoalNotes.Note> current = read(user);
+        if (!ready) return null;
+        ArrayList<SavedDraft> out = new ArrayList<>();
+        File f = draftFile(user);
+        if (!f.exists() && !new File(f.getPath() + ".bak").exists()) return out;
+        // A read that fails now (I/O) throws: the file stays and is asked for again. Damaged content is another matter:
+        // it would block every later draft, so the good entries go on and the file is kept beside, untouched.
+        byte[] bytes = new AtomicFile(f).readFully();
+        boolean damaged = false;
+        JSONArray array = new JSONArray();
+        try {
+            array = new JSONArray(new String(bytes, StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            damaged = true;
+        }
+        for (int i = 0; i < array.length(); i++) {
+            try {
+                JSONObject j = array.getJSONObject(i);
+                SavedDraft d = new SavedDraft();
+                d.text = j.getString("t");
+                d.tint = j.optInt("c", 0);
+                d.pinned = j.optBoolean("p", false);
+                d.lockScreen = j.optBoolean("k", false);
+                if (j.has("o")) {
+                    try {
+                        d.original = decode(new JSONArray().put(j.getJSONObject("o")).toString()).get(0);
+                    } catch (Exception e) {
+                        damaged = true; // the typed text is still good: it becomes a new note
+                    }
+                }
+                if (keepDraft(d, current)) out.add(d);
+            } catch (Exception e) {
+                damaged = true;
+            }
+        }
+        if (damaged) setAside(f, bytes);
+        return out;
+    }
+
+    /** One copy per damaged content, never overwritten or removed here. Throws rather than lose the only one. */
+    private void setAside(File f, byte[] bytes) throws Exception {
+        for (int n = 1; ; n++) {
+            File aside = new File(f.getPath() + ".damaged" + n);
+            if (!aside.exists()) {
+                writeFile(aside, bytes);
+                Log.w(ShoalQs.TAG, "notes: damaged drafts file, copy kept as " + aside.getName());
+                return;
+            }
+            if (java.util.Arrays.equals(bytes, new AtomicFile(aside).readFully())) return;
+        }
+    }
+
+    /**
+     * False when the notes already hold the draft (the process died between saving the note and dropping the draft).
+     * An edit of a note that is gone becomes a new note, if it changed anything: the typed text is never discarded.
+     */
+    private static boolean keepDraft(SavedDraft d, List<ShoalNotes.Note> current) {
+        if (d.original != null) {
+            boolean there = false;
+            for (ShoalNotes.Note n : current)
+                if (n.id == d.original.id && n.createdAt == d.original.createdAt) there = true;
+            if (!there) {
+                if (d.text.equals(d.original.text) && d.pinned == d.original.pinned && d.tint == d.original.tint)
+                    return false;
+                d.original = null;
+            }
+        }
+        String text = d.text.trim();
+        if (text.isEmpty()) return d.original != null;
+        for (ShoalNotes.Note n : current)
+            if ((d.original == null || n.id == d.original.id) && n.text.equals(text) && n.pinned == d.pinned
+                    && n.tint == d.tint) return false;
+        return true;
+    }
+
+    private File draftFile(Owner user) throws Exception {
+        File notes = file(user);
+        return new File(notes.getParentFile(), notes.getName().replace("shoal_notes_", "shoal_drafts_"));
+    }
+
     // --- the file (background thread) ---------------------------------------------------------------------------------
 
     private static UserHandle handle(int id) throws Exception {
@@ -282,15 +427,17 @@ final class ShoalNotesStore {
         return target;
     }
 
-    private List<ShoalNotes.Note> read(Owner user) {
-        boolean unlocked;
+    private boolean unlocked(Owner user) {
         try {
             UserManager um = context.getSystemService(UserManager.class);
-            unlocked = user.id >= 0 && um != null && um.isUserUnlocked(handle(user.id));
+            return user.id >= 0 && um != null && um.isUserUnlocked(handle(user.id));
         } catch (Throwable t) {
-            unlocked = false;
+            return false;
         }
-        if (!unlocked) {
+    }
+
+    private List<ShoalNotes.Note> read(Owner user) {
+        if (!unlocked(user)) {
             ready = false;
             return Collections.emptyList();
         }
@@ -309,19 +456,21 @@ final class ShoalNotesStore {
     }
 
     private boolean write(Owner user, List<ShoalNotes.Note> list) {
-        AtomicFile a;
         try {
-            File target = file(user);
-            File dir = target.getParentFile();
-            if (dir != null) dir.mkdirs();
-            a = new AtomicFile(target);
+            writeFile(file(user), encode(list).getBytes(StandardCharsets.UTF_8));
+            return true;
         } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "notes: no credential-encrypted storage", t);
+            Log.w(ShoalQs.TAG, "notes: could not write the store", t);
             return false;
         }
+    }
+
+    private void writeFile(File target, byte[] expected) throws Exception {
+        File dir = target.getParentFile();
+        if (dir != null) dir.mkdirs();
+        AtomicFile a = new AtomicFile(target);
         FileOutputStream out = null;
         try {
-            byte[] expected = encode(list).getBytes(StandardCharsets.UTF_8);
             out = a.startWrite();
             out.write(expected);
             out.getFD().sync();
@@ -329,11 +478,9 @@ final class ShoalNotesStore {
             out = null;
             // AtomicFile logs a failed rename without throwing. Never confirm or clear a draft on that path.
             if (!java.util.Arrays.equals(expected, a.readFully())) throw new java.io.IOException("notes readback");
-            return true;
         } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "notes: could not write the store", t);
             if (out != null) a.failWrite(out);
-            return false;
+            throw t;
         }
     }
 

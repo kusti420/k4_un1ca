@@ -37,7 +37,7 @@
         }
     .end annotation
 
-    .line 218
+    .line 231
     iput-object p1, p0, Lcom/android/systemui/k4/K4Sims$Active;->this$0:Lcom/android/systemui/k4/K4Sims;
 
     invoke-direct {p0}, Landroid/telephony/TelephonyCallback;-><init>()V
@@ -52,7 +52,7 @@
 .method public onActiveDataSubscriptionIdChanged(I)V
     .registers 4
 
-    .line 221
+    .line 234
     iget-object v0, p0, Lcom/android/systemui/k4/K4Sims$Active;->this$0:Lcom/android/systemui/k4/K4Sims;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Sims;->-$$Nest$fgetactive(Lcom/android/systemui/k4/K4Sims;)Lcom/android/systemui/k4/K4Sims$Active;
@@ -63,7 +63,7 @@
 
     return-void
 
-    .line 223
+    .line 236
     :cond_9
     const/4 v0, -0x1
 
@@ -79,7 +79,7 @@
     :try_end_11
     .catch Ljava/lang/RuntimeException; {:try_start_d .. :try_end_11} :catch_12
 
-    .line 224
+    .line 237
     :goto_11
     goto :goto_14
 
@@ -88,7 +88,7 @@
 
     goto :goto_11
 
-    .line 225
+    .line 238
     :goto_14
     iget-object p1, p0, Lcom/android/systemui/k4/K4Sims$Active;->this$0:Lcom/android/systemui/k4/K4Sims;
 
@@ -120,6 +120,6 @@
 
     invoke-interface {p1, v1, v0}, Lcom/android/systemui/k4/K4Sims$Change;->change(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 226
+    .line 239
     return-void
 .end method

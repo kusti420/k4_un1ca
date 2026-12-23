@@ -106,6 +106,7 @@ final class ShoalMediaDock extends LinearLayout {
     private final GradientDrawable ground = new GradientDrawable();
     private final ArtView art;
     private final TextView title, artist;
+    private final LinearLayout texts;
     private final GlyphButton prev, playPause, next, extra;
     private final Paint progressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -181,7 +182,7 @@ final class ShoalMediaDock extends LinearLayout {
         art = new ArtView(context, panel, density);
         addView(art, new LayoutParams(px(ART_SIZE), px(ART_SIZE)));
 
-        LinearLayout texts = new LinearLayout(context);
+        texts = new LinearLayout(context);
         texts.setOrientation(VERTICAL);
         texts.setGravity(Gravity.CENTER_VERTICAL);
         title = text(context, TITLE_SP, true);
@@ -215,6 +216,7 @@ final class ShoalMediaDock extends LinearLayout {
         next.setContentDescription(string("controls_media_button_next", "Next track"));
 
         setVisibility(GONE);
+        sizeLines();
         restyle();
     }
 
@@ -229,6 +231,17 @@ final class ShoalMediaDock extends LinearLayout {
         t.setTextDirection(TEXT_DIRECTION_LOCALE);
         t.setTextAlignment(TEXT_ALIGNMENT_VIEW_START);
         return t;
+    }
+
+    /** The cover keeps the inset it has at the normal height, so the round corner of a lower dock never cuts it. */
+    private void sizeArt(int h) {
+        int side = Math.max(0, Math.min(px(ART_SIZE), h - (px(HEIGHT) - px(ART_SIZE))));
+        ViewGroup.LayoutParams a = art.getLayoutParams();
+        if (a != null && a.height != side) {
+            a.width = a.height = side;
+            art.radiusDp = ART_RADIUS * side / px(ART_SIZE);
+            art.setLayoutParams(a);
+        }
     }
 
     private int px(float dp) {
@@ -304,6 +317,10 @@ final class ShoalMediaDock extends LinearLayout {
     @Override
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        guarded(() -> {             // the text size may have changed; the panel chooses its fit again after this
+            sizeLines();
+            setFull(full);
+        });
         guarded(this::restyle);
     }
 
@@ -400,9 +417,14 @@ final class ShoalMediaDock extends LinearLayout {
         super.onDetachedFromWindow();
     }
 
+    // The Method of a boot class never changes, so it is looked up once; the user is asked on every call.
+    private static java.lang.reflect.Method currentUserMethod;
+
     private static int foregroundUser() {
         try {
-            return (Integer) ActivityManager.class.getMethod("getCurrentUser").invoke(null);
+            java.lang.reflect.Method m = currentUserMethod;
+            if (m == null) currentUserMethod = m = ActivityManager.class.getMethod("getCurrentUser");
+            return (Integer) m.invoke(null);
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "media dock: unknown foreground user", t);
             return -1;
@@ -828,12 +850,32 @@ final class ShoalMediaDock extends LinearLayout {
         appear.start();
     }
 
+    /**
+     * What title and artist need to stay above the progress line in a row of their own, whatever form the dock has now.
+     * Never more than the normal height: a text size that does not fit that is shown as it always was.
+     */
+    int textHeight() {
+        return Math.min(px(HEIGHT), fullLines + px(PROGRESS_HEIGHT) + px(HAIRLINE));
+    }
+
     /** The height it has when all there (ShoalFit through the panel), and how much of it is out (0..1). */
     private int full;
     private float grown = 1f;
 
+    /** Its height when all there: in a row of its own the fit's, but never less than its text needs. */
+    private int standing() {
+        return beside ? besideHeight() : inRow ? px(ROW_BUTTON) : Math.max(full > 0 ? full : px(HEIGHT), textHeight());
+    }
+
     void setFull(int px) {
         full = px;
+        if (beside) {
+            texts.setPadding(0, 0, 0, 0);
+            setGrown(grown);
+            return;
+        }
+        // a lower dock centres the lines in what is left above the progress line
+        texts.setPadding(0, 0, 0, standing() < px(HEIGHT) ? px(PROGRESS_HEIGHT) + px(HAIRLINE) : 0);
         setGrown(grown);
     }
 
@@ -841,7 +883,8 @@ final class ShoalMediaDock extends LinearLayout {
     private void setGrown(float g) {
         grown = g;
         ViewGroup.LayoutParams lp = getLayoutParams();
-        int h = Math.round((full > 0 ? full : px(HEIGHT)) * g);
+        int h = Math.round(standing() * g);
+        sizeArt(beside ? px(HEIGHT) : h);
         if (lp == null || lp.height == h) return;
         lp.height = h;
         setLayoutParams(lp);
@@ -1459,4 +1502,95 @@ final class ShoalMediaDock extends LinearLayout {
         p.setStrokeWidth(width);
         canvas.drawPath(path, p);
     }
+
+    // == BESIDE ==
+    /** Two rows, for ShoalColumn's side column: cover and the two lines, the buttons under them. */
+    private boolean beside;
+    private static final float ROW_BUTTON = 48f, BESIDE_ART = 40f;
+
+    int besideHeight() {
+        return px(BESIDE_ART) + px(ROW_BUTTON + CONTENT_PADDING / 2f + PROGRESS_HEIGHT + HAIRLINE);
+    }
+
+    /** One row as tall as a touch target, in the footer row between the page dots and Settings (ShoalColumn). */
+    private boolean inRow;
+    /** Both lines at the text size that is set, before {@link #sizeLines} makes them smaller. */
+    private int fullLines;
+
+    /**
+     * Beside, the two lines share the cover's height at every text size: the side column cannot scroll. In the footer
+     * row they share what is above the progress line. The only writer of their size: when built, when the form changes
+     * and when the text size does.
+     */
+    private void sizeLines() {
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
+        artist.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUBTITLE_SP);
+        fullLines = title.getLineHeight() + artist.getLineHeight();
+        if (!beside && !inRow) return;
+        float lines = fullLines;
+        float room = (beside ? px(BESIDE_ART) : px(ROW_BUTTON) - px(PROGRESS_HEIGHT) - px(HAIRLINE)) - 2f;  // each rounds up
+        if (lines <= room) return;
+        title.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.getTextSize() * room / lines);
+        artist.setTextSize(TypedValue.COMPLEX_UNIT_PX, artist.getTextSize() * room / lines);
+    }
+
+    void setForm(boolean besideTiles, boolean inFooterRow) {
+        if (beside == besideTiles && inRow == inFooterRow) return;
+        beside = besideTiles;
+        inRow = inFooterRow;
+        sizeLines();
+        setFull(full);
+        requestLayout();
+    }
+
+    @Override
+    protected void onMeasure(int widthSpec, int heightSpec) {
+        if (!beside) {
+            super.onMeasure(widthSpec, heightSpec);
+            return;
+        }
+        int w = MeasureSpec.getSize(widthSpec), pad = px(CONTENT_PADDING), a = px(BESIDE_ART);
+        art.measure(exact(a), exact(a));
+        texts.measure(exact(w - 3 * pad - a), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        for (int i = 2; i < getChildCount(); i++) {
+            View b = getChildAt(i);
+            if (b.getVisibility() != GONE) b.measure(exact(b.getLayoutParams().width), exact(px(ROW_BUTTON)));
+        }
+        setMeasuredDimension(w, MeasureSpec.getSize(heightSpec));
+    }
+
+    private static int exact(int px) {
+        return MeasureSpec.makeMeasureSpec(Math.max(0, px), MeasureSpec.EXACTLY);
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        if (!beside) {
+            super.onLayout(changed, l, t, r, b);
+            return;
+        }
+        boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+        int w = r - l, pad = px(CONTENT_PADDING), top = px(CONTENT_PADDING / 2f);
+        int line = Math.max(art.getMeasuredHeight(), texts.getMeasuredHeight());
+        side(art, pad, top + (line - art.getMeasuredHeight()) / 2, w, rtl);
+        side(texts, 2 * pad + art.getMeasuredWidth(), top + (line - texts.getMeasuredHeight()) / 2, w, rtl);
+        int buttons = 0;
+        for (int i = 2; i < getChildCount(); i++) {
+            if (getChildAt(i).getVisibility() != GONE) buttons += getChildAt(i).getMeasuredWidth();
+        }
+        int x = (w - buttons) / 2;
+        for (int i = 2; i < getChildCount(); i++) {
+            View c = getChildAt(i);
+            if (c.getVisibility() == GONE) continue;
+            side(c, x, top + line, w, rtl);
+            x += c.getMeasuredWidth();
+        }
+    }
+
+    /** {@code start} counts from the reading side. */
+    private static void side(View v, int start, int y, int w, boolean rtl) {
+        int x = rtl ? w - start - v.getMeasuredWidth() : start;
+        v.layout(x, y, x + v.getMeasuredWidth(), y + v.getMeasuredHeight());
+    }
+    // == /BESIDE ==
 }

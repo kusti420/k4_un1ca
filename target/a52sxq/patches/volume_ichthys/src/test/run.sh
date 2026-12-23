@@ -32,6 +32,8 @@ for hook in ('toggleMute', 'onExpandClicked', 'OneUiExpandState.canExpand()'):
 start = source.index('public boolean performAccessibilityAction(')
 end = source.index('    /** semantics { setProgress', start)
 Path(sys.argv[3]).write_text(Path(sys.argv[2]).read_text().replace('// HANDLER', source[start:end]))
+if 'setStateDescription(' not in source.split('void setState(')[1].split('private void onValueEffect(')[0]:
+    raise SystemExit('Mute and vibrate must be set on the slider for TalkBack')
 if 'restoreValue = s.rangeEnd;' in source:
     raise SystemExit('Unknown unmute level must not default to maximum')
 PY

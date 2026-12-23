@@ -55,6 +55,9 @@ public final class KernelHostTest {
     // ------------------------------------------------------------------ fixtures
 
     static final class Fx {
+        /** what a52_bpfcheck answers for the active module; 2 = cannot tell */
+        int moduleCheck = 2;
+        File checked;
         final File root;
         final File sys;
         final File ota;
@@ -182,6 +185,10 @@ public final class KernelHostTest {
                 }
 
                 @Override
+                public int moduleCheck(File netdObject) {
+                    checked = netdObject;
+                    return moduleCheck;
+                }
                 public long tetheringVersion() {
                     return tethering;
                 }
@@ -361,7 +368,7 @@ public final class KernelHostTest {
         write(fx.restore(), "the previous build's kernel");
         eq("not fresh", m.restoreFresh(), false);
         eq("copies", m.plan(m.choice("5.4"), false).copies.size(), 2);
-        eq("pending recovery job blocks new switch", m.prepare("5.4", false, null), KernelModel.ERR_IO);
+        eq("pending recovery job blocks new switch", m.prepare("5.4", false, null), KernelModel.ERR_QUEUED);
         eq("original pending target retained", m.readState().get("pending"), "6.12");
         Files.delete(fx.ors().toPath()); // simulate TWRP consuming the earlier job
         eq("prepare 5.4", m.prepare("5.4", false, null), null);
@@ -842,6 +849,11 @@ public final class KernelHostTest {
             int calls;
 
             @Override
+            public int moduleCheck(File netdObject) {
+                return 2;
+            }
+
+            @Override
             public String prop(String key) {
                 return "";
             }
@@ -880,6 +892,8 @@ public final class KernelHostTest {
     /** What Settings says and asks of recovery on a phone with a lock screen credential. */
     static void lock() {
         section = "lock screen credential";
+        eq("note of a kernel: its string", KernelModel.notesString("6.12-susfs"), "sec_ext_kernel_notes_6_12_susfs");
+        eq("note of 5.4: its string", KernelModel.notesString("5.4"), "sec_ext_kernel_notes_5_4");
         eq("no credential: nothing to say", KernelModel.lockNotice(false), false);
         // TWRP skips its decrypt page for the recovery argument below: proven on a phone, nothing to warn about
         eq("credential: nothing to say either (the switch is unattended)", KernelModel.lockNotice(true), false);
@@ -908,7 +922,7 @@ public final class KernelHostTest {
         Fx fx = new Fx(true);
         File command = new File(fx.cache, "command");
         write(command, "--wipe_cache\n");
-        eq("blocks a switch", fx.model(R54, "bootA").prepare("6.12", false, null), KernelModel.ERR_IO);
+        eq("blocks a switch", fx.model(R54, "bootA").prepare("6.12", false, null), KernelModel.ERR_QUEUED);
         eq("untouched", command.isFile(), true);
         eq("no script beside it", fx.ors().exists(), false);
     }
@@ -1102,6 +1116,18 @@ public final class KernelHostTest {
         fx.tethering = 374000000L;
         next = fx.model(R612, "boot2");
         eq("unknown train blocks the way back to 5.4", next.tetheringBlock(d), "374000000");
+        fx.moduleCheck = 0; // a Google update no list has, whose objects work on 5.4
+        eq("unlisted compatible module: not blocked", next.tetheringBlock(d), null);
+        eq("checked against the object the loader picks", fx.checked.getName(), "a52_netd.o");
+        fx.moduleCheck = 1;
+        eq("unlisted incompatible module: blocked", next.tetheringBlock(d), "374000000");
+        eq("proven: nothing to accept", next.moduleFails(), true);
+        next.acceptTethering("374000000");
+        eq("accepted earlier, still refused", next.prepare("5.4", false, null), KernelModel.ERR_TETHERING);
+        next.acceptTethering(null);
+        fx.moduleCheck = 2;
+        eq("cannot tell: warned", next.tetheringBlock(d), "374000000");
+        eq("cannot tell: may be accepted", next.moduleFails(), false);
         eq("prepare refuses", next.prepare("5.4", false, null), KernelModel.ERR_TETHERING);
         // owner 2026-12-19: a warning, not a block: after "Switch anyway" for this exact version the switch goes on
         next.acceptTethering("373999999");

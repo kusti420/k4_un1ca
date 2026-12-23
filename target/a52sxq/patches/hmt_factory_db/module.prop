@@ -1,0 +1,4 @@
+id=a52sxq_hmt_factory_db
+name=Galaxy A52s 5G hardware test menu tables
+author=kusti420
+description=Give the donor *#0*# test app the stock A52s test menu, limits and sysfs paths. Re-signs FactoryTestProvider with the ROM key.

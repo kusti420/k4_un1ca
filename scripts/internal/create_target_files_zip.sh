@@ -141,6 +141,11 @@ while IFS= read -r f; do
 done < <(find "$WORK_DIR" -maxdepth 1 -type d)
 LOG_STEP_OUT
 
+# init would load a stale precompiled policy without any message
+LOG_STEP_IN "- Checking the packed SELinux policy"
+"$SRC_DIR/scripts/internal/precompile_sepolicy.sh" verify-images "$TMP_DIR" || exit 1
+LOG_STEP_OUT
+
 if $TARGET_USE_DYNAMIC_PARTITIONS; then
     LOG "- Building unsparse_super_empty.img"
     BUILD_SUPER_EMPTY

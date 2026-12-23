@@ -14,6 +14,8 @@ import com.android.systemupdater.InstallPower;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.widget.BannerMessagePreference;
 
+import java.util.concurrent.TimeUnit;
+import java.io.IOException;
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -53,6 +55,27 @@ public class KernelPreferenceController extends BasePreferenceController {
         @Override
         public boolean installPowerOk() {
             return InstallPower.ok(mContext);
+        }
+
+        @Override
+        public int moduleCheck(File netdObject) {
+            Process p = null;
+            try {
+                p = new ProcessBuilder("/system/bin/a52_bpfcheck", "/apex/com.android.tethering/etc/bpf/mainline",
+                        netdObject.getPath()).redirectErrorStream(true).start();
+                // one line of output, so the pipe cannot fill up before the exit
+                if (!p.waitFor(10, TimeUnit.SECONDS)) return 2;
+                byte[] out = new byte[512];
+                int n = p.getInputStream().read(out);
+                int code = p.exitValue();
+                Log.i(TAG, "a52_bpfcheck " + code + ": " + new String(out, 0, Math.max(n, 0)).trim());
+                return code == 0 || code == 1 ? code : 2;
+            } catch (IOException | InterruptedException | RuntimeException x) {
+                Log.w(TAG, "a52_bpfcheck did not run", x);
+                return 2;
+            } finally {
+                if (p != null) p.destroy();
+            }
         }
 
         @Override

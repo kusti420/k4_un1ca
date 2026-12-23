@@ -229,7 +229,17 @@ final class OneUiVolumeSlider extends View {
         setAlpha(s.isDisabled ? Specs.DISABLED_ALPHA : 1f);
         if (s.isDisabled && gesture != null) cancelGesture();
         setContentDescription(s.label);
+        String hint = stateHint(s);
+        int hintId = hint == null ? 0
+                : getResources().getIdentifier(hint, "string", getContext().getPackageName());
+        setStateDescription(hintId == 0 ? null : getResources().getString(hintId));
         invalidate();
+    }
+
+    /** SystemUI's word for what a bare level does not say to TalkBack: vibrate, or muted. Null = the level. */
+    static String stateHint(VolumeDialogSliderStateModel s) {
+        if (s.icon == VolumeDialogSliderIconProvider.IC_VOLUME_RINGER_VIBRATE) return "volume_panel_hint_vibrate";
+        return s.value <= 0f ? "volume_panel_hint_muted" : null;
     }
 
     /** LaunchedEffect(state.value): the 0.95 key pulse on an external change while collapsed. */

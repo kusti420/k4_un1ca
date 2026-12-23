@@ -1614,7 +1614,7 @@ def label(ms):
 
 STRINGS = (
     ("sec_ext_adaptive_delay_title", "Adaptive smoothness delay"),
-    ("sec_ext_adaptive_delay_summary", "Switch to 60 Hz %1$s after the last touch"),
+    ("sec_ext_adaptive_delay_summary", "Switch to 60 Hz %1$s after the last touch; dim light stays at 120 Hz"),
     ("sec_ext_adaptive_delay_summary_off", "Only used when Motion smoothness is set to Adaptive"),
 )
 ARRAYS = (

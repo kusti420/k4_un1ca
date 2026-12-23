@@ -350,7 +350,7 @@ index d25da8a..99014e7 100644
  .method public final isComponentVisibleToInstantApp(ILandroid/content/ComponentName;)Z
      .locals 6
  
-@@ -27879,6 +28115,82 @@
+@@ -27879,6 +28115,96 @@
      return-void
  .end method
  
@@ -361,6 +361,12 @@ index d25da8a..99014e7 100644
 +
 +    invoke-direct {p3, p4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 +
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->hasList()Z
++
++    move-result p4
++
++    if-eqz p4, :cond_1
++
 +    const/4 p4, 0x0
 +
 +    invoke-virtual {p0, p1, p4}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
@@ -369,6 +375,7 @@ index d25da8a..99014e7 100644
 +
 +    if-nez p0, :cond_0
 +
++    :cond_1
 +    return-object p3
 +
 +    :cond_0
@@ -396,6 +403,12 @@ index d25da8a..99014e7 100644
 +
 +    invoke-direct {p3, p4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 +
++    invoke-static {}, Lcom/samsung/android/core/compat/HideAppListUtils;->hasList()Z
++
++    move-result p4
++
++    if-eqz p4, :cond_1
++
 +    const/4 p4, 0x0
 +
 +    invoke-virtual {p0, p1, p4}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
@@ -404,6 +417,7 @@ index d25da8a..99014e7 100644
 +
 +    if-nez p0, :cond_0
 +
++    :cond_1
 +    new-instance p0, Landroid/content/pm/ParceledListSlice;
 +
 +    invoke-direct {p0, p3}, Landroid/content/pm/ParceledListSlice;-><init>(Ljava/util/List;)V
@@ -433,7 +447,7 @@ index d25da8a..99014e7 100644
  .method public resolveComponentName()Landroid/content/ComponentName;
      .locals 0
  
-@@ -28538,6 +28850,17 @@
+@@ -28538,6 +28864,17 @@
  .method public final shouldFilterApplication(Lcom/android/server/pm/pkg/PackageStateInternal;ILandroid/content/ComponentName;IIZZ)Z
      .locals 8
  
@@ -451,12 +465,26 @@ index d25da8a..99014e7 100644
      invoke-static {p2}, Landroid/os/Process;->isSdkSandboxUid(I)Z
  
      move-result v0
-@@ -28814,6 +29137,132 @@
+@@ -28814,6 +29151,152 @@
      return v0
  .end method
  
 +.method public final shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z
 +    .locals 3
++
++    # system, root and shell callers are never filtered (isCallerSystem below): answer before
++    # any property is read. Every package check of system_server itself comes through here.
++    invoke-static {p2}, Lcom/android/server/pm/PackageManagerServiceUtils;->isSystemOrRootOrShell(I)Z
++
++    move-result v0
++
++    if-eqz v0, :hma_app_caller
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :hma_app_caller
 +
 +    invoke-static {}, Lcom/android/server/pm/ComputerEngine;->isBootCompleted()Z
 +
@@ -490,6 +518,12 @@ index d25da8a..99014e7 100644
 +    move-result v0
 +
 +    if-nez v0, :cond_4
++
++    invoke-static {p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->isListed(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_4
 +
 +    invoke-virtual {p0, p2}, Lcom/android/server/pm/ComputerEngine;->isCallerSystem(I)Z
 +
@@ -815,7 +849,7 @@ index fbf68f5..d24ba57 100644
  .method public final canMoveTaskToBottomTask(ILcom/android/server/wm/Task;)Z
      .locals 2
  
-@@ -6645,8 +6865,31 @@
+@@ -6645,8 +6865,39 @@
      :goto_11
      if-nez v0, :cond_25
  
@@ -823,6 +857,14 @@ index fbf68f5..d24ba57 100644
 +    move-object/from16 v7, v28
 +
 +    if-eqz v7, :hma_activity_missing
++
++    iget-object v0, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
++
++    invoke-static {v0}, Lcom/samsung/android/core/compat/HideAppListUtils;->isListed(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_25
 +
 +    move/from16 v0, v20
 +

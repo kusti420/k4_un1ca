@@ -130,6 +130,14 @@ KSEL_ROM_VERSION="$(GET_PROP "system" "ro.build.version.rom")"
 EVAL "rm -rf \"$KSEL_OUT\" && mkdir -p \"$KSEL_OUT\""
 SET_METADATA "system" "system/etc/kernels" 0 0 755 "u:object_r:kernel_pkg_file:s0" || ABORT "kernel_selector: failed to set package metadata"
 
+# KSEL_SIGN <zip> <signed zip>: every kernel zip the ROM ships carries a whole-file signature, on every build: a recovery
+# that checks signatures (K4) installs nothing else, and Settings' kernel switch hands it these zips. Same tool and key
+# as the ROM zip (scripts/internal/build_full_ota_zip.sh).
+KSEL_SIGN()
+{
+    signapk -w "$KSEL_KEY.x509.pem" "$KSEL_KEY.pk8" "$1" "$2" >&2
+}
+
 # KSEL_PACK <id> <image dir> <kernel release>: /system/etc/kernels/kernel-<id>.zip from <image dir>/{boot,vendor_boot,
 # dtbo}.img; prints the problem when it fails. Every such package names the DEFAULT kernel's
 # restore zip: that is the way back Settings keeps in /data/ota_package.
@@ -158,15 +166,10 @@ KSEL_PACK()
     cp -a "$SRC_DIR/prebuilts/bootable/deprecated-ota/updater" "$zdir/META-INF/com/google/android/update-binary" || return 1
     printf 'id=%s\nkernel=%s\nrom=%s\ndevice=%s\nos_patch_level=%s\n' "$id" "$krel" "$KSEL_ROM_VERSION" "$KSEL_DEVICE" "$KSEL_SPL" > "$zdir/kernel.prop"
     (cd "$zdir" && sha256sum boot.img vendor_boot.img dtbo.img verify.sh kernel.prop > SHA256SUMS) || return 1
-    # signed like the ROM zip (scripts/internal/build_full_ota_zip.sh): TWRP with zip signature checking on accepts both
     rm -f "$KSEL_TMP/unsigned.zip"
     (cd "$zdir" && find . -exec touch -h -d '2008-01-01 00:00:00 UTC' {} + && \
         zip -q -X -D -r -6 "$KSEL_TMP/unsigned.zip" META-INF boot.img vendor_boot.img dtbo.img verify.sh kernel.prop SHA256SUMS README.txt) || return 1
-    if ! $DEBUG || $ROM_IS_OFFICIAL; then
-        signapk -w "$KSEL_KEY.x509.pem" "$KSEL_KEY.pk8" "$KSEL_TMP/unsigned.zip" "$KSEL_OUT/kernel-$id.zip" || return 1
-    else
-        mv -f "$KSEL_TMP/unsigned.zip" "$KSEL_OUT/kernel-$id.zip" || return 1
-    fi
+    KSEL_SIGN "$KSEL_TMP/unsigned.zip" "$KSEL_OUT/kernel-$id.zip" || return 1
     unzip -t -q "$KSEL_OUT/kernel-$id.zip" > /dev/null || { echo "kernel-$id.zip is damaged"; return 1; }
     rm -rf "$zdir"
 }
@@ -219,7 +222,8 @@ KSEL_INST="$KSEL_TMP/kernels.conf"
                 src="$KSEL_OUT/$pkg"
             elif [ "$en" = 1 ]; then
                 KSEL_MSG="$(KSEL_CHECK_PREBUILT "$KSEL_DIR" "$KSEL_CONF" "$id")" || ABORT "kernel_selector: $KSEL_MSG"
-                EVAL "cp -f \"$src\" \"$KSEL_OUT/$pkg\""
+                # as shipped in prebuilt/ it is unsigned; size= and sha256= below are the signed file's
+                KSEL_SIGN "$src" "$KSEL_OUT/$pkg" || ABORT "kernel_selector: cannot sign $pkg"
                 src="$KSEL_OUT/$pkg"
             fi
         fi
@@ -246,13 +250,18 @@ if [ -n "${K4_ROOTFREE_54_IMAGE:-}" ]; then
     [[ -f "$K4_ROOTFREE_54_IMAGE" ]] || ABORT "kernel_selector: missing qualified root-free Image"
     python3 "$KSEL_DIR/rootfree.py" "$KSEL_OUT/kernel-$KSEL_ROM.zip" "$K4_ROOTFREE_54_IMAGE" \
         "$SRC_DIR/security/avb/testkey_rsa4096.pem" "$KSEL_TMP/rootfree.zip" "$KSEL_TMP/rootfree.conf" || ABORT "kernel_selector: root-free image qualification failed"
-    signapk -w "$KSEL_KEY.x509.pem" "$KSEL_KEY.pk8" "$KSEL_TMP/rootfree.zip" "$KSEL_OUT/kernel-5.4-rootfree.zip" || ABORT "kernel_selector: root-free package signing failed"
+    KSEL_SIGN "$KSEL_TMP/rootfree.zip" "$KSEL_OUT/kernel-5.4-rootfree.zip" || ABORT "kernel_selector: root-free package signing failed"
     unzip -tq "$KSEL_OUT/kernel-5.4-rootfree.zip" >/dev/null || ABORT "kernel_selector: damaged root-free package"
     cat "$KSEL_TMP/rootfree.conf" >> "$KSEL_INST"
     echo "size=$(stat -c %s "$KSEL_OUT/kernel-5.4-rootfree.zip")" >> "$KSEL_INST"
     echo "sha256=$(sha256sum "$KSEL_OUT/kernel-5.4-rootfree.zip" | cut -d ' ' -f1)" >> "$KSEL_INST"
     SET_METADATA "system" "system/etc/kernels/kernel-5.4-rootfree.zip" 0 0 644 "u:object_r:kernel_pkg_file:s0" || ABORT "kernel_selector: failed to set package metadata"
 fi
+# the gate: whatever put a zip there, the build stops unless each one verifies
+for pkg in "$KSEL_OUT"/*.zip; do
+    KSEL_MSG="$(python3 -I "$KSEL_DIR/zipsig.py" "$pkg" "$KSEL_KEY.x509.pem" 2>&1)" || \
+        ABORT "kernel_selector: shipped kernel zip without a valid signature: $KSEL_MSG"
+done
 # one zip under two ids (a copy dropped into the wrong prebuilt/<id>/) would make two entries install the same kernel
 [ -z "$(sed -n 's/^sha256=//p' "$KSEL_INST" | sort | uniq -d)" ] || ABORT "kernel_selector: two entries ship the same package (sha256)"
 EVAL "cp -f \"$KSEL_INST\" \"$KSEL_OUT/kernels.conf\""
@@ -265,4 +274,4 @@ rm -rf "$KSEL_TMP"
 for id in $KSEL_ROM $KSEL_DEF; do for p in $KSEL_PARTS; do unset "KSEL_SHA_${id//[^A-Za-z0-9]/_}_$p" "KSEL_SIZE_${id//[^A-Za-z0-9]/_}_$p"; done; done
 unset KSEL_DIR KSEL_CONF KSEL_MSG KSEL_ROM KSEL_OUT KSEL_TMP KSEL_PARTS KSEL_STOCK_BOOT KSEL_HDR KSEL_STOCK_HDR KSEL_SPL \
     KSEL_KREL KSEL_UNAME KSEL_DEVICE KSEL_ROM_VERSION KSEL_DEVS KSEL_KEY KSEL_INST KSEL_DEF KSEL_RIMG KSEL_DKREL KSEL_DHDR KSEL_MK KSEL_ROM_MARKER p id en pkg src k d
-unset -f KSEL_PACK KSEL_AK_IMAGES KSEL_DEFAULT_ID KSEL_IDS KSEL_GET KSEL_ROM_ID KSEL_CHECK_CONF KSEL_CHECK_PREBUILT KSEL_KEEP_EDIFY KSEL_KEEP_PROP KSEL_IDENT_EDIFY
+unset -f KSEL_PACK KSEL_SIGN KSEL_AK_IMAGES KSEL_DEFAULT_ID KSEL_IDS KSEL_GET KSEL_ROM_ID KSEL_CHECK_CONF KSEL_CHECK_PREBUILT KSEL_KEEP_EDIFY KSEL_KEEP_PROP KSEL_IDENT_EDIFY

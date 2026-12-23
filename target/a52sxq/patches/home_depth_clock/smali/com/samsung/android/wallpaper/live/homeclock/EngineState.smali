@@ -209,7 +209,9 @@
     move-result v0
 
     .line 102
-    invoke-static {}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->enabled()Z
+    iget-object v1, p0, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->context:Landroid/content/Context;
+
+    invoke-static {v1}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->enabled(Landroid/content/Context;)Z
 
     move-result v1
 
@@ -221,7 +223,7 @@
     .line 104
     and-int/lit8 v3, v0, 0x1
 
-    if-nez v3, :cond_14
+    if-nez v3, :cond_16
 
     .line 108
     invoke-direct {p0, v0, v1, v2}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->logNothingToDo(IZZ)V
@@ -230,7 +232,7 @@
     return-void
 
     .line 111
-    :cond_14
+    :cond_16
     iget-object v3, p1, Lf3/a;->g:Lh3/a;
 
     .line 114
@@ -238,19 +240,19 @@
 
     const/4 v5, 0x1
 
-    if-eqz v1, :cond_2f
+    if-eqz v1, :cond_31
 
     and-int/lit8 v6, v0, 0x3
 
-    if-eq v6, v5, :cond_2d
+    if-eq v6, v5, :cond_2f
 
-    if-eqz v2, :cond_2f
+    if-eqz v2, :cond_31
 
     const/4 v7, 0x3
 
-    if-ne v6, v7, :cond_2f
+    if-ne v6, v7, :cond_31
 
-    if-eqz v3, :cond_2f
+    if-eqz v3, :cond_31
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -258,53 +260,53 @@
 
     const-class v7, Lh3/b;
 
-    if-ne v6, v7, :cond_2f
-
-    :cond_2d
-    move v6, v5
-
-    goto :goto_30
+    if-ne v6, v7, :cond_31
 
     :cond_2f
+    move v6, v5
+
+    goto :goto_32
+
+    :cond_31
     move v6, v4
 
     .line 115
-    :goto_30
+    :goto_32
     invoke-static {p1}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->clockOf(Lf3/a;)Lcom/samsung/android/wallpaper/live/homeclock/DepthClock;
 
     move-result-object v7
 
-    if-nez v7, :cond_3a
+    if-nez v7, :cond_3c
 
     instance-of v7, v3, Lcom/samsung/android/wallpaper/live/homeclock/HomeClockPresenter;
 
-    if-eqz v7, :cond_3b
+    if-eqz v7, :cond_3d
 
-    :cond_3a
+    :cond_3c
     move v4, v5
 
     .line 116
-    :cond_3b
+    :cond_3d
     const/4 v5, 0x0
 
-    if-eqz v4, :cond_45
+    if-eqz v4, :cond_47
 
-    if-eqz v3, :cond_45
+    if-eqz v3, :cond_47
 
     invoke-static {v3}, Lcom/samsung/android/wallpaper/live/homeclock/HomeDepthClock;->builtFrom(Lh3/a;)Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_46
+    goto :goto_48
 
-    :cond_45
+    :cond_47
     move-object v3, v5
 
     .line 117
-    :goto_46
-    if-eqz v6, :cond_50
+    :goto_48
+    if-eqz v6, :cond_52
 
-    if-eqz v4, :cond_50
+    if-eqz v4, :cond_52
 
     iget-object v5, p0, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->context:Landroid/content/Context;
 
@@ -313,7 +315,7 @@
     move-result-object v5
 
     .line 118
-    :cond_50
+    :cond_52
     sget-object v7, Lcom/samsung/android/wallpaper/live/homeclock/EngineState$4;->$SwitchMap$com$samsung$android$wallpaper$live$homeclock$ReloadPolicy$Action:[I
 
     invoke-static {v6, v4, v3, v5}, Lcom/samsung/android/wallpaper/live/homeclock/ReloadPolicy;->decide(ZZLjava/lang/String;Ljava/lang/String;)Lcom/samsung/android/wallpaper/live/homeclock/ReloadPolicy$Action;
@@ -330,24 +332,24 @@
 
     const-string v8, "SecHomeClock"
 
-    packed-switch v5, :pswitch_data_da
+    packed-switch v5, :pswitch_data_dc
 
     .line 126
     nop
 
     .line 127
-    if-eqz v6, :cond_a2
+    if-eqz v6, :cond_a4
 
-    if-eqz v4, :cond_a2
+    if-eqz v4, :cond_a4
 
-    if-nez v3, :cond_8c
+    if-nez v3, :cond_8e
 
     const-string v1, "build settings unknown"
 
-    goto :goto_8e
+    goto :goto_90
 
     .line 123
-    :pswitch_6d
+    :pswitch_6f
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -376,17 +378,17 @@
     return-void
 
     .line 120
-    :pswitch_88
+    :pswitch_8a
     invoke-direct {p0, v0, v1, v2}, Lcom/samsung/android/wallpaper/live/homeclock/EngineState;->logNothingToDo(IZZ)V
 
     .line 121
     return-void
 
     .line 127
-    :cond_8c
+    :cond_8e
     const-string v1, "settings changed since the build"
 
-    :goto_8e
+    :goto_90
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -405,12 +407,12 @@
 
     move-result-object v1
 
-    goto :goto_a4
+    goto :goto_a6
 
-    :cond_a2
+    :cond_a4
     const-string v1, ""
 
-    :goto_a4
+    :goto_a6
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -466,10 +468,10 @@
     .line 131
     return-void
 
-    :pswitch_data_da
+    :pswitch_data_dc
     .packed-switch 0x1
-        :pswitch_88
-        :pswitch_6d
+        :pswitch_8a
+        :pswitch_6f
     .end packed-switch
 .end method
 

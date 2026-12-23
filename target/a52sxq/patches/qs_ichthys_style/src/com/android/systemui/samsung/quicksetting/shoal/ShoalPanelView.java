@@ -1,6 +1,7 @@
 package com.android.systemui.samsung.quicksetting.shoal;
 
 import android.content.Context;
+import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -144,7 +145,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     int colorAccent, colorAccentFill, colorAccentDim, colorAccentGraphic;
     boolean night;
     /** QuickSettingsScene.kt:437-541: the fixed header, the scrolling tiles, then the dock and the footer actions. */
-    private final LinearLayout column;
+    private final ShoalColumn column;
     private final ShoalHeader.Footer footerActions;
     private final ShoalHeader header;
     /** ShoalMediaDock.kt:159 TopGap. */
@@ -185,6 +186,8 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private final ShoalPager pager;
     private final ShoalPageDots dots;
     private final ShoalEditButton editCell, footerEdit;
+    /** Where Edit is, set by layoutPages (ShoalLayout.editInGrid): the grid's last circle, else the footer button. */
+    private boolean editInGrid;
     /** Settings.System qs_footer_show_edit as last read (ShoalEditor.available), at every rebuild. */
     private boolean editorAvailable;
     /** Media dock below the tiles (ShoalMediaDock). */
@@ -216,6 +219,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     ShoalPanelView(Context context, QSHost host, SecQSPanelComposeAdapter adapter, CoroutineScope scope) {
         super(context);
+        builtFor.updateFrom(context.getResources().getConfiguration());
         this.host = host;
         this.adapter = adapter;
         this.scope = scope;
@@ -235,7 +239,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         // (ShoalMediaDock.kt DockedHost); the footer actions (FooterActions.kt: Settings, Power at the end).
         // The sheet keeps the ink ground + hairline + ichthys_radius of a Shoal panel (ShoalBrightnessSlider.kt:153-160
         // ownPanel) inside Samsung's shade; it runs to the bottom of the screen so the footer sits there.
-        column = new LinearLayout(context);
+        column = new ShoalColumn(context);
         column.setOrientation(LinearLayout.VERTICAL);
         sheetGround.setShape(GradientDrawable.RECTANGLE);
         sheetGround.setCornerRadius(px(SHEET_RADIUS));
@@ -326,13 +330,16 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         footerActions = ShoalHeader.createFooter(context, this, inSheet, footerEdit, dots, notesIndicator);
         column.addView(footerActions, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        column.parts(header, brightness, notesHost != null ? notesHost : scroll, mediaDock, footerActions);
         // the sizes of the scrolling part follow the room it has (ShoalFit); a layout pass may not ask for another one
         column.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             if (r - l != or - ol || b - t != ob - ot) post(() -> guarded(this::syncFit));
         });
         for (View v : new View[] {header, footerActions}) {
             if (v != null) v.addOnLayoutChangeListener((w, l, t, r, b, ol, ot, or, ob) -> {
-                if (b - t != ob - ot) post(() -> guarded(this::syncFit));
+                // the header also when the weather or the date left or took the pill's room on the clock's line
+                if (b - t != ob - ot || w == header && column.side() <= 0 && header.pillFits(innerWidth()) != pillFits)
+                    post(() -> guarded(this::syncFit));
             });
         }
         column.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> onMain(this::syncCollapsible));
@@ -450,6 +457,12 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     /** loadColors + every tile and the editor: a theme / night-mode / container-colour change. Main thread. */
     private void restyleAll() {
+        restyleStanding();
+        if (player != null) ShoalMediaPlayer.close(this);      // rebuilt in the new colours on the next tap
+    }
+
+    /** Everything that takes the new colours where it stands. */
+    private void restyleStanding() {
         loadColors();
         // == NOTES ==
         if (notesPage != null) {
@@ -460,19 +473,27 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         for (int i = 0; i < tiles.size(); i++) tiles.get(i).restyle();
         if (editor != null) editor.restyle();
         if (popup != null) popup.restyle();
-        if (player != null) ShoalMediaPlayer.close(this);      // rebuilt in the new colours on the next tap
     }
     // == /COLORS ==
+
+    /** The configuration the views were last styled for. */
+    private final Configuration builtFor = new Configuration();
+    private static final int GEOMETRY_ONLY = ActivityInfo.CONFIG_ORIENTATION | ActivityInfo.CONFIG_SCREEN_SIZE
+            | ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE | ActivityInfo.CONFIG_SCREEN_LAYOUT
+            | 0x20000000;       // CONFIG_WINDOW_CONFIGURATION, hidden
 
     @Override
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         // Never change a ViewGroup's children while it is dispatching configuration.
         post(this::refreshDensity);
+        post(() -> guarded(this::syncFit));     // the text size: the room may be the same, what must fit in it is not
         // == COLORS ==
         // Night mode or a Galaxy Theme (an overlay change is a configuration change): Samsung's panel recomposes and
         // its ResourceColorPicker re-reads the same resources; here ShoalTheme re-reads them by name.
-        onMain(this::restyleAll);
+        // A rotation or a resize changes no look: the large player stays open. It is closed, to be rebuilt on the next
+        // tap, by anything else (night mode, theme, font, language).
+        onMain((builtFor.updateFrom(newConfig) & ~GEOMETRY_ONLY) != 0 ? this::restyleAll : this::restyleStanding);
         // == /COLORS ==
     }
 
@@ -563,6 +584,10 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
             lastHeight = h;
             post(() -> guarded(() -> applyInsets(null)));
         }
+        // the large player stands on the dock's line, and the dock moves with the panel's shape
+        if (player != null) post(() -> guarded(() -> {
+            if (player != null) player.standOnDock();
+        }));
     }
     // == /GEOMETRY ==
 
@@ -1015,7 +1040,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     // == GRID ==
     /**
-     * The one owner of the page controls in the footer row. One page has the Edit cell in its grid, so the row then
+     * The one owner of the page controls in the footer row. With the Edit cell in the grid (editInGrid) the row
      * holds only the notes indicator; on the notes page the Edit button fades out with the tiles.
      */
     private void syncPageControls() {
@@ -1024,7 +1049,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         float away = notes ? notesHost.fraction() : 0f;
         dots.setVisibility(pages > 1 && !notes ? VISIBLE : GONE);
         if (notesIndicator != null) notesIndicator.setVisibility(notes ? VISIBLE : GONE);
-        footerEdit.setVisibility(pages <= 1 || !editorAvailable ? GONE : away >= 1f ? INVISIBLE : VISIBLE);
+        footerEdit.setVisibility(editInGrid || !editorAvailable ? GONE : away >= 1f ? INVISIBLE : VISIBLE);
         footerEdit.setAlpha(1f - away);
     }
 
@@ -1036,6 +1061,9 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
      * the sizes move as long as the dock does; before it shows they are simply set.
      */
     private int fitStep = ShoalFit.NORMAL;
+    /** The slider's gap under the header in the side column (dp). */
+    private static final float SIDE_SLIDER_GAP = 8f;
+    private boolean sliderAtBottom;
     private ShoalFit fit;
     private android.animation.ValueAnimator fitAnim;
     /** A finger is on the panel: nothing may move under it, so a new step waits until it is up. */
@@ -1043,8 +1071,9 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     void syncFit() {
         int height = column.getHeight() - column.getPaddingTop() - column.getPaddingBottom()
-                - (header != null ? header.getHeight() : 0) - footerActions.getHeight();
+                - stackedHeader() - footerActions.getHeight();
         int width = scroll.getWidth() - sheet.getPaddingLeft() - sheet.getPaddingRight();
+        if (column.side() > 0) width += column.side();             // the stacked width, whichever we stand in now
         if (height <= 0 || width <= 0 || footerActions.getHeight() <= 0) return;     // the layout listeners come back
         if (fingerDown) {
             fitWaits = true;
@@ -1055,16 +1084,27 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         room.sliderShown = brightness.getVisibility() != GONE;
         room.sliderLabel = px(ShoalBrightnessSlider.ROW_HEIGHT);
         room.sliderEdge = sliderEdge();
+        room.sliderBelow = sliderBelow();
+        room.tilesTop = tilesTop();
         room.dockShown = mediaDock.takesRoom();
         room.dockGap = px(DOCK_TOP_GAP);
+        room.dockText = mediaDock.textHeight();
         room.pages = new int[pager.getChildCount()][];
         for (int i = 0; i < room.pages.length; i++) room.pages[i] = ((ShoalGrid) pager.getChildAt(i)).fitPage(width);
+        room.circle = px(CELL);
         room.textFitsSmallTile = ShoalTileView.textFits(getContext(), ShoalFit.of(ShoalFit.SMALL_TILES, density).wide);
-        int step = ShoalFit.choose(room, density);
-        if (step == fitStep && fit != null) return;
-        Log.i(ShoalQs.TAG, "fit: step=" + step + " room=" + height + " dock=" + room.dockShown);
+        int[] two = chooseBeside(room, width);
+        boolean inRow = two == null && dockInRow(room);
+        room.dockShown &= !inRow;
+        int pillRow = two == null ? pillRow(room) : 0;
+        room.height += pillRow;
+        int step = two != null ? two[0] : ShoalFit.choose(room, density), perRow = two != null ? two[1] : 0;
+        standBeside(perRow, inRow, pillRow > 0);
+        if (step == fitStep && fit != null && fit.perRow == perRow) return;
+        Log.i(ShoalQs.TAG, "fit: step=" + step + " room=" + room.height + " dock=" + room.dockShown + " inRow=" + inRow
+                + " pillRow=" + pillRow);
         fitStep = step;
-        ShoalFit from = fit, to = ShoalFit.of(step, density);
+        ShoalFit from = fit, to = ShoalFit.of(step, density).beside(perRow);
         cancelFit();
         if (from == null || !onScreen()) {
             applyFit(to);
@@ -1095,7 +1135,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private void settleFit() {
         if (fitAnim == null) return;
         cancelFit();
-        applyFit(ShoalFit.of(fitStep, density));
+        applyFit(ShoalFit.of(fitStep, density).beside(column.side() > 0 && fit != null ? fit.perRow : 0));
     }
 
     private void applyFit(ShoalFit f) {
@@ -1112,10 +1152,27 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     }
 
     private boolean sliderBelow() {
-        return sheet.indexOfChild(brightness) > sheet.indexOfChild(pager);
+        int at = sheet.indexOfChild(brightness);      // -1: it stands in the side column
+        return at >= 0 ? at > sheet.indexOfChild(pager) : sliderAtBottom;
     }
 
+    /** Above the tiles when no slider is between them and the header: the gap the slider has under the ringer pill. */
+    private int tilesTop() {
+        boolean sliderAbove = brightness.getVisibility() != GONE && !sliderBelow();
+        return header != null && !sliderAbove ? px(HEADER_TO_BRIGHTNESS) : 0;
+    }
+
+    /** The gaps around the slider, and the one above the tiles that stands in for it. */
     private void applySliderMargins() {
+        if (column.side() > 0) {
+            applySideMargins();
+            return;
+        }
+        ViewGroup.MarginLayoutParams tl = (ViewGroup.MarginLayoutParams) pager.getLayoutParams();
+        if (tl.topMargin != tilesTop()) {
+            tl.topMargin = tilesTop();
+            pager.setLayoutParams(tl);
+        }
         ViewGroup.LayoutParams lp = brightness.getLayoutParams();
         if (!(lp instanceof LinearLayout.LayoutParams)) return;
         LinearLayout.LayoutParams l = (LinearLayout.LayoutParams) lp;
@@ -1127,14 +1184,22 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         brightness.setLayoutParams(l);
     }
 
+    /**
+     * A fit is held only while a child has the gesture: until its UP or CANCEL (also sent when a parent takes the
+     * gesture over) or until the panel closes. A DOWN that no child took releases at once: Android sends this view
+     * nothing more of that gesture, which stays with the parent.
+     */
     @Override
     public boolean dispatchTouchEvent(android.view.MotionEvent e) {
         int action = e.getActionMasked();
         if (action == android.view.MotionEvent.ACTION_DOWN) fingerDown = true;
+        boolean taken = false;
         try {
-            return super.dispatchTouchEvent(e);
+            taken = super.dispatchTouchEvent(e);
+            return taken;
         } finally {
-            if (action == android.view.MotionEvent.ACTION_UP || action == android.view.MotionEvent.ACTION_CANCEL) fingerUp();
+            if (action == android.view.MotionEvent.ACTION_UP || action == android.view.MotionEvent.ACTION_CANCEL
+                    || action == android.view.MotionEvent.ACTION_DOWN && !taken) fingerUp();
         }
     }
 
@@ -1146,11 +1211,145 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     }
     // == /FIT ==
 
+    // == BESIDE == the two columns of landscape (ShoalColumn places them)
+    /** {step, circles per row} for two columns, or null: stacked (portrait, or the side column does not fit). */
+    private int[] chooseBeside(ShoalFit.Room stacked, int width) {
+        int height = column.getHeight() - column.getPaddingTop() - column.getPaddingBottom();
+        if (!ShoalFit.wideEnough(column.getWidth(), column.getHeight(), density)) return null;
+        ShoalFit.Room room = new ShoalFit.Room();
+        room.height = height;
+        room.tileInset = 2 * column.inset();
+        room.sliderShown = stacked.sliderShown;
+        room.sliderLabel = stacked.sliderLabel;
+        room.sliderEdge = px(SIDE_SLIDER_GAP);
+        room.dockShown = stacked.dockShown;
+        room.dockGap = stacked.dockGap;
+        room.dockText = mediaDock.besideHeight();
+        room.textFitsSmallTile = stacked.textFitsSmallTile;
+        room.sideFixed = column.sideFixed(px(ShoalFit.SIDE));
+        room.pages = new int[pager.getChildCount()][];
+        int[] out = null;
+        for (int perRow : ShoalFit.CIRCLES_BESIDE) {
+            for (int i = 0; i < room.pages.length; i++) {
+                if (!((ShoalGrid) pager.getChildAt(i)).namesFit(width - px(ShoalFit.SIDE), perRow,
+                        ShoalFit.of(ShoalFit.NORMAL, density).sectionGap)) return out;
+            }
+            for (int i = 0; i < room.pages.length; i++) room.pages[i] = ((ShoalGrid) pager.getChildAt(i)).fitBeside(perRow);
+            int step = ShoalFit.chooseBeside(room, density);
+            if (step < 0) return null;
+            out = new int[] {step, perRow};
+            if (ShoalFit.of(step, density).besideTiles(room) <= height - room.tileInset) break;
+        }
+        return out;
+    }
+
+    /**
+     * Stacked: the player goes into the footer row when under the tiles it would leave no full row of them at any step,
+     * and the row has at least the width for it that the side column gives it. A player that is leaving stays where it is.
+     */
+    private boolean dockInRow(ShoalFit.Room stacked) {
+        if (!stacked.dockShown) return column.dockInRow() && mediaDock.getVisibility() == VISIBLE;
+        return ShoalFit.firstRowStep(stacked, density) < 0
+                && footerActions.dockPlace(column.getWidth() - column.getPaddingLeft() - column.getPaddingRight())[1]
+                        >= px(ShoalFit.SIDE - CONTENT_SIDE);
+    }
+
+    private int innerWidth() {
+        return column.getWidth() - column.getPaddingLeft() - column.getPaddingRight();
+    }
+
+    /** The header's height stacked with the sound pill below the date, whichever way it stands now. */
+    private int stackedHeader() {
+        return header != null ? header.heightWith(innerWidth(), false) : 0;
+    }
+
+    /** The header has room for the sound pill on the clock's line, as syncFit last saw it. */
+    private boolean pillFits;
+
+    /**
+     * Stacked in a landscape panel that shows no full row of tiles at any step, not even with the player in the footer
+     * row: the sound pill stands beside the clock. Returns the height that gives the tiles, 0 where it stays below.
+     */
+    private int pillRow(ShoalFit.Room stacked) {
+        if (header == null) return 0;
+        int w = innerWidth();
+        pillFits = header.pillFits(w);
+        if (!pillFits || column.getWidth() <= column.getHeight() || ShoalFit.firstRowStep(stacked, density) >= 0) return 0;
+        return header.heightWith(w, false) - header.heightWith(w, true);
+    }
+
+    private boolean nameWaits;
+
+    /** A big tile got another name: whether two columns have room for it is chosen again, once for all of them. */
+    void nameChanged() {
+        if (nameWaits) return;
+        nameWaits = true;
+        post(() -> {
+            nameWaits = false;
+            guarded(this::syncFit);
+        });
+    }
+
+    /** The two-column arrangement of a landscape sheet is the one in use. */
+    boolean beside() {
+        return fit != null && fit.perRow > 0;
+    }
+
+    /** Moves the slider between the sheet and the side column and hands the column its shape. */
+    private void standBeside(int perRow, boolean dockInRow, boolean pillBeside) {
+        boolean beside = perRow > 0, low = sliderAtBottom;
+        boolean inColumn = brightness.getParent() == column;
+        if (beside != inColumn) {
+            ((ViewGroup) brightness.getParent()).removeView(brightness);
+            if (beside) {
+                column.addView(brightness, column.sliderIndex(), ShoalColumn.sliderParams(
+                        px(CONTENT_SIDE - SIDE_MARGIN), getLayoutDirection() == LAYOUT_DIRECTION_RTL));
+            } else {
+                sheet.addView(brightness, low ? sheet.getChildCount() : 0, new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            }
+        }
+        LinearLayout.LayoutParams dlp = (LinearLayout.LayoutParams) mediaDock.getLayoutParams();
+        int inSheet = px(CONTENT_SIDE - SIDE_MARGIN);
+        boolean rtl = getLayoutDirection() == LAYOUT_DIRECTION_RTL;
+        int left = beside && rtl ? 0 : inSheet, right = beside && !rtl ? 0 : inSheet;
+        if (dlp.leftMargin != left || dlp.rightMargin != right) {
+            dlp.leftMargin = left;
+            dlp.rightMargin = right;
+            mediaDock.setLayoutParams(dlp);
+        }
+        if (header != null) header.setPillBeside(pillBeside);
+        mediaDock.setForm(beside, dockInRow);
+        column.setDockInRow(dockInRow);
+        column.setSide(beside ? px(ShoalFit.SIDE) : 0, low);
+        brightness.setTranslationY(0f);
+        if (beside != inColumn) {
+            applySliderMargins();
+            syncCollapsible();
+        }
+    }
+
+    /** Two columns: no gap above the tiles, the slider keeps its distance from what it stands against. */
+    private void applySideMargins() {
+        ViewGroup.MarginLayoutParams tl = (ViewGroup.MarginLayoutParams) pager.getLayoutParams();
+        if (tl.topMargin != 0) {
+            tl.topMargin = 0;
+            pager.setLayoutParams(tl);
+        }
+        LinearLayout.LayoutParams l = (LinearLayout.LayoutParams) brightness.getLayoutParams();
+        int gap = px(SIDE_SLIDER_GAP), top = sliderAtBottom ? 0 : gap, bottom = sliderAtBottom ? gap : 0;
+        if (l.topMargin == top && l.bottomMargin == bottom) return;
+        l.topMargin = top;
+        l.bottomMargin = bottom;
+        brightness.setLayoutParams(l);
+    }
+    // == /BESIDE ==
+
     /**
      * Puts the tile views on pages (ShoalJunctions.arrange: up to 10 big tiles, the junction tiles of their junctions
-     * and 17 circles a page), one ShoalGrid per page, reusing the page grids. With a single page the edit button is the
-     * honeycomb's next free cell (IchthysOS PaginatedGridLayout.kt:129-141 editInGrid, ShoalTileGrid.kt:238-263); with
-     * more the footer row has the page dots and an edit button. Returns the page count.
+     * and 17 circles a page), one ShoalGrid per page, reusing the page grids. The edit button is the honeycomb's next
+     * free cell (IchthysOS PaginatedGridLayout.kt:129-141 editInGrid, ShoalTileGrid.kt:238-263) on a single page whose
+     * rows have room for it, else the footer row's (ShoalLayout.editInGrid). Returns the page count.
      */
     private int layoutPages(ArrayList<ShoalTileView> views, java.util.List<ShoalJunctions.Page> arrangement) {
         int pages = arrangement.size();
@@ -1173,7 +1372,8 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         // == EDITOR == both Edit entries follow qs_footer_show_edit (EditModeButton.kt:97-99, :390)
         editorAvailable = ShoalEditor.available(getContext());
         // == /EDITOR ==
-        if (pages == 1 && editorAvailable) ((ShoalGrid) pager.getChildAt(0)).addView(editCell);
+        editInGrid = editorAvailable && ShoalLayout.editInGrid(pages, pages == 1 ? arrangement.get(0).circles.length : 0);
+        if (editInGrid) ((ShoalGrid) pager.getChildAt(0)).addView(editCell);
         // == /GRID ==
         dots.setCount(pages);
         syncPageControls();
@@ -1192,7 +1392,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         if (!on) fingerUp();            // a closed panel gets no more events for the touch that closed it
         // == EDITOR == the Edit button's first-run tooltip (ShoalEditTooltip)
         try {
-            if (editorAvailable) ShoalEditTooltip.panelListening(this, on, editCell, footerEdit);
+            if (editorAvailable) ShoalEditTooltip.panelListening(this, on, editInGrid ? editCell : footerEdit);
             else ShoalEditTooltip.dismiss(false);
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "edit tooltip", t);
@@ -1349,6 +1549,10 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         sheetGround.setAlpha(Math.round(255f * content));
         scroll.setAlpha(content);
         scroll.setTranslationY(contentY);
+        // beside the tiles the slider is outside the scrolling part and follows it here
+        boolean aside = brightness.getParent() == column;
+        brightness.setAlpha(aside ? content : 1f);
+        brightness.setTranslationY(aside ? contentY : 0f);
         if (header != null) {
             header.setAlpha(head);
             header.setTranslationY(ShoalMotion.headerY(e, s, px(ShoalMotion.HEADER_TRAVEL_DP)));
@@ -1675,14 +1879,15 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         boolean visible = show != 0 && brightness.available();
         int vis = visible ? VISIBLE : GONE;
         if (brightness.getVisibility() != vis) brightness.setVisibility(vis);
+        sliderAtBottom = pos == 1;
         int want = pos == 1 ? sheet.getChildCount() - 1 : 0;
         int at = sheet.indexOfChild(brightness);
         if (at >= 0 && at != want) {
             ViewGroup.LayoutParams lp = brightness.getLayoutParams();
             sheet.removeView(brightness);
             sheet.addView(brightness, pos == 1 ? sheet.getChildCount() : 0, lp);
-            applySliderMargins();
         }
+        applySliderMargins();       // visibility and place both decide the gap above the tiles
         syncFit();
         syncCollapsible();
     }

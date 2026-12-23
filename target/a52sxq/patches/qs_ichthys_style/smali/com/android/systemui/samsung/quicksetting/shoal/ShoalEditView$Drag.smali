@@ -36,33 +36,33 @@
 .method constructor <init>(Ljava/lang/String;ILcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;Landroid/graphics/Bitmap;FFFF)V
     .registers 9
 
-    .line 163
+    .line 164
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 164
+    .line 165
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->spec:Ljava/lang/String;
 
-    .line 165
+    .line 166
     iput p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->type:I
 
-    .line 166
+    .line 167
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->page:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Page;
 
-    .line 167
+    .line 168
     iput-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->shadow:Landroid/graphics/Bitmap;
 
-    .line 168
+    .line 169
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->grabX:F
 
-    .line 169
+    .line 170
     iput p6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->grabY:F
 
-    .line 170
+    .line 171
     iput p7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->x:F
 
-    .line 171
+    .line 172
     iput p8, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Drag;->y:F
 
-    .line 172
+    .line 173
     return-void
 .end method

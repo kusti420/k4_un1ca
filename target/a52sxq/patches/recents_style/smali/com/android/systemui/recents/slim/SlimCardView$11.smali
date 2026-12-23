@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 584
+    .line 625
     iput-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$11;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -43,7 +43,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 588
+    .line 629
     :try_start_0
     iget-object p1, p0, Lcom/android/systemui/recents/slim/SlimCardView$11;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
@@ -57,14 +57,14 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 591
+    .line 632
     goto :goto_16
 
-    .line 589
+    .line 630
     :catchall_c
     move-exception p1
 
-    .line 590
+    .line 631
     iget-object v0, p0, Lcom/android/systemui/recents/slim/SlimCardView$11;->this$0:Lcom/android/systemui/recents/slim/SlimCardView;
 
     invoke-static {v0}, Lcom/android/systemui/recents/slim/SlimCardView;->-$$Nest$fgetmHost(Lcom/android/systemui/recents/slim/SlimCardView;)Lcom/android/systemui/recents/slim/SlimCardView$Host;
@@ -73,7 +73,7 @@
 
     invoke-interface {v0, p1}, Lcom/android/systemui/recents/slim/SlimCardView$Host;->fail(Ljava/lang/Throwable;)V
 
-    .line 592
+    .line 633
     :goto_16
     return-void
 .end method

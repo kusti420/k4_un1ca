@@ -67,6 +67,42 @@ SET_METADATA "system" "system/etc/init/a52sxq_uffd_gc.rc" 0 0 644 "u:object_r:sy
 LOG "- userfaultfd GC: on with a 6.12 kernel, off otherwise (written before odsign on every boot)"
 unset UFFD_SYS UFFD_SRC
 
+# A kernel switch alone recompiles nothing until background dexopt, and ART rejects the other collector's code and any code
+# older than a Play update of ART or another boot classpath APEX: after a boot where one of them changed, a52sxq_gc_dexopt
+# asks ART to compile the preopted system apps (see the script).
+GC_SRC="$SRC_DIR/target/a52sxq/patches/perf_tuning"
+GC_SYS="$WORK_DIR/system/system"
+GC_CIL="$GC_SYS/etc/selinux/plat_sepolicy.cil"
+GC_PC="$GC_SYS/etc/selinux/plat_property_contexts"
+EVAL "cp -f \"$GC_SRC/a52sxq_gc_dexopt\" \"$GC_SYS/bin/a52sxq_gc_dexopt\"" || ABORT "perf_tuning: gc_dexopt script copy failed"
+SET_METADATA "system" "system/bin/a52sxq_gc_dexopt" 0 2000 755 "u:object_r:system_file:s0"
+EVAL "cp -f \"$GC_SRC/a52sxq_gc_dexopt.rc\" \"$GC_SYS/etc/init/a52sxq_gc_dexopt.rc\"" || ABORT "perf_tuning: gc_dexopt rc copy failed"
+SET_METADATA "system" "system/etc/init/a52sxq_gc_dexopt.rc" 0 0 644 "u:object_r:system_file:s0"
+
+[ -f "$GC_CIL" ] || ABORT "perf_tuning: plat_sepolicy.cil not found"
+[ -f "$GC_PC" ] || ABORT "perf_tuning: plat_property_contexts not found"
+if ! grep -q -x -F "(type a52sxq_gc_dexopt)" "$GC_CIL"; then
+    # init compiles the split policy at boot: a rule naming a type that does not exist would stop the boot
+    for t in init shell shell_exec toolbox_exec system_file kmsg_device binder_device servicemanager system_server \
+        package_service property_socket apex_info_file; do
+        grep -q -x -F "(type $t)" "$GC_CIL" || ABORT "perf_tuning: type $t not in plat_sepolicy.cil, review sepolicy.cil"
+    done
+    SEPOLICY_ADD_TO_ATTRIBUTE "$GC_CIL" domain a52sxq_gc_dexopt
+    SEPOLICY_ADD_TO_ATTRIBUTE "$GC_CIL" coredomain a52sxq_gc_dexopt
+    for t in property_type system_property_type system_internal_property_type; do
+        SEPOLICY_ADD_TO_ATTRIBUTE "$GC_CIL" "$t" a52sxq_gc_dexopt_prop
+    done
+    [ -z "$(tail -c 1 "$GC_CIL")" ] || echo >> "$GC_CIL"
+    cat "$GC_SRC/sepolicy.cil" >> "$GC_CIL"
+    grep -q "^persist\.a52sxq\.gc_apps" "$GC_PC" && ABORT "perf_tuning: persist.a52sxq.gc_apps already in plat_property_contexts"
+    [ -z "$(tail -c 1 "$GC_PC")" ] || echo >> "$GC_PC"
+    echo "persist.a52sxq.gc_apps u:object_r:a52sxq_gc_dexopt_prop:s0 exact string" >> "$GC_PC"
+fi
+grep -q -x -F "(allow a52sxq_gc_dexopt package_service (service_manager (find)))" "$GC_CIL" || ABORT "perf_tuning: gc_dexopt rules missing from plat_sepolicy.cil"
+grep -q -x -F "(allow a52sxq_gc_dexopt apex_info_file (file (read getattr open)))" "$GC_CIL" || ABORT "perf_tuning: plat_sepolicy.cil has an older gc_dexopt block, start from a clean work dir"
+LOG "- After a collector change (kernel switch) or an update of ART from Play, ART compiles the preopted system apps once boot has completed"
+unset GC_SRC GC_SYS GC_CIL GC_PC t
+
 # The S26U product build.prop enables Settings' large-screen activity embedding (two-pane split); stock A52s does not
 # set it. On this 6.5" panel Settings never splits (isEmbedded=false even in landscape), but every Settings page opened
 # by intent (Quick Settings long-press, notifications, other apps) still goes through the embedding trampoline:

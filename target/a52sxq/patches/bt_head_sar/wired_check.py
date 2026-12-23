@@ -18,6 +18,9 @@ if what == "remove":  # a built tree already holds them
         s = re.sub(r"    invoke-static \{v3\}, %s->setEar\(Z\)V\n\n" % re.escape(SAR), "", s)
         s = re.sub(r"    iget-object p0, p0, \S+->this\$0:\S+\n\n    iget-object p0, p0, \S+->mContext:\S+\n\n"
                    r"    invoke-static \{p0\}, %s->start\(\S+\)V\n\n" % re.escape(SAR), "", s)
+        # patch.py keeps the thread object in p0 and takes v1 for the lock: back to Samsung's register as well
+        s = re.sub(r"iget-object v1, p0, (\S+->this\$0:\S+\n\n    invoke-virtual )\{v1\}(, Ljava/lang/Object;->notify\(\)V)",
+                   r"iget-object p0, p0, \1{p0}\2", s)
         open(p, "w").write(s)
     sys.exit()
 

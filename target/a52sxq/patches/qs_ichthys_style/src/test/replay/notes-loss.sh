@@ -93,6 +93,7 @@ cat <<'JAVA'
     }
 JAVA
 sed -n '/^    private boolean write(/,/^    }$/p
+        /^    private void writeFile(/,/^    }$/p
         /^    static List<ShoalNotes.Note> decode(/,/^    }$/p' "$src/ShoalNotesStore.java"
 cat <<'JAVA'
     public static void main(String[] args) throws Exception {

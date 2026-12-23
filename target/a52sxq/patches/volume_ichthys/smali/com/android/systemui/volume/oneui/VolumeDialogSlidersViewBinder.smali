@@ -4,7 +4,7 @@
 
 
 # static fields
-.field private static final ONEUI_BLUR_FOREGROUND:I = 0x1e000000
+.field static final ONEUI_BLUR_FOREGROUND:I = -0x5a000000
 
 .field static final ONEUI_BLUR_FOREGROUND_LIGHT:I = -0x52404041
 
@@ -41,29 +41,29 @@
 .method constructor <init>(Lcom/android/systemui/volume/oneui/DialogScope;Lcom/android/systemui/volume/oneui/VolumeDialogLayout;Lcom/android/systemui/volume/oneui/VolumeDialogViewModel;Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor;)V
     .registers 5
 
-    .line 60
+    .line 61
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 61
+    .line 62
     iput-object p1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
-    .line 62
+    .line 63
     iput-object p2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
-    .line 63
+    .line 64
     iput-object p3, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->dialogViewModel:Lcom/android/systemui/volume/oneui/VolumeDialogViewModel;
 
-    .line 64
+    .line 65
     iput-object p4, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->slidersInteractor:Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor;
 
-    .line 65
+    .line 66
     return-void
 .end method
 
 .method private animateOneUiExpand(Landroid/view/View;)V
     .registers 9
 
-    .line 186
+    .line 187
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->expandAnimator:Landroid/animation/Animator;
 
     if-eqz v0, :cond_9
@@ -72,21 +72,21 @@
 
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
-    .line 187
+    .line 188
     :cond_9
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 188
+    .line 189
     const v1, 0x3f733333    # 0.95f
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 189
+    .line 190
     invoke-virtual {p1, v1}, Landroid/view/View;->setScaleY(F)V
 
-    .line 190
+    .line 191
     sget-object v1, Landroid/view/View;->ALPHA:Landroid/util/Property;
 
     const/4 v2, 0x2
@@ -99,26 +99,26 @@
 
     move-result-object v1
 
-    .line 191
+    .line 192
     const-wide/16 v3, 0xc8
 
     invoke-virtual {v1, v3, v4}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    .line 192
+    .line 193
     new-instance v3, Landroid/view/animation/LinearInterpolator;
 
     invoke-direct {v3}, Landroid/view/animation/LinearInterpolator;-><init>()V
 
     invoke-virtual {v1, v3}, Landroid/animation/ObjectAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 193
+    .line 194
     sget-object v3, Landroid/view/View;->SCALE_X:Landroid/util/Property;
 
     new-array v4, v2, [F
 
     fill-array-data v4, :array_84
 
-    .line 194
+    .line 195
     invoke-static {v3, v4}, Landroid/animation/PropertyValuesHolder;->ofFloat(Landroid/util/Property;[F)Landroid/animation/PropertyValuesHolder;
 
     move-result-object v3
@@ -129,7 +129,7 @@
 
     fill-array-data v5, :array_8c
 
-    .line 195
+    .line 196
     invoke-static {v4, v5}, Landroid/animation/PropertyValuesHolder;->ofFloat(Landroid/util/Property;[F)Landroid/animation/PropertyValuesHolder;
 
     move-result-object v4
@@ -138,17 +138,17 @@
 
     move-result-object v3
 
-    .line 193
+    .line 194
     invoke-static {p1, v3}, Landroid/animation/ObjectAnimator;->ofPropertyValuesHolder(Ljava/lang/Object;[Landroid/animation/PropertyValuesHolder;)Landroid/animation/ObjectAnimator;
 
     move-result-object p1
 
-    .line 196
+    .line 197
     const-wide/16 v3, 0x190
 
     invoke-virtual {p1, v3, v4}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    .line 197
+    .line 198
     new-instance v3, Landroid/view/animation/PathInterpolator;
 
     const v4, 0x3e6147ae    # 0.22f
@@ -161,17 +161,17 @@
 
     invoke-virtual {p1, v3}, Landroid/animation/ObjectAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 198
+    .line 199
     new-instance v0, Landroid/animation/AnimatorSet;
 
     invoke-direct {v0}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 199
+    .line 200
     const-wide/16 v3, 0xfa
 
     invoke-virtual {v0, v3, v4}, Landroid/animation/AnimatorSet;->setStartDelay(J)V
 
-    .line 200
+    .line 201
     new-array v2, v2, [Landroid/animation/Animator;
 
     const/4 v3, 0x0
@@ -184,13 +184,13 @@
 
     invoke-virtual {v0, v2}, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
 
-    .line 201
+    .line 202
     iput-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->expandAnimator:Landroid/animation/Animator;
 
-    .line 202
+    .line 203
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->start()V
 
-    .line 203
+    .line 204
     return-void
 
     :array_7c
@@ -215,7 +215,7 @@
 .method private static applyOneUiPill(Landroid/view/View;Z)V
     .registers 11
 
-    .line 158
+    .line 159
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -226,7 +226,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 159
+    .line 160
     const/high16 v1, 0x42100000    # 36.0f
 
     mul-float/2addr v1, v0
@@ -235,7 +235,7 @@
 
     div-float v2, v1, v2
 
-    .line 160
+    .line 161
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
@@ -263,7 +263,7 @@
     :cond_25
     move v3, v6
 
-    .line 162
+    .line 163
     :goto_26
     if-nez p1, :cond_30
 
@@ -280,7 +280,7 @@
     :cond_30
     move v4, v6
 
-    .line 163
+    .line 164
     :goto_31
     if-nez p1, :cond_38
 
@@ -297,21 +297,21 @@
     :goto_38
     move v7, v5
 
-    .line 164
+    .line 165
     :goto_39
     new-instance v8, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v8}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 165
+    .line 166
     invoke-virtual {v8, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 166
+    .line 167
     if-eqz v7, :cond_4c
 
     if-eqz v3, :cond_48
 
-    const/high16 v3, 0x1e000000
+    const/high16 v3, -0x5a000000
 
     goto :goto_55
 
@@ -333,10 +333,10 @@
     :goto_55
     invoke-virtual {v8, v3}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 167
+    .line 168
     nop
 
-    .line 168
+    .line 169
     if-eqz p1, :cond_5d
 
     float-to-int p1, v1
@@ -346,13 +346,13 @@
     :cond_5d
     move p1, v6
 
-    .line 167
+    .line 168
     :goto_5e
     invoke-static {p0, v2, p1}, Lcom/android/systemui/volume/oneui/Hidden;->createBackgroundBlurDrawable(Landroid/view/View;FI)Landroid/graphics/drawable/Drawable;
 
     move-result-object p1
 
-    .line 169
+    .line 170
     if-eqz p1, :cond_71
 
     new-instance v1, Landroid/graphics/drawable/LayerDrawable;
@@ -372,57 +372,57 @@
     :cond_71
     invoke-virtual {p0, v8}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 170
+    .line 171
     const/16 p1, 0x100
 
     invoke-static {p0, v4, p1, v2}, Lcom/android/systemui/volume/oneui/Hidden;->setSamsungRealtimeBlur(Landroid/view/View;ZIF)V
 
-    .line 171
+    .line 172
     const/high16 p1, 0x41400000    # 12.0f
 
     mul-float/2addr v0, p1
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setElevation(F)V
 
-    .line 172
+    .line 173
     new-instance p1, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$1;
 
     invoke-direct {p1, v2}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$1;-><init>(F)V
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
 
-    .line 178
+    .line 179
     invoke-virtual {p0, v5}, Landroid/view/View;->setClipToOutline(Z)V
 
-    .line 179
+    .line 180
     return-void
 .end method
 
 .method private static ensureChildCount(Landroid/view/ViewGroup;I)V
     .registers 6
 
-    .line 141
+    .line 142
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
 
     sub-int/2addr v0, p1
 
-    .line 142
+    .line 143
     const/4 p1, 0x0
 
     if-lez v0, :cond_c
 
-    .line 143
+    .line 144
     invoke-virtual {p0, p1, v0}, Landroid/view/ViewGroup;->removeViews(II)V
 
     goto :goto_26
 
-    .line 144
+    .line 145
     :cond_c
     if-gez v0, :cond_26
 
-    .line 145
+    .line 146
     nop
 
     :goto_f
@@ -430,7 +430,7 @@
 
     if-ge p1, v1, :cond_26
 
-    .line 146
+    .line 147
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -447,12 +447,12 @@
 
     invoke-virtual {p0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 145
+    .line 146
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_f
 
-    .line 151
+    .line 152
     :cond_26
     :goto_26
     return-void
@@ -461,7 +461,7 @@
 .method static synthetic lambda$bind$0(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
     .registers 3
 
-    .line 94
+    .line 95
     new-instance v0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda2;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda2;-><init>(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
@@ -474,7 +474,7 @@
 .method static synthetic lambda$bind$1(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
     .registers 2
 
-    .line 94
+    .line 95
     invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result p1
@@ -487,7 +487,7 @@
 .method private onSliders(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;)V
     .registers 13
 
-    .line 112
+    .line 113
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->slidersScope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     if-eqz v0, :cond_9
@@ -496,21 +496,21 @@
 
     invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/DialogScope;->dispose()V
 
-    .line 113
+    .line 114
     :cond_9
     new-instance v1, Lcom/android/systemui/volume/oneui/DialogScope;
 
     invoke-direct {v1}, Lcom/android/systemui/volume/oneui/DialogScope;-><init>()V
 
-    .line 114
+    .line 115
     iput-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->slidersScope:Lcom/android/systemui/volume/oneui/DialogScope;
 
-    .line 115
+    .line 116
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     iget-object v3, v0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainSliderContainer:Landroid/widget/FrameLayout;
 
-    .line 116
+    .line 117
     iget-object v2, p1, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;->slider:Lcom/android/systemui/volume/oneui/VolumeDialogSliderType;
 
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
@@ -537,22 +537,22 @@
 
     invoke-static/range {v1 .. v6}, Lcom/android/systemui/volume/oneui/VolumeDialogSliderViewBinder;->bindSlider(Lcom/android/systemui/volume/oneui/DialogScope;Lcom/android/systemui/volume/oneui/VolumeDialogSliderType;Landroid/view/View;Lcom/android/systemui/volume/oneui/OneUiVolumeSlider;Landroid/view/View;[Landroid/view/View;)V
 
-    .line 119
+    .line 120
     iget-object p1, p1, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;->floatingSliders:Ljava/util/List;
 
-    .line 120
+    .line 121
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     iget-object v8, v2, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->floatingSlidersContainer:Landroid/widget/LinearLayout;
 
-    .line 121
+    .line 122
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v2
 
     invoke-static {v8, v2}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->ensureChildCount(Landroid/view/ViewGroup;I)V
 
-    .line 122
+    .line 123
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     invoke-virtual {v2}, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->getResources()Landroid/content/res/Resources;
@@ -565,7 +565,7 @@
 
     iget v9, v2, Landroid/util/DisplayMetrics;->density:F
 
-    .line 123
+    .line 124
     move v10, v0
 
     :goto_45
@@ -575,7 +575,7 @@
 
     if-ge v10, v2, :cond_80
 
-    .line 124
+    .line 125
     invoke-virtual {v8, v10}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
@@ -584,22 +584,22 @@
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    .line 127
+    .line 128
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->setBackgroundColor(I)V
 
-    .line 128
+    .line 129
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
     check-cast v2, Landroid/view/ViewGroup;
 
-    .line 129
+    .line 130
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v4
 
-    .line 130
+    .line 131
     const/high16 v5, 0x42100000    # 36.0f
 
     mul-float/2addr v5, v9
@@ -608,10 +608,10 @@
 
     iput v5, v4, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 131
+    .line 132
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 132
+    .line 133
     invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
@@ -620,7 +620,7 @@
 
     check-cast v4, Lcom/android/systemui/volume/oneui/OneUiVolumeSlider;
 
-    .line 134
+    .line 135
     invoke-interface {p1, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
@@ -635,12 +635,12 @@
 
     invoke-static/range {v1 .. v6}, Lcom/android/systemui/volume/oneui/VolumeDialogSliderViewBinder;->bindSlider(Lcom/android/systemui/volume/oneui/DialogScope;Lcom/android/systemui/volume/oneui/VolumeDialogSliderType;Landroid/view/View;Lcom/android/systemui/volume/oneui/OneUiVolumeSlider;Landroid/view/View;[Landroid/view/View;)V
 
-    .line 123
+    .line 124
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_45
 
-    .line 137
+    .line 138
     :cond_80
     return-void
 .end method
@@ -648,7 +648,7 @@
 .method static resize(Lcom/android/systemui/volume/oneui/VolumeDialogLayout;)V
     .registers 4
 
-    .line 68
+    .line 69
     invoke-virtual {p0}, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -659,7 +659,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 70
+    .line 71
     const/high16 v1, 0x43520000    # 210.0f
 
     mul-float/2addr v1, v0
@@ -668,7 +668,7 @@
 
     iput v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainMatchConstraintMaxHeight:I
 
-    .line 71
+    .line 72
     iget-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainSliderContainer:Landroid/widget/FrameLayout;
 
     invoke-virtual {v1}, Landroid/widget/FrameLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -683,27 +683,27 @@
 
     iput v2, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 72
+    .line 73
     const v1, 0x3eae147b    # 0.34f
 
     iput v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainVerticalBias:F
 
-    .line 74
+    .line 75
     const/high16 v1, 0x41900000    # 18.0f
 
     mul-float/2addr v0, v1
 
     float-to-int v0, v0
 
-    .line 75
+    .line 76
     iput v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainMarginEnd:I
 
-    .line 76
+    .line 77
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainMarginStart:I
 
-    .line 77
+    .line 78
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainSliderContainer:Landroid/widget/FrameLayout;
 
     invoke-virtual {p0}, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->getContext()Landroid/content/Context;
@@ -716,7 +716,7 @@
 
     invoke-static {v0, p0}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->applyOneUiPill(Landroid/view/View;Z)V
 
-    .line 78
+    .line 79
     return-void
 .end method
 
@@ -725,40 +725,40 @@
 .method bind()V
     .registers 7
 
-    .line 81
+    .line 82
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     iget-object v0, v0, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->floatingSlidersContainer:Landroid/widget/LinearLayout;
 
-    .line 82
+    .line 83
     iget-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     iget-object v1, v1, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->mainSliderContainer:Landroid/widget/FrameLayout;
 
-    .line 83
+    .line 84
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     iget-object v2, v2, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->background:Landroid/view/View;
 
-    .line 86
+    .line 87
     invoke-static {}, Lcom/android/systemui/volume/oneui/OneUiExpandState;->collapse()V
 
-    .line 90
+    .line 91
     const/4 v3, 0x4
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 91
+    .line 92
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     invoke-static {v2}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->resize(Lcom/android/systemui/volume/oneui/VolumeDialogLayout;)V
 
-    .line 92
+    .line 93
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
 
     invoke-virtual {v2}, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->requestLayout()V
 
-    .line 93
+    .line 94
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     iget-object v3, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->view:Lcom/android/systemui/volume/oneui/VolumeDialogLayout;
@@ -777,7 +777,7 @@
 
     invoke-virtual {v2, v3}, Lcom/android/systemui/volume/oneui/DialogScope;->add(Ljava/lang/Runnable;)V
 
-    .line 95
+    .line 96
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     new-instance v3, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda4;
@@ -790,7 +790,7 @@
 
     invoke-virtual {v2, v3}, Lcom/android/systemui/volume/oneui/DialogScope;->add(Ljava/lang/Runnable;)V
 
-    .line 98
+    .line 99
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     new-instance v3, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda5;
@@ -799,7 +799,7 @@
 
     invoke-virtual {v2, v3}, Lcom/android/systemui/volume/oneui/DialogScope;->add(Ljava/lang/Runnable;)V
 
-    .line 102
+    .line 103
     iget-object v2, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->dialogViewModel:Lcom/android/systemui/volume/oneui/VolumeDialogViewModel;
 
     iget-object v3, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
@@ -818,7 +818,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/android/systemui/volume/oneui/VolumeDialogViewModel;->addTouchableBounds(Lcom/android/systemui/volume/oneui/DialogScope;[Landroid/view/View;)V
 
-    .line 104
+    .line 105
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     iget-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->slidersInteractor:Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor;
@@ -833,7 +833,7 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/volume/oneui/DialogScope;->add(Ljava/lang/Runnable;)V
 
-    .line 105
+    .line 106
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     new-instance v1, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda7;
@@ -842,14 +842,14 @@
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/volume/oneui/DialogScope;->add(Ljava/lang/Runnable;)V
 
-    .line 108
+    .line 109
     return-void
 .end method
 
 .method synthetic lambda$bind$2$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder(Landroid/view/ViewGroup;Z)V
     .registers 4
 
-    .line 95
+    .line 96
     new-instance v0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p0, p2, p1}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;ZLandroid/view/ViewGroup;)V
@@ -862,12 +862,12 @@
 .method synthetic lambda$bind$3$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder(ZLandroid/view/ViewGroup;)V
     .registers 3
 
-    .line 96
+    .line 97
     if-eqz p1, :cond_5
 
     invoke-direct {p0, p2}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->animateOneUiExpand(Landroid/view/View;)V
 
-    .line 97
+    .line 98
     :cond_5
     return-void
 .end method
@@ -875,7 +875,7 @@
 .method synthetic lambda$bind$4$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder()V
     .registers 2
 
-    .line 99
+    .line 100
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->expandAnimator:Landroid/animation/Animator;
 
     if-eqz v0, :cond_9
@@ -884,7 +884,7 @@
 
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
-    .line 100
+    .line 101
     :cond_9
     return-void
 .end method
@@ -892,7 +892,7 @@
 .method synthetic lambda$bind$5$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;)V
     .registers 3
 
-    .line 104
+    .line 105
     new-instance v0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;)V
@@ -905,7 +905,7 @@
 .method synthetic lambda$bind$6$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;)V
     .registers 2
 
-    .line 104
+    .line 105
     invoke-direct {p0, p1}, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->onSliders(Lcom/android/systemui/volume/oneui/VolumeDialogSlidersInteractor$VolumeDialogSlidersModel;)V
 
     return-void
@@ -914,7 +914,7 @@
 .method synthetic lambda$bind$7$com-android-systemui-volume-oneui-VolumeDialogSlidersViewBinder()V
     .registers 2
 
-    .line 106
+    .line 107
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogSlidersViewBinder;->slidersScope:Lcom/android/systemui/volume/oneui/DialogScope;
 
     if-eqz v0, :cond_9
@@ -923,7 +923,7 @@
 
     invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/DialogScope;->dispose()V
 
-    .line 107
+    .line 108
     :cond_9
     return-void
 .end method

@@ -99,6 +99,8 @@
     <string name="sec_ext_gpu_driver_label_vendor">%1$s (in /vendor)</string>
     <string name="sec_ext_gpu_driver_label_module">Driver of module %1$s</string>
     <string name="sec_ext_gpu_driver_label_added">Added driver</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (added: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (module %2$s)</string>
     <string name="sec_ext_gpu_driver_missing_title">GPU driver not available</string>
     <string name="sec_ext_gpu_driver_missing_summary">%1$s is missing or damaged, so %2$s is used.</string>
     <string name="sec_ext_gpu_driver_rejected_title">GPU driver not installed</string>
@@ -169,6 +171,9 @@
     <string name="sec_ext_kernel_switch_title">Switch to %1$s?</string>
     <string name="sec_ext_kernel_reinstall_title">Reinstall %1$s?</string>
     <string name="sec_ext_kernel_msg_experimental">Experimental kernel: it may not start, or some features may not work.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, the older kernel, built with this ROM. Root included (ReSukiSU with SUSFS root hiding). Some newer Google Play system updates do not work with it.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 with root (ReSukiSU) as a module, without SUSFS root hiding. Random restarts reported on some phones; a fix is not confirmed yet.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, the kernel this ROM installs by default. Root (ReSukiSU) and SUSFS root hiding built in. Random restarts reported on some phones; fix not confirmed yet.</string>
     <string name="sec_ext_kernel_msg_how">The phone restarts to TWRP, installs the kernel and restarts by itself (about a minute). Do not touch it meanwhile.</string>
     <string name="sec_ext_kernel_msg_default">This writes back the kernel of this ROM build (boot, vendor_boot and dtbo), exactly as the ROM installs it.</string>
     <string name="sec_ext_kernel_msg_rollback">If the phone does not start: open TWRP (power off, then hold Volume up + Power with a USB cable connected), tap Install and flash %1$s. It stays there while another kernel is selected.</string>
@@ -183,8 +188,10 @@
     <string name="sec_ext_kernel_err_space_at">Not enough free space in %1$s (%2$d MB free, %3$d MB needed). Nothing was changed.</string>
     <string name="sec_ext_kernel_msg_lock">Your phone has a screen lock: recovery may ask for your PIN, pattern or password before it installs the kernel. Enter it there to continue.</string>
     <string name="sec_ext_kernel_err_io">The install files could not be prepared. Nothing was changed.</string>
+    <string name="sec_ext_kernel_err_queued">Another recovery task is already waiting. Restart to recovery to let it run, then try again. If you didn\'t start it, back up your data first, because it could erase it.</string>
     <string name="sec_ext_kernel_err_reboot">The phone could not restart to TWRP. Nothing was changed.</string>
-    <string name="sec_ext_kernel_warn_tethering">This ROM has not been tested with Tethering version %2$s on %1$s. Hotspot and USB tethering may not work on %1$s. Everything else is unaffected, and you can switch back any time in Settings &gt; Kernel.</string>
+    <string name="sec_ext_kernel_warn_tethering">This ROM could not check whether %1$s can run Tethering version %2$s. If it cannot, the phone may not start on %1$s. Then restart into TWRP, flash this ROM again and keep your current kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s cannot run Tethering version %2$s, installed by a Google Play system update: the phone would not start. Your current kernel (%3$s) is kept.</string>
     <string name="sec_ext_kernel_switch_anyway">Switch anyway</string>
     <string name="sec_ext_kernel_err_tethering">This ROM cannot confirm that %1$s supports Tethering version %2$s. Keep your current kernel (%3$s). Flashing %1$s manually in TWRP skips this check and could cause a boot loop. Wait for a compatible ROM build.</string>
     <string name="sec_ext_kernel_done_title">Kernel installed</string>

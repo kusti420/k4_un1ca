@@ -60,7 +60,7 @@ public class PageControls {
   static class Pager { int n; int getChildCount(){return n;} }
   static class Host { float f; float fraction(){return f;} }
   Pager pager=new Pager(); Host notesHost=new Host(); View dots=new View(), footerEdit=new View(),
-      notesIndicator=new View(); boolean notes, editorAvailable; float density=1f;
+      notesIndicator=new View(); boolean notes, editorAvailable, editInGrid; float density=1f;
   boolean notesOn(){return notes;}
   int px(float dp){return Math.round(dp);}
 ''' + block(panel, 'private void syncPageControls()') + '''
@@ -69,13 +69,16 @@ public class PageControls {
     PageControls p=new PageControls();
     // one object through every order of states, so a stale value from the last one shows
     for (int pass=0; pass<2; pass++) for (int pages: new int[]{1,2,5,1}) for (boolean notes: new boolean[]{false,true})
-      for (boolean editor: new boolean[]{true,false}) for (float f: new float[]{0f,.5f,1f}) {
+      for (boolean editor: new boolean[]{true,false}) for (float f: new float[]{0f,.5f,1f})
+      for (boolean room: new boolean[]{true,false}) {
+        // one page has the Edit cell in its grid only when it adds no row there (layoutPages)
+        p.editInGrid=editor&&pages==1&&room;
         p.pager.n=pages; p.notes=notes; p.editorAvailable=editor; p.notesHost.f=notes?f:0f; p.syncPageControls();
-        String at="pages="+pages+" notes="+notes+" editor="+editor+" f="+f;
+        String at="pages="+pages+" notes="+notes+" editor="+editor+" f="+f+" room="+room;
         boolean multi=pages>1, away=notes&&f>=1f;
         check((p.dots.v==VISIBLE)==(multi&&!notes), "dots "+at);
         check((p.notesIndicator.v==VISIBLE)==notes, "indicator "+at);
-        check((p.footerEdit.v==VISIBLE)==(multi&&editor&&!away), "edit "+at);
+        check((p.footerEdit.v==VISIBLE)==(editor&&!p.editInGrid&&!away), "edit "+at);
         if (p.footerEdit.v==VISIBLE) check(p.footerEdit.alpha==1f-(notes?f:0f), "edit alpha "+at);
       }
     System.out.println("Page controls: every page count, notes and editor state passed");

@@ -5,7 +5,8 @@
 # breaking the syntax fails the build here instead of bootlooping the phone. init compiles with -N (neverallows are not
 # enforced), so a second compile checks them: a violating allow rule of ours fails the build unless it is listed with a
 # reason in sepolicy_neverallow.list. A third compile leaves out the types we put into attributes: a stock rule that
-# violates only with them is ours too. What stock violates by itself is only counted.
+# violates only with them is ours too. What stock violates by itself is only counted. For a52sxq, whose exceptions the list
+# holds, an entry that no longer violates fails too: the list is exactly what is left, so nothing can come back unseen.
 #
 # secilc is not built by build_dependencies.sh: set SECILC, or it is looked up in PATH and in an AOSP out dir
 # (~/git/android/out/host/linux-x86/bin/secilc). Without it the build fails, unless ALLOW_NO_SECILC=true.
@@ -84,9 +85,11 @@ LOG "- SELinux policy compiles (${#ARGS[@]} CIL files, vendor $VER, $(stat -c %s
 
 wait "$BASE_PID" || true # its log says why it failed, sepolicy_neverallow.py reads it
 if ! wait "$NEVER_PID"; then
+    EXACT=()
+    [ "${TARGET_CODENAME:-}" != a52sxq ] || EXACT=(exact)
     python3 -I "$NEVER" check "$OUT/never.log" "$SRC_DIR/scripts/internal/sepolicy_neverallow.list" "$FW_DIR" \
-        "$OUT/base/never.log" "$OUT/base/never" \
-        || { LOGE "New neverallow violations (fix the rule, or review it into sepolicy_neverallow.list)"; exit 1; }
+        "$OUT/base/never.log" "$OUT/base/never" "${EXACT[@]}" \
+        || { LOGE "neverallow violations differ from sepolicy_neverallow.list (fix the rule, or review the list)"; exit 1; }
 fi
 
 exit 0

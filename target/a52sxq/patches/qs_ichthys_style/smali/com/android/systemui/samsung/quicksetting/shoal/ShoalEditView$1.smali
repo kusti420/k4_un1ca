@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 280
+    .line 283
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -45,11 +45,11 @@
 .method public onChange(Z)V
     .registers 2
 
-    .line 283
+    .line 286
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$1;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->-$$Nest$mrefreshSoon(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
-    .line 284
+    .line 287
     return-void
 .end method

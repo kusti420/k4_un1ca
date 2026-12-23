@@ -40,6 +40,7 @@ assert not re.search(r"^\.method [^\n]*\brun\(\)V$", t, re.M), "TogglePreference
 ctx = find("com/android/settingslib/core/AbstractPreferenceController")
 assert re.search(r"^\.field protected (final )?mContext:Landroid/content/Context;$", ctx, re.M), "AbstractPreferenceController.mContext"
 find("com/samsung/android/settings/extended/ui/LiveBlurPreferenceController")   # the UN1CA UI settings page is there
+assert "\n.method public static isOwner(Landroid/content/Context;)Z\n" in find("com/samsung/android/settings/extended/OwnerOnly"), "OwnerOnly.isOwner"
 
 xf = root + "/res/xml/sec_ext_ui_settings.xml"
 x = open(xf).read()

@@ -158,7 +158,7 @@
 .method static deleteTree(Ljava/io/File;)Z
     .registers 6
 
-    .line 365
+    .line 376
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
@@ -179,7 +179,7 @@
 
     if-eqz v0, :cond_1b
 
-    .line 366
+    .line 377
     array-length v2, v0
 
     move v3, v1
@@ -195,7 +195,7 @@
 
     goto :goto_11
 
-    .line 367
+    .line 378
     :cond_1b
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
@@ -239,7 +239,7 @@
 
     if-eqz p1, :cond_23
 
-    .line 332
+    .line 343
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -248,7 +248,7 @@
 
     goto :goto_23
 
-    .line 333
+    .line 344
     :cond_a
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -285,7 +285,7 @@
 .method static info(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 338
+    .line 349
     invoke-static {p0}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->readLines(Ljava/io/File;)Ljava/util/List;
 
     move-result-object p0
@@ -307,7 +307,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 339
+    .line 350
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -340,7 +340,7 @@
 
     return-object p0
 
-    .line 341
+    .line 352
     :cond_36
     const-string p0, ""
 
@@ -350,7 +350,7 @@
 .method static isSlot(Ljava/lang/String;)Z
     .registers 3
 
-    .line 309
+    .line 320
     const-string v0, "m_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -392,6 +392,108 @@
     const/4 p0, 0x0
 
     return p0
+.end method
+
+.method static labelParts(ILjava/lang/String;)[Ljava/lang/String;
+    .registers 6
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eq p0, v0, :cond_10
+
+    const/4 v0, 0x3
+
+    if-ne p0, v0, :cond_9
+
+    goto :goto_10
+
+    :cond_9
+    if-ne p0, v2, :cond_e
+
+    .line 313
+    const-string p0, " (module "
+
+    goto :goto_12
+
+    :cond_e
+    move-object p0, v1
+
+    goto :goto_12
+
+    :cond_10
+    :goto_10
+    const-string p0, " (added: "
+
+    :goto_12
+    if-eqz p0, :cond_1c
+
+    if-nez p1, :cond_17
+
+    goto :goto_1c
+
+    .line 314
+    :cond_17
+    invoke-virtual {p1, p0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v0
+
+    goto :goto_1d
+
+    :cond_1c
+    :goto_1c
+    const/4 v0, -0x1
+
+    :goto_1d
+    if-ltz v0, :cond_40
+
+    .line 315
+    const-string v3, ")"
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_28
+
+    goto :goto_40
+
+    :cond_28
+    const/4 v1, 0x0
+
+    .line 316
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result p0
+
+    add-int/2addr v0, p0
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p0
+
+    sub-int/2addr p0, v2
+
+    invoke-virtual {p1, v0, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    filled-new-array {v1, p0}, [Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_40
+    :goto_40
+    return-object v1
 .end method
 
 .method private listed()Ljava/util/List;
@@ -569,7 +671,7 @@
 .method private marker(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
     .registers 5
 
-    .line 323
+    .line 334
     new-instance v0, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->mIncoming:Ljava/io/File;
@@ -594,7 +696,7 @@
 .method static moduleId(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 317
+    .line 328
     const-string v0, "m_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -608,12 +710,12 @@
     :cond_9
     const/4 v0, 0x2
 
-    .line 318
+    .line 329
     invoke-virtual {p0, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 319
+    .line 330
     const-string v0, ".+_[0-9a-f]{8}"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -641,7 +743,7 @@
 .method private prop(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 327
+    .line 338
     iget-object p0, p0, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel;->mProps:Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Props;
 
     invoke-interface {p0, p1}, Lcom/samsung/android/settings/display/gpudriver/GpuDriverModel$Props;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -650,7 +752,7 @@
 
     if-nez p0, :cond_b
 
-    .line 328
+    .line 339
     const-string p0, ""
 
     return-object p0
@@ -676,12 +778,12 @@
         }
     .end annotation
 
-    .line 345
+    .line 356
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 346
+    .line 357
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v1
@@ -690,7 +792,7 @@
 
     goto :goto_3d
 
-    .line 347
+    .line 358
     :cond_c
     :try_start_c
     new-instance v1, Ljava/io/BufferedReader;
@@ -709,7 +811,7 @@
     :try_end_1d
     .catch Ljava/io/IOException; {:try_start_c .. :try_end_1d} :catch_3d
 
-    .line 349
+    .line 360
     :goto_1d
     :try_start_1d
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -732,7 +834,7 @@
 
     goto :goto_1d
 
-    .line 350
+    .line 361
     :cond_2f
     :try_start_2f
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
@@ -744,7 +846,7 @@
     :catchall_33
     move-exception p0
 
-    .line 347
+    .line 358
     :try_start_34
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
     :try_end_37
@@ -771,7 +873,7 @@
 .method static touch(Ljava/io/File;)Z
     .registers 2
 
-    .line 357
+    .line 368
     :try_start_0
     new-instance v0, Ljava/io/FileOutputStream;
 

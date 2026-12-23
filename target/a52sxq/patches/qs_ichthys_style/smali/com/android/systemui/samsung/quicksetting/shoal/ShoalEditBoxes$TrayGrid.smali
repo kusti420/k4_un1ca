@@ -14,28 +14,54 @@
 .end annotation
 
 
+# instance fields
+.field private columns:I
+
+.field private names:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/CharSequence;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
 # direct methods
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 287
+    .line 298
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$Box;-><init>(Landroid/content/Context;)V
 
-    .line 288
+    .line 294
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->names:Ljava/util/List;
+
+    .line 295
+    const/4 p1, 0x5
+
+    iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
+
+    .line 299
     return-void
 .end method
 
 
 # virtual methods
 .method protected onLayout(ZIIII)V
-    .registers 12
+    .registers 13
 
-    .line 309
+    .line 333
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildCount()I
 
     move-result p1
 
-    .line 310
+    .line 334
     sub-int/2addr p4, p2
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingLeft()I
@@ -50,32 +76,34 @@
 
     sub-int/2addr p4, p2
 
-    .line 311
+    .line 335
     int-to-float p2, p4
 
-    const/high16 p3, 0x40a00000    # 5.0f
+    iget p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
+
+    int-to-float p3, p3
 
     div-float/2addr p2, p3
 
-    .line 312
+    .line 336
     const/high16 p3, 0x41200000    # 10.0f
 
     invoke-virtual {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->px(F)I
 
     move-result p3
 
-    .line 313
+    .line 337
     nop
 
-    .line 314
+    .line 338
     const/4 p4, 0x0
 
     move p5, p4
 
     move v0, p5
 
-    :goto_1d
-    if-ge p5, p1, :cond_2e
+    :goto_1e
+    if-ge p5, p1, :cond_2f
 
     invoke-virtual {p0, p5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildAt(I)Landroid/view/View;
 
@@ -91,217 +119,308 @@
 
     add-int/lit8 p5, p5, 0x1
 
-    goto :goto_1d
+    goto :goto_1e
 
-    .line 315
-    :cond_2e
+    .line 339
+    :cond_2f
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getLayoutDirection()I
 
     move-result p5
 
     const/4 v1, 0x1
 
-    if-ne p5, v1, :cond_36
+    if-ne p5, v1, :cond_38
 
-    goto :goto_37
+    move p5, v1
 
-    :cond_36
-    move v1, p4
+    goto :goto_39
 
-    .line 316
-    :goto_37
+    :cond_38
+    move p5, p4
+
+    .line 340
+    :goto_39
     nop
 
-    :goto_38
-    if-ge p4, p1, :cond_75
+    :goto_3a
+    if-ge p4, p1, :cond_7e
 
-    .line 317
+    .line 341
     invoke-virtual {p0, p4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildAt(I)Landroid/view/View;
 
-    move-result-object p5
+    move-result-object v2
 
-    .line 318
-    rem-int/lit8 v2, p4, 0x5
+    .line 342
+    iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
 
-    .line 319
-    if-eqz v1, :cond_44
+    rem-int v3, p4, v3
 
-    rsub-int/lit8 v2, v2, 0x4
+    .line 343
+    if-eqz p5, :cond_4b
 
-    .line 320
-    :cond_44
+    iget v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
+
+    sub-int/2addr v4, v1
+
+    sub-int v3, v4, v3
+
+    .line 344
+    :cond_4b
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingLeft()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    int-to-float v3, v3
+
+    mul-float/2addr v3, p2
+
+    add-float/2addr v4, v3
+
+    invoke-virtual {v2}, Landroid/view/View;->getMeasuredWidth()I
 
     move-result v3
 
     int-to-float v3, v3
 
-    int-to-float v2, v2
+    sub-float v3, p2, v3
 
-    mul-float/2addr v2, p2
+    const/high16 v5, 0x40000000    # 2.0f
 
-    add-float/2addr v3, v2
+    div-float/2addr v3, v5
 
-    invoke-virtual {p5}, Landroid/view/View;->getMeasuredWidth()I
+    add-float/2addr v4, v3
 
-    move-result v2
-
-    int-to-float v2, v2
-
-    sub-float v2, p2, v2
-
-    const/high16 v4, 0x40000000    # 2.0f
-
-    div-float/2addr v2, v4
-
-    add-float/2addr v3, v2
-
-    invoke-static {v3}, Ljava/lang/Math;->round(F)I
-
-    move-result v2
-
-    .line 321
-    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingTop()I
+    invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
     move-result v3
 
-    div-int/lit8 v4, p4, 0x5
-
-    add-int v5, v0, p3
-
-    mul-int/2addr v4, v5
-
-    add-int/2addr v3, v4
-
-    .line 322
-    invoke-virtual {p5}, Landroid/view/View;->getMeasuredWidth()I
+    .line 345
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingTop()I
 
     move-result v4
 
-    add-int/2addr v4, v2
+    iget v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
 
-    invoke-virtual {p5}, Landroid/view/View;->getMeasuredHeight()I
+    div-int v5, p4, v5
+
+    add-int v6, v0, p3
+
+    mul-int/2addr v5, v6
+
+    add-int/2addr v4, v5
+
+    .line 346
+    invoke-virtual {v2}, Landroid/view/View;->getMeasuredWidth()I
 
     move-result v5
 
     add-int/2addr v5, v3
 
-    invoke-virtual {p5, v2, v3, v4, v5}, Landroid/view/View;->layout(IIII)V
+    invoke-virtual {v2}, Landroid/view/View;->getMeasuredHeight()I
 
-    .line 316
+    move-result v6
+
+    add-int/2addr v6, v4
+
+    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/view/View;->layout(IIII)V
+
+    .line 340
     add-int/lit8 p4, p4, 0x1
 
-    goto :goto_38
+    goto :goto_3a
 
-    .line 324
-    :cond_75
+    .line 348
+    :cond_7e
     return-void
 .end method
 
 .method protected onMeasure(II)V
-    .registers 9
+    .registers 12
 
-    .line 292
+    .line 308
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p1
 
-    .line 293
+    .line 309
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildCount()I
 
     move-result p2
 
-    .line 294
+    .line 310
     nop
 
-    .line 295
-    const/4 v0, 0x0
+    .line 312
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getContext()Landroid/content/Context;
 
-    move v1, v0
+    move-result-object v0
 
-    move v2, v1
+    iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->names:Ljava/util/List;
 
-    :goto_c
-    if-ge v1, p2, :cond_28
-
-    .line 296
-    invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
-
-    .line 297
-    invoke-static {v0, v0}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
-
-    move-result v4
-
-    .line 298
-    invoke-static {v0, v0}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
-
-    move-result v5
-
-    .line 297
-    invoke-virtual {v3, v4, v5}, Landroid/view/View;->measure(II)V
-
-    .line 299
-    invoke-virtual {v3}, Landroid/view/View;->getMeasuredHeight()I
-
-    move-result v3
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+    .line 313
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingLeft()I
 
     move-result v2
 
-    .line 295
-    add-int/lit8 v1, v1, 0x1
+    sub-int v2, p1, v2
 
-    goto :goto_c
-
-    .line 301
-    :cond_28
-    add-int/lit8 p2, p2, 0x5
-
-    add-int/lit8 p2, p2, -0x1
-
-    div-int/lit8 p2, p2, 0x5
-
-    .line 302
-    const/high16 v1, 0x41200000    # 10.0f
-
-    invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->px(F)I
-
-    move-result v1
-
-    .line 303
-    if-nez p2, :cond_37
-
-    goto :goto_46
-
-    .line 304
-    :cond_37
-    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingTop()I
-
-    move-result v0
-
-    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingBottom()I
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingRight()I
 
     move-result v3
 
-    add-int/2addr v0, v3
+    sub-int/2addr v2, v3
 
-    mul-int/2addr v2, p2
+    .line 312
+    invoke-static {v0, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names;->tray(Landroid/content/Context;Ljava/util/List;I)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names$Tray;
 
-    add-int/2addr v0, v2
+    move-result-object v0
+
+    .line 314
+    iget v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names$Tray;->columns:I
+
+    iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
+
+    .line 315
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    move v3, v2
+
+    :goto_25
+    if-ge v2, p2, :cond_57
+
+    .line 316
+    invoke-virtual {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    .line 317
+    instance-of v5, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;
+
+    if-eqz v5, :cond_41
+
+    .line 318
+    move-object v5, v4
+
+    check-cast v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;
+
+    .line 319
+    iget-object v6, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;->tile:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;
+
+    iget-object v6, v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles$Tile;->label:Ljava/lang/CharSequence;
+
+    invoke-virtual {v0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names$Tray;->sizeOf(Ljava/lang/CharSequence;)F
+
+    move-result v6
+
+    iget v7, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names$Tray;->size:F
+
+    iget v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts$Names$Tray;->width:I
+
+    invoke-virtual {v5, v6, v7, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTileView;->fitTrayName(FFI)V
+
+    .line 321
+    :cond_41
+    invoke-static {v1, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result v5
+
+    .line 322
+    invoke-static {v1, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result v6
+
+    .line 321
+    invoke-virtual {v4, v5, v6}, Landroid/view/View;->measure(II)V
+
+    .line 323
+    invoke-virtual {v4}, Landroid/view/View;->getMeasuredHeight()I
+
+    move-result v4
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    .line 315
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_25
+
+    .line 325
+    :cond_57
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
+
+    add-int/2addr p2, v0
 
     add-int/lit8 p2, p2, -0x1
 
-    mul-int/2addr p2, v1
+    iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->columns:I
 
-    add-int/2addr v0, p2
+    div-int/2addr p2, v0
+
+    .line 326
+    const/high16 v0, 0x41200000    # 10.0f
+
+    invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->px(F)I
+
+    move-result v0
+
+    .line 327
+    if-nez p2, :cond_68
+
+    goto :goto_77
+
+    .line 328
+    :cond_68
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingTop()I
+
+    move-result v1
+
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->getPaddingBottom()I
+
+    move-result v2
+
+    add-int/2addr v1, v2
+
+    mul-int/2addr v3, p2
+
+    add-int/2addr v1, v3
+
+    add-int/lit8 p2, p2, -0x1
+
+    mul-int/2addr p2, v0
+
+    add-int/2addr v1, p2
+
+    .line 327
+    :goto_77
+    invoke-virtual {p0, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->setMeasuredDimension(II)V
+
+    .line 329
+    return-void
+.end method
+
+.method setNames(Ljava/util/List;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Ljava/lang/CharSequence;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 302
+    iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->names:Ljava/util/List;
 
     .line 303
-    :goto_46
-    invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->setMeasuredDimension(II)V
+    invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditBoxes$TrayGrid;->requestLayout()V
 
-    .line 305
+    .line 304
     return-void
 .end method

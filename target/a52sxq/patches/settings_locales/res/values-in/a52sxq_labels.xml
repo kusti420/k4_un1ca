@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_aod_brightness_title">Kecerahan AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Tertinggi (lama)</string>
+    <string name="sec_ext_hdr_brightness_title">Cerahkan layar untuk HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Menaikkan kecerahan layar saat video dan foto HDR ditampilkan. Nonaktifkan untuk mempertahankan kecerahan biasa.</string>
+    <string name="sec_ext_adaptive_delay_title">Jeda kehalusan adaptif</string>
+    <string name="sec_ext_adaptive_delay_summary">Beralih ke 60 Hz %1$s setelah sentuhan terakhir; saat redup tetap 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Hanya digunakan jika Kehalusan gerakan diatur ke Adaptif</string>
+    <string name="sec_ext_pure_black_title">Mode gelap hitam pekat</string>
+    <string name="sec_ext_pure_black_summary">Menggunakan hitam pekat, bukan abu-abu tua, di aplikasi yang mengikuti tema gelap Android. Kartu dan panel One UI tidak berubah.</string>
+    <string name="sec_ext_oneui6_volume_title">Penggeser volume One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Penggeser volume One UI dari IchthysOS: bentuk ramping dengan tingkat volume saat ini</string>
+    <string name="sec_ext_shoal_qs_title">Panel cepat IchthysOS (eksperimental)</string>
+    <string name="sec_ext_shoal_qs_summary">Ubin pengaturan cepat dengan tata letak IchthysOS. Tata letak tombol Good Lock QuickStar dan panel cepat One UI tidak berlaku saat ini aktif. Bilah status dimulai ulang saat diubah</string>
+    <string name="sec_ext_shoal_accent_title">Warna aksen</string>
+    <string name="sec_ext_shoal_accent_summary">Ubin aktif, titik, detik jam, dan penggeser memakai warna tema, seperti di IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Jam di panel yang diciutkan</string>
+    <string name="sec_ext_shoal_clock_summary">Jam IchthysOS dengan detik juga di panel yang diciutkan. Bilah status dimulai ulang saat Anda mengubah ini</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Getaran ubin</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Bergetar saat ubin diaktifkan atau dinonaktifkan dan saat ditekan lama</string>
+    <string name="sec_ext_shoal_slider_title">Penggeser kecerahan</string>
+    <string name="sec_ext_shoal_slider_summary">Tampilkan penggeser kecerahan di panel cepat</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Penggeser kecerahan di bawah ubin</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Letakkan penggeser kecerahan di bawah ubin</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Getaran penggeser kecerahan</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Bergetar saat penggeser kecerahan digeser</string>
+    <string name="sec_ext_shoal_auto_pills_title">Tombol kecerahan otomatis</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Tampilkan tombol kecerahan minimum dan kecerahan otomatis di samping penggeser</string>
+    <string name="sec_ext_shoal_floor_title">Kecerahan otomatis minimum</string>
+    <string name="sec_ext_shoal_floor_summary">Kecerahan otomatis tidak pernah turun di bawah minimum yang diatur pada penggeser</string>
+    <string name="sec_ext_shoal_weather_title">Cuaca di bagian atas</string>
+    <string name="sec_ext_shoal_weather_summary">Kondisi, suhu, serta suhu tertinggi dan terendah hari ini dari Cuaca One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Pertahankan tempat pemutar media</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Pertahankan ruang pemutar media saat tidak ada yang diputar</string>
+    <string name="sec_ext_shoal_dock_custom_title">Tombol media keempat</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Tambahkan tindakan khusus pertama dari aplikasi ke pemutar media</string>
+    <string name="sec_ext_shoal_show_edit_title">Tombol edit</string>
+    <string name="sec_ext_shoal_show_edit_summary">Tampilkan tombol yang membuka editor ubin</string>
+    <string name="sec_ext_shoal_notes_title">Halaman catatan</string>
+    <string name="sec_ext_shoal_notes_summary">Halaman catatan di sebelah kiri ubin</string>
+    <string name="sec_ext_slim_recents_title">Slim recents (eksperimental)</string>
+    <string name="sec_ext_slim_recents_summary">Tombol Terbaru membuka panel samping berisi aplikasi terbaru, seperti di IchthysOS, bukan layar terbaru One UI. Gerakan geser tetap membuka layar terbaru One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Gunakan Slim recents</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Posisi panel</string>
+    <string name="sec_ext_slim_recents_scale_title">Ukuran panel</string>
+    <string name="sec_ext_slim_recents_expanded_title">Gambar mini kartu</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Jumlah aplikasi maksimum</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Radius sudut kartu</string>
+    <string name="sec_ext_slim_recents_animation_title">Animasi buka dan tutup</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Aplikasi tersembunyi</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Paket ikon</string>
+    <string name="sec_ext_slim_recents_membar_category">Bilah memori</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Tampilkan bilah RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Tampilkan bilah penggunaan memori di bagian atas panel</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Tekan lama untuk menutup semua</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Tekan lama bilah memori untuk menutup semua aplikasi terbaru kecuali favorit</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Warna bilah RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Warna teks RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Bilah sisi aplikasi</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Tampilkan bilah sisi aplikasi</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Kolom aplikasi pilihan di tepi layar seberang saat panel terbuka. Lempar aplikasi ke samping untuk membukanya saat panel ditutup</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Aplikasi bilah sisi</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Ukuran bilah sisi</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Sembunyikan nama aplikasi</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Buka bersama panel</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Warna latar bilah sisi</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Warna teks bilah sisi</string>
+    <string name="sec_ext_slim_recents_tips_title">Tips</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Aplikasi sebelumnya</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Tekan Terbaru lagi untuk beralih ke aplikasi sebelumnya.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opsi kartu</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Tekan lama kartu untuk info aplikasi, layar terpisah, dan paksa berhenti, atau tekan lama ikonnya untuk menjadikannya favorit.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Tutup semua aplikasi</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Cubit daftar untuk menutup semua aplikasi.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Sematkan aplikasi</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Jika Sematkan jendela aktif di pengaturan Keamanan, pin pada kartu aplikasi saat ini akan menyematkannya.</string>
+    <string name="sec_ext_gpu_driver_add_checking">Memeriksa driver…</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Otomatis</item>
+        <item>Otomatis, lebih terang</item>
+        <item>Terendah</item>
+        <item>Rendah</item>
+        <item>Sedang</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 detik</item>
+        <item>1,5 detik</item>
+        <item>2 detik</item>
+        <item>2,5 detik</item>
+        <item>3 detik</item>
+    </string-array>
+    <string name="sec_ext_gpu_driver_active_title">Driver GPU yang digunakan</string>
+    <string name="sec_ext_gpu_driver_title">Driver GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktif)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Mode tanpa root ini memakai driver vendor. Pilihan Anda disimpan untuk mode dengan root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s dipilih. Mulai ulang untuk menggunakannya.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Perlu dimulai ulang</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s akan digunakan setelah dimulai ulang. Sampai saat itu %2$s tetap aktif.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Mulai ulang sekarang</string>
+    <string name="sec_ext_gpu_driver_failed_title">Perubahan driver GPU dibatalkan</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Ponsel tidak selesai menyala dengan %1$s, jadi kembali ke %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktif, dipasang oleh %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s memasang %1$s, sehingga driver itu digunakan apa pun pilihan di sini. Untuk memakai driver lain, nonaktifkan modul %3$s di %2$s lalu mulai ulang.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">pengelola root Anda</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (di /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Driver dari modul %1$s</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (ditambahkan: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modul %2$s)</string>
+    <string name="sec_ext_gpu_driver_label_added">Driver yang ditambahkan</string>
+    <string name="sec_ext_gpu_driver_missing_title">Driver GPU tidak tersedia</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s hilang atau rusak, jadi %2$s digunakan.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Driver GPU tidak diinstal</string>
+    <string name="sec_ext_gpu_driver_add_title">Tambahkan driver…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instal driver Adreno dari file zip (modul driver atau pustaka saja)</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s ditambahkan</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Gunakan sebagai driver GPU? Driver diinstal saat ponsel dimulai ulang berikutnya. Jika ponsel tidak selesai menyala dengannya, mulai ulang setelah itu akan kembali ke %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Gunakan</string>
+    <string name="sec_ext_gpu_driver_add_later">Nanti</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Driver tidak ditambahkan</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Tidak ada driver Adreno di file ini (tidak ada libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Driver ini hanya berisi pustaka 32-bit (lib/). Ponsel memerlukan pustaka 64-bit (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Driver tidak lengkap. Yang kurang: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s bukan pustaka ARM 64-bit.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">File ini bukan pustaka driver Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s tidak memiliki versi Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Driver terlalu besar (lebih dari %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Ini bukan file zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s sudah ada dalam daftar.</string>
+    <string name="sec_ext_gpu_driver_err_space">Penyimpanan kosong tidak cukup.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">File tidak dapat dibaca atau disalin.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Hapus driver…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Hapus driver</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s berasal dari modul %3$s di %2$s. Untuk menghapusnya, copot atau nonaktifkan modul itu di %2$s lalu mulai ulang. Sembunyikan saja dari daftar ini?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s dipasang oleh %2$s dari modul %3$s dan digunakan apa pun pilihan di sini. Untuk menghapusnya, copot atau nonaktifkan modul itu di %2$s lalu mulai ulang.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Sembunyikan</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Hapus %1$s? File-filenya dihapus saat ponsel dimulai ulang berikutnya.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Hapus %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Hapus</string>
+    <string name="sec_ext_gpu_driver_cancel">Batal</string>
+    <string name="sec_ext_kernel_active_title">Kernel yang digunakan</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Bukan kernel bawaan\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">kernel yang bukan bawaan</string>
+    <string name="sec_ext_kernel_title">Ganti kernel…</string>
+    <string name="sec_ext_kernel_summary">Bawaan: %1$s</string>
+    <string name="sec_ext_kernel_list_running">%1$s - sedang berjalan</string>
+    <string name="sec_ext_kernel_switch_title">Beralih ke %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Instal ulang %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Kernel eksperimental: ponsel mungkin tidak menyala, atau beberapa fitur mungkin tidak berfungsi.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, kernel yang lebih lama, dibuat bersama ROM ini. Root disertakan (ReSukiSU dengan penyembunyian root SUSFS). Beberapa pembaruan sistem Google Play yang lebih baru tidak berfungsi dengannya.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 dengan root (ReSukiSU) sebagai modul, tanpa penyembunyian root SUSFS. Mulai ulang acak dilaporkan di beberapa ponsel; perbaikannya belum dipastikan.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, kernel yang diinstal ROM ini secara default. Root (ReSukiSU) dan penyembunyian root SUSFS sudah bawaan. Mulai ulang acak dilaporkan di beberapa ponsel; perbaikannya belum dipastikan.</string>
+    <string name="sec_ext_kernel_msg_how">Ponsel dimulai ulang ke TWRP, menginstal kernel, lalu dimulai ulang sendiri (sekitar satu menit). Jangan sentuh ponsel selama proses ini.</string>
+    <string name="sec_ext_kernel_msg_default">Ini menulis kembali kernel dari versi ROM ini (boot, vendor_boot, dan dtbo), persis seperti yang diinstal ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Jika ponsel tidak menyala: buka TWRP (matikan daya, lalu tahan Volume naik + Daya dengan kabel USB tersambung), ketuk Install dan flash %1$s. File itu tetap di sana selama kernel lain dipilih.</string>
+    <string name="sec_ext_kernel_msg_ota">Pembaruan ROM mempertahankan %2$s: versi baru diinstal, lalu paket %2$s yang ada di versi baru itu. Jika gagal, ponsel menyala dengan %1$s dan halaman ini memberitahukannya.</string>
+    <string name="sec_ext_kernel_install">Mulai ulang dan instal</string>
+    <string name="sec_ext_kernel_cancel">Batal</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Menyiapkan kernel…</string>
+    <string name="sec_ext_kernel_err_title">Kernel tidak diubah</string>
+    <string name="sec_ext_kernel_err_damaged">Paket bawaan %1$s rusak (checksum tidak cocok). Tidak ada yang diubah.</string>
+    <string name="sec_ext_kernel_err_space">Penyimpanan kosong tidak cukup untuk paket kernel. Tidak ada yang diubah.</string>
+    <string name="sec_ext_kernel_err_space_at">Ruang kosong di %1$s tidak cukup (tersedia %2$d MB, diperlukan %3$d MB). Tidak ada yang diubah.</string>
+    <string name="sec_ext_kernel_msg_lock">Ponsel Anda memakai kunci layar: recovery mungkin meminta PIN, pola, atau kata sandi sebelum menginstal kernel. Masukkan di sana untuk melanjutkan.</string>
+    <string name="sec_ext_kernel_err_io">File instalasi tidak dapat disiapkan. Tidak ada yang diubah.</string>
+    <string name="sec_ext_kernel_err_queued">Tugas recovery lain sudah menunggu. Mulai ulang ke recovery agar tugas itu dijalankan, lalu coba lagi. Jika bukan Anda yang memulainya, cadangkan data dahulu karena tugas itu dapat menghapusnya.</string>
+    <string name="sec_ext_kernel_err_reboot">Ponsel tidak dapat dimulai ulang ke TWRP. Tidak ada yang diubah.</string>
+    <string name="sec_ext_kernel_warn_tethering">ROM ini tidak dapat memeriksa apakah %1$s dapat menjalankan Tethering versi %2$s. Jika tidak, ponsel mungkin tidak menyala dengan %1$s. Jika itu terjadi, mulai ulang ke TWRP, flash ROM ini lagi, dan pertahankan kernel Anda saat ini.</string>
+    <string name="sec_ext_kernel_switch_anyway">Tetap beralih</string>
+    <string name="sec_ext_kernel_err_tethering">ROM ini tidak dapat memastikan bahwa %1$s mendukung Tethering versi %2$s. Pertahankan kernel Anda saat ini (%3$s). Mem-flash %1$s secara manual di TWRP melewati pemeriksaan ini dan dapat menyebabkan boot loop. Tunggu versi ROM yang kompatibel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s tidak dapat menjalankan Tethering versi %2$s, yang diinstal oleh pembaruan sistem Google Play: ponsel tidak akan menyala. Kernel Anda saat ini (%3$s) dipertahankan.</string>
+    <string name="sec_ext_kernel_done_title">Kernel diinstal</string>
+    <string name="sec_ext_kernel_done_summary">%1$s sedang berjalan (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Penggantian kernel tidak selesai</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s tidak diinstal atau tidak menyala. Berjalan: %2$s (Linux %3$s). Log TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Kembali ke %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s diganti dengan %1$s, kernel versi ROM ini, karena ROM di-flash di TWRP. Gunakan Ganti kernel… untuk menginstal %2$s lagi.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Pembaruan ke K4_UN1CA %3$s gagal menginstal %2$s (alasan: %4$s). Ponsel memakai %1$s. Untuk %2$s, gunakan Ganti kernel…. Log TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s tidak ada di K4_UN1CA %3$s, jadi pembaruan memakai %1$s, kernel versi ROM ini.</string>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (bawaan, 2021)</item>
+        <item>V@0530.55.1 (bawaan, 2025)</item>
+        <item>V@0849.0 (Sep 2025, standar)</item>
+        <item>V@0863.1 (Des 2025)</item>
+    </string-array>
+    <string name="keywords_sec_ext_screen_resolution">Resolusi layar, Resolusi, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_abyss_enabled_summary">Mode musik yang hanya memakai tombol dengan Android dimatikan. Nonaktif: Abyss tidak meninggalkan jejak di sistem sampai Anda mengaktifkannya</string>
+    <string name="sec_ext_abyss_summary">Masuk ke Abyss, Bluetooth, internet, modul</string>
+    <string name="sec_ext_abyss_title">Pusat kontrol Abyss</string>
+    <string name="sec_ext_category_experimental">Eksperimental</string>
+    <string name="sec_ext_category_graphics">Grafis</string>
+    <string name="sec_ext_category_home_clock">Jam layar depan</string>
+    <string name="sec_ext_category_performance">Baterai dan memori</string>
+    <string name="sec_ext_charging_in_use_summary">Jangan memperlambat pengisian saat ponsel menghangat ketika digunakan. Mengisi lebih cepat tetapi ponsel lebih hangat. Perlindungan suhu baterai tetap aktif.</string>
+    <string name="sec_ext_charging_in_use_title">Pengisian kecepatan penuh saat digunakan</string>
+    <string name="sec_ext_drawer_icon_summary">Tambahkan ikon Pengaturan K4_UN1CA ke layar Aplikasi</string>
+    <string name="sec_ext_drawer_icon_title">Tampilkan di layar aplikasi</string>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Otomatis</item>
+        <item>Putih</item>
+        <item>Warna tema</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_color_title">Warna jam</string>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Otomatis (di belakang subjek)</item>
+        <item>Atas</item>
+        <item>Tengah</item>
+    </string-array>
+    <string name="sec_ext_home_depth_clock_position_title">Posisi jam</string>
+    <string name="sec_ext_home_depth_clock_style_title">Gaya jam</string>
+    <string name="sec_ext_home_depth_clock_title">Jam berlapis di layar depan</string>
+    <string name="sec_ext_kbhealth_checking">Memeriksa…</string>
+    <string name="sec_ext_kbhealth_expired">Kedaluwarsa %1$s</string>
+    <string name="sec_ext_kbhealth_none">Keybox tidak ditemukan</string>
+    <string name="sec_ext_kbhealth_none_rom">Modul keybox tidak ditemukan. Keybox ROM di atas sedang digunakan.</string>
+    <string name="sec_ext_kbhealth_pif_double">Dua lapisan Play Integrity aktif: nonaktifkan tombol ini atau modul PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Nonaktif: modul %1$s menangani Play Integrity</string>
+    <string name="sec_ext_kbhealth_revoked">DICABUT (kunci bocor)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">DICABUT (cacat perangkat lunak)</string>
+    <string name="sec_ext_kbhealth_revoked_other">DICABUT oleh Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox perangkat lunak: tidak dapat lulus integritas perangkat</string>
+    <string name="sec_ext_kbhealth_source">Dari %1$s</string>
+    <string name="sec_ext_kbhealth_suspended">Ditangguhkan oleh Google</string>
+    <string name="sec_ext_kbhealth_title">Kondisi keybox</string>
+    <string name="sec_ext_kbhealth_unavailable">Status tidak tersedia. Ketuk untuk memeriksa lagi.</string>
+    <string name="sec_ext_kbhealth_unchecked">Kedaluwarsa %1$s. Tidak dapat memeriksa apakah sudah dicabut (offline?)</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox ditemukan, tetapi tidak dapat dibaca</string>
+    <string name="sec_ext_kbhealth_valid">Berlaku hingga %1$s</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Dua lapisan Play Integrity aktif: nonaktifkan tombol Play Integrity Fix atau modul PIF</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store tidak ada dalam daftar target modul keybox Anda</string>
+    <string name="sec_ext_kbhealth_warning_title">Perhatian</string>
+    <string name="sec_ext_play_profile_dialog_msg">Data Play Store (pengaturan, riwayat pencarian) akan dihapus. Aplikasi dan akun Google Anda tetap ada. Setelah itu mulai ulang ponsel, lalu buka Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_negative">Batal</string>
+    <string name="sec_ext_play_profile_dialog_positive">Hapus</string>
+    <string name="sec_ext_play_profile_dialog_title">Segarkan profil perangkat Play?</string>
+    <string name="sec_ext_play_profile_done">Data Play Store dihapus. Mulai ulang, lalu buka Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Tidak dapat menghapus data Play Store</string>
+    <string name="sec_ext_play_profile_summary">Hapus data Play Store agar perangkat ini didaftarkan lagi</string>
+    <string name="sec_ext_play_profile_title">Segarkan profil perangkat Play</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Resolusi sebelumnya akan dipulihkan dalam %1$d dtk.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Pertahankan resolusi ini?</string>
+    <string name="sec_ext_screen_resolution_custom">Kustom</string>
+    <string name="sec_ext_screen_resolution_keep">Pertahankan</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ asli</string>
+    <string name="sec_ext_screen_resolution_revert">Kembalikan</string>
+    <string name="sec_ext_screen_resolution_title">Resolusi layar</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Zoom layar tidak tersedia pada 540p. Ubah resolusi layar ke HD+ atau asli untuk mengaturnya.</string>
+    <string name="sec_ext_zram_zstd_summary">Memuat lebih banyak aplikasi di memori tetapi lebih banyak memakai CPU. Berlaku setelah dimulai ulang.</string>
+    <string name="sec_ext_zram_zstd_title">Kompresi RAM lebih kuat (zstd)</string>
+    <string name="k4_reset_help">Pengaturan hanya dapat mereset ponsel ini dengan recovery Samsung atau K4. Jika tidak yakin, batalkan. Cadangkan file ke luar ponsel dan periksa kata sandi akun Google Anda. Untuk menghapus aplikasi, pengaturan, dan file internal secara permanen, buka recovery secara manual.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → ketik yes dan konfirmasi. Swipe to Factory Reset tidak menghapus file internal.</string>
+    <string name="k4_reset_title">Recovery mana yang terpasang?</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → ketik yes dan konfirmasi. Mulai ulang ke OrangeFox.</string>
+    <string name="k4_reset_unknown">Saya tidak yakin</string>
+    <string name="k4_reset_stop">Reset dihentikan. Periksa recovery Anda dan baca petunjuk di atas.</string>
+    <string name="k4_diagnostics_summary">Catat kejadian perangkat dan bagikan ZIP diagnostik</string>
+    <string name="k4_diagnostics_title">Diagnostik lanjutan</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Ubah di Wallpaper dan gaya > Galeri: pilih gambar, lalu Atur sebagai wallpaper > Layar depan</string>
+    <string name="sec_ext_home_depth_clock_summary">Jam besar di belakang orang atau objek pada wallpaper dari editor wallpaper Galeri. Hanya tampil di Layar depan, juga jika wallpaper diatur untuk kedua layar</string>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+</resources>

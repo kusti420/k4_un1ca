@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/samsung/android/settings/extended/ui/K4Radio$Read;
+.implements Ljava/util/function/BiFunction;
 
 
 # direct methods
@@ -18,13 +18,29 @@
 
 
 # virtual methods
-.method public final get()Ljava/lang/String;
-    .registers 2
+.method public final apply(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 3
 
     .line 0
-    invoke-static {}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$1()Ljava/lang/String;
+    check-cast p1, Ljava/lang/Integer;
 
-    move-result-object v0
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
-    return-object v0
+    move-result p1
+
+    check-cast p2, Ljava/lang/Integer;
+
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+
+    move-result p2
+
+    invoke-static {p1, p2}, Ljava/lang/Integer;->sum(II)I
+
+    move-result p1
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    return-object p1
 .end method

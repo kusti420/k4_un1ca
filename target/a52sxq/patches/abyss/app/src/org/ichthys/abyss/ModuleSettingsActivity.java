@@ -277,7 +277,7 @@ public final class ModuleSettingsActivity extends Activity {
     private void refreshPermissions() {
         Map<String, Object> vals = mForm.values();
         mPerms.removeAllViews();
-        for (ModuleSpec.Permission p : mSpec.permissions(vals)) {
+        for (ModuleSpec.Permission p : mSpec.permissions(vals, ModuleUi.words(this))) {
             ModuleUi.body(mPerms, "· " + p.words);
         }
         // A new address needs a hold, like the install.

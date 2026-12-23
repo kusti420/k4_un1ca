@@ -29,10 +29,11 @@ public class Screens {
     static class Text { CharSequence text; void setText(CharSequence t){text=t;} }
     static class Bar { void setIndeterminate(boolean b){} void setProgress(int p){} }
     static class ConnectivityManager { boolean metered; boolean isActiveNetworkMetered(){return metered;} }
-    static class Meta { String version="9.3.240"; long size=100; }
+    static class Meta { String version="9.3.240", sha256="s1"; long size=100; }
     static class State { Ota.Reason error; }
-    static class DownloadService { static class State extends Screens.State {} }
-    static class Prefs { String result; String getString(String k,String d){return k.equals("result") && result!=null ? result : d;} }
+    static class DownloadService { static class State extends Screens.State {}
+        static String failureText(Screens s,String v){return "ota_last_update_failed(" + v + ")";} }
+    static class Prefs { String result, sha; String getString(String k,String d){String v=k.equals("result") ? result : k.equals("result_sha") ? sha : null; return v!=null ? v : d;} }
     static class Ota {
         static Prefs prefs=new Prefs();
         static long part;
@@ -75,6 +76,13 @@ public class Screens {
             if (said || s.shown != null) check("available, result " + r[0], s.shown, said);
         }
         Ota.prefs.result = "fail:9.3.240";
+        for (String[] r : new String[][] {{"s1", "yes"}, {"s2", "no"}}) {  // s2: the version was published again
+            Ota.prefs.sha = r[0];
+            Screens p = new Screens();
+            p.renderReady();
+            check("ready, failed package " + r[0], p.shown, r[1].equals("yes"));
+        }
+        Ota.prefs.sha = null;
         Screens s = new Screens();
         DownloadService.State state = new DownloadService.State();
         state.error = new Ota.Reason();

@@ -198,11 +198,14 @@ if $BUILD_ROM; then
     "$SRC_DIR/scripts/internal/build_boot_image.sh" || exit 1
     LOG_STEP_OUT
 
-    echo -n "$WORK_DIR_HASH" > "$WORK_DIR/.completed"
+    "$SRC_DIR/scripts/internal/check_skipped_patches.sh" "$OUT_DIR/skipped_patches.txt" || exit 1
 
-    if [ -s "$OUT_DIR/skipped_patches.txt" ]; then
-        LOGW "$(wc -l < "$OUT_DIR/skipped_patches.txt") patch(es) were skipped as non-applicable, see ${OUT_DIR//$SRC_DIR\//}/skipped_patches.txt"
-    fi
+    # Nothing after this may touch a CIL file (create_target_files_zip.sh checks the packed images again)
+    LOG_STEP_IN true "Precompiling the SELinux policy"
+    "$SRC_DIR/scripts/internal/precompile_sepolicy.sh" build || exit 1
+    LOG_STEP_OUT
+
+    echo -n "$WORK_DIR_HASH" > "$WORK_DIR/.completed"
 fi
 
 if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then

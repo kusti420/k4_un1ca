@@ -38,7 +38,7 @@ new file mode 100644
 index 00000000..45c67f38
 --- /dev/null
 +++ b/smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali
-@@ -0,0 +1,646 @@
+@@ -0,0 +1,651 @@
 +.class public final Lcom/samsung/android/core/compat/SamsungPropsHooks;
 +.super Ljava/lang/Object;
 +.source "SamsungPropsHooks.java"
@@ -126,7 +126,7 @@ index 00000000..45c67f38
 +.end method
 +
 +.method public static blacklist init(Landroid/content/Context;)V
-+    .locals 5
++    .locals 8
 +
 +    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 +
@@ -145,69 +145,11 @@ index 00000000..45c67f38
 +
 +    sput-object p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sContext:Landroid/content/Context;
 +
++    # the Context of this call, for the flags query further down (p0 is reused before that)
++    move-object v5, p0
++
 +    const/4 v1, 0x1
 +
-+    const/4 v2, 0x0
-+
-+    :try_start_0
-+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
-+
-+    move-result-object p0
-+
-+    invoke-virtual {p0, v0, v2}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
-+
-+    move-result-object p0
-+
-+    iget p0, p0, Landroid/content/pm/ApplicationInfo;->flags:I
-+
-+    and-int/lit16 p0, p0, 0x81
-+
-+    if-nez p0, :cond_1
-+
-+    move p0, v1
-+
-+    goto :goto_0
-+
-+    :cond_1
-+    move p0, v2
-+
-+    :goto_0
-+    sput-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
-+    :try_end_0
-+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-+
-+    goto :goto_1
-+
-+    :catch_0
-+    move-exception p0
-+
-+    new-instance v3, Ljava/lang/StringBuilder;
-+
-+    const-string v4, "sIsUserApp = false; "
-+
-+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+
-+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-+
-+    move-result-object p0
-+
-+    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
-+
-+    move-result-object p0
-+
-+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object p0
-+
-+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object p0
-+
-+    invoke-static {p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
-+
-+    sput-boolean v2, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
-+
-+    :goto_1
 +    const-string p0, "com.samsung.android.aremoji"
 +
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -368,10 +310,6 @@ index 00000000..45c67f38
 +
 +    if-eqz p0, :cond_9
 +
-+    sget-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
-+
-+    if-eqz p0, :cond_9
-+
 +    const-string p0, "com.sec"
 +
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -387,6 +325,73 @@ index 00000000..45c67f38
 +    move-result p0
 +
 +    if-nez p0, :cond_9
++
++    :try_start_0
++    invoke-virtual {v5}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object p0
++
++    const/4 v6, 0x0
++
++    invoke-virtual {p0, v0, v6}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
++
++    move-result-object p0
++
++    iget p0, p0, Landroid/content/pm/ApplicationInfo;->flags:I
++
++    and-int/lit16 p0, p0, 0x81
++
++    if-nez p0, :cond_1
++
++    const/4 p0, 0x1
++
++    goto :goto_0
++
++    :cond_1
++    const/4 p0, 0x0
++
++    :goto_0
++    sput-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    goto :goto_1
++
++    :catch_0
++    move-exception p0
++
++    new-instance v6, Ljava/lang/StringBuilder;
++
++    const-string v7, "sIsUserApp = false; "
++
++    invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {v6, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->dlog(Ljava/lang/String;)V
++
++    const/4 v6, 0x0
++
++    sput-boolean v6, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
++
++    :goto_1
++    sget-boolean p0, Lcom/samsung/android/core/compat/SamsungPropsHooks;->sIsUserApp:Z
++
++    if-eqz p0, :cond_9
 +
 +    invoke-static {v2}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 +

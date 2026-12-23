@@ -50,7 +50,7 @@ STOCK = """(class file (read write))
 fails = 0
 
 
-def run(rom, reviewed="", stock=STOCK):
+def run(rom, reviewed="", stock=STOCK, exact=()):
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
         (t / "fw").mkdir()
@@ -73,7 +73,7 @@ def run(rom, reviewed="", stock=STOCK):
         if compile_(t / "plat.cil", t / "never") == 0:
             return 0, "no violation"
         p = subprocess.run(tool + ["check", str(t / "never.log"), str(t / "list"), str(t / "fw"),
-                                   str(t / "base/never.log"), str(t / "base/never")], capture_output=True, text=True)
+                                   str(t / "base/never.log"), str(t / "base/never"), *exact], capture_output=True, text=True)
         return p.returncode, p.stdout + p.stderr
 
 
@@ -94,6 +94,10 @@ case("a harmless rule of ours passes", False, " 0 new", STOCK + "(allow app kern
 out = case("an app type put into the updater's attribute fails", True, "NEW (allow update_common secret", MEMBER)
 key = next((x[4:].split(" (stock rule")[0] for x in out.split("\n") if x.startswith("NEW ")), "none")
 case("and passes once reviewed", False, "1 reviewed exceptions, 0 new", MEMBER, key + " ; test\n")
+STALE = "(allow app secret (file (write))) ; gone\n"
+case("a reviewed rule that is gone only warns", False, "WARNING: reviewed rule no longer violates", STOCK, STALE)
+case("and fails when the list must be exact", True, "STALE: reviewed rule no longer violates", STOCK, STALE, exact=["exact"])
+case("an exact list that matches passes", False, "1 reviewed exceptions, 0 new", MEMBER, key + " ; test\n", exact=["exact"])
 case("a reviewed entry without a reason fails", True, "needs", MEMBER, key + "\n")
 case("a membership fails too when stock has no violation at all", True, "NEW (allow update_common secret",
      CLEAN.replace("update_common (updater ", "update_common (app updater "), stock=CLEAN)

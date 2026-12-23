@@ -103,6 +103,17 @@ final class Enter {
         return ownerState(c) > 0;
     }
 
+    /** This process belongs to the system user, whoever is in the foreground. No answer counts as no. */
+    static boolean systemUser(Context c) {
+        try {
+            UserManager um = c.getSystemService(UserManager.class);
+            return um != null && um.isSystemUser();
+        } catch (RuntimeException e) {
+            Log.w(TAG, "user check failed", e);
+            return false;
+        }
+    }
+
     /**
      * 1: the owner is in the foreground. 0: another user is, or a switch is pending. -1: the user
      * services did not answer. Entry treats -1 as "not the owner"; a saved wake restore waits.

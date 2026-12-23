@@ -209,6 +209,7 @@ daemon_sum="$(grep -E '^[0-9a-f]{64}  [.]/system_ext/bin/abyssd$' "$HERE/prebuil
 LC_ALL=C grep -aFq 'sys.abyss.leave_why' "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd lacks the leave reason required by abyss.rc"
 LC_ALL=C grep -aFq "Opening library…" "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd startup must describe both cache hits and scans"
 LC_ALL=C grep -aFq 'output lost: paused' "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd must pause, not skip, when the USB DAC is pulled"
+LC_ALL=C grep -aFq 'some of its storage is not available now' "$HERE/prebuilt/system_ext/bin/abyssd" || fail "abyssd must keep the music index while the card is absent"
 
 # ---- abyss-guard (the 10 s power-key escape): the rc service, its SELinux domain, the install line ---------------------
 guard_sum="$(grep -F '  ./system_ext/bin/abyss-guard' "$HERE/prebuilt/SHA256SUMS")" || fail "missing abyss-guard checksum"
@@ -233,6 +234,8 @@ python3 "$HERE/test/entry/gpu_trial.py"
 python3 -B "$HERE/test/entry/wifi_handoff.py" >&2
 python3 -B "$HERE/test/entry/page_results.py" >&2
 python3 -B "$HERE/test/entry/off_page.py" >&2
+python3 -B "$HERE/test/entry/segments.py" >&2
+python3 -B "$HERE/test/entry/rtl.py" >&2
 python3 -B "$HERE/test/entry/captures_export.py" >&2
 bash "$HERE/test/entry/run_welcome.sh" | tail -1
 
@@ -242,6 +245,7 @@ battery_result=$(bash "$HERE/test/entry/run_battery.sh")
 
 python3 -B "$HERE/test/netlog_labels.py" >&2
 python3 -B "$HERE/test/module_refusals.py" >&2
+python3 -B "$HERE/test/module_words.py" >&2
 bash "$HERE/test/module_store.sh"
 python3 -B "$HERE/test/module_reads.py" >&2
 python3 -B "$HERE/test/capture_membership.py" >&2

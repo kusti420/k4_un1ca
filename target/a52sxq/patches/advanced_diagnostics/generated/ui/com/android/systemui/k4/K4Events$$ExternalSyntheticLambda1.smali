@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/concurrent/ThreadFactory;
+.implements Ljava/lang/Runnable;
 
 
 # direct methods
@@ -18,13 +18,11 @@
 
 
 # virtual methods
-.method public final newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
-    .registers 2
+.method public final run()V
+    .registers 1
 
     .line 0
-    invoke-static {p1}, Lcom/android/systemui/k4/K4Events;->lambda$init$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
+    invoke-static {}, Lcom/android/systemui/k4/K4Events;->lambda$drainIo$0()V
 
-    move-result-object p1
-
-    return-object p1
+    return-void
 .end method

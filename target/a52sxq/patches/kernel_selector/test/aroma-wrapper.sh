@@ -94,7 +94,7 @@ setup() {
 }
 # run [updater rc]: the recovery's call: update-binary <api> <fd> <zip>
 run() {
-	FAKE_UPDATER_RC=${1:-0} sh "$k/aroma/update-binary" 3 1 "$r/rom.zip" > "$r/wrapper.stdout" 2> "$r/wrapper.out"
+	FAKE_UPDATER_RC=${1:-0} sh "$k/aroma/update-binary" 3 1 "${RUN_ZIP:-$r/rom.zip}" > "$r/wrapper.stdout" 2> "$r/wrapper.out"
 	RC=$?
 	ARGS=$(cat "$r/updater.args" 2>/dev/null | tr "\n" " ")
 	GOT=$(cat "$r/updater.choice" 2>/dev/null)
@@ -317,6 +317,40 @@ setup 5.4.302-test fresh; echo 'sideload' > "$r/tmp/openrecoveryscript"; rm -f "
 eq "ors sideload: page shown" "$([ -f "$r/aroma.args" ] && echo shown)" "shown"
 eq "ors sideload: page answer used" "$CH" "6.12"
 rm -f "$r/tmp/openrecoveryscript"
+# K4 recovery: no script, the job is in the bootloader message and the package arrives as /sideload/package.zip
+# misc <argument line>...: the message recovery writes back while it works on a job
+misc() {
+	{ printf 'boot-recovery'; head -c 51 /dev/zero; { printf 'recovery\n'; [ $# = 0 ] || printf '%s\n' "$@"; } |
+		dd bs=768 count=1 conv=sync 2>/dev/null; head -c 1216 /dev/zero; } > "$r/dev/block/by-name/misc"
+}
+mkdir -p "$r/sideload"
+OTA=--update_package=/data/ota_package/update.zip
+# k4 <name> <zip> <page: shown or empty>: one install with FAKE_AROMA=pick:2 (6.12) against the Settings choice 5.4
+k4() {
+	mkdir -p "$(dirname "$2")"; cp "$r/rom.zip" "$2"; rm -f "$r/aroma.args"; : > "$r/waits"
+	FAKE_AROMA=pick:2 RUN_ZIP=$2 run 0
+	eq "k4 $1: page" "$([ -f "$r/aroma.args" ] && echo shown)" "$3"
+	eq "k4 $1: updater args" "$ARGS" "3 1 $2 "
+	if [ -z "$3" ]; then
+		eq "k4 $1: Settings choice kept" "$CH" "5.4"
+		eq "k4 $1: no wait" "$(cat "$r/waits")" ""
+	else
+		eq "k4 $1: page answer used" "$CH" "6.12"
+	fi
+}
+new() { setup 5.4.302-test open 'selected=5.4
+'; }
+new; misc "$OTA"; k4 "updater job" "$r/sideload/package.zip" ""
+# the same recovery session: the job ended, recovery cleared the message, the user installs by hand
+misc; k4 "by hand after a job" "$r/sideload/package.zip" shown
+new; misc "$OTA" --retry_count=1; k4 "retried job" "$r/sideload/package.zip" ""
+new; misc "$OTA"; k4 "updater job, path kept" "$r/data/ota_package/update.zip" ""
+new; misc "$OTA"; k4 "another zip" "$r/other.zip" shown
+new; misc --sideload; k4 "adb sideload" "$r/sideload/package.zip" shown
+new; misc --update_pa=/data/ota_package/kernel.zip --update_package=@/cache/recovery/k4-kernel-switch
+k4 "kernel switch message left" "$r/sideload/package.zip" shown
+new; misc --update_package=/data/ota_package/update.zip.part; k4 "similar name" "$r/sideload/package.zip" shown
+new; echo "$OTA" > "$r/cache/recovery/command"; k4 "no readable message, command file only" "$r/sideload/package.zip" shown
 # no real updater in the zip: stops before anything else
 setup 5.4.302-test fresh; zip -qd "$r/rom.zip" "$A/update-binary-k4"; rm -f "$r/updater.args"; FAKE_AROMA=pick:1 run 0
 eq "no updater: rc" "$RC" 1

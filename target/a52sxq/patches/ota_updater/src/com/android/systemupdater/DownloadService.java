@@ -49,6 +49,8 @@ public class DownloadService extends Service {
     private Ota.Transfer active; // main thread only
     private int latestStartId;
     private static final int FAILURE = 4;
+    private static final int RESULT = 5;
+    private static final String RESULT_CHANNEL = "results";
     private Runnable pendingRetry;
     private boolean retried;
     private long lastProgressAt;
@@ -269,7 +271,7 @@ public class DownloadService extends Service {
 
     // Called with Ota.class held, the same lock as installAndReboot and cleanup.
     private boolean recoveryPending() {
-        return Ota.prefs(this).contains("installing") || Ota.ORS.exists();
+        return Ota.recoveryPending(Ota.prefs(this));
     }
 
     private void publish(Ota.Meta m, boolean replace) {
@@ -511,6 +513,38 @@ public class DownloadService extends Service {
         return c.getString(id, args);
     }
 
+    /** Says that the recorded attempt failed, on the screens and in the notification. */
+    static String failureText(Context c, String version) {
+        String text = alert(c, "ota_last_update_failed", version) + "\n"
+                + alert(c, "ota_result_still", Ota.currentVersion());
+        String why = Ota.prefs(c).getString("result_why", null);
+        return why == null ? text : text + "\n" + alert(c, why);
+    }
+
+    /** One notification for the result Ota.cleanup has just recorded. The screens keep showing a failure. */
+    static void announce(Context c) {
+        String result = Ota.prefs(c).getString("result", "");
+        boolean ok = result.startsWith("ok:");
+        try {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            if (ok) ensureChannel(c); // the quiet channel
+            else nm.createNotificationChannel(new NotificationChannel(RESULT_CHANNEL,
+                    alert(c, "ota_result_channel"), NotificationManager.IMPORTANCE_DEFAULT));
+            String text = ok ? alert(c, "ota_result_ok", Ota.currentVersion())
+                    : failureText(c, result.substring(5)) + "\n" + alert(c, "ota_result_again");
+            nm.notify(RESULT, new Notification.Builder(c, ok ? CHANNEL : RESULT_CHANNEL)
+                    .setSmallIcon(updateIcon(c, true))
+                    .setContentTitle(alert(c, ok ? "ota_result_ok_title" : "ota_result_fail_title"))
+                    .setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
+                    .setAutoCancel(true)
+                    .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class),
+                            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT))
+                    .build());
+        } catch (RuntimeException e) {
+            android.util.Log.w("SystemUpdater", "Could not announce the update result", e);
+        }
+    }
+
     static void ensureChannel(Context c) {
         updateChannel(c, true);
     }
@@ -519,6 +553,12 @@ public class DownloadService extends Service {
     static void refreshChannel(Context c) {
         try {
             updateChannel(c, false);
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            NotificationChannel results = nm.getNotificationChannel(RESULT_CHANNEL);
+            if (results != null && !alert(c, "ota_result_channel").contentEquals(results.getName())) {
+                results.setName(alert(c, "ota_result_channel"));
+                nm.createNotificationChannel(results);
+            }
         } catch (RuntimeException e) {
             android.util.Log.w("SystemUpdater", "Could not refresh notification channel title", e);
         }

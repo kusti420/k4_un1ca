@@ -69,14 +69,16 @@ GPU_BINDS_863=lib64/libgsl.so GPU_SQE_863=1 GPU_VK_863=1
                 # A shutdown must have all the independent pieces of evidence.
                 # This also ensures that a property change alone never records a retry.
                 armed = [line for line in text.splitlines() if line.startswith('on shutdown ')]
-                self.assertEqual(len(armed), 1)
-                self.assertCountEqual(armed[0].split(' && '), [
-                    'on shutdown', MODE, 'property:sys.shutdown.requested=1userrequested',
-                    'property:sys.system_server.start_count=1', 'property:sys.boot_completed=1',
-                    'property:persist.sys.gpudrv.trial=testing', 'property:sys.gpudrv.can_retry=1'])
+                requests = ['1userrequested', '0userrequested', '1recovery', '1recovery-update']
+                self.assertEqual(len(armed), len(requests))
                 marker = '    setprop persist.sys.gpudrv.clean_restart ${sys.gpudrv.active}'
-                self.assertIn(armed[0]+'\n'+marker+'\n', text)
-                self.assertEqual(text.count('setprop persist.sys.gpudrv.clean_restart '), 1)
+                for line, request in zip(armed, requests):
+                    self.assertCountEqual(line.split(' && '), [
+                        'on shutdown', MODE, 'property:sys.shutdown.requested='+request,
+                        'property:sys.system_server.start_count=1', 'property:sys.boot_completed=1',
+                        'property:persist.sys.gpudrv.trial=testing', 'property:sys.gpudrv.can_retry=1'])
+                    self.assertIn(line+'\n'+marker+'\n', text)
+                self.assertEqual(text.count('setprop persist.sys.gpudrv.clean_restart '), len(requests))
                 # Replay early-boot actions against the pre-trigger values.
                 for safe, reset, ready in itertools.product(('0', '1', ''), ('0', '1', ''), ('849', '863', '530', 'user', '')):
                     for driver, trial in (('849','pending'), ('849','ok'), ('863','pending'), ('863','ok'), ('m_test','pending'), ('849','testing')):

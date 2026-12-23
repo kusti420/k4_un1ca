@@ -1,4 +1,5 @@
 """Production K4Sims against telephony fakes. No SDK, Binder, phone or identifier."""
+import limits
 import re
 import subprocess
 import sys
@@ -32,7 +33,9 @@ public class ServiceState{
  public interface ServiceStateListener{void onServiceStateChanged(ServiceState s);}
  public interface DataConnectionStateListener{void onDataConnectionStateChanged(int s,int t);}
  public interface ActiveDataSubscriptionIdListener{void onActiveDataSubscriptionIdChanged(int s);}
+ public interface SignalStrengthsListener{void onSignalStrengthsChanged(SignalStrength s);}
 }''',
+'android.telephony.SignalStrength': 'public class SignalStrength{final int l; public SignalStrength(int l){this.l=l;} public int getLevel(){return l;}}',
 'android.telephony.SubscriptionManager': '''public class SubscriptionManager{
  public static int[] subs={3,8};
  public static int getSubscriptionId(int slot){if(subs[slot]==-9)throw new SecurityException("PERSONAL");return subs[slot];}
@@ -120,6 +123,7 @@ public class Trial {
     sims.close(); sims.close();
     assert sub(3).live.isEmpty() && tm.live.isEmpty();
     state(one,limited(3)); active.onActiveDataSubscriptionIdChanged(3); expect();
+    ((TelephonyCallback.SignalStrengthsListener)one).onSignalStrengthsChanged(new SignalStrength(3)); expect();
     for(Object v:latest.values()) assert !v.toString().contains("PERSONAL");
     System.out.println("K4Sims per-slot service, reject cause, data, stale callbacks and teardown verified");
  }
@@ -144,19 +148,19 @@ def trial(source, work):
         f.write_text(f'package {key.rsplit(".", 1)[0]};\n{body}')
     (work/'K4Sims.java').write_text(source)
     (work/'Trial.java').write_text(TEST)
-    subprocess.run(['javac', '--release', '11', '-d', work, *work.rglob('*.java')], check=True)
-    return subprocess.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.Trial'], capture_output=True, text=True)
+    limits.run(['javac', '--release', '11', '-d', work, *work.rglob('*.java')], check=True)
+    return limits.run(['java', '-ea', '-cp', work, 'com.android.systemui.k4.Trial'], capture_output=True, text=True)
 
 
 def allowlists():
     """The recorder and the exporter must both accept each value and nothing longer."""
     events = (UI/'K4Events.java').read_text()
     report = (HERE.parent/'src/settings/K4Report.java').read_text()
-    pairs = [(re.search(r'Pattern KEY = Pattern.compile\("([^"]+)"', events)[1],
-              re.search(r'Pattern VALUE = Pattern.compile\("([^"]+)"', events)[1])]
-    joined = [''.join(re.findall(r'"([^"]*)"', re.search(name+r' = Pattern.compile\((.*?)\);', report, re.S)[1]))
-              for name in ('EVENT_KEY', 'EVENT_VALUE')]
-    pairs.append(tuple(joined))
+    words = (HERE.parent/'src/shared/com/android/systemui/k4/K4Words.java').read_text()
+    assert 'Pattern.compile(K4Words.KEY)' in events and 'Pattern.compile(K4Words.VALUE)' in events
+    assert 'K4Words.KEY' in report and 'Pattern.compile(K4Words.VALUE)' in report
+    pairs = [tuple(''.join(re.findall(r'"([^"]*)"', re.search(r'String '+name+r' = (.*?);', words, re.S)[1]))
+                   for name in ('KEY', 'VALUE'))]
     good = [(k+s, v) for s in '01' for k, vs in {
         'radio': 'on off unavailable absent unknown', 'svc': 'in emergency out off absent unknown',
         'ps': 'in out absent unknown', 'rej': 'none cause_17 cause_999 absent unknown',

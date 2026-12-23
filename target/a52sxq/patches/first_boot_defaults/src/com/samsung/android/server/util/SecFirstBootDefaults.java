@@ -131,6 +131,8 @@ public final class SecFirstBootDefaults {
             if (context == null) return;
             // Every boot, not once per device: keeps the KernelSU manager in a code path the kernel recognises.
             SecManagerRepair.start(context);
+            // Every boot: the owner's phone-wide choices also reach users made later.
+            SecUserSettings.start(context);
             int level = SystemProperties.getInt(MARKER, 0);
             boolean pending = RETRY.isFile();
             if (level < 1 || pending) {
@@ -195,7 +197,7 @@ public final class SecFirstBootDefaults {
 
     // ---- v2: renamed settings
 
-    private static int[] userIds() {
+    static int[] userIds() {
         List<Integer> ids = new ArrayList<>();
         String[] names = new File("/data/system/users").list();
         if (names == null) throw new IllegalStateException("User list unavailable");
@@ -223,13 +225,13 @@ public final class SecFirstBootDefaults {
         return b;
     }
 
-    private static String get(ContentResolver cr, String table, String name, int userId) {
+    static String get(ContentResolver cr, String table, String name, int userId) {
         Bundle r = cr.call(Settings.AUTHORITY, "GET_" + table, name, user(userId));
         if (r == null || !r.containsKey("value")) throw new IllegalStateException("Missing setting reply");
         return (String) r.get("value");
     }
 
-    private static void put(ContentResolver cr, String table, String name, String value, int userId) {
+    static void put(ContentResolver cr, String table, String name, String value, int userId) {
         Bundle b = user(userId);
         b.putString("value", value);
         cr.call(Settings.AUTHORITY, "PUT_" + table, name, b);
