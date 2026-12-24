@@ -33,6 +33,8 @@ public final class K4DeepSleepGuard {
     /** Per user, the record for the server's list (see freeServer). Its own: phones that hold PENDING "" need it. */
     private static final String SERVER = "k4_deepsleep_server_apps";
     private static final String UNRESTRICTED = "k4_unrestricted_before_sleep:";
+    /** Never stored, only its Uri is used: Device Care (RestrictListFilter.Loads) waits for a load with new rows. */
+    private static final String LOADED = "k4_mars_loaded";
     /** FAS disable reason "added_from_user_manual" and the deep sleep level. */
     private static final int USER_MANUAL = 2;
     private static final int DEEP = 4;
@@ -115,7 +117,25 @@ public final class K4DeepSleepGuard {
      * Remove. A part whose policy has not been read yet records nothing. MARsLock is only taken to read the rows, never
      * around Settings or the release.
      */
-    public static synchronized void freeOnce() {
+    public static void freeOnce() {
+        announceLoad();
+        freeProtected();
+    }
+
+    private static void announceLoad() {
+        long caller = Binder.clearCallingIdentity();
+        try {
+            // Device Care may run for another user than system_server
+            MARsPolicyManager.MARsPolicyManagerHolder.INSTANCE.mContext.getContentResolver()
+                    .notifyChange(Settings.Global.getUriFor(LOADED), null, false, -1 /* UserHandle.USER_ALL */);
+        } catch (RuntimeException | LinkageError e) {
+            Slog.w(TAG, "announceLoad", e);
+        } finally {
+            Binder.restoreCallingIdentity(caller);
+        }
+    }
+
+    private static synchronized void freeProtected() {
         try {
             ArrayList rules = MARsVersionManager.MARsVersionManagerHolder.INSTANCE.mRestrictionList;
             boolean local = rules != null && !rules.isEmpty();

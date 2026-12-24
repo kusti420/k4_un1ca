@@ -1,0 +1,4 @@
+id=a52sxq_ssrm_monitor_screen_off
+name=No load sampling while the screen is off
+author=K4_UN1CA
+description=Samsung's 200 ms load monitor no longer starts again after the screen went off.

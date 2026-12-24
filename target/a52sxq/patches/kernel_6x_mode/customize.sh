@@ -254,12 +254,20 @@ for f in init.samsung.rc; do
         done
     done
 done
-sed 's|"/sys/class/devfreq/soc:qcom,cpu4-cpu-ddr-latfloor/\(m[ia][nx]_freq\)",$|"/sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/\1",|' \
+# HYPER's TOPAPP_SHARE default is the value a52sxq_kernel_6x.rc writes to the top-app group (reason there), or HYPER
+# would put 1024 back whenever it applies its default.
+TOPSHARE="$(sed -n 's|^    write /dev/cpuctl/top-app/cpu\.shares \([0-9][0-9]*\)$|\1|p' "$SRC/a52sxq_kernel_6x.rc")"
+[[ "$TOPSHARE" =~ ^[0-9]+$ ]] || ABORT "kernel_6x_mode: a52sxq_kernel_6x.rc does not write the top-app cpu.shares once"
+[ "$(sed -n '/^      "Name": "TOPAPP_SHARE",$/,/^    }/p' "$HYPV" | grep -c -x -E '      "(BoostPath" : "/dev/cpuctl/top-app/cpu\.shares|DefaultValue": "1024)",')" = 2 ] || \
+    ABORT "kernel_6x_mode: config_vendor.json's TOPAPP_SHARE is no longer top-app/cpu.shares with default 1024"
+sed -e "/^      \"Name\": \"TOPAPP_SHARE\",\$/,/^    }/s/\"DefaultValue\": \"1024\"/\"DefaultValue\": \"$TOPSHARE\"/" \
+    -e 's|"/sys/class/devfreq/soc:qcom,cpu4-cpu-ddr-latfloor/\(m[ia][nx]_freq\)",$|"/sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/\1",|' \
     "$HYPV" > "$K6X/hyper/config_vendor.json" || ABORT "kernel_6x_mode: writing the 6.x HYPER vendor file failed"
-[ "$(diff "$HYPV" "$K6X/hyper/config_vendor.json" | grep -c '^[<>]')" = 4 ] && \
+[ "$(diff "$HYPV" "$K6X/hyper/config_vendor.json" | grep -c '^[<>]')" = 6 ] && \
+    [ "$(diff "$HYPV" "$K6X/hyper/config_vendor.json" | grep -c -x -F ">       \"DefaultValue\": \"$TOPSHARE\",")" = 1 ] && \
     [ "$(grep -c -F '"/sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/m' "$K6X/hyper/config_vendor.json")" = 2 ] && \
     python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$K6X/hyper/config_vendor.json" || \
-    ABORT "kernel_6x_mode: the 6.x HYPER vendor file is not the stock one with the two DDR paths moved"
+    ABORT "kernel_6x_mode: the 6.x HYPER vendor file is not the stock one with the two DDR paths moved and the top-app share set"
 SET_METADATA "vendor" "etc/k6x/hyper/config_vendor.json" 0 0 644 "u:object_r:vendor_configs_file:s0"
 # the switch: one action sets sys.a52sxq.k6x_perf from the persistent property with a default, the bind action keys on it
 [ "$(grep -c -E '^    setprop sys\.a52sxq\.k6x_perf \$\{persist\.sys\.a52sxq\.k6x_perf:-(on|off)\}$' "$SRC/a52sxq_kernel_6x.rc")" = 1 ] && \
@@ -283,7 +291,7 @@ for f in perf/targetresourceconfigs.xml perf/commonsysnodesconfigs.xml hyper/con
         ABORT "kernel_6x_mode: a52sxq_kernel_6x.rc does not bind /vendor/etc/k6x/$f"
 done
 LOG "- 6.x HYPER HAL nodes: /vendor/etc/k6x/hyper/config_{chipset,vendor}.json (governor directory walt, DDR floor on bus_dcvs in kHz); the 6.x performance block is $(grep -o -E 'k6x_perf:-(on|off)' "$SRC/a52sxq_kernel_6x.rc" | cut -d- -f2) by default"
-unset PERF K6X HYP HYPV PERF_RC HYP_RC n
+unset PERF K6X HYP HYPV PERF_RC HYP_RC TOPSHARE n
 
 # 5. Removable storage on 6.x. The 5.4 kernel mounts exFAT (and FAT on SD cards) through Samsung's sdfat driver, which
 # the vendor policy labels vfat (genfscon sdfat / vfat); it registers no "exfat" filesystem. The 6.x kernels have the

@@ -150,6 +150,7 @@ COPY_TARGET_KERNEL()
 
 mkdir -p "$WORK_DIR"
 mkdir -p "$WORK_DIR/configs"
+rm -f "$WORK_DIR/configs/prebuilt_origins" # records of the previous build's ADD_TO_WORK_DIR calls
 COPY_SOURCE_FIRMWARE
 COPY_TARGET_FIRMWARE
 COPY_TARGET_KERNEL

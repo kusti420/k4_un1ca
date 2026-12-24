@@ -262,6 +262,8 @@
         <item>V@0530.0 (фабричен, 2021)</item>
         <item>V@0530.55.1 (фабричен, 2025)</item>
         <item>V@0849.0 (сеп. 2025, по подразб.)</item>
-        <item>V@0863.1 (дек. 2025)</item>
+        <item>V@0863.1 (дек. 2025) · Експериментални</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Преки пътища на заключения екран по-близо до ъглите</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Премества двата бутона в долната част на заключения екран, например Телефон и Камера, по-близо до ъглите. Изключете за позицията на Samsung</string>
 </resources>

@@ -1,0 +1,4 @@
+id=a52sxq_launcher_early_wakeup_end
+name=Galaxy A52s 5G: One UI Home ends the early wakeup it asked SurfaceFlinger for
+author=kusti420
+description=Every recents gesture with the overlay blur calls setEarlyWakeupStart with a new token. When the animation ends, LeashUpdater puts setEarlyWakeupEnd on the transaction but never applies it, so SurfaceFlinger keeps the token, its binder and the early wakeup state until the launcher process dies (tester phone after 47 h: 277 open requests, all from LeashUpdater; another after 16 min: 12). The transaction is now applied. It is empty except for the end request, so nothing else on screen changes.

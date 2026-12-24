@@ -80,18 +80,9 @@ if [ ! -f "$SEED2" ]; then
     "$KSUD" susfs config uname remove 2>>"$LOG" || ok=0               # persisted uname spoof -> real on next apply
     "$KSUD" susfs config cmdline_or_bootconfig remove 2>>"$LOG" || ok=0
     "$KSUD" susfs config sus_path remove /data/adb 2>>"$LOG" || ok=0   # the sus_path this build dropped
-    # Un-spoof uname for the CURRENT boot (ksud already applied the persisted spoof at post-fs-data). The real
-    # values for this kernel are fixed (kernel_bone_machine). Best-effort; next reboot applies the cleaned config.
-    # Only on the ROM's own 5.4 kernel: on a 6.x kernel (ro.boot.a52sxq.k612vb=1, target/a52sxq/patches/
-    # kernel_6x_mode) these strings would BE a spoof; the config removes above are enough there. That matters since
-    # the kernel selector has a 6.12 build WITH SUSFS (6.12-susfs, ro.boot.a52sxq.susfs=1): this script gets this far
-    # on it. Either 6.x sign is enough to skip (a marker property, or a release that is not a 5.4 one).
-    case "$(uname -r 2>/dev/null)" in 5.4.*) REL54=1 ;; *) REL54=0 ;; esac
-    if [ -n "$(getprop ro.boot.a52sxq.k612vb)$(getprop ro.boot.a52sxq.susfs)" ] || [ "$REL54" != 1 ]; then
-        log "v2: not the ROM's 5.4 kernel ($(uname -r 2>/dev/null)): uname left as it is"
-    else
-        "$KSUD" susfs set_uname "5.4.302-bone-machine-qgki" "#1 SMP PREEMPT Sun Oct 4 12:00:42 UTC 2026" 2>>"$LOG" || true
-    fi
+    # The running kernel's name is never written here: this script cannot know it (the kernel selector offers several),
+    # and any other value would be the spoof the note above rules out. A phone that comes from 9.3.124 shows its real
+    # name from the next restart on, when ksud applies the cleaned config.
     rm -f /data/adb/.susfs_cmdline 2>/dev/null                        # leftover fake cmdline file
     [ "$ok" = 1 ] && { : > "$SEED2" 2>/dev/null; log "v2: cleared stale uname/cmdline/sus_path susfs config"; } \
                    || log "v2 cleanup incomplete, will retry next boot"

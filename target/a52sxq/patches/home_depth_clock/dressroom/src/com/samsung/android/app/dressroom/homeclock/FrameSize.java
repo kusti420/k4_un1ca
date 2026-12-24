@@ -95,6 +95,13 @@ public final class FrameSize {
         }
     }
 
+    /** {@link EditXf#releasePictures}. The view-keyed bitmaps too: a WeakHashMap drops a dead view's value only when next used. */
+    static void releasePictures() {
+        sFront = null;
+        sFrontKey = null;
+        sPlateBmp.clear();
+    }
+
     /** No longer used: the frame is never rebuilt by FrameSize. */
     static boolean relayoutDone() {
         return false;

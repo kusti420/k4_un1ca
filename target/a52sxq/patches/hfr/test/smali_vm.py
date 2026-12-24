@@ -186,6 +186,8 @@ class VM:
                 reg[a[0]] = (x + y if k == "add" else x - y if k == "sub" else x * y if k == "mul" else
                              (int(x / y) if not ("float" in op or "double" in op) else x / y if y else  # Java: x/0.0f
                              x * float("inf") if x else float("nan")) if k == "div" else x % y)
+            elif op == "new-array":
+                reg[a[0]] = [0] * reg[a[1]]
             elif op == "array-length":
                 reg[a[0]] = len(reg[a[1]])
             elif op.startswith("aget"):

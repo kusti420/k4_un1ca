@@ -24,16 +24,17 @@ stubs = {
     'android.util.Log': 'public class Log {public static int d(String t,String s){return 0;} public static int w(String t,String s,Throwable e){return 0;}}',
     'android.window.TaskSnapshot': '''public class TaskSnapshot {
         public long getId(){return TaskSnapshotManager.version;} public long getCaptureTime(){return 100L;}
+        public static int open; public TaskSnapshot(){open++;} public void closeBuffer(){open--;}
     }''',
     'android.window.TaskSnapshotManager': '''public class TaskSnapshotManager {
-        public static int width=1080,height=2400; public static long version=1;
+        public static int width=1080,height=2400; public static long version=1; public static Runnable duringFetch;
         public static TaskSnapshotManager getInstance(){return new TaskSnapshotManager();}
-        public TaskSnapshot getTaskSnapshot(int id,int resolution){return version==0 ? null : new TaskSnapshot();}
+        public TaskSnapshot getTaskSnapshot(int id,int resolution){if (duringFetch != null) duringFetch.run(); return version==0 ? null : new TaskSnapshot();}
     }''',
     'com.android.systemui.shared.recents.model.ThumbnailData': '''public class ThumbnailData {
         public android.graphics.Bitmap thumbnail; public static int wraps;
         public static ThumbnailData fromSnapshot(android.window.TaskSnapshot s){
-            wraps++; ThumbnailData out=new ThumbnailData();
+            wraps++; s.closeBuffer(); ThumbnailData out=new ThumbnailData();
             out.thumbnail=new android.graphics.Bitmap(android.window.TaskSnapshotManager.width,android.window.TaskSnapshotManager.height);
             return out;
         }
@@ -48,6 +49,7 @@ stubs = {
             check(first.getWidth()==637 && first.getHeight()==Integer.parseInt(args[0]));
             check(SlimThumbs.cached(5)==first && SlimThumbs.load(5,"five",SlimThumbs.request(5,637))==first);
             check(com.android.systemui.shared.recents.model.ThumbnailData.wraps==1);
+            if (android.window.TaskSnapshot.open != 0) throw new AssertionError("unchanged preview left a snapshot buffer open");
             android.window.TaskSnapshotManager.version++;
             android.graphics.Bitmap update=SlimThumbs.load(5,"five",SlimThumbs.request(5,637));
             check(update!=first && SlimThumbs.cached(5)==update);
@@ -67,6 +69,12 @@ stubs = {
             SlimThumbs.retain(new int[0]);
             check(SlimThumbs.cached(30)==null && queued.bitmap==null);
             check(SlimThumbs.load(30,"locked",queued)==null);
+            // the list lets go of the card while its snapshot is being fetched
+            SlimThumbs.Entry replaced = SlimThumbs.request(31,637);
+            android.window.TaskSnapshotManager.duringFetch = () -> SlimThumbs.retain(new int[0]);
+            check(SlimThumbs.load(31,"replaced",replaced)==null);
+            android.window.TaskSnapshotManager.duringFetch = null;
+            if (android.window.TaskSnapshot.open != 0) throw new AssertionError("replaced request left a snapshot buffer open");
             System.out.println("hit reused identical bitmap without a new wrap; changed snapshot replaced; retain/remove/LRU evicted; original small and failure fallback dimensions preserved");
         }
     }'''

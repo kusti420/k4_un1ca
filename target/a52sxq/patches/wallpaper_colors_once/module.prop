@@ -1,0 +1,4 @@
+id=a52sxq_wallpaper_colors_once
+name=Galaxy A52s 5G: the colours of an unchanged wallpaper are worked out once
+author=kusti420
+description=The lock screen plugin asks system_server for new wallpaper colours (semRequestWallpaperColorsAnalysis) several times after boot and again at some wakes and fingerprint unlocks. Every request decoded the full-screen picture (1080x2400) and analysed it again, 0.07 to 0.75 s in saved logs, for the result it already had: 153 of 236 logged analyses had the same visible inputs as an earlier one. calcSemWallpaperColors now keeps the last eight results in memory, keyed by the content of the picture and everything else the analysis reads (user, which, rotation, the custom colour areas, display size and density, resource configuration). Any difference runs the stock analysis. Requests are still answered and saved as before.

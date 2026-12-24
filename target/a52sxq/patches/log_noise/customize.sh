@@ -6,6 +6,14 @@ SET_PROP "system" "log.tag.QtiSurfaceFlingerExtension" "E"
 SET_PROP "system" "log.tag.BSOHChargingDataCollector" "W"
 SET_PROP "system" "log.tag.vendor.qti.bluetooth@1.0-ibs_handler" "W"
 SET_PROP "system" "log.tag.vendor.qti.bluetooth@1.0-wake_lock" "W"
+# Samsung's argosd (vendor, stock A52s) polls UFS and network throughput once a second while awake to set its boosts and
+# prints every sample at D ("argos_monitor: UFS - Mbps:..."), 3000 lines an hour. The boosts do not read the log.
+SET_PROP "system" "log.tag.ARGOS" "I"
+# Satellite code of the S26U telephony stack (Log.v/Log.d, unconditional) on a phone without satellite hardware: it asks
+# for a config that is never delivered on every service state update and says so (~280 lines/min screen on and idle,
+# ~460 in use; 4% of a day's log lines). Warnings and errors still get through.
+SET_PROP "system" "log.tag.SatelliteController" "I"
+SET_PROP "system" "log.tag.TelephonyConfigUpdateInstallReceiver" "I"
 
 # LN_APPEND <cil> <line>
 LN_APPEND()
@@ -29,6 +37,6 @@ LN_APPEND "$PLAT" "(dontauditx domain sdcard_type (ioctl file (0xf514 0xf522 0xf
 LN_APPEND "$SEXT" "(dontaudit mediaserver vendor_sys_gpp_prop (file (read getattr map open)))"
 LN_APPEND "$VEND" "(dontaudit appdomain vendor_display_prop (file (read getattr map open)))"
 LN_APPEND "$VEND" "(dontaudit mediaserver_30_0 vendor_display_prop (file (read getattr map open)))"
-LOG "- Less log/audit noise (SurfaceFlinger corner radius warnings, BSOH charging sampler, BT HAL IBS traces, Samsung F2FS ioctls, unset vendor display props)"
+LOG "- Less log/audit noise (SurfaceFlinger corner radius warnings, BSOH charging sampler, BT HAL IBS traces, argosd throughput samples, Samsung F2FS ioctls, unset vendor display props)"
 unset PLAT SEXT VEND
 unset -f LN_APPEND

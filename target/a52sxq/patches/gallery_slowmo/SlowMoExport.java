@@ -458,11 +458,11 @@ public final class SlowMoExport implements Runnable, InvocationHandler {
     }
 
     private void renderOffline() {
-        android.os.IBinder ses = null; android.os.SharedMemory shm = null;
+        android.os.IBinder ses = null; android.os.SharedMemory shm = null; ByteBuffer map = null;
         try {
             final int fsz = mWidth * mHeight * 3 / 2;
             shm = android.os.SharedMemory.create("slowmo_render", fsz * SLOTS);
-            final ByteBuffer mem = shm.mapReadWrite();
+            final ByteBuffer mem = shm.mapReadWrite(); map = mem;
             ses = openSession(shm);
             long t0 = SystemClock.elapsedRealtime();
             // pass 1: pair scores, repeated frames
@@ -545,6 +545,9 @@ public final class SlowMoExport implements Runnable, InvocationHandler {
             if (!mStop && mError == null) mError = "offline render: " + t;
         } finally {
             if (ses != null) try { call(ses, 3, req()).recycle(); } catch (Throwable t) { }
+            // close() ends the descriptor only, the 12 frames stay mapped until unmap. Nothing reads them any more: mem goes to
+            // decodeSection, toNv12 and encodeFrame alone, all on this thread and returned by now; the codec has its own copies.
+            if (map != null) try { android.os.SharedMemory.unmap(map); } catch (Throwable t) { Log.w(TAG, "save: unmap failed", t); }
             if (shm != null) shm.close();
         }
     }

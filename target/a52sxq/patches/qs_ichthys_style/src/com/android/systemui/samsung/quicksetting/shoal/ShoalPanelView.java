@@ -725,6 +725,11 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
         sharedTiles.clear();
         if (!started) return;
         started = false;
+        try {
+            mediaDock.release();    // media dock: drop the session listener and controller callbacks; first, nothing else ends them
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock release", t);
+        }
         cancelTileRetry();
         if (watchingTileUser) {
             watchingTileUser = false;
@@ -775,11 +780,6 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
             brightness.release();
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "brightness release", t);
-        }
-        try {
-            mediaDock.setListening(false);  // media dock: drop the session listener and controller callbacks
-        } catch (Throwable t) {
-            Log.w(ShoalQs.TAG, "media dock release", t);
         }
         // == NOTES ==
         try {
@@ -1414,7 +1414,6 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
             if (notesPage != null) {
                 if (on) watchNotesPref(true);
                 notesPage.setListening(on && notesOn());
-                if (!on) watchNotesPref(false);
             }
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "notes setListening", t);
@@ -1757,12 +1756,16 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
 
     private void watchNotesPref(boolean on) {
         try {
-            if (on && notesPrefWatch == null) {
-                notesPrefWatch = new ShoalUser.Watch(getContext(), main, () -> guarded(this::readNotesPref),
-                        ShoalUser.NONE, new String[]{ShoalNotesPage.PREF_PAGE});
-                notesPrefWatch.bind();
+            if (on) {
+                if (notesPrefWatch == null) {
+                    // kept until release(); a change while closed is read by the next open
+                    notesPrefWatch = new ShoalUser.Watch(getContext(), main, () -> guarded(() -> {
+                        if (listening) readNotesPref();
+                    }), ShoalUser.NONE, new String[]{ShoalNotesPage.PREF_PAGE});
+                }
+                notesPrefWatch.bind();      // registers again only for another foreground user
                 readNotesPref();
-            } else if (!on && notesPrefWatch != null) {
+            } else if (notesPrefWatch != null) {
                 notesPrefWatch.close();
                 notesPrefWatch = null;
             }

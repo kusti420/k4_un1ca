@@ -26,6 +26,14 @@ for _P in "dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5" "dalvik.vm.dex2oat-threads=6" 
 done
 unset _P
 
+# Stock A52s names its cores "kryo300" for ART. The donor's ART (One UI 9) still accepts the name but gives it no
+# CPU feature at all, so dex2oat (boot image at build time, apps and JIT on the phone) emits no CRC32, FP16 or dot
+# product instructions, which the stock ART did use for CRC32. "cortex-a76" is crc, lse, fp16, dotprod, all of which
+# the A78 and A55 of the SM7325 have. build_boot_image.sh reads this prop later. Any other value stays.
+if [ "$(GET_PROP "vendor" "dalvik.vm.isa.arm64.variant")" = "kryo300" ]; then
+    SET_PROP "vendor" "dalvik.vm.isa.arm64.variant" "cortex-a76"
+fi
+
 # The source enables ART's userfaultfd GC; the 5.4 kernel has no userfaultfd support, odrefresh logs
 # "Userfaultfd GC check failed ... kernel_supports_uffd: false" on every run and falls back to the CC collector.
 # Match the target (A52s stock has it off) so the runtime and odrefresh agree from the start.
@@ -66,6 +74,27 @@ EVAL "cp -f \"$UFFD_SRC/a52sxq_uffd_gc.rc\" \"$UFFD_SYS/etc/init/a52sxq_uffd_gc.
 SET_METADATA "system" "system/etc/init/a52sxq_uffd_gc.rc" 0 0 644 "u:object_r:system_file:s0"
 LOG "- userfaultfd GC: on with a 6.12 kernel, off otherwise (written before odsign on every boot)"
 unset UFFD_SYS UFFD_SRC
+
+# I/O scheduler: init.rc asks for Samsung's "ssg" on every block device. The 6.12 kernel has no ssg, so each write calls
+# modprobe for a module that does not exist and then fails: 110-145 ms of init's time per boot. With a 6.12 kernel write
+# "mq-deadline", the scheduler those queues already have (a no-op); any other kernel keeps the stock "ssg".
+IOS_SYS="$WORK_DIR/system/system"
+IOS_SRC="${MODPATH:-$SRC_DIR/target/a52sxq/patches/perf_tuning}"
+python3 - "$IOS_SYS/etc/init/hw/init.rc" << 'PYEOF' || ABORT "perf_tuning: cannot set the I/O scheduler name in init.rc"
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+value = "${ro.a52s.iosched:-ssg}"
+s, n = re.subn(r"(?m)^([ \t]*write /sys/(?:class/)?block/\w+/queue/scheduler )(?:ssg|%s)$" % re.escape(value), lambda m: m[1] + value, s)
+total = len(re.findall(r"(?m)^\s*write \S+/queue/scheduler\b", s))
+if n == 0 or n != total:
+    sys.exit("init.rc scheduler writes are not the expected 'write .../queue/scheduler ssg' lines (%d of %d)" % (n, total))
+open(p, "w").write(s)
+PYEOF
+EVAL "cp -f \"$IOS_SRC/a52sxq_iosched.rc\" \"$IOS_SYS/etc/init/a52sxq_iosched.rc\"" || ABORT "perf_tuning: iosched rc copy failed"
+SET_METADATA "system" "system/etc/init/a52sxq_iosched.rc" 0 0 644 "u:object_r:system_file:s0"
+LOG "- I/O scheduler: mq-deadline with a 6.12 kernel, stock ssg otherwise"
+unset IOS_SYS IOS_SRC
 
 # A kernel switch alone recompiles nothing until background dexopt, and ART rejects the other collector's code and any code
 # older than a Play update of ART or another boot classpath APEX: after a boot where one of them changed, a52sxq_gc_dexopt
@@ -117,8 +146,8 @@ SET_PROP "product" "persist.settings.large_screen_opt.enabled" "false"
 # GHz, ~2.0 GHz, for the hint and its app-start variant (APP_START_LOW_HEAT, ID 901). GPU and DDR caps are left alone.
 HYPER_CFG="$WORK_DIR/vendor/etc/hyper/config_vendor.json"
 [ -f "$HYPER_CFG" ] || ABORT "perf_tuning: /vendor/etc/hyper/config_vendor.json not found"
-# kernel_6x_mode (applied before this patch) keeps a 6.x variant of the file with two DDR node paths moved; it gets
-# the same edit, and must then differ from the stock file in exactly those two lines.
+# kernel_6x_mode (applied before this patch) keeps a 6.x variant of the file with two DDR node paths moved and the
+# top-app CPU share set; it gets the same edit, and must then differ from the stock file in exactly those three lines.
 HYPER_K6X="$WORK_DIR/vendor/etc/k6x/hyper/config_vendor.json"
 [ -f "$HYPER_K6X" ] || ABORT "perf_tuning: /vendor/etc/k6x/hyper/config_vendor.json not found (kernel_6x_mode must run first)"
 for HYPER_F in "$HYPER_CFG" "$HYPER_K6X"; do
@@ -138,7 +167,8 @@ if n != 2:
 open(p, "w").write(s)
 PYEOF
 done
-[ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep -c '^[<>]')" = 4 ] && [ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep '^>' | grep -c -F 'bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/')" = 2 ] || \
-    ABORT "perf_tuning: the 6.x HYPER vendor file no longer differs from the stock one in exactly the two DDR paths"
+[ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep -c '^[<>]')" = 6 ] && \
+    [ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep -c -x -E '>       "DefaultValue": "[0-9]+",')" = 1 ] && [ "$(diff "$HYPER_CFG" "$HYPER_K6X" | grep '^>' | grep -c -F 'bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/')" = 2 ] || \
+    ABORT "perf_tuning: the 6.x HYPER vendor file no longer differs from the stock one in exactly the two DDR paths and the top-app share"
 LOG "- Light performance profile: CPU cap 2208000 -> 2035200 kHz (~2.0 GHz)"
 unset HYPER_CFG HYPER_K6X HYPER_F

@@ -1,23 +1,15 @@
 # patches/launch_tuning: see module.prop
-on post-fs-data
-    # zram is only set up at sys.boot_completed (RAM Plus, swapon_all fstab.ramplus); lz4 decompresses much faster
-    # than the default lzo-rle, which is what an app resumed from swap waits on
-    # zram is a module on the 6.x kernel and can appear after this trigger (then the write was lost and the kernel's
-    # default lzo-rle stayed, as a tester saw): wait for the node, and write once more at boot, still before swapon
-    wait /sys/block/zram0/comp_algorithm 5
+# zram compressor: this action is the only writer. RAM Plus sizes zram and switches it on in the vendor's
+# init.ramplus.rc (sys.boot_completed: swapon_all fstab.ramplus). init queues the actions of one trigger in the order it
+# parsed them, /system/etc/init before /vendor/etc/init, so this runs right before it, when the node must exist anyway
+# (a built-in driver on 5.4, a module on 6.x) and with the persistent properties loaded.
+# lz4 decompresses much faster than the kernel's default lzo-rle, which is what an app resumed from swap waits on. Then
+# the owner's choice (K4_UN1CA Settings > System settings > "Stronger RAM compression (zstd)"): the kernel refuses a
+# compressor it does not have (EINVAL) and lz4 stays. No "property:persist.sys.zram_algorithm" trigger: flipping the
+# switch on a running system must not touch the node.
+on property:sys.boot_completed=1
     write /sys/block/zram0/comp_algorithm lz4
-
-on boot
-    write /sys/block/zram0/comp_algorithm lz4
-
-# Optional zstd (K4_UN1CA Settings > System settings > "Stronger RAM compression (zstd)", persist.sys.zram_algorithm=zstd):
-# better ratio, more CPU per page. Runs right after the lz4 write above (same trigger, same file, parsed later), with
-# the persistent properties loaded (init.rc's post-fs-data waits for load_persist_props) and before zram is sized and
-# switched on (sys.boot_completed: swapon_all fstab.ramplus and the vendor post_boot script). A kernel without zstd
-# rejects the write (EINVAL) and lz4 stays. Deliberately not a bare "on property:" trigger: flipping the switch on a
-# running system must not touch the node (the kernel would refuse anyway, the device is initialised: EBUSY).
-on boot && property:persist.sys.zram_algorithm=zstd
-    write /sys/block/zram0/comp_algorithm zstd
+    write /sys/block/zram0/comp_algorithm ${persist.sys.zram_algorithm:-lz4}
 
 # 6.x kernel (ro.boot.a52sxq.k612vb=1, target/a52sxq/patches/kernel_6x_mode): the same tuning on the nodes WALT and its
 # input boost have there (/proc/sys/walt, /proc/sys/walt/input_boost; the 5.4 paths written below do not exist, those

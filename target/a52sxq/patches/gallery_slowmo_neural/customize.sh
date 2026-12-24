@@ -34,7 +34,7 @@ MFRC_PIN "$QAIRT/libSnpeHtpV68Skel.so" "d43309a79b5a5c0f6a05b1ab044bef8c22adb508
 MFRC_PIN "$QAIRT/NOTICE.txt" "c8a22fa8b9ed3e9266c4a3366965474cef5cb147ee2a1f33e488bbb24a071c09"
 MFRC_PIN "$MODEL" "cef4cf3b9677ef4c6317015f9c50a7b33b583eb3240a26d06ed82afba71914cb"
 [ ! -f "$FILM_MODEL" ] || MFRC_PIN "$FILM_MODEL" "c51bc44c7ed6d63a15e2b1a491fe70411c7cf94106419509a9db5d67daa87757"
-MFRC_PIN "$SRC/prebuilt/mppfrcserver" "03d5981095640983a32bde315cb398bcbb2e0bdc1430bb85f086795c67401199"
+MFRC_PIN "$SRC/prebuilt/mppfrcserver" "d653bda58a56a0613cd7098d6b80be35f2604b55d6fb1e903d9efac86f855b5b"
 [ -f "$WORK_DIR/vendor/bin/hw/mppserver" ] || ABORT "gallery_slowmo_neural: the vendor has no stock MPP store (mppserver)"
 grep -q -F "ISehMppStore/default" "$WORK_DIR/vendor/etc/vintf/manifest/mppserver.xml" 2> /dev/null || \
     ABORT "gallery_slowmo_neural: the stock VINTF manifest does not declare ISehMppStore/default"

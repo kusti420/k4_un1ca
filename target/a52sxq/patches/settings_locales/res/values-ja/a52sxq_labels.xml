@@ -186,7 +186,7 @@
         <item>V@0530.0 (純正, 2021)</item>
         <item>V@0530.55.1 (純正, 2025)</item>
         <item>V@0849.0 (2025年9月、デフォルト)</item>
-        <item>V@0863.1 (2025年12月)</item>
+        <item>V@0863.1 (2025年12月) · 試験運用</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">画面の解像度, 解像度, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">Androidをオフにし、キー操作だけで使う音楽モードです。オフの場合、オンにするまでAbyssはシステムに何も残しません。</string>
@@ -312,4 +312,6 @@
     <string name="sec_ext_vulkan_title">Vulkanレンダラー</string>
     <string name="sec_ext_zram_zstd_summary">より多くのアプリをメモリに保持できますが、CPUの使用量が増えます。再起動後に有効になります。</string>
     <string name="sec_ext_zram_zstd_title">RAM圧縮を強化（zstd）</string>
+    <string name="sec_ext_lock_shortcut_corners_title">ロック画面のショートカットを角の近くに配置</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">ロック画面下部の2つのボタン（電話、カメラなど）を角に近づけます。OFFにするとSamsungの標準位置に戻ります</string>
 </resources>

@@ -5,7 +5,8 @@ python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_
 import re, sys
 path = sys.argv[1]
 GROUPS = (
-    (None, ("sec_ext_native_blur", "sec_ext_oneui6_volume", "sec_ext_boot_sound")),
+    (None, ("sec_ext_native_blur", "sec_ext_lock_shortcut_corners", "sec_ext_oneui6_volume",
+            "sec_ext_boot_sound")),
     ("home_clock", ("sec_ext_home_depth_clock", "sec_ext_home_depth_clock_style", "sec_ext_home_depth_clock_position",
                     "sec_ext_home_depth_clock_color")),
     ("experimental", ("sec_ext_slim_recents", "sec_ext_shoal_page")),

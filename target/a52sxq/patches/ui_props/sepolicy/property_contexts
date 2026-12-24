@@ -10,6 +10,7 @@ sys.a52sxq.k6x_perf           u:object_r:ui_config_prop:s0 exact string
 ro.boot.a52sxq.k612vb         u:object_r:ui_config_prop:s0 exact string
 ro.boot.a52sxq.susfs          u:object_r:ui_config_prop:s0 exact string
 ro.a52s.uffd_gc                  u:object_r:ui_config_prop:s0 exact string
+ro.a52s.iosched                  u:object_r:ui_config_prop:s0 exact string
 persist.sys.boot_sound        u:object_r:ui_config_prop:s0 exact string
 
 # ROM switches/state read only by system_server, Settings, SystemUI, init and the shell

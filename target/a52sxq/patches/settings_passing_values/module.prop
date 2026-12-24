@@ -1,0 +1,4 @@
+id=a52sxq_settings_passing_values
+name=Passing display values are not stored as settings
+author=K4
+description=Two system settings are only messages between processes: auto_brightness_transition_time (length of the running brightness ramp, back to 0 at its end) and wallpaper_finish_drawing (time stamp of the last wallpaper frame). Each one rewrote settings_system.xml and Samsung's settings history. MEASURED in one saved log (17.8 min): 35 of 43 writes of these files had no other cause. Both now use Android's own "transient" rule for settings: value, change notice and history in memory as before, but no file write of their own and no entry in the file. After a restart they are absent until first set, as on a new phone.

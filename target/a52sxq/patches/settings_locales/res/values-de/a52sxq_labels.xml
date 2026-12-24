@@ -186,7 +186,7 @@
         <item>V@0530.0 (Original, 2021)</item>
         <item>V@0530.55.1 (Original, 2025)</item>
         <item>V@0849.0 (Sept. 2025, Standard)</item>
-        <item>V@0863.1 (Dez. 2025)</item>
+        <item>V@0863.1 (Dez. 2025) · Experimentell</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">Bildschirmauflösung, Auflösung, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">Musikmodus nur mit Tasten, Android ist dabei ausgeschaltet. Aus: Abyss hinterlässt keine Spuren im System, bis du es einschaltest.</string>
@@ -256,4 +256,6 @@
     <string name="sec_ext_screen_resolution_zoom_unavailable">Der Bildschirmzoom ist bei 540p nicht verfügbar. Wechsle die Bildschirmauflösung auf HD+ oder Nativ, um ihn zu ändern.</string>
     <string name="sec_ext_zram_zstd_summary">Mehr Apps passen in den Arbeitsspeicher, aber der Prozessor wird stärker belastet. Wird nach einem Neustart wirksam.</string>
     <string name="sec_ext_zram_zstd_title">Stärkere RAM-Komprimierung (zstd)</string>
+    <string name="sec_ext_lock_shortcut_corners_title">Sperrbildschirm-Shortcuts näher an den Ecken</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Verschiebt die beiden Tasten unten auf dem Sperrbildschirm, z. B. Telefon und Kamera, näher an die Ecken. Ausschalten, um die Position von Samsung zu verwenden</string>
 </resources>

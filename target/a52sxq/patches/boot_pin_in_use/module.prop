@@ -1,0 +1,4 @@
+id=a52sxq_boot_pin_in_use
+name=Galaxy A52s 5G boot pins only for files in use
+author=kusti420
+description=Samsung's Pageboost locks a fixed list of files (/vendor/etc/vramdiskd.xml) in memory from boot completion until ten minutes later. Two of them are compiled code, /system/framework/oat/arm64/services.odex (106 MB) and boot-framework.oat (10 MB). When ART does not use the /system copy (6.12 kernel with the CMC collector, or an ART update from Play) it runs a copy under /data, and the pin holds 117 MB nobody reads. An .odex or .oat is now pinned only when system_server itself has it mapped; every other file, and any doubt, stays as stock. /system/lib/libhwui.so (7 MB, 32-bit) leaves the list as long as the ROM has no 32-bit app_process and so no process that loads it.

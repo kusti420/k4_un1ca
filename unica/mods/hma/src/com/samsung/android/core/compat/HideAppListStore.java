@@ -2,11 +2,9 @@ package com.samsung.android.core.compat;
 
 import android.os.SystemProperties;
 
-import java.util.AbstractMap;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -29,27 +27,88 @@ public final class HideAppListStore {
     static final int CHUNK = 91;
     static final int MAX_CHUNKS = 64;
 
-    /** Last parsed text and its set, replaced as one reference; no lock of its own. */
-    private static volatile Map.Entry<String, Set<String>> parsed;
+    /**
+     * Says whether the list changed since it was last read. Every writer sets it to a new odd number before its first
+     * change and to a new even one after its last (SecHmaMigration: after it marked the import "pending", a state that
+     * is never remembered, and again after "ready"). The numbers come from the monotonic clock, so two writers never
+     * repeat one. Only an even stamp lets a reader remember the list. Absent (a build without the stamp wrote last) or
+     * odd (a writer died half way) = the text is read each time, until SecHmaMigration.settleStamp at the next boot.
+     * A value set by hand needs a new stamp too.
+     */
+    static final String STAMP = PREFIX + "stamp";
+    private static final long NO_STAMP = -1; // odd
+    private static volatile SystemProperties.Handle stampHandle;
 
-    private HideAppListStore() {}
+    /** Last parsed text and its set, replaced as one reference; no lock of its own. */
+    private static volatile HideAppListStore parsed;
+
+    private final long stamp;
+    private final String defaults;
+    private final String raw;
+    private final Set<String> apps;
+
+    private HideAppListStore(long stamp, String defaults, String raw, Set<String> apps) {
+        this.stamp = stamp;
+        this.defaults = defaults;
+        this.raw = raw;
+        this.apps = apps;
+    }
+
+    private static long stamp() {
+        SystemProperties.Handle h = stampHandle;
+        if (h == null) {
+            h = SystemProperties.find(STAMP);
+            if (h == null) return NO_STAMP;
+            stampHandle = h;
+        }
+        return h.getLong(NO_STAMP);
+    }
+
+    private static void newStamp(boolean writing) {
+        String now = Long.toString(writing ? System.nanoTime() | 1 : System.nanoTime() & ~1L);
+        SystemProperties.set(STAMP, now);
+        if (!now.equals(SystemProperties.get(STAMP, ""))) throw new IllegalStateException("Stamp did not change");
+    }
+
+    /** The list is complete. If this fails the stamp stays odd: readers look at the text each time, never at an old one. */
+    private static void written() {
+        try {
+            newStamp(false);
+        } catch (RuntimeException e) {
+            // see above
+        }
+    }
 
     /**
      * The list in force (defaults when nothing is stored or the import is pending) as an immutable set.
-     * This runs on every package visibility check: the text is read each time, so a change is seen on the
-     * next call, but it is parsed only when it differs from the last one.
+     * This runs on every package visibility check, for every package of a query, on all binder threads: while the
+     * stamp is unchanged the answer costs one property read, without a lock or an allocation. The text (7 properties
+     * for the default list) is read again only after a write, during one, or while the import is pending.
      */
     public static Set<String> apps(String defaults) {
-        String raw = read();
+        long now = stamp();
+        HideAppListStore last = parsed;
+        if ((now & 1) == 0 && last != null && last.stamp == now && last.defaults.equals(defaults)) return last.apps;
+        return reread(defaults, now);
+    }
+
+    private static synchronized Set<String> reread(String defaults, long before) {
+        boolean pending = importPending();
+        String raw = pending ? null : chunks();
         if (raw == null || raw.isEmpty()) raw = defaults;
-        Map.Entry<String, Set<String>> last = parsed;
-        if (last == null || !last.getKey().equals(raw)) {
-            Set<String> apps = new HashSet<>();
+        HideAppListStore last = parsed;
+        Set<String> apps;
+        if (last != null && last.raw.equals(raw)) {
+            apps = last.apps;
+        } else {
+            apps = new HashSet<>();
             if (!raw.equals(",")) apps.addAll(Arrays.asList(raw.split(",")));
-            last = new AbstractMap.SimpleImmutableEntry<>(raw, Collections.unmodifiableSet(apps));
-            parsed = last;
+            apps = Collections.unmodifiableSet(apps);
         }
-        return last.getValue();
+        // Remembered only under an even stamp that did not move: half written or pending = look again on the next call.
+        boolean settled = !pending && (before & 1) == 0 && stamp() == before;
+        parsed = new HideAppListStore(settled ? before : NO_STAMP, defaults, raw, apps);
+        return apps;
     }
 
     /** The stored list, or null when nothing is stored. */
@@ -115,6 +174,7 @@ public final class HideAppListStore {
         String[] next = new String[keys.length];
         int count = 0;
         int attempted = -1;
+        boolean writing = false;
         try {
             for (int i = 0; i < MAX_CHUNKS; i++) {
                 String prior = SystemProperties.get(PREFIX + i, "");
@@ -132,6 +192,11 @@ public final class HideAppListStore {
             old[count] = SystemProperties.get(EDITED, "");
             if (old[count] == null) return false;
             next[count++] = "1";
+            boolean differs = false;
+            for (int i = 0; i < count; i++) differs |= !next[i].equals(old[i]);
+            if (!differs) return true;
+            writing = true;
+            newStamp(true);
             for (int i = 0; i < count; i++) {
                 if (next[i].equals(old[i])) continue;
                 attempted = i;
@@ -140,6 +205,7 @@ public final class HideAppListStore {
                     throw new IllegalStateException("Property write did not persist");
                 }
             }
+            written();
             return true;
         } catch (RuntimeException e) {
             for (int i = attempted; i >= 0; i--) {
@@ -150,6 +216,7 @@ public final class HideAppListStore {
                     // A permanently unavailable slot must not prevent restoring the others.
                 }
             }
+            if (writing) written();
             return false;
         }
     }

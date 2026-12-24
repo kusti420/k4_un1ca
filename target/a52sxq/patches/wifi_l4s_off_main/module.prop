@@ -1,0 +1,4 @@
+id=a52sxq_wifi_l4s_off_main
+name=Wi-Fi L4S setup off the system_server main thread
+author=K4
+description=SemL4sController (One UI 9 Wi-Fi service, not in the stock A52s firmware) handles Wi-Fi connect and disconnect on system_server's main looper and calls netd startL4s/stopL4s there, which takes about 210 ms each time (MEASURED: 37 Looper "Slow dispatch" lines, 7.9 s, in 50 h of one phone's saved logs). Broadcasts and service connections of system_server wait behind it. Its handler now has its own thread; what it does is unchanged.

@@ -237,8 +237,10 @@ public class DownloadService extends Service {
             });
             main.post(() -> verified(transfer, m, sha));
         } catch (Exception e) {
+            // A body that ends before its Content-Length arrives as a ProtocolException, not as end of stream.
             boolean retry = e instanceof Ota.ServerFailure || e instanceof java.net.SocketException || e instanceof java.net.SocketTimeoutException
-                    || e instanceof java.net.UnknownHostException || e instanceof java.io.EOFException;
+                    || e instanceof java.net.UnknownHostException || e instanceof java.io.EOFException
+                    || e instanceof java.net.ProtocolException;
             main.post(() -> interrupted(transfer, e, retry));
         } finally {
             if (wl.isHeld()) wl.release();

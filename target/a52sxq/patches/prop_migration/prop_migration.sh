@@ -1,14 +1,20 @@
 #!/system/bin/sh
 # Moves persisted values from the property names of builds up to 9.3.119 to their current names (see module.prop).
-# init runs it once per boot from init.rc, right after load_persist_props and before anything reads them (the GPU
-# selector, the metamodule gate, rc triggers, system_server, Settings). Domain vbmeta_props (file label vbmeta_props_exec);
+# init runs it twice per boot from init.rc, right before load_persist_props ("stored") and right after it, before anything
+# reads the values (the GPU selector, the metamodule gate, rc triggers, system_server, Settings). Domain vbmeta_props (file label vbmeta_props_exec);
 # every property access goes through the prop tool, which runs in init's domain (vbmeta_props -> init_exec -> init).
 #
-# For each retired name present: a non-empty value is set on the new name through the property service (so init
-# persists it and fires its triggers), then the retired name is deleted from the property area and from
-# /data/property, so it is gone for good. The retired value wins over a current one: a retired name only exists when
-# a build that still used it wrote it, i.e. after this ran (a downgrade), so it is the newer choice; it also beats
-# the build.prop defaults of boot_sound / hwui_vulkan. A retired name that maps to nothing is only deleted.
+# A name is only ever deleted from /data/property, and only before init loads that file: it then never becomes live.
+# Deleting a live name leaves a hole in its property area. Root modules pack such areas at boot (resetprop -c), which
+# moves names other processes point at, and in an area with no name left ksud also gives up the 92 bytes libc keeps for
+# the old value of an update: the next update then overwrites the first name and the whole area is lost.
+# The life of a retired name:
+#   stored with a value  the second run sets the value on the new name through the property service (so init persists it
+#                        and fires its triggers), checks that it is stored, then empties the retired name
+#   stored empty, or a name that maps to nothing   the first run (this or the next boot) deletes it
+# The retired value wins over a current one: a retired name only has a value when a build that still used it wrote it,
+# i.e. after this ran (a downgrade), so it is the newer choice; it also beats the build.prop defaults of boot_sound /
+# hwui_vulkan.
 # The retired namespaces are split in two quoted parts below, so this file holds no retired name in clear text.
 # Last step, not a rename: the one-time "Abyss was in use, keep it on" decision (see the end of this file).
 # Host tests: test/run.sh (PM_RESETPROP = a stand-in prop tool, PM_KMSG = log file).
@@ -54,22 +60,31 @@ new_name() {
     esac
 }
 
+# where a retired name with this value goes. Only documented guarded wakeup modes move: legacy debug mode 1 sends
+# incompatible donor models to the A52s DSP. Any current choice (or the default model swap) stays for debug and
+# unrecognized values.
+target() {
+    case "$1=$2" in
+        "${A}samsung_wakeup="[023]) new_name "$1" ;;
+        "${A}samsung_wakeup="*) echo "-" ;;
+        *) new_name "$1" ;;
+    esac
+}
+
 [ -x "$RP" ] || exit 0
-# v3 (item 9): the imported-keybox feature was removed; persist.sys.keystore_compat (its switch) has no reader left.
-# Delete the stale prop on any device that had it set - a leftover persist prop is a fingerprint. No-op when unset.
-[ -n "$("$RP" persist.sys.keystore_compat 2> /dev/null)" ] && "$RP" -p -d persist.sys.keystore_compat > /dev/null 2>&1
 # The /cache evidence directory of builds up to 9.3.119 (play_system_updates): its rc moves it on this trigger.
-[ -d "${PM_CACHE:-/cache}/k""4_mainline" ] && "$RP" sys.mainline.legacy 1 > /dev/null 2>&1
+[ "$1" != stored ] && [ -d "${PM_CACHE:-/cache}/k""4_mainline" ] && "$RP" sys.mainline.legacy 1 > /dev/null 2>&1
 # "[name]: [value]" lines of the persistent properties in /data/property (-P: the stored ones only, a few hundred
 # lines; a retired name can only be there)
 STORED="$("$RP" -P 2> /dev/null)" || {
     log "stored property read failed, deferring migration"
     exit 0
 }
-# Switches of removed features. Nothing reads them any more, but a stored value survives updates and stays readable
-# (system_prop) by every app: a leftover persist prop is a fingerprint. Setting a persist prop to "" would NOT remove it
-# (init's WritePersistentProperty stores the empty string and the name stays in the area), so they are deleted with the
-# prop tool, exactly like the retired names above. Only names the ROM's own removed patches wrote, never Samsung's.
+# First run, before load_persist_props: names that carry nothing any more leave the file.
+# Besides the retired names these are the switches of removed features. Nothing reads them, but a stored value survives
+# updates and stays readable (system_prop) by every app: a leftover persist prop is a fingerprint. Only names the ROM's own
+# removed patches wrote, never Samsung's.
+#   persist.sys.keystore_compat     imported keybox (removed in v3)
 #   persist.sys.volume_panel_style  IchthysOS volume panel (volume_ichthys_style, removed 2026-11)
 #   persist.sys.qs_oneui8_style     One UI 8 quick panel (oneui8_style, removed 2026-11)
 #   persist.sys.shade_anim_style    MIUI-style panel animation (shade_anim_style, removed 2026-11)
@@ -77,13 +92,26 @@ STORED="$("$RP" -P 2> /dev/null)" || {
 #                                   ordinary apps by the settings read gate; a system property could not be hidden from Photos)
 # (The One UI 7 / One UI 8 volume icons switches were overlay states in /data/system/overlays.xml, which the overlay
 # manager drops with the missing package; those features never wrote a property or Settings key.)
-stale=0
-for s in persist.sys.volume_panel_style persist.sys.qs_oneui8_style persist.sys.shade_anim_style persist.sys.gphotos_props; do
-    case "$STORED" in
-        *"[$s]: "*) "$RP" -p -d "$s" > /dev/null 2>&1 && stale=$((stale + 1)) ;;
-    esac
-done
-[ "$stale" -gt 0 ] && log "removed $stale stale persisted properties of removed features"
+if [ "$1" = stored ]; then
+    removed=0
+    for name in $(printf '%s\n' "$STORED" | while IFS= read -r line; do
+        name="${line#\[}"
+        name="${name%%\]*}"
+        case "$name" in
+            persist.sys.keystore_compat | persist.sys.volume_panel_style | persist.sys.qs_oneui8_style | \
+                persist.sys.shade_anim_style | persist.sys.gphotos_props) echo "$name" ;;
+            "$A"* | "$B"* | "$C"*)
+                # the whole line: the first line of a longer value is not an empty value
+                val="${line#*\]: \[}"
+                if [ "$line" = "[$name]: []" ] || [ "$(target "$name" "${val%\]}")" = "-" ]; then echo "$name"; fi ;;
+        esac
+    done); do
+        "$RP" -p -d "$name" > /dev/null 2>&1 && removed=$((removed + 1))
+    done
+    [ "$removed" -gt 0 ] && log "removed $removed stored properties without a reader"
+    exit 0
+fi
+
 OLD="$(printf '%s\n' "$STORED" | while IFS= read -r line; do
     name="${line#\[}"
     name="${name%%\]*}"
@@ -110,68 +138,48 @@ $listing
 }
 
 moved=0
-dropped=0
 kept=""
 # values this run gives the two power menu switches of Abyss (the listing above was taken before the moves)
 pm_moved=""
 pc_moved=""
 for old in $OLD; do
-    new="$(new_name "$old")"
     val="$("$RP" "$old" 2> /dev/null)" || {
         log "read failed for $old, deferring migration"
         continue
     }
-    # Only migrate documented guarded modes. Legacy debug mode 1 sends
-    # incompatible donor models to the A52s DSP. Keep any current choice
-    # (or the default model swap) for debug and unrecognized values.
-    if [ "$new" = persist.sys.samsung_wakeup ]; then
-        case "$val" in 0|2|3) ;; *) new="-" ;; esac
+    new="$(target "$old" "$val")"
+    # nothing to carry over: the first run of the next boot deletes it
+    [ "$new" != "-" ] && [ -n "$val" ] || continue
+    "$RP" "$new" "$val" > /dev/null 2>&1
+    live_failed=
+    if ! actual="$("$RP" "$new" 2> /dev/null)"; then
+        # Ignore partial output. A matching stored copy still proves
+        # persistence and prevents replay over a later user edit.
+        live_failed=1
+    elif [ "$actual" != "$val" ]; then
+        # the old value stays (and is retried next boot) rather than being lost
+        kept="$kept $old"
+        continue
     fi
-    if [ "$new" != "-" ] && [ -n "$val" ]; then
-        "$RP" "$new" "$val" > /dev/null 2>&1
-        live_failed=
-        if ! actual="$("$RP" "$new" 2> /dev/null)"; then
-            # Ignore partial output. A matching stored copy still proves
-            # persistence and prevents replay over a later user edit.
-            live_failed=1
-        elif [ "$actual" != "$val" ]; then
-            # the old value stays (and is retried next boot) rather than being lost
-            kept="$kept $old"
-            continue
-        fi
-        # Never retire the only stored copy if just the live write succeeded.
-        if ! stored_copy "$new" "$val"; then
-            kept="$kept $old"
-            continue
-        fi
-        [ -z "$live_failed" ] || log "live read failed for $new, verified stored copy"
-        moved=$((moved + 1))
-        case "$new" in
-            persist.sys.abyss_power_menu) pm_moved="$val" ;;
-            persist.sys.abyss_power_menu_confirm) pc_moved="$val" ;;
-        esac
-    else
-        dropped=$((dropped + 1))
+    # Never retire the only stored copy if just the live write succeeded.
+    if ! stored_copy "$new" "$val"; then
+        kept="$kept $old"
+        continue
     fi
-    "$RP" -p -d "$old" > /dev/null 2>&1
-    # A failed delete can look successful. An empty old value is inert on
-    # retry, while a genuine later downgrade write still takes precedence.
-    if ! remaining="$("$RP" -P 2> /dev/null)"; then
-        log "cleanup pending verification for $old"
-    else
-        case "$remaining" in
-            *"[$old]: "*)
-                log "cleanup pending for $old"
-                if [ "$new" != "-" ] && [ -n "$val" ]; then
-                    "$RP" "$old" "" > /dev/null 2>&1
-                    if ! saved="$("$RP" -P "$old" 2> /dev/null)" || [ -n "$saved" ]; then
-                        log "could not clear $old, stale choice may replay"
-                    fi
-                fi ;;
-        esac
+    [ -z "$live_failed" ] || log "live read failed for $new, verified stored copy"
+    moved=$((moved + 1))
+    case "$new" in
+        persist.sys.abyss_power_menu) pm_moved="$val" ;;
+        persist.sys.abyss_power_menu_confirm) pc_moved="$val" ;;
+    esac
+    # Emptied, not deleted (see the top). An empty retired name is inert, while a genuine later downgrade write still
+    # takes precedence.
+    "$RP" "$old" "" > /dev/null 2>&1
+    if ! saved="$("$RP" -P "$old" 2> /dev/null)" || [ -n "$saved" ]; then
+        log "could not clear $old, stale choice may replay"
     fi
 done
-[ -n "$OLD" ] && log "moved $moved, removed $dropped retired persisted properties${kept:+; could not set the new name of:$kept}"
+[ "$moved$kept" = 0 ] || log "moved $moved retired persisted properties${kept:+; could not set the new name of:$kept}"
 
 # Abyss is off until the user turns it on (persist.abyss.enabled, default unset = off: abyss.rc then leaves no trace).
 # Builds up to 9.3.171 had it always on, so a phone that really used it gets the switch turned on here, once: an update

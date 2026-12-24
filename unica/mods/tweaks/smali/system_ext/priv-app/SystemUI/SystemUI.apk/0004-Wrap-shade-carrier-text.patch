@@ -1,0 +1,71 @@
+From: ROM <rom@localhost>
+Subject: [PATCH] Wrap the shade carrier text onto a second line
+
+---
+diff --git a/res/layout/combined_qs_header.xml b/res/layout/combined_qs_header.xml
+--- a/res/layout/combined_qs_header.xml
++++ b/res/layout/combined_qs_header.xml
+@@ -7,7 +7,7 @@
+     <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/center_left" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+     <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/center_right" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+     <androidx.constraintlayout.widget.Barrier android:id="@id/barrier" android:layout_width="wrap_content" android:layout_height="wrap_content" app:barrierDirection="start" app:constraint_referenced_ids="shade_header_system_icons,privacy_container" />
+-    <include android:layout_gravity="end|center" android:id="@id/carrier_group" android:layout_width="0.0dp" android:layout_height="0.0dp" android:minHeight="@dimen/large_screen_shade_header_min_height" android:layout_marginStart="8.0dp" app:layout_constrainedWidth="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/shade_header_system_icons" app:layout_constraintHeight_min="@dimen/large_screen_shade_header_min_height" app:layout_constraintHorizontal_bias="1.0" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_min="48.0dp" layout="@layout/shade_carrier_group" />
++    <include android:layout_gravity="end|center" android:id="@id/carrier_group" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="@dimen/large_screen_shade_header_min_height" android:layout_marginStart="8.0dp" app:layout_constrainedWidth="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/shade_header_system_icons" app:layout_constraintHeight_min="@dimen/large_screen_shade_header_min_height" app:layout_constraintHorizontal_bias="1.0" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_min="48.0dp" layout="@layout/shade_carrier_group" />
+     <FrameLayout android:id="@id/shade_header_system_icons" android:layout_width="wrap_content" android:layout_height="@dimen/shade_header_system_icons_height" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/privacy_container" app:layout_constraintStart_toEndOf="@id/carrier_group" app:layout_constraintTop_toTopOf="parent">
+         <com.android.systemui.statusbar.phone.K4BatteryAwareLinearLayout android:gravity="center_vertical" android:layout_gravity="end|center" android:id="@id/hover_system_icons_container" android:paddingTop="@dimen/hover_system_icons_container_padding_top" android:paddingBottom="@dimen/hover_system_icons_container_padding_bottom" android:layout_width="wrap_content" android:layout_height="match_parent" android:importantForAccessibility="no" android:paddingStart="@dimen/hover_system_icons_container_padding_start" android:paddingEnd="@dimen/hover_system_icons_container_padding_end">
+             <com.android.systemui.statusbar.phone.StatusIconContainer android:id="@id/statusIcons" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingEnd="@dimen/signal_cluster_battery_padding" />
+diff --git a/res/layout/shade_carrier.xml b/res/layout/shade_carrier.xml
+--- a/res/layout/shade_carrier.xml
++++ b/res/layout/shade_carrier.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<com.android.systemui.shade.carrier.ShadeCarrier android:gravity="start|center" android:orientation="horizontal" android:id="@id/linear_carrier" android:background="@android:color/transparent" android:focusable="true" android:clickable="false" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="match_parent" android:minWidth="48.0dp" android:layout_weight="1.0" android:layout_marginEnd="@dimen/shade_carrier_margin_end"
++<com.android.systemui.shade.carrier.ShadeCarrier android:gravity="start|center" android:orientation="horizontal" android:id="@id/linear_carrier" android:background="@android:color/transparent" android:focusable="true" android:clickable="false" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minWidth="48.0dp" android:layout_weight="1.0" android:layout_marginEnd="@dimen/shade_carrier_margin_end"
+   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+-    <com.android.systemui.statusbar.phone.SwitchableDoubleShadowTextView android:textAppearance="@style/TextAppearance.QS.Status.SamsungCarriers" android:ellipsize="end" android:id="@id/shade_carrier_text" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:layout_weight="1.0" app:ambientShadowAlpha="0.0" app:ambientShadowBlur="@dimen/shadow_radius" app:ambientShadowOffsetX="@dimen/shadow_difference" app:ambientShadowOffsetY="@dimen/shadow_difference" app:keyShadowAlpha="0.2" app:keyShadowBlur="@dimen/shadow_radius" app:keyShadowOffsetX="@dimen/shadow_difference" app:keyShadowOffsetY="@dimen/shadow_difference" />
++    <com.android.systemui.statusbar.phone.SwitchableDoubleShadowTextView android:textAppearance="@style/TextAppearance.QS.Status.SamsungCarriers" android:ellipsize="end" android:id="@id/shade_carrier_text" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="false" android:maxLines="2" android:includeFontPadding="false" android:layout_weight="1.0" app:ambientShadowAlpha="0.0" app:ambientShadowBlur="@dimen/shadow_radius" app:ambientShadowOffsetX="@dimen/shadow_difference" app:ambientShadowOffsetY="@dimen/shadow_difference" app:keyShadowAlpha="0.2" app:keyShadowBlur="@dimen/shadow_radius" app:keyShadowOffsetX="@dimen/shadow_difference" app:keyShadowOffsetY="@dimen/shadow_difference" />
+ </com.android.systemui.shade.carrier.ShadeCarrier>
+diff --git a/res/layout/shade_carrier_group.xml b/res/layout/shade_carrier_group.xml
+--- a/res/layout/shade_carrier_group.xml
++++ b/res/layout/shade_carrier_group.xml
+@@ -4,11 +4,11 @@
+     <FrameLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+         <com.android.systemui.statusbar.policy.QSClockPopOverImmersiveView android:textSize="@dimen/status_bar_clock_size" android:textColor="@color/status_bar_clock_color" android:gravity="center_vertical" android:id="@id/pop_over_immersive_clock" android:tag="pop_over_immersive_clock" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:singleLine="true" android:alpha="0.0" android:fontFamily="sec" android:textFontWeight="600" />
+         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/anim_view" android:layout_width="match_parent" android:layout_height="match_parent">
+-            <com.android.systemui.util.AutoMarqueeTextView android:textAppearance="@style/TextAppearance.QS.Status.SamsungCarriers" android:gravity="center_vertical" android:id="@id/no_carrier_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp" android:minHeight="48.0dp" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever" android:textDirection="locale" />
++            <com.android.systemui.util.AutoMarqueeTextView android:textAppearance="@style/TextAppearance.QS.Status.SamsungCarriers" android:gravity="center_vertical" android:id="@id/no_carrier_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever" android:textDirection="locale" />
+             <include android:id="@id/carrier1" android:layout_weight="1.0" layout="@layout/shade_carrier" />
+-            <TextView android:textColor="@color/shade_carrier_divider_dot" android:id="@id/shade_carrier_divider1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/shade_carrier_divider" />
++            <TextView android:textColor="@color/shade_carrier_divider_dot" android:id="@id/shade_carrier_divider1" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:text="@string/shade_carrier_divider" />
+             <include android:id="@id/carrier2" android:visibility="gone" android:layout_weight="1.0" layout="@layout/shade_carrier" />
+-            <TextView android:textColor="@color/shade_carrier_divider_dot" android:id="@id/shade_carrier_divider2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/shade_carrier_divider" />
++            <TextView android:textColor="@color/shade_carrier_divider_dot" android:id="@id/shade_carrier_divider2" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:text="@string/shade_carrier_divider" />
+             <include android:id="@id/carrier3" android:visibility="gone" android:layout_weight="1.0" layout="@layout/shade_carrier" />
+         </LinearLayout>
+     </FrameLayout>
+diff --git a/res/xml/large_screen_shade_header_qqs.xml b/res/xml/large_screen_shade_header_qqs.xml
+--- a/res/xml/large_screen_shade_header_qqs.xml
++++ b/res/xml/large_screen_shade_header_qqs.xml
+@@ -10,7 +10,7 @@
+         <PropertySet android:visibility="gone" android:alpha="1.0" />
+     </Constraint>
+     <Constraint android:id="@id/carrier_group">
+-        <Layout android:layout_gravity="end|center" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/statusIcons" app:layout_constraintStart_toEndOf="@id/date" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_default="wrap" app:layout_constraintWidth_min="48.0dp" />
++        <Layout android:layout_gravity="end|center" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/statusIcons" app:layout_constraintStart_toEndOf="@id/date" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_default="wrap" app:layout_constraintWidth_min="48.0dp" />
+         <PropertySet android:alpha="1.0" />
+     </Constraint>
+     <Constraint android:id="@id/statusIcons">
+diff --git a/res/xml/large_screen_shade_header_qs.xml b/res/xml/large_screen_shade_header_qs.xml
+--- a/res/xml/large_screen_shade_header_qs.xml
++++ b/res/xml/large_screen_shade_header_qs.xml
+@@ -10,7 +10,7 @@
+         <PropertySet android:visibility="gone" android:alpha="1.0" />
+     </Constraint>
+     <Constraint android:id="@id/carrier_group">
+-        <Layout android:layout_gravity="end|center" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/statusIcons" app:layout_constraintStart_toEndOf="@id/date" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_default="wrap" app:layout_constraintWidth_min="48.0dp" />
++        <Layout android:layout_gravity="end|center" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/statusIcons" app:layout_constraintStart_toEndOf="@id/date" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_default="wrap" app:layout_constraintWidth_min="48.0dp" />
+         <PropertySet android:alpha="0.0" />
+     </Constraint>
+     <Constraint android:id="@id/statusIcons">
+-- 
+2.51.1

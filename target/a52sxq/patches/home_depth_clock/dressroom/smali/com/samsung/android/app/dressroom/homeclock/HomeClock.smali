@@ -1668,6 +1668,37 @@
     return-object v0
 .end method
 
+.method public static end(Lp8/a;)V
+    .locals 2
+
+    :try_start_0
+    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->sMediator:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-ne v0, p0, :cond_0
+
+    invoke-static {}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->releasePictures()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception p0
+
+    const-string v0, "SecHomeClock"
+
+    const-string v1, "end"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_0
+    return-void
+.end method
+
 .method static field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     .locals 2
     .annotation system Ldalvik/annotation/Throws;

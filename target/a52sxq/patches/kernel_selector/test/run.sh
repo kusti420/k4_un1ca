@@ -1458,7 +1458,7 @@ kroot none '# CONFIG_KSU is not set\nCONFIG_DEBUG_INFO_BTF=y\n' '0 T ringbuf_map
 case ",$(kc "$T/kc/none")," in *,kernelsu,*) ok ;; *) bad "kernel_check: a 6.x kernel without KernelSU is not listed" ;; esac
 kroot blind - - ''
 has "kernel_check: nothing readable is not checked, never MISSING" "$(kcv "$T/kc/blind")" "unknown  kernelsu"
-# susfs_defaults: runs on a 6.x kernel with SUSFS (stand-in ksud, getprop, uname), never sets the 5.4 uname there
+# susfs_defaults: runs on a 6.x kernel with SUSFS (stand-in ksud, getprop, uname), never writes a kernel name on any
 SD="$SRC_DIR/target/a52sxq/patches/susfs_defaults/susfs_defaults"
 sh -n "$SD" && ok || bad "susfs_defaults: syntax"
 sd() { # <uname -r> <k612vb> <susfs prop> <ksud has susfs: 1|0>: the ksud calls
@@ -1477,10 +1477,12 @@ has "susfs_defaults on 6.12-susfs: seeds ksud's config" "$O" "susfs config hide_
 has "susfs_defaults on 6.12-susfs: stale spoof config removed" "$O" "susfs config uname remove"
 has "susfs_defaults on 6.12-susfs: ends well" "$O" "rc=0"
 grep -q "set_uname" <<< "$O" && bad "susfs_defaults sets a uname on 6.12-susfs" || ok
-has "susfs_defaults on 6.12-susfs: says why in its log" "$(cat "$T/sd/adb/.susfs_defaults.log")" "not the ROM's 5.4 kernel (6.12.81-4k-gabc)"
+has "susfs_defaults on 6.12-susfs: the cleanup is in its log" "$(cat "$T/sd/adb/.susfs_defaults.log")" "v2: cleared stale uname/cmdline/sus_path susfs config"
 grep -q "set_uname" <<< "$(sd 6.12.81-4k-gabc "" 1 1)" && bad "susfs_defaults sets a uname with only the susfs marker" || ok
 grep -q "set_uname" <<< "$(sd 6.12.81-4k-gabc "" "" 1)" && bad "susfs_defaults sets a uname on a 6.x release without markers" || ok
-has "susfs_defaults on the ROM's 5.4: the one-time un-spoof stays" "$(sd 5.4.302-bone-machine-qgki "" "" 1)" "susfs set_uname 5.4.302-bone-machine-qgki"
+O="$(sd 5.4.302-bone-machine-qgki "" "" 1)"
+has "susfs_defaults on the ROM's 5.4: the saved spoof is removed" "$O" "susfs config uname remove"
+grep -q "set_uname" <<< "$O" && bad "susfs_defaults sets a uname on the ROM's 5.4" || ok
 O="$(sd 6.12.81-4k-gabc 1 "" 0)"
 eq "susfs_defaults on the plain 6.12 (no SUSFS): asks for the version, nothing else" "$(tr '\n' ' ' <<< "$O")" "susfs show version rc=0 "
 

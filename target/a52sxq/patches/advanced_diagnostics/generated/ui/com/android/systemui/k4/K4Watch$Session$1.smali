@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 229
+    .line 223
     iput-object p2, p0, Lcom/android/systemui/k4/K4Watch$Session$1;->val$audio:Landroid/media/AudioManager;
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session$1;->this$1:Lcom/android/systemui/k4/K4Watch$Session;
@@ -57,7 +57,7 @@
         }
     .end annotation
 
-    .line 231
+    .line 225
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session$1;->this$1:Lcom/android/systemui/k4/K4Watch$Session;
 
     iget-object p1, p1, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
@@ -84,7 +84,7 @@
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->reason(I)V
 
-    .line 232
+    .line 226
     :cond_1a
     return-void
 .end method

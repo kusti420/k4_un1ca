@@ -26,6 +26,7 @@ case "$#:$1" in
               case "$l" in persist.*) printf '[%s]: [%s]\n' "${l%%=*}" "${l#*=}" ;; esac; done < "$P"
           if [ -n "$PM_LIST_ERROR" ] && [ -s "$PM_T/calls" ]; then exit 1; fi ;;
     3:-p) [ "$2" = -d ] || exit 2; echo "del $3" >> "$PM_T/calls"
+          [ ! -e "$PM_T/loaded" ] || echo "$3" >> "$PM_T/live_deletes"
           [ -z "$PM_DELETE_STATUS" ] || exit "$PM_DELETE_STATUS"
           grep -v -F -x -e "$3=$(awk -v k="$3" 'index($0, k "=") == 1 { print substr($0, length(k) + 2) }' "$P")" "$P" > "$P.n"; mv "$P.n" "$P" ;;
     1:*) awk -v k="$1" 'index($0, k "=") == 1 { v = substr($0, length(k) + 2); f = 1 } END { if (!f) exit 1; print v }' "$P" ;;
@@ -40,7 +41,11 @@ R
 chmod +x "$T/rp"
 fresh() { CASE="$1"; : > "$T/props"; : > "$T/calls"; : > "$T/kmsg"; unset PM_FAILSET; rm -rf "$T/abyss"; }
 add() { echo "$1=$2" >> "$T/props"; }
-run() { PM_T="$T" PM_RESETPROP="$T/rp" PM_KMSG="$T/kmsg" PM_ABYSS_DIR="$T/abyss" sh "$H/prop_migration.sh"; }
+pm() { PM_T="$T" PM_RESETPROP="$T/rp" PM_KMSG="$T/kmsg" PM_ABYSS_DIR="$T/abyss" sh "$H/prop_migration.sh" "$@"; }
+# one boot as init.rc orders it: the stored names, load_persist_props, the live values
+one_boot() { rm -f "$T/loaded"; pm stored || return; touch "$T/loaded"; pm; }
+# a boot and the first run of the next one, which drops what this boot emptied
+run() { one_boot; local rc=$?; rm -f "$T/loaded"; pm stored || rc=1; return $rc; }
 # /data/misc/abyss as the builds up to 9.3.171 made it on every boot: four empty directories
 abyss_dirs() { mkdir -p "$T/abyss/conf" "$T/abyss/out" "$T/abyss/handoff" "$T/abyss/store"; }
 kmsg() { cat "$T/kmsg"; }
@@ -77,7 +82,9 @@ for k in ${O}aod_brightness ${O}base_fp ${O}defaults_v1 ${O}gpu_driver ${O}gpu_t
     ${U}asks ${U}bootsound ${U}gphotos ${U}keybox ${U}vulkan; do gone "retired name deleted" "$k"; done
 eq "a value already there is set again (init skips an unchanged persist write)" "$(grep -c "^set persist.sys.boot_sound=true" "$T/calls")" 1
 eq "deletes" "$(calls del)" 11
-eq "log" "$(kmsg)" "prop_migration: moved 8, removed 3 retired persisted properties"
+eq "log" "$(kmsg)" "prop_migration: removed 3 stored properties without a reader
+prop_migration: moved 8 retired persisted properties
+prop_migration: removed 8 stored properties without a reader"
 cp "$T/props" "$T/after"; : > "$T/calls"; : > "$T/kmsg"
 run
 eq "second run: nothing to do" "$(wc -l < "$T/calls")" 0
@@ -159,8 +166,10 @@ gone "launcher anim type: only deleted" persist.sys.launcher_anim_type
 gone "unknown: only deleted" persist.sys.something_old
 eq "no retired persist name left" "$(grep -c -E "^($O|$U|$L)" "$T/props")" 0
 there "a non-persist name is not touched" sys.k4.gpu_active
-eq "log" "$(kmsg)" "prop_migration: moved 21, removed 3 retired persisted properties
-prop_migration: Abyss was in use before the switch existed (the power menu button): turned on"
+eq "log" "$(kmsg)" "prop_migration: removed 4 stored properties without a reader
+prop_migration: moved 21 retired persisted properties
+prop_migration: Abyss was in use before the switch existed (the power menu button): turned on
+prop_migration: removed 21 stored properties without a reader"
 eq "Abyss stays on for a phone that had its power menu button switched on" "$(prop persist.abyss.enabled)" 1
 
 # 5. the new name cannot be set: the retired value stays for the next boot
@@ -170,7 +179,8 @@ PM_FAILSET="persist.sys.gpudrv.driver" run
 there "old kept" ${O}gpu_driver
 eq "old value" "$(prop ${O}gpu_driver)" 863
 gone "other one moved" ${O}aod_brightness
-eq "log" "$(kmsg)" "prop_migration: moved 1, removed 0 retired persisted properties; could not set the new name of: ${O}gpu_driver"
+eq "log" "$(kmsg)" "prop_migration: moved 1 retired persisted properties; could not set the new name of: ${O}gpu_driver
+prop_migration: removed 1 stored properties without a reader"
 
 # A failed or silently ineffective delete must not replay an old choice.
 for pair in wifiwatch:wifi_dp_watchdog aod_brightness:aod_brightness; do
@@ -180,7 +190,7 @@ for pair in wifiwatch:wifi_dp_watchdog aod_brightness:aod_brightness; do
     PM_DELETE_STATUS=$status run
     eq "migrated" "$(prop persist.sys.${pair#*:})" 0
     eq "no replayable choice" "$(prop "${O}${pair%:*}")" ""
-    kmsg | grep -q "cleanup pending" && ok || bad "missing cleanup diagnostic"
+    there "emptied, waits for a delete that works" "${O}${pair%:*}"
     PM_T="$T" "$T/rp" persist.sys.${pair#*:} 1
     PM_DELETE_STATUS=$status run
     run
@@ -358,13 +368,42 @@ there "live switch kept" persist.sys.qs_panel_style
 there "boot sound kept" persist.sys.boot_sound
 eq "only the four deletes" "$(calls del)" 4
 eq "no set" "$(calls set)" 0
-eq "log" "$(kmsg)" "prop_migration: removed 4 stale persisted properties of removed features"
+eq "log" "$(kmsg)" "prop_migration: removed 4 stored properties without a reader"
 : > "$T/kmsg"; : > "$T/calls"; run
 eq "second boot: nothing to do" "$(wc -l < "$T/calls")" 0
 fresh stale_empty_value
 add persist.sys.volume_panel_style ""
 run
 gone "stored empty value is deleted too" persist.sys.volume_panel_style
+
+# 8c. what one boot does, step by step: a live name is emptied and never deleted, the next boot deletes it unloaded
+fresh steps
+add ${O}wifiwatch 0; add ${O}something_old 1; add ${O}base_fp ""; add persist.sys.boot_sound true
+rm -f "$T/loaded"; pm stored; eq "exit" "$?" 0
+eq "a value to carry over survives the first run" "$(prop ${O}wifiwatch)" 0
+gone "unknown name" ${O}something_old; gone "empty name" ${O}base_fp; there "a current name" persist.sys.boot_sound
+eq "the first run sets nothing" "$(calls set)" 0
+touch "$T/loaded"; : > "$T/calls"; pm; eq "exit" "$?" 0
+eq "moved" "$(prop persist.sys.wifi_dp_watchdog)" 0
+there "still there" ${O}wifiwatch; eq "but empty" "$(prop ${O}wifiwatch)" ""
+eq "no delete while names are live" "$(calls del)" 0
+eq "set, then emptied" "$(cat "$T/calls")" "set persist.sys.wifi_dp_watchdog=0
+set ${O}wifiwatch="
+one_boot; gone "deleted by the next boot" ${O}wifiwatch; eq "value stays" "$(prop persist.sys.wifi_dp_watchdog)" 0
+# the first line of a value with a line break looks empty in the listing
+fresh line_break
+cat > "$T/rp_lines" << 'R'
+#!/bin/bash
+[ "$1" = -P ] && printf '[%s]: [\nsecond]\n' "$PM_NAME" && exit 0
+echo "$*" >> "$PM_T/calls"
+R
+chmod +x "$T/rp_lines"
+PM_NAME="${O}base_fp" PM_T="$T" PM_RESETPROP="$T/rp_lines" PM_KMSG="$T/kmsg" sh "$H/prop_migration.sh" stored
+eq "not taken for an empty one" "$(cat "$T/calls")" ""
+fresh first_run_trigger
+mkdir -p "$T/cache/k""4_mainline"
+PM_CACHE="$T/cache" pm stored; eq "the /cache trigger waits for the second run" "$(calls set)" 0
+rm -rf "$T/cache"
 
 # 9. this shell keeps here-documents in temporary files, which it cannot create this early in the boot
 CASE=no_heredoc
@@ -427,6 +466,46 @@ eq "old history carried over" "$(sed -n 's/^.*reset_history=//p' "$T/props")" "1
 # 9. no patch may use a name this script deletes
 CASE=sweep
 python3 -B "$H/test/sweep.py"; eq "no retired name in shipped sources" "$?" 0
+
+# 10. nobody deletes a live property: not one of the runs above, and no other shipped script does at all
+CASE=live_delete
+eq "live names deleted in all runs above" "$(cat "$T/live_deletes" 2> /dev/null)" ""
+R="$(cd "$H/../../../.." && pwd)"
+# deletes or packs property areas: a prop tool by name or variable, then -d / --delete / -c / --compact / --rebuild
+live_deletes() { grep -rnIE --include='*.sh' --include='*.rc' --include='*.java' --include='*.py' --exclude-dir=test --exclude-dir=tests \
+    '(resetprop|init_props|"?\$\{?RP\}?"?)["'"'"' ,].*(-[pnv]*[dc]|--delete|--compact|--rebuild)["'"'"' ,]' "$@"
+    # scripts without an ending
+    grep -rlIE --exclude='*.*' --exclude-dir=test --exclude-dir=tests '^#!.*sh' "$@" | while IFS= read -r f; do
+        grep -HnE '(resetprop|init_props|"?\$\{?RP\}?"?)["'"'"' ,].*(-[pnv]*[dc]|--delete|--compact|--rebuild)["'"'"' ,]' "$f"; done; }
+found="$(live_deletes "$R/target" "$R/unica" "$R/platform" 2> /dev/null | grep -vE ':[0-9]+: *(#|\*|//)')"
+eq "one place in the shipped sources deletes properties" "$(echo "$found" | sed 's/:[0-9]*:.*//')" "$R/target/a52sxq/patches/prop_migration/prop_migration.sh"
+eq "and it is in the run before the names are loaded" "$(sed -n '/^if \[ "$1" = stored \]; then$/,/^fi$/p' "$H/prop_migration.sh" | grep -c -- '-p -d')" 1
+mkdir -p "$T/plant"; printf '#!/system/bin/sh\nresetprop -p -d persist.sys.x\n' > "$T/plant/tool"; printf 'x() {\n  "$RP" --delete y\n}\n' > "$T/plant/a.sh"
+eq "the sweep sees two planted ones" "$(live_deletes "$T/plant" | wc -l)" 2
+
+# 11. init.rc: before and after load_persist_props, also when the build runs twice; anything else stops the build
+CASE=init_rc
+rc_build() ( SRC_DIR="$R"; WORK_DIR="$T/work"; MODPATH="$H"
+    LOG_STEP_IN() { :; }; LOG_STEP_OUT() { :; }; EVAL() { eval "$1"; }; SET_METADATA() { :; }
+    ABORT() { echo "ABORT $*"; exit 1; }; . "$H/customize.sh" )
+W="$T/work/system/system"; mkdir -p "$W/bin" "$W/etc/init/hw" "$W/etc/selinux"
+printf '(type abyss_data_file)\n(type system_data_root_file)\n(type system_data_file)\n' > "$W/etc/selinux/plat_sepolicy.cil"
+printf 'on post-fs-data\n    mkdir /data/property 0700 root root\n    load_persist_props\n    start logd-reinit\n' > "$W/etc/init/hw/init.rc"
+order="    mkdir /data/property 0700 root root
+    exec - root root -- /system/bin/prop_migration.sh stored
+    load_persist_props
+    exec - root root cache system -- /system/bin/prop_migration.sh
+    start logd-reinit"
+for n in 1 2; do
+    rc_build; eq "build $n" "$?" 0
+    eq "order $n" "$(grep '^    [a-z]' "$W/etc/init/hw/init.rc")" "$order"
+done
+sed -i '/ stored$/d' "$W/etc/init/hw/init.rc"
+rc_build > /dev/null; eq "a build without the first run stops" "$?" 1
+
+# 12. the same boots on real area files with the real prop tool
+CASE=area
+python3 -B "$H/test/area.py"; eq "no property area is lost" "$?" 0
 
 echo "prop_migration: $pass passed, $failn failed"
 [ "$failn" = 0 ]

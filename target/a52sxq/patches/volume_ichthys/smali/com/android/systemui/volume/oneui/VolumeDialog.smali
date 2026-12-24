@@ -50,6 +50,14 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$mendScope(Lcom/android/systemui/volume/oneui/VolumeDialog;)V
+    .registers 1
+
+    invoke-direct {p0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->endScope()V
+
+    return-void
+.end method
+
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/volume/oneui/VolumeDialogVisibilityInteractor;)V
     .registers 5
 
@@ -121,6 +129,47 @@
     return-void
 .end method
 
+.method private endScope()V
+    .registers 3
+
+    .line 90
+    iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
+
+    .line 91
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialog;->scope:Lcom/android/systemui/volume/oneui/DialogScope;
+
+    .line 92
+    if-nez v0, :cond_8
+
+    return-void
+
+    .line 94
+    :cond_8
+    :try_start_8
+    invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/DialogScope;->dispose()V
+    :try_end_b
+    .catch Ljava/lang/RuntimeException; {:try_start_8 .. :try_end_b} :catch_c
+    .catch Ljava/lang/LinkageError; {:try_start_8 .. :try_end_b} :catch_c
+
+    .line 97
+    goto :goto_12
+
+    .line 95
+    :catch_c
+    move-exception v0
+
+    .line 96
+    const-string v1, "dialog scope"
+
+    invoke-static {v1, v0}, Lcom/android/systemui/volume/oneui/OneUiVolume;->logError(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 98
+    :goto_12
+    return-void
+.end method
+
 .method private static themeId(Landroid/content/Context;)I
     .registers 4
 
@@ -175,7 +224,7 @@
 .method synthetic lambda$onTouchEvent$0$com-android-systemui-volume-oneui-VolumeDialog()V
     .registers 3
 
-    .line 101
+    .line 110
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog;->visibilityInteractor:Lcom/android/systemui/volume/oneui/VolumeDialogVisibilityInteractor;
 
     const/4 v1, 0x1
@@ -226,21 +275,21 @@
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/volume/oneui/VolumeDialogLayout;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 89
+    .line 86
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 3
 
-    .line 98
+    .line 107
     invoke-virtual {p0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->isShowing()Z
 
     move-result v0
 
     if-eqz v0, :cond_17
 
-    .line 99
+    .line 108
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p1
@@ -249,19 +298,19 @@
 
     if-ne p1, v0, :cond_17
 
-    .line 100
+    .line 109
     new-instance p1, Lcom/android/systemui/volume/oneui/VolumeDialog$$ExternalSyntheticLambda0;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/volume/oneui/VolumeDialog$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/volume/oneui/VolumeDialog;)V
 
     invoke-static {p1}, Lcom/android/systemui/volume/oneui/OneUiVolume;->safe(Ljava/lang/Runnable;)V
 
-    .line 102
+    .line 111
     const/4 p1, 0x1
 
     return p1
 
-    .line 105
+    .line 114
     :cond_17
     const/4 p1, 0x0
 

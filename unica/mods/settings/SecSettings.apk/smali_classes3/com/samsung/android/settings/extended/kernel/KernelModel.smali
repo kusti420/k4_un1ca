@@ -396,7 +396,7 @@
 .method static bootId()Ljava/lang/String;
     .registers 2
 
-    .line 1160
+    .line 1169
     new-instance v0, Ljava/io/File;
 
     const-string v1, "/proc/sys/kernel/random/boot_id"
@@ -407,7 +407,7 @@
 
     move-result-object v0
 
-    .line 1161
+    .line 1170
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -442,7 +442,7 @@
         }
     .end annotation
 
-    .line 1140
+    .line 1149
     new-instance v0, Ljava/io/FileInputStream;
 
     invoke-direct {v0, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
@@ -456,11 +456,11 @@
 
     const/high16 p1, 0x100000
 
-    .line 1141
+    .line 1150
     :try_start_c
     new-array p1, p1, [B
 
-    .line 1142
+    .line 1151
     :goto_e
     invoke-virtual {v0, p1}, Ljava/io/InputStream;->read([B)I
 
@@ -474,7 +474,7 @@
 
     goto :goto_e
 
-    .line 1143
+    .line 1152
     :cond_19
     invoke-virtual {p0}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
 
@@ -484,7 +484,7 @@
     :try_end_20
     .catchall {:try_start_c .. :try_end_20} :catchall_27
 
-    .line 1144
+    .line 1153
     :try_start_20
     invoke-virtual {p0}, Ljava/io/FileOutputStream;->close()V
     :try_end_23
@@ -497,7 +497,7 @@
     :catchall_27
     move-exception p1
 
-    .line 1140
+    .line 1149
     :try_start_28
     invoke-virtual {p0}, Ljava/io/FileOutputStream;->close()V
     :try_end_2b
@@ -538,7 +538,7 @@
 .method private static copyVerified(Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;)Ljava/lang/String;
     .registers 7
 
-    .line 1073
+    .line 1082
     const-string v0, "io"
 
     new-instance v1, Ljava/io/File;
@@ -565,7 +565,7 @@
 
     invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 1075
+    .line 1084
     :try_start_1e
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->src:Ljava/io/File;
 
@@ -597,13 +597,13 @@
 
     goto :goto_59
 
-    .line 1076
+    .line 1085
     :cond_3a
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->src:Ljava/io/File;
 
     invoke-static {v2, v1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->copy(Ljava/io/File;Ljava/io/File;)V
 
-    .line 1077
+    .line 1086
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->sha256:Ljava/lang/String;
 
     invoke-static {v1, v4}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->sha256(Ljava/io/File;Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
@@ -629,14 +629,14 @@
     :cond_54
     return-object v4
 
-    .line 1078
+    .line 1087
     :cond_55
     :goto_55
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
     return-object v0
 
-    .line 1075
+    .line 1084
     :cond_59
     :goto_59
     const-string p0, "damaged"
@@ -645,7 +645,7 @@
 
     return-object p0
 
-    .line 1083
+    .line 1092
     :catch_5c
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
@@ -655,7 +655,7 @@
 .method static fresh(Ljava/io/File;JLjava/lang/String;)Z
     .registers 8
 
-    .line 681
+    .line 690
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -677,7 +677,7 @@
     :cond_10
     const/4 p1, 0x0
 
-    .line 683
+    .line 692
     :try_start_11
     invoke-static {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->sha256(Ljava/io/File;Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
 
@@ -708,12 +708,12 @@
         }
     .end annotation
 
-    .line 1034
+    .line 1043
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1035
+    .line 1044
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->pending()Z
 
     move-result v1
@@ -734,7 +734,7 @@
 
     goto/16 :goto_17b
 
-    .line 1036
+    .line 1045
     :cond_19
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEntries:Ljava/util/List;
 
@@ -762,14 +762,14 @@
 
     check-cast v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
-    .line 1037
+    .line 1046
     iget-boolean v6, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->isDefault:Z
 
     if-eqz v6, :cond_36
 
     goto :goto_1f
 
-    .line 1038
+    .line 1047
     :cond_36
     new-instance v6, Ljava/io/File;
 
@@ -791,7 +791,7 @@
 
     invoke-direct {v6, v7, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1039
+    .line 1048
     invoke-virtual {v6}, Ljava/io/File;->exists()Z
 
     move-result v2
@@ -822,7 +822,7 @@
 
     goto :goto_1f
 
-    .line 1041
+    .line 1050
     :cond_6e
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
 
@@ -830,14 +830,14 @@
 
     move-result-object v1
 
-    .line 1042
+    .line 1051
     const-string v2, ".zip.part"
 
     const/4 v6, 0x0
 
     if-eqz v1, :cond_aa
 
-    .line 1043
+    .line 1052
     array-length v7, v1
 
     move v8, v6
@@ -847,7 +847,7 @@
 
     aget-object v9, v1, v8
 
-    .line 1044
+    .line 1053
     invoke-virtual {v9, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v10
@@ -889,7 +889,7 @@
 
     goto :goto_7b
 
-    .line 1049
+    .line 1058
     :cond_aa
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mCacheDir:Ljava/io/File;
 
@@ -899,7 +899,7 @@
 
     if-eqz v1, :cond_fc
 
-    .line 1051
+    .line 1060
     array-length v4, v1
 
     move v7, v6
@@ -909,7 +909,7 @@
 
     aget-object v8, v1, v7
 
-    .line 1052
+    .line 1061
     const-string v9, "k4-kernel-"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -938,7 +938,7 @@
     :cond_ce
     move v9, v6
 
-    .line 1053
+    .line 1062
     :goto_cf
     new-instance v10, Ljava/io/File;
 
@@ -946,7 +946,7 @@
 
     invoke-direct {v10, v11, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1054
+    .line 1063
     const-string v11, "k4-kernel-script.stage"
 
     invoke-virtual {v8, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -957,7 +957,7 @@
 
     if-eqz v8, :cond_f9
 
-    .line 1055
+    .line 1064
     :cond_e0
     invoke-virtual {v10}, Ljava/io/File;->delete()Z
 
@@ -986,13 +986,13 @@
 
     goto :goto_b4
 
-    .line 1058
+    .line 1067
     :cond_fc
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v1
 
-    .line 1059
+    .line 1068
     iget-object v2, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
 
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
@@ -1003,21 +1003,21 @@
 
     move-result v2
 
-    .line 1060
+    .line 1069
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->restoreFresh()Z
 
     move-result v3
 
     if-nez v3, :cond_17b
 
-    .line 1061
+    .line 1070
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->restoreZip()Ljava/io/File;
 
     move-result-object v6
 
     if-eqz v2, :cond_138
 
-    .line 1063
+    .line 1072
     invoke-virtual {v6}, Ljava/io/File;->exists()Z
 
     move-result p0
@@ -1050,7 +1050,7 @@
 
     return-object v0
 
-    .line 1065
+    .line 1074
     :cond_138
     new-instance v4, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;
 
@@ -1070,7 +1070,7 @@
 
     if-nez p0, :cond_15e
 
-    .line 1066
+    .line 1075
     invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -1123,7 +1123,7 @@
 .method private kernelJobQueued()Z
     .registers 7
 
-    .line 821
+    .line 830
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->recoveryQueue()Ljava/util/List;
 
     move-result-object v0
@@ -1134,7 +1134,7 @@
 
     return v1
 
-    .line 823
+    .line 832
     :cond_8
     new-instance v2, Ljava/io/File;
 
@@ -1160,7 +1160,7 @@
 
     move-result-object v2
 
-    .line 824
+    .line 833
     new-instance v3, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
@@ -1183,7 +1183,7 @@
 
     move-result-object p0
 
-    .line 825
+    .line 834
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -1201,7 +1201,7 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 826
+    .line 835
     invoke-virtual {v3, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v4
@@ -1230,7 +1230,7 @@
 
     const/4 p6, 0x0
 
-    .line 733
+    .line 742
     aget-wide p6, p1, p6
 
     add-long/2addr p6, p4
@@ -1256,7 +1256,7 @@
 
     const/16 v1, 0x5f
 
-    .line 649
+    .line 658
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object p0
@@ -1285,7 +1285,7 @@
 .method static ors(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 848
+    .line 857
     const-string v0, "a52s-k612-backup"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1294,16 +1294,16 @@
 
     if-eqz p1, :cond_b
 
-    .line 849
+    .line 858
     const-string p1, "cmd b=/data/media/0; t=$b/a52s-k612-backup; if [ -d \"$t\" ] && [ ! -L \"$t\" ]; then u=$(stat -c %u \"$b/Download\" 2>/dev/null) || u=1023; case \"$u\" in \'\'|0|*[!0-9]*) u=1023;; esac; for d in \"$t\"/*; do [ -d \"$d\" ] && [ ! -L \"$d\" ] && [ -f \"$d/info.txt\" ] && [ -f \"$d/SHA256SUMS\" ] && [ -f \"$d/boot.img\" ] || continue; chown \"$u:1023\" \"$t\" \"$d\" && chmod 2770 \"$t\" \"$d\"; done; fi; true\n"
 
     goto :goto_d
 
-    .line 853
+    .line 862
     :cond_b
     const-string p1, ""
 
-    .line 858
+    .line 867
     :goto_d
     invoke-virtual {p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -1680,7 +1680,7 @@
 .method private prepareLocked(Ljava/lang/String;ZLcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
     .registers 16
 
-    .line 711
+    .line 720
     const-string v0, "damaged"
 
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->choice(Ljava/lang/String;)Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
@@ -1689,7 +1689,7 @@
 
     if-eqz p1, :cond_14e
 
-    .line 712
+    .line 721
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v1
@@ -1698,7 +1698,7 @@
 
     goto/16 :goto_14e
 
-    .line 713
+    .line 722
     :cond_10
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->powerOk()Z
 
@@ -1710,7 +1710,7 @@
 
     return-object v2
 
-    .line 714
+    .line 723
     :cond_19
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->tetheringBlock(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/lang/String;
 
@@ -1720,7 +1720,7 @@
 
     if-eqz v1, :cond_30
 
-    .line 715
+    .line 724
     iget-boolean v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mModuleFails:Z
 
     if-nez v3, :cond_2d
@@ -1733,13 +1733,13 @@
 
     if-nez v1, :cond_30
 
-    .line 716
+    .line 725
     :cond_2d
     const-string p0, "tethering"
 
     return-object p0
 
-    .line 717
+    .line 726
     :cond_30
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->orsFile()Ljava/io/File;
 
@@ -1770,7 +1770,7 @@
 
     aget-object v6, v1, v4
 
-    .line 718
+    .line 727
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v7
@@ -1791,7 +1791,7 @@
 
     return-object p0
 
-    .line 720
+    .line 729
     :cond_5d
     invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -1816,32 +1816,32 @@
 
     goto :goto_43
 
-    .line 722
+    .line 731
     :cond_71
     invoke-virtual {p0, p1, p2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->plan(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;Z)Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
     move-result-object p2
 
-    .line 723
+    .line 732
     iget-object v1, p2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->shortOf:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     if-eqz v1, :cond_80
 
-    .line 724
+    .line 733
     iget-object p1, p2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->shortOf:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mShort:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
-    .line 725
+    .line 734
     const-string p0, "space"
 
     return-object p0
 
-    .line 727
+    .line 736
     :cond_80
     iget-object v1, p2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->copies:Ljava/util/List;
 
-    .line 729
+    .line 738
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
@@ -1876,17 +1876,17 @@
 
     const/4 v4, 0x1
 
-    .line 731
+    .line 740
     new-array v4, v4, [J
 
     aput-wide v6, v4, v3
 
-    .line 732
+    .line 741
     new-instance v6, Lcom/samsung/android/settings/extended/kernel/KernelModel$$ExternalSyntheticLambda0;
 
     invoke-direct {v6, p3, v4, v8, v9}, Lcom/samsung/android/settings/extended/kernel/KernelModel$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;[JJ)V
 
-    .line 735
+    .line 744
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p3
@@ -1904,7 +1904,7 @@
 
     check-cast v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;
 
-    .line 737
+    .line 746
     :try_start_b6
     iget-object v7, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->src:Ljava/io/File;
 
@@ -1936,7 +1936,7 @@
 
     goto :goto_121
 
-    .line 741
+    .line 750
     :cond_d1
     aget-wide v7, v4, v3
 
@@ -1946,7 +1946,7 @@
 
     aput-wide v7, v4, v3
 
-    .line 742
+    .line 751
     new-instance v7, Ljava/io/File;
 
     iget-object v8, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->dst:Ljava/io/File;
@@ -1971,13 +1971,13 @@
 
     invoke-direct {v7, v8}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 744
+    .line 753
     :try_start_f4
     iget-object v8, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->src:Ljava/io/File;
 
     invoke-static {v8, v7}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->copy(Ljava/io/File;Ljava/io/File;)V
 
-    .line 745
+    .line 754
     iget-object v8, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->sha256:Ljava/lang/String;
 
     invoke-static {v7, v6}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->sha256(Ljava/io/File;Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
@@ -1990,12 +1990,12 @@
 
     if-nez v8, :cond_109
 
-    .line 746
+    .line 755
     invoke-virtual {v7}, Ljava/io/File;->delete()Z
 
     return-object v5
 
-    .line 749
+    .line 758
     :cond_109
     iget-object v8, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;->dst:Ljava/io/File;
 
@@ -2005,14 +2005,14 @@
 
     if-nez v8, :cond_115
 
-    .line 750
+    .line 759
     invoke-virtual {v7}, Ljava/io/File;->delete()Z
     :try_end_114
     .catch Ljava/io/IOException; {:try_start_f4 .. :try_end_114} :catch_11d
 
     return-object v5
 
-    .line 757
+    .line 766
     :cond_115
     aget-wide v7, v4, v3
 
@@ -2024,7 +2024,7 @@
 
     goto :goto_aa
 
-    .line 754
+    .line 763
     :catch_11d
     invoke-virtual {v7}, Ljava/io/File;->delete()Z
 
@@ -2035,7 +2035,7 @@
     :goto_121
     return-object v0
 
-    .line 759
+    .line 768
     :cond_122
     iget-object p3, p2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zip:Ljava/io/File;
 
@@ -2051,7 +2051,7 @@
 
     return-object p0
 
-    .line 761
+    .line 770
     :cond_12f
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->powerOk()Z
 
@@ -2065,13 +2065,13 @@
 
     return-object p0
 
-    .line 762
+    .line 771
     :cond_13a
     sget-object p3, Lcom/samsung/android/settings/extended/kernel/KernelModel;->PUBLICATION:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {p3}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    .line 764
+    .line 773
     :try_start_13f
     invoke-direct {p0, p2, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->publish(Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/lang/String;
 
@@ -2079,7 +2079,7 @@
     :try_end_143
     .catchall {:try_start_13f .. :try_end_143} :catchall_147
 
-    .line 766
+    .line 775
     invoke-virtual {p3}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     return-object p0
@@ -2091,10 +2091,10 @@
 
     invoke-virtual {p1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 767
+    .line 776
     throw p0
 
-    .line 712
+    .line 721
     :cond_14e
     :goto_14e
     const-string p0, "unknown"
@@ -2105,33 +2105,33 @@
 .method private publish(Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/lang/String;
     .registers 11
 
-    .line 771
+    .line 780
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 772
+    .line 781
     const-string v1, "pending"
 
     iget-object v2, p2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 773
+    .line 782
     const-string v1, "boot"
 
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mBootId:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 774
+    .line 783
     const-string v1, "from"
 
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mRelease:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 775
+    .line 784
     sget-object v1, Lcom/samsung/android/settings/extended/kernel/KernelModel;->KEEP_KEYS:[Ljava/lang/String;
 
     array-length v2, v1
@@ -2149,7 +2149,7 @@
 
     goto :goto_1d
 
-    .line 776
+    .line 785
     :cond_27
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->writeState(Ljava/util/Map;)Z
 
@@ -2165,7 +2165,7 @@
 
     return-object p0
 
-    .line 777
+    .line 786
     :cond_34
     iget-object v0, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zip:Ljava/io/File;
 
@@ -2175,7 +2175,7 @@
 
     move-result-object p2
 
-    .line 778
+    .line 787
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->orsFile()Ljava/io/File;
 
     move-result-object v0
@@ -2186,10 +2186,10 @@
 
     if-nez v0, :cond_6e
 
-    .line 779
+    .line 788
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->cancelPending()V
 
-    .line 781
+    .line 790
     iget-object p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mCacheDir:Ljava/io/File;
 
     invoke-direct {p0, p2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->usable(Ljava/io/File;)J
@@ -2202,7 +2202,7 @@
 
     if-gez p2, :cond_69
 
-    .line 783
+    .line 792
     new-instance v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     const-string v3, "/cache"
@@ -2213,7 +2213,7 @@
 
     iput-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mShort:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
-    .line 784
+    .line 793
     const-string p2, "space"
 
     invoke-direct {p0, p1, p2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->unstage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;Ljava/lang/String;)Ljava/lang/String;
@@ -2222,7 +2222,7 @@
 
     return-object p0
 
-    .line 786
+    .line 795
     :cond_69
     invoke-direct {p0, p1, v1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->unstage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2230,7 +2230,7 @@
 
     return-object p0
 
-    .line 788
+    .line 797
     :cond_6e
     sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
@@ -2242,7 +2242,7 @@
 
     const/4 p2, 0x0
 
-    .line 790
+    .line 799
     :try_start_77
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->orsFile()Ljava/io/File;
 
@@ -2264,7 +2264,7 @@
 
     move-result-object v0
 
-    .line 791
+    .line 800
     invoke-interface {v0}, Ljava/nio/file/attribute/BasicFileAttributes;->fileKey()Ljava/lang/Object;
 
     move-result-object v0
@@ -2275,11 +2275,11 @@
 
     goto :goto_94
 
-    .line 792
+    .line 801
     :catch_92
     iput-object p2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedFileKey:Ljava/lang/Object;
 
-    .line 793
+    .line 802
     :goto_94
     iput-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
@@ -2299,12 +2299,12 @@
         }
     .end annotation
 
-    .line 1148
+    .line 1157
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1149
+    .line 1158
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v1
@@ -2313,7 +2313,7 @@
 
     goto :goto_3d
 
-    .line 1150
+    .line 1159
     :cond_c
     :try_start_c
     new-instance v1, Ljava/io/BufferedReader;
@@ -2332,7 +2332,7 @@
     :try_end_1d
     .catch Ljava/io/IOException; {:try_start_c .. :try_end_1d} :catch_3d
 
-    .line 1152
+    .line 1161
     :goto_1d
     :try_start_1d
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -2355,7 +2355,7 @@
 
     goto :goto_1d
 
-    .line 1153
+    .line 1162
     :cond_2f
     :try_start_2f
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
@@ -2367,7 +2367,7 @@
     :catchall_33
     move-exception p0
 
-    .line 1150
+    .line 1159
     :try_start_34
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
     :try_end_37
@@ -2394,12 +2394,12 @@
 .method private readStatus()Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
     .registers 15
 
-    .line 945
+    .line 954
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 946
+    .line 955
     const-string v1, "pending"
 
     const-string v2, ""
@@ -2410,12 +2410,12 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 947
+    .line 956
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 948
+    .line 957
     invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
     move-result v5
@@ -2434,7 +2434,7 @@
 
     if-nez v5, :cond_84
 
-    .line 949
+    .line 958
     const-string v5, "boot"
 
     invoke-interface {v0, v5, v2}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -2443,7 +2443,7 @@
 
     check-cast v12, Ljava/lang/String;
 
-    .line 951
+    .line 960
     iget-object v13, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mBootId:Ljava/lang/String;
 
     invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
@@ -2460,7 +2460,7 @@
 
     goto :goto_48
 
-    .line 953
+    .line 962
     :cond_3a
     iget-object v13, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mBootId:Ljava/lang/String;
 
@@ -2476,7 +2476,7 @@
 
     return-object p0
 
-    .line 952
+    .line 961
     :cond_48
     :goto_48
     invoke-direct {p0, v3}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->switchQueued(Ljava/lang/String;)Z
@@ -2491,19 +2491,19 @@
 
     return-object p0
 
-    .line 954
+    .line 963
     :cond_54
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v12
 
-    .line 955
+    .line 964
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 956
+    .line 965
     invoke-interface {v0, v5}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 957
+    .line 966
     const-string v1, "from"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2517,21 +2517,21 @@
     :cond_67
     move-object v1, v10
 
-    .line 958
+    .line 967
     :goto_68
     invoke-interface {v0, v8, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 959
+    .line 968
     invoke-interface {v0, v7, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     if-eqz v12, :cond_74
 
-    .line 961
+    .line 970
     invoke-interface {v0, v11, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_81
 
-    .line 962
+    .line 971
     :cond_74
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
@@ -2539,20 +2539,20 @@
 
     if-nez v1, :cond_7e
 
-    .line 963
+    .line 972
     invoke-interface {v0, v11, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_81
 
-    .line 965
+    .line 974
     :cond_7e
     invoke-interface {v0, v11}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 967
+    .line 976
     :goto_81
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->writeState(Ljava/util/Map;)Z
 
-    .line 969
+    .line 978
     :cond_84
     invoke-interface {v0, v8, v2}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2560,14 +2560,14 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 970
+    .line 979
     invoke-interface {v0, v7, v2}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Ljava/lang/String;
 
-    .line 971
+    .line 980
     invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -2582,7 +2582,7 @@
 
     return-object p0
 
-    .line 972
+    .line 981
     :cond_9d
     invoke-virtual {v10, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2598,13 +2598,13 @@
 
     return-object p0
 
-    .line 973
+    .line 982
     :cond_aa
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object p0
 
-    .line 974
+    .line 983
     invoke-interface {v0, v11, v2}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -2613,7 +2613,7 @@
 
     if-eqz p0, :cond_115
 
-    .line 975
+    .line 984
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -2636,7 +2636,7 @@
 
     if-eqz p0, :cond_115
 
-    .line 976
+    .line 985
     const-string p0, "keepResult"
 
     invoke-interface {v0, p0, v2}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -2645,7 +2645,7 @@
 
     check-cast p0, Ljava/lang/String;
 
-    .line 977
+    .line 986
     const-string v3, "keep"
 
     invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2672,7 +2672,7 @@
 
     if-eqz v3, :cond_10e
 
-    .line 978
+    .line 987
     :cond_ee
     invoke-virtual {v4, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2693,7 +2693,7 @@
 
     check-cast p0, Ljava/lang/String;
 
-    .line 979
+    .line 988
     :goto_ff
     new-instance v3, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
 
@@ -2711,7 +2711,7 @@
 
     return-object v3
 
-    .line 981
+    .line 990
     :cond_10e
     new-instance p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
 
@@ -2721,7 +2721,7 @@
 
     return-object p0
 
-    .line 983
+    .line 992
     :cond_115
     new-instance p0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
 
@@ -2735,7 +2735,7 @@
 
     if-eqz p1, :cond_5
 
-    .line 670
+    .line 679
     const-string p1, "--update_package=@/cache/recovery/k4-kernel-switch\n"
 
     goto :goto_7
@@ -2743,7 +2743,7 @@
     :cond_5
     const-string p1, ""
 
-    .line 671
+    .line 680
     :goto_7
     invoke-virtual {p0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -2783,12 +2783,12 @@
         }
     .end annotation
 
-    .line 799
+    .line 808
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->orsFile()Ljava/io/File;
 
     move-result-object p0
 
-    .line 800
+    .line 809
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v0
@@ -2809,7 +2809,7 @@
 
     return-object p0
 
-    .line 801
+    .line 810
     :cond_17
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -2831,7 +2831,7 @@
 
     return-object v1
 
-    .line 803
+    .line 812
     :cond_29
     :try_start_29
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
@@ -2850,7 +2850,7 @@
 
     return-object v1
 
-    .line 804
+    .line 813
     :cond_39
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -2878,7 +2878,7 @@
         }
     .end annotation
 
-    .line 1121
+    .line 1130
     :try_start_0
     const-string v0, "SHA-256"
 
@@ -2888,25 +2888,25 @@
     :try_end_6
     .catch Ljava/security/NoSuchAlgorithmException; {:try_start_0 .. :try_end_6} :catch_5b
 
-    .line 1125
+    .line 1134
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
     move-result-wide v1
 
-    .line 1126
+    .line 1135
     new-instance v3, Ljava/io/FileInputStream;
 
     invoke-direct {v3, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     const/high16 p0, 0x100000
 
-    .line 1127
+    .line 1136
     :try_start_11
     new-array p0, p0, [B
 
     const-wide/16 v4, 0x0
 
-    .line 1128
+    .line 1137
     :cond_15
     :goto_15
     invoke-virtual {v3, p0}, Ljava/io/InputStream;->read([B)I
@@ -2917,7 +2917,7 @@
 
     if-lez v6, :cond_27
 
-    .line 1129
+    .line 1138
     invoke-virtual {v0, p0, v7, v6}, Ljava/security/MessageDigest;->update([BII)V
 
     int-to-long v6, v6
@@ -2926,23 +2926,23 @@
 
     if-eqz p1, :cond_15
 
-    .line 1131
+    .line 1140
     invoke-interface {p1, v4, v5, v1, v2}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;->progress(JJ)V
     :try_end_26
     .catchall {:try_start_11 .. :try_end_26} :catchall_51
 
     goto :goto_15
 
-    .line 1133
+    .line 1142
     :cond_27
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
-    .line 1134
+    .line 1143
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1135
+    .line 1144
     invoke-virtual {v0}, Ljava/security/MessageDigest;->digest()[B
 
     move-result-object p1
@@ -2974,7 +2974,7 @@
 
     goto :goto_34
 
-    .line 1136
+    .line 1145
     :cond_4c
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2985,7 +2985,7 @@
     :catchall_51
     move-exception p0
 
-    .line 1126
+    .line 1135
     :try_start_52
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_55
@@ -3004,7 +3004,7 @@
     :catch_5b
     move-exception p0
 
-    .line 1123
+    .line 1132
     new-instance p1, Ljava/io/IOException;
 
     invoke-direct {p1, p0}, Ljava/io/IOException;-><init>(Ljava/lang/Throwable;)V
@@ -3015,7 +3015,7 @@
 .method private switchQueued(Ljava/lang/String;)Z
     .registers 7
 
-    .line 812
+    .line 821
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->entry(Ljava/lang/String;)Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object p1
@@ -3026,7 +3026,7 @@
 
     return v0
 
-    .line 814
+    .line 823
     :cond_8
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->recoveryQueue()Ljava/util/List;
 
@@ -3034,7 +3034,7 @@
 
     if-eqz v1, :cond_46
 
-    .line 815
+    .line 824
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->stagedZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
 
     move-result-object v2
@@ -3061,7 +3061,7 @@
 
     if-nez v2, :cond_46
 
-    .line 816
+    .line 825
     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->installZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
 
     move-result-object p0
@@ -3109,7 +3109,7 @@
         }
     .end annotation
 
-    .line 552
+    .line 561
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "Tethering "
@@ -3126,7 +3126,7 @@
 
     move-result-object p0
 
-    .line 553
+    .line 562
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -3240,7 +3240,7 @@
 .method private unstage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 833
+    .line 842
     iget-boolean p0, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zipInCache:Z
 
     if-eqz p0, :cond_2c
@@ -3249,12 +3249,12 @@
 
     if-eqz p0, :cond_2c
 
-    .line 834
+    .line 843
     iget-object p0, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zip:Ljava/io/File;
 
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
-    .line 835
+    .line 844
     new-instance p0, Ljava/io/File;
 
     iget-object p1, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;->zip:Ljava/io/File;
@@ -3288,7 +3288,7 @@
 .method private usable(Ljava/io/File;)J
     .registers 2
 
-    .line 587
+    .line 596
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
 
     if-nez p0, :cond_9
@@ -3310,14 +3310,14 @@
 .method static writeOrs(Ljava/io/File;Ljava/lang/String;)Z
     .registers 8
 
-    .line 868
+    .line 877
     sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
     move-result-object p1
 
-    .line 869
+    .line 878
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -3330,7 +3330,7 @@
 
     const/4 v1, 0x0
 
-    .line 871
+    .line 880
     :try_start_12
     invoke-virtual {v0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -3354,7 +3354,7 @@
 
     invoke-static {v2}, Ljava/nio/file/Files;->delete(Ljava/nio/file/Path;)V
 
-    .line 872
+    .line 881
     :cond_29
     invoke-virtual {v0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -3364,18 +3364,18 @@
 
     invoke-static {v2, v3}, Ljava/nio/file/Files;->createFile(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
 
-    .line 873
+    .line 882
     new-instance v2, Ljava/io/FileOutputStream;
 
     invoke-direct {v2, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_37
     .catch Ljava/io/IOException; {:try_start_12 .. :try_end_37} :catch_6c
 
-    .line 874
+    .line 883
     :try_start_37
     invoke-virtual {v2, p1}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 875
+    .line 884
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
 
     move-result-object v3
@@ -3384,11 +3384,11 @@
     :try_end_41
     .catchall {:try_start_37 .. :try_end_41} :catchall_62
 
-    .line 876
+    .line 885
     :try_start_41
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
 
-    .line 877
+    .line 886
     invoke-virtual {v0}, Ljava/io/File;->length()J
 
     move-result-wide v2
@@ -3401,12 +3401,12 @@
 
     if-eqz p1, :cond_52
 
-    .line 878
+    .line 887
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     return v1
 
-    .line 881
+    .line 890
     :cond_52
     invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -3418,7 +3418,7 @@
 
     invoke-static {p0, p1}, Ljava/nio/file/Files;->createLink(Ljava/nio/file/Path;Ljava/nio/file/Path;)Ljava/nio/file/Path;
 
-    .line 882
+    .line 891
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
     :try_end_60
     .catch Ljava/io/IOException; {:try_start_41 .. :try_end_60} :catch_6c
@@ -3430,7 +3430,7 @@
     :catchall_62
     move-exception p0
 
-    .line 873
+    .line 882
     :try_start_63
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
     :try_end_66
@@ -3449,7 +3449,7 @@
     :try_end_6c
     .catch Ljava/io/IOException; {:try_start_68 .. :try_end_6c} :catch_6c
 
-    .line 885
+    .line 894
     :catch_6c
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
@@ -3461,12 +3461,12 @@
 .method abortPrepared()V
     .registers 10
 
-    .line 901
+    .line 910
     sget-object v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 902
+    .line 911
     :try_start_3
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
@@ -3476,13 +3476,13 @@
 
     return-void
 
-    .line 903
+    .line 912
     :cond_9
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->orsFile()Ljava/io/File;
 
     move-result-object v1
 
-    .line 904
+    .line 913
     sget-object v2, Lcom/samsung/android/settings/extended/kernel/KernelModel;->PUBLICATION:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
@@ -3491,7 +3491,7 @@
 
     const/4 v3, 0x0
 
-    .line 906
+    .line 915
     :try_start_13
     invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -3509,7 +3509,7 @@
 
     if-nez v4, :cond_75
 
-    .line 907
+    .line 916
     invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v4
@@ -3526,7 +3526,7 @@
 
     move-result-object v4
 
-    .line 909
+    .line 918
     invoke-interface {v4}, Ljava/nio/file/attribute/BasicFileAttributes;->isRegularFile()Z
 
     move-result v5
@@ -3547,7 +3547,7 @@
 
     if-eqz v5, :cond_6a
 
-    .line 910
+    .line 919
     invoke-interface {v4}, Ljava/nio/file/attribute/BasicFileAttributes;->size()J
 
     move-result-wide v4
@@ -3562,7 +3562,7 @@
 
     if-nez v4, :cond_6a
 
-    .line 911
+    .line 920
     invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
     move-result-object v4
@@ -3579,7 +3579,7 @@
 
     goto :goto_6a
 
-    .line 912
+    .line 921
     :cond_62
     invoke-virtual {v1}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
 
@@ -3592,19 +3592,19 @@
 
     goto :goto_75
 
-    .line 919
+    .line 928
     :cond_6a
     :goto_6a
     :try_start_6a
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedFileKey:Ljava/lang/Object;
 
-    .line 920
+    .line 929
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedScript:[B
 
-    .line 921
+    .line 930
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
-    .line 922
+    .line 931
     invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     monitor-exit v0
@@ -3613,13 +3613,13 @@
 
     return-void
 
-    .line 914
+    .line 923
     :cond_75
     :goto_75
     :try_start_75
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->cancelPending()V
 
-    .line 915
+    .line 924
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
     const-string v4, "io"
@@ -3629,17 +3629,17 @@
     .catch Ljava/io/IOException; {:try_start_75 .. :try_end_7f} :catch_96
     .catchall {:try_start_75 .. :try_end_7f} :catchall_89
 
-    .line 919
+    .line 928
     :try_start_7f
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedFileKey:Ljava/lang/Object;
 
-    .line 920
+    .line 929
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedScript:[B
 
-    .line 921
+    .line 930
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
-    .line 922
+    .line 931
     invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     goto :goto_a1
@@ -3647,39 +3647,39 @@
     :catchall_89
     move-exception v1
 
-    .line 919
+    .line 928
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedFileKey:Ljava/lang/Object;
 
-    .line 920
+    .line 929
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedScript:[B
 
-    .line 921
+    .line 930
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
-    .line 922
+    .line 931
     sget-object p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->PUBLICATION:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 923
+    .line 932
     throw v1
 
-    .line 919
+    .line 928
     :catch_96
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedFileKey:Ljava/lang/Object;
 
-    .line 920
+    .line 929
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPreparedScript:[B
 
-    .line 921
+    .line 930
     iput-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
-    .line 922
+    .line 931
     sget-object p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->PUBLICATION:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 924
+    .line 933
     :goto_a1
     monitor-exit v0
 
@@ -3707,22 +3707,22 @@
 .method acknowledge()V
     .registers 6
 
-    .line 988
+    .line 997
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 989
+    .line 998
     const-string v1, "result"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 990
+    .line 999
     const-string v1, "resultId"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 991
+    .line 1000
     sget-object v1, Lcom/samsung/android/settings/extended/kernel/KernelModel;->KEEP_KEYS:[Ljava/lang/String;
 
     array-length v2, v1
@@ -3740,13 +3740,13 @@
 
     goto :goto_12
 
-    .line 992
+    .line 1001
     :cond_1c
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 993
+    .line 1002
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -3755,16 +3755,16 @@
 
     if-eqz v2, :cond_2c
 
-    .line 994
+    .line 1003
     invoke-interface {v0, v3}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_2f
 
-    .line 996
+    .line 1005
     :cond_2c
     invoke-interface {v0, v3, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 998
+    .line 1007
     :goto_2f
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->writeState(Ljava/util/Map;)Z
 
@@ -3811,27 +3811,27 @@
 .method cancelPending()V
     .registers 3
 
-    .line 892
+    .line 901
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 893
+    .line 902
     const-string v1, "pending"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 894
+    .line 903
     const-string v1, "boot"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 895
+    .line 904
     const-string v1, "from"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 896
+    .line 905
     invoke-virtual {p0, v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->writeState(Ljava/util/Map;)Z
 
     return-void
@@ -4021,12 +4021,12 @@
         }
     .end annotation
 
-    .line 1028
+    .line 1037
     sget-object v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 1029
+    .line 1038
     :try_start_3
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->housekeepingLocked()Ljava/util/List;
 
@@ -4039,7 +4039,7 @@
     :catchall_9
     move-exception p0
 
-    .line 1030
+    .line 1039
     monitor-exit v0
     :try_end_b
     .catchall {:try_start_3 .. :try_end_b} :catchall_9
@@ -4050,7 +4050,7 @@
 .method installZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
     .registers 5
 
-    .line 574
+    .line 583
     iget-boolean v0, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->isDefault:Z
 
     if-eqz v0, :cond_9
@@ -4092,12 +4092,12 @@
 .method keepStatus()Ljava/lang/String;
     .registers 7
 
-    .line 1007
+    .line 1016
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object p0
 
-    .line 1008
+    .line 1017
     const-string v0, "keep"
 
     const-string v1, ""
@@ -4108,7 +4108,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 1009
+    .line 1018
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -4117,7 +4117,7 @@
 
     return-object v1
 
-    .line 1010
+    .line 1019
     :cond_15
     const-string v2, "keepResult"
 
@@ -4129,7 +4129,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 1011
+    .line 1020
     const-string v4, "keepWhy"
 
     invoke-interface {p0, v4, v1}, Ljava/util/Map;->getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -4138,7 +4138,7 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 1012
+    .line 1021
     const-string v5, "running"
 
     invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4147,12 +4147,12 @@
 
     if-eqz v5, :cond_33
 
-    .line 1014
+    .line 1023
     const-string v2, "failed"
 
     const-string v4, "interrupted"
 
-    .line 1016
+    .line 1025
     :cond_33
     const-string v5, "keepRom"
 
@@ -4162,7 +4162,7 @@
 
     check-cast p0, Ljava/lang/String;
 
-    .line 1017
+    .line 1026
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -4230,7 +4230,7 @@
 .method lastPlan()Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
     .registers 1
 
-    .line 644
+    .line 653
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mPlan:Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
     return-object p0
@@ -4239,7 +4239,7 @@
 .method lastShort()Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
     .registers 1
 
-    .line 639
+    .line 648
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mShort:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     return-object p0
@@ -4257,7 +4257,7 @@
 .method orsFile()Ljava/io/File;
     .registers 3
 
-    .line 583
+    .line 592
     new-instance v0, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mCacheDir:Ljava/io/File;
@@ -4272,7 +4272,7 @@
 .method pending()Z
     .registers 3
 
-    .line 1002
+    .line 1011
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readState()Ljava/util/Map;
 
     move-result-object p0
@@ -4303,12 +4303,12 @@
 
     move-object/from16 v1, p1
 
-    .line 600
+    .line 609
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 601
+    .line 610
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v2
@@ -4324,7 +4324,7 @@
 
     if-eqz p2, :cond_23
 
-    .line 603
+    .line 612
     iget-object v5, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->backups:Ljava/lang/String;
 
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
@@ -4349,7 +4349,7 @@
 
     if-eqz v5, :cond_4e
 
-    .line 604
+    .line 613
     iget-object v8, v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mRelease:Ljava/lang/String;
 
     invoke-virtual {v5, v8}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->matches(Ljava/lang/String;)Z
@@ -4370,7 +4370,7 @@
 
     iget-object v9, v5, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->backups:Ljava/lang/String;
 
-    .line 605
+    .line 614
     invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
@@ -4399,7 +4399,7 @@
 
     if-eqz p2, :cond_61
 
-    .line 606
+    .line 615
     iget-object v10, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->backups:Ljava/lang/String;
 
     invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
@@ -4422,14 +4422,14 @@
 
     add-long/2addr v12, v10
 
-    .line 607
+    .line 616
     iget-object v5, v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mCacheDir:Ljava/io/File;
 
     invoke-direct {v0, v5}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->usable(Ljava/io/File;)J
 
     move-result-wide v16
 
-    .line 608
+    .line 617
     iget-wide v10, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->size:J
 
     add-long/2addr v10, v12
@@ -4446,7 +4446,7 @@
     :goto_75
     if-eqz v6, :cond_7a
 
-    .line 609
+    .line 618
     iget-wide v10, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->size:J
 
     goto :goto_7b
@@ -4457,14 +4457,14 @@
     :goto_7b
     add-long v18, v12, v10
 
-    .line 611
+    .line 620
     invoke-virtual {v0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->restoreFresh()Z
 
     move-result v5
 
     if-nez v5, :cond_9a
 
-    .line 612
+    .line 621
     new-instance v10, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;
 
     invoke-virtual {v0, v2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->systemPackage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
@@ -4483,7 +4483,7 @@
 
     invoke-interface {v3, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 613
+    .line 622
     iget-wide v10, v2, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->size:J
 
     goto :goto_9b
@@ -4494,12 +4494,12 @@
     :goto_9b
     if-eqz v6, :cond_ba
 
-    .line 617
+    .line 626
     invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->stagedZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
 
     move-result-object v22
 
-    .line 618
+    .line 627
     new-instance v20, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;
 
     invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->systemPackage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
@@ -4524,18 +4524,18 @@
 
     goto :goto_dd
 
-    .line 620
+    .line 629
     :cond_ba
     invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->installZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
 
     move-result-object v25
 
-    .line 621
+    .line 630
     iget-boolean v2, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->isDefault:Z
 
     if-nez v2, :cond_db
 
-    .line 622
+    .line 631
     new-instance v23, Lcom/samsung/android/settings/extended/kernel/KernelModel$Copy;
 
     invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->systemPackage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
@@ -4556,7 +4556,7 @@
 
     invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 623
+    .line 632
     iget-wide v1, v1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->size:J
 
     add-long/2addr v10, v1
@@ -4580,7 +4580,7 @@
 
     if-gez v2, :cond_f4
 
-    .line 629
+    .line 638
     new-instance v14, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     const-string v15, "/cache"
@@ -4596,7 +4596,7 @@
 
     if-lez v2, :cond_10c
 
-    .line 631
+    .line 640
     iget-object v2, v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
 
     invoke-direct {v0, v2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->usable(Ljava/io/File;)J
@@ -4607,7 +4607,7 @@
 
     if-gez v0, :cond_10c
 
-    .line 632
+    .line 641
     new-instance v20, Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
     const-string v21, "/data"
@@ -4621,7 +4621,7 @@
     :cond_10c
     move-object v8, v4
 
-    .line 634
+    .line 643
     :goto_10d
     new-instance v0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
 
@@ -4635,7 +4635,7 @@
 
     return-object v0
 
-    .line 602
+    .line 611
     :cond_118
     :goto_118
     new-instance v0, Lcom/samsung/android/settings/extended/kernel/KernelModel$Plan;
@@ -4658,7 +4658,7 @@
 .method powerOk()Z
     .registers 1
 
-    .line 707
+    .line 716
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
 
     if-eqz p0, :cond_c
@@ -4682,21 +4682,21 @@
 .method prepare(Ljava/lang/String;ZLcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
     .registers 6
 
-    .line 698
+    .line 707
     sget-object v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
     const/4 v1, 0x0
 
-    .line 699
+    .line 708
     :try_start_4
     iput-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mShort:Lcom/samsung/android/settings/extended/kernel/KernelModel$Short;
 
-    .line 700
+    .line 709
     iput-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mBlockedVersion:Ljava/lang/String;
 
-    .line 701
+    .line 710
     invoke-direct {p0, p1, p2, p3}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->prepareLocked(Ljava/lang/String;ZLcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
 
     move-result-object p0
@@ -4708,7 +4708,7 @@
     :catchall_e
     move-exception p0
 
-    .line 702
+    .line 711
     monitor-exit v0
     :try_end_10
     .catchall {:try_start_4 .. :try_end_10} :catchall_e
@@ -4728,12 +4728,12 @@
         }
     .end annotation
 
-    .line 1091
+    .line 1100
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 1092
+    .line 1101
     new-instance v1, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
@@ -4766,7 +4766,7 @@
 
     const/16 v2, 0x3d
 
-    .line 1093
+    .line 1102
     invoke-virtual {v1, v2}, Ljava/lang/String;->indexOf(I)I
 
     move-result v2
@@ -4775,7 +4775,7 @@
 
     const/4 v3, 0x0
 
-    .line 1094
+    .line 1103
     invoke-virtual {v1, v3, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v3
@@ -4810,14 +4810,14 @@
 .method restoreFresh()Z
     .registers 4
 
-    .line 676
+    .line 685
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v0
 
     if-eqz v0, :cond_16
 
-    .line 677
+    .line 686
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->restoreZip()Ljava/io/File;
 
     move-result-object p0
@@ -4845,12 +4845,12 @@
 .method restoreZip()Ljava/io/File;
     .registers 5
 
-    .line 568
+    .line 577
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->defaultEntry()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object v0
 
-    .line 569
+    .line 578
     new-instance v1, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
@@ -5120,14 +5120,14 @@
 .method runningId()Ljava/lang/String;
     .registers 1
 
-    .line 558
+    .line 567
     invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->running()Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
     move-result-object p0
 
     if-nez p0, :cond_9
 
-    .line 559
+    .line 568
     const-string p0, ""
 
     return-object p0
@@ -5141,7 +5141,7 @@
 .method stagedZip(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
     .registers 5
 
-    .line 579
+    .line 588
     new-instance v0, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mCacheDir:Ljava/io/File;
@@ -5172,7 +5172,7 @@
 .method status()Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
     .registers 3
 
-    .line 936
+    .line 945
     sget-object v0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->PUBLICATION:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->tryLock()Z
@@ -5191,7 +5191,7 @@
 
     return-object p0
 
-    .line 938
+    .line 947
     :cond_11
     :try_start_11
     invoke-direct {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readStatus()Lcom/samsung/android/settings/extended/kernel/KernelModel$Status;
@@ -5200,7 +5200,7 @@
     :try_end_15
     .catchall {:try_start_11 .. :try_end_15} :catchall_19
 
-    .line 940
+    .line 949
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     return-object p0
@@ -5212,14 +5212,14 @@
 
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 941
+    .line 950
     throw p0
 .end method
 
 .method systemPackage(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Ljava/io/File;
     .registers 3
 
-    .line 563
+    .line 572
     new-instance v0, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mSystemDir:Ljava/io/File;
@@ -5241,166 +5241,67 @@
     .line 509
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mModuleFails:Z
 
+    .line 510
+    invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->tetheringMatters(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Z
+
+    move-result p1
+
     const/4 v2, 0x0
 
-    if-eqz p1, :cond_e8
-
-    .line 510
-    iget-object v3, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
-
-    const-string v4, "5.4"
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    const-string v5, "5.4-"
-
-    if-nez v3, :cond_1e
-
-    iget-object p1, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
-
-    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1e
-
-    goto/16 :goto_e8
-
-    .line 512
-    :cond_1e
-    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 513
-    iget-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
-
-    if-eqz v3, :cond_43
-
-    const-string v6, "ro.boot.a52sxq.k612vb"
-
-    invoke-interface {v3, v6}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->prop(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v6, "1"
-
-    invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_51
-
-    iget-object v3, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
-
-    const-string v7, "ro.boot.a52sxq.susfs"
-
-    .line 514
-    invoke-interface {v3, v7}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->prop(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v6, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_43
-
-    goto :goto_51
-
-    .line 515
-    :cond_43
-    invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_e8
-
-    invoke-virtual {p1, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_51
-
-    goto/16 :goto_e8
-
-    .line 516
-    :cond_51
-    :goto_51
-    iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
-
-    if-nez p1, :cond_56
+    if-nez p1, :cond_d
 
     return-object v2
 
-    .line 517
-    :cond_56
+    .line 511
+    :cond_d
+    iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
+
     invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object p1
 
-    .line 518
+    .line 512
     new-instance v3, Ljava/io/File;
 
     const-string v4, "a52_netd.o"
 
     invoke-direct {v3, p1, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 519
-    iget-object v4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
-
-    invoke-virtual {v4}, Ljava/io/File;->isFile()Z
-
-    move-result v4
-
-    if-nez v4, :cond_70
-
-    invoke-virtual {v3}, Ljava/io/File;->exists()Z
-
-    move-result v4
-
-    if-nez v4, :cond_70
-
-    return-object v2
-
-    .line 520
-    :cond_70
+    .line 513
     iget-object v4, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
 
-    if-nez v4, :cond_77
+    if-nez v4, :cond_21
 
     const-wide/16 v4, -0x1
 
-    goto :goto_7b
+    goto :goto_25
 
-    :cond_77
+    :cond_21
     invoke-interface {v4}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->tetheringVersion()J
 
     move-result-wide v4
 
-    :goto_7b
+    :goto_25
     const-wide/16 v6, 0x0
 
     cmp-long v6, v4, v6
 
-    if-gtz v6, :cond_84
+    if-gtz v6, :cond_2e
 
-    .line 521
+    .line 514
     const-string p0, "?"
 
     return-object p0
 
-    .line 522
-    :cond_84
+    .line 515
+    :cond_2e
     iget-object v6, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
 
     invoke-static {v6}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->readLines(Ljava/io/File;)Ljava/util/List;
 
     move-result-object v6
 
-    .line 526
+    .line 519
     new-instance v7, Ljava/io/File;
 
     new-instance v8, Ljava/lang/StringBuilder;
@@ -5421,31 +5322,31 @@
 
     invoke-direct {v7, p1, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 527
+    .line 520
     invoke-virtual {v7}, Ljava/io/File;->exists()Z
 
     move-result p1
 
-    if-eqz p1, :cond_a9
+    if-eqz p1, :cond_53
 
     move-object v3, v7
 
-    .line 529
-    :cond_a9
-    :try_start_a9
+    .line 522
+    :cond_53
+    :try_start_53
     invoke-static {v4, v5, v6}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->tetheringKnown(JLjava/util/List;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_7e
 
     invoke-virtual {v3}, Ljava/io/File;->isFile()Z
 
     move-result p1
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_7e
 
-    .line 530
+    .line 523
     invoke-static {v3, v2}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->sha256(Ljava/io/File;Lcom/samsung/android/settings/extended/kernel/KernelModel$Progress;)Ljava/lang/String;
 
     move-result-object p1
@@ -5469,54 +5370,180 @@
     invoke-interface {v6, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result p1
-    :try_end_d1
-    .catch Ljava/io/IOException; {:try_start_a9 .. :try_end_d1} :catch_d4
-    .catch Ljava/lang/SecurityException; {:try_start_a9 .. :try_end_d1} :catch_d4
+    :try_end_7b
+    .catch Ljava/io/IOException; {:try_start_53 .. :try_end_7b} :catch_7e
+    .catch Ljava/lang/SecurityException; {:try_start_53 .. :try_end_7b} :catch_7e
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_7e
 
     return-object v2
 
-    .line 535
-    :catch_d4
-    :cond_d4
+    .line 528
+    :catch_7e
+    :cond_7e
     iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
 
     invoke-interface {p1, v3}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->moduleCheck(Ljava/io/File;)I
 
     move-result p1
 
-    if-nez p1, :cond_dd
+    if-nez p1, :cond_87
 
     return-object v2
 
-    :cond_dd
+    :cond_87
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_e1
+    if-ne p1, v0, :cond_8b
 
     move v1, v0
 
-    .line 537
-    :cond_e1
+    .line 530
+    :cond_8b
     iput-boolean v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mModuleFails:Z
 
-    .line 538
+    .line 531
     invoke-static {v4, v5}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
+.end method
 
-    :cond_e8
-    :goto_e8
-    return-object v2
+.method tetheringMatters(Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;)Z
+    .registers 8
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_69
+
+    .line 540
+    iget-object v1, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
+
+    const-string v2, "5.4"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    const-string v3, "5.4-"
+
+    if-nez v1, :cond_18
+
+    iget-object p1, p1, Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;->id:Ljava/lang/String;
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_18
+
+    goto :goto_69
+
+    .line 542
+    :cond_18
+    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/kernel/KernelModel;->runningId()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 543
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
+
+    if-eqz v1, :cond_3d
+
+    const-string v4, "ro.boot.a52sxq.k612vb"
+
+    invoke-interface {v1, v4}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->prop(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v4, "1"
+
+    invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4a
+
+    iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
+
+    const-string v5, "ro.boot.a52sxq.susfs"
+
+    .line 544
+    invoke-interface {v1, v5}, Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;->prop(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3d
+
+    goto :goto_4a
+
+    .line 545
+    :cond_3d
+    invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_69
+
+    invoke-virtual {p1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4a
+
+    goto :goto_69
+
+    .line 546
+    :cond_4a
+    :goto_4a
+    iget-object p1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
+
+    if-eqz p1, :cond_69
+
+    invoke-virtual {p1}, Ljava/io/File;->isFile()Z
+
+    move-result p1
+
+    if-nez p1, :cond_67
+
+    new-instance p1, Ljava/io/File;
+
+    iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
+
+    .line 547
+    invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v1, "a52_netd.o"
+
+    invoke-direct {p1, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_69
+
+    :cond_67
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_69
+    :goto_69
+    return v0
 .end method
 
 .method tetheringStatus()Ljava/lang/String;
     .registers 6
 
-    .line 543
+    .line 552
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
 
     if-eqz v0, :cond_50
@@ -5529,7 +5556,7 @@
 
     goto :goto_50
 
-    .line 544
+    .line 553
     :cond_b
     iget-object v0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mEnv:Lcom/samsung/android/settings/extended/kernel/KernelModel$Env;
 
@@ -5551,12 +5578,12 @@
 
     if-gtz v2, :cond_1f
 
-    .line 545
+    .line 554
     const-string p0, "active Tethering version unknown (a switch back to the default would be refused)"
 
     return-object p0
 
-    .line 546
+    .line 555
     :cond_1f
     iget-object v2, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
 
@@ -5580,7 +5607,7 @@
     :goto_30
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mTetheringKnown:Ljava/io/File;
 
-    .line 547
+    .line 556
     invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -5607,7 +5634,7 @@
 
     return-object p0
 
-    .line 543
+    .line 552
     :cond_50
     :goto_50
     const-string p0, "no /system/etc/bpf/a52_netd.known"
@@ -5627,7 +5654,7 @@
         }
     .end annotation
 
-    .line 1100
+    .line 1109
     new-instance v0, Ljava/io/File;
 
     iget-object v1, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
@@ -5636,7 +5663,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1101
+    .line 1110
     new-instance v1, Ljava/io/File;
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelModel;->mOtaDir:Ljava/io/File;
@@ -5645,12 +5672,12 @@
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 1102
+    .line 1111
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1103
+    .line 1112
     invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object p1
@@ -5673,7 +5700,7 @@
 
     check-cast v2, Ljava/util/Map$Entry;
 
-    .line 1104
+    .line 1113
     invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v3
@@ -5718,7 +5745,7 @@
 
     goto :goto_1f
 
-    .line 1106
+    .line 1115
     :cond_5a
     :try_start_5a
     new-instance p1, Ljava/io/FileOutputStream;
@@ -5727,7 +5754,7 @@
     :try_end_5f
     .catch Ljava/io/IOException; {:try_start_5a .. :try_end_5f} :catch_85
 
-    .line 1107
+    .line 1116
     :try_start_5f
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -5741,7 +5768,7 @@
 
     invoke-virtual {p1, p0}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 1108
+    .line 1117
     invoke-virtual {p1}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
 
     move-result-object p0
@@ -5750,13 +5777,13 @@
     :try_end_73
     .catchall {:try_start_5f .. :try_end_73} :catchall_7b
 
-    .line 1109
+    .line 1118
     :try_start_73
     invoke-virtual {p1}, Ljava/io/FileOutputStream;->close()V
     :try_end_76
     .catch Ljava/io/IOException; {:try_start_73 .. :try_end_76} :catch_85
 
-    .line 1113
+    .line 1122
     invoke-virtual {v1, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     move-result p0
@@ -5766,7 +5793,7 @@
     :catchall_7b
     move-exception p0
 
-    .line 1106
+    .line 1115
     :try_start_7c
     invoke-virtual {p1}, Ljava/io/FileOutputStream;->close()V
     :try_end_7f
@@ -5785,7 +5812,7 @@
     :try_end_85
     .catch Ljava/io/IOException; {:try_start_81 .. :try_end_85} :catch_85
 
-    .line 1110
+    .line 1119
     :catch_85
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 

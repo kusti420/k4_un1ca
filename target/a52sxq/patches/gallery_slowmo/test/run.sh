@@ -43,5 +43,6 @@ bash test/fallback.sh
 bash test/audio.sh
 bash test/eos.sh
 bash test/codec.sh
+bash test/unmap.sh
 echo 'Gallery slow motion: 38 completion cases and packaged frame guard checked'
 bash test/budget.sh

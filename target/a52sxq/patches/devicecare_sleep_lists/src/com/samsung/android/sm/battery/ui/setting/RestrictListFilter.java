@@ -10,6 +10,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.database.ContentObserver;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
@@ -53,6 +54,8 @@ public final class RestrictListFilter {
     private static final long SOFT = 0x8L | 0x100000L;
     private static final Uri FAS = Uri.parse("content://com.sec.android.sdhms.fasprovider/ForcedAppStandby");
     private static final long WAIT_MS = 4000L;
+    /** Never stored: system_server (K4DeepSleepGuard.freeOnce) notifies its Uri after every MARs package load. */
+    private static final String LOADED = "k4_mars_loaded";
     private static final String[] ROLES = {"android.app.role.DIALER", "android.app.role.SMS", "android.app.role.HOME",
             "android.app.role.ASSISTANT", "android.app.role.WALLET", "android.app.role.SYSTEM_GALLERY"};
 
@@ -220,11 +223,10 @@ public final class RestrictListFilter {
                 }
             }
             Prepared out = new Prepared(c, type, list);
-            long end = SystemClock.uptimeMillis() + WAIT_MS;
+            Loads loads = pending.isEmpty() ? null : new Loads(c);
             for (kc.d e : pending) {
                 try {
-                    while (!isTracked(m, e.a, e.c) && SystemClock.uptimeMillis() < end) SystemClock.sleep(100);
-                    if (isTracked(m, e.a, e.c)) {
+                    if (loads.track(m, e)) {
                         long veto = type == 0 ? m.canRestrictWithReason(0, e.a, e.c) & ~SOFT : 0L;
                         if (veto == 0L) {
                             out.converted.put(e.a, e.c);
@@ -240,6 +242,7 @@ public final class RestrictListFilter {
                 drop.add(e);
                 restoreExemption(e.a);
             }
+            if (loads != null) loads.close();
             if (drop.isEmpty() && out.converted.isEmpty()) return list;
             out.removeAll(drop);
             return out;
@@ -250,6 +253,64 @@ public final class RestrictListFilter {
     }
 
     // ---------------------------------------------------------------------------------------------------------------
+
+    /** Waits for MARs to load the inserted rows: asks once, then again after each load, until WAIT_MS are over. */
+    private static final class Loads extends ContentObserver {
+        private final Context context;
+        private final long end = SystemClock.uptimeMillis() + WAIT_MS;
+        private int count;
+
+        Loads(Context c) {
+            super(null);  // onChange on the binder thread: nothing else may have to run for it
+            context = c;
+            try {
+                c.getContentResolver().registerContentObserver(Settings.Global.getUriFor(LOADED), false, this);
+            } catch (RuntimeException t) {
+                Log.w(TAG, "not told about MARs loads", t);
+            }
+        }
+
+        @Override
+        public synchronized void onChange(boolean self) {
+            count++;
+            notifyAll();
+        }
+
+        private synchronized int count() {
+            return count;
+        }
+
+        /** False when no load ended after {@code seen} in time. */
+        private synchronized boolean next(int seen) {
+            try {
+                while (count == seen) {
+                    long left = end - SystemClock.uptimeMillis();
+                    if (left <= 0) return false;
+                    wait(left);
+                }
+                return true;
+            } catch (InterruptedException t) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
+
+        boolean track(SemAppRestrictionManager m, kc.d e) {
+            while (true) {
+                int seen = count();  // before asking: a load that ends in between is not missed
+                if (isTracked(m, e.a, e.c)) return true;
+                if (!next(seen)) return isTracked(m, e.a, e.c);
+            }
+        }
+
+        void close() {
+            try {
+                context.getContentResolver().unregisterContentObserver(this);
+            } catch (RuntimeException t) {
+                Log.w(TAG, "observer", t);
+            }
+        }
+    }
 
     // Carry only this call's conversions across the worker -> UI handoff or inline replay.
     private static final class Prepared extends ArrayList<Object> {
@@ -357,15 +418,24 @@ public final class RestrictListFilter {
     /** Untracked only because of the USER doze allowlist, i.e. SDHMS will track it once it is off the allowlist. */
     public static boolean isCandidate(Context c, String pkg, int uid) {
         if (uid / 100000 != Process.myUid() / 100000 || uid % 100000 < 10000) return false;
-        return candidates(c).contains(pkg) && c.getPackageManager().getPackagesForUid(uid) != null
+        return candidates(c, pkg).contains(pkg) && c.getPackageManager().getPackagesForUid(uid) != null
                 && Arrays.asList(c.getPackageManager().getPackagesForUid(uid)).contains(pkg);
     }
 
     public static List<String> candidates(Context c) {
+        return candidates(c, null);
+    }
+
+    /**
+     * only = null: all of them. Else that package alone, with the same answer for it: a list asks about each of its
+     * rows, and looking every other exempt app up again for each row costs the square of their number in binder calls.
+     */
+    static List<String> candidates(Context c, String only) {
         ArrayList<String> out = new ArrayList<>();
         Object idle = deviceIdle();
         String[] user = (String[]) call(idle, "getUserPowerWhitelist");
         if (user == null || user.length == 0) return out;
+        if (only != null && !Arrays.asList(user).contains(only)) return out;
         String[] sys = (String[]) call(idle, "getSystemPowerWhitelist");
         HashSet<String> system = new HashSet<>(sys == null ? new ArrayList<String>() : Arrays.asList(sys));
         HashSet<String> userSet = new HashSet<>(Arrays.asList(user));
@@ -381,6 +451,7 @@ public final class RestrictListFilter {
             return out;
         }
         for (String pkg : user) {
+            if (only != null && !only.equals(pkg)) continue;
             if (system.contains(pkg) || smsDialer.contains(pkg)) continue;
             ApplicationInfo ai;
             try {

@@ -45,7 +45,18 @@ v530_55  stock Samsung, SM-A528B A528BXXSBGYI3 (vendor A528BXXSBGYI3, security p
       libadreno_utils dlsyms, composer) still resolve. libgsl issues the same 51 kgsl ioctl codes as the FWK4 libgsl.
       Vulkan: same 89 extensions as V@0530.0 (Vulkan 1.1, not 1.3).
 
-v762  REMOVED 2026-11-15 (shipped only in 9.3.129-9.3.130). On the A52s Adreno 642L the 762.45 GL driver reached
+v762  CORRECTION 2026-12-24 (see also "Vulkan version" below). The "not*" files of the pack are NOT backups, as the text
+      below says. They are the V@0863.1 helper libraries under private names: undo the renaming (not<x>.so -> lib<x>.so) and
+      notgsl, notadreno_utils, notllvm-glnext, notllvm-qgl and vulkan.adreno.so are byte-identical to v863/. The pack's
+      Vulkan driver links against them (NEEDED notadreno_utils.so, notgsl.so, notllvm-glnext.so), so that it does not meet
+      the 762 libgsl. Both shipped v762 sets left them out: no process could load a Vulkan driver in 9.3.129 or 9.3.130,
+      while the ROM declared Vulkan 1.3. No log, tombstone or kernel message of those boots was kept. "GPU fault" and
+      "GL driver instability" below are guesses; only the system_server restart was logged (gpudrv boot.log). Whether the
+      missing Vulkan driver caused that restart is not proven: with the OpenGL UI renderer system_server used no Vulkan in
+      the December logs. The build and gpudrv now reject a set without its private helpers. test/lab762 makes the complete
+      set for a lab trial. The set itself is not in the ROM: nobody can name the firmware it was taken from.
+      ----
+      REMOVED 2026-11-15 (shipped only in 9.3.129-9.3.130). On the A52s Adreno 642L the 762.45 GL driver reached
       boot_completed but crashed/restarted system_server during the 150 s trial-settle window (RescueParty warm
       reboot), so the failsafe reverted to V@0530 every time; adding the 6 v863 helper libraries (9.3.130, full
       23-file set) fixed the init-time mismatch but not the GL driver's own instability on this GPU. The packaged
@@ -85,3 +96,11 @@ v762  REMOVED 2026-11-15 (shipped only in 9.3.129-9.3.130). On the A52s Adreno 6
       so the pack's firmware could not be used. 01cacafc is the microcode the default V@0849 and V@0863 have run on this
       exact phone since 9.3.106, so it is the proven-good a660 SQE to pair with this newer-than-stock driver. Alternative
       (if 01cacafc ever misbehaves with 762): ship no firmware, leaving the phone's own stock a660 (f911a4ba...) bound.
+
+Vulkan version by driver on the Adreno 642L (vulkan.gpuinfo.org, read 2026-12-24): 530.0, 744.8, 762.10, 762.43 and
+762.45 report 1.1.128; 819.1 and 837.6 report 1.1.295; 849.0 and 863.1 report 1.3.295. So the 1.3 feature file is bound
+from V@0849 on (VK13_MIN in gpudrv, GPU_VK in customize.sh). No newer driver than 863.1 is listed for this GPU.
+Reports from 642L phones other than ours: 863.1 build ffdf890711 (= v863) on Xiaomi 22101320G and 2107119DC, 762.45 build
+c8e5aab31e (= the pack's OpenGL driver) on 2107119DC, there with its own 762.45 Vulkan driver. The site shows that they
+start and answer queries, not that they are stable, and not whether the owner had installed them.
+v863 is marked experimental in Settings since 2026-12-24.

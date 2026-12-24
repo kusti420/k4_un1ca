@@ -36,7 +36,7 @@
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda67;->f$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$hideEditor$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
+    invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$showEditor$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
 
     return-void
 .end method

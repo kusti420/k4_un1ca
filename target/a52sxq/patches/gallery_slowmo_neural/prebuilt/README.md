@@ -2,10 +2,15 @@
 
 Our own binary (its sha256 is pinned in ../customize.sh: a rebuilt copy must update that line) (plain C, NDK binder; no third-party code): the neural MPP front store.
 
-- Source: `../src/{mppfrcserver.c,mfrc_engine.c,mfrc.h}`; rebuild with `../src/build.sh` (AOSP prebuilt clang r596125,
-  NDK sysroot API 30 and bionic crt objects of an AOSP tree; C only, no libc++). Working copy and test tools:
+- Source: `../src/{mppfrcserver.c,mfrc_engine.c,mfrc.h}`; rebuild with `../src/build.sh` (NDK 27.2.12479018,
+  API 30; C only, no libc++). Working copy and test tools:
   `/mnt/B1/OneUi9/scratch/htpre/neural` on the build PC (NOTES.md one level up).
-- This copy: sha256 `bae8a49c11a04b9d9be28eab7abc5e96563084582eccd4aa205581c67e561ced`, 112584 bytes, built 2026-11-14 with `build.sh`: the
+- This copy: sha256 `d653bda58a56a0613cd7098d6b80be35f2604b55d6fb1e903d9efac86f855b5b`, 115144 bytes, built 2026-12-24 with `build.sh` (now NDK 27.2.12479018,
+  clang r522817c): a pipe that failed at a flush/reset is freed once its threads have ended, and the diagnostic proxy
+  releases its callback object (`../test/run.sh`). The same NDK first rebuilt the code and data of the previous copy
+  byte for byte (only the symbol name table differs). NOT yet run on a phone.
+  Previous copy: sha256 `03d5981095640983a32bde315cb398bcbb2e0bdc1430bb85f086795c67401199`, 114008 bytes, built 2026-12-12: phase isolation and quiet-sync.c.
+  Previous copy: sha256 `bae8a49c11a04b9d9be28eab7abc5e96563084582eccd4aa205581c67e561ced`, 112584 bytes, built 2026-11-14 with `build.sh`: the
   previous sources with the four own transaction codes moved from 0x4B3401-0x4B3404 to 0x10001-0x10004 (warm-up, save,
   render, status; SlowMoRouter/SlowMoExport in framework.jar use the same values) and two comments renamed; no other change.
   The same toolchain first rebuilt 0c1663b0... byte for byte from the previous sources; rebuilt twice, same hash.

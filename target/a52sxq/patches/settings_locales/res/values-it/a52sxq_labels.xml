@@ -262,6 +262,8 @@
         <item>V@0530.0 (originale, 2021)</item>
         <item>V@0530.55.1 (originale, 2025)</item>
         <item>V@0849.0 (set 2025, predefinito)</item>
-        <item>V@0863.1 (dic 2025)</item>
+        <item>V@0863.1 (dic 2025) · Sperimentale</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Collegamenti blocco schermo vicino agli angoli</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Avvicina agli angoli i due pulsanti in basso nella schermata di blocco, come Telefono e Fotocamera. Disattivate per la posizione di Samsung</string>
 </resources>

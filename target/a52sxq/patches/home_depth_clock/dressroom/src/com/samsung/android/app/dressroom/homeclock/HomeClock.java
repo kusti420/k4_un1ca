@@ -151,6 +151,17 @@ public final class HomeClock {
         }
     }
 
+    /** p8.a.onDestroy: this editor is closed. Not when another editor has begun since: its pictures are its own. */
+    public static void end(p8.a m) {
+        try {
+            if (sMediator.get() == m) {
+                EditXf.releasePictures();
+            }
+        } catch (Throwable t) {
+            Log.e(TAG, "end", t);
+        }
+    }
+
     /** po.y / qo.b constructors: only the clock item in a Home editor. */
     public static Set filter(Set items) {
         if (items == null || !live()) {

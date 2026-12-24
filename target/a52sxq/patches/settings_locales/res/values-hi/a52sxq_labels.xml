@@ -262,6 +262,8 @@
         <item>V@0530.0 (मूल, 2021)</item>
         <item>V@0530.55.1 (मूल, 2025)</item>
         <item>V@0849.0 (सित 2025, डिफॉल्ट)</item>
-        <item>V@0863.1 (दिस 2025)</item>
+        <item>V@0863.1 (दिस 2025) · प्रायोगिक</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">लॉक स्क्रीन शॉर्टकट कोनों के पास</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">लॉक स्क्रीन के नीचे के दोनों बटन, जैसे फ़ोन और कैमरा, को कोनों के और पास ले जाता है। Samsung की स्थिति के लिए बंद करें</string>
 </resources>

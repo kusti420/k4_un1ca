@@ -77,6 +77,7 @@ public final class ArtLifecycle {
     }
     static Integer switchDuringMetadata;
     static int playbackReads;
+    static Integer switchDuringPlayback;
     static MediaMetadata newSong;
     public static MediaMetadata getMetadata(MediaController c) {
         if (switchDuringMetadata != null) {
@@ -87,6 +88,10 @@ public final class ArtLifecycle {
     }
     public static PlaybackState getPlaybackState(MediaController c) {
         playbackReads++;
+        if (switchDuringPlayback != null) {
+            foreground = switchDuringPlayback;
+            switchDuringPlayback = null;
+        }
         return state;
     }
     public static MediaSession.Token getSessionToken(MediaController c){return tokens.get(c);}
@@ -129,7 +134,7 @@ public final class ArtLifecycle {
     }
     static ShoalMediaDock dock()throws Exception{
         ShoalMediaDock d=alloc(ShoalMediaDock.class);put(d,"msm",alloc(MediaSessionManager.class));
-        put(d,"main",alloc(Handler.class));put(d,"watched",new ArrayList<>());put(d,"dismissed",new HashSet<>());
+        put(d,"main",alloc(Handler.class));put(d,"watched",new ArrayList<>());put(d,"dismissed",new java.util.HashMap<>());
         ShoalPanelView panel=alloc(ShoalPanelView.class);blankField(panel,"theme");put(d,"panel",panel);
         put(panel,"listening",true);blankField(panel,"scroll");
         blankField(d,"ground");blankField(d,"art");
@@ -254,7 +259,11 @@ public final class ArtLifecycle {
         check(d.shownController()==active.get(0),"recovers after known foreground");
         d.setListening(false);
         old.onActiveSessionsChanged(guest);
-        check(switches==null && d.sessions().isEmpty() && cover(d)==null,"closed ignores stale callback");
+        check(d.sessions().isEmpty() && cover(d)==null,"closed ignores stale callback");
+        switches.onReceive(context,null);    // kept for the next open, ignored while closed
+        check(d.sessions().isEmpty() && cover(d)==null,"closed ignores a user switch");
+        d.release();
+        check(switches==null,"release drops the switch receiver");
         failMonitor=true;
         d.setListening(true);
         check(d.sessions().isEmpty() && cover(d)==null,"no switch monitor fails closed");
@@ -292,12 +301,12 @@ public final class ArtLifecycle {
             } else {
                 int before=playbackReads;
                 if (event.equals("tick before switch")) foreground=10;
-                else switchDuringMetadata=10;
+                else switchDuringPlayback=10;          // the one session read a tick makes
                 tick.invoke(d);
                 if (event.equals("tick before switch") && playbackReads!=before)
                     failures.add(event+" read outgoing controller");
             }
-            check(switchDuringMetadata==null,event+" reached simulated switch");
+            check(switchDuringMetadata==null&&switchDuringPlayback==null,event+" reached simulated switch");
             if (cover(d)!=null) failures.add(event+" retained artwork");
             if (descriptions.get(d)!=null) failures.add(event+" retained "+descriptions.get(d));
             if (getVisibility(d)==View.VISIBLE) failures.add(event+" left dock visible");

@@ -262,6 +262,8 @@
         <item>V@0530.0 (фабричка, 2021)</item>
         <item>V@0530.55.1 (фабричка, 2025)</item>
         <item>V@0849.0 (сеп 2025, стандардна)</item>
-        <item>V@0863.1 (дек 2025)</item>
+        <item>V@0863.1 (дек 2025) · Експериментално</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Кратенки на заклучен екран поблиску до аглите</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Ги поместува двете копчиња на дното на заклучениот екран, на пр. Телефон и Камера, поблиску до аглите. Исклучете за позицијата на Samsung</string>
 </resources>

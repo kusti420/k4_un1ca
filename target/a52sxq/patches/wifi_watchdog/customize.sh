@@ -45,6 +45,10 @@ cat > "$WORK_DIR/system/system/etc/init/wifi_fw_rescue.rc" << 'EOF2'
 on property:sys.boot_completed=1 && property:sys.metamod_gate=ksu
     start wifi_fw_rescue
 
+# With driver events the script sleeps: a changed switch starts it afresh.
+on property:persist.sys.wifi_dp_watchdog=* && property:sys.boot_completed=1 && property:sys.metamod_gate=ksu
+    restart wifi_fw_rescue
+
 service wifi_fw_rescue /system/bin/sh /system/bin/wifi_fw_rescue
     user root
     group root

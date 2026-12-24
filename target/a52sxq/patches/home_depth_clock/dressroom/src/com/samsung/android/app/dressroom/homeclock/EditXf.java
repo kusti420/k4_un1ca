@@ -103,7 +103,7 @@ public final class EditXf {
         sView = new WeakReference<>(null);
         sGuide = null;
         sBaked = new WeakReference<>(null);
-        sBakedBg = null;
+        releasePictures();
         sFill = FILL_COLOR;
         sSwitch = new WeakReference<>(null);
         sKeepStretch = null;
@@ -121,6 +121,18 @@ public final class EditXf {
     }
 
     /** The angle shown and saved: level within {@link #SNAP_DEG}. */
+    /**
+     * The pictures kept for drawing (front plate, plates, blur) belong to one open editor and go with it: at its
+     * onDestroy ({@link HomeClock#end}) and when the next one starts. All are rebuilt when drawn again. The edit itself
+     * (s, deg, tx, ty) stays, a save may still be reading it.
+     */
+    static void releasePictures() {
+        synchronized (EditXf.class) {
+            sBlur = null;
+        }
+        FrameSize.releasePictures();
+    }
+
     static float shownDeg() {
         float d = deg;
         return Math.abs(d) < SNAP_DEG ? 0f : d;
@@ -1115,7 +1127,11 @@ public final class EditXf {
 
     static final int FILL_COLOR = 0, FILL_BLUR = 1;
     static volatile int sFill = FILL_COLOR;
-    private static Bitmap sColorFor, sColorMask, sBlurFor, sBlur;
+    /** Which picture and subject the colour and the blur were made from. The editor's views own those, not this cache. */
+    private static WeakReference<Bitmap> sColorFor = new WeakReference<>(null), sColorMask = new WeakReference<>(null),
+            sBlurFor = new WeakReference<>(null);
+    private static boolean sColorMasked;
+    private static Bitmap sBlur;
     private static int sColor = Color.BLACK;
 
     static Bitmap software(Bitmap b) {
@@ -1147,7 +1163,7 @@ public final class EditXf {
             sFixedColor = null;
             Log.i(TAG, "fill colour: Effect changed, from the picture again");
         }
-        if (pic == sColorFor && mask == sColorMask) {
+        if (pic == sColorFor.get() && mask == sColorMask.get() && sColorMasked == (mask != null)) {
             return sColor;
         }
         try {
@@ -1190,8 +1206,9 @@ public final class EditXf {
             }
             int n = Math.max(1, count[best]);
             sColor = count[best] == 0 ? Color.BLACK : Color.rgb((int) (sr[best] / n), (int) (sg[best] / n), (int) (sb[best] / n));
-            sColorFor = pic;
-            sColorMask = mask;
+            sColorFor = new WeakReference<>(pic);
+            sColorMask = new WeakReference<>(mask);
+            sColorMasked = mask != null;
             Log.i(TAG, String.format("fill colour #%06x (%d of the border ring's pixels%s)", sColor & 0xffffff, count[best],
                     m != null ? ", subject skipped" : ""));
         } catch (Throwable t) {
@@ -1206,7 +1223,7 @@ public final class EditXf {
         if (pic == null) {
             return null;
         }
-        if (pic == sBlurFor && sBlur != null) {
+        if (pic == sBlurFor.get() && sBlur != null) {
             return sBlur;
         }
         try {
@@ -1224,7 +1241,7 @@ public final class EditXf {
             }
             small.setPixels(px, 0, w, 0, 0, w, h);
             sBlur = small;
-            sBlurFor = pic;
+            sBlurFor = new WeakReference<>(pic);
         } catch (Throwable t) {
             Log.w(TAG, "blur", t);
             sBlur = null;
@@ -1358,8 +1375,8 @@ public final class EditXf {
 
     // ---- save (SaveImageMaker, d7.z) ----
 
+    /** The SaveImageMaker whose background (its field h) is the rendered picture. */
     private static WeakReference<Object> sBaked = new WeakReference<>(null);
-    private static Bitmap sBakedBg;
     private static final ThreadLocal<Boolean> sObjBaked = new ThreadLocal<>();
 
     static void set(Object o, String name, Object value) throws Exception {
@@ -1456,7 +1473,6 @@ public final class EditXf {
             float lh = w * (float) w / h; // landscape crop (h x w screen) out of the portrait picture
             land.set(0f, (h - lh) / 2f, w, (h + lh) / 2f);
             square.set(0f, (h - w) / 2f, w, (h + w) / 2f);
-            sBakedBg = bg;
             sBaked = new WeakReference<>(maker);
             Log.i(TAG, String.format(java.util.Locale.US, "home save: %sbackground rendered %dx%d (scale %.3f, %.1f deg, offset %.0f,%.0f)",
                     sFrameLayout ? "frame layout, " : "", w, h, s, shownDeg(), tx, ty));
@@ -1526,8 +1542,16 @@ public final class EditXf {
 
     /** SaveImageMaker.o(bitmap) start (thumbnail.jpg): the rendered picture. */
     public static Bitmap thumbnail(Object maker, Bitmap b) {
-        Bitmap bg = sBakedBg;
-        return maker != null && sBaked.get() == maker && bg != null ? bg : b;
+        if (maker == null || sBaked.get() != maker) {
+            return b;
+        }
+        try {
+            Object bg = HomeClock.field(maker, "h"); // set by bakeBackground: the maker owns it, so it lasts as long as the save
+            return bg instanceof Bitmap ? (Bitmap) bg : b;
+        } catch (Throwable t) {
+            Log.e(TAG, "thumbnail", t);
+            return b;
+        }
     }
 
     /** SaveImageMaker.i(ordering, expandInfo) start (setWallpaper.xml): the rendered picture needs no expand offset. */

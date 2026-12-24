@@ -34,10 +34,10 @@ final class GpuDriverPackage {
         "eglSubDriverAndroid.so", "libEGL_adreno.so", "libGLESv1_CM_adreno.so", "libGLESv2_adreno.so",
         "libq3dtools_adreno.so", "libq3dtools_esx.so", "libVkLayer_ADRENO_qprofiler.so"));
     static final java.util.Set<String> ALLOW_LIB = new java.util.HashSet<>(Arrays.asList(
-        "libadreno_app_profiles.so", "libadreno_compiler_cl.so", "libadreno_utils.so", "libCB.so",
-        "libdmabufheap.so", "libgame_enhance.so", "libgpudataproducer.so", "libgpu_tonemapper.so", "libgsl.so",
-        "libkcl.so", "libkernelmanager.so", "libllvm-glnext.so", "libllvm-qcom.so", "libllvm-qgl.so",
-        "libOpenCL.so", "libVkLayer_q3dtools.so"));
+        "libadreno_app_profiles.so", "libadreno_compiler_cl.so", "libadreno_utils.so", "libCB.so", "libdmabufheap.so",
+        "libgame_enhance.so", "libgpudataproducer.so", "libgpu_tonemapper.so", "libgsl.so", "libkcl.so",
+        "libkernelmanager.so", "libllvm-glnext.so", "libllvm-qcom.so", "libllvm-qgl.so", "libOpenCL.so",
+        "libVkLayer_q3dtools.so", "notadreno_utils.so", "notgsl.so", "notllvm-glnext.so", "notllvm-qgl.so"));
 
     // error codes: string sec_ext_gpu_driver_err_<code>, the detail (a file name) is the format argument
     static final String ERR_NO_DRIVER = "no_driver";

@@ -186,7 +186,7 @@
         <item>V@0530.0 (bawaan, 2021)</item>
         <item>V@0530.55.1 (bawaan, 2025)</item>
         <item>V@0849.0 (Sep 2025, standar)</item>
-        <item>V@0863.1 (Des 2025)</item>
+        <item>V@0863.1 (Des 2025) · Eksperimental</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">Resolusi layar, Resolusi, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">Mode musik yang hanya memakai tombol dengan Android dimatikan. Nonaktif: Abyss tidak meninggalkan jejak di sistem sampai Anda mengaktifkannya</string>
@@ -264,4 +264,6 @@
     <string name="sec_ext_home_depth_clock_summary">Jam besar di belakang orang atau objek pada wallpaper dari editor wallpaper Galeri. Hanya tampil di Layar depan, juga jika wallpaper diatur untuk kedua layar</string>
     <string name="sec_ext_abyss_enabled_title">Abyss</string>
     <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_lock_shortcut_corners_title">Pintasan layar kunci lebih dekat ke sudut</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Memindahkan dua tombol di bagian bawah layar kunci, seperti Telepon dan Kamera, lebih dekat ke sudut. Matikan untuk memakai posisi Samsung</string>
 </resources>

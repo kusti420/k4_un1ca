@@ -49,22 +49,9 @@
     .line 75
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
 
-    invoke-static {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$fgetscope(Lcom/android/systemui/volume/oneui/VolumeDialog;)Lcom/android/systemui/volume/oneui/DialogScope;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_11
-
-    iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
-
-    invoke-static {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$fgetscope(Lcom/android/systemui/volume/oneui/VolumeDialog;)Lcom/android/systemui/volume/oneui/DialogScope;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/DialogScope;->dispose()V
+    invoke-static {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$mendScope(Lcom/android/systemui/volume/oneui/VolumeDialog;)V
 
     .line 76
-    :cond_11
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
 
     new-instance v1, Lcom/android/systemui/volume/oneui/DialogScope;
@@ -104,38 +91,6 @@
     return-void
 .end method
 
-.method synthetic lambda$onViewDetachedFromWindow$0$com-android-systemui-volume-oneui-VolumeDialog$1()V
-    .registers 3
-
-    .line 84
-    iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
-
-    invoke-static {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$fgetscope(Lcom/android/systemui/volume/oneui/VolumeDialog;)Lcom/android/systemui/volume/oneui/DialogScope;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_11
-
-    iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
-
-    invoke-static {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$fgetscope(Lcom/android/systemui/volume/oneui/VolumeDialog;)Lcom/android/systemui/volume/oneui/DialogScope;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/DialogScope;->dispose()V
-
-    .line 85
-    :cond_11
-    iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$fputscope(Lcom/android/systemui/volume/oneui/VolumeDialog;Lcom/android/systemui/volume/oneui/DialogScope;)V
-
-    .line 86
-    return-void
-.end method
-
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 2
 
@@ -154,12 +109,10 @@
     .registers 2
 
     .line 83
-    new-instance p1, Lcom/android/systemui/volume/oneui/VolumeDialog$1$$ExternalSyntheticLambda1;
+    iget-object p1, p0, Lcom/android/systemui/volume/oneui/VolumeDialog$1;->this$0:Lcom/android/systemui/volume/oneui/VolumeDialog;
 
-    invoke-direct {p1, p0}, Lcom/android/systemui/volume/oneui/VolumeDialog$1$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/volume/oneui/VolumeDialog$1;)V
+    invoke-static {p1}, Lcom/android/systemui/volume/oneui/VolumeDialog;->-$$Nest$mendScope(Lcom/android/systemui/volume/oneui/VolumeDialog;)V
 
-    invoke-static {p1}, Lcom/android/systemui/volume/oneui/OneUiVolume;->safe(Ljava/lang/Runnable;)V
-
-    .line 87
+    .line 84
     return-void
 .end method

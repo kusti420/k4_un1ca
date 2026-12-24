@@ -1,0 +1,4 @@
+id=a52sxq_hwui_pipeline_cache
+name=Galaxy A52s 5G: keep every compiled Vulkan pipeline across app restarts
+author=kusti420
+description=With the Vulkan app renderer, libhwui saves the driver's pipeline cache only while new shaders keep arriving. A pipeline built from shaders that are already cached (other blend mode, target or stencil state) was not saved, so it was compiled again on the render thread after every restart of the app. Also save when Skia reports a new pipeline, and never offer more than hwui accepts (2 MB): a larger cache was refused and read back from the driver on every frame. OpenGL does not run this code.

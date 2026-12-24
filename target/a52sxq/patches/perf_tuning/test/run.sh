@@ -20,10 +20,10 @@ done
 if [ -n "$REAL" ]; then
     echo "init.rc: $REAL"
     # a work dir built with the change already: take the two added lines out again
-    sed -e '/a52sxq perf_tuning: userfaultfd GC/d' -e '/setprop .*enable_uffd_gc_2 /d' "$REAL" > "$T/stock.rc"
+    sed -e '/a52sxq perf_tuning: userfaultfd GC/d' -e '/setprop .*enable_uffd_gc_2 /d' -e 's/\${ro\.a52s\.iosched:-ssg}/ssg/' "$REAL" > "$T/stock.rc"
 else
     echo "init.rc: minimal fixture (no work dir)"
-    printf '%s\n' 'on early-init' '    start ueventd' '' 'on post-fs-data' '    load_persist_props' \
+    printf '%s\n' 'on early-init' '    start ueventd' '' 'on early-fs' '    write /sys/block/sda/queue/scheduler ssg' '    write /sys/class/block/mmcblk0/queue/scheduler ssg' '' 'on post-fs-data' '    load_persist_props' \
         '    exec_start art_boot' '    softdog disable' '    start odsign' '    wait_for_prop odsign.key.done 1' '' \
         'on boot' '    start core' > "$T/stock.rc"
 fi
@@ -45,8 +45,10 @@ setup() {
             for h in LOW_HEAT_MODE_HINT APP_START_LOW_HEAT; do
                 printf '"Hint": "%s",\n"ResoureList": [\n  {\n    "Resource" : "CPUMaxFreq",\n    "Value" : "90#"\n  }\n]\n}\n' "$h"
             done
-            # the two files differ in the two DDR lines only, "gold" on the 6.x side
+            # the two files differ in the two DDR lines, "gold" on the 6.x side, and the top-app share
             for n in 1 2; do echo "bus_dcvs/DDR/soc:qcom,memlat:ddr:${d#*:}-compute/$n"; done
+            [ "$d" = hyper:silver ] && n=1024 || n=4096
+            echo "      \"DefaultValue\": \"$n\","
         } > "$w/vendor/etc/${d%:*}/config_vendor.json"
     done
 }
@@ -55,6 +57,7 @@ run_module() (
     MODPATH="$HERE"; SRC_DIR="$TREE"
     ABORT() { echo "ABORT: $*"; exit 1; }
     LOG() { :; }
+    GET_PROP() { sed -n "s/^$2=//p" "$WORK_DIR/vendor/default.prop" 2>/dev/null | head -n 1; }
     SET_PROP() { printf '%s=%s\n' "$2" "$3" >> "$WORK_DIR/system/system/build.prop"; }
     SET_METADATA() { echo "$*" >> "$WORK_DIR/metadata"; }
     EVAL() { eval "$1"; }
@@ -123,7 +126,8 @@ SET_AT="$(n 'setprop persist\.device_config\.runtime_native_boot\.enable_uffd_gc
 check "directly before start odsign" [ "$((${SET_AT:-0} + 1))" = "$(n 'start odsign$')" ]
 check "after load_persist_props" [ "${SET_AT:-0}" -gt "$(n 'load_persist_props$')" ]
 check "after art_boot" [ "${SET_AT:-0}" -gt "$(n 'exec_start art_boot$')" ]
-check "init.rc: only the comment and the setprop added" [ "$(diff "$T/stock.rc" "$RC" | grep -c '^[<>]')" = 2 ]
+sed 's/\${ro\.a52s\.iosched:-ssg}/ssg/' "$RC" > "$T/nosched.rc"
+check "init.rc: only the comment, the setprop and the scheduler names changed" [ "$(diff "$T/stock.rc" "$T/nosched.rc" | grep -c '^[<>]')" = 2 ]
 check "ro prop stays false" grep -q -x "ro.dalvik.vm.enable_uffd_gc=false" "$T/w/system/system/build.prop"
 check "rc labelled" grep -q "a52sxq_uffd_gc.rc 0 0 644 u:object_r:system_file:s0" "$T/w/metadata"
 check "ro.a52s.uffd_gc hidden from apps" grep -q -E "^ro\.a52s\.uffd_gc +u:object_r:ui_config_prop:s0 exact string$" "$HERE/../ui_props/sepolicy/property_contexts"
@@ -153,6 +157,47 @@ abort_case() {
 sed '/^ *start odsign$/d' "$T/stock.rc" > "$T/missing.rc"; abort_case missing
 sed 's/^\( *\)start odsign$/&\n&/' "$T/stock.rc" > "$T/twice.rc"; abort_case twice
 sed '/^ *load_persist_props$/d' "$T/stock.rc" > "$T/noload.rc"; abort_case noload
+
+# I/O scheduler: what init writes to each queue, per kernel
+cat > "$T/ios.py" << 'PY'
+import re, sys
+work, k612 = sys.argv[1], sys.argv[2]
+etc = work + "/system/system/etc/init/"
+props = {}
+try:
+    on = False
+    for l in open(etc + "a52sxq_iosched.rc"):
+        if l.startswith("on "):
+            on = l.split() == ["on", "early-init", "&&", "property:ro.boot.a52sxq.k612vb=1"] and k612 == "1"
+        elif on and l.split()[:1] == ["setprop"]:
+            props[l.split()[1]] = l.split()[2]
+except FileNotFoundError:
+    pass
+names = set()
+for l in open(etc + "hw/init.rc"):
+    w = l.split()
+    if w[:1] == ["write"] and w[1].endswith("/queue/scheduler"):
+        names.add(re.sub(r"\$\{([^:}]+):-([^}]*)\}", lambda m: props.get(m[1], m[2]), w[2]))
+print(" ".join(sorted(names)))
+PY
+check "iosched: 6.12 writes the scheduler the kernel has" [ "$(python3 -I "$T/ios.py" "$T/w" 1)" = mq-deadline ]
+check "iosched: any other kernel keeps stock ssg" [ "$(python3 -I "$T/ios.py" "$T/w" "")" = ssg ]
+check "iosched: rc installed" cmp -s "$HERE/a52sxq_iosched.rc" "$W/etc/init/a52sxq_iosched.rc"
+check "ro.a52s.iosched hidden from apps" grep -q -E "^ro\.a52s\.iosched +u:object_r:ui_config_prop:s0 exact string$" "$HERE/../ui_props/sepolicy/property_contexts"
+check "iosched: rc labelled" [ "$(grep -c 'a52sxq_iosched.rc .*u:object_r:system_file:s0' "$T/w/metadata")" -ge 1 ]
+sed 's|^\( *write /sys/block/sda/queue/scheduler \)ssg$|\1bfq|' "$T/stock.rc" > "$T/othersched.rc"
+setup othersched "$T/othersched.rc"
+ios_out="$(run_module othersched 2>&1)"; ios_rc=$?
+check "iosched: unexpected scheduler name aborts" [ "$ios_rc" != 0 ]
+check "iosched: it says why" grep -q "cannot set the I/O scheduler" <<< "$ios_out"
+# ART's CPU variant: the stock name "kryo300" gives the donor's ART no CPU feature, any other value is left alone
+for v in kryo300:1 cortex-a73:0; do
+    setup "isa_${v%:*}" "$T/stock.rc"
+    echo "dalvik.vm.isa.arm64.variant=${v%:*}" > "$T/isa_${v%:*}/vendor/default.prop"
+    run_module "isa_${v%:*}" > "$T/isa.log" 2>&1 || bad "isa ${v%:*}: customize.sh failed"
+    n="$(grep -c -x -F 'dalvik.vm.isa.arm64.variant=cortex-a76' "$T/isa_${v%:*}/system/system/build.prop")"
+    check "isa ${v%:*}: cortex-a76 set ${v#*:} time(s), got $n" [ "$n" = "${v#*:}" ]
+done
 
 check "a52sxq_gc_dexopt host test" bash "$HERE/test/gc_dexopt.sh"
 

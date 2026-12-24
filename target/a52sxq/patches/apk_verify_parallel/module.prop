@@ -1,0 +1,4 @@
+id=a52sxq_apk_verify_parallel
+name=Galaxy A52s 5G parallel APK content check
+author=kusti420
+description=The content check of an APK signature hashes the file in independent 1 MB chunks, one after another on one thread. Play services lives in an APEX, so its system copy is always scanned and its updated copy in /data never matches the stored path: PackageManager checks the whole 223 MB file again at every boot, with SHA-512. Saved boots show 0.7 to 1.9 s of blocked system_server for it. The same chunks, the same digests and the same comparison now run on up to four threads, only in system_server and only for files of 16 MB or more. Any error or missing chunk rejects the APK as before. Installs and updates of large apps use the same path.

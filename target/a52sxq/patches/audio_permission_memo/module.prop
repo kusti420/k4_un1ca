@@ -1,0 +1,4 @@
+id=a52sxq_audio_permission_memo
+name=Reuse unchanged audio permission results
+author=K4_UN1CA
+description=system_server no longer looks up 17 audio permissions for every app each time any package detail changes.

@@ -328,6 +328,16 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/com.samsung.security.fabric.cryptod-
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.fkeymaster-V1-cpp.so"
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.fkeymaster-V1-ndk.so"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KmxService"
+# system_server records every camera, microphone, location... use of user apps for KmxService's "AI privacy" list and
+# hands it over every 2 h. With the app gone the insert throws, the 2 h timer is only reset by a successful insert, and
+# from then on every further use starts one more failing insert (213 a day on a daily phone). Do not record: the list has
+# no other reader. The app-op itself (indicators, privacy dashboard) is noted by AppOpsService before this call.
+DECODE_APK "system" "system/framework/framework.jar" || return 1
+_KMX_SMALI="$(find "$APKTOOL_DIR/system/framework/framework.jar" -path '*/smali*/com/samsung/android/kmxservice/ai/privacy/PermissionDataController.smali' | head -1)"
+LOG "- Not recording app-ops for the removed KmxService"
+python3 "$SRC_DIR/unica/mods/deknox/no_kmx_recorder.py" "$_KMX_SMALI" || \
+    { LOG "\033[0;31m! ERROR: KmxService app-op recorder fix failed\033[0m"; return 1; }
+unset _KMX_SMALI
 
 # Other Knox APKs
 DELETE_FROM_WORK_DIR "system" "system/priv-app/KPECore"

@@ -55,6 +55,7 @@ WRITERS = {
     P + 'launch_tuning/settings.sh': ('STRINGS',),
     P + 'pure_black_theme/customize.sh': ('STRINGS',),
     P + 'qs_ichthys_style/settings.sh': ('STRINGS',),
+    P + 'lockscreen_shortcut_corners/settings.sh': ('STRINGS',),
     P + 'recents_style/settings.sh': ('STRINGS',),
     P + 'volume_ichthys/settings.sh': ('STRINGS',),
 }

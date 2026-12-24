@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 514
+    .line 580
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,7 +44,7 @@
 .method static synthetic lambda$onActiveSessionsChanged$0(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
     .registers 1
 
-    .line 518
+    .line 584
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$mrefresh(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)V
 
     return-void
@@ -63,7 +63,7 @@
         }
     .end annotation
 
-    .line 516
+    .line 582
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->-$$Nest$fgetsessionsListener(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;)Landroid/media/session/MediaSessionManager$OnActiveSessionsChangedListener;
@@ -82,7 +82,7 @@
 
     goto :goto_1c
 
-    .line 518
+    .line 584
     :cond_11
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$4;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
@@ -92,10 +92,10 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->guarded(Ljava/lang/Runnable;)V
 
-    .line 519
+    .line 585
     return-void
 
-    .line 516
+    .line 582
     :cond_1c
     :goto_1c
     return-void

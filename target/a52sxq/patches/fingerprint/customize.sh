@@ -161,6 +161,8 @@ if "updateFodLayer" not in s:
 .method public static updateFodLayer(Landroid/view/View;Z)V
     .locals 10
 
+    const/4 v2, 0x0
+
     :try_start_fod
     sget-object v0, {cls}->sFodSurface:Landroid/view/SurfaceControl;
 
@@ -239,6 +241,8 @@ if "updateFodLayer" not in s:
 
     invoke-virtual {{v0}}, Landroid/view/SurfaceControl;->release()V
 
+    invoke-virtual {{v2}}, Landroid/hardware/HardwareBuffer;->close()V
+
     goto :cond_fod_done
 
     :cond_fod_parented
@@ -259,6 +263,9 @@ if "updateFodLayer" not in s:
     invoke-virtual {{v1}}, Landroid/view/SurfaceControl$Transaction;->apply()V
 
     sput-object v0, {cls}->sFodSurface:Landroid/view/SurfaceControl;
+
+    # The applied layer holds its own reference to the buffer; never close before apply().
+    invoke-virtual {{v2}}, Landroid/hardware/HardwareBuffer;->close()V
 
     const-string v3, "BSS_UdfpsMaskWindow"
 
@@ -282,6 +289,11 @@ if "updateFodLayer" not in s:
 
     invoke-static {{v1, v0}}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
+    if-eqz v2, :cond_fod_no_buffer
+
+    invoke-virtual {{v2}}, Landroid/hardware/HardwareBuffer;->close()V
+
+    :cond_fod_no_buffer
     return-void
 .end method
 """

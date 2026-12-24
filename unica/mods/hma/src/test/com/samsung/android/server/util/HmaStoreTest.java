@@ -83,6 +83,13 @@ public class HmaStoreTest {
         SystemProperties.inject(null, -1);
     }
 
+    /** Everything but the change stamp, which moves on every attempt (HmaCacheTest checks what readers make of it). */
+    static Map<String, String> stored() {
+        Map<String, String> copy = new HashMap<>(SystemProperties.MAP);
+        copy.remove("persist.sys.hma_list.stamp");
+        return copy;
+    }
+
     static final String EDITED = "persist.sys.hma_list.edited";
 
     static void markerFailures() {
@@ -90,11 +97,11 @@ public class HmaStoreTest {
             for (String fault : new String[] {"get", "sticky", "before", "after", "drop"}) {
                 reset();
                 check(SecHmaMigration.store("a"), "seed unmarked migration");
-                Map<String,String> before = new HashMap<>(SystemProperties.MAP);
+                Map<String,String> before = stored();
                 SystemProperties.failureKey = EDITED;
                 SystemProperties.fault = fault;
                 check(!HideAppListStore.write(value), "failed marker " + fault);
-                check(before.equals(SystemProperties.MAP), "restore marker and chunks " + fault);
+                check(before.equals(stored()), "restore marker and chunks " + fault);
                 SystemProperties.inject(null, -1);
                 check(HideAppListStore.write(value), "retry edit");
                 check("1".equals(SystemProperties.MAP.get(EDITED)), "mark even reset or identical edit");
@@ -114,13 +121,13 @@ public class HmaStoreTest {
                 for (int i = 0; i < 64; i++) {
                     reset();
                     check(HideAppListStore.write(pair[0]), "seed");
-                    Map<String, String> original = new HashMap<>(SystemProperties.MAP);
+                    Map<String, String> original = stored();
                     SystemProperties.inject(mode, i);
                     String label = mode + " at piece " + i;
                     check(!HideAppListStore.write(pair[1]), "failure must propagate " + label);
                     if ("get".equals(mode)) check(SystemProperties.writes == 0, "preflight failed " + label);
                     SystemProperties.inject(null, -1);
-                    check(original.equals(SystemProperties.MAP), "old bytes changed " + label);
+                    check(original.equals(stored()), "old bytes changed " + label);
                     check(java.util.Objects.equals(pair[0], HideAppListStore.read()), "old value changed " + label);
                     check(HideAppListStore.write(pair[1]), "retry " + label);
                     String want = "".equals(pair[1]) ? null : pair[1];
@@ -159,18 +166,18 @@ public class HmaStoreTest {
         check(new java.util.HashSet<>(java.util.Arrays.asList(HideAppListStore.read().split(",")))
                 .equals(java.util.Set.of("a", "b")), "default included");
         check(HideAppListStore.write(list(30)), "selection seed");
-        Map<String, String> original = new HashMap<>(SystemProperties.MAP);
+        Map<String, String> original = stored();
         SystemProperties.inject("get", 1);
         check(!HideAppListStore.update(defaults, "d", true), "unreadable selection fails");
-        check(SystemProperties.writes == 0 && original.equals(SystemProperties.MAP), "no write after failed read");
+        check(SystemProperties.writes == 0 && original.equals(stored()), "no write after failed read");
         SystemProperties.inject("before", 1);
         check(!HideAppListStore.update(defaults, "d", true), "selection write failure");
-        check(original.equals(SystemProperties.MAP), "failed selection leaves old value");
+        check(original.equals(stored()), "failed selection leaves old value");
         SystemProperties.inject(null, -1);
         check(!HideAppListStore.update(defaults, "", true), "empty item rejected");
         check(!HideAppListStore.update(defaults, "a,b", true), "multiple items rejected");
         check(!HideAppListStore.update(defaults, null, false), "missing item rejected");
-        check(original.equals(SystemProperties.MAP), "no changes on invalid input");
+        check(original.equals(stored()), "no changes on invalid input");
         reset();
         FakeSettings provider = new FakeSettings();
         Bundle args = new Bundle();
@@ -270,11 +277,11 @@ public class HmaStoreTest {
         for (String k : SystemProperties.MAP.keySet()) check(k.startsWith("persist.sys.hma_list."), "only hma_list props: " + k);
         check(HideAppListStore.write(list(2)), "write short");
         check(list(2).equals(HideAppListStore.read()), "shorter list replaces the long one");
-        check(SystemProperties.MAP.size() == 2 && "1".equals(SystemProperties.MAP.get(EDITED)), "pieces of the longer list are cleared");
+        check(stored().size() == 2 && "1".equals(SystemProperties.MAP.get(EDITED)), "pieces of the longer list are cleared");
         check(HideAppListStore.write(","), "hide nothing");
         check(",".equals(HideAppListStore.read()), "\",\" survives");
         check(HideAppListStore.write(""), "empty write");
-        check(HideAppListStore.read() == null && SystemProperties.MAP.equals(java.util.Map.of(EDITED, "1")), "empty = nothing stored = default");
+        check(HideAppListStore.read() == null && stored().equals(java.util.Map.of(EDITED, "1")), "empty = nothing stored = default");
         check(!HideAppListStore.write(list(2000)), "too long is refused");
         SystemProperties.failSets = true;
         check(!HideAppListStore.write(list(3)), "a failed set reports false");
@@ -283,7 +290,7 @@ public class HmaStoreTest {
         // ---- SecHmaMigration.store / load are the same layout
         check(SecHmaMigration.store(l30) && l30.equals(HideAppListStore.read()), "migration store read by the framework class");
         check(HideAppListStore.write(list(11)) && list(11).equals(SecHmaMigration.load()), "framework store read by the migration");
-        check(SecHmaMigration.store(list(2)) && SystemProperties.MAP.size() == 2 && "1".equals(SystemProperties.MAP.get(EDITED)), "shrinking clears the rest");
+        check(SecHmaMigration.store(list(2)) && stored().size() == 2 && "1".equals(SystemProperties.MAP.get(EDITED)), "shrinking clears the rest");
         check(SecHmaMigration.withManager(list(3), manager).endsWith("," + manager), "manager appended");
         check(SecHmaMigration.withManager(list(3) + "," + manager, manager).equals(list(3) + "," + manager), "manager present: unchanged");
         check(",".equals(SecHmaMigration.withManager(",", manager)), "hide nothing stays");

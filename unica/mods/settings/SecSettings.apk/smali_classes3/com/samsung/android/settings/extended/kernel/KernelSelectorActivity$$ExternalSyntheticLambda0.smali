@@ -42,7 +42,7 @@
 
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity$$ExternalSyntheticLambda0;->f$2:Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;
 
-    invoke-virtual {v0, v1, p0, p1, p2}, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity;->lambda$confirm$0$com-samsung-android-settings-extended-kernel-KernelSelectorActivity(Ljava/lang/String;Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;Landroid/content/DialogInterface;I)V
+    invoke-virtual {v0, v1, p0, p1, p2}, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity;->lambda$confirmChecked$0$com-samsung-android-settings-extended-kernel-KernelSelectorActivity(Ljava/lang/String;Lcom/samsung/android/settings/extended/kernel/KernelModel$Entry;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

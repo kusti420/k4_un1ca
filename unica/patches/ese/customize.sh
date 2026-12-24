@@ -886,6 +886,8 @@ if _ESE_SOURCE_DISABLE_AUDITED && \
         sed -i -e "s|\"$SOURCE_SECURITY_CONFIG_ESE_COS_NAME\"|\"\"|g" \
             -e "s|\"eSE_COS: $SOURCE_SECURITY_CONFIG_ESE_COS_NAME\"|\"eSE_COS: \"|g" \
             -e "s|\"eSE_Vendor: $SOURCE_SECURITY_CONFIG_ESE_CHIP_VENDOR\"|\"eSE_Vendor: \"|g" "$UTILEXT"
+        # supportEse() has the COS check compiled in: send phones without an "hce..." SKU to "no eSE" as stock does
+        python3 "$MODPATH/disable_ese_terminal.py" "$UTILEXT" || ABORT "Failed to patch supportEse() in UtilExtension.smali"
         unset UTILEXT
     else
         APPLY_PATCH "system" "system/app/SecureElement/SecureElement.apk" \

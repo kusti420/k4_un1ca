@@ -13,7 +13,7 @@ import java.io.FileReader;
  * K4_UN1CA Settings > System settings > "Stronger RAM compression (zstd)" (patch launch_tuning, fragment settings.sh).
  * On = persist.sys.zram_algorithm "zstd", off = "lz4" (the default; anything but "zstd" is off, unset and "" included).
  * a52sxq_launch_tuning.rc reads the property at boot, before zram is sized and switched on, so a change takes effect
- * after a restart; its zstd action fires only on "zstd", every other value keeps the lz4 written before it. Off is an
+ * after a restart; it writes lz4 and then the property, and a value the kernel refuses keeps the lz4. Off is an
  * explicit value, never "": an empty value may not replace the stored one in /data/property (zstd would come back).
  * Host test: settings/test/run.sh.
  *

@@ -1,0 +1,4 @@
+id=a52sxq_mars_trigger_period
+name=Run the screen-off app policy pass as often as stock A52s does
+author=K4_UN1CA
+description=Screen off, the app-restriction pass of system_server runs every 15 s as on stock A52s, not every 5 s. China CSC unchanged.

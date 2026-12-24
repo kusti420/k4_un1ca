@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager$Listener;
+.implements Ljava/util/function/IntConsumer;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onPagePosition(FI)V
-    .registers 4
+.method public final accept(I)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda50;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-virtual {v0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$4$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(FI)V
+    invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$3$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(I)V
 
     return-void
 .end method

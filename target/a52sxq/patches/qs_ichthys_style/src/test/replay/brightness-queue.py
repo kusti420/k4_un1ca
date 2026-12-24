@@ -10,7 +10,7 @@ controller = re.sub(r"^(?:package |import android\.|import com\.android\.).*\n",
 controller = controller.replace('"android.hardware.display.BrightnessInfo"', '"BrightnessInfo"')
 slider = path.with_name("ShoalBrightnessSlider.java").read_text()
 methods = []
-for name in ("setLevel", "moveFloor", "finishDrag", "stopObserving", "watch", "rebindUser",
+for name in ("setLevel", "moveFloor", "finishDrag", "watch", "unwatch", "quiet", "unobserve", "observe", "rebindUser",
              "readSettings", "onBrightness", "setListening", "canChange", "acceptsInput",
              "automatic", "sameUser","touch", "performAccessibilityAction", "release"):
     match = re.search(r"^    (?:private |public )?(?:static )?(?:void|boolean) " + name + r"\(.*?^    }", slider, re.M | re.S)
@@ -191,7 +191,7 @@ static class AccessibilityNodeInfo{static int ACTION_SCROLL_FORWARD=1,ACTION_SCR
 static class View {boolean performAccessibilityAction(int a,Bundle b){return false;}}
 static class Slider extends View implements ShoalBrightnessController.Listener {
  int shape,nightMode; boolean nightTinted,showAuto,floorEnabled,restrictedNow,listening,gaveUp,dragging,known,overridden;
- BroadcastReceiver userReceiver; ContentObserver observer; Handler main;
+ BroadcastReceiver userReceiver; ContentObserver observer; ContentResolver observed; ShoalDialogs.DialogUser observedUser; Handler main;
  class Pill {void cancelPendingInputEvents(){} void setPressed(boolean v){} }
  Pill auto=new Pill(),night=new Pill(),floorPill=new Pill();
  String SHOW_AUTO="show",SHAPE="shape",FLOOR="floor",FLOOR_ENABLED="enable",NIGHT_TILE="night";

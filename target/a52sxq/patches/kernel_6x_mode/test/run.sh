@@ -11,3 +11,5 @@ cat > "$tmp/stock.xml" <<'XML'
 </SysNodes>
 XML
 python3 -B hotplug.py "$tmp/stock.xml"
+python3 -B fuse_passthrough.py
+python3 -B top_app_share.py

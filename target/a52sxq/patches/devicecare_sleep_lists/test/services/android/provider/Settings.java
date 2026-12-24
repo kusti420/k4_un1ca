@@ -1,6 +1,7 @@
 package android.provider;
 public final class Settings {
     public static final class Global {
+        public static android.net.Uri getUriFor(String n) { return new android.net.Uri(n); }
         public static String getString(android.content.ContentResolver c, String n) { return c.global.get(n); }
         public static boolean putString(android.content.ContentResolver c, String n, String v) { if (v == null) c.global.remove(n); else c.global.put(n, v); return true; }
     }

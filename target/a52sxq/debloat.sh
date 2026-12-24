@@ -102,6 +102,21 @@ system/etc/default-permissions/default-permissions-com.samsung.videoscan.xml
 "
 fi
 
+# Galaxy S26 Ultra product parts that can never do anything on the A52s (tests/test_dead_overlays.py finds them):
+# - four build-generated overlays without a single resource: idmap2 fails on them, OverlayManager keeps them in
+#   STATE_NO_IDMAP and tries again on every boot
+# - init.qti.display.sh sets one property on SoC 415/439/456/400 only (the A52s is 475), and init may not even start it
+if [[ "$SOURCE_FIRMWARE" == "SM-S948"* ]]; then
+    PRODUCT_DEBLOAT+="
+bin/init.qti.display.sh
+etc/init/init.qti.display.rc
+overlay/CompanionDeviceManager__phone__auto_generated_characteristics_rro.apk
+overlay/SecTelephonyProvider__phone__auto_generated_characteristics_rro.apk
+overlay/TeleService__phone__auto_generated_characteristics_rro.apk
+overlay/VirtualDeviceManager__phone__auto_generated_characteristics_rro.apk
+"
+fi
+
 # Google Mosey (com.google.android.mosey + mosey_server): the Quick Share <-> AirDrop bridge of the S26 Ultra
 # ("Protocol X" in Quick Share). Its daemon drives a second radio on a wiphy named "wonder" that only the S26 Ultra
 # WLAN driver creates; the A52s has phy0 alone. Each time Quick Share started looking for devices, Mosey saw a
@@ -144,6 +159,25 @@ system/etc/sysconfig/preinstalled-packages-com.samsung.mfcontents.xml
 "
 fi
 
+# Hexagon network graphs (bm6a81*.bin) and remosaic filter tables of the Galaxy S26 Ultra's camera, 306 MB in
+# /odm/lib64. Only that phone's vendor camera libraries open them (libbitmlenginev2.so and libmlremosaicengine.so name
+# "/odm/lib64/"). The A52s ones look for bm2nNN.bin in /vendor/lib/rfsa/adsp, and stock A52s has no /odm/lib64. Keep the
+# folder if the vendor of this build does name it; stop if anything but .bin data is in it.
+ODM_GRAPHS="$WORK_DIR/odm/lib64"
+if [ -d "$ODM_GRAPHS" ]; then
+    if grep -q -s -a -F "/odm/lib64/" "$WORK_DIR/vendor/lib64/libbitmlenginev2.so" \
+            "$WORK_DIR/vendor/lib/libbitmlenginev2.so" "$WORK_DIR/vendor/lib64/libmlremosaicengine.so"; then
+        LOG "- Keeping /odm/lib64: the camera libraries of this vendor read it"
+    elif [ "$(find "$ODM_GRAPHS" ! -type d ! -name "*.bin" -print -quit)" ]; then
+        ABORT "debloat: /odm/lib64 holds more than camera network graphs in this base, re-check what may go"
+    else
+        ODM_DEBLOAT+="
+lib64
+"
+    fi
+fi
+unset ODM_GRAPHS
+
 # On-device Gauss LLM (com.samsung.android.offline.languagemodel): unica already drops the S26 store stub and there is
 # no SM7325 runtime for it (see post_mods.sh); its leftover preinstall whitelist goes too
 SYSTEM_DEBLOAT+="
@@ -177,3 +211,60 @@ if [[ -f "$SRC_DIR/target/$TARGET_CODENAME/patches/degoogle/disable" &&
     LOG "- Keeping Live Transcribe and Sound Notifications"
 fi
 unset LT_APK LT_XML
+
+# Video analysis models of the Galaxy S26 Ultra (auto trim and auto reframe in the video editor), 146 MB, all built for
+# the SM8850 with SNPE 2 (Locator.dlc and so on are links to them). unica/mods/miracle turns the feature off when the
+# vendor has no SNPE 2 HTP runtime; the video editor then never starts the analyzer (MediaContextAnalyzer.java), and
+# nothing else names the folder. Same test here.
+MCA_MODELS="$WORK_DIR/system/system/etc/mediacontextanalyzer"
+if [ -d "$MCA_MODELS" ]; then
+    if ls "$WORK_DIR/vendor/lib64/"libSnpeHtpV*Stub.so &> /dev/null; then
+        LOG "- Keeping the video analysis models: this vendor can run them"
+    elif [ "$(find "$MCA_MODELS" -type f ! -name "*SM8850*.dlc" -print -quit)" ]; then
+        ABORT "debloat: /system/etc/mediacontextanalyzer holds more than SM8850 models in this base, re-check what may go"
+    else
+        SYSTEM_DEBLOAT+="
+system/etc/mediacontextanalyzer
+"
+    fi
+fi
+unset MCA_MODELS
+
+# Qualcomm's Gunyah virtual machine service (vendor.qti.qvirt), 8 MB. Both services are "disabled" and no init file or
+# program starts them; /product/lib64 holds only their libraries. Keep it if this base starts them or adds a program.
+if [ -f "$WORK_DIR/product/bin/vendor.qti.qvirt-service" ]; then
+    if grep -r -q -s -E "start +vendor\.qvirtservice" "$WORK_DIR/system/system/etc/init" \
+            "$WORK_DIR/system/system/system_ext/etc/init" "$WORK_DIR/vendor/etc/init" "$WORK_DIR/product/etc/init" ||
+       [ "$(grep -L -s "^  disabled$" "$WORK_DIR/product/etc/init/"vendor.qti.qvirt-service*.rc)" ]; then
+        LOG "- Keeping vendor.qti.qvirt: this base starts it"
+    else
+        PRODUCT_DEBLOAT+="
+bin/vendor.qti.qvirt-service
+bin/vendor.qti.qvirt-service_rs
+etc/init/vendor.qti.qvirt-service.rc
+etc/init/vendor.qti.qvirt-service_rs.rc
+etc/vintf/manifest/vendor.qti.qvirt-service.xml
+"
+        if [ ! "$(find "$WORK_DIR/product/bin" -type f ! -name "vendor.qti.qvirt-service*" ! -name "*.sh" -print -quit)" ]; then
+            PRODUCT_DEBLOAT+="
+lib64
+"
+        fi
+    fi
+fi
+
+# S26 Ultra libraries that no app, library, program or public library list in the image names (12 MB): a Vulkan video
+# transformer, ArcSoft's network runtime and version 1 of the sound separator (libvoice_booster.so opens version 2).
+for DEAD_LIB in libgpptxr.so libarcnn.arcsoft.so lib_sag_ai_sound_sep_v1.00.so; do
+    [ -f "$WORK_DIR/system/system/lib64/$DEAD_LIB" ] || continue
+    if grep -r -q -s -a -F --exclude="$DEAD_LIB" "$DEAD_LIB" "$WORK_DIR/system/system/lib64" "$WORK_DIR/system/system/bin" \
+            "$WORK_DIR/system/system/system_ext/lib64" "$WORK_DIR/vendor/lib64" "$WORK_DIR/vendor/bin" ||
+       grep -q -s -F "$DEAD_LIB" "$WORK_DIR/system/system/etc/"public.libraries*.txt; then
+        LOG "- Keeping $DEAD_LIB: something in this base names it"
+    else
+        SYSTEM_DEBLOAT+="
+system/lib64/$DEAD_LIB
+"
+    fi
+done
+unset DEAD_LIB

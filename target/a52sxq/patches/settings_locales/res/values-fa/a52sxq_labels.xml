@@ -262,6 +262,8 @@
         <item>V@0530.0 (اصلی، 2021)</item>
         <item>V@0530.55.1 (اصلی، 2025)</item>
         <item>V@0849.0 (سپتامبر 2025، پیش‌فرض)</item>
-        <item>V@0863.1 (دسامبر 2025)</item>
+        <item>V@0863.1 (دسامبر 2025) · آزمایشی</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">میان‌برهای صفحه قفل نزدیک‌تر به گوشه‌ها</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">دو دکمه پایین صفحه قفل، مانند تلفن و دوربین، را به گوشه‌ها نزدیک‌تر می‌کند. برای استفاده از جای پیش‌فرض Samsung خاموش کنید</string>
 </resources>

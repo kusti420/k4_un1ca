@@ -52,8 +52,9 @@ import com.android.systemui.Dependency;
 import com.android.systemui.plugins.ActivityStarter;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 /**
@@ -115,13 +116,17 @@ final class ShoalMediaDock extends LinearLayout {
     /** Every active controller we hold a callback on (the shown one is among them). */
     private final ArrayList<MediaController> watched = new ArrayList<>();
     private MediaController shown;
-    /** Sessions swiped away; they come back once they play (the pipeline's dismissal lasts until the next play). */
-    private final HashSet<MediaSession.Token> dismissed = new HashSet<>();
+    /**
+     * Sessions swiped away; they come back once they play (the pipeline's dismissal lasts until the next play) and are
+     * forgotten when the session ends. The value listens for that end while the panel listens, else null.
+     */
+    private final HashMap<MediaSession.Token, Ended> dismissed = new HashMap<>();
     private boolean reserve, customButton;
     private ShoalUser.Watch settings;
 
     // progress line
     private float progressFrom, progressTo = Float.NaN, progressShown = Float.NaN;
+    private long duration;
     private long progressAt;
     private final Runnable ticker = this::tick;
 
@@ -159,6 +164,58 @@ final class ShoalMediaDock extends LinearLayout {
             guarded(ShoalMediaDock.this::refresh);
         }
     };
+
+    /**
+     * The end of a dismissed session. One that is only inactive for a while keeps its dismissal, so a missing entry in the
+     * active list is not the end. A session that ended while the panel was closed answers at registration, once the
+     * system has let go of it (MediaSessionRecord.ControllerStub.registerCallback).
+     */
+    private final class Ended extends MediaController.Callback {
+        final MediaSession.Token token;
+        final MediaController controller;
+
+        Ended(MediaSession.Token token) {
+            this.token = token;
+            controller = new MediaController(getContext(), token);
+            controller.registerCallback(this, main);
+        }
+
+        @Override
+        public void onSessionDestroyed() {
+            guarded(() -> forget(token));
+        }
+
+        void stop() {
+            try {
+                controller.unregisterCallback(this);
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: unregister dismissed session", t);
+            }
+        }
+    }
+
+    private void followDismissed() {
+        for (Map.Entry<MediaSession.Token, Ended> e : dismissed.entrySet()) {
+            if (e.getValue() != null) continue;
+            try {
+                e.setValue(new Ended(e.getKey()));
+            } catch (Throwable t) {
+                Log.w(ShoalQs.TAG, "media dock: follow dismissed session", t);
+            }
+        }
+    }
+
+    private void unfollowDismissed() {
+        for (Map.Entry<MediaSession.Token, Ended> e : dismissed.entrySet()) {
+            if (e.getValue() != null) e.getValue().stop();
+            e.setValue(null);
+        }
+    }
+
+    private void forget(MediaSession.Token token) {
+        Ended e = dismissed.remove(token);
+        if (e != null) e.stop();
+    }
 
     ShoalMediaDock(Context context, ShoalPanelView panel) {
         super(context);
@@ -363,6 +420,7 @@ final class ShoalMediaDock extends LinearLayout {
             try {
                 if (settings == null) {
                     settings = new ShoalUser.Watch(getContext(), main, () -> guarded(() -> {
+                        if (!listening) return;     // kept while closed; the next open reads again
                         readSettings();
                         pick();
                     }), new String[]{SETTING_RESERVE, SETTING_CUSTOM}, ShoalUser.NONE);
@@ -379,18 +437,20 @@ final class ShoalMediaDock extends LinearLayout {
                     Log.w(ShoalQs.TAG, "media dock: no MediaSessionManager");
                     return;
                 }
-                BroadcastReceiver receiver = new BroadcastReceiver() {
-                    @Override public void onReceive(Context context, Intent intent) {
-                        if (!listening || this != userSwitch) return;
-                        guarded(() -> {
-                            if (settings != null && settings.bind()) readSettings();
-                        });
-                        guarded(ShoalMediaDock.this::refresh);
-                    }
-                };
-                getContext().registerReceiver(receiver, new IntentFilter("android.intent.action.USER_SWITCHED"),
-                        Context.RECEIVER_NOT_EXPORTED);
-                userSwitch = receiver;
+                if (userSwitch == null) {
+                    BroadcastReceiver receiver = new BroadcastReceiver() {
+                        @Override public void onReceive(Context context, Intent intent) {
+                            if (!listening || this != userSwitch) return;
+                            guarded(() -> {
+                                if (settings != null && settings.bind()) readSettings();
+                            });
+                            guarded(ShoalMediaDock.this::refresh);
+                        }
+                    };
+                    getContext().registerReceiver(receiver, new IntentFilter("android.intent.action.USER_SWITCHED"),
+                            Context.RECEIVER_NOT_EXPORTED);
+                    userSwitch = receiver;
+                }
             } catch (Throwable t) {
                 Log.w(ShoalQs.TAG, "media dock: cannot monitor user", t);
                 clearMedia();
@@ -398,17 +458,22 @@ final class ShoalMediaDock extends LinearLayout {
             }
             refresh();
         } else {
-            try {
-                if (userSwitch != null) getContext().unregisterReceiver(userSwitch);
-            } catch (Throwable t) {
-                Log.w(ShoalQs.TAG, "media dock: remove user receiver", t);
-            }
-            userSwitch = null;
             cancelRetry();
             stopSessions();
-            if (settings != null) settings.close();
             clearMedia();
         }
+    }
+
+    /** The panel is gone: what a close keeps for the next open ends here. */
+    void release() {
+        setListening(false);
+        try {
+            if (userSwitch != null) getContext().unregisterReceiver(userSwitch);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "media dock: remove user receiver", t);
+        }
+        userSwitch = null;
+        if (settings != null) settings.close();
     }
 
     // No onDetachedFromWindow: the panel owns listening and ends it in release(), once its children are detached. Ended from
@@ -452,6 +517,7 @@ final class ShoalMediaDock extends LinearLayout {
     private void clearMedia() {
         shown = null;
         unwatchAll();
+        unfollowDismissed();
         main.removeCallbacks(ticker);
         if (slide != null) cancelSlide();
         if (appear != null) appear.cancel();
@@ -548,6 +614,7 @@ final class ShoalMediaDock extends LinearLayout {
                 }
             }
         }
+        followDismissed();
         pick();
     }
 
@@ -584,7 +651,14 @@ final class ShoalMediaDock extends LinearLayout {
 
     static CharSequence titleOf(MediaController c) {
         try {
-            MediaMetadata m = c.getMetadata();
+            return titleOf(c.getMetadata());
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    static CharSequence titleOf(MediaMetadata m) {
+        try {
             if (m == null) return null;
             CharSequence t = m.getText(MediaMetadata.METADATA_KEY_TITLE);
             if (TextUtils.isEmpty(t)) t = m.getText(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
@@ -597,9 +671,9 @@ final class ShoalMediaDock extends LinearLayout {
     private boolean isDismissed(MediaController c) {
         try {
             MediaSession.Token tok = c.getSessionToken();
-            if (!dismissed.contains(tok)) return false;
+            if (!dismissed.containsKey(tok)) return false;
             if (isPlaying(stateOf(c))) {
-                dismissed.remove(tok);      // it plays again: back in the dock
+                forget(tok);      // it plays again: back in the dock
                 return false;
             }
             return true;
@@ -647,7 +721,7 @@ final class ShoalMediaDock extends LinearLayout {
             m = c.getMetadata();
         } catch (Throwable ignored) {
         }
-        CharSequence t = titleOf(c);
+        CharSequence t = titleOf(m);
         CharSequence a = subtitleOf(getContext(), c, m);
         Bitmap b = artOf(m);
         int state = stateOf(c);
@@ -659,7 +733,10 @@ final class ShoalMediaDock extends LinearLayout {
         long actions = ps != null ? ps.getActions() : 0;
         boolean playing = isPlaying(state);
         Slots s = Slots.of(getContext(), c, ps, customButton);
-        float progress = progressOf(c, ps);
+        // Every MediaController.getMetadata() is a binder call that hands over the cover too. The ticker only needs the
+        // duration, and a new one arrives through onMetadataChanged, which binds again.
+        duration = durationOf(m);
+        float progress = progressOf(ps, duration);
         // Binder reads can straddle USER_SWITCHED, before its receiver runs here.
         if (!ownsMedia()) {
             clearMedia();
@@ -722,19 +799,17 @@ final class ShoalMediaDock extends LinearLayout {
         }
     }
 
-    /** The position fraction now (NaN: no duration). */
-    static float progressOf(MediaController c) {
+    private static long durationOf(MediaMetadata m) {
         try {
-            return progressOf(c, c.getPlaybackState());
+            return m != null ? m.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
         } catch (Throwable t) {
-            return Float.NaN;
+            return 0;
         }
     }
 
-    private static float progressOf(MediaController c, PlaybackState ps) {
+    /** The position fraction now (NaN: no duration). */
+    private static float progressOf(PlaybackState ps, long dur) {
         try {
-            MediaMetadata m = c.getMetadata();
-            long dur = m != null ? m.getLong(MediaMetadata.METADATA_KEY_DURATION) : 0;
             if (ps == null || dur <= 0) return Float.NaN;
             long pos = ShoalMediaMath.position(ps.getPosition(), ps.getLastPositionUpdateTime(),
                     ps.getPlaybackSpeed(), ps.getState() == PlaybackState.STATE_PLAYING, SystemClock.elapsedRealtime(), dur);
@@ -777,7 +852,7 @@ final class ShoalMediaDock extends LinearLayout {
         } catch (Throwable t) {
             playing = false;
         }
-        float target = playing ? progressOf(c, ps) : progressTo;
+        float target = playing ? progressOf(ps, duration) : progressTo;
         if (!ownsMedia()) {
             clearMedia();
             return;
@@ -1028,7 +1103,8 @@ final class ShoalMediaDock extends LinearLayout {
                     if (target == null || shown == null || !dismissable()) return;
                     try {
                         if (!java.util.Objects.equals(target.getSessionToken(), shown.getSessionToken())) return;
-                        dismissed.add(target.getSessionToken());
+                        dismissed.putIfAbsent(target.getSessionToken(), null);
+                        followDismissed();
                     } catch (Throwable ignored) {
                         return;
                     }

@@ -106,6 +106,8 @@ public class Guard {
         row("sleeping.protected", 0, 2, 2);   // Sleeping, not deep: stock allows it
         K4DeepSleepGuard.freeOnce();          // policy not read yet
         check(m.removed.isEmpty() && m.mContext.resolver.secure.isEmpty(), "used up the pass without a policy");
+        // Device Care waits for this after adding a row (RestrictListFilter.Loads), whatever user it runs for
+        check(m.mContext.resolver.told.equals(List.of("k4_mars_loaded/-1")), "load not announced: " + m.mContext.resolver.told);
         rules.addAll(List.of(clock, "folder.clock", "auto.protected", "sleeping.protected"));
         ScpmPolicyForDeepSleep.ScpmPolicyForDeepSleepHolder.INSTANCE.mExceptionList.add("server.excepted");
 

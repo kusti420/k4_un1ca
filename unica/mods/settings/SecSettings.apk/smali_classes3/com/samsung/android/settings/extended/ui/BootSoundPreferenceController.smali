@@ -34,69 +34,76 @@
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mAudioManager:Landroid/media/AudioManager;
 
+    return-void
+.end method
+
+
+# virtual methods
+# Only when the sound is played: controllers are also built for every search index run, where nobody releases a player.
+.method public createMediaPlayer()V
+    .locals 3
+
     :try_start_0
-    new-instance p1, Landroid/media/MediaPlayer;
+    new-instance v0, Landroid/media/MediaPlayer;
 
-    invoke-direct {p1}, Landroid/media/MediaPlayer;-><init>()V
+    invoke-direct {v0}, Landroid/media/MediaPlayer;-><init>()V
 
-    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+    iput-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
-    new-instance p2, Landroid/media/AudioAttributes$Builder;
+    new-instance v1, Landroid/media/AudioAttributes$Builder;
 
-    invoke-direct {p2}, Landroid/media/AudioAttributes$Builder;-><init>()V
+    invoke-direct {v1}, Landroid/media/AudioAttributes$Builder;-><init>()V
 
-    const/4 v0, 0x1
+    const/4 v2, 0x1
 
-    invoke-virtual {p2, v0}, Landroid/media/AudioAttributes$Builder;->setLegacyStreamType(I)Landroid/media/AudioAttributes$Builder;
+    invoke-virtual {v1, v2}, Landroid/media/AudioAttributes$Builder;->setLegacyStreamType(I)Landroid/media/AudioAttributes$Builder;
 
-    move-result-object p2
+    move-result-object v1
 
-    invoke-virtual {p2}, Landroid/media/AudioAttributes$Builder;->build()Landroid/media/AudioAttributes;
+    invoke-virtual {v1}, Landroid/media/AudioAttributes$Builder;->build()Landroid/media/AudioAttributes;
 
-    move-result-object p2
+    move-result-object v1
 
-    invoke-virtual {p1, p2}, Landroid/media/MediaPlayer;->setAudioAttributes(Landroid/media/AudioAttributes;)V
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setAudioAttributes(Landroid/media/AudioAttributes;)V
 
-    iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
-    const-string p2, "/system/media/audio/ui/PowerOn.ogg"
+    const-string v1, "/system/media/audio/ui/PowerOn.ogg"
 
-    invoke-virtual {p1, p2}, Landroid/media/MediaPlayer;->setDataSource(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setDataSource(Ljava/lang/String;)V
 
-    iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
-    invoke-virtual {p1}, Landroid/media/MediaPlayer;->prepare()V
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepare()V
 
-    iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
-    new-instance p2, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController$$ExternalSyntheticLambda0;
 
-    invoke-direct {p2, p0}, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;)V
+    invoke-direct {v1, p0}, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController$$ExternalSyntheticLambda0;-><init>(Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;)V
 
-    invoke-virtual {p1, p2}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
+    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return-void
 
     :catch_0
-    move-exception p1
+    move-exception v0
 
-    const-string p2, "BootSoundPreferenceController"
+    const-string v1, "BootSoundPreferenceController"
 
-    const-string v0, "Exception:"
+    const-string v2, "Exception:"
 
-    invoke-static {p2, v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    const/4 p1, 0x0
+    const/4 v0, 0x0
 
-    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+    iput-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
     return-void
 .end method
 
-
-# virtual methods
 .method public getAvailabilityStatus()I
     .locals 1
 
@@ -265,6 +272,15 @@
 .method public playPowerOnSound(Z)V
     .locals 2
 
+    if-eqz p1, :cond_created
+
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
+
+    if-nez v0, :cond_created
+
+    invoke-virtual {p0}, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->createMediaPlayer()V
+
+    :cond_created
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/BootSoundPreferenceController;->mMediaPlayer:Landroid/media/MediaPlayer;
 
     if-eqz v0, :cond_1

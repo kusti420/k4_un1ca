@@ -257,6 +257,8 @@
 
     move-result v3
 
+    const/4 v2, 0x0
+
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2

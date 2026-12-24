@@ -2951,7 +2951,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_12e
+    if-eqz p0, :cond_132
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
@@ -3035,7 +3035,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_12e
+    if-eqz p0, :cond_132
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
@@ -3090,7 +3090,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_12e
+    if-eqz p0, :cond_132
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
@@ -3133,7 +3133,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_12e
+    if-eqz p0, :cond_132
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
@@ -3149,7 +3149,7 @@
 
     move-object p0, v0
 
-    goto :goto_12f
+    goto :goto_133
 
     :catch_101
     move-exception v0
@@ -3165,31 +3165,35 @@
     :try_start_105
     instance-of p0, p2, Lcom/android/systemupdater/Ota$ServerFailure;
 
-    if-nez p0, :cond_11b
+    if-nez p0, :cond_11f
 
     instance-of p0, p2, Ljava/net/SocketException;
 
-    if-nez p0, :cond_11b
+    if-nez p0, :cond_11f
 
     instance-of p0, p2, Ljava/net/SocketTimeoutException;
 
-    if-nez p0, :cond_11b
+    if-nez p0, :cond_11f
 
     instance-of p0, p2, Ljava/net/UnknownHostException;
 
-    if-nez p0, :cond_11b
+    if-nez p0, :cond_11f
 
     instance-of p0, p2, Ljava/io/EOFException;
 
-    if-eqz p0, :cond_11a
+    if-nez p0, :cond_11f
 
-    goto :goto_11b
+    instance-of p0, p2, Ljava/net/ProtocolException;
 
-    :cond_11a
+    if-eqz p0, :cond_11e
+
+    goto :goto_11f
+
+    :cond_11e
     move v2, v3
 
-    :cond_11b
-    :goto_11b
+    :cond_11f
+    :goto_11f
     sget-object p0, Lcom/android/systemupdater/DownloadService;->main:Landroid/os/Handler;
 
     new-instance p1, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;
@@ -3197,30 +3201,30 @@
     invoke-direct {p1, v4, v5, p2, v2}, Lcom/android/systemupdater/DownloadService$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemupdater/DownloadService;Lcom/android/systemupdater/Ota$Transfer;Ljava/lang/Exception;Z)V
 
     invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_125
-    .catchall {:try_start_105 .. :try_end_125} :catchall_fe
+    :try_end_129
+    .catchall {:try_start_105 .. :try_end_129} :catchall_fe
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->isHeld()Z
 
     move-result p0
 
-    if-eqz p0, :cond_12e
+    if-eqz p0, :cond_132
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
-    :cond_12e
+    :cond_132
     return-void
 
-    :goto_12f
+    :goto_133
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->isHeld()Z
 
     move-result p1
 
-    if-eqz p1, :cond_138
+    if-eqz p1, :cond_13c
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->release()V
 
-    :cond_138
+    :cond_13c
     throw p0
 .end method
 

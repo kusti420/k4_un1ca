@@ -345,7 +345,7 @@ public class UserReplay {
     }
     static void close() {
         p.stop();
-        d.setListening(false);
+        d.release();
         b.listening = false;
         b.unregister();
         check(World.observers.isEmpty() && World.receivers.isEmpty(), "close leaves " + World.observers.size()
@@ -417,9 +417,20 @@ public class UserReplay {
         switchTo(0);
         only(0, "known again");
 
+        // closed and opened again: the dock and notes-switch registrations stay, none is made twice
+        java.util.List<?> held = new java.util.ArrayList<>(World.observers);
+        java.util.List<?> heldReceivers = new java.util.ArrayList<>(World.receivers);
+        for (int i = 0; i < 10; i++) {
+            d.setListening(false);
+            p.listening = false;
+            p.listening = true;
+            p.watchNotesPref(true);
+            d.setListening(true);
+        }
+        check(held.equals(World.observers) && heldReceivers.equals(World.receivers), "reopening registered again");
+
         // switched while Quick Settings was closed
         d.setListening(false);
-        p.watchNotesPref(false);
         p.listening = false;
         set(OTHER, DEFAULTS);
         switchTo(OTHER);

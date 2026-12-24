@@ -110,6 +110,13 @@ if [ ! -f "$SRC_DIR/target/a52sxq/patches/volume_ichthys/disable" ]; then
     source "$SRC_DIR/target/a52sxq/patches/volume_ichthys/settings.sh"
 fi
 
+# Lock screen shortcut position switch in UN1CA UI settings (target/a52sxq/patches/lockscreen_shortcut_corners): here
+# for the same reason
+if [ ! -f "$SRC_DIR/target/a52sxq/patches/lockscreen_shortcut_corners/disable" ]; then
+    # shellcheck source=/dev/null
+    source "$SRC_DIR/target/a52sxq/patches/lockscreen_shortcut_corners/settings.sh"
+fi
+
 # Stronger RAM compression (zstd) switch in UN1CA UI settings (target/a52sxq/patches/launch_tuning): here for the same reason
 if [ ! -f "$SRC_DIR/target/a52sxq/patches/launch_tuning/disable" ]; then
     # shellcheck source=/dev/null
@@ -231,3 +238,6 @@ unset FFX FFN
 
 # About phone device picture: the phone's own product code instead of unica/mods/device_image's S26 Ultra one
 source "$SRC_DIR/target/$TARGET_CODENAME/post_mods.d/device_image_a52s.sh"
+
+# Log video colour tables: 52 MB that only a camera with Log video can use
+source "$SRC_DIR/target/$TARGET_CODENAME/post_mods.d/log_video_luts.sh"

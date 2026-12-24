@@ -45,11 +45,17 @@
     .end annotation
 .end field
 
-.field private static sBakedBg:Landroid/graphics/Bitmap;
-
 .field private static sBlur:Landroid/graphics/Bitmap;
 
-.field private static sBlurFor:Landroid/graphics/Bitmap;
+.field private static sBlurFor:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/graphics/Bitmap;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private static sBlurLabel:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
@@ -63,7 +69,15 @@
 
 .field private static sColor:I
 
-.field private static sColorFor:Landroid/graphics/Bitmap;
+.field private static sColorFor:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/graphics/Bitmap;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private static sColorLabel:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
@@ -75,7 +89,17 @@
     .end annotation
 .end field
 
-.field private static sColorMask:Landroid/graphics/Bitmap;
+.field private static sColorMask:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference<",
+            "Landroid/graphics/Bitmap;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static sColorMasked:Z
 
 .field private static sCopy:Landroid/view/MotionEvent;
 
@@ -229,6 +253,24 @@
     const/4 v0, 0x0
 
     sput v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sFill:I
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorFor:Ljava/lang/ref/WeakReference;
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMask:Ljava/lang/ref/WeakReference;
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlurFor:Ljava/lang/ref/WeakReference;
 
     const/high16 v0, -0x1000000
 
@@ -582,7 +624,7 @@
 .end method
 
 .method public static bakeBackground(Ljava/lang/Object;Landroid/graphics/RectF;Landroid/graphics/RectF;Landroid/graphics/RectF;)V
-    .locals 18
+    .locals 17
 
     move-object/from16 v0, p0
 
@@ -842,95 +884,87 @@
 
     invoke-static {v0, v12, v9}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    const-string v12, "o"
+    const-string v9, "o"
 
-    move/from16 v16, v14
+    invoke-static {v14}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    invoke-static/range {v16 .. v16}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    move-result-object v12
 
-    move-result-object v14
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    invoke-static {v0, v12, v14}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    const-string v9, "p"
 
-    const-string v12, "p"
+    invoke-static {v14}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    invoke-static/range {v16 .. v16}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    move-result-object v12
 
-    move-result-object v14
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    invoke-static {v0, v12, v14}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
-
-    const-string v12, "q"
+    const-string v9, "q"
 
     invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    move-result-object v14
+    move-result-object v12
 
-    invoke-static {v0, v12, v14}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    const-string v12, "r"
+    const-string v9, "r"
 
     invoke-static {v13}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    move-result-object v14
+    move-result-object v12
 
-    invoke-static {v0, v12, v14}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    const-string v12, "w"
+    const-string v9, "w"
 
-    new-instance v14, Landroid/graphics/RectF;
+    new-instance v12, Landroid/graphics/RectF;
 
-    move/from16 v17, v7
+    invoke-direct {v12, v14, v14, v11, v13}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    move/from16 v7, v16
-
-    invoke-direct {v14, v7, v7, v11, v13}, Landroid/graphics/RectF;-><init>(FFFF)V
-
-    invoke-static {v0, v12, v14}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     :try_start_1
-    const-string v7, "v"
+    const-string v9, "v"
 
-    invoke-static {v0, v7}, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {v0, v9}, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v7
+    move-result-object v9
 
-    instance-of v12, v7, Landroid/graphics/RectF;
+    instance-of v12, v9, Landroid/graphics/RectF;
 
     if-eqz v12, :cond_d
 
-    check-cast v7, Landroid/graphics/RectF;
+    check-cast v9, Landroid/graphics/RectF;
 
-    const/4 v12, 0x0
+    invoke-virtual {v9, v14, v14, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
 
-    invoke-virtual {v7, v12, v12, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
-
-    const-string v7, "s"
+    const-string v9, "s"
 
     invoke-static {v11}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object v12
 
-    invoke-static {v0, v7, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    const-string v7, "t"
+    const-string v9, "t"
 
     invoke-static {v13}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object v12
 
-    invoke-static {v0, v7, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0, v9, v12}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     :catchall_0
     :cond_d
     :try_start_2
-    sget-boolean v7, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sFrameLayout:Z
+    sget-boolean v9, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sFrameLayout:Z
 
-    if-eqz v7, :cond_e
+    if-eqz v9, :cond_e
 
     invoke-static {v4, v0}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->clearRecord(Landroid/view/View;Ljava/lang/Object;)V
 
@@ -940,9 +974,7 @@
     invoke-static {v4, v0, v5, v10, v15}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->saveRecord(Landroid/view/View;Ljava/lang/Object;Landroid/graphics/RectF;F[I)V
 
     :goto_6
-    const/4 v12, 0x0
-
-    invoke-virtual {v1, v12, v12, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v1, v14, v14, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
 
     mul-float v1, v11, v11
 
@@ -958,23 +990,21 @@
 
     div-float/2addr v13, v5
 
-    invoke-virtual {v2, v12, v4, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v2, v14, v4, v11, v13}, Landroid/graphics/RectF;->set(FFFF)V
 
-    sub-int v7, v17, v8
+    sub-int v1, v7, v8
 
-    int-to-float v1, v7
+    int-to-float v1, v1
 
     div-float/2addr v1, v5
 
-    add-int v7, v17, v8
+    add-int v2, v7, v8
 
-    int-to-float v2, v7
+    int-to-float v2, v2
 
     div-float/2addr v2, v5
 
-    invoke-virtual {v3, v12, v1, v11, v2}, Landroid/graphics/RectF;->set(FFFF)V
-
-    sput-object v9, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBakedBg:Landroid/graphics/Bitmap;
+    invoke-virtual {v3, v14, v1, v11, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
     new-instance v1, Ljava/lang/ref/WeakReference;
 
@@ -1004,7 +1034,7 @@
 
     move-result-object v10
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v11
 
@@ -1528,7 +1558,11 @@
 
     :cond_0
     :try_start_0
-    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlurFor:Landroid/graphics/Bitmap;
+    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlurFor:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
 
     if-ne p0, v0, :cond_1
 
@@ -1646,7 +1680,11 @@
 
     sput-object v5, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlur:Landroid/graphics/Bitmap;
 
-    sput-object p0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlurFor:Landroid/graphics/Bitmap;
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlurFor:Ljava/lang/ref/WeakReference;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -1777,13 +1815,35 @@
     invoke-static {v4, v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     :cond_2
-    sget-object v4, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorFor:Landroid/graphics/Bitmap;
+    sget-object v4, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorFor:Ljava/lang/ref/WeakReference;
 
-    if-ne v0, v4, :cond_3
+    invoke-virtual {v4}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    sget-object v4, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMask:Landroid/graphics/Bitmap;
+    move-result-object v4
 
-    if-ne v2, v4, :cond_3
+    if-ne v0, v4, :cond_4
+
+    sget-object v4, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMask:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v4}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v4
+
+    if-ne v2, v4, :cond_4
+
+    sget-boolean v4, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMasked:Z
+
+    if-eqz v2, :cond_3
+
+    const/4 v8, 0x1
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v8, 0x0
+
+    :goto_0
+    if-ne v4, v8, :cond_4
 
     sget v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
     :try_end_2
@@ -1793,444 +1853,471 @@
 
     return v0
 
-    :cond_3
+    :cond_4
     :try_start_3
     invoke-static {v0}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->software(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
 
-    move-result-object v4
+    move-result-object v8
 
     invoke-static {v2}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->software(Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
 
-    move-result-object v12
+    move-result-object v4
 
-    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v7
-
-    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v14
-
-    invoke-static {v7, v14}, Ljava/lang/Math;->min(II)I
-
-    move-result v6
-
-    int-to-float v6, v6
-
-    const v8, 0x3cf5c28f    # 0.03f
-
-    mul-float/2addr v6, v8
-
-    invoke-static {v6}, Ljava/lang/Math;->round(F)I
-
-    move-result v6
-
-    const/4 v8, 0x2
-
-    invoke-static {v8, v6}, Ljava/lang/Math;->max(II)I
-
-    move-result v15
-
-    const/16 v13, 0x1000
-
-    new-array v6, v13, [I
-
-    new-array v8, v13, [J
-
-    new-array v9, v13, [J
-
-    new-array v10, v13, [J
-
-    move-object v11, v5
-
-    new-array v5, v7, [I
-
-    if-eqz v12, :cond_4
-
-    invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
+    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v11
 
-    new-array v11, v11, [I
+    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v9
+
+    invoke-static {v11, v9}, Ljava/lang/Math;->min(II)I
+
+    move-result v10
+
+    int-to-float v10, v10
+
+    const v12, 0x3cf5c28f    # 0.03f
+
+    mul-float/2addr v10, v12
+
+    invoke-static {v10}, Ljava/lang/Math;->round(F)I
+
+    move-result v10
+
+    const/4 v12, 0x2
+
+    invoke-static {v12, v10}, Ljava/lang/Math;->max(II)I
+
+    move-result v10
+
+    const/16 v12, 0x1000
+
+    new-array v13, v12, [I
+
+    new-array v14, v12, [J
+
+    new-array v15, v12, [J
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    :cond_4
-    move-object/from16 v16, v11
+    move/from16 v17, v3
 
-    const/16 v17, 0x0
+    :try_start_4
+    new-array v3, v12, [J
 
-    move/from16 v18, v3
+    new-array v5, v11, [I
 
-    move-object v11, v9
+    if-eqz v4, :cond_5
 
-    move/from16 v9, v17
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
 
-    :goto_0
-    const/4 v3, 0x1
+    move-result v6
 
-    if-ge v9, v14, :cond_c
+    new-array v6, v6, [I
 
-    if-lt v9, v15, :cond_6
-
-    sub-int v13, v14, v15
-
-    if-lt v9, v13, :cond_5
+    move-object/from16 v16, v6
 
     goto :goto_1
 
     :cond_5
-    move/from16 v19, v17
+    const/16 v16, 0x0
 
-    goto :goto_2
-
-    :cond_6
     :goto_1
-    move/from16 v19, v3
+    move-object v6, v13
+
+    const/4 v13, 0x0
 
     :goto_2
-    move-object v13, v8
+    if-ge v13, v9, :cond_d
 
-    const/4 v8, 0x0
+    if-lt v13, v10, :cond_7
 
-    move-object/from16 v20, v11
+    sub-int v12, v9, v10
 
-    const/4 v11, 0x1
-
-    move-object/from16 v21, v6
-
-    const/4 v6, 0x0
-
-    move-object/from16 v22, v10
-
-    move v10, v7
-
-    move-object/from16 v23, v22
-
-    move-object/from16 v22, v20
-
-    move-object/from16 v20, v13
-
-    :try_start_4
-    invoke-virtual/range {v4 .. v11}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
-
-    move-object/from16 v24, v5
-
-    move v5, v7
-
-    move/from16 v25, v9
-
-    if-eqz v12, :cond_7
-
-    invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v6
-
-    sub-int/2addr v6, v3
-
-    invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v7
-
-    mul-int v9, v25, v7
-
-    div-int/2addr v9, v14
-
-    invoke-static {v6, v9}, Ljava/lang/Math;->min(II)I
-
-    move-result v6
-
-    move v11, v6
+    if-lt v13, v12, :cond_6
 
     goto :goto_3
 
-    :cond_7
-    move/from16 v11, v17
-
-    :goto_3
-    if-eqz v12, :cond_8
-
-    invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v9
-
-    move-object v6, v12
-
-    invoke-virtual {v6}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v12
-
-    const/4 v13, 0x1
-
-    const/4 v8, 0x0
-
-    const/4 v10, 0x0
-
-    move/from16 v26, v3
-
-    move-object/from16 v7, v16
-
-    const/16 v3, 0x1000
-
-    invoke-virtual/range {v6 .. v13}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+    :cond_6
+    const/16 v19, 0x0
 
     goto :goto_4
 
-    :cond_8
-    move/from16 v26, v3
-
-    move-object v6, v12
-
-    move-object/from16 v7, v16
-
-    const/16 v3, 0x1000
+    :cond_7
+    :goto_3
+    const/16 v19, 0x1
 
     :goto_4
-    move/from16 v8, v17
+    const/4 v12, 0x0
 
-    :goto_5
-    if-ge v8, v5, :cond_b
+    move-object/from16 v20, v15
 
-    if-nez v19, :cond_9
+    const/4 v15, 0x1
 
-    if-lt v8, v15, :cond_9
+    move/from16 v21, v10
 
-    sub-int v9, v5, v15
+    const/4 v10, 0x0
 
-    if-ge v8, v9, :cond_9
+    move-object/from16 v22, v14
 
-    add-int/lit8 v8, v9, -0x1
+    move v14, v11
 
-    :goto_6
-    move-object v13, v4
+    move v7, v9
 
-    goto :goto_7
+    move-object v9, v5
 
-    :cond_9
-    if-eqz v6, :cond_a
+    move v5, v7
 
-    invoke-virtual {v6}, Landroid/graphics/Bitmap;->getWidth()I
+    move-object/from16 v18, v6
+
+    move/from16 v6, v21
+
+    const/16 v7, 0x1000
+
+    const/16 v21, 0x1
+
+    invoke-virtual/range {v8 .. v15}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+
+    move-object/from16 v23, v9
+
+    move/from16 v24, v13
+
+    if-eqz v4, :cond_8
+
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v9
 
     add-int/lit8 v9, v9, -0x1
 
-    invoke-virtual {v6}, Landroid/graphics/Bitmap;->getWidth()I
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v10
 
-    mul-int/2addr v10, v8
+    mul-int v13, v24, v10
 
-    div-int/2addr v10, v5
+    div-int/2addr v13, v5
 
-    invoke-static {v9, v10}, Ljava/lang/Math;->min(II)I
-
-    move-result v9
-
-    aget v9, v7, v9
-
-    invoke-static {v9}, Landroid/graphics/Color;->alpha(I)I
+    invoke-static {v9, v13}, Ljava/lang/Math;->min(II)I
 
     move-result v9
 
-    if-lez v9, :cond_a
-
-    goto :goto_6
-
-    :cond_a
-    aget v9, v24, v8
-
-    invoke-static {v9}, Landroid/graphics/Color;->alpha(I)I
-
-    move-result v10
-
-    invoke-static {v9}, Landroid/graphics/Color;->red(I)I
-
-    move-result v11
-
-    mul-int/2addr v11, v10
-
-    div-int/lit16 v11, v11, 0xff
-
-    invoke-static {v9}, Landroid/graphics/Color;->green(I)I
-
-    move-result v12
-
-    mul-int/2addr v12, v10
-
-    div-int/lit16 v12, v12, 0xff
-
-    invoke-static {v9}, Landroid/graphics/Color;->blue(I)I
-
-    move-result v9
-
-    mul-int/2addr v9, v10
-
-    div-int/lit16 v9, v9, 0xff
-
-    shr-int/lit8 v10, v11, 0x4
-
-    shl-int/lit8 v10, v10, 0x8
-
-    shr-int/lit8 v13, v12, 0x4
-
-    shl-int/lit8 v13, v13, 0x4
-
-    or-int/2addr v10, v13
-
-    shr-int/lit8 v13, v9, 0x4
-
-    or-int/2addr v10, v13
-
-    aget v13, v21, v10
-
-    add-int/lit8 v13, v13, 0x1
-
-    aput v13, v21, v10
-
-    aget-wide v27, v20, v10
-
-    move-object v13, v4
-
-    int-to-long v3, v11
-
-    add-long v27, v27, v3
-
-    aput-wide v27, v20, v10
-
-    aget-wide v3, v22, v10
-
-    int-to-long v11, v12
-
-    add-long/2addr v3, v11
-
-    aput-wide v3, v22, v10
-
-    aget-wide v3, v23, v10
-
-    int-to-long v11, v9
-
-    add-long/2addr v3, v11
-
-    aput-wide v3, v23, v10
-
-    :goto_7
-    add-int/lit8 v8, v8, 0x1
-
-    move-object v4, v13
-
-    const/16 v3, 0x1000
+    move v14, v9
 
     goto :goto_5
 
-    :cond_b
-    move-object v13, v4
+    :cond_8
+    const/4 v14, 0x0
 
-    add-int/lit8 v9, v25, 0x1
+    :goto_5
+    if-eqz v4, :cond_9
 
-    move-object v12, v6
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
 
-    move-object/from16 v16, v7
+    move-result v12
 
-    move-object/from16 v8, v20
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
 
-    move-object/from16 v6, v21
+    move-result v15
 
-    move-object/from16 v11, v22
+    move-object/from16 v10, v16
 
-    move-object/from16 v10, v23
+    const/16 v16, 0x1
 
-    const/16 v13, 0x1000
+    move v9, v11
 
-    move v7, v5
+    const/4 v11, 0x0
 
-    move-object/from16 v5, v24
+    const/4 v13, 0x0
 
-    goto/16 :goto_0
+    move/from16 v28, v9
 
-    :cond_c
-    move/from16 v26, v3
+    move-object v9, v4
 
-    move-object/from16 v21, v6
+    move/from16 v4, v28
 
-    move-object/from16 v20, v8
+    invoke-virtual/range {v9 .. v16}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    move-object/from16 v23, v10
+    goto :goto_6
 
-    move-object/from16 v22, v11
+    :cond_9
+    move-object v9, v4
 
-    move-object v6, v12
+    move v4, v11
 
-    move v4, v13
+    move-object/from16 v10, v16
+
+    :goto_6
+    const/4 v11, 0x0
+
+    :goto_7
+    if-ge v11, v4, :cond_c
+
+    if-nez v19, :cond_a
+
+    if-lt v11, v6, :cond_a
+
+    sub-int v12, v4, v6
+
+    if-ge v11, v12, :cond_a
+
+    add-int/lit8 v11, v12, -0x1
 
     :goto_8
-    if-ge v3, v4, :cond_e
-
-    aget v5, v21, v3
-
-    aget v7, v21, v17
-
-    if-le v5, v7, :cond_d
-
-    move/from16 v17, v3
-
-    :cond_d
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_8
-
-    :cond_e
-    aget v3, v21, v17
-
-    move/from16 v4, v26
-
-    invoke-static {v4, v3}, Ljava/lang/Math;->max(II)I
-
-    move-result v3
-
-    aget v4, v21, v17
-
-    if-nez v4, :cond_f
-
-    move/from16 v3, v18
+    move-object/from16 v27, v8
 
     goto :goto_9
 
+    :cond_a
+    if-eqz v9, :cond_b
+
+    invoke-virtual {v9}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v12
+
+    add-int/lit8 v12, v12, -0x1
+
+    invoke-virtual {v9}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v13
+
+    mul-int/2addr v13, v11
+
+    div-int/2addr v13, v4
+
+    invoke-static {v12, v13}, Ljava/lang/Math;->min(II)I
+
+    move-result v12
+
+    aget v12, v10, v12
+
+    invoke-static {v12}, Landroid/graphics/Color;->alpha(I)I
+
+    move-result v12
+
+    if-lez v12, :cond_b
+
+    goto :goto_8
+
+    :cond_b
+    aget v12, v23, v11
+
+    invoke-static {v12}, Landroid/graphics/Color;->alpha(I)I
+
+    move-result v13
+
+    invoke-static {v12}, Landroid/graphics/Color;->red(I)I
+
+    move-result v14
+
+    mul-int/2addr v14, v13
+
+    div-int/lit16 v14, v14, 0xff
+
+    invoke-static {v12}, Landroid/graphics/Color;->green(I)I
+
+    move-result v15
+
+    mul-int/2addr v15, v13
+
+    div-int/lit16 v15, v15, 0xff
+
+    invoke-static {v12}, Landroid/graphics/Color;->blue(I)I
+
+    move-result v12
+
+    mul-int/2addr v12, v13
+
+    div-int/lit16 v12, v12, 0xff
+
+    shr-int/lit8 v13, v14, 0x4
+
+    shl-int/lit8 v13, v13, 0x8
+
+    shr-int/lit8 v16, v15, 0x4
+
+    shl-int/lit8 v16, v16, 0x4
+
+    or-int v13, v13, v16
+
+    shr-int/lit8 v16, v12, 0x4
+
+    or-int v13, v13, v16
+
+    aget v16, v18, v13
+
+    add-int/lit8 v16, v16, 0x1
+
+    aput v16, v18, v13
+
+    aget-wide v25, v22, v13
+
+    move-object/from16 v27, v8
+
+    int-to-long v7, v14
+
+    add-long v25, v25, v7
+
+    aput-wide v25, v22, v13
+
+    aget-wide v7, v20, v13
+
+    int-to-long v14, v15
+
+    add-long/2addr v7, v14
+
+    aput-wide v7, v20, v13
+
+    aget-wide v7, v3, v13
+
+    int-to-long v14, v12
+
+    add-long/2addr v7, v14
+
+    aput-wide v7, v3, v13
+
+    :goto_9
+    add-int/lit8 v11, v11, 0x1
+
+    move-object/from16 v8, v27
+
+    const/16 v7, 0x1000
+
+    goto :goto_7
+
+    :cond_c
+    move-object/from16 v27, v8
+
+    add-int/lit8 v13, v24, 0x1
+
+    move v11, v4
+
+    move-object v4, v9
+
+    move-object/from16 v16, v10
+
+    move-object/from16 v15, v20
+
+    move-object/from16 v14, v22
+
+    const/16 v12, 0x1000
+
+    move v9, v5
+
+    move v10, v6
+
+    move-object/from16 v6, v18
+
+    move-object/from16 v5, v23
+
+    goto/16 :goto_2
+
+    :cond_d
+    move-object v9, v4
+
+    move-object/from16 v18, v6
+
+    move-object/from16 v22, v14
+
+    move-object/from16 v20, v15
+
+    const/16 v21, 0x1
+
+    move v7, v12
+
+    move/from16 v4, v21
+
+    const/4 v5, 0x0
+
+    :goto_a
+    if-ge v4, v7, :cond_f
+
+    aget v6, v18, v4
+
+    aget v8, v18, v5
+
+    if-le v6, v8, :cond_e
+
+    move v5, v4
+
+    :cond_e
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_a
+
     :cond_f
-    aget-wide v4, v20, v17
+    aget v4, v18, v5
 
-    int-to-long v7, v3
+    move/from16 v6, v21
 
-    div-long/2addr v4, v7
+    invoke-static {v6, v4}, Ljava/lang/Math;->max(II)I
 
-    long-to-int v3, v4
+    move-result v4
 
-    aget-wide v4, v22, v17
+    aget v7, v18, v5
 
-    div-long/2addr v4, v7
+    if-nez v7, :cond_10
 
-    long-to-int v4, v4
+    move/from16 v3, v17
 
-    aget-wide v9, v23, v17
+    goto :goto_b
 
-    div-long/2addr v9, v7
+    :cond_10
+    aget-wide v7, v22, v5
 
-    long-to-int v5, v9
+    int-to-long v10, v4
 
-    invoke-static {v3, v4, v5}, Landroid/graphics/Color;->rgb(III)I
+    div-long/2addr v7, v10
+
+    long-to-int v4, v7
+
+    aget-wide v7, v20, v5
+
+    div-long/2addr v7, v10
+
+    long-to-int v7, v7
+
+    aget-wide v12, v3, v5
+
+    div-long/2addr v12, v10
+
+    long-to-int v3, v12
+
+    invoke-static {v4, v7, v3}, Landroid/graphics/Color;->rgb(III)I
 
     move-result v3
 
-    :goto_9
+    :goto_b
     sput v3, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
 
-    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorFor:Landroid/graphics/Bitmap;
+    new-instance v3, Ljava/lang/ref/WeakReference;
 
-    sput-object v2, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMask:Landroid/graphics/Bitmap;
+    invoke-direct {v3, v0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v3, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorFor:Ljava/lang/ref/WeakReference;
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMask:Ljava/lang/ref/WeakReference;
+
+    if-eqz v2, :cond_11
+
+    goto :goto_c
+
+    :cond_11
+    const/4 v6, 0x0
+
+    :goto_c
+    sput-boolean v6, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColorMasked:Z
 
     const-string v0, "SecHomeClock"
 
     const-string v2, "fill colour #%06x (%d of the border ring\'s pixels%s)"
+
+    sget v3, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
 
     const v4, 0xffffff
 
@@ -2240,22 +2327,22 @@
 
     move-result-object v3
 
-    aget v4, v21, v17
+    aget v4, v18, v5
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
 
-    if-eqz v6, :cond_10
+    if-eqz v9, :cond_12
 
     const-string v5, ", subject skipped"
 
-    goto :goto_a
+    goto :goto_d
 
-    :cond_10
+    :cond_12
     const-string v5, ""
 
-    :goto_a
+    :goto_d
     filled-new-array {v3, v4, v5}, [Ljava/lang/Object;
 
     move-result-object v3
@@ -2268,19 +2355,19 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    goto :goto_c
+    goto :goto_f
 
     :catchall_0
     move-exception v0
 
-    goto :goto_b
+    goto :goto_e
 
     :catchall_1
     move-exception v0
 
-    move/from16 v18, v3
+    move/from16 v17, v3
 
-    :goto_b
+    :goto_e
     :try_start_5
     const-string v2, "SecHomeClock"
 
@@ -2288,9 +2375,9 @@
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    sput v18, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
+    sput v17, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
 
-    :goto_c
+    :goto_f
     sget v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sColor:I
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
@@ -5928,6 +6015,37 @@
     return-void
 .end method
 
+.method static releasePictures()V
+    .locals 2
+
+    const-class v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;
+
+    monitor-enter v0
+
+    const/4 v1, 0x0
+
+    :try_start_0
+    sput-object v1, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBlur:Landroid/graphics/Bitmap;
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    invoke-static {}, Lcom/samsung/android/app/dressroom/homeclock/FrameSize;->releasePictures()V
+
+    return-void
+
+    :catchall_0
+    move-exception v1
+
+    :try_start_1
+    monitor-exit v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw v1
+.end method
+
 .method static reset()V
     .locals 3
 
@@ -5965,7 +6083,7 @@
 
     sput-object v1, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBaked:Ljava/lang/ref/WeakReference;
 
-    sput-object v2, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBakedBg:Landroid/graphics/Bitmap;
+    invoke-static {}, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->releasePictures()V
 
     sput v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sFill:I
 
@@ -7460,23 +7578,47 @@
 .method public static thumbnail(Ljava/lang/Object;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
     .locals 2
 
-    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBakedBg:Landroid/graphics/Bitmap;
+    if-eqz p0, :cond_1
 
-    if-eqz p0, :cond_0
+    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBaked:Ljava/lang/ref/WeakReference;
 
-    sget-object v1, Lcom/samsung/android/app/dressroom/homeclock/EditXf;->sBaked:Ljava/lang/ref/WeakReference;
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    invoke-virtual {v1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    move-result-object v0
 
-    move-result-object v1
+    if-eq v0, p0, :cond_0
 
-    if-ne v1, p0, :cond_0
-
-    if-eqz v0, :cond_0
-
-    return-object v0
+    goto :goto_0
 
     :cond_0
+    :try_start_0
+    const-string v0, "h"
+
+    invoke-static {p0, v0}, Lcom/samsung/android/app/dressroom/homeclock/HomeClock;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    instance-of v0, p0, Landroid/graphics/Bitmap;
+
+    if-eqz v0, :cond_1
+
+    check-cast p0, Landroid/graphics/Bitmap;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    const-string v0, "SecHomeClock"
+
+    const-string v1, "thumbnail"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_1
+    :goto_0
     return-object p1
 .end method
 

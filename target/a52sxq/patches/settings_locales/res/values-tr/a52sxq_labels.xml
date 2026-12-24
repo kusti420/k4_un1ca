@@ -186,7 +186,7 @@
         <item>V@0530.0 (orijinal, 2021)</item>
         <item>V@0530.55.1 (orijinal, 2025)</item>
         <item>V@0849.0 (Eyl 2025, varsayılan)</item>
-        <item>V@0863.1 (Ara 2025)</item>
+        <item>V@0863.1 (Ara 2025) · Deneysel</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">Ekran çözünürlüğü, Çözünürlük, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">Android kapalıyken yalnızca tuşlarla kullanılan müzik modu. Kapalı: siz açana kadar Abyss sistemde hiçbir iz bırakmaz.</string>
@@ -256,4 +256,6 @@
     <string name="sec_ext_screen_resolution_zoom_unavailable">Ekranı yakınlaştırma 540p\'de kullanılamaz. Değiştirmek için ekran çözünürlüğünü HD+ veya Doğal olarak ayarlayın.</string>
     <string name="sec_ext_zram_zstd_summary">Bellekte daha fazla uygulama kalır ancak işlemci daha çok kullanılır. Yeniden başlattıktan sonra etkili olur.</string>
     <string name="sec_ext_zram_zstd_title">Güçlü RAM sıkıştırma (zstd)</string>
+    <string name="sec_ext_lock_shortcut_corners_title">Kilit ekranı kısayolları köşelere yakın</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Kilit ekranının altındaki Telefon ve Kamera gibi iki düğmeyi köşelere yaklaştırır. Samsung konumu için kapatın</string>
 </resources>

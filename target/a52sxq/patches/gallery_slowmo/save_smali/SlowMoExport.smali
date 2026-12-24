@@ -4923,336 +4923,369 @@
 .end method
 
 .method private blacklist renderOffline()V
-    .registers 44
+    .registers 47
 
     move-object/from16 v1, p0
 
     const-string v2, " of "
 
+    const-string v3, "save: unmap failed"
+
+    const-string v4, "SlowMoRouter"
+
     const-string v0, "section has "
 
-    const/4 v3, 0x3
+    const/4 v5, 0x3
 
-    :try_start_7
-    iget v5, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mWidth:I
+    :try_start_b
+    iget v7, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mWidth:I
 
-    iget v6, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mHeight:I
+    iget v8, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mHeight:I
 
-    mul-int/2addr v5, v6
+    mul-int/2addr v7, v8
 
-    mul-int/2addr v5, v3
+    mul-int/2addr v7, v5
 
-    const/4 v6, 0x2
+    const/4 v8, 0x2
 
-    div-int/2addr v5, v6
+    div-int/2addr v7, v8
 
-    const-string v7, "slowmo_render"
+    const-string v9, "slowmo_render"
 
-    mul-int/lit8 v8, v5, 0xc
+    mul-int/lit8 v10, v7, 0xc
 
-    invoke-static {v7, v8}, Landroid/os/SharedMemory;->create(Ljava/lang/String;I)Landroid/os/SharedMemory;
-
-    move-result-object v7
-    :try_end_17
-    .catchall {:try_start_7 .. :try_end_17} :catchall_474
-
-    :try_start_17
-    invoke-virtual {v7}, Landroid/os/SharedMemory;->mapReadWrite()Ljava/nio/ByteBuffer;
-
-    move-result-object v8
-
-    invoke-direct {v1, v7}, Lcom/samsung/android/media/slowmo/SlowMoExport;->openSession(Landroid/os/SharedMemory;)Landroid/os/IBinder;
+    invoke-static {v9, v10}, Landroid/os/SharedMemory;->create(Ljava/lang/String;I)Landroid/os/SharedMemory;
 
     move-result-object v9
-    :try_end_1f
-    .catchall {:try_start_17 .. :try_end_1f} :catchall_46d
+    :try_end_1b
+    .catchall {:try_start_b .. :try_end_1b} :catchall_4c7
 
-    :try_start_1f
+    move-object v10, v4
+
+    :try_start_1c
+    invoke-virtual {v9}, Landroid/os/SharedMemory;->mapReadWrite()Ljava/nio/ByteBuffer;
+
+    move-result-object v4
+    :try_end_20
+    .catchall {:try_start_1c .. :try_end_20} :catchall_4bf
+
+    :try_start_20
+    invoke-direct {v1, v9}, Lcom/samsung/android/media/slowmo/SlowMoExport;->openSession(Landroid/os/SharedMemory;)Landroid/os/IBinder;
+
+    move-result-object v11
+    :try_end_24
+    .catchall {:try_start_20 .. :try_end_24} :catchall_4b8
+
+    :try_start_24
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v16
 
-    new-instance v10, Ljava/util/HashMap;
+    new-instance v12, Ljava/util/HashMap;
 
-    invoke-direct {v10}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v12}, Ljava/util/HashMap;-><init>()V
 
-    new-instance v11, Ljava/util/ArrayList;
+    new-instance v13, Ljava/util/ArrayList;
 
-    invoke-direct {v11}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v13}, Ljava/util/ArrayList;-><init>()V
 
-    new-instance v12, Lcom/samsung/android/media/slowmo/SlowMoExport$6;
+    new-instance v14, Lcom/samsung/android/media/slowmo/SlowMoExport$6;
 
-    invoke-direct {v12, v1, v11, v9, v10}, Lcom/samsung/android/media/slowmo/SlowMoExport$6;-><init>(Lcom/samsung/android/media/slowmo/SlowMoExport;Ljava/util/ArrayList;Landroid/os/IBinder;Ljava/util/HashMap;)V
+    invoke-direct {v14, v1, v13, v11, v12}, Lcom/samsung/android/media/slowmo/SlowMoExport$6;-><init>(Lcom/samsung/android/media/slowmo/SlowMoExport;Ljava/util/ArrayList;Landroid/os/IBinder;Ljava/util/HashMap;)V
 
-    invoke-direct {v1, v8, v5, v12}, Lcom/samsung/android/media/slowmo/SlowMoExport;->decodeSection(Ljava/nio/ByteBuffer;ILcom/samsung/android/media/slowmo/SlowMoExport$FrameSink;)I
+    invoke-direct {v1, v4, v7, v14}, Lcom/samsung/android/media/slowmo/SlowMoExport;->decodeSection(Ljava/nio/ByteBuffer;ILcom/samsung/android/media/slowmo/SlowMoExport$FrameSink;)I
 
     move-result v15
-    :try_end_36
-    .catchall {:try_start_1f .. :try_end_36} :catchall_467
+    :try_end_3b
+    .catchall {:try_start_24 .. :try_end_3b} :catchall_4b2
 
-    const-string v12, " frames"
+    const-string v14, " frames"
 
-    if-lt v15, v6, :cond_44b
+    if-lt v15, v8, :cond_496
 
-    :try_start_3a
+    :try_start_3f
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v18
 
     const-string v0, "persist.sys.slowmo_dedup"
+    :try_end_45
+    .catchall {:try_start_3f .. :try_end_45} :catchall_4b2
 
-    const/4 v13, 0x1
+    const/4 v5, 0x1
 
-    invoke-static {v0, v13}, Lcom/samsung/android/media/slowmo/SlowMoExport;->intProperty(Ljava/lang/String;I)I
+    :try_start_46
+    invoke-static {v0, v5}, Lcom/samsung/android/media/slowmo/SlowMoExport;->intProperty(Ljava/lang/String;I)I
 
     move-result v0
-    :try_end_45
-    .catchall {:try_start_3a .. :try_end_45} :catchall_467
+    :try_end_4a
+    .catchall {:try_start_46 .. :try_end_4a} :catchall_48f
 
-    const/4 v14, 0x0
+    const/4 v6, 0x0
 
-    if-eqz v0, :cond_4a
+    if-eqz v0, :cond_4f
 
-    move v0, v13
+    move v0, v5
 
-    goto :goto_4b
+    goto :goto_50
 
-    :cond_4a
-    move v0, v14
+    :cond_4f
+    move v0, v6
 
-    :goto_4b
-    :try_start_4b
+    :goto_50
+    move-object/from16 v21, v3
+
+    :try_start_52
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    move v4, v13
+    move/from16 v23, v6
 
-    move/from16 v21, v14
+    move/from16 v24, v23
 
-    move/from16 v22, v21
+    move/from16 v22, v8
 
-    :goto_55
-    if-ge v4, v15, :cond_bf
+    move v8, v5
 
-    invoke-virtual {v11, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    :goto_5e
+    if-ge v8, v15, :cond_ce
 
-    move-result-object v23
+    invoke-virtual {v13, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    check-cast v23, Ljava/lang/Float;
+    move-result-object v25
 
-    invoke-virtual/range {v23 .. v23}, Ljava/lang/Float;->floatValue()F
+    check-cast v25, Ljava/lang/Float;
 
-    move-result v23
+    invoke-virtual/range {v25 .. v25}, Ljava/lang/Float;->floatValue()F
 
-    const v24, 0x3e19999a    # 0.15f
+    move-result v25
 
-    cmpg-float v23, v23, v24
+    const v26, 0x3e19999a    # 0.15f
 
-    if-gez v23, :cond_6b
+    cmpg-float v25, v25, v26
 
-    move/from16 v23, v13
+    if-gez v25, :cond_74
 
-    goto :goto_6d
-
-    :cond_6b
-    move/from16 v23, v14
-
-    :goto_6d
-    move/from16 v24, v6
-
-    add-int/lit8 v6, v15, -0x1
-
-    if-ne v4, v6, :cond_75
-
-    move v6, v13
+    move/from16 v25, v5
 
     goto :goto_76
 
-    :cond_75
-    move v6, v14
+    :cond_74
+    move/from16 v25, v6
 
     :goto_76
-    if-eqz v21, :cond_9e
+    add-int/lit8 v5, v15, -0x1
 
-    add-int/lit8 v6, v4, -0x2
+    if-ne v8, v5, :cond_7c
 
-    if-eqz v23, :cond_91
+    const/4 v5, 0x1
 
-    add-int/lit8 v13, v4, -0x1
+    goto :goto_7d
 
-    filled-new-array {v6, v13, v14}, [I
+    :cond_7c
+    move v5, v6
 
-    move-result-object v6
+    :goto_7d
+    if-eqz v23, :cond_ab
 
-    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    if-eqz v25, :cond_9a
 
-    filled-new-array {v13, v4, v14}, [I
+    add-int/lit8 v5, v8, -0x2
 
-    move-result-object v6
+    move/from16 v27, v0
 
-    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    add-int/lit8 v0, v8, -0x1
 
-    move/from16 v21, v14
+    filled-new-array {v5, v0, v6}, [I
 
-    move/from16 v22, v24
+    move-result-object v5
 
-    goto :goto_b9
+    invoke-virtual {v3, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    :cond_91
-    const/4 v13, 0x1
+    filled-new-array {v0, v8, v6}, [I
 
-    filled-new-array {v6, v4, v13}, [I
+    move-result-object v0
 
-    move-result-object v6
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    move/from16 v23, v6
 
-    move/from16 v21, v14
+    move/from16 v24, v22
 
-    move/from16 v22, v21
+    goto :goto_c8
 
-    goto :goto_b9
+    :cond_9a
+    move/from16 v27, v0
 
-    :cond_9e
-    if-eqz v0, :cond_a9
+    add-int/lit8 v0, v8, -0x2
 
-    if-eqz v23, :cond_a9
+    const/4 v5, 0x1
 
-    if-nez v22, :cond_a9
+    filled-new-array {v0, v8, v5}, [I
 
-    if-nez v6, :cond_a9
+    move-result-object v0
 
-    const/16 v21, 0x1
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_b9
+    move/from16 v23, v6
 
-    :cond_a9
-    if-eqz v23, :cond_ae
+    move/from16 v24, v23
 
-    add-int/lit8 v22, v22, 0x1
+    goto :goto_c8
 
-    goto :goto_b0
+    :cond_ab
+    move/from16 v27, v0
 
-    :cond_ae
-    move/from16 v22, v14
+    if-eqz v27, :cond_b8
 
-    :goto_b0
-    add-int/lit8 v6, v4, -0x1
+    if-eqz v25, :cond_b8
 
-    filled-new-array {v6, v4, v14}, [I
+    if-nez v24, :cond_b8
 
-    move-result-object v6
+    if-nez v5, :cond_b8
 
-    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    const/16 v23, 0x1
 
-    :goto_b9
-    add-int/lit8 v4, v4, 0x1
+    goto :goto_c8
 
-    move/from16 v6, v24
+    :cond_b8
+    if-eqz v25, :cond_bd
 
-    const/4 v13, 0x1
+    add-int/lit8 v24, v24, 0x1
 
-    goto :goto_55
+    goto :goto_bf
 
-    :cond_bf
+    :cond_bd
     move/from16 v24, v6
 
+    :goto_bf
+    add-int/lit8 v0, v8, -0x1
+
+    filled-new-array {v0, v8, v6}, [I
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :goto_c8
+    add-int/lit8 v8, v8, 0x1
+
+    move/from16 v0, v27
+
+    const/4 v5, 0x1
+
+    goto :goto_5e
+
+    :cond_ce
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    new-array v4, v0, [F
+    new-array v5, v0, [F
 
-    new-array v6, v0, [F
+    new-array v8, v0, [F
+    :try_end_d6
+    .catchall {:try_start_52 .. :try_end_d6} :catchall_488
 
-    move v11, v14
+    move/from16 v23, v6
 
     const/4 v13, 0x1
 
-    :goto_cb
-    if-ge v11, v0, :cond_112
+    :goto_d9
+    if-ge v6, v0, :cond_125
 
-    invoke-virtual {v3, v11}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    :try_start_db
+    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v21
+    move-result-object v24
 
-    check-cast v21, [I
+    check-cast v24, [I
 
-    move/from16 v22, v14
+    move-object/from16 v25, v2
 
-    aget v14, v21, v22
+    aget v2, v24, v23
 
-    invoke-virtual {v3, v11}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v21
+    move-result-object v24
 
-    check-cast v21, [I
+    check-cast v24, [I
+    :try_end_eb
+    .catchall {:try_start_db .. :try_end_eb} :catchall_120
 
-    move-object/from16 v23, v2
+    move-object/from16 v27, v4
 
-    const/16 v25, 0x1
+    const/16 v26, 0x1
 
-    aget v2, v21, v25
+    :try_start_ef
+    aget v4, v24, v26
 
-    invoke-static {v14, v2}, Lcom/samsung/android/media/slowmo/SlowMoExport;->key(II)J
+    invoke-static {v2, v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->key(II)J
 
-    move-result-wide v26
+    move-result-wide v28
 
-    invoke-static/range {v26 .. v27}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static/range {v28 .. v29}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v2
 
-    invoke-virtual {v10, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v12, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, [F
 
-    aget v14, v2, v25
+    aget v4, v2, v26
 
-    aput v14, v4, v11
+    aput v4, v5, v6
 
-    aget v2, v2, v24
+    aget v2, v2, v22
 
-    aput v2, v6, v11
+    aput v2, v8, v6
 
-    invoke-virtual {v3, v11}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, [I
 
-    aget v2, v2, v24
+    aget v2, v2, v22
 
-    if-eqz v2, :cond_108
+    if-eqz v2, :cond_116
 
     iget v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mScale:I
 
     mul-int/lit8 v2, v2, 0x2
 
-    goto :goto_10a
+    goto :goto_118
 
-    :cond_108
+    :cond_116
     iget v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mScale:I
 
-    :goto_10a
+    :goto_118
     add-int/2addr v13, v2
 
-    add-int/lit8 v11, v11, 0x1
+    add-int/lit8 v6, v6, 0x1
 
-    move/from16 v14, v22
+    move-object/from16 v2, v25
 
-    move-object/from16 v2, v23
+    move-object/from16 v4, v27
 
-    goto :goto_cb
+    goto :goto_d9
 
-    :cond_112
-    move-object/from16 v23, v2
+    :catchall_120
+    move-exception v0
 
-    move/from16 v22, v14
+    move-object/from16 v27, v4
 
-    invoke-static {v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->median5([F)[F
+    goto/16 :goto_489
+
+    :cond_125
+    move-object/from16 v25, v2
+
+    move-object/from16 v27, v4
+
+    invoke-static {v5}, Lcom/samsung/android/media/slowmo/SlowMoExport;->median5([F)[F
 
     move-result-object v2
 
@@ -5260,43 +5293,36 @@
 
     move-result-object v2
 
-    invoke-static {v6}, Lcom/samsung/android/media/slowmo/SlowMoExport;->median5([F)[F
+    invoke-static {v8}, Lcom/samsung/android/media/slowmo/SlowMoExport;->median5([F)[F
 
     move-result-object v4
 
     invoke-static {v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->mean3([F)[F
 
     move-result-object v4
-    :try_end_126
-    .catchall {:try_start_4b .. :try_end_126} :catchall_445
 
-    move-object v6, v7
+    move v5, v7
 
-    :try_start_127
     new-array v7, v0, [I
-
-    move-object v11, v4
-
-    move-object v4, v8
 
     new-array v8, v0, [I
 
-    move/from16 v14, v22
+    move/from16 v6, v23
 
-    :goto_12f
-    const/high16 v21, 0x43000000    # 128.0f
+    :goto_140
+    const/high16 v24, 0x43000000    # 128.0f
 
-    move-object/from16 v26, v2
+    move-object/from16 v28, v2
 
     const/4 v2, 0x0
 
-    if-ge v14, v0, :cond_16c
+    if-ge v6, v0, :cond_17d
 
-    aget v27, v26, v14
+    aget v29, v28, v6
 
-    move-object/from16 v28, v4
+    move-object/from16 v30, v4
 
-    sub-float v4, v27, v21
+    sub-float v4, v29, v24
 
     invoke-static {v4, v2}, Ljava/lang/Math;->max(FF)F
 
@@ -5316,11 +5342,11 @@
 
     and-int/lit8 v2, v2, -0x2
 
-    aput v2, v7, v14
+    aput v2, v7, v6
 
-    aget v2, v11, v14
+    aget v2, v30, v6
 
-    sub-float v2, v2, v21
+    sub-float v2, v2, v24
 
     const/4 v4, 0x0
 
@@ -5342,19 +5368,17 @@
 
     and-int/lit8 v2, v2, -0x2
 
-    aput v2, v8, v14
+    aput v2, v8, v6
 
-    add-int/lit8 v14, v14, 0x1
+    add-int/lit8 v6, v6, 0x1
 
-    move-object/from16 v2, v26
+    move-object/from16 v2, v28
 
-    move-object/from16 v4, v28
+    move-object/from16 v4, v30
 
-    goto :goto_12f
+    goto :goto_140
 
-    :cond_16c
-    move-object/from16 v28, v4
-
+    :cond_17d
     const-string v2, "persist.sys.slowmo_save_hands"
 
     const/4 v4, 0x1
@@ -5362,62 +5386,66 @@
     invoke-static {v2, v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->intProperty(Ljava/lang/String;I)I
 
     move-result v2
+    :try_end_184
+    .catchall {:try_start_ef .. :try_end_184} :catchall_47f
 
+    move-object v6, v11
+
+    :try_start_185
     new-array v11, v0, [Z
 
-    move-object v4, v12
+    new-array v4, v0, [Z
+    :try_end_189
+    .catchall {:try_start_185 .. :try_end_189} :catchall_47b
 
-    new-array v12, v0, [Z
-    :try_end_17a
-    .catchall {:try_start_127 .. :try_end_17a} :catchall_441
+    move-object/from16 v28, v9
 
-    move-object v14, v6
-
-    move-object v6, v9
-
-    :try_start_17c
+    :try_start_18b
     new-array v9, v0, [I
+    :try_end_18d
+    .catchall {:try_start_18b .. :try_end_18d} :catchall_479
 
-    move-object/from16 v26, v4
+    move-object/from16 v30, v10
 
-    new-array v4, v0, [I
+    :try_start_18f
+    new-array v10, v0, [I
 
-    if-lez v2, :cond_2a8
+    if-lez v2, :cond_2b7
 
-    if-lez v0, :cond_2a8
+    if-lez v0, :cond_2b7
 
-    move-object/from16 v29, v4
+    move-object/from16 v31, v4
 
     new-array v4, v0, [F
 
-    move-object/from16 v30, v4
+    move-object/from16 v32, v4
 
-    move/from16 v4, v22
+    move/from16 v4, v23
 
-    :goto_18e
-    if-ge v4, v0, :cond_1bd
-
-    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v31
-
-    check-cast v31, [I
-
-    move/from16 v32, v5
-
-    aget v5, v31, v22
+    :goto_19d
+    if-ge v4, v0, :cond_1cc
 
     invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v31
+    move-result-object v33
 
-    check-cast v31, [I
+    check-cast v33, [I
 
-    move/from16 v33, v4
+    move/from16 v34, v5
 
-    const/16 v25, 0x1
+    aget v5, v33, v23
 
-    aget v4, v31, v25
+    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v33
+
+    check-cast v33, [I
+
+    move/from16 v35, v4
+
+    const/16 v26, 0x1
+
+    aget v4, v33, v26
 
     invoke-static {v5, v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->key(II)J
 
@@ -5427,26 +5455,26 @@
 
     move-result-object v4
 
-    invoke-virtual {v10, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v12, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, [F
 
-    aget v4, v4, v22
+    aget v4, v4, v23
 
-    aput v4, v30, v33
+    aput v4, v32, v35
 
-    add-int/lit8 v4, v33, 0x1
+    add-int/lit8 v4, v35, 0x1
 
-    move/from16 v5, v32
+    move/from16 v5, v34
 
-    goto :goto_18e
+    goto :goto_19d
 
-    :cond_1bd
-    move/from16 v32, v5
+    :cond_1cc
+    move/from16 v34, v5
 
-    invoke-virtual/range {v30 .. v30}, [F->clone()Ljava/lang/Object;
+    invoke-virtual/range {v32 .. v32}, [F->clone()Ljava/lang/Object;
 
     move-result-object v4
 
@@ -5456,60 +5484,60 @@
 
     add-int/lit8 v5, v0, -0x1
 
-    mul-int/lit8 v31, v0, 0x3
+    mul-int/lit8 v33, v0, 0x3
 
-    move-object/from16 v33, v4
+    move-object/from16 v35, v4
 
-    const/16 v34, 0x4
+    const/16 v36, 0x4
 
-    div-int/lit8 v4, v31, 0x4
+    div-int/lit8 v4, v33, 0x4
 
     invoke-static {v5, v4}, Ljava/lang/Math;->min(II)I
 
     move-result v4
 
-    aget v4, v33, v4
+    aget v4, v35, v4
 
-    move/from16 v5, v22
+    move/from16 v5, v23
 
-    move/from16 v31, v5
+    move/from16 v33, v5
 
-    move/from16 v33, v31
+    move/from16 v35, v33
 
-    :goto_1de
-    if-ge v5, v0, :cond_29f
-
-    invoke-virtual {v3, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v35
-
-    check-cast v35, [I
-
-    move/from16 v36, v0
-
-    aget v0, v35, v22
+    :goto_1ed
+    if-ge v5, v0, :cond_2ae
 
     invoke-virtual {v3, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v35
+    move-result-object v37
 
-    check-cast v35, [I
+    check-cast v37, [I
 
-    move/from16 v37, v4
+    move/from16 v38, v0
 
-    const/16 v25, 0x1
+    aget v0, v37, v23
 
-    aget v4, v35, v25
+    invoke-virtual {v3, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v37
+
+    check-cast v37, [I
+
+    move/from16 v39, v4
+
+    const/16 v26, 0x1
+
+    aget v4, v37, v26
 
     invoke-static {v0, v4}, Lcom/samsung/android/media/slowmo/SlowMoExport;->key(II)J
 
-    move-result-wide v38
+    move-result-wide v40
 
-    invoke-static/range {v38 .. v39}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    invoke-static/range {v40 .. v41}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v0
 
-    invoke-virtual {v10, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v12, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -5517,57 +5545,57 @@
 
     array-length v4, v0
 
-    move-object/from16 v35, v0
+    move-object/from16 v37, v0
 
     const/4 v0, 0x6
 
-    if-le v4, v0, :cond_223
+    if-le v4, v0, :cond_232
 
-    aget v4, v35, v22
+    aget v4, v37, v23
 
-    const/16 v27, 0x0
+    const/16 v29, 0x0
 
-    cmpl-float v38, v4, v27
+    cmpl-float v40, v4, v29
 
-    if-lez v38, :cond_223
+    if-lez v40, :cond_232
 
-    aget v38, v35, v34
+    aget v40, v37, v36
 
-    const/high16 v39, 0x3f000000    # 0.5f
+    const/high16 v41, 0x3f000000    # 0.5f
 
-    mul-float v4, v4, v39
+    mul-float v4, v4, v41
 
-    cmpl-float v4, v38, v4
+    cmpl-float v4, v40, v4
 
-    if-ltz v4, :cond_223
+    if-ltz v4, :cond_232
 
-    cmpl-float v4, v38, v37
+    cmpl-float v4, v40, v39
 
-    if-ltz v4, :cond_223
+    if-ltz v4, :cond_232
 
-    move/from16 v4, v25
+    move/from16 v4, v26
 
-    goto :goto_225
+    goto :goto_234
 
-    :cond_223
-    move/from16 v4, v22
+    :cond_232
+    move/from16 v4, v23
 
-    :goto_225
+    :goto_234
     aput-boolean v4, v11, v5
 
-    move/from16 v4, v24
+    move/from16 v4, v22
 
-    if-lt v2, v4, :cond_24e
+    if-lt v2, v4, :cond_25d
 
-    move/from16 v24, v0
+    move/from16 v22, v0
 
     iget v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mScale:I
 
-    move/from16 v38, v4
+    move/from16 v40, v4
 
-    move/from16 v4, v34
+    move/from16 v4, v36
 
-    if-ne v0, v4, :cond_254
+    if-ne v0, v4, :cond_263
 
     invoke-virtual {v3, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -5575,50 +5603,50 @@
 
     check-cast v0, [I
 
-    aget v0, v0, v38
+    aget v0, v0, v40
 
-    if-nez v0, :cond_254
+    if-nez v0, :cond_263
 
-    aget v0, v30, v5
+    aget v0, v32, v5
 
-    cmpl-float v34, v0, v37
+    cmpl-float v36, v0, v39
 
-    if-ltz v34, :cond_254
+    if-ltz v36, :cond_263
 
-    const/16 v27, 0x0
+    const/16 v29, 0x0
 
-    cmpl-float v0, v0, v27
+    cmpl-float v0, v0, v29
 
-    if-lez v0, :cond_254
+    if-lez v0, :cond_263
 
-    move/from16 v0, v25
+    move/from16 v0, v26
 
-    goto :goto_256
+    goto :goto_265
 
-    :cond_24e
-    move/from16 v24, v0
+    :cond_25d
+    move/from16 v22, v0
 
-    move/from16 v38, v4
+    move/from16 v40, v4
 
-    move/from16 v4, v34
+    move/from16 v4, v36
 
-    :cond_254
-    move/from16 v0, v22
+    :cond_263
+    move/from16 v0, v23
 
-    :goto_256
-    aput-boolean v0, v12, v5
+    :goto_265
+    aput-boolean v0, v31, v5
 
     aget-boolean v0, v11, v5
 
-    if-eqz v0, :cond_28d
+    if-eqz v0, :cond_29c
 
-    add-int/lit8 v31, v31, 0x1
+    add-int/lit8 v33, v33, 0x1
 
     const/4 v0, 0x5
 
-    aget v0, v35, v0
+    aget v0, v37, v0
 
-    sub-float v0, v0, v21
+    sub-float v0, v0, v24
 
     const/4 v4, 0x0
 
@@ -5642,9 +5670,9 @@
 
     aput v0, v9, v5
 
-    aget v0, v35, v24
+    aget v0, v37, v22
 
-    sub-float v0, v0, v21
+    sub-float v0, v0, v24
 
     const/4 v4, 0x0
 
@@ -5666,60 +5694,60 @@
 
     and-int/lit8 v0, v0, -0x2
 
-    aput v0, v29, v5
+    aput v0, v10, v5
 
-    :cond_28d
-    aget-boolean v0, v12, v5
+    :cond_29c
+    aget-boolean v0, v31, v5
 
-    if-eqz v0, :cond_293
+    if-eqz v0, :cond_2a2
 
-    add-int/lit8 v33, v33, 0x1
+    add-int/lit8 v35, v35, 0x1
 
-    :cond_293
+    :cond_2a2
     add-int/lit8 v5, v5, 0x1
 
-    move/from16 v0, v36
+    move/from16 v0, v38
 
-    move/from16 v4, v37
+    move/from16 v4, v39
 
-    move/from16 v24, v38
+    move/from16 v22, v40
 
-    const/16 v34, 0x4
+    const/16 v36, 0x4
 
-    goto/16 :goto_1de
+    goto/16 :goto_1ed
 
-    :cond_29f
-    move/from16 v38, v24
+    :cond_2ae
+    move/from16 v40, v22
 
-    const/16 v25, 0x1
+    const/16 v26, 0x1
 
-    move/from16 v0, v31
+    move/from16 v0, v33
 
-    move/from16 v4, v33
+    move/from16 v4, v35
 
-    goto :goto_2b3
+    goto :goto_2c2
 
-    :cond_2a8
-    move-object/from16 v29, v4
+    :cond_2b7
+    move-object/from16 v31, v4
 
-    move/from16 v32, v5
+    move/from16 v34, v5
 
-    move/from16 v38, v24
+    move/from16 v40, v22
 
-    const/16 v25, 0x1
+    const/16 v26, 0x1
 
-    move/from16 v0, v22
+    move/from16 v0, v23
 
     move v4, v0
 
-    :goto_2b3
+    :goto_2c2
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v10, "hands "
+    const-string v12, "hands "
 
-    invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -5748,24 +5776,24 @@
     iput v13, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mExpected:I
 
     iget-boolean v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mAudio:Z
-    :try_end_2df
-    .catchall {:try_start_17c .. :try_end_2df} :catchall_43d
+    :try_end_2ee
+    .catchall {:try_start_18f .. :try_end_2ee} :catchall_471
 
-    if-eqz v0, :cond_306
+    if-eqz v0, :cond_315
 
-    :try_start_2e1
+    :try_start_2f0
     invoke-direct {v1}, Lcom/samsung/android/media/slowmo/SlowMoExport;->prepareAudio()V
-    :try_end_2e4
-    .catchall {:try_start_2e1 .. :try_end_2e4} :catchall_2e5
+    :try_end_2f3
+    .catchall {:try_start_2f0 .. :try_end_2f3} :catchall_2f4
 
-    goto :goto_306
+    goto :goto_315
 
-    :catchall_2e5
+    :catchall_2f4
     move-exception v0
 
     const/4 v2, 0x0
 
-    :try_start_2e7
+    :try_start_2f6
     iput-object v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mAudioFormat:Landroid/media/MediaFormat;
 
     iget-object v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mAudioData:Ljava/util/ArrayList;
@@ -5792,108 +5820,109 @@
 
     iput-object v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mAudioNote:Ljava/lang/String;
 
-    :cond_306
-    :goto_306
+    :cond_315
+    :goto_315
     iget-boolean v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mStop:Z
 
-    if-nez v0, :cond_429
+    if-nez v0, :cond_44f
 
     iget-boolean v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mCancelled:Z
 
-    if-nez v0, :cond_429
+    if-nez v0, :cond_44f
 
     iget-boolean v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mDone:Z
 
-    if-eqz v0, :cond_314
+    if-eqz v0, :cond_323
 
-    goto/16 :goto_429
+    goto/16 :goto_44f
 
-    :cond_314
+    :cond_323
     iget-object v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mDrain:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-    :try_end_319
-    .catchall {:try_start_2e7 .. :try_end_319} :catchall_43d
+    :try_end_328
+    .catchall {:try_start_2f6 .. :try_end_328} :catchall_471
 
     const/4 v2, 0x3
 
-    :try_start_31a
+    :try_start_329
     new-array v13, v2, [D
-    :try_end_31c
-    .catchall {:try_start_31a .. :try_end_31c} :catchall_424
+    :try_end_32b
+    .catchall {:try_start_329 .. :try_end_32b} :catchall_445
 
     move/from16 v20, v2
 
-    :try_start_31e
-    filled-new-array/range {v22 .. v22}, [I
+    :try_start_32d
+    filled-new-array/range {v23 .. v23}, [I
 
     move-result-object v2
-    :try_end_322
-    .catchall {:try_start_31e .. :try_end_322} :catchall_420
 
     move-object v4, v14
 
-    :try_start_323
-    filled-new-array/range {v22 .. v22}, [I
+    filled-new-array/range {v23 .. v23}, [I
 
     move-result-object v14
 
     new-instance v0, Lcom/samsung/android/media/slowmo/SlowMoExport$7;
-    :try_end_329
-    .catchall {:try_start_323 .. :try_end_329} :catchall_417
+    :try_end_338
+    .catchall {:try_start_32d .. :try_end_338} :catchall_441
 
-    move-object/from16 v20, v4
+    move-object/from16 v45, v4
 
-    move-object/from16 v40, v23
+    move-object/from16 v43, v21
 
-    move-object/from16 v41, v26
+    move-object/from16 v44, v25
 
-    move-object/from16 v4, v28
+    move-object/from16 v4, v27
 
-    move-object/from16 v10, v29
+    move-object/from16 v42, v30
 
-    move/from16 v5, v32
+    move-object/from16 v12, v31
 
-    :try_start_335
+    move/from16 v5, v34
+
+    move/from16 v22, v40
+
+    :try_start_348
     invoke-direct/range {v0 .. v15}, Lcom/samsung/android/media/slowmo/SlowMoExport$7;-><init>(Lcom/samsung/android/media/slowmo/SlowMoExport;[ILjava/util/ArrayList;Ljava/nio/ByteBuffer;ILandroid/os/IBinder;[I[I[I[I[Z[Z[D[II)V
 
     invoke-direct {v1, v4, v5, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->decodeSection(Ljava/nio/ByteBuffer;ILcom/samsung/android/media/slowmo/SlowMoExport$FrameSink;)I
 
     move-result v0
 
-    if-ne v0, v15, :cond_3dc
+    if-ne v0, v15, :cond_3fd
 
-    aget v4, v2, v22
+    aget v5, v2, v23
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
-    move-result v5
+    move-result v7
 
-    if-ne v4, v5, :cond_3dc
+    if-ne v5, v7, :cond_3fd
 
     invoke-direct {v1}, Lcom/samsung/android/media/slowmo/SlowMoExport;->dequeueInput()I
 
-    move-result v27
+    move-result v30
 
     iget-object v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mEncoder:Landroid/media/MediaCodec;
 
     iget v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mQueued:I
 
-    int-to-long v4, v2
+    int-to-long v7, v2
 
-    iget-wide v7, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mFrameUs:J
+    iget-wide v9, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mFrameUs:J
 
-    mul-long v30, v4, v7
+    mul-long v33, v7, v9
 
-    const/16 v32, 0x4
+    const/16 v35, 0x4
 
-    const/16 v28, 0x0
+    const/16 v31, 0x0
 
-    const/16 v29, 0x0
+    const/16 v32, 0x0
 
-    move-object/from16 v26, v0
+    move-object/from16 v29, v0
 
-    invoke-virtual/range {v26 .. v32}, Landroid/media/MediaCodec;->queueInputBuffer(IIIJI)V
+    invoke-virtual/range {v29 .. v35}, Landroid/media/MediaCodec;->queueInputBuffer(IIIJI)V
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -5915,7 +5944,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget v2, v14, v22
+    aget v2, v14, v23
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -5951,7 +5980,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget-wide v2, v13, v22
+    aget-wide v2, v13, v23
 
     double-to-int v2, v2
 
@@ -5961,7 +5990,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget-wide v2, v13, v25
+    aget-wide v2, v13, v26
 
     double-to-int v2, v2
 
@@ -5971,7 +6000,7 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget-wide v2, v13, v38
+    aget-wide v2, v13, v22
 
     double-to-int v2, v2
 
@@ -5986,250 +6015,346 @@
     move-result-object v0
 
     iput-object v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mOfflineNote:Ljava/lang/String;
-    :try_end_3ca
-    .catchall {:try_start_335 .. :try_end_3ca} :catchall_415
+    :try_end_3dd
+    .catchall {:try_start_348 .. :try_end_3dd} :catchall_43a
 
-    if-eqz v6, :cond_3d8
+    if-eqz v6, :cond_3eb
 
-    :try_start_3cc
+    :try_start_3df
     invoke-static {}, Lcom/samsung/android/media/slowmo/SlowMoExport;->req()Landroid/os/Parcel;
 
     move-result-object v0
 
-    const/4 v4, 0x3
+    const/4 v5, 0x3
 
-    invoke-static {v6, v4, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
+    invoke-static {v6, v5, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
-    :try_end_3d8
-    .catchall {:try_start_3cc .. :try_end_3d8} :catchall_3d8
+    :try_end_3eb
+    .catchall {:try_start_3df .. :try_end_3eb} :catchall_3eb
 
-    :catchall_3d8
-    :cond_3d8
-    if-eqz v20, :cond_4a7
+    :catchall_3eb
+    :cond_3eb
+    if-eqz v4, :cond_3f9
 
-    goto/16 :goto_4a4
+    :try_start_3ed
+    invoke-static {v4}, Landroid/os/SharedMemory;->unmap(Ljava/nio/ByteBuffer;)V
+    :try_end_3f0
+    .catchall {:try_start_3ed .. :try_end_3f0} :catchall_3f1
 
-    :cond_3dc
-    const/4 v4, 0x3
+    goto :goto_3f9
 
-    :try_start_3dd
-    new-instance v5, Ljava/lang/IllegalStateException;
+    :catchall_3f1
+    move-exception v0
 
-    new-instance v7, Ljava/lang/StringBuilder;
+    move-object/from16 v10, v42
 
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+    move-object/from16 v7, v43
 
-    const-string v8, "pass 2 decoded "
+    invoke-static {v10, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_3f9
+    :goto_3f9
+    if-eqz v28, :cond_506
 
-    aget v2, v2, v22
+    goto/16 :goto_503
 
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    :cond_3fd
+    move-object/from16 v10, v42
 
-    move-object/from16 v2, v40
+    move-object/from16 v7, v43
 
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v5, 0x3
+
+    :try_start_402
+    new-instance v8, Ljava/lang/IllegalStateException;
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v11, "pass 2 decoded "
+
+    invoke-virtual {v9, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    aget v2, v2, v23
+
+    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-object/from16 v2, v44
+
+    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
     move-result v3
 
-    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     const-string v3, " pairs, "
 
-    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-object/from16 v2, v41
+    move-object/from16 v2, v45
 
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-direct {v5, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v5
-    :try_end_415
-    .catchall {:try_start_3dd .. :try_end_415} :catchall_465
-
-    :catchall_415
-    move-exception v0
-
-    goto :goto_449
-
-    :catchall_417
-    move-exception v0
-
-    move/from16 v42, v20
-
-    move-object/from16 v20, v4
-
-    move/from16 v4, v42
-
-    goto/16 :goto_47a
-
-    :catchall_420
-    move-exception v0
-
-    move/from16 v4, v20
-
-    goto :goto_426
-
-    :catchall_424
-    move-exception v0
-
-    move v4, v2
-
-    :goto_426
-    move-object/from16 v20, v14
-
-    goto :goto_47a
-
-    :cond_429
-    :goto_429
-    move-object/from16 v20, v14
-
-    const/4 v4, 0x3
-
-    if-eqz v6, :cond_439
-
-    :try_start_42e
-    invoke-static {}, Lcom/samsung/android/media/slowmo/SlowMoExport;->req()Landroid/os/Parcel;
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-static {v6, v4, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
+    invoke-direct {v8, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    move-result-object v0
+    throw v8
+    :try_end_43a
+    .catchall {:try_start_402 .. :try_end_43a} :catchall_4b0
 
-    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
-    :try_end_439
-    .catchall {:try_start_42e .. :try_end_439} :catchall_439
-
-    :catchall_439
-    :cond_439
-    if-eqz v20, :cond_4a7
-
-    goto/16 :goto_4a4
-
-    :catchall_43d
+    :catchall_43a
     move-exception v0
 
-    move-object/from16 v20, v14
+    move-object/from16 v10, v42
 
-    goto :goto_449
+    move-object/from16 v7, v43
+
+    goto/16 :goto_494
 
     :catchall_441
     move-exception v0
 
-    move-object/from16 v20, v6
+    move/from16 v5, v20
 
-    goto :goto_448
+    goto :goto_447
 
     :catchall_445
     move-exception v0
 
-    move-object/from16 v20, v7
+    move v5, v2
 
-    :goto_448
-    move-object v6, v9
+    :goto_447
+    move-object/from16 v7, v21
 
-    :goto_449
-    const/4 v4, 0x3
+    move-object/from16 v4, v27
 
-    goto :goto_47a
+    move-object/from16 v10, v30
 
-    :cond_44b
-    move v4, v3
+    goto/16 :goto_4cf
 
-    move-object/from16 v20, v7
+    :cond_44f
+    :goto_44f
+    move-object/from16 v7, v21
 
-    move-object v6, v9
+    move-object/from16 v4, v27
 
-    move-object v2, v12
+    move-object/from16 v10, v30
 
-    :try_start_450
+    const/4 v5, 0x3
+
+    if-eqz v6, :cond_463
+
+    :try_start_458
+    invoke-static {}, Lcom/samsung/android/media/slowmo/SlowMoExport;->req()Landroid/os/Parcel;
+
+    move-result-object v0
+
+    invoke-static {v6, v5, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+    :try_end_463
+    .catchall {:try_start_458 .. :try_end_463} :catchall_463
+
+    :catchall_463
+    :cond_463
+    if-eqz v4, :cond_46d
+
+    :try_start_465
+    invoke-static {v4}, Landroid/os/SharedMemory;->unmap(Ljava/nio/ByteBuffer;)V
+    :try_end_468
+    .catchall {:try_start_465 .. :try_end_468} :catchall_469
+
+    goto :goto_46d
+
+    :catchall_469
+    move-exception v0
+
+    invoke-static {v10, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_46d
+    :goto_46d
+    if-eqz v28, :cond_506
+
+    goto/16 :goto_503
+
+    :catchall_471
+    move-exception v0
+
+    move-object/from16 v7, v21
+
+    move-object/from16 v4, v27
+
+    move-object/from16 v10, v30
+
+    goto :goto_494
+
+    :catchall_479
+    move-exception v0
+
+    goto :goto_483
+
+    :catchall_47b
+    move-exception v0
+
+    move-object/from16 v28, v9
+
+    goto :goto_483
+
+    :catchall_47f
+    move-exception v0
+
+    move-object/from16 v28, v9
+
+    move-object v6, v11
+
+    :goto_483
+    move-object/from16 v7, v21
+
+    move-object/from16 v4, v27
+
+    goto :goto_494
+
+    :catchall_488
+    move-exception v0
+
+    :goto_489
+    move-object/from16 v28, v9
+
+    move-object v6, v11
+
+    move-object/from16 v7, v21
+
+    goto :goto_494
+
+    :catchall_48f
+    move-exception v0
+
+    move-object v7, v3
+
+    move-object/from16 v28, v9
+
+    move-object v6, v11
+
+    :goto_494
+    const/4 v5, 0x3
+
+    goto :goto_4cf
+
+    :cond_496
+    move-object v7, v3
+
+    move-object/from16 v28, v9
+
+    move-object v6, v11
+
+    move-object v2, v14
+
+    :try_start_49b
     new-instance v3, Ljava/lang/IllegalStateException;
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v8, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v8, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v5, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-direct {v3, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw v3
-    :try_end_465
-    .catchall {:try_start_450 .. :try_end_465} :catchall_465
+    :try_end_4b0
+    .catchall {:try_start_49b .. :try_end_4b0} :catchall_4b0
 
-    :catchall_465
+    :catchall_4b0
     move-exception v0
 
-    goto :goto_47a
+    goto :goto_4cf
 
-    :catchall_467
+    :catchall_4b2
     move-exception v0
 
-    move v4, v3
+    move-object v7, v3
 
-    move-object/from16 v20, v7
+    move-object/from16 v28, v9
 
-    move-object v6, v9
+    move-object v6, v11
 
-    goto :goto_47a
+    goto :goto_4cf
 
-    :catchall_46d
+    :catchall_4b8
     move-exception v0
 
-    move v4, v3
+    move-object v7, v3
 
-    move-object/from16 v20, v7
+    move-object/from16 v28, v9
 
     const/4 v2, 0x0
 
     move-object v6, v2
 
-    goto :goto_47a
+    goto :goto_4cf
 
-    :catchall_474
+    :catchall_4bf
     move-exception v0
 
-    move v4, v3
+    move-object v7, v3
+
+    move-object/from16 v28, v9
 
     const/4 v2, 0x0
 
-    move-object v6, v2
+    move-object v4, v2
 
-    move-object/from16 v20, v6
+    move-object v6, v4
 
-    :goto_47a
-    :try_start_47a
+    goto :goto_4cf
+
+    :catchall_4c7
+    move-exception v0
+
+    move-object v7, v3
+
+    move-object v10, v4
+
+    const/4 v2, 0x0
+
+    move-object v4, v2
+
+    move-object v6, v4
+
+    move-object/from16 v28, v6
+
+    :goto_4cf
+    :try_start_4cf
     iget-boolean v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mStop:Z
 
-    if-nez v2, :cond_495
+    if-nez v2, :cond_4ea
 
     iget-object v2, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mError:Ljava/lang/String;
 
-    if-nez v2, :cond_495
+    if-nez v2, :cond_4ea
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -6246,61 +6371,95 @@
     move-result-object v0
 
     iput-object v0, v1, Lcom/samsung/android/media/slowmo/SlowMoExport;->mError:Ljava/lang/String;
-    :try_end_495
-    .catchall {:try_start_47a .. :try_end_495} :catchall_4a8
+    :try_end_4ea
+    .catchall {:try_start_4cf .. :try_end_4ea} :catchall_507
 
-    :cond_495
-    if-eqz v6, :cond_4a2
+    :cond_4ea
+    if-eqz v6, :cond_4f7
 
-    :try_start_497
+    :try_start_4ec
     invoke-static {}, Lcom/samsung/android/media/slowmo/SlowMoExport;->req()Landroid/os/Parcel;
 
     move-result-object v0
 
-    invoke-static {v6, v4, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
+    invoke-static {v6, v5, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
-    :try_end_4a2
-    .catchall {:try_start_497 .. :try_end_4a2} :catchall_4a2
+    :try_end_4f7
+    .catchall {:try_start_4ec .. :try_end_4f7} :catchall_4f7
 
-    :catchall_4a2
-    :cond_4a2
-    if-eqz v20, :cond_4a7
+    :catchall_4f7
+    :cond_4f7
+    if-eqz v4, :cond_501
 
-    :goto_4a4
-    invoke-virtual/range {v20 .. v20}, Landroid/os/SharedMemory;->close()V
+    :try_start_4f9
+    invoke-static {v4}, Landroid/os/SharedMemory;->unmap(Ljava/nio/ByteBuffer;)V
+    :try_end_4fc
+    .catchall {:try_start_4f9 .. :try_end_4fc} :catchall_4fd
 
-    :cond_4a7
-    return-void
+    goto :goto_501
 
-    :catchall_4a8
+    :catchall_4fd
     move-exception v0
 
-    if-eqz v6, :cond_4b6
+    invoke-static {v10, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :try_start_4ab
+    :cond_501
+    :goto_501
+    if-eqz v28, :cond_506
+
+    :goto_503
+    invoke-virtual/range {v28 .. v28}, Landroid/os/SharedMemory;->close()V
+
+    :cond_506
+    return-void
+
+    :catchall_507
+    move-exception v0
+
+    move-object v1, v0
+
+    if-eqz v6, :cond_516
+
+    :try_start_50b
     invoke-static {}, Lcom/samsung/android/media/slowmo/SlowMoExport;->req()Landroid/os/Parcel;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-static {v6, v4, v1}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
+    invoke-static {v6, v5, v0}, Lcom/samsung/android/media/slowmo/SlowMoExport;->call(Landroid/os/IBinder;ILandroid/os/Parcel;)Landroid/os/Parcel;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
-    :try_end_4b6
-    .catchall {:try_start_4ab .. :try_end_4b6} :catchall_4b6
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+    :try_end_516
+    .catchall {:try_start_50b .. :try_end_516} :catchall_516
 
-    :catchall_4b6
-    :cond_4b6
-    if-eqz v20, :cond_4bb
+    :catchall_516
+    :cond_516
+    if-eqz v4, :cond_520
 
-    invoke-virtual/range {v20 .. v20}, Landroid/os/SharedMemory;->close()V
+    :try_start_518
+    invoke-static {v4}, Landroid/os/SharedMemory;->unmap(Ljava/nio/ByteBuffer;)V
+    :try_end_51b
+    .catchall {:try_start_518 .. :try_end_51b} :catchall_51c
 
-    :cond_4bb
-    throw v0
+    goto :goto_520
+
+    :catchall_51c
+    move-exception v0
+
+    invoke-static {v10, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_520
+    :goto_520
+    if-eqz v28, :cond_525
+
+    invoke-virtual/range {v28 .. v28}, Landroid/os/SharedMemory;->close()V
+
+    :cond_525
+    throw v1
 .end method
 
 .method private static blacklist renderPair(Landroid/os/IBinder;IIIIIIZZ[F[D)I

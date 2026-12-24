@@ -9,3 +9,4 @@ javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../com/samsung/android/app/
 java -cp "$TMP" com.samsung.android.app.dressroom.homeclock.StretchHoldTest
 python3 -B "$HERE/save.py"
 python3 -B "$HERE/launcher.py"
+python3 -B "$HERE/release.py"

@@ -41,4 +41,5 @@ javac --release 11 -cp "$TMP/host:$TMP/cls:$TMP/stubs:$JAR" -d "$TMP/host" "$TMP
 java -ea -cp "$TMP/host:$TMP/cls:$TMP/stubs:$JAR" com.android.systemui.volume.oneui.SliderFocus
 python3 "$HERE/user.py"
 python3 -B "$HERE/tone.py"
+python3 -B "$HERE/scope.py"
 bash "$SRC/../test/route.sh" "$TMP/host:$TMP/cls:$TMP/stubs:$JAR"

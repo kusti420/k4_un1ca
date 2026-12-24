@@ -262,6 +262,8 @@
         <item>V@0530.0 (순정, 2021)</item>
         <item>V@0530.55.1 (순정, 2025)</item>
         <item>V@0849.0 (2025년 9월, 기본)</item>
-        <item>V@0863.1 (2025년 12월)</item>
+        <item>V@0863.1 (2025년 12월) · 실험적</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">잠금화면 바로가기를 모서리 가까이 배치</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">전화, 카메라 등 잠금화면 아래쪽 버튼 두 개를 모서리에 더 가깝게 옮깁니다. 끄면 삼성 기본 위치를 사용합니다</string>
 </resources>

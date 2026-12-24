@@ -6,6 +6,8 @@
 # static fields
 .field private static final DEEP:I = 0x4
 
+.field private static final LOADED:Ljava/lang/String; = "k4_mars_loaded"
+
 .field private static final PENDING:Ljava/lang/String; = "k4_deepsleep_protected_pending"
 
 .field private static final SERVER:Ljava/lang/String; = "k4_deepsleep_server_apps"
@@ -31,7 +33,7 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 40
+    .line 42
     new-instance v0, Landroid/util/ArraySet;
 
     invoke-direct {v0}, Landroid/util/ArraySet;-><init>()V
@@ -44,7 +46,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 42
+    .line 44
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -53,7 +55,7 @@
 .method public static allowed(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
     .registers 7
 
-    .line 97
+    .line 99
     const-string v0, "K4DeepSleepGuard"
 
     if-eqz p1, :cond_4e
@@ -67,13 +69,13 @@
 
     goto :goto_4e
 
-    .line 98
+    .line 100
     :cond_b
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 99
+    .line 101
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -89,7 +91,7 @@
 
     move-result-object v2
 
-    .line 100
+    .line 102
     move-object v3, v2
 
     check-cast v3, Lcom/samsung/android/sdhms/SemAppRestrictionManager$AppRestrictionInfo;
@@ -98,7 +100,7 @@
 
     move-result-object v3
 
-    .line 101
+    .line 103
     invoke-static {v3}, Lcom/android/server/am/K4DeepSleepGuard;->isProtected(Ljava/lang/String;)Z
 
     move-result v4
@@ -127,43 +129,120 @@
 
     goto :goto_45
 
-    .line 102
+    .line 104
     :cond_42
     invoke-virtual {p0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
     :try_end_45
     .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_45} :catch_47
     .catch Ljava/lang/LinkageError; {:try_start_4 .. :try_end_45} :catch_47
 
-    .line 103
+    .line 105
     :goto_45
     goto :goto_14
 
-    .line 104
+    .line 106
     :cond_46
     return-object p0
 
-    .line 105
+    .line 107
     :catch_47
     move-exception p0
 
-    .line 106
+    .line 108
     const-string v1, "allowed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 107
+    .line 109
     return-object p1
 
-    .line 97
+    .line 99
     :cond_4e
     :goto_4e
     return-object p1
 .end method
 
+.method private static announceLoad()V
+    .registers 7
+
+    .line 126
+    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+
+    move-result-wide v0
+
+    .line 129
+    :try_start_4
+    sget-object v2, Lcom/android/server/am/MARsPolicyManager$MARsPolicyManagerHolder;->INSTANCE:Lcom/android/server/am/MARsPolicyManager;
+
+    iget-object v2, v2, Lcom/android/server/am/MARsPolicyManager;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    const-string v3, "k4_mars_loaded"
+
+    .line 130
+    invoke-static {v3}, Landroid/provider/Settings$Global;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    const/4 v5, -0x1
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v2, v3, v6, v4, v5}, Landroid/content/ContentResolver;->notifyChange(Landroid/net/Uri;Landroid/database/ContentObserver;ZI)V
+    :try_end_18
+    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_18} :catch_1b
+    .catch Ljava/lang/LinkageError; {:try_start_4 .. :try_end_18} :catch_1b
+    .catchall {:try_start_4 .. :try_end_18} :catchall_19
+
+    goto :goto_23
+
+    .line 134
+    :catchall_19
+    move-exception v2
+
+    goto :goto_28
+
+    .line 131
+    :catch_1b
+    move-exception v2
+
+    .line 132
+    :try_start_1c
+    const-string v3, "K4DeepSleepGuard"
+
+    const-string v4, "announceLoad"
+
+    invoke-static {v3, v4, v2}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_23
+    .catchall {:try_start_1c .. :try_end_23} :catchall_19
+
+    .line 134
+    :goto_23
+    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+
+    .line 135
+    nop
+
+    .line 136
+    return-void
+
+    .line 134
+    :goto_28
+    invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+
+    .line 135
+    throw v2
+.end method
+
 .method public static forgetUnrestricted(Landroid/content/Context;Ljava/lang/String;)V
     .registers 7
 
-    .line 49
+    .line 51
     const-string v0, "k4_unrestricted_before_sleep:"
 
     if-eqz p0, :cond_60
@@ -172,19 +251,19 @@
 
     goto :goto_60
 
-    .line 50
+    .line 52
     :cond_7
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v1
 
-    .line 52
+    .line 54
     :try_start_b
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
-    .line 53
+    .line 55
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -207,7 +286,7 @@
 
     if-eqz v3, :cond_3b
 
-    .line 54
+    .line 56
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -232,25 +311,25 @@
     .catch Ljava/lang/LinkageError; {:try_start_b .. :try_end_3b} :catch_41
     .catchall {:try_start_b .. :try_end_3b} :catchall_3f
 
-    .line 59
+    .line 61
     :cond_3b
     :goto_3b
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 60
+    .line 62
     goto :goto_5b
 
-    .line 59
+    .line 61
     :catchall_3f
     move-exception p0
 
     goto :goto_5c
 
-    .line 56
+    .line 58
     :catch_41
     move-exception p0
 
-    .line 57
+    .line 59
     :try_start_42
     const-string v0, "K4DeepSleepGuard"
 
@@ -278,18 +357,18 @@
 
     goto :goto_3b
 
-    .line 61
+    .line 63
     :goto_5b
     return-void
 
-    .line 59
+    .line 61
     :goto_5c
     invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 60
+    .line 62
     throw p0
 
-    .line 49
+    .line 51
     :cond_60
     :goto_60
     return-void
@@ -306,12 +385,12 @@
         }
     .end annotation
 
-    .line 64
+    .line 66
     if-nez p1, :cond_3
 
     return-void
 
-    .line 65
+    .line 67
     :cond_3
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -339,7 +418,7 @@
 
     goto :goto_7
 
-    .line 66
+    .line 68
     :cond_1b
     return-void
 .end method
@@ -347,14 +426,14 @@
 .method private static freeLocal(Lcom/android/server/am/MARsPolicyManager;Landroid/content/ContentResolver;I)V
     .registers 11
 
-    .line 139
+    .line 159
     const-string v0, "k4_deepsleep_protected_pending"
 
     invoke-static {p1, v0, p2}, Landroid/provider/Settings$Secure;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 140
+    .line 160
     if-eqz v1, :cond_f
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
@@ -365,7 +444,7 @@
 
     return-void
 
-    .line 141
+    .line 161
     :cond_f
     const-string v2, ","
 
@@ -396,19 +475,19 @@
 
     move-result-object v3
 
-    .line 142
+    .line 162
     :goto_2a
     if-eqz v1, :cond_2f
 
     invoke-static {p1, p2, v1}, Lcom/android/server/am/K4DeepSleepGuard;->handToServer(Landroid/content/ContentResolver;ILjava/lang/String;)V
 
-    .line 143
+    .line 163
     :cond_2f
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 144
+    .line 164
     invoke-static {p0}, Lcom/android/server/am/K4DeepSleepGuard;->rows(Lcom/android/server/am/MARsPolicyManager;)Ljava/util/ArrayList;
 
     move-result-object v4
@@ -433,7 +512,7 @@
 
     check-cast v5, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 145
+    .line 165
     iget v7, v5, Lcom/android/server/am/MARsPackageInfo;->userId:I
 
     if-ne v7, p2, :cond_3c
@@ -452,7 +531,7 @@
 
     goto :goto_3c
 
-    .line 147
+    .line 167
     :cond_5a
     if-nez v3, :cond_62
 
@@ -496,14 +575,14 @@
     :goto_7f
     goto :goto_3c
 
-    .line 148
+    .line 168
     :cond_80
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 149
+    .line 169
     goto :goto_3c
 
-    .line 151
+    .line 171
     :cond_84
     invoke-static {v1}, Lcom/android/server/am/K4DeepSleepGuard;->names(Ljava/util/List;)Ljava/lang/String;
 
@@ -511,7 +590,7 @@
 
     invoke-static {p1, v0, v2, p2}, Landroid/provider/Settings$Secure;->putStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Z
 
-    .line 152
+    .line 172
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v2
@@ -526,13 +605,13 @@
 
     goto :goto_bd
 
-    .line 153
+    .line 173
     :cond_98
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 155
+    .line 175
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -559,7 +638,7 @@
 
     goto :goto_a1
 
-    .line 156
+    .line 176
     :cond_b5
     invoke-static {p0}, Lcom/android/server/am/K4DeepSleepGuard;->names(Ljava/util/List;)Ljava/lang/String;
 
@@ -567,29 +646,42 @@
 
     invoke-static {p1, v0, p0, p2}, Landroid/provider/Settings$Secure;->putStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Z
 
-    .line 157
+    .line 177
     return-void
 
-    .line 152
+    .line 172
     :cond_bd
     :goto_bd
     return-void
 .end method
 
-.method public static declared-synchronized freeOnce()V
+.method public static freeOnce()V
+    .registers 0
+
+    .line 121
+    invoke-static {}, Lcom/android/server/am/K4DeepSleepGuard;->announceLoad()V
+
+    .line 122
+    invoke-static {}, Lcom/android/server/am/K4DeepSleepGuard;->freeProtected()V
+
+    .line 123
+    return-void
+.end method
+
+.method private static declared-synchronized freeProtected()V
     .registers 9
 
     const-class v0, Lcom/android/server/am/K4DeepSleepGuard;
 
     monitor-enter v0
 
-    .line 120
+    .line 140
     :try_start_3
     sget-object v1, Lcom/android/server/am/mars/database/MARsVersionManager$MARsVersionManagerHolder;->INSTANCE:Lcom/android/server/am/mars/database/MARsVersionManager;
 
     iget-object v1, v1, Lcom/android/server/am/mars/database/MARsVersionManager;->mRestrictionList:Ljava/util/ArrayList;
 
-    .line 121
+    .line 141
     const/4 v2, 0x0
 
     if-eqz v1, :cond_12
@@ -607,7 +699,7 @@
     :cond_12
     move v1, v2
 
-    .line 122
+    .line 142
     :goto_13
     sget-object v3, Lcom/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep$ScpmPolicyForDeepSleepHolder;->INSTANCE:Lcom/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep;
 
@@ -621,7 +713,7 @@
     .catch Ljava/lang/LinkageError; {:try_start_3 .. :try_end_1b} :catch_77
     .catchall {:try_start_3 .. :try_end_1b} :catchall_75
 
-    .line 123
+    .line 143
     if-nez v1, :cond_21
 
     if-eqz v3, :cond_21
@@ -630,24 +722,24 @@
 
     return-void
 
-    .line 124
+    .line 144
     :cond_21
     :try_start_21
     sget-object v4, Lcom/android/server/am/MARsPolicyManager$MARsPolicyManagerHolder;->INSTANCE:Lcom/android/server/am/MARsPolicyManager;
 
-    .line 125
+    .line 145
     iget-object v5, v4, Lcom/android/server/am/MARsPolicyManager;->mContext:Landroid/content/Context;
 
     invoke-virtual {v5}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v5
 
-    .line 126
+    .line 146
     new-instance v6, Landroid/util/ArraySet;
 
     invoke-direct {v6}, Landroid/util/ArraySet;-><init>()V
 
-    .line 127
+    .line 147
     invoke-static {v4}, Lcom/android/server/am/K4DeepSleepGuard;->rows(Lcom/android/server/am/MARsPolicyManager;)Ljava/util/ArrayList;
 
     move-result-object v7
@@ -679,7 +771,7 @@
 
     goto :goto_36
 
-    .line 128
+    .line 148
     :cond_4c
     nop
 
@@ -690,7 +782,7 @@
 
     if-ge v2, v7, :cond_74
 
-    .line 129
+    .line 149
     if-eqz v1, :cond_62
 
     invoke-virtual {v6, v2}, Landroid/util/ArraySet;->valueAt(I)Ljava/lang/Object;
@@ -705,7 +797,7 @@
 
     invoke-static {v4, v5, v7}, Lcom/android/server/am/K4DeepSleepGuard;->freeLocal(Lcom/android/server/am/MARsPolicyManager;Landroid/content/ContentResolver;I)V
 
-    .line 130
+    .line 150
     :cond_62
     if-nez v3, :cond_71
 
@@ -725,27 +817,27 @@
     .catch Ljava/lang/LinkageError; {:try_start_21 .. :try_end_71} :catch_77
     .catchall {:try_start_21 .. :try_end_71} :catchall_75
 
-    .line 128
+    .line 148
     :cond_71
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_4d
 
-    .line 134
+    .line 154
     :cond_74
     goto :goto_7f
 
-    .line 119
+    .line 139
     :catchall_75
     move-exception v1
 
     goto :goto_81
 
-    .line 132
+    .line 152
     :catch_77
     move-exception v1
 
-    .line 133
+    .line 153
     :try_start_78
     const-string v2, "K4DeepSleepGuard"
 
@@ -755,13 +847,13 @@
     :try_end_7f
     .catchall {:try_start_78 .. :try_end_7f} :catchall_75
 
-    .line 135
+    .line 155
     :goto_7f
     monitor-exit v0
 
     return-void
 
-    .line 119
+    .line 139
     :goto_81
     :try_start_81
     monitor-exit v0
@@ -774,24 +866,24 @@
 .method private static freeServer(Lcom/android/server/am/MARsPolicyManager;Landroid/content/ContentResolver;I)V
     .registers 12
 
-    .line 186
+    .line 206
     const-string v0, "k4_deepsleep_server_apps"
 
     invoke-static {p1, v0, p2}, Landroid/provider/Settings$Secure;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 187
+    .line 207
     invoke-static {v1}, Lcom/android/server/am/K4DeepSleepGuard;->state(Ljava/lang/String;)Landroid/util/ArraySet;
 
     move-result-object v2
 
-    .line 188
+    .line 208
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 189
+    .line 209
     invoke-static {p0}, Lcom/android/server/am/K4DeepSleepGuard;->rows(Lcom/android/server/am/MARsPolicyManager;)Ljava/util/ArrayList;
 
     move-result-object v4
@@ -818,7 +910,7 @@
 
     check-cast v5, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 190
+    .line 210
     iget v8, v5, Lcom/android/server/am/MARsPackageInfo;->userId:I
 
     if-ne v8, p2, :cond_17
@@ -841,7 +933,7 @@
 
     goto :goto_17
 
-    .line 191
+    .line 211
     :cond_3b
     iget v8, v5, Lcom/android/server/am/MARsPackageInfo;->maxLevel:I
 
@@ -877,11 +969,11 @@
 
     if-ne v6, v8, :cond_77
 
-    .line 192
+    .line 212
     :cond_5d
     invoke-virtual {v3, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 193
+    .line 213
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -904,7 +996,7 @@
 
     goto :goto_92
 
-    .line 195
+    .line 215
     :cond_77
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -926,20 +1018,20 @@
 
     invoke-virtual {v2, v6}, Landroid/util/ArraySet;->remove(Ljava/lang/Object;)Z
 
-    .line 196
+    .line 216
     iget-object v5, v5, Lcom/android/server/am/MARsPackageInfo;->name:Ljava/lang/String;
 
     invoke-virtual {v2, v5}, Landroid/util/ArraySet;->add(Ljava/lang/Object;)Z
 
-    .line 198
+    .line 218
     :goto_92
     goto :goto_17
 
-    .line 199
+    .line 219
     :cond_93
     invoke-static {p1, p2, v1, v2}, Lcom/android/server/am/K4DeepSleepGuard;->write(Landroid/content/ContentResolver;ILjava/lang/String;Landroid/util/ArraySet;)V
 
-    .line 200
+    .line 220
     invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
@@ -954,13 +1046,13 @@
 
     goto :goto_dc
 
-    .line 201
+    .line 221
     :cond_a3
     invoke-static {p1, v0, p2}, Landroid/provider/Settings$Secure;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 202
+    .line 222
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -978,14 +1070,14 @@
 
     check-cast v1, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 203
+    .line 223
     iget v3, v1, Lcom/android/server/am/MARsPackageInfo;->maxLevel:I
 
     if-ne v3, v6, :cond_bc
 
     goto :goto_ab
 
-    .line 204
+    .line 224
     :cond_bc
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -1007,22 +1099,22 @@
 
     invoke-virtual {v2, v3}, Landroid/util/ArraySet;->remove(Ljava/lang/Object;)Z
 
-    .line 205
+    .line 225
     iget-object v1, v1, Lcom/android/server/am/MARsPackageInfo;->name:Ljava/lang/String;
 
     invoke-virtual {v2, v1}, Landroid/util/ArraySet;->add(Ljava/lang/Object;)Z
 
-    .line 206
+    .line 226
     goto :goto_ab
 
-    .line 207
+    .line 227
     :cond_d8
     invoke-static {p1, p2, p0, v2}, Lcom/android/server/am/K4DeepSleepGuard;->write(Landroid/content/ContentResolver;ILjava/lang/String;Landroid/util/ArraySet;)V
 
-    .line 208
+    .line 228
     return-void
 
-    .line 200
+    .line 220
     :cond_dc
     :goto_dc
     return-void
@@ -1040,12 +1132,12 @@
         }
     .end annotation
 
-    .line 236
+    .line 256
     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
 
     move-result-wide v0
 
-    .line 238
+    .line 258
     :try_start_4
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -1065,7 +1157,7 @@
 
     check-cast v2, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 239
+    .line 259
     iget v3, v2, Lcom/android/server/am/MARsPackageInfo;->maxLevel:I
 
     const/4 v4, 0x4
@@ -1080,7 +1172,7 @@
 
     goto :goto_8
 
-    .line 241
+    .line 261
     :cond_1e
     :try_start_1e
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -1111,7 +1203,7 @@
 
     move-result-object v3
 
-    .line 242
+    .line 262
     iget v4, v2, Lcom/android/server/am/MARsPackageInfo;->uid:I
 
     invoke-static {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -1126,7 +1218,7 @@
 
     goto :goto_8
 
-    .line 244
+    .line 264
     :cond_48
     const-string v3, "deviceidle"
 
@@ -1140,7 +1232,7 @@
 
     iget-object v4, v2, Lcom/android/server/am/MARsPackageInfo;->name:Ljava/lang/String;
 
-    .line 245
+    .line 265
     invoke-interface {v3, v4}, Landroid/os/IDeviceIdleController;->addPowerSaveWhitelistApp(Ljava/lang/String;)V
     :try_end_57
     .catch Landroid/os/RemoteException; {:try_start_1e .. :try_end_57} :catch_58
@@ -1148,14 +1240,14 @@
     .catch Ljava/lang/LinkageError; {:try_start_1e .. :try_end_57} :catch_58
     .catchall {:try_start_1e .. :try_end_57} :catchall_79
 
-    .line 248
+    .line 268
     goto :goto_73
 
-    .line 246
+    .line 266
     :catch_58
     move-exception v3
 
-    .line 247
+    .line 267
     :try_start_59
     const-string v4, "K4DeepSleepGuard"
 
@@ -1183,49 +1275,49 @@
     :try_end_73
     .catchall {:try_start_59 .. :try_end_73} :catchall_79
 
-    .line 249
+    .line 269
     :goto_73
     goto :goto_8
 
-    .line 251
+    .line 271
     :cond_74
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 252
+    .line 272
     nop
 
-    .line 253
+    .line 273
     return-void
 
-    .line 251
+    .line 271
     :catchall_79
     move-exception p0
 
     invoke-static {v0, v1}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 
-    .line 252
+    .line 272
     throw p0
 .end method
 
 .method private static handToServer(Landroid/content/ContentResolver;ILjava/lang/String;)V
     .registers 11
 
-    .line 164
+    .line 184
     const-string v0, "k4_deepsleep_server_apps"
 
     invoke-static {p0, v0, p1}, Landroid/provider/Settings$Secure;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 165
+    .line 185
     invoke-static {v0}, Lcom/android/server/am/K4DeepSleepGuard;->state(Ljava/lang/String;)Landroid/util/ArraySet;
 
     move-result-object v1
 
-    .line 166
+    .line 186
     nop
 
-    .line 167
+    .line 187
     const-string v2, ","
 
     invoke-virtual {p2, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1243,7 +1335,7 @@
 
     aget-object v5, p2, v3
 
-    .line 168
+    .line 188
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v6
@@ -1288,7 +1380,7 @@
 
     goto :goto_59
 
-    .line 169
+    .line 189
     :cond_44
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -1308,23 +1400,23 @@
 
     invoke-virtual {v1, v4}, Landroid/util/ArraySet;->add(Ljava/lang/Object;)Z
 
-    .line 170
+    .line 190
     const/4 v4, 0x1
 
-    .line 167
+    .line 187
     :cond_59
     :goto_59
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_14
 
-    .line 172
+    .line 192
     :cond_5c
     if-eqz v4, :cond_61
 
     invoke-static {p0, p1, v0, v1}, Lcom/android/server/am/K4DeepSleepGuard;->write(Landroid/content/ContentResolver;ILjava/lang/String;Landroid/util/ArraySet;)V
 
-    .line 173
+    .line 193
     :cond_61
     return-void
 .end method
@@ -1332,7 +1424,7 @@
 .method private static isLocalRule(Ljava/lang/String;)Z
     .registers 4
 
-    .line 73
+    .line 75
     sget-object v0, Lcom/android/server/am/mars/database/MARsVersionManager$MARsVersionManagerHolder;->INSTANCE:Lcom/android/server/am/mars/database/MARsVersionManager;
 
     const/16 v1, 0x15
@@ -1349,7 +1441,7 @@
 .method public static isProtected(Ljava/lang/String;)Z
     .registers 2
 
-    .line 69
+    .line 71
     if-eqz p0, :cond_10
 
     invoke-static {p0}, Lcom/android/server/am/K4DeepSleepGuard;->isLocalRule(Ljava/lang/String;)Z
@@ -1379,7 +1471,7 @@
 .method private static isServerListed(Ljava/lang/String;)Z
     .registers 2
 
-    .line 77
+    .line 79
     sget-object v0, Lcom/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep$ScpmPolicyForDeepSleepHolder;->INSTANCE:Lcom/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep;
 
     iget-object v0, v0, Lcom/android/server/am/mars/database/scpm/deepsleep/ScpmPolicyForDeepSleep;->mExceptionList:Ljava/util/concurrent/CopyOnWriteArrayList;
@@ -1403,12 +1495,12 @@
         }
     .end annotation
 
-    .line 271
+    .line 291
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 272
+    .line 292
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -1450,7 +1542,7 @@
 
     goto :goto_9
 
-    .line 273
+    .line 293
     :cond_2a
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1462,7 +1554,7 @@
 .method public static reason(ILjava/lang/String;I)J
     .registers 6
 
-    .line 83
+    .line 85
     const-wide/16 v0, 0x0
 
     if-nez p0, :cond_2f
@@ -1471,12 +1563,12 @@
 
     goto :goto_2f
 
-    .line 84
+    .line 86
     :cond_7
     :try_start_7
     sget-object p0, Lcom/android/server/am/MARsPolicyManager$MARsPolicyManagerHolder;->INSTANCE:Lcom/android/server/am/MARsPolicyManager;
 
-    .line 85
+    .line 87
     const-string v2, "com.samsung.android.permission.SEM_APP_RESTRICTION"
 
     invoke-virtual {p0, v2}, Lcom/android/server/am/MARsPolicyManager;->hasPermission(Ljava/lang/String;)Z
@@ -1487,7 +1579,7 @@
 
     return-wide v0
 
-    .line 86
+    .line 88
     :cond_12
     const v2, 0x186a0
 
@@ -1501,7 +1593,7 @@
 
     return-wide v0
 
-    .line 87
+    .line 89
     :cond_1d
     invoke-static {p1}, Lcom/android/server/am/K4DeepSleepGuard;->isProtected(Ljava/lang/String;)Z
 
@@ -1517,21 +1609,21 @@
     :cond_25
     return-wide v0
 
-    .line 88
+    .line 90
     :catch_26
     move-exception p0
 
-    .line 89
+    .line 91
     const-string p1, "K4DeepSleepGuard"
 
     const-string p2, "reason"
 
     invoke-static {p1, p2, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 90
+    .line 92
     return-wide v0
 
-    .line 83
+    .line 85
     :cond_2f
     :goto_2f
     return-wide v0
@@ -1550,17 +1642,17 @@
         }
     .end annotation
 
-    .line 217
+    .line 237
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 218
+    .line 238
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 219
+    .line 239
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p2
@@ -1578,7 +1670,7 @@
 
     check-cast v2, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 220
+    .line 240
     sget-object v3, Lcom/android/server/am/K4DeepSleepGuard;->sTried:Landroid/util/ArraySet;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1613,11 +1705,11 @@
 
     goto :goto_e
 
-    .line 221
+    .line 241
     :cond_3c
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 222
+    .line 242
     new-instance v3, Lcom/samsung/android/sdhms/SemAppRestrictionManager$AppRestrictionInfo;
 
     iget-object v4, v2, Lcom/android/server/am/MARsPackageInfo;->name:Ljava/lang/String;
@@ -1628,10 +1720,10 @@
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 223
+    .line 243
     goto :goto_e
 
-    .line 224
+    .line 244
     :cond_4c
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -1643,7 +1735,7 @@
 
     return p0
 
-    .line 225
+    .line 245
     :cond_54
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -1677,17 +1769,17 @@
 
     invoke-static {p2, p1}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 226
+    .line 246
     const-string p1, "deleted_from_user_manual"
 
     invoke-virtual {p0, p1, v0}, Lcom/android/server/am/MARsPolicyManager;->removeRestrictedInfo(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
 
-    .line 227
+    .line 247
     iget-object p0, p0, Lcom/android/server/am/MARsPolicyManager;->mContext:Landroid/content/Context;
 
     invoke-static {p0, v1}, Lcom/android/server/am/K4DeepSleepGuard;->giveBack(Landroid/content/Context;Ljava/util/List;)V
 
-    .line 228
+    .line 248
     const/4 p0, 0x1
 
     return p0
@@ -1706,21 +1798,21 @@
         }
     .end annotation
 
-    .line 256
+    .line 276
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 257
+    .line 277
     sget-object v1, Lcom/android/server/am/MARsPolicyManager;->MARsLock:Lcom/android/server/am/MARsPolicyManager$Lock;
 
     monitor-enter v1
 
-    .line 258
+    .line 278
     :try_start_8
     iget-object v2, p0, Lcom/android/server/am/MARsPolicyManager;->mMARsTargetPackages:Lcom/android/server/am/MARsPkgMap;
 
-    .line 259
+    .line 279
     const/4 v3, 0x0
 
     move v4, v3
@@ -1734,7 +1826,7 @@
 
     if-ge v4, v5, :cond_3a
 
-    .line 260
+    .line 280
     iget-object v5, v2, Lcom/android/server/am/MARsPkgMap;->mMap:Landroid/util/ArrayMap;
 
     invoke-virtual {v5, v4}, Landroid/util/ArrayMap;->valueAt(I)Ljava/lang/Object;
@@ -1743,7 +1835,7 @@
 
     check-cast v5, Landroid/util/SparseArray;
 
-    .line 261
+    .line 281
     move v6, v3
 
     :goto_1d
@@ -1753,14 +1845,14 @@
 
     if-ge v6, v7, :cond_37
 
-    .line 262
+    .line 282
     invoke-virtual {v5, v6}, Landroid/util/SparseArray;->valueAt(I)Ljava/lang/Object;
 
     move-result-object v7
 
     check-cast v7, Lcom/android/server/am/MARsPackageInfo;
 
-    .line 263
+    .line 283
     iget v8, v7, Lcom/android/server/am/MARsPackageInfo;->userId:I
 
     invoke-virtual {p0, v8}, Lcom/android/server/am/MARsPolicyManager;->isCurrentUser(I)Z
@@ -1771,26 +1863,26 @@
 
     invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 261
+    .line 281
     :cond_34
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_1d
 
-    .line 259
+    .line 279
     :cond_37
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_c
 
-    .line 266
+    .line 286
     :cond_3a
     monitor-exit v1
 
-    .line 267
+    .line 287
     return-object v0
 
-    .line 266
+    .line 286
     :catchall_3c
     move-exception p0
 
@@ -1814,12 +1906,12 @@
         }
     .end annotation
 
-    .line 176
+    .line 196
     new-instance v0, Landroid/util/ArraySet;
 
     invoke-direct {v0}, Landroid/util/ArraySet;-><init>()V
 
-    .line 177
+    .line 197
     if-eqz p0, :cond_1f
 
     const-string v1, ","
@@ -1850,7 +1942,7 @@
 
     goto :goto_f
 
-    .line 178
+    .line 198
     :cond_1f
     return-object v0
 .end method
@@ -1869,14 +1961,14 @@
         }
     .end annotation
 
-    .line 211
+    .line 231
     const-string v0, ","
 
     invoke-static {v0, p3}, Ljava/lang/String;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
 
     move-result-object p3
 
-    .line 212
+    .line 232
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
@@ -1887,7 +1979,7 @@
 
     invoke-static {p0, p2, p3, p1}, Landroid/provider/Settings$Secure;->putStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Z
 
-    .line 213
+    .line 233
     :cond_11
     return-void
 .end method

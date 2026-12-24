@@ -6,13 +6,16 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
+        Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;,
+        Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Loads;
     }
 .end annotation
 
 
 # static fields
 .field private static final FAS:Landroid/net/Uri;
+
+.field private static final LOADED:Ljava/lang/String; = "k4_mars_loaded"
 
 .field private static final ROLES:[Ljava/lang/String;
 
@@ -41,7 +44,7 @@
 .method static constructor <clinit>()V
     .registers 7
 
-    .line 54
+    .line 55
     const-string v0, "content://com.sec.android.sdhms.fasprovider/ForcedAppStandby"
 
     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -50,7 +53,7 @@
 
     sput-object v0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->FAS:Landroid/net/Uri;
 
-    .line 56
+    .line 59
     const-string v5, "android.app.role.WALLET"
 
     const-string v6, "android.app.role.SYSTEM_GALLERY"
@@ -75,7 +78,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 70
+    .line 73
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -84,14 +87,14 @@
 .method private static varargs call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
     .registers 10
 
-    .line 503
+    .line 574
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 505
+    .line 576
     :cond_4
     :try_start_4
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -111,7 +114,7 @@
 
     aget-object v4, v1, v3
 
-    .line 506
+    .line 577
     invoke-virtual {v4}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -140,26 +143,26 @@
 
     return-object p0
 
-    .line 505
+    .line 576
     :cond_29
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_e
 
-    .line 510
+    .line 581
     :cond_2c
     goto :goto_33
 
-    .line 508
+    .line 579
     :catchall_2d
     move-exception p0
 
-    .line 509
+    .line 580
     const-string p2, "RestrictListFilter"
 
     invoke-static {p2, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 511
+    .line 582
     :goto_33
     return-object v0
 .end method
@@ -167,14 +170,14 @@
 .method public static canList(Lcom/samsung/android/sdhms/SemAppRestrictionManager;ILjava/lang/String;I)Z
     .registers 7
 
-    .line 136
+    .line 139
     const/4 v0, 0x0
 
     if-nez p2, :cond_4
 
     return v0
 
-    .line 137
+    .line 140
     :cond_4
     invoke-static {p0, p2, p3}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
 
@@ -203,7 +206,7 @@
     :cond_1a
     return v0
 
-    .line 139
+    .line 142
     :cond_1b
     if-eqz p1, :cond_20
 
@@ -211,14 +214,14 @@
 
     return v0
 
-    .line 141
+    .line 144
     :cond_20
     :try_start_20
     invoke-static {p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->context(Lcom/samsung/android/sdhms/SemAppRestrictionManager;)Landroid/content/Context;
 
     move-result-object p0
 
-    .line 142
+    .line 145
     if-eqz p0, :cond_37
 
     invoke-static {p0, p2, p3}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isCandidate(Landroid/content/Context;Ljava/lang/String;I)Z
@@ -229,7 +232,7 @@
 
     goto :goto_37
 
-    .line 143
+    .line 146
     :cond_2d
     if-eq p1, v2, :cond_35
 
@@ -247,16 +250,16 @@
     :cond_36
     return v0
 
-    .line 142
+    .line 145
     :cond_37
     :goto_37
     return v0
 
-    .line 144
+    .line 147
     :catchall_38
     move-exception p0
 
-    .line 145
+    .line 148
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -279,12 +282,12 @@
 
     invoke-static {p2, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 146
+    .line 149
     return v0
 .end method
 
 .method public static candidates(Landroid/content/Context;)Ljava/util/List;
-    .registers 18
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -296,342 +299,396 @@
         }
     .end annotation
 
-    .line 365
+    .line 426
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->candidates(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static candidates(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+    .registers 20
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            "Ljava/lang/String;",
+            ")",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    .line 434
     move-object/from16 v0, p0
 
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    .line 366
-    invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
-
-    move-result-object v2
-
-    .line 367
-    const/4 v3, 0x0
-
-    new-array v4, v3, [Ljava/lang/Object;
-
-    const-string v5, "getUserPowerWhitelist"
-
-    invoke-static {v2, v5, v4}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, [Ljava/lang/String;
-
-    .line 368
-    if-eqz v4, :cond_f5
-
-    array-length v5, v4
-
-    if-nez v5, :cond_1d
-
-    goto/16 :goto_f5
-
-    .line 369
-    :cond_1d
-    const-string v5, "getSystemPowerWhitelist"
-
-    new-array v6, v3, [Ljava/lang/Object;
-
-    invoke-static {v2, v5, v6}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, [Ljava/lang/String;
-
-    .line 370
-    new-instance v5, Ljava/util/HashSet;
-
-    if-nez v2, :cond_31
+    move-object/from16 v1, p1
 
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    goto :goto_35
+    .line 435
+    invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
 
-    :cond_31
-    invoke-static {v2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+    move-result-object v3
 
-    move-result-object v2
+    .line 436
+    const/4 v4, 0x0
 
-    :goto_35
-    invoke-direct {v5, v2}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    new-array v5, v4, [Ljava/lang/Object;
 
-    .line 371
-    new-instance v2, Ljava/util/HashSet;
+    const-string v6, "getUserPowerWhitelist"
 
-    invoke-static {v4}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+    invoke-static {v3, v6, v5}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, [Ljava/lang/String;
+
+    .line 437
+    if-eqz v5, :cond_110
+
+    array-length v6, v5
+
+    if-nez v6, :cond_1f
+
+    goto/16 :goto_110
+
+    .line 438
+    :cond_1f
+    if-eqz v1, :cond_2c
+
+    invoke-static {v5}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object v6
 
-    invoke-direct {v2, v6}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    invoke-interface {v6, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
-    .line 372
-    const-string v6, "android.app.role.SMS"
+    move-result v6
 
-    invoke-static {v0, v6}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->roleHolders(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+    if-nez v6, :cond_2c
 
-    move-result-object v6
+    return-object v2
 
-    .line 373
-    const-string v7, "android.app.role.DIALER"
+    .line 439
+    :cond_2c
+    const-string v6, "getSystemPowerWhitelist"
+
+    new-array v7, v4, [Ljava/lang/Object;
+
+    invoke-static {v3, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, [Ljava/lang/String;
+
+    .line 440
+    new-instance v6, Ljava/util/HashSet;
+
+    if-nez v3, :cond_40
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    goto :goto_44
+
+    :cond_40
+    invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v3
+
+    :goto_44
+    invoke-direct {v6, v3}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    .line 441
+    new-instance v3, Ljava/util/HashSet;
+
+    invoke-static {v5}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v7
+
+    invoke-direct {v3, v7}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    .line 442
+    const-string v7, "android.app.role.SMS"
 
     invoke-static {v0, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->roleHolders(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v7
 
-    invoke-interface {v6, v7}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+    .line 443
+    const-string v8, "android.app.role.DIALER"
 
-    .line 374
+    invoke-static {v0, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->roleHolders(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v8
+
+    invoke-interface {v7, v8}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 444
     invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
-    move-result-object v7
+    move-result-object v8
 
-    .line 377
-    :try_start_54
-    const-class v8, Landroid/os/UserManager;
+    .line 447
+    :try_start_63
+    const-class v9, Landroid/os/UserManager;
 
-    invoke-virtual {v0, v8}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    invoke-virtual {v0, v9}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/os/UserManager;
 
-    .line 378
-    const-class v8, Landroid/os/UserManager;
+    .line 448
+    const-class v9, Landroid/os/UserManager;
 
-    const-string v9, "getUserHandles"
+    const-string v10, "getUserHandles"
 
-    sget-object v10, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    sget-object v11, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
-    filled-new-array {v10}, [Ljava/lang/Class;
+    filled-new-array {v11}, [Ljava/lang/Class;
 
-    move-result-object v10
+    move-result-object v11
 
-    invoke-virtual {v8, v9, v10}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v9, v10, v11}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v8
+    move-result-object v9
 
-    const/4 v9, 0x1
+    const/4 v10, 0x1
 
-    invoke-static {v9}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-static {v10}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v10
+    move-result-object v11
 
-    filled-new-array {v10}, [Ljava/lang/Object;
+    filled-new-array {v11}, [Ljava/lang/Object;
 
-    move-result-object v10
+    move-result-object v11
 
-    invoke-virtual {v8, v0, v10}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v9, v0, v11}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    move-object v8, v0
+    move-object v9, v0
 
-    check-cast v8, Ljava/util/List;
+    check-cast v9, Ljava/util/List;
 
-    .line 379
-    if-eqz v8, :cond_f2
+    .line 449
+    if-eqz v9, :cond_10d
 
     invoke-static {}, Landroid/os/Process;->myUserHandle()Landroid/os/UserHandle;
 
     move-result-object v0
 
-    invoke-interface {v8, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v9, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v0
-    :try_end_84
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_54 .. :try_end_84} :catch_f3
-    .catch Ljava/lang/RuntimeException; {:try_start_54 .. :try_end_84} :catch_f3
+    :try_end_93
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_63 .. :try_end_93} :catch_10e
+    .catch Ljava/lang/RuntimeException; {:try_start_63 .. :try_end_93} :catch_10e
 
-    if-nez v0, :cond_88
+    if-nez v0, :cond_97
 
-    goto/16 :goto_f2
+    goto/16 :goto_10d
 
-    .line 382
-    :cond_88
+    .line 452
+    :cond_97
     nop
 
-    .line 383
-    array-length v10, v4
+    .line 453
+    array-length v11, v5
 
-    move v11, v3
+    move v12, v4
 
-    :goto_8b
-    if-ge v11, v10, :cond_f1
+    :goto_9a
+    if-ge v12, v11, :cond_10c
 
-    aget-object v0, v4, v11
+    aget-object v0, v5, v12
 
-    .line 384
-    invoke-virtual {v5, v0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    .line 454
+    if-eqz v1, :cond_a7
 
-    move-result v12
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-nez v12, :cond_ed
+    move-result v13
 
-    invoke-interface {v6, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    if-nez v13, :cond_a7
 
-    move-result v12
+    goto :goto_108
 
-    if-eqz v12, :cond_9c
+    .line 455
+    :cond_a7
+    invoke-virtual {v6, v0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
-    goto :goto_ed
+    move-result v13
 
-    .line 387
-    :cond_9c
-    :try_start_9c
-    invoke-virtual {v7, v0, v3}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
+    if-nez v13, :cond_108
 
-    move-result-object v12
-    :try_end_a0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_9c .. :try_end_a0} :catch_eb
+    invoke-interface {v7, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
-    .line 390
+    move-result v13
+
+    if-eqz v13, :cond_b4
+
+    goto :goto_108
+
+    .line 458
+    :cond_b4
+    :try_start_b4
+    invoke-virtual {v8, v0, v4}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
+
+    move-result-object v13
+    :try_end_b8
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_b4 .. :try_end_b8} :catch_106
+
+    .line 461
     nop
 
-    .line 391
-    iget v13, v12, Landroid/content/pm/ApplicationInfo;->flags:I
+    .line 462
+    iget v14, v13, Landroid/content/pm/ApplicationInfo;->flags:I
 
-    and-int/lit16 v13, v13, 0x81
+    and-int/lit16 v14, v14, 0x81
 
-    if-eqz v13, :cond_a8
+    if-eqz v14, :cond_c0
 
-    goto :goto_ed
+    goto :goto_108
 
-    .line 392
-    :cond_a8
-    iget-boolean v13, v12, Landroid/content/pm/ApplicationInfo;->enabled:Z
+    .line 463
+    :cond_c0
+    iget-boolean v14, v13, Landroid/content/pm/ApplicationInfo;->enabled:Z
 
-    if-eqz v13, :cond_ed
+    if-eqz v14, :cond_108
 
-    iget v13, v12, Landroid/content/pm/ApplicationInfo;->uid:I
+    iget v14, v13, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    const v14, 0x186a0
+    const v15, 0x186a0
 
-    rem-int/2addr v13, v14
+    rem-int/2addr v14, v15
 
-    const/16 v14, 0x2710
+    const/16 v15, 0x2710
 
-    if-ge v13, v14, :cond_b7
+    if-ge v14, v15, :cond_cf
 
-    goto :goto_ed
+    goto :goto_108
 
-    .line 393
-    :cond_b7
+    .line 464
+    :cond_cf
     nop
 
-    .line 394
-    iget v12, v12, Landroid/content/pm/ApplicationInfo;->uid:I
+    .line 465
+    iget v13, v13, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    invoke-virtual {v7, v12}, Landroid/content/pm/PackageManager;->getPackagesForUid(I)[Ljava/lang/String;
+    invoke-virtual {v8, v13}, Landroid/content/pm/PackageManager;->getPackagesForUid(I)[Ljava/lang/String;
 
-    move-result-object v12
+    move-result-object v13
 
-    .line 395
-    if-eqz v12, :cond_de
+    .line 466
+    if-eqz v13, :cond_f8
 
-    array-length v13, v12
+    array-length v14, v13
 
-    move v14, v3
+    move v15, v4
 
-    move v15, v14
+    move/from16 v16, v15
 
-    :goto_c3
-    if-ge v14, v13, :cond_df
+    :goto_dc
+    if-ge v15, v14, :cond_fa
 
-    aget-object v3, v12, v14
+    aget-object v4, v13, v15
 
-    invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v16
+    move-result v17
 
-    if-nez v16, :cond_da
+    if-nez v17, :cond_f4
 
-    invoke-virtual {v2, v3}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v4}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
-    move-result v16
+    move-result v17
 
-    if-nez v16, :cond_d9
+    if-nez v17, :cond_f2
 
-    invoke-virtual {v5, v3}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v6, v4}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result v4
 
-    if-eqz v3, :cond_da
+    if-eqz v4, :cond_f4
 
-    :cond_d9
-    move v15, v9
-
-    :cond_da
-    add-int/lit8 v14, v14, 0x1
-
-    const/4 v3, 0x0
-
-    goto :goto_c3
-
-    :cond_de
-    const/4 v15, 0x0
-
-    .line 396
-    :cond_df
-    if-nez v15, :cond_ed
-
-    invoke-static {v7, v8, v0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->localOnly(Landroid/content/pm/PackageManager;Ljava/util/List;Ljava/lang/String;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_ed
-
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_ed
-
-    .line 388
-    :catch_eb
-    move-exception v0
-
-    .line 389
-    nop
-
-    .line 383
-    :cond_ed
-    :goto_ed
-    add-int/lit8 v11, v11, 0x1
-
-    const/4 v3, 0x0
-
-    goto :goto_8b
-
-    .line 398
-    :cond_f1
-    return-object v1
-
-    .line 379
     :cond_f2
-    :goto_f2
-    return-object v1
+    move/from16 v16, v10
 
-    .line 380
-    :catch_f3
+    :cond_f4
+    add-int/lit8 v15, v15, 0x1
+
+    const/4 v4, 0x0
+
+    goto :goto_dc
+
+    :cond_f8
+    const/16 v16, 0x0
+
+    .line 467
+    :cond_fa
+    if-nez v16, :cond_108
+
+    invoke-static {v8, v9, v0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->localOnly(Landroid/content/pm/PackageManager;Ljava/util/List;Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_108
+
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_108
+
+    .line 459
+    :catch_106
     move-exception v0
 
-    .line 381
-    return-object v1
+    .line 460
+    nop
 
-    .line 368
-    :cond_f5
-    :goto_f5
-    return-object v1
+    .line 453
+    :cond_108
+    :goto_108
+    add-int/lit8 v12, v12, 0x1
+
+    const/4 v4, 0x0
+
+    goto :goto_9a
+
+    .line 469
+    :cond_10c
+    return-object v2
+
+    .line 449
+    :cond_10d
+    :goto_10d
+    return-object v2
+
+    .line 450
+    :catch_10e
+    move-exception v0
+
+    .line 451
+    return-object v2
+
+    .line 437
+    :cond_110
+    :goto_110
+    return-object v2
 .end method
 
 .method private static committed(Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
     .registers 9
 
-    .line 288
+    .line 349
     const/4 v0, 0x1
 
     :try_start_1
@@ -641,7 +698,7 @@
 
     move-result-object v1
 
-    .line 289
+    .line 350
     if-eqz v1, :cond_50
 
     invoke-virtual {v1}, Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;->getState()I
@@ -652,7 +709,7 @@
 
     goto :goto_50
 
-    .line 290
+    .line 351
     :cond_10
     invoke-virtual {v1}, Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;->getState()I
 
@@ -666,7 +723,7 @@
 
     return v4
 
-    .line 291
+    .line 352
     :cond_19
     invoke-virtual {v1}, Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;->getState()I
 
@@ -676,7 +733,7 @@
 
     return v0
 
-    .line 292
+    .line 353
     :cond_20
     iget v1, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->type:I
 
@@ -686,7 +743,7 @@
 
     move-result-object v1
 
-    .line 293
+    .line 354
     if-eqz v1, :cond_4f
 
     invoke-virtual {v1}, Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;->getState()I
@@ -701,7 +758,7 @@
 
     if-eqz p1, :cond_4f
 
-    .line 294
+    .line 355
     iget-object p0, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->context:Landroid/content/Context;
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -712,7 +769,7 @@
 
     move-result-object p0
 
-    .line 295
+    .line 356
     if-eqz p0, :cond_4f
 
     invoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -729,20 +786,20 @@
     :try_end_4f
     .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_4f} :catch_51
 
-    .line 297
+    .line 358
     :cond_4f
     return v4
 
-    .line 289
+    .line 350
     :cond_50
     :goto_50
     return v0
 
-    .line 298
+    .line 359
     :catch_51
     move-exception p0
 
-    .line 299
+    .line 360
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -765,14 +822,14 @@
 
     invoke-static {p2, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 300
+    .line 361
     return v0
 .end method
 
 .method private static context(Lcom/samsung/android/sdhms/SemAppRestrictionManager;)Landroid/content/Context;
     .registers 5
 
-    .line 479
+    .line 550
     :try_start_0
     const-class v0, Lcom/samsung/android/sdhms/SemAppRestrictionManager;
 
@@ -782,17 +839,17 @@
 
     move-result-object v0
 
-    .line 480
+    .line 551
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 481
+    .line 552
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 482
+    .line 553
     instance-of v0, p0, Landroid/content/Context;
 
     if-eqz v0, :cond_17
@@ -803,15 +860,15 @@
 
     return-object p0
 
-    .line 484
+    .line 555
     :cond_17
     goto :goto_19
 
-    .line 483
+    .line 554
     :catchall_18
     move-exception p0
 
-    .line 486
+    .line 557
     :goto_19
     const/4 p0, 0x0
 
@@ -844,18 +901,18 @@
 
     return-object v0
 
-    .line 487
+    .line 558
     :catchall_32
     move-exception v0
 
-    .line 488
+    .line 559
     return-object p0
 .end method
 
 .method private static deviceIdle()Ljava/lang/Object;
     .registers 6
 
-    .line 494
+    .line 565
     const-string v0, "deviceidle"
 
     const/4 v1, 0x0
@@ -889,7 +946,7 @@
 
     check-cast v2, Landroid/os/IBinder;
 
-    .line 495
+    .line 566
     const-string v3, "android.os.IDeviceIdleController$Stub"
 
     invoke-static {v3}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -920,23 +977,23 @@
 
     return-object v0
 
-    .line 496
+    .line 567
     :catchall_3a
     move-exception v2
 
-    .line 497
+    .line 568
     const-string v3, "RestrictListFilter"
 
     invoke-static {v3, v0, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 498
+    .line 569
     return-object v1
 .end method
 
 .method public static enter(Led/z;Landroid/content/Context;Ljava/util/List;IZLjava/lang/String;)Ljava/util/List;
     .registers 17
 
-    .line 79
+    .line 82
     const-string v1, "RestrictListFilter"
 
     if-eqz p4, :cond_80
@@ -960,13 +1017,13 @@
 
     goto :goto_80
 
-    .line 80
+    .line 83
     :cond_14
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
 
-    .line 81
+    .line 84
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object v2
@@ -979,7 +1036,7 @@
 
     return-object p0
 
-    .line 82
+    .line 85
     :cond_23
     sget-boolean v2, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->sReplay:Z
 
@@ -987,7 +1044,7 @@
 
     return-object p2
 
-    .line 83
+    .line 86
     :cond_28
     invoke-static {p2}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->hasAllowlisted(Ljava/util/List;)Z
 
@@ -997,18 +1054,18 @@
 
     return-object p2
 
-    .line 84
+    .line 87
     :cond_2f
     new-instance v8, Landroid/os/Handler;
 
     invoke-direct {v8, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 85
+    .line 88
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4, p2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 87
+    .line 90
     :try_start_39
     invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->worker()Ljava/util/concurrent/ExecutorService;
 
@@ -1032,10 +1089,10 @@
     :try_end_4b
     .catchall {:try_start_39 .. :try_end_4b} :catchall_78
 
-    .line 115
+    .line 118
     nop
 
-    .line 116
+    .line 119
     invoke-interface {v4}, Ljava/util/List;->size()I
 
     move-result p0
@@ -1076,26 +1133,26 @@
 
     invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 117
+    .line 120
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 112
+    .line 115
     :catchall_78
     move-exception v0
 
     move-object p0, v0
 
-    .line 113
+    .line 116
     const-string p1, "background prepare, restricting without it"
 
     invoke-static {v1, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 114
+    .line 117
     return-object p2
 
-    .line 79
+    .line 82
     :cond_80
     :goto_80
     return-object p2
@@ -1104,10 +1161,10 @@
 .method public static finish(Ljava/util/List;Lcom/samsung/android/sdhms/SemAppRestrictionManager;ZLjava/lang/String;)Ljava/util/List;
     .registers 9
 
-    .line 270
+    .line 331
     invoke-static {p0, p1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->giveBack(Ljava/util/List;Lcom/samsung/android/sdhms/SemAppRestrictionManager;)V
 
-    .line 272
+    .line 333
     if-nez p2, :cond_54
 
     instance-of p2, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
@@ -1124,16 +1181,16 @@
 
     goto :goto_54
 
-    .line 273
+    .line 334
     :cond_12
     check-cast p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
 
-    .line 274
+    .line 335
     new-instance p2, Ljava/util/ArrayList;
 
     invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 275
+    .line 336
     invoke-virtual {p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->iterator()Ljava/util/Iterator;
 
     move-result-object p3
@@ -1149,17 +1206,17 @@
 
     move-result-object v0
 
-    .line 276
+    .line 337
     instance-of v1, v0, Lkc/d;
 
     if-eqz v1, :cond_4f
 
-    .line 277
+    .line 338
     move-object v1, v0
 
     check-cast v1, Lkc/d;
 
-    .line 278
+    .line 339
     iget-object v2, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->converted:Ljava/util/HashMap;
 
     iget-object v3, v1, Lkc/d;->a:Ljava/lang/String;
@@ -1170,7 +1227,7 @@
 
     check-cast v2, Ljava/lang/Integer;
 
-    .line 279
+    .line 340
     if-eqz v2, :cond_4f
 
     invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
@@ -1195,18 +1252,18 @@
 
     goto :goto_1d
 
-    .line 281
+    .line 342
     :cond_4f
     invoke-virtual {p2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 282
+    .line 343
     goto :goto_1d
 
-    .line 283
+    .line 344
     :cond_53
     return-object p2
 
-    .line 272
+    .line 333
     :cond_54
     :goto_54
     return-object p0
@@ -1215,39 +1272,39 @@
 .method public static getAllList(Lcom/samsung/android/sdhms/SemAppRestrictionManager;)Ljava/util/List;
     .registers 10
 
-    .line 152
+    .line 155
     const-string v0, "RestrictListFilter"
 
     invoke-virtual {p0}, Lcom/samsung/android/sdhms/SemAppRestrictionManager;->getAllList()Ljava/util/List;
 
     move-result-object v1
 
-    .line 153
+    .line 156
     const/4 v2, 0x0
 
     if-nez v1, :cond_a
 
     return-object v2
 
-    .line 155
+    .line 158
     :cond_a
     :try_start_a
     invoke-static {p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->context(Lcom/samsung/android/sdhms/SemAppRestrictionManager;)Landroid/content/Context;
 
     move-result-object p0
 
-    .line 156
+    .line 159
     if-nez p0, :cond_11
 
     return-object v1
 
-    .line 157
+    .line 160
     :cond_11
     new-instance v3, Ljava/util/HashSet;
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
-    .line 158
+    .line 161
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
@@ -1273,11 +1330,11 @@
 
     goto :goto_1a
 
-    .line 159
+    .line 162
     :cond_2e
     nop
 
-    .line 160
+    .line 163
     invoke-static {p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->candidates(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v4
@@ -1299,7 +1356,7 @@
 
     check-cast v5, Ljava/lang/String;
 
-    .line 161
+    .line 164
     invoke-virtual {v3, v5}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
     move-result v6
@@ -1308,7 +1365,7 @@
 
     goto :goto_37
 
-    .line 162
+    .line 165
     :cond_4a
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -1322,14 +1379,14 @@
 
     iget v6, v6, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    .line 163
+    .line 166
     if-nez v2, :cond_5c
 
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 164
+    .line 167
     :cond_5c
     new-instance v7, Lcom/samsung/android/sdhms/SemAppRestrictionManager$AppRestrictionInfo;
 
@@ -1337,7 +1394,7 @@
 
     invoke-virtual {v2, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 165
+    .line 168
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -1370,10 +1427,10 @@
     :try_end_84
     .catchall {:try_start_a .. :try_end_84} :catchall_8a
 
-    .line 166
+    .line 169
     goto :goto_37
 
-    .line 167
+    .line 170
     :cond_85
     if-nez v2, :cond_88
 
@@ -1385,33 +1442,33 @@
     :goto_89
     return-object v1
 
-    .line 168
+    .line 171
     :catchall_8a
     move-exception p0
 
-    .line 169
+    .line 172
     const-string v2, "getAllList"
 
     invoke-static {v0, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 170
+    .line 173
     return-object v1
 .end method
 
 .method private static giveBack(Ljava/util/List;Lcom/samsung/android/sdhms/SemAppRestrictionManager;)V
     .registers 10
 
-    .line 325
+    .line 386
     invoke-static {p1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->context(Lcom/samsung/android/sdhms/SemAppRestrictionManager;)Landroid/content/Context;
 
     move-result-object v0
 
-    .line 326
+    .line 387
     if-nez v0, :cond_7
 
     return-void
 
-    .line 327
+    .line 388
     :cond_7
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -1429,18 +1486,18 @@
 
     move-result-object v2
 
-    .line 328
+    .line 389
     instance-of v3, v2, Lkc/d;
 
     if-nez v3, :cond_1a
 
     goto :goto_b
 
-    .line 329
+    .line 390
     :cond_1a
     check-cast v2, Lkc/d;
 
-    .line 331
+    .line 392
     instance-of v3, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
 
     if-eqz v3, :cond_2e
@@ -1461,7 +1518,7 @@
 
     goto :goto_b
 
-    .line 333
+    .line 394
     :cond_2e
     :try_start_2e
     iget v3, v2, Lkc/d;->c:I
@@ -1506,7 +1563,7 @@
 
     goto :goto_b
 
-    .line 334
+    .line 395
     :cond_58
     iget-object v3, v2, Lkc/d;->a:Ljava/lang/String;
 
@@ -1534,7 +1591,7 @@
 
     goto :goto_b
 
-    .line 335
+    .line 396
     :cond_6f
     iget-object v3, v2, Lkc/d;->a:Ljava/lang/String;
 
@@ -1542,14 +1599,14 @@
     :try_end_74
     .catch Ljava/lang/RuntimeException; {:try_start_2e .. :try_end_74} :catch_75
 
-    .line 338
+    .line 399
     goto :goto_90
 
-    .line 336
+    .line 397
     :catch_75
     move-exception v3
 
-    .line 337
+    .line 398
     iget-object v2, v2, Lkc/d;->a:Ljava/lang/String;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1574,11 +1631,11 @@
 
     invoke-static {v4, v2, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 339
+    .line 400
     :goto_90
     goto/16 :goto_b
 
-    .line 340
+    .line 401
     :cond_92
     return-void
 .end method
@@ -1586,7 +1643,7 @@
 .method private static hasAllowlisted(Ljava/util/List;)Z
     .registers 5
 
-    .line 127
+    .line 130
     invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
 
     move-result-object v0
@@ -1603,7 +1660,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 128
+    .line 131
     if-eqz v0, :cond_3d
 
     array-length v2, v0
@@ -1612,7 +1669,7 @@
 
     goto :goto_3d
 
-    .line 129
+    .line 132
     :cond_15
     new-instance v2, Ljava/util/HashSet;
 
@@ -1622,7 +1679,7 @@
 
     invoke-direct {v2, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 130
+    .line 133
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -1656,11 +1713,11 @@
 
     return p0
 
-    .line 131
+    .line 134
     :cond_3c
     return v1
 
-    .line 128
+    .line 131
     :cond_3d
     :goto_3d
     return v1
@@ -1669,7 +1726,7 @@
 .method public static isCandidate(Landroid/content/Context;Ljava/lang/String;I)Z
     .registers 7
 
-    .line 359
+    .line 420
     const v0, 0x186a0
 
     div-int v1, p2, v0
@@ -1692,9 +1749,9 @@
 
     goto :goto_3e
 
-    .line 360
+    .line 421
     :cond_14
-    invoke-static {p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->candidates(Landroid/content/Context;)Ljava/util/List;
+    invoke-static {p0, p1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->candidates(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
 
@@ -1714,7 +1771,7 @@
 
     if-eqz v0, :cond_3c
 
-    .line 361
+    .line 422
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
@@ -1740,11 +1797,11 @@
     :cond_3c
     nop
 
-    .line 360
+    .line 421
     :goto_3d
     return v3
 
-    .line 359
+    .line 420
     :cond_3e
     :goto_3e
     return v3
@@ -1753,7 +1810,7 @@
 .method public static isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
     .registers 4
 
-    .line 351
+    .line 412
     const/4 v0, 0x1
 
     :try_start_1
@@ -1765,11 +1822,11 @@
 
     return p0
 
-    .line 352
+    .line 413
     :catchall_6
     move-exception p0
 
-    .line 353
+    .line 414
     const/4 p0, 0x0
 
     return p0
@@ -1788,7 +1845,7 @@
         }
     .end annotation
 
-    .line 406
+    .line 477
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -1804,7 +1861,7 @@
 
     move-result-object v0
 
-    .line 407
+    .line 478
     invoke-static {}, Landroid/os/Process;->myUserHandle()Landroid/os/UserHandle;
 
     move-result-object v1
@@ -1817,7 +1874,7 @@
 
     goto :goto_4
 
-    .line 408
+    .line 479
     :cond_19
     instance-of v1, v0, Landroid/os/UserHandle;
 
@@ -1827,7 +1884,7 @@
 
     return v2
 
-    .line 410
+    .line 481
     :cond_1f
     :try_start_1f
     const-class v1, Landroid/content/pm/PackageManager;
@@ -1848,7 +1905,7 @@
 
     move-result-object v1
 
-    .line 411
+    .line 482
     const v3, 0xc0200
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1865,21 +1922,21 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_1f .. :try_end_3f} :catch_40
     .catch Ljava/lang/RuntimeException; {:try_start_1f .. :try_end_3f} :catch_40
 
-    .line 412
+    .line 483
     return v2
 
-    .line 415
+    .line 486
     :catch_40
     move-exception p0
 
-    .line 416
+    .line 487
     return v2
 
-    .line 413
+    .line 484
     :catch_42
     move-exception v0
 
-    .line 414
+    .line 485
     invoke-virtual {v0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
 
     move-result-object v0
@@ -1890,14 +1947,14 @@
 
     return v2
 
-    .line 417
+    .line 488
     :cond_4c
     nop
 
-    .line 418
+    .line 489
     goto :goto_4
 
-    .line 419
+    .line 490
     :cond_4e
     const/4 p0, 0x1
 
@@ -1907,12 +1964,12 @@
 .method private static mayBeListed(Lcom/samsung/android/sdhms/SemAppRestrictionManager;ILjava/lang/String;I)Z
     .registers 4
 
-    .line 344
+    .line 405
     invoke-virtual {p0, p1, p2, p3}, Lcom/samsung/android/sdhms/SemAppRestrictionManager;->getRestrictionInfo(ILjava/lang/String;I)Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;
 
     move-result-object p0
 
-    .line 345
+    .line 406
     if-eqz p0, :cond_16
 
     invoke-virtual {p0}, Lcom/samsung/android/sdhms/SemAppRestrictionManager$RestrictionInfo;->getState()I
@@ -1947,21 +2004,21 @@
 .method public static prepare(Landroid/content/Context;Ljava/util/List;IZ)Ljava/util/List;
     .registers 16
 
-    .line 180
+    .line 183
     const-string v0, "RestrictListFilter"
 
-    if-eqz p3, :cond_219
+    if-eqz p3, :cond_207
 
     if-eqz p2, :cond_9
 
     const/4 p3, 0x1
 
-    if-ne p2, p3, :cond_219
+    if-ne p2, p3, :cond_207
 
     :cond_9
-    if-eqz p0, :cond_219
+    if-eqz p0, :cond_207
 
-    if-eqz p1, :cond_219
+    if-eqz p1, :cond_207
 
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
@@ -1969,26 +2026,26 @@
 
     if-eqz p3, :cond_15
 
-    goto/16 :goto_219
+    goto/16 :goto_207
 
-    .line 182
+    .line 185
     :cond_15
     :try_start_15
     new-instance p3, Lcom/samsung/android/sdhms/SemAppRestrictionManager;
 
     invoke-direct {p3, p0}, Lcom/samsung/android/sdhms/SemAppRestrictionManager;-><init>(Landroid/content/Context;)V
 
-    .line 183
+    .line 186
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 184
+    .line 187
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 185
+    .line 188
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
@@ -1999,78 +2056,75 @@
 
     move-result v4
 
-    if-eqz v4, :cond_133
+    const/4 v5, 0x0
+
+    if-eqz v4, :cond_132
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
 
-    .line 186
-    instance-of v5, v4, Lkc/d;
-
-    if-nez v5, :cond_37
-
-    goto :goto_28
-
-    .line 187
-    :cond_37
-    move-object v5, v4
-
-    check-cast v5, Lkc/d;
-    :try_end_3a
-    .catchall {:try_start_15 .. :try_end_3a} :catchall_212
-
     .line 189
-    :try_start_3a
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
+    instance-of v6, v4, Lkc/d;
 
-    if-eqz v6, :cond_28
-
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
-
-    iget v7, v5, Lkc/d;->c:I
-
-    invoke-static {p3, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
-
-    move-result v6
-
-    if-nez v6, :cond_28
-
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
-
-    iget v7, v5, Lkc/d;->c:I
-
-    invoke-static {p0, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isCandidate(Landroid/content/Context;Ljava/lang/String;I)Z
-
-    move-result v6
-
-    if-nez v6, :cond_53
+    if-nez v6, :cond_38
 
     goto :goto_28
 
     .line 190
-    :cond_53
-    if-nez p2, :cond_5e
+    :cond_38
+    move-object v6, v4
 
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
-
-    iget v7, v5, Lkc/d;->c:I
-
-    invoke-static {p0, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->protection(Landroid/content/Context;Ljava/lang/String;I)Ljava/lang/String;
-
-    move-result-object v6
-
-    goto :goto_5f
-
-    :cond_5e
-    const/4 v6, 0x0
-
-    .line 191
-    :goto_5f
-    if-eqz v6, :cond_87
+    check-cast v6, Lkc/d;
+    :try_end_3b
+    .catchall {:try_start_15 .. :try_end_3b} :catchall_200
 
     .line 192
-    iget-object v7, v5, Lkc/d;->a:Ljava/lang/String;
+    :try_start_3b
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
+
+    if-eqz v7, :cond_28
+
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
+
+    iget v8, v6, Lkc/d;->c:I
+
+    invoke-static {p3, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
+
+    move-result v7
+
+    if-nez v7, :cond_28
+
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
+
+    iget v8, v6, Lkc/d;->c:I
+
+    invoke-static {p0, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isCandidate(Landroid/content/Context;Ljava/lang/String;I)Z
+
+    move-result v7
+
+    if-nez v7, :cond_54
+
+    goto :goto_28
+
+    .line 193
+    :cond_54
+    if-nez p2, :cond_5e
+
+    iget-object v5, v6, Lkc/d;->a:Ljava/lang/String;
+
+    iget v7, v6, Lkc/d;->c:I
+
+    invoke-static {p0, v5, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->protection(Landroid/content/Context;Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 194
+    :cond_5e
+    if-eqz v5, :cond_86
+
+    .line 195
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
 
     new-instance v8, Ljava/lang/StringBuilder;
 
@@ -2092,63 +2146,63 @@
 
     move-result-object v7
 
-    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-static {v0, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 193
-    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 194
-    goto :goto_28
+    invoke-static {v0, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 196
-    :cond_87
-    invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
-
-    move-result-object v6
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 197
-    const-string v7, "removePowerSaveWhitelistApp"
-
-    iget-object v8, v5, Lkc/d;->a:Ljava/lang/String;
-
-    filled-new-array {v8}, [Ljava/lang/Object;
-
-    move-result-object v8
-
-    invoke-static {v6, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 198
-    const-string v7, "isPowerSaveWhitelistApp"
-
-    iget-object v8, v5, Lkc/d;->a:Ljava/lang/String;
-
-    filled-new-array {v8}, [Ljava/lang/Object;
-
-    move-result-object v8
-
-    invoke-static {v6, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
+    goto :goto_28
 
     .line 199
+    :cond_86
+    invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
+
+    move-result-object v5
+
+    .line 200
+    const-string v7, "removePowerSaveWhitelistApp"
+
+    iget-object v8, v6, Lkc/d;->a:Ljava/lang/String;
+
+    filled-new-array {v8}, [Ljava/lang/Object;
+
+    move-result-object v8
+
+    invoke-static {v5, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 201
+    const-string v7, "isPowerSaveWhitelistApp"
+
+    iget-object v8, v6, Lkc/d;->a:Ljava/lang/String;
+
+    filled-new-array {v8}, [Ljava/lang/Object;
+
+    move-result-object v8
+
+    invoke-static {v5, v7, v8}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    .line 202
     sget-object v7, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
-    invoke-virtual {v7, v6}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v7, v5}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-nez v7, :cond_ce
+    if-nez v7, :cond_cd
 
-    .line 200
-    iget-object v7, v5, Lkc/d;->a:Ljava/lang/String;
+    .line 203
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
 
     new-instance v8, Ljava/lang/StringBuilder;
 
@@ -2170,82 +2224,82 @@
 
     invoke-static {v0, v7}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 201
+    .line 204
     invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 202
-    if-nez v6, :cond_cc
+    .line 205
+    if-nez v5, :cond_cb
 
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
+    iget-object v5, v6, Lkc/d;->a:Ljava/lang/String;
 
-    invoke-static {v6}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->restoreExemption(Ljava/lang/String;)V
+    invoke-static {v5}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->restoreExemption(Ljava/lang/String;)V
 
-    .line 203
-    :cond_cc
+    .line 206
+    :cond_cb
     goto/16 :goto_28
 
-    .line 205
-    :cond_ce
-    iget-object v6, v5, Lkc/d;->a:Ljava/lang/String;
+    .line 208
+    :cond_cd
+    iget-object v5, v6, Lkc/d;->a:Ljava/lang/String;
 
-    iget v7, v5, Lkc/d;->c:I
+    iget v7, v6, Lkc/d;->c:I
 
-    invoke-static {p0, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->remember(Landroid/content/Context;Ljava/lang/String;I)V
+    invoke-static {p0, v5, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->remember(Landroid/content/Context;Ljava/lang/String;I)V
 
-    .line 207
-    invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_d8
-    .catch Ljava/lang/RuntimeException; {:try_start_3a .. :try_end_d8} :catch_115
-    .catchall {:try_start_3a .. :try_end_d8} :catchall_212
+    .line 210
+    invoke-virtual {v1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_d7
+    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_d7} :catch_114
+    .catchall {:try_start_3b .. :try_end_d7} :catchall_200
 
-    .line 212
+    .line 215
     nop
 
-    .line 214
-    :try_start_d9
+    .line 217
+    :try_start_d8
     new-instance v4, Landroid/content/ContentValues;
 
     invoke-direct {v4}, Landroid/content/ContentValues;-><init>()V
 
-    .line 215
-    const-string v6, "package_name"
+    .line 218
+    const-string v5, "package_name"
 
-    iget-object v7, v5, Lkc/d;->a:Ljava/lang/String;
+    iget-object v7, v6, Lkc/d;->a:Ljava/lang/String;
 
-    invoke-virtual {v4, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 216
-    const-string v6, "uid"
+    .line 219
+    const-string v5, "uid"
 
-    iget v7, v5, Lkc/d;->c:I
+    iget v7, v6, Lkc/d;->c:I
 
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v7
 
-    invoke-virtual {v4, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+    invoke-virtual {v4, v5, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 217
+    .line 220
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v6
+    move-result-object v5
 
     sget-object v7, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->FAS:Landroid/net/Uri;
 
-    invoke-virtual {v6, v7, v4}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
-    :try_end_f9
-    .catchall {:try_start_d9 .. :try_end_f9} :catchall_fa
+    invoke-virtual {v5, v7, v4}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
+    :try_end_f8
+    .catchall {:try_start_d8 .. :try_end_f8} :catchall_f9
 
-    .line 220
-    goto :goto_113
+    .line 223
+    goto :goto_112
 
-    .line 218
-    :catchall_fa
+    .line 221
+    :catchall_f9
     move-exception v4
 
-    .line 219
-    :try_start_fb
-    iget-object v5, v5, Lkc/d;->a:Ljava/lang/String;
+    .line 222
+    :try_start_fa
+    iget-object v5, v6, Lkc/d;->a:Ljava/lang/String;
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -2267,219 +2321,22 @@
 
     invoke-static {v0, v5, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 221
-    :goto_113
+    .line 224
+    :goto_112
     goto/16 :goto_28
 
-    .line 208
-    :catch_115
-    move-exception v6
+    .line 211
+    :catch_114
+    move-exception v5
 
-    .line 209
-    iget-object v5, v5, Lkc/d;->a:Ljava/lang/String;
+    .line 212
+    iget-object v6, v6, Lkc/d;->a:Ljava/lang/String;
 
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v8, "candidate lookup "
-
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-static {v0, v5, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 210
-    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 211
-    goto/16 :goto_28
-
-    .line 222
-    :cond_133
-    new-instance v3, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
-
-    invoke-direct {v3, p0, p2, p1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;-><init>(Landroid/content/Context;ILjava/util/List;)V
-
-    .line 223
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-
-    move-result-wide v4
-
-    const-wide/16 v6, 0xfa0
-
-    add-long/2addr v4, v6
-
-    .line 224
-    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    :goto_143
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1ff
-
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lkc/d;
-    :try_end_14f
-    .catchall {:try_start_fb .. :try_end_14f} :catchall_212
-
-    .line 226
-    :goto_14f
-    :try_start_14f
-    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
-
-    iget v7, v1, Lkc/d;->c:I
-
-    invoke-static {p3, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
-
-    move-result v6
-
-    if-nez v6, :cond_167
-
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-
-    move-result-wide v6
-
-    cmp-long v6, v6, v4
-
-    if-gez v6, :cond_167
-
-    const-wide/16 v6, 0x64
-
-    invoke-static {v6, v7}, Landroid/os/SystemClock;->sleep(J)V
-
-    goto :goto_14f
-
-    .line 227
-    :cond_167
-    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
-
-    iget v7, v1, Lkc/d;->c:I
-
-    invoke-static {p3, v6, v7}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->isTracked(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Ljava/lang/String;I)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_1c3
-
-    .line 228
-    const-wide/16 v6, 0x0
-
-    if-nez p2, :cond_183
-
-    iget-object v8, v1, Lkc/d;->a:Ljava/lang/String;
-
-    iget v9, v1, Lkc/d;->c:I
-
-    const/4 v10, 0x0
-
-    invoke-virtual {p3, v10, v8, v9}, Lcom/samsung/android/sdhms/SemAppRestrictionManager;->canRestrictWithReason(ILjava/lang/String;I)J
-
-    move-result-wide v8
-
-    const-wide/32 v10, -0x100009
-
-    and-long/2addr v8, v10
-
-    goto :goto_184
-
-    :cond_183
-    move-wide v8, v6
-
-    .line 229
-    :goto_184
-    cmp-long v6, v8, v6
-
-    if-nez v6, :cond_196
-
-    .line 230
-    iget-object v6, v3, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->converted:Ljava/util/HashMap;
-
-    iget-object v7, v1, Lkc/d;->a:Ljava/lang/String;
-
-    iget v8, v1, Lkc/d;->c:I
-
-    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v8
-
-    invoke-virtual {v6, v7, v8}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 231
-    goto :goto_143
-
-    .line 233
-    :cond_196
-    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
-
-    invoke-static {v8, v9}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
-
-    move-result-object v7
-
-    new-instance v8, Ljava/lang/StringBuilder;
-
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v9, "MARs protects "
-
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    const-string v8, " (0x"
-
-    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    const-string v7, ")"
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-static {v0, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 234
-    goto :goto_1db
-
-    .line 235
-    :cond_1c3
-    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
-
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v8, "MARs timeout for "
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2493,62 +2350,243 @@
 
     move-result-object v6
 
-    invoke-static {v0, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_1db
-    .catch Ljava/lang/RuntimeException; {:try_start_14f .. :try_end_1db} :catch_1dc
-    .catchall {:try_start_14f .. :try_end_1db} :catchall_212
+    invoke-static {v0, v6, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 239
-    :goto_1db
-    goto :goto_1f5
+    .line 213
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 214
+    goto/16 :goto_28
+
+    .line 225
+    :cond_132
+    new-instance v3, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;
+
+    invoke-direct {v3, p0, p2, p1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;-><init>(Landroid/content/Context;ILjava/util/List;)V
+
+    .line 226
+    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_13e
+
+    :goto_13d
+    goto :goto_144
+
+    :cond_13e
+    new-instance v5, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Loads;
+
+    invoke-direct {v5, p0}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Loads;-><init>(Landroid/content/Context;)V
+
+    goto :goto_13d
+
+    .line 227
+    :goto_144
+    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_148
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1e8
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lkc/d;
+    :try_end_154
+    .catchall {:try_start_fa .. :try_end_154} :catchall_200
+
+    .line 229
+    :try_start_154
+    invoke-virtual {v5, p3, v1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Loads;->track(Lcom/samsung/android/sdhms/SemAppRestrictionManager;Lkc/d;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1ac
+
+    .line 230
+    const-wide/16 v6, 0x0
+
+    if-nez p2, :cond_16c
+
+    iget-object v4, v1, Lkc/d;->a:Ljava/lang/String;
+
+    iget v8, v1, Lkc/d;->c:I
+
+    const/4 v9, 0x0
+
+    invoke-virtual {p3, v9, v4, v8}, Lcom/samsung/android/sdhms/SemAppRestrictionManager;->canRestrictWithReason(ILjava/lang/String;I)J
+
+    move-result-wide v8
+
+    const-wide/32 v10, -0x100009
+
+    and-long/2addr v8, v10
+
+    goto :goto_16d
+
+    :cond_16c
+    move-wide v8, v6
+
+    .line 231
+    :goto_16d
+    cmp-long v4, v8, v6
+
+    if-nez v4, :cond_17f
+
+    .line 232
+    iget-object v4, v3, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->converted:Ljava/util/HashMap;
+
+    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
+
+    iget v7, v1, Lkc/d;->c:I
+
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-virtual {v4, v6, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 233
+    goto :goto_148
+
+    .line 235
+    :cond_17f
+    iget-object v4, v1, Lkc/d;->a:Ljava/lang/String;
+
+    invoke-static {v8, v9}, Ljava/lang/Long;->toHexString(J)Ljava/lang/String;
+
+    move-result-object v6
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "MARs protects "
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, " (0x"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v6, ")"
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v0, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 236
+    goto :goto_1c4
 
     .line 237
-    :catch_1dc
-    move-exception v6
+    :cond_1ac
+    iget-object v4, v1, Lkc/d;->a:Ljava/lang/String;
 
-    .line 238
-    :try_start_1dd
-    iget-object v7, v1, Lkc/d;->a:Ljava/lang/String;
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    new-instance v8, Ljava/lang/StringBuilder;
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v7, "MARs timeout for "
 
-    const-string v9, "MARs check "
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v6
 
-    move-result-object v8
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v4
 
-    move-result-object v7
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v7
-
-    invoke-static {v0, v7, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 240
-    :goto_1f5
-    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-static {v0, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_1c4
+    .catch Ljava/lang/RuntimeException; {:try_start_154 .. :try_end_1c4} :catch_1c5
+    .catchall {:try_start_154 .. :try_end_1c4} :catchall_200
 
     .line 241
+    :goto_1c4
+    goto :goto_1de
+
+    .line 239
+    :catch_1c5
+    move-exception v4
+
+    .line 240
+    :try_start_1c6
+    iget-object v6, v1, Lkc/d;->a:Ljava/lang/String;
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "MARs check "
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v0, v6, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 242
+    :goto_1de
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 243
     iget-object v1, v1, Lkc/d;->a:Ljava/lang/String;
 
     invoke-static {v1}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->restoreExemption(Ljava/lang/String;)V
 
-    .line 242
-    goto/16 :goto_143
+    .line 244
+    goto/16 :goto_148
 
-    .line 243
-    :cond_1ff
+    .line 245
+    :cond_1e8
+    if-eqz v5, :cond_1ed
+
+    invoke-virtual {v5}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Loads;->close()V
+
+    .line 246
+    :cond_1ed
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result p0
 
-    if-eqz p0, :cond_20e
+    if-eqz p0, :cond_1fc
 
     iget-object p0, v3, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->converted:Ljava/util/HashMap;
 
@@ -2556,41 +2594,41 @@
 
     move-result p0
 
-    if-eqz p0, :cond_20e
+    if-eqz p0, :cond_1fc
 
     return-object p1
 
-    .line 244
-    :cond_20e
+    .line 247
+    :cond_1fc
     invoke-virtual {v3, v2}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->removeAll(Ljava/util/Collection;)Z
-    :try_end_211
-    .catchall {:try_start_1dd .. :try_end_211} :catchall_212
+    :try_end_1ff
+    .catchall {:try_start_1c6 .. :try_end_1ff} :catchall_200
 
-    .line 245
+    .line 248
     return-object v3
 
-    .line 246
-    :catchall_212
+    .line 249
+    :catchall_200
     move-exception p0
 
-    .line 247
+    .line 250
     const-string p2, "prepare"
 
     invoke-static {v0, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 248
+    .line 251
     return-object p1
 
-    .line 180
-    :cond_219
-    :goto_219
+    .line 183
+    :cond_207
+    :goto_207
     return-object p1
 .end method
 
 .method public static protection(Landroid/content/Context;Ljava/lang/String;I)Ljava/lang/String;
     .registers 14
 
-    .line 424
+    .line 495
     const v1, 0x186a0
 
     rem-int v0, p2, v1
@@ -2603,7 +2641,7 @@
 
     return-object p0
 
-    .line 426
+    .line 497
     :cond_c
     new-instance v0, Lcom/samsung/android/sdhms/SemAppRestrictionManager;
 
@@ -2629,7 +2667,7 @@
 
     return-object p0
 
-    .line 428
+    .line 499
     :cond_23
     const/4 v3, 0x0
 
@@ -2642,7 +2680,7 @@
 
     check-cast v0, Landroid/app/admin/DevicePolicyManager;
 
-    .line 429
+    .line 500
     if-nez v0, :cond_30
 
     move-object v0, v3
@@ -2654,7 +2692,7 @@
 
     move-result-object v0
 
-    .line 430
+    .line 501
     :goto_34
     if-eqz v0, :cond_53
 
@@ -2691,15 +2729,15 @@
 
     return-object p0
 
-    .line 432
+    .line 503
     :cond_53
     goto :goto_55
 
-    .line 431
+    .line 502
     :catchall_54
     move-exception v0
 
-    .line 433
+    .line 504
     :goto_55
     sget-object v0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->ROLES:[Ljava/lang/String;
 
@@ -2729,7 +2767,7 @@
 
     goto :goto_59
 
-    .line 435
+    .line 506
     :cond_6b
     :try_start_6b
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -2742,7 +2780,7 @@
 
     move-result-object v0
 
-    .line 436
+    .line 507
     if-nez v0, :cond_79
 
     move-object v0, v3
@@ -2754,7 +2792,7 @@
 
     move-result-object v0
 
-    .line 437
+    .line 508
     :goto_7d
     if-eqz v0, :cond_8c
 
@@ -2774,22 +2812,22 @@
 
     return-object p0
 
-    .line 439
+    .line 510
     :cond_8c
     goto :goto_8e
 
-    .line 438
+    .line 509
     :catchall_8d
     move-exception v0
 
-    .line 441
+    .line 512
     :goto_8e
     :try_start_8e
     invoke-static {p0}, Landroid/app/WallpaperManager;->getInstance(Landroid/content/Context;)Landroid/app/WallpaperManager;
 
     move-result-object v0
 
-    .line 442
+    .line 513
     const/4 v4, 0x2
 
     const/4 v5, 0x1
@@ -2805,12 +2843,12 @@
 
     aget v7, v5, v6
 
-    .line 443
+    .line 514
     invoke-virtual {v0, v7}, Landroid/app/WallpaperManager;->getWallpaperInfo(I)Landroid/app/WallpaperInfo;
 
     move-result-object v7
 
-    .line 444
+    .line 515
     if-eqz v7, :cond_b0
 
     invoke-virtual {v7}, Landroid/app/WallpaperInfo;->getPackageName()Ljava/lang/String;
@@ -2829,21 +2867,21 @@
 
     return-object p0
 
-    .line 442
+    .line 513
     :cond_b0
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_99
 
-    .line 447
+    .line 518
     :cond_b3
     goto :goto_b5
 
-    .line 446
+    .line 517
     :catchall_b4
     move-exception v0
 
-    .line 449
+    .line 520
     :goto_b5
     :try_start_b5
     const-class v0, Landroid/content/pm/PackageManager;
@@ -2862,7 +2900,7 @@
 
     move-result-object v0
 
-    .line 450
+    .line 521
     sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -2895,15 +2933,15 @@
 
     return-object p0
 
-    .line 452
+    .line 523
     :cond_e1
     goto :goto_e3
 
-    .line 451
+    .line 522
     :catchall_e2
     move-exception v0
 
-    .line 454
+    .line 525
     :goto_e3
     :try_start_e3
     invoke-static {p0}, Landroid/accounts/AccountManager;->get(Landroid/content/Context;)Landroid/accounts/AccountManager;
@@ -2921,7 +2959,7 @@
 
     aget-object v1, p2, v2
 
-    .line 455
+    .line 526
     iget-object v4, v1, Landroid/accounts/AuthenticatorDescription;->packageName:Ljava/lang/String;
 
     invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2936,7 +2974,7 @@
 
     goto :goto_160
 
-    .line 456
+    .line 527
     :cond_fd
     const-string v4, "content://com.android.contacts/raw_contacts"
 
@@ -2960,7 +2998,7 @@
 
     move-result-object v6
 
-    .line 457
+    .line 528
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v5
@@ -2987,7 +3025,7 @@
     :try_end_12a
     .catchall {:try_start_e3 .. :try_end_12a} :catchall_164
 
-    .line 458
+    .line 529
     if-eqz v4, :cond_15b
 
     :try_start_12c
@@ -3019,7 +3057,7 @@
     :try_end_147
     .catchall {:try_start_12c .. :try_end_147} :catchall_14d
 
-    .line 459
+    .line 530
     if-eqz v4, :cond_14c
 
     :try_start_149
@@ -3027,11 +3065,11 @@
     :try_end_14c
     .catchall {:try_start_149 .. :try_end_14c} :catchall_164
 
-    .line 458
+    .line 529
     :cond_14c
     return-object p0
 
-    .line 457
+    .line 528
     :catchall_14d
     move-exception v0
 
@@ -3058,7 +3096,7 @@
     :goto_15a
     throw p0
 
-    .line 459
+    .line 530
     :cond_15b
     if-eqz v4, :cond_160
 
@@ -3066,22 +3104,22 @@
     :try_end_160
     .catchall {:try_start_157 .. :try_end_160} :catchall_164
 
-    .line 454
+    .line 525
     :cond_160
     :goto_160
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_ec
 
-    .line 462
+    .line 533
     :cond_163
     goto :goto_165
 
-    .line 461
+    .line 532
     :catchall_164
     move-exception v0
 
-    .line 463
+    .line 534
     :goto_165
     return-object v3
 .end method
@@ -3089,7 +3127,7 @@
 .method private static remember(Landroid/content/Context;Ljava/lang/String;I)V
     .registers 5
 
-    .line 317
+    .line 378
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -3121,14 +3159,14 @@
     :try_end_1e
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_1e} :catch_1f
 
-    .line 320
+    .line 381
     goto :goto_38
 
-    .line 318
+    .line 379
     :catch_1f
     move-exception p0
 
-    .line 319
+    .line 380
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3151,7 +3189,7 @@
 
     invoke-static {p2, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 321
+    .line 382
     :goto_38
     return-void
 .end method
@@ -3159,7 +3197,7 @@
 .method private static restoreExemption(Ljava/lang/String;)V
     .registers 6
 
-    .line 305
+    .line 366
     const/4 v0, 0x0
 
     move v1, v0
@@ -3169,12 +3207,12 @@
 
     if-ge v1, v2, :cond_30
 
-    .line 306
+    .line 367
     invoke-static {}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->deviceIdle()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 307
+    .line 368
     const-string v3, "getUserPowerWhitelist"
 
     new-array v4, v0, [Ljava/lang/Object;
@@ -3185,12 +3223,12 @@
 
     check-cast v3, [Ljava/lang/String;
 
-    .line 308
+    .line 369
     if-nez v3, :cond_16
 
     goto :goto_2d
 
-    .line 309
+    .line 370
     :cond_16
     invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
@@ -3204,7 +3242,7 @@
 
     return-void
 
-    .line 310
+    .line 371
     :cond_21
     const/4 v3, 0x2
 
@@ -3218,14 +3256,14 @@
 
     invoke-static {v2, v3, v4}, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 305
+    .line 366
     :cond_2d
     :goto_2d
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 312
+    .line 373
     :cond_30
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3249,7 +3287,7 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 313
+    .line 374
     return-void
 .end method
 
@@ -3267,7 +3305,7 @@
         }
     .end annotation
 
-    .line 469
+    .line 540
     :try_start_0
     const-string v0, "role"
 
@@ -3275,7 +3313,7 @@
 
     move-result-object p0
 
-    .line 470
+    .line 541
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -3292,7 +3330,7 @@
 
     move-result-object v0
 
-    .line 471
+    .line 542
     new-instance v1, Ljava/util/ArrayList;
 
     filled-new-array {p1}, [Ljava/lang/Object;
@@ -3311,11 +3349,11 @@
 
     return-object v1
 
-    .line 472
+    .line 543
     :catchall_26
     move-exception p0
 
-    .line 473
+    .line 544
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
@@ -3330,7 +3368,7 @@
 
     monitor-enter v0
 
-    .line 121
+    .line 124
     :try_start_3
     sget-object v1, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->sWorker:Ljava/util/concurrent/ExecutorService;
 
@@ -3342,7 +3380,7 @@
 
     sput-object v1, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->sWorker:Ljava/util/concurrent/ExecutorService;
 
-    .line 122
+    .line 125
     :cond_d
     sget-object v1, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter;->sWorker:Ljava/util/concurrent/ExecutorService;
     :try_end_f
@@ -3352,7 +3390,7 @@
 
     return-object v1
 
-    .line 120
+    .line 123
     :catchall_11
     move-exception v1
 

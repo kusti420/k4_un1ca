@@ -68,5 +68,18 @@ for legacy in ({},{key:'true'},{key:'false'}):
     assert boot('',saved)=='false'
     assert boot('1',saved)=='true'
     assert boot('',saved)=='false', '6.x software requirement leaked into 5.4'
+
+# The 6.x test override: off unless set, survives a reboot, and never reaches 5.4.
+for legacy in ({},{key:'true'},{key:'false'}):
+    saved=legacy.copy()
+    assert boot('1',saved)=='true', 'offload on 6.x without the override'
+    saved['persist.sys.a2dp_6x_disabled']='false'
+    assert boot('1',saved)=='false', '6.x override ignored'
+    assert boot('1',saved)=='false', '6.x override lost at reboot'
+    assert boot('',saved,'true')=='false'
+    assert boot('',saved)=='true', '6.x override reached 5.4'
+    assert boot('1',saved)=='false', '5.4 choice reached 6.x'
+    saved['persist.sys.a2dp_6x_disabled']=''
+    assert boot('1',saved)=='true', '6.x override not cleared'
 print('5.4 choices, 6.x override and legacy migration passed')
 PY

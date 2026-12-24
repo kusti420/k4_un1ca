@@ -13,8 +13,8 @@
 #  - class loader context: what PackageManager/ART Service derive on the device from the manifest and the ROM's shared
 #    library definitions (the runtime rejects an odex whose stored context differs);
 #  - compiler filter: the one ART Service wants on the first boot, so that it finds nothing to do:
-#      speed-profile where the ROM ships <file>.prof (dex2oat falls back to verify when that profile is empty),
-#      dalvik.vm.systemuicompilerfilter for SystemUI, pm.dexopt.shared for an APK that declares a shared library,
+#      dalvik.vm.systemuicompilerfilter for SystemUI (with or without a profile), else speed-profile where the ROM
+#      ships <file>.prof (dex2oat falls back to verify when that profile is empty), pm.dexopt.shared for an APK that declares a shared library,
 #      speed where the source firmware uses speed, verify for everything else;
 #    target/<codename>/app-preopt.conf overrides it per file and can cap the total size.
 # Every odex is then checked with the ART module's dexoptanalyzer (the runtime's OatFileAssistant) for that context
@@ -129,6 +129,25 @@ APP_DROP_METADATA()
         A="$2" B="/$(_HANDLE_SPECIAL_CHARS "$2")" awk '$1 != ENVIRON["A"] && $1 != ENVIRON["B"]' "$FILE" > "$FILE.tmp" \
             && mv -f "$FILE.tmp" "$FILE"
     done
+}
+
+# APP_FILTER <APK/jar in the work dir> <package> <shared library: 1|0> <source firmware's filter>
+# The filter ART Service asks for on the first boot. SystemUI comes before the profile test: ART Service replaces the
+# filter of SystemUI with dalvik.vm.systemuicompilerfilter whether or not a profile ships, so a speed-profile odex
+# there is thrown away and SystemUI is compiled again on the phone.
+APP_FILTER()
+{
+    if [[ "$2" == "com.android.systemui" && "$SYSTEMUI_FILTER" ]]; then
+        echo "$SYSTEMUI_FILTER"
+    elif [ -s "$1.prof" ]; then
+        echo "speed-profile"
+    elif [[ "$3" == "1" ]]; then
+        echo "$SHARED_FILTER"
+    elif [[ "$4" == "speed" ]]; then
+        echo "speed"
+    else
+        echo "verify"
+    fi
 }
 
 # APP_INSTALL_DIR <dex location>
@@ -265,17 +284,7 @@ PREOPT_APPS()
         fi
         APP_LOCATION_INFO "$LOCATION" || APP_FAIL "Unexpected dex location $LOCATION"
         [ -f "$HOST_PATH" ] || APP_FAIL "$LOCATION is not in the work dir"
-        if [ -s "$HOST_PATH.prof" ]; then
-            FILTER="speed-profile"
-        elif [[ "$PACKAGE" == "com.android.systemui" && "$SYSTEMUI_FILTER" ]]; then
-            FILTER="$SYSTEMUI_FILTER"
-        elif [[ "$SHARED" == "1" ]]; then
-            FILTER="$SHARED_FILTER"
-        elif [[ "$SOURCE_FILTER" == "speed" ]]; then
-            FILTER="speed"
-        else
-            FILTER="verify"
-        fi
+        FILTER="$(APP_FILTER "$HOST_PATH" "$PACKAGE" "$SHARED" "$SOURCE_FILTER")"
         VALUE="$(APP_CONF_VALUE "$(basename "$LOCATION")")"
         case "$VALUE" in
             "" | "default")

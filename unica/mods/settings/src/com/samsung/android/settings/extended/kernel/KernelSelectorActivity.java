@@ -6,6 +6,8 @@ import android.app.ProgressDialog;
 import android.app.KeyguardManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 
@@ -30,6 +32,7 @@ import com.samsung.android.settings.extended.utils.Utils;
  */
 public class KernelSelectorActivity extends Activity {
     private static final String TAG = "KernelSelector";
+    private static final long SPINNER_DELAY_MS = 300;
 
     private KernelModel mModel;
     private AlertDialog mDialog;
@@ -84,7 +87,32 @@ public class KernelSelectorActivity extends Activity {
     }
 
     private void confirm(KernelModel.Entry e) {
-        String blocked = mModel.tetheringBlock(e);
+        if (!mModel.tetheringMatters(e)) {
+            confirmInstall(e);
+            return;
+        }
+        // the check of an unlisted module may take seconds: off the main thread, with a spinner Back can close
+        ProgressDialog wait = new ProgressDialog(builder().getContext());
+        wait.setMessage(str("sec_ext_kernel_preparing"));
+        wait.setCancelable(true);
+        wait.setOnCancelListener(d -> finish());
+        mDialog = wait;
+        Handler main = new Handler(Looper.getMainLooper());
+        Runnable spinner = () -> {
+            if (!isFinishing() && !isDestroyed()) wait.show();
+        };
+        main.postDelayed(spinner, SPINNER_DELAY_MS);
+        new Thread(() -> {
+            String blocked = mModel.tetheringBlock(e);
+            runOnUiThread(() -> {
+                main.removeCallbacks(spinner);
+                wait.dismiss();
+                if (!isFinishing() && !isDestroyed()) confirmChecked(e, blocked);
+            });
+        }, "kernel-check").start();
+    }
+
+    private void confirmChecked(KernelModel.Entry e, String blocked) {
         if (blocked != null && mModel.moduleFails()) {
             // proven by the module's own objects: the phone would not start, so there is nothing to accept
             KernelModel.Entry run = mModel.running();

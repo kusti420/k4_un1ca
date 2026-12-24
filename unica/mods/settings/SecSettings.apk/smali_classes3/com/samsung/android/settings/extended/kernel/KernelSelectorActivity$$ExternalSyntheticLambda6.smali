@@ -30,7 +30,7 @@
     .line 0
     iget-object p0, p0, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity$$ExternalSyntheticLambda6;->f$0:Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity;
 
-    invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity;->lambda$showList$1$com-samsung-android-settings-extended-kernel-KernelSelectorActivity(Landroid/content/DialogInterface;)V
+    invoke-virtual {p0, p1}, Lcom/samsung/android/settings/extended/kernel/KernelSelectorActivity;->lambda$error$0$com-samsung-android-settings-extended-kernel-KernelSelectorActivity(Landroid/content/DialogInterface;)V
 
     return-void
 .end method

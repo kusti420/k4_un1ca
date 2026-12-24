@@ -3,7 +3,11 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$TMP/state/ksu/bin"
+mkdir -p "$TMP/state/ksu/bin" "$TMP/bin"
+printf '#!/bin/sh\n' > "$TMP/bin/getprop"   # 5.4: none of the 6.x marker properties
+printf '#!/bin/sh\necho 5.4.302-bone-machine-qgki\n' > "$TMP/bin/uname"
+chmod +x "$TMP/bin/getprop" "$TMP/bin/uname"
+export PATH="$TMP/bin:$PATH"
 cat > "$TMP/state/ksu/bin/ksud" <<EOF
 #!/bin/sh
 echo "\$*" >> "$TMP/calls"
@@ -44,4 +48,12 @@ boot
 if grep -E "$toggles" "$TMP/calls"; then echo "a later boot turned a toggle back on"; exit 1; fi
 rm -r "$TMP/state/.susfs_defaults_"* "$TMP/hide"
 step="clean install"; boot; has "${live[@]}" "${saved[@]}" "${feature[@]}"
-echo "susfs_defaults: defaults seeded once, retried while the save fails, the saved choice is kept"
+# The one-time cleanup removes the saved uname spoof of a test build; it never names a kernel itself, whatever runs.
+grep -qx "susfs config uname remove" "$TMP/calls" || { echo "$step: saved uname spoof not removed"; exit 1; }
+for release in 5.4.302-bone-machine-qgki 5.4.302-another-build 5.4.233 6.12.123-4k; do
+    printf '#!/bin/sh\necho %s\n' "$release" > "$TMP/bin/uname"
+    rm "$TMP/state/.susfs_defaults_v2"; boot
+    if grep "set_uname" "$TMP/calls"; then echo "kernel $release: its name was overwritten"; exit 1; fi
+    [ -e "$TMP/state/.susfs_defaults_v2" ] || { echo "kernel $release: cleanup not recorded"; exit 1; }
+done
+echo "susfs_defaults: the kernel's name is left alone, defaults seeded once, retried while the save fails, the saved choice is kept"

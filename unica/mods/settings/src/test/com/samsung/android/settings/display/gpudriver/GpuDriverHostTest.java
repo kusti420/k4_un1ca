@@ -91,6 +91,13 @@ public final class GpuDriverHostTest {
         eq("GLES", p.files.get("drv/vendor/lib64/egl/libGLESv2_adreno.so"), "lib64/egl/libGLESv2_adreno.so");
         eq("prefers vendor/firmware", p.files.get("other/system/vendor/firmware/a660_sqe.fw"), "firmware/a660_sqe.fw");
 
+        section = "plan: private helpers of a pack of two releases";
+        p = GpuDriverPackage.plan(Arrays.asList("system/vendor/lib64/egl/libGLESv2_adreno.so",
+                "system/vendor/lib64/notgsl.so", "system/vendor/lib64/notllvm-qgl.so",
+                "system/vendor/lib64/notllvm-glnext.so", "system/vendor/lib64/notadreno_utils.so"));
+        eq("accepted", p.error, null);
+        eq("placed", p.files.get("system/vendor/lib64/notgsl.so"), "lib64/notgsl.so");
+
         section = "plan: two copies, the shorter prefix wins";
         p = GpuDriverPackage.plan(Arrays.asList("backup/system/vendor/lib64/egl/libGLESv2_adreno.so",
                 "system/vendor/lib64/egl/libGLESv2_adreno.so"));

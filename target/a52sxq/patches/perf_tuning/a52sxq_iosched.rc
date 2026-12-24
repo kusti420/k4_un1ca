@@ -1,0 +1,4 @@
+# target/a52sxq/patches/perf_tuning: the 6.12 kernel has no "ssg" I/O scheduler. ro.boot.a52sxq.k612vb=1 comes from the
+# 6.12 package's vendor command line; without it init.rc writes Samsung's "ssg" as stock does.
+on early-init && property:ro.boot.a52sxq.k612vb=1
+    setprop ro.a52s.iosched mq-deadline

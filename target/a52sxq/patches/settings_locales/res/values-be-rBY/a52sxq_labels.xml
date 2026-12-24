@@ -262,6 +262,8 @@
         <item>V@0530.0 (заводскі, 2021)</item>
         <item>V@0530.55.1 (заводскі, 2025)</item>
         <item>V@0849.0 (вер 2025, прадвызначаны)</item>
-        <item>V@0863.1 (сне 2025)</item>
+        <item>V@0863.1 (сне 2025) · Эксперыментальнае</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Ярлыкі экрана блакіроўкі бліжэй да вуглоў</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Перамяшчае дзве кнопкі ўнізе экрана блакіроўкі, напрыклад Тэлефон і Камера, бліжэй да вуглоў. Выключыце, каб вярнуць размяшчэнне Samsung</string>
 </resources>

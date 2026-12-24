@@ -72,7 +72,7 @@ final class VolumeDialog extends Dialog {
             @Override
             public void onViewAttachedToWindow(View v) {
                 OneUiVolume.safe(() -> {
-                    if (scope != null) scope.dispose();
+                    endScope();
                     scope = new DialogScope();
                     new VolumeDialogViewBinder(scope, VolumeDialog.this, root, visibilityInteractor).bind();
                 });
@@ -80,12 +80,21 @@ final class VolumeDialog extends Dialog {
 
             @Override
             public void onViewDetachedFromWindow(View v) {
-                OneUiVolume.safe(() -> {
-                    if (scope != null) scope.dispose();
-                    scope = null;
-                });
+                endScope();
             }
         });
+    }
+
+    /** The window's detach ends the scope, also the detach OneUiVolume.fail() causes: safe() runs nothing any more then. */
+    private void endScope() {
+        DialogScope ended = scope;
+        scope = null;
+        if (ended == null) return;
+        try {
+            ended.dispose();
+        } catch (RuntimeException | LinkageError e) {
+            OneUiVolume.logError("dialog scope", e);
+        }
     }
 
     /**

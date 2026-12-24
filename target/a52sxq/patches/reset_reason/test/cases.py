@@ -3,14 +3,15 @@
 
 resetspec/ is the decision table's own data and judge: every case must give the judge's verdict and reason.
 K4_RING = a real 40 KiB log ring (not committed: it is a phone's)."""
-import hashlib, importlib.util, os, re, shlex, struct, subprocess, sys, tempfile
+import hashlib, importlib.machinery, importlib.util, os, re, shlex, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRIPT = os.environ.get('RR_SCRIPT', str(HERE.parent/'k4_reset_reason'))
 SH = shlex.split(os.environ.get('RR_SH', 'sh'))
 RING = Path(os.environ.get('K4_RING', '/mnt/B1/night-build2/evidence/reader/real/k4-debug.bin'))
-spec = importlib.util.spec_from_file_location('judge', HERE/'resetspec/judge.py')
+# no .py in its name: it is the reference, not a test, and romtest takes every .py below test/ for one
+spec = importlib.util.spec_from_loader('judge', importlib.machinery.SourceFileLoader('judge', str(HERE/'resetspec/judge')))
 judge = importlib.util.module_from_spec(spec); spec.loader.exec_module(judge)
 failed = 0
 ID = '%08x-0000-4000-8000-000000000000'
@@ -134,7 +135,7 @@ def spec_cases():
         if 'kept' not in out:
             check('spec unexpected ' + row[0], out.get('sys.k4.reset_unexpected'),
                   {'reset_proven': '1', 'orderly_restart_proven': '0'}.get(expected[0], 'unknown'))
-    print(f'spec: {good} of {len(want)} verdicts as judge.py')
+    print(f'spec: {good} of {len(want)} verdicts as the judge')
 
 
 def boots():
@@ -222,6 +223,21 @@ def boots():
         check('a manual run sets nothing', [l for l in p.text.splitlines() if l.startswith(('sys.', 'persist.'))], [])
 
 
+def sources():
+    """where the raw registers come from: Samsung's 5.4 kernel has them in /proc, 6.12 in the partition's AP_HEALTH"""
+    with tempfile.TemporaryDirectory() as temp:
+        p = Phone(temp)
+        p.image(5, rr=4)
+        check('raw: AP_HEALTH', p.run().get('sys.k4.reset_raw', '').split(' ')[:2], ['src=ap_health', 'rr=4'])
+        (p.root/'proc/reset_reason').write_text('RPON\n'); p.props.clear()
+        check('raw: 5.4 proc comes first', p.run().get('sys.k4.reset_raw'), 'src=proc rr=na pon=na fault=na')
+        (p.root/'proc/reset_reason').write_text('\n'); p.props.clear()
+        check('raw: empty proc file is no source', p.run().get('sys.k4.reset_raw', '').split(' ')[0], 'src=ap_health')
+        (p.root/'proc/reset_reason').unlink(); p.props.clear()
+        b = bytearray(p.partition.read_bytes()); b[8192:8200] = b'XXXXXXXX'; p.partition.write_bytes(b)
+        check('raw: wrong AP_HEALTH magic is not read', p.run().get('sys.k4.reset_raw'), 'src=none rr=na pon=na fault=na')
+
+
 def rounds():
     with tempfile.TemporaryDirectory() as temp:
         p = Phone(temp)
@@ -299,6 +315,7 @@ def rules():
 if __name__ == '__main__':
     spec_cases()
     boots()
+    sources()
     rounds()
     entries()
     rules()

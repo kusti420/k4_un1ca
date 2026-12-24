@@ -4,6 +4,7 @@
 # them (/system/etc/skipping_apk_exceptions.xml + allowed-system-preload-apps.xml); this script covers what is
 # left over from an earlier ROM or the stock firmware: a /data copy (Galaxy Store update, or a /prism app that
 # got demoted to a plain app once its base stopped being scanned) and the per-user install state. Idempotent.
+# PackageManager is asked once what the user has; only a match costs more calls. On a clean phone that one call is all.
 # Only the packages named below and the strict vendor name patterns are ever touched.
 TAG=appcloud_guard
 REMOVED=0
@@ -61,9 +62,8 @@ remove_for_user()
 
 handle_pusher()
 {
-    p="$(pm path --user 0 "$1" 2> /dev/null | head -n 1)"
-    [ -n "$p" ] || return 0
-    p="${p#package:}"
+    # $1 = package, $2 = its installed code path
+    p="$2"
     case "$p" in /data/*)
         # a system app updated by the Galaxy Store: drop the update first, the base (if any) is handled below
         # Samsung can return 1 for success and 0 for failure. Verify the active base before user removal.
@@ -79,34 +79,38 @@ handle_pusher()
     remove_for_user "$1" "$p"
 }
 
-for PKG in $PUSHERS; do
-    handle_pusher "$PKG"
-done
+# "package:<code path>=<package>" for everything installed for user 0, also disabled packages
+if ! INSTALLED="$(pm list packages -f --user 0 2> /dev/null)" || [ -z "$INSTALLED" ]; then
+    log -p e -t "$TAG" "no package list, nothing checked"
+    exit 0
+fi
 
-for PKG in $STUBS; do
-    p="$(pm path --user 0 "$PKG" 2> /dev/null | head -n 1)"
-    [ -n "$p" ] || continue
-    p="${p#package:}"
-    case "$p" in
-        /prism/*) remove_for_user "$PKG" "$p" ;;
-        *) log -p i -t "$TAG" "left $PKG alone, it is not the /prism stub any more ($p)" ;;
-    esac
-done
-
-# Fallback for pusher variants not named above: system packages (so: from /prism, the ROM ships none) in the
-# ironSource/Aura and Digital Turbine vendor namespaces. Nothing outside these prefixes is ever matched.
-for line in $(pm list packages -s -f -u --user 0 2> /dev/null); do
+NL="
+"
+set -f
+IFS="$NL"
+for line in $INSTALLED; do
+    unset IFS  # the list is split by now
     PKG="${line##*=}"
+    p="${line#package:}"
+    p="${p%=*}"
+    case "$PUSHERS" in *"$NL$PKG$NL"*) handle_pusher "$PKG" "$p"; continue ;; esac
+    case "$STUBS" in *"$NL$PKG$NL"*)
+        case "$p" in
+            /prism/*) remove_for_user "$PKG" "$p" ;;
+            *) log -p i -t "$TAG" "left $PKG alone, it is not the /prism stub any more ($p)" ;;
+        esac
+        continue ;;
+    esac
+    # Fallback for pusher variants not named above: system packages (so: from /prism, the ROM ships none) in the
+    # ironSource/Aura and Digital Turbine vendor namespaces. Nothing outside these prefixes is ever matched.
     case "$PKG" in
         com.aura.oobe.*|com.aura.jet.*|com.ironsource.appcloud.*|com.ironsrc.aura.*|com.dti.*|com.digitalturbine.*) ;;
         *) continue ;;
     esac
-    listed=0
-    for KNOWN in $PUSHERS; do
-        [ "$KNOWN" = "$PKG" ] && { listed=1; break; }
-    done
-    [ "$listed" = 1 ] && continue
-    handle_pusher "$PKG"
+    # a path in /data does not tell an updated system app from one the user installed: ask for system packages
+    pm list packages -s --user 0 "$PKG" 2> /dev/null | grep -qxF "package:$PKG" || continue
+    handle_pusher "$PKG" "$p"
 done
 
 log -p i -t "$TAG" "done: $REMOVED package(s) removed for the user"

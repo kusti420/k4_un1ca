@@ -33,6 +33,8 @@
 
 .field private static sCaptureTime:Ljava/lang/reflect/Method;
 
+.field private static sCloseBuffer:Ljava/lang/reflect/Method;
+
 .field private static sFromSnapshot:Ljava/lang/reflect/Method;
 
 .field private static sGetSnapshot:Ljava/lang/reflect/Method;
@@ -78,12 +80,12 @@
 .method static cached(I)Landroid/graphics/Bitmap;
     .registers 3
 
-    .line 96
+    .line 97
     sget-object v0, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     monitor-enter v0
 
-    .line 97
+    .line 98
     :try_start_3
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -97,7 +99,7 @@
 
     check-cast p0, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;
 
-    .line 98
+    .line 99
     if-eqz p0, :cond_14
 
     iget-object p0, p0, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
@@ -112,7 +114,7 @@
 
     return-object p0
 
-    .line 99
+    .line 100
     :catchall_17
     move-exception p0
 
@@ -126,10 +128,10 @@
 .method static load(ILjava/lang/String;Lcom/android/systemui/recents/slim/SlimThumbs$Entry;)Landroid/graphics/Bitmap;
     .registers 6
 
-    .line 137
+    .line 138
     monitor-enter p2
 
-    .line 138
+    .line 139
     :try_start_1
     sget-object v0, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -137,7 +139,7 @@
     :try_end_4
     .catchall {:try_start_1 .. :try_end_4} :catchall_1e
 
-    .line 139
+    .line 140
     :try_start_4
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -164,14 +166,14 @@
 
     return-object p0
 
-    .line 140
+    .line 141
     :cond_14
     :try_start_14
     monitor-exit v0
     :try_end_15
     .catchall {:try_start_14 .. :try_end_15} :catchall_1b
 
-    .line 141
+    .line 142
     :try_start_15
     invoke-static {p0, p1, p2}, Lcom/android/systemui/recents/slim/SlimThumbs;->loadCurrent(ILjava/lang/String;Lcom/android/systemui/recents/slim/SlimThumbs$Entry;)Landroid/graphics/Bitmap;
 
@@ -183,7 +185,7 @@
 
     return-object p0
 
-    .line 140
+    .line 141
     :catchall_1b
     move-exception p0
 
@@ -195,7 +197,7 @@
     :try_start_1d
     throw p0
 
-    .line 142
+    .line 143
     :catchall_1e
     move-exception p0
 
@@ -209,20 +211,20 @@
 .method private static loadCurrent(ILjava/lang/String;Lcom/android/systemui/recents/slim/SlimThumbs$Entry;)Landroid/graphics/Bitmap;
     .registers 16
 
-    .line 155
+    .line 156
     invoke-static {}, Lcom/android/systemui/recents/slim/SlimThumbs;->lookUp()V
 
-    .line 156
+    .line 157
     const-string v0, ""
 
-    .line 157
+    .line 158
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sGetSnapshot:Ljava/lang/reflect/Method;
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_10e
+    if-eqz v1, :cond_1bd
 
-    .line 158
+    .line 159
     const/4 v1, 0x3
 
     const/4 v3, 0x2
@@ -236,12 +238,15 @@
     move v5, v4
 
     :goto_12
-    if-ge v5, v3, :cond_10e
+    if-ge v5, v3, :cond_1bd
 
     aget v6, v1, v5
 
-    .line 160
-    :try_start_16
+    .line 161
+    nop
+
+    .line 163
+    :try_start_17
     sget-object v7, Lcom/android/systemui/recents/slim/SlimThumbs;->sGetSnapshot:Ljava/lang/reflect/Method;
 
     sget-object v8, Lcom/android/systemui/recents/slim/SlimThumbs;->sManager:Ljava/lang/Object;
@@ -262,24 +267,24 @@
 
     move-result-object v7
 
-    .line 161
-    if-nez v7, :cond_54
+    .line 164
+    if-nez v7, :cond_55
 
-    .line 162
+    .line 165
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_35
+    if-eqz v7, :cond_36
 
     const-string v7, ""
 
-    goto :goto_37
+    goto :goto_38
 
-    :cond_35
+    :cond_36
     const-string v7, "; "
 
-    :goto_37
+    :goto_38
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -305,12 +310,19 @@
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
+    :try_end_53
+    .catchall {:try_start_17 .. :try_end_53} :catchall_138
 
-    .line 163
-    goto/16 :goto_10a
+    .line 184
+    :goto_53
+    goto/16 :goto_18e
 
-    .line 165
-    :cond_54
+    .line 168
+    :cond_55
+    nop
+
+    .line 169
+    :try_start_56
     sget-object v8, Lcom/android/systemui/recents/slim/SlimThumbs;->sSnapshotId:Ljava/lang/reflect/Method;
 
     new-array v9, v4, [Ljava/lang/Object;
@@ -343,15 +355,15 @@
 
     move-result-wide v8
 
-    .line 166
+    .line 170
     sget-object v10, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     monitor-enter v10
-    :try_end_77
-    .catchall {:try_start_16 .. :try_end_77} :catchall_df
+    :try_end_79
+    .catchall {:try_start_56 .. :try_end_79} :catchall_136
 
-    .line 167
-    :try_start_77
+    .line 171
+    :try_start_79
     sget-object v11, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -362,38 +374,151 @@
 
     move-result-object v11
 
-    if-eq v11, p2, :cond_85
+    if-eq v11, p2, :cond_b0
 
     monitor-exit v10
+    :try_end_86
+    .catchall {:try_start_79 .. :try_end_86} :catchall_133
 
+    .line 184
+    if-eqz v7, :cond_af
+
+    .line 186
+    :try_start_88
+    sget-object p1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCloseBuffer:Ljava/lang/reflect/Method;
+
+    new-array p2, v4, [Ljava/lang/Object;
+
+    invoke-virtual {p1, v7, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_8f
+    .catchall {:try_start_88 .. :try_end_8f} :catchall_90
+
+    .line 189
+    goto :goto_af
+
+    .line 187
+    :catchall_90
+    move-exception p1
+
+    .line 188
+    const-string p2, "SlimRecents"
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "snapshot of task "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, " not closed"
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p2, p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 171
+    :cond_af
+    :goto_af
     return-object v2
 
-    .line 168
-    :cond_85
+    .line 172
+    :cond_b0
+    :try_start_b0
     iget-object v11, p2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
 
-    if-eqz v11, :cond_93
+    if-eqz v11, :cond_e7
 
     iget-wide v11, p2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->key:J
 
     cmp-long v11, v11, v8
 
-    if-nez v11, :cond_93
+    if-nez v11, :cond_e7
 
     iget-object v6, p2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
 
     monitor-exit v10
+    :try_end_bd
+    .catchall {:try_start_b0 .. :try_end_bd} :catchall_133
 
+    .line 184
+    if-eqz v7, :cond_e6
+
+    .line 186
+    :try_start_bf
+    sget-object p1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCloseBuffer:Ljava/lang/reflect/Method;
+
+    new-array p2, v4, [Ljava/lang/Object;
+
+    invoke-virtual {p1, v7, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_c6
+    .catchall {:try_start_bf .. :try_end_c6} :catchall_c7
+
+    .line 189
+    goto :goto_e6
+
+    .line 187
+    :catchall_c7
+    move-exception p1
+
+    .line 188
+    const-string p2, "SlimRecents"
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "snapshot of task "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, " not closed"
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p2, p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 172
+    :cond_e6
+    :goto_e6
     return-object v6
 
-    .line 169
-    :cond_93
+    .line 173
+    :cond_e7
+    :try_start_e7
     monitor-exit v10
-    :try_end_94
-    .catchall {:try_start_77 .. :try_end_94} :catchall_dc
+    :try_end_e8
+    .catchall {:try_start_e7 .. :try_end_e8} :catchall_133
 
-    .line 170
-    :try_start_94
+    .line 174
+    nop
+
+    .line 175
+    :try_start_e9
     sget-object v10, Lcom/android/systemui/recents/slim/SlimThumbs;->sFromSnapshot:Ljava/lang/reflect/Method;
 
     filled-new-array {v7}, [Ljava/lang/Object;
@@ -408,24 +533,24 @@
 
     move-result-object v7
 
-    .line 171
-    if-nez v7, :cond_d1
+    .line 176
+    if-nez v7, :cond_127
 
-    .line 172
+    .line 177
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_ad
+    if-eqz v7, :cond_102
 
     const-string v7, ""
 
-    goto :goto_af
+    goto :goto_104
 
-    :cond_ad
+    :cond_102
     const-string v7, "; "
 
-    :goto_af
+    :goto_104
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -458,11 +583,10 @@
 
     move-result-object v0
 
-    .line 173
-    goto :goto_10a
+    goto/16 :goto_53
 
-    .line 175
-    :cond_d1
+    .line 180
+    :cond_127
     iget v6, p2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->width:I
 
     invoke-static {v7, v6}, Lcom/android/systemui/recents/slim/SlimThumbs;->scaled(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
@@ -472,63 +596,76 @@
     invoke-static {p0, p2, v8, v9, v6}, Lcom/android/systemui/recents/slim/SlimThumbs;->publish(ILcom/android/systemui/recents/slim/SlimThumbs$Entry;JLandroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
 
     move-result-object p0
-    :try_end_db
-    .catchall {:try_start_94 .. :try_end_db} :catchall_df
+    :try_end_131
+    .catchall {:try_start_e9 .. :try_end_131} :catchall_138
 
+    .line 184
+    nop
+
+    .line 180
     return-object p0
 
-    .line 169
-    :catchall_dc
+    .line 173
+    :catchall_133
     move-exception v6
 
-    :try_start_dd
+    :try_start_134
     monitor-exit v10
-    :try_end_de
-    .catchall {:try_start_dd .. :try_end_de} :catchall_dc
+    :try_end_135
+    .catchall {:try_start_134 .. :try_end_135} :catchall_133
 
-    :try_start_de
+    :try_start_135
     throw v6
-    :try_end_df
-    .catchall {:try_start_de .. :try_end_df} :catchall_df
+    :try_end_136
+    .catchall {:try_start_135 .. :try_end_136} :catchall_136
 
-    .line 176
-    :catchall_df
+    .line 181
+    :catchall_136
     move-exception v6
 
-    .line 177
+    goto :goto_13a
+
+    :catchall_138
+    move-exception v6
+
+    move-object v7, v2
+
+    .line 182
+    :goto_13a
+    :try_start_13a
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_e9
+    if-eqz v8, :cond_143
 
-    const-string v7, ""
+    const-string v8, ""
 
-    goto :goto_eb
+    goto :goto_145
 
-    :cond_e9
-    const-string v7, "; "
+    :cond_143
+    const-string v8, "; "
 
-    :goto_eb
+    :goto_145
     invoke-static {v6}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v6
 
-    new-instance v8, Ljava/lang/StringBuilder;
+    new-instance v9, Ljava/lang/StringBuilder;
 
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v7, "TaskSnapshotManager: "
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
+
+    const-string v8, "TaskSnapshotManager: "
+
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -539,16 +676,128 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
+    :try_end_164
+    .catchall {:try_start_13a .. :try_end_164} :catchall_192
 
-    .line 158
-    :goto_10a
+    .line 184
+    if-eqz v7, :cond_18e
+
+    .line 186
+    :try_start_166
+    sget-object v6, Lcom/android/systemui/recents/slim/SlimThumbs;->sCloseBuffer:Ljava/lang/reflect/Method;
+
+    new-array v8, v4, [Ljava/lang/Object;
+
+    invoke-virtual {v6, v7, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_16d
+    .catchall {:try_start_166 .. :try_end_16d} :catchall_16e
+
+    goto :goto_18d
+
+    .line 187
+    :catchall_16e
+    move-exception v6
+
+    .line 188
+    const-string v7, "SlimRecents"
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "snapshot of task "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, " not closed"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v7, v8, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 189
+    :goto_18d
+    nop
+
+    .line 159
+    :cond_18e
+    :goto_18e
     add-int/lit8 v5, v5, 0x1
 
     goto/16 :goto_12
 
-    .line 182
-    :cond_10e
-    :try_start_10e
+    .line 184
+    :catchall_192
+    move-exception p1
+
+    if-eqz v7, :cond_1bc
+
+    .line 186
+    :try_start_195
+    sget-object p2, Lcom/android/systemui/recents/slim/SlimThumbs;->sCloseBuffer:Ljava/lang/reflect/Method;
+
+    new-array v0, v4, [Ljava/lang/Object;
+
+    invoke-virtual {p2, v7, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_19c
+    .catchall {:try_start_195 .. :try_end_19c} :catchall_19d
+
+    .line 189
+    goto :goto_1bc
+
+    .line 187
+    :catchall_19d
+    move-exception p2
+
+    .line 188
+    const-string v0, "SlimRecents"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "snapshot of task "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v1, " not closed"
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v0, p0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 191
+    :cond_1bc
+    :goto_1bc
+    throw p1
+
+    .line 195
+    :cond_1bd
+    :try_start_1bd
     invoke-static {p0}, Lcom/android/systemui/shared/system/ActivityManagerWrapper;->getTaskThumbnail(I)Lcom/android/systemui/shared/recents/model/ThumbnailData;
 
     move-result-object v1
@@ -557,10 +806,10 @@
 
     move-result-object v1
 
-    .line 183
-    if-eqz v1, :cond_125
+    .line 196
+    if-eqz v1, :cond_1d4
 
-    .line 184
+    .line 197
     iget v3, p2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->width:I
 
     invoke-static {v1, v3}, Lcom/android/systemui/recents/slim/SlimThumbs;->scaled(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
@@ -575,8 +824,8 @@
 
     return-object p0
 
-    .line 186
-    :cond_125
+    .line 199
+    :cond_1d4
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -594,17 +843,17 @@
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
-    :try_end_138
-    .catchall {:try_start_10e .. :try_end_138} :catchall_139
+    :try_end_1e7
+    .catchall {:try_start_1bd .. :try_end_1e7} :catchall_1e8
 
-    .line 189
-    goto :goto_155
+    .line 202
+    goto :goto_204
 
-    .line 187
-    :catchall_139
+    .line 200
+    :catchall_1e8
     move-exception v1
 
-    .line 188
+    .line 201
     invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -631,8 +880,8 @@
 
     move-result-object v0
 
-    .line 190
-    :goto_155
+    .line 203
+    :goto_204
     const-string v1, "SlimRecents"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -675,7 +924,7 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 191
+    .line 204
     const-wide/16 v0, 0x0
 
     invoke-static {p0, p2, v0, v1, v2}, Lcom/android/systemui/recents/slim/SlimThumbs;->publish(ILcom/android/systemui/recents/slim/SlimThumbs$Entry;JLandroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
@@ -696,7 +945,7 @@
     :try_start_3
     sget-boolean v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sLooked:Z
     :try_end_5
-    .catchall {:try_start_3 .. :try_end_5} :catchall_69
+    .catchall {:try_start_3 .. :try_end_5} :catchall_73
 
     if-eqz v1, :cond_9
 
@@ -711,7 +960,7 @@
     :try_start_a
     sput-boolean v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sLooked:Z
     :try_end_c
-    .catchall {:try_start_a .. :try_end_c} :catchall_69
+    .catchall {:try_start_a .. :try_end_c} :catchall_73
 
     .line 81
     const/4 v1, 0x0
@@ -802,43 +1051,54 @@
     move-result-object v2
 
     sput-object v2, Lcom/android/systemui/recents/slim/SlimThumbs;->sCaptureTime:Ljava/lang/reflect/Method;
-    :try_end_5c
-    .catchall {:try_start_d .. :try_end_5c} :catchall_5d
-
-    .line 91
-    goto :goto_67
 
     .line 88
-    :catchall_5d
-    move-exception v2
+    const-string v2, "closeBuffer"
+
+    new-array v4, v5, [Ljava/lang/Class;
+
+    invoke-virtual {v3, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    sput-object v2, Lcom/android/systemui/recents/slim/SlimThumbs;->sCloseBuffer:Ljava/lang/reflect/Method;
+    :try_end_66
+    .catchall {:try_start_d .. :try_end_66} :catchall_67
+
+    .line 92
+    goto :goto_71
 
     .line 89
-    :try_start_5e
+    :catchall_67
+    move-exception v2
+
+    .line 90
+    :try_start_68
     const-string v3, "SlimRecents"
 
     const-string v4, "TaskSnapshotManager unavailable, previews at full resolution"
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 90
+    .line 91
     sput-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sGetSnapshot:Ljava/lang/reflect/Method;
-    :try_end_67
-    .catchall {:try_start_5e .. :try_end_67} :catchall_69
+    :try_end_71
+    .catchall {:try_start_68 .. :try_end_71} :catchall_73
 
-    .line 92
-    :goto_67
+    .line 93
+    :goto_71
     monitor-exit v0
 
     return-void
 
     .line 77
-    :catchall_69
+    :catchall_73
     move-exception v1
 
-    :try_start_6a
+    :try_start_74
     monitor-exit v0
-    :try_end_6b
-    .catchall {:try_start_6a .. :try_end_6b} :catchall_69
+    :try_end_75
+    .catchall {:try_start_74 .. :try_end_75} :catchall_73
 
     throw v1
 .end method
@@ -846,12 +1106,12 @@
 .method private static publish(ILcom/android/systemui/recents/slim/SlimThumbs$Entry;JLandroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
     .registers 7
 
-    .line 146
+    .line 147
     sget-object v0, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     monitor-enter v0
 
-    .line 147
+    .line 148
     :try_start_3
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -871,19 +1131,19 @@
 
     return-object p0
 
-    .line 148
+    .line 149
     :cond_12
     iput-wide p2, p1, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->key:J
 
-    .line 149
+    .line 150
     iput-object p4, p1, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
 
-    .line 150
+    .line 151
     monitor-exit v0
 
     return-object p4
 
-    .line 151
+    .line 152
     :catchall_18
     move-exception p0
 
@@ -897,12 +1157,12 @@
 .method static remove(I)V
     .registers 3
 
-    .line 103
+    .line 104
     sget-object v0, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     monitor-enter v0
 
-    .line 104
+    .line 105
     :try_start_3
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -916,21 +1176,21 @@
 
     check-cast p0, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;
 
-    .line 105
+    .line 106
     if-eqz p0, :cond_14
 
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
 
-    .line 106
+    .line 107
     :cond_14
     monitor-exit v0
 
-    .line 107
+    .line 108
     return-void
 
-    .line 106
+    .line 107
     :catchall_16
     move-exception p0
 
@@ -1016,12 +1276,12 @@
 .method static retain([I)V
     .registers 5
 
-    .line 111
+    .line 112
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 112
+    .line 113
     array-length v1, p0
 
     const/4 v2, 0x0
@@ -1041,13 +1301,13 @@
 
     goto :goto_7
 
-    .line 113
+    .line 114
     :cond_15
     sget-object p0, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
     monitor-enter p0
 
-    .line 114
+    .line 115
     :try_start_18
     sget-object v1, Lcom/android/systemui/recents/slim/SlimThumbs;->sCache:Ljava/util/LinkedHashMap;
 
@@ -1066,14 +1326,14 @@
 
     if-eqz v2, :cond_45
 
-    .line 115
+    .line 116
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Ljava/util/Map$Entry;
 
-    .line 116
+    .line 117
     invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v3
@@ -1084,7 +1344,7 @@
 
     if-nez v3, :cond_44
 
-    .line 117
+    .line 118
     invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v2
@@ -1095,21 +1355,21 @@
 
     iput-object v3, v2, Lcom/android/systemui/recents/slim/SlimThumbs$Entry;->bitmap:Landroid/graphics/Bitmap;
 
-    .line 118
+    .line 119
     invoke-interface {v1}, Ljava/util/Iterator;->remove()V
 
-    .line 120
+    .line 121
     :cond_44
     goto :goto_22
 
-    .line 121
+    .line 122
     :cond_45
     monitor-exit p0
 
-    .line 122
+    .line 123
     return-void
 
-    .line 121
+    .line 122
     :catchall_47
     move-exception v0
 
@@ -1123,7 +1383,7 @@
 .method private static scaled(Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
     .registers 12
 
-    .line 200
+    .line 213
     const-string v0, "x"
 
     const-string v1, "SlimRecents"
@@ -1136,12 +1396,12 @@
 
     move-result p1
 
-    .line 201
+    .line 214
     if-gtz p1, :cond_f
 
     return-object p0
 
-    .line 202
+    .line 215
     :cond_f
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -1155,14 +1415,14 @@
 
     move-result v2
 
-    .line 205
+    .line 218
     add-int/lit8 v3, p1, 0x1
 
     invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v3
 
-    .line 207
+    .line 220
     const/4 v4, 0x1
 
     :try_start_22
@@ -1170,12 +1430,12 @@
 
     invoke-direct {v5}, Landroid/graphics/Picture;-><init>()V
 
-    .line 208
+    .line 221
     invoke-virtual {v5, p1, v3}, Landroid/graphics/Picture;->beginRecording(II)Landroid/graphics/Canvas;
 
     move-result-object v6
 
-    .line 209
+    .line 222
     new-instance v7, Landroid/graphics/Rect;
 
     const/4 v8, 0x0
@@ -1192,25 +1452,25 @@
 
     invoke-virtual {v6, p0, v8, v7, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
-    .line 210
+    .line 223
     invoke-virtual {v5}, Landroid/graphics/Picture;->endRecording()V
 
-    .line 211
+    .line 224
     sget-object v2, Landroid/graphics/Bitmap$Config;->HARDWARE:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v5, p1, v3, v2}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Picture;IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    .line 212
+    .line 225
     sget-boolean v5, Lcom/android/systemui/recents/slim/SlimThumbs;->sScaleLogged:Z
 
     if-nez v5, :cond_8d
 
-    .line 213
+    .line 226
     sput-boolean v4, Lcom/android/systemui/recents/slim/SlimThumbs;->sScaleLogged:Z
 
-    .line 214
+    .line 227
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v5
@@ -1219,7 +1479,7 @@
 
     move-result v6
 
-    .line 215
+    .line 228
     if-eqz v2, :cond_57
 
     const-string v7, ""
@@ -1278,12 +1538,12 @@
 
     move-result-object p1
 
-    .line 214
+    .line 227
     invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_8d
     .catchall {:try_start_22 .. :try_end_8d} :catchall_91
 
-    .line 217
+    .line 230
     :cond_8d
     if-eqz v2, :cond_90
 
@@ -1292,24 +1552,24 @@
     :cond_90
     return-object p0
 
-    .line 218
+    .line 231
     :catchall_91
     move-exception p1
 
-    .line 219
+    .line 232
     sget-boolean v0, Lcom/android/systemui/recents/slim/SlimThumbs;->sScaleLogged:Z
 
     if-nez v0, :cond_9d
 
-    .line 220
+    .line 233
     sput-boolean v4, Lcom/android/systemui/recents/slim/SlimThumbs;->sScaleLogged:Z
 
-    .line 221
+    .line 234
     const-string v0, "preview scaling failed, previews kept at snapshot size"
 
     invoke-static {v1, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 223
+    .line 236
     :cond_9d
     return-object p0
 .end method
@@ -1317,7 +1577,7 @@
 .method private static usable(Ljava/lang/Object;)Landroid/graphics/Bitmap;
     .registers 4
 
-    .line 126
+    .line 127
     instance-of v0, p0, Lcom/android/systemui/shared/recents/model/ThumbnailData;
 
     const/4 v1, 0x0
@@ -1333,7 +1593,7 @@
     :cond_a
     move-object p0, v1
 
-    .line 127
+    .line 128
     :goto_b
     if-eqz p0, :cond_2a
 
@@ -1357,7 +1617,7 @@
 
     goto :goto_2a
 
-    .line 128
+    .line 129
     :cond_20
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
 
@@ -1372,7 +1632,7 @@
     :cond_29
     return-object v1
 
-    .line 127
+    .line 128
     :cond_2a
     :goto_2a
     return-object v1

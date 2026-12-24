@@ -19,7 +19,7 @@ DECODE_APK "system" "$SECSETTINGS" || ABORT "Failed to decode $SECSETTINGS"
 DECODE_APK "system" "$SSI" || ABORT "Failed to decode $SSI"
 LOG "- Settings search: keep unavailable settings hidden when Settings was not running"
 python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$APKTOOL_DIR/system/${SSI//system\//}" << 'PYEOF' || ABORT "Failed to patch the Settings search cold start"
-import glob, os, re, sys
+import glob, os, re, subprocess, sys
 SS, SSI = sys.argv[1], sys.argv[2]
 
 def one(root, rel):
@@ -52,7 +52,7 @@ else:
     body = sub_once(body, old, "    invoke-static {}, " + WAIT + "->await()V\n\n" + old, "spaEnvironment read")
     s = s[:m.start()] + body + s[m.end():]
     open(f, "w").write(s)
-# the field the helper polls must exist with this exact type
+# the field the helper checks must exist with this exact type
 fe = open(one(SS, "com/android/settingslib/spa/framework/common/SpaEnvironmentFactory.smali")).read()
 assert ".field public static spaEnvironment:Lcom/android/settings/spa/SettingsSpaEnvironment;" in fe, "SpaEnvironmentFactory.spaEnvironment"
 
@@ -68,8 +68,36 @@ open(dst + "/com/samsung/android/settings/search/SpaEnvWait.smali", "w").write("
 
 
 # SettingsApplication sets SpaEnvironmentFactory.spaEnvironment on a background thread at the end of onCreate; the
-# search provider can be called (binder thread) before that when the search starts the Settings process. Binder
-# threads wait for it (25 ms steps, at most 3 s); the main thread never waits (stock behaviour there).
+# search provider can be called (binder thread) before that when the search starts the Settings process. The thread
+# that sets the field opens the latch right after it, and binder threads wait on the latch. Should that thread die
+# before, the call fails after 3 s as in stock. The main thread never waits (stock behaviour there).
+.field private static final sSet:Ljava/util/concurrent/CountDownLatch;
+
+
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Ljava/util/concurrent/CountDownLatch;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
+
+    sput-object v0, Lcom/samsung/android/settings/search/SpaEnvWait;->sSet:Ljava/util/concurrent/CountDownLatch;
+
+    return-void
+.end method
+
+.method public static ready()V
+    .locals 1
+
+    sget-object v0, Lcom/samsung/android/settings/search/SpaEnvWait;->sSet:Ljava/util/concurrent/CountDownLatch;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
+
+    return-void
+.end method
+
 .method public static await()V
     .locals 4
 
@@ -87,25 +115,22 @@ open(dst + "/com/samsung/android/settings/search/SpaEnvWait.smali", "w").write("
 
     if-eq v0, v1, :done
 
-    const/16 v2, 0x78
+    sget-object v0, Lcom/samsung/android/settings/search/SpaEnvWait;->sSet:Ljava/util/concurrent/CountDownLatch;
 
-    :loop
-    sget-object v0, """ + ENV + """
+    const-wide/16 v1, 0x3
 
-    if-nez v0, :ready
-
-    if-lez v2, :timeout
-
-    add-int/lit8 v2, v2, -0x1
-
-    const-wide/16 v0, 0x19
+    sget-object v3, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
     :try_start_0
-    invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
+    invoke-virtual {v0, v1, v2, v3}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
+
+    move-result v0
     :try_end_0
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :loop
+    if-eqz v0, :timeout
+
+    goto :ready
 
     :catch_0
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
@@ -136,6 +161,20 @@ open(dst + "/com/samsung/android/settings/search/SpaEnvWait.smali", "w").write("
     return-void
 .end method
 """)
+
+# ---- 1b. SecSettings: the thread that sets the field opens the latch. It must be the only place that sets it ----
+setters = subprocess.run(["grep", "-rlF", "--include=*.smali", "sput-object v1, " + ENV] + sorted(glob.glob(SS + "/smali*")),
+                         stdout=subprocess.PIPE, text=True).stdout.split("\n")[:-1]
+others = subprocess.run(["grep", "-rhE", "--include=*.smali", "^ *sput-object .*SpaEnvironmentFactory;->spaEnvironment:"]
+                        + sorted(glob.glob(SS + "/smali*")), stdout=subprocess.PIPE, text=True).stdout.split("\n")[:-1]
+assert len(setters) == 1 and len(others) == 1, "SpaEnvironmentFactory.spaEnvironment is set in %s (%d places)" % (setters, len(others))
+s = open(setters[0]).read()
+put = "    sput-object v1, " + ENV + "\n"
+opened = put + "\n    invoke-static {}, " + WAIT + "->ready()V\n"
+if opened not in s:
+    assert WAIT not in s, "unexpected SpaEnvWait call in " + setters[0]
+    s = sub_once(s, put, opened, "spaEnvironment write")
+    open(setters[0], "w").write(s)
 
 # ---- 2. SecSettingsIntelligence: a failed non-indexable query is "unknown", not "everything available" ----
 f = one(SSI, "com/android/settings/intelligence/search/indexing/PreIndexDataCollector.smali")

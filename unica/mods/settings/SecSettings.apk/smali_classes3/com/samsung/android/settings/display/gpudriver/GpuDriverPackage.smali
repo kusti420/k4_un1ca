@@ -58,7 +58,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 17
+    .registers 21
 
     .line 24
     const-string v4, "lib64/libgsl.so"
@@ -115,6 +115,14 @@
 
     const-string v16, "libVkLayer_q3dtools.so"
 
+    const-string v17, "notadreno_utils.so"
+
+    const-string v18, "notgsl.so"
+
+    const-string v19, "notllvm-glnext.so"
+
+    const-string v20, "notllvm-qgl.so"
+
     const-string v1, "libadreno_app_profiles.so"
 
     const-string v2, "libadreno_compiler_cl.so"
@@ -143,7 +151,7 @@
 
     const-string v14, "libllvm-qgl.so"
 
-    filled-new-array/range {v1 .. v16}, [Ljava/lang/String;
+    filled-new-array/range {v1 .. v20}, [Ljava/lang/String;
 
     move-result-object v1
 

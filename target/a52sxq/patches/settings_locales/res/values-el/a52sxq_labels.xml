@@ -262,6 +262,8 @@
         <item>V@0530.0 (εργοστασιακό, 2021)</item>
         <item>V@0530.55.1 (εργοστασιακό, 2025)</item>
         <item>V@0849.0 (Σεπ 2025, προεπιλογή)</item>
-        <item>V@0863.1 (Δεκ 2025)</item>
+        <item>V@0863.1 (Δεκ 2025) · Πειραματικά</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Συντομεύσεις οθόνης κλειδώματος πιο κοντά στις γωνίες</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Μετακινεί τα δύο κουμπιά στο κάτω μέρος της οθόνης κλειδώματος, όπως Τηλέφωνο και Κάμερα, πιο κοντά στις γωνίες. Απενεργοποιήστε για τη θέση της Samsung</string>
 </resources>

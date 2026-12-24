@@ -385,6 +385,15 @@ printf '%s\n' '/product/app/P/P\.apk u:object_r:system_file:s0' '/product/app/P/
     eq "files after removal" "$(cd "$W/system/system" && find app/A framework -type f | sort | tr '\n' ' ')" \
         "app/A/A.apk framework/oat/arm64/services.odex framework/oat/arm64/tool2.odex "
     [ -d "$W/system/system/app/A/oat" ] && bad "empty app oat dir left" || ok
+    CASE="app filter"
+    SYSTEMUI_FILTER="speed"; SHARED_FILTER="speed"
+    echo p > "$T/has.apk.prof"
+    eq "SystemUI with a profile" "$(APP_FILTER "$T/has.apk" com.android.systemui 0 verify)" "speed"
+    eq "other app with a profile" "$(APP_FILTER "$T/has.apk" com.example 0 speed)" "speed-profile"
+    eq "shared library" "$(APP_FILTER "$T/no.apk" com.example 1 verify)" "speed"
+    eq "nothing known" "$(APP_FILTER "$T/no.apk" com.example 0 "")" "verify"
+    SYSTEMUI_FILTER=""
+    eq "SystemUI, no prop" "$(APP_FILTER "$T/has.apk" com.android.systemui 0 verify)" "speed-profile"
     CASE="app-preopt.conf"
     APP_CONF="$T/app-preopt.conf"
     eq "no conf" "$(APP_CONF_VALUE A.apk)$(APP_CONF_BUDGET)$(APP_CONF_RANK A.apk)" "0"

@@ -2,6 +2,14 @@
 # Observe firmware recovery. Only the driver controls the processor.
 # A delayed recovering-state observation distinguishes the Dec 19 stalls
 # from a normal assertion. Only host reinit proves recovery.
+#
+# Two sources, picked once at the start:
+#  event  our Wi-Fi driver keeps the state of the recovery in /sys/wifi/recovery
+#         ("NUMBER ready|requested|restarting|failed SECONDS") and notifies every
+#         change. This script sleeps until then. A timer runs only while a
+#         request is unanswered or a notification has to be sent again.
+#  log    any other kernel: the kernel log, once a minute while Wi-Fi is on
+#         without a link.
 P=persist.sys.wifi_dp_watchdog
 # Migration runs before either service. Cache the retired value only as
 # a fallback when the live switch is unset. Retry unsuccessful reads.
@@ -23,6 +31,9 @@ LIMIT=90
 NET=${WIFI_FW_NET:-/sys/class/net/wlan0}
 UPTIME=${WIFI_FW_UPTIME:-/proc/uptime}
 START='trigger fw recovery'
+EVENT=${WIFI_FW_EVENT:-/sys/wifi/recovery}
+source=log
+[ ! -r "$EVENT" ] || source=event
 legacy=0
 # The 5.4 driver logs PLD acceptance without the 6.12 trigger. Never
 # treat a stray PLD line on a newer kernel as a fresh incident.
@@ -41,6 +52,26 @@ status() {
     setprop sys.wifi_fw_recovery "$1" && { published=$1; stamp=$2; }
 }
 verdict() {
+    if [ "$source" = event ]; then verdict_event "$1"; else verdict_log "$1"; fi
+}
+# The driver's own state in the words of verdict_log. A new number means that
+# the recovery before it ended.
+verdict_event() {
+    number= state= at= extra=
+    read -r number state at extra 2> /dev/null < "$EVENT" || { echo unreadable; return; }
+    for value in "$number" "$at"; do
+        case "$value" in ""|*[!0-9]*) echo unreadable; return ;; esac
+    done
+    case "$state:$extra" in
+        ready:) if [ "$number" = 0 ]; then word=none; else word="done $number"; fi ;;
+        requested:) if [ $((now - at)) -ge 30 ]; then word="open $number"; else word="pending $number"; fi ;;
+        restarting:|failed:) word="progress $number" ;;
+        *) echo unreadable; return ;;
+    esac
+    [ -z "$1" ] || [ "$1" = "$number" ] || echo resolved
+    echo "$word"
+}
+verdict_log() {
     # A failed log read can leave a convincing prefix before the shutdown
     # or reinit line. Require the producer to finish before using any match.
     { dmesg 2> /dev/null && printf '\n__wifi_log_complete__\n'; } |
@@ -145,17 +176,34 @@ post() {
     retry=$((now + 120))
     cmd notification post -S bigtext -t "$2" wifi_fw_rescue "$3" >/dev/null 2>&1
 }
+# Until the next look. calm: nothing here depends on time, so only the driver
+# can change the picture. The first wait is always timed, because inotifyd does
+# not say when its watch is in place. If inotifyd is gone, look every TICK.
+rest() {
+    if [ "$source" = log ] || [ -n "$lost" ]; then sleep "$TICK"; return; fi
+    if [ -n "$calm" ]; then
+        read -r _ || lost=1
+    elif read -r before _ < "$UPTIME" && ! read -r -t "$TICK" _; then
+        # A timeout and a closed pipe look alike, but the pipe fails at once.
+        read -r after _ < "$UPTIME" && [ $((${after%%.*} - ${before%%.*})) -ge $((TICK - 1)) ] || lost=1
+    fi
+    [ -z "$lost" ] || log -t wifi_fw_rescue "no driver events, looking every $TICK s"
+}
+watch() {
 warning=$(getprop sys.wifi_fw_recovery.warning) || warning=
 seen=
+calm=
+lost=
 status idle
 while true; do
-    sleep "$TICK"
+    rest
+    calm=
     read_switch || { status unknown; seen=; continue; }
-    if [ "$enabled" = 0 ]; then status off; seen=; continue; fi
+    if [ "$enabled" = 0 ]; then status off; seen=; calm=1; continue; fi
     [ "$published" != off ] || status idle
     # Do not count time spent back on a working link toward a later
     # outage. Once a post is attempted, keep checking for reinit even if delivery failed.
-    if [ -z "$warning" ] && [ "$published" != failed ] &&
+    if [ "$source" = log ] && [ -z "$warning" ] && [ "$published" != failed ] &&
        IFS= read -r link 2>/dev/null < "$NET/operstate" && [ "$link" = up ]; then
         [ -z "$seen" ] || status idle
         seen=
@@ -163,7 +211,7 @@ while true; do
     fi
     # Skip a log walk only for a confirmed user-off state with no
     # pending incident. An unreadable setting must not hide a stall.
-    if [ -z "$waiting$warning$seen" ] && [ "$published" != failed ] &&
+    if [ "$source" = log ] && [ -z "$waiting$warning$seen" ] && [ "$published" != failed ] &&
        radio=$(settings get global wifi_on 2>&1) && [ "$radio" = 0 ]; then
         continue
     fi
@@ -184,19 +232,20 @@ while true; do
         if post "end$warning" "$title" "$message"; then remember ""
         elif [ "$attempts" = 2 ]; then log -t wifi_fw_rescue "notice unavailable event=$warning"; remember ""; fi
     elif [ -n "$warning" ] && { [ "$warning" = "$2" ] || [ "$1" != open ]; }; then
-        status failed "$warning"; seen=; continue
+        status failed "$warning"; seen=; calm=1; continue
     fi
     case "$1" in
         # A posted warning retains its failed status above. With no
         # warning, a partial log cannot establish health or stall duration.
         unreadable) seen=; status unknown; continue ;;
         waiting) waiting=1; observed=$3; seen=; status idle "$2" ;;
-        done) [ -z "$seen" ] && [ "$published" != unknown ] || status completed "$2"; seen= ;;
+        done) [ -z "$seen" ] && [ "$published" != unknown ] || status completed "$2"; seen=
+            [ -n "$warning" ] || calm=1 ;;
         open)
             # A user returning from airplane, hotspot or Wi-Fi off needs
             # a fresh observation interval before any restart advice.
             # A veto during retry backoff still breaks the observation interval.
-            [ "$attempted" != "$2" ] || [ "$attempts" = 1 ] || continue
+            [ "$attempted" != "$2" ] || [ "$attempts" = 1 ] || { calm=1; continue; }
             requested || { since=; continue; }
             if [ "$2" != "$seen" ] || [ -z "$since" ]; then
                 seen=$2; since=$now
@@ -215,6 +264,13 @@ while true; do
             status failed "$seen"
             post "$seen" "Wi-Fi needs a restart" \
                 "Wi-Fi recovery could not be confirmed. If Wi-Fi is still unavailable, restart the phone." && remember "$seen" ;;
-        *) [ -z "$seen" ] && [ "$published" != unknown ] || status idle "$seen"; seen= ;;
+        *) [ -z "$seen" ] && [ "$published" != unknown ] || status idle "$seen"; seen=
+            [ "$1" = pending ] || [ -n "$warning" ] || calm=1 ;;
     esac
 done
+}
+if [ "$source" = event ]; then
+    inotifyd echo "$EVENT:c" | watch
+else
+    watch
+fi

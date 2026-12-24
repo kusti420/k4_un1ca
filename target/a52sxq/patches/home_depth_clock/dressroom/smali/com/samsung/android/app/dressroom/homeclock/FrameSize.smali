@@ -2672,6 +2672,22 @@
     return v0
 .end method
 
+.method static releasePictures()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/FrameSize;->sFront:Landroid/graphics/Bitmap;
+
+    sput-object v0, Lcom/samsung/android/app/dressroom/homeclock/FrameSize;->sFrontKey:[Ljava/lang/Object;
+
+    sget-object v0, Lcom/samsung/android/app/dressroom/homeclock/FrameSize;->sPlateBmp:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
+
+    return-void
+.end method
+
 .method static reset()V
     .locals 2
 

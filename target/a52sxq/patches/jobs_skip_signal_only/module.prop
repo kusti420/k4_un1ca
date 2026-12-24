@@ -1,0 +1,4 @@
+id=a52sxq_jobs_skip_signal_only
+name=Do not re-check every job when only the Wi-Fi signal changed
+author=K4_UN1CA
+description=The job scheduler no longer goes through all network jobs every few seconds for a signal strength it does not use.

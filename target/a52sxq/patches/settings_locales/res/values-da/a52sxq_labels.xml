@@ -262,6 +262,8 @@
         <item>V@0530.0 (original, 2021)</item>
         <item>V@0530.55.1 (original, 2025)</item>
         <item>V@0849.0 (sep. 2025, standard)</item>
-        <item>V@0863.1 (dec. 2025)</item>
+        <item>V@0863.1 (dec. 2025) · Eksperimentelt</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Genveje på låseskærmen tættere på hjørnerne</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Flytter de to knapper nederst på låseskærmen, f.eks. Telefon og Kamera, tættere på hjørnerne. Slå fra for at bruge Samsungs placering</string>
 </resources>

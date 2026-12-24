@@ -5,8 +5,8 @@
 SECSETTINGS="system/priv-app/SecSettings/SecSettings.apk"
 [ -d "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" ] || ABORT "launch_tuning: SecSettings is not decoded (unica/mods/settings did not run?)"
 # the switch is useless without the rc action that reads the property
-grep -q -x -F "on boot && property:persist.sys.zram_algorithm=zstd" "$WORK_DIR/system/system/etc/init/a52sxq_launch_tuning.rc" \
-    || ABORT "launch_tuning: a52sxq_launch_tuning.rc has no zstd action"
+grep -q -x -F '    write /sys/block/zram0/comp_algorithm ${persist.sys.zram_algorithm:-lz4}' "$WORK_DIR/system/system/etc/init/a52sxq_launch_tuning.rc" \
+    || ABORT "launch_tuning: a52sxq_launch_tuning.rc does not read the zram compressor property"
 # persist.sys.zram_algorithm is ui_config_prop (patch ui_props: hidden from apps, Settings = system_app may set it,
 # init reads every property at boot): its exact context and system_app's set rule must both be in place
 grep -q -E '^persist\.sys\.zram_algorithm[[:space:]]+u:object_r:ui_config_prop:s0[[:space:]]+exact' "$WORK_DIR/system/system/etc/selinux/plat_property_contexts" \

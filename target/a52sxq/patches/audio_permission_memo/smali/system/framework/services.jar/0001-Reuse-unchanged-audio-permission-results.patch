@@ -1,0 +1,487 @@
+Subject: [PATCH] Reuse an app's audio permission result while its permission flags are the same object
+
+Every change of the package cache (component switched, app stopped, visibility grant ...) makes AudioService look up
+17 permissions for every uid. One look-up per uid now fetches the uid's published flags map. Published maps are never
+changed in place, so the same map means the same answers; a new map is evaluated at once by the same
+isPermissionGranted(). A uid without a package gets the same isSystemUidPermissionGranted() answers from one look-up.
+A run that asked for every uid forgets the uids it did not ask for: those of a removed app or user.
+Isolated, instant and private compute uids, and any time a shell permission delegate is active, take the old path. When and how often AudioService asks is not changed.
+
+--- a/smali/com/android/server/audio/AudioServerPermissionProvider.smali
++++ b/smali/com/android/server/audio/AudioServerPermissionProvider.smali
+@@ -26,6 +26,12 @@
+ 
+ .field public mPermissionPredicate:Lcom/android/server/audio/AudioService$$ExternalSyntheticLambda37;
+ 
++.field public mRunMasks:Landroid/util/SparseIntArray;
++
++.field public mUidMasks:Landroid/util/SparseIntArray;
++
++.field public mUidSources:Landroid/util/SparseArray;
++
+ .field public mUserIdSupplier:Lcom/android/server/audio/AudioService$$ExternalSyntheticLambda38;
+ 
+ 
+@@ -404,15 +410,9 @@
+ 
+     move-result v13
+ 
+-    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v14
+-
+     sget-object v15, Lcom/android/server/audio/AudioServerPermissionProvider;->MONITORED_PERMS:[Ljava/lang/String;
+ 
+-    aget-object v5, v15, v1
+-
+-    invoke-virtual {v2, v14, v5}, Lcom/android/server/audio/AudioService$$ExternalSyntheticLambda37;->test(Ljava/lang/Object;Ljava/lang/Object;)Z
++    invoke-virtual {v0, v13, v1}, Lcom/android/server/audio/AudioServerPermissionProvider;->holdsPermission(II)Z
+ 
+     move-result v5
+ 
+@@ -828,6 +828,12 @@
+     const-wide/32 v3, 0x80000
+ 
+     invoke-static {v3, v4, v1}, Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V
++
++    new-instance v1, Landroid/util/SparseIntArray;
++
++    invoke-direct {v1}, Landroid/util/SparseIntArray;-><init>()V
++
++    iput-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mRunMasks:Landroid/util/SparseIntArray;
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+@@ -867,7 +873,13 @@
+     goto :goto_1
+ 
+     :catchall_1
+-    move-exception p0
++    move-exception v1
++
++    const/4 v5, 0x0
++
++    iput-object v5, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mRunMasks:Landroid/util/SparseIntArray;
++
++    move-object p0, v1
+ 
+     goto :goto_2
+ 
+@@ -891,6 +903,8 @@
+ 
+     :cond_2
+     :try_start_3
++    invoke-virtual {p0}, Lcom/android/server/audio/AudioServerPermissionProvider;->finishRun()V
++
+     invoke-static {v3, v4}, Landroid/os/Trace;->traceEnd(J)V
+ 
+     goto :goto_3
+@@ -912,3 +926,162 @@
+ 
+     throw p0
+ .end method
++
++.method public final finishRun()V
++    .locals 5
++    iget-object v0, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mRunMasks:Landroid/util/SparseIntArray;
++
++    const/4 v1, 0x0
++
++    iput-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mRunMasks:Landroid/util/SparseIntArray;
++
++    iget-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mDest:Lcom/android/media/permission/INativePermissionController;
++
++    if-eqz v1, :cond_1
++
++    iget-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidMasks:Landroid/util/SparseIntArray;
++
++    if-eqz v1, :cond_1
++
++    iget-object v2, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidSources:Landroid/util/SparseArray;
++
++    invoke-virtual {v1}, Landroid/util/SparseIntArray;->size()I
++
++    move-result v3
++
++    :goto_0
++    add-int/lit8 v3, v3, -0x1
++
++    if-ltz v3, :cond_1
++
++    invoke-virtual {v1, v3}, Landroid/util/SparseIntArray;->keyAt(I)I
++
++    move-result v4
++
++    invoke-virtual {v0, v4}, Landroid/util/SparseIntArray;->indexOfKey(I)I
++
++    move-result p0
++
++    if-gez p0, :cond_0
++
++    invoke-virtual {v2, v4}, Landroid/util/SparseArray;->remove(I)V
++
++    invoke-virtual {v1, v3}, Landroid/util/SparseIntArray;->removeAt(I)V
++
++    :cond_0
++    goto :goto_0
++
++    :cond_1
++    return-void
++.end method
++
++.method public final getPermissionMask(I)I
++    .locals 4
++    invoke-static {p1}, Landroid/app/ActivityManager;->canAccessUnexportedComponents(I)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    invoke-static {p1}, Landroid/os/UserHandle;->isIsolated(I)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    invoke-static {}, Landroid/app/AppGlobals;->getPermissionManager()Landroid/permission/IPermissionManager;
++
++    move-result-object v0
++
++    instance-of v1, v0, Lcom/android/server/pm/permission/PermissionManagerService;
++
++    if-eqz v1, :cond_1
++
++    check-cast v0, Lcom/android/server/pm/permission/PermissionManagerService;
++
++    iget-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidSources:Landroid/util/SparseArray;
++
++    if-nez v1, :cond_0
++
++    new-instance v1, Landroid/util/SparseArray;
++
++    invoke-direct {v1}, Landroid/util/SparseArray;-><init>()V
++
++    iput-object v1, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidSources:Landroid/util/SparseArray;
++
++    new-instance v2, Landroid/util/SparseIntArray;
++
++    invoke-direct {v2}, Landroid/util/SparseIntArray;-><init>()V
++
++    iput-object v2, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidMasks:Landroid/util/SparseIntArray;
++
++    :cond_0
++    iget-object v2, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mUidMasks:Landroid/util/SparseIntArray;
++
++    sget-object v3, Lcom/android/server/audio/AudioServerPermissionProvider;->MONITORED_PERMS:[Ljava/lang/String;
++
++    invoke-virtual {v0, p1, v3, v1, v2}, Lcom/android/server/pm/permission/PermissionManagerService;->getPermissionMask(I[Ljava/lang/String;Landroid/util/SparseArray;Landroid/util/SparseIntArray;)I
++
++    move-result v0
++
++    return v0
++
++    :cond_1
++    const/4 v0, -0x1
++
++    return v0
++.end method
++
++.method public final holdsPermission(II)Z
++    .locals 3
++    iget-object v0, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mRunMasks:Landroid/util/SparseIntArray;
++
++    if-eqz v0, :cond_2
++
++    invoke-virtual {v0, p1}, Landroid/util/SparseIntArray;->indexOfKey(I)I
++
++    move-result v1
++
++    if-ltz v1, :cond_0
++
++    invoke-virtual {v0, v1}, Landroid/util/SparseIntArray;->valueAt(I)I
++
++    move-result v1
++
++    goto :goto_0
++
++    :cond_0
++    invoke-virtual {p0, p1}, Lcom/android/server/audio/AudioServerPermissionProvider;->getPermissionMask(I)I
++
++    move-result v1
++
++    invoke-virtual {v0, p1, v1}, Landroid/util/SparseIntArray;->put(II)V
++
++    :goto_0
++    const/4 v2, -0x1
++
++    if-eq v1, v2, :cond_2
++
++    shr-int v0, v1, p2
++
++    and-int/lit8 v0, v0, 0x1
++
++    return v0
++
++    :cond_2
++    iget-object v0, p0, Lcom/android/server/audio/AudioServerPermissionProvider;->mPermissionPredicate:Lcom/android/server/audio/AudioService$$ExternalSyntheticLambda37;
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v1
++
++    sget-object v2, Lcom/android/server/audio/AudioServerPermissionProvider;->MONITORED_PERMS:[Ljava/lang/String;
++
++    aget-object v2, v2, p2
++
++    invoke-virtual {v0, v1, v2}, Lcom/android/server/audio/AudioService$$ExternalSyntheticLambda37;->test(Ljava/lang/Object;Ljava/lang/Object;)Z
++
++    move-result v0
++
++    return v0
++.end method
+--- a/smali_classes2/com/android/server/pm/permission/PermissionManagerService.smali
++++ b/smali_classes2/com/android/server/pm/permission/PermissionManagerService.smali
+@@ -5377,3 +5377,44 @@
+ 
+     throw v4
+ .end method
++
++.method public final getPermissionMask(I[Ljava/lang/String;Landroid/util/SparseArray;Landroid/util/SparseIntArray;)I
++    .locals 2
++    iget-object v0, p0, Lcom/android/server/pm/permission/PermissionManagerService;->mLock:Ljava/lang/Object;
++
++    monitor-enter v0
++
++    :try_start_0
++    iget-object v1, p0, Lcom/android/server/pm/permission/PermissionManagerService;->mCheckPermissionDelegate:Lcom/android/server/pm/permission/AccessCheckDelegate$AccessCheckDelegateImpl;
++
++    monitor-exit v0
++
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    if-nez v1, :cond_0
++
++    iget-object v0, p0, Lcom/android/server/pm/permission/PermissionManagerService;->mPermissionManagerServiceImpl:Lcom/android/server/pm/permission/PermissionManagerServiceInterface;
++
++    check-cast v0, Lcom/android/server/permission/access/permission/PermissionService;
++
++    invoke-virtual {v0, p1, p2, p3, p4}, Lcom/android/server/permission/access/permission/PermissionService;->getPermissionMask(I[Ljava/lang/String;Landroid/util/SparseArray;Landroid/util/SparseIntArray;)I
++
++    move-result v0
++
++    return v0
++
++    :cond_0
++    const/4 v0, -0x1
++
++    return v0
++
++    :catchall_0
++    move-exception v1
++
++    :try_start_1
++    monitor-exit v0
++
++    :try_end_1
++    .catchall {:try_start_1 .. :try_end_1} :catchall_0
++    throw v1
++.end method
+--- a/smali_classes2/com/android/server/permission/access/permission/PermissionService.smali
++++ b/smali_classes2/com/android/server/permission/access/permission/PermissionService.smali
+@@ -6968,3 +6968,196 @@
+ 
+     throw v8
+ .end method
++
++.method public final getPermissionMask(I[Ljava/lang/String;Landroid/util/SparseArray;Landroid/util/SparseIntArray;)I
++    .locals 11
++    invoke-static {p1}, Landroid/os/UserHandle;->getUserId(I)I
++
++    move-result v3
++
++    iget-object v0, p0, Lcom/android/server/permission/access/permission/PermissionService;->userManagerInternal:Lcom/android/server/pm/UserManagerInternal;
++
++    if-eqz v0, :cond_4
++
++    invoke-virtual {v0, v3}, Lcom/android/server/pm/UserManagerInternal;->exists(I)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_4
++
++    invoke-static {p1}, Landroid/os/Process;->isPrivateComputeCoreUid(I)Z
++
++    move-result v0
++
++    if-nez v0, :cond_4
++
++    iget-object v0, p0, Lcom/android/server/permission/access/permission/PermissionService;->packageManagerInternal:Landroid/content/pm/PackageManagerInternal;
++
++    if-eqz v0, :cond_4
++
++    invoke-virtual {v0, p1}, Landroid/content/pm/PackageManagerInternal;->getPackage(I)Lcom/android/server/pm/pkg/AndroidPackage;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_5
++
++    invoke-interface {v1}, Lcom/android/server/pm/pkg/AndroidPackage;->getPackageName()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManagerInternal;->getPackageStateInternal(Ljava/lang/String;)Lcom/android/server/pm/pkg/PackageStateInternal;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_4
++
++    invoke-interface {v2, v3}, Lcom/android/server/pm/pkg/PackageState;->getUserStateOrDefault(I)Lcom/android/server/pm/pkg/PackageUserState;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Lcom/android/server/pm/pkg/PackageUserState;->isInstantApp()Z
++
++    move-result v0
++
++    if-nez v0, :cond_4
++
++    iget-object v0, p0, Lcom/android/server/permission/access/permission/PermissionService;->service:Lcom/android/server/permission/access/AccessCheckingService;
++
++    invoke-static {v0}, Lcom/android/server/permission/access/AccessCheckingService;->access$getState$p(Lcom/android/server/permission/access/AccessCheckingService;)Lcom/android/server/permission/access/AccessState;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_4
++
++    invoke-virtual {v1}, Lcom/android/server/permission/access/AccessState;->getUserStates()Lcom/android/server/permission/access/immutable/MutableIntReferenceMap;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v3}, Lcom/android/server/permission/access/immutable/MutableIntReferenceMap;->get(I)Lcom/android/server/permission/access/immutable/Immutable;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/server/permission/access/MutableUserState;
++
++    if-eqz v0, :cond_4
++
++    invoke-virtual {v0}, Lcom/android/server/permission/access/MutableUserState;->getAppIdPermissionFlags()Lcom/android/server/permission/access/immutable/MutableIntReferenceMap;
++
++    move-result-object v0
++
++    invoke-interface {v2}, Lcom/android/server/pm/pkg/PackageState;->getAppId()I
++
++    move-result v4
++
++    invoke-virtual {v0, v4}, Lcom/android/server/permission/access/immutable/MutableIntReferenceMap;->get(I)Lcom/android/server/permission/access/immutable/Immutable;
++
++    move-result-object v10
++
++    if-eqz v10, :cond_3
++
++    invoke-virtual {p3, p1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-ne v0, v10, :cond_0
++
++    invoke-virtual {p4, p1}, Landroid/util/SparseIntArray;->get(I)I
++
++    move-result v0
++
++    return v0
++
++    :cond_0
++    move-object v0, v1
++
++    new-instance v1, Lcom/android/server/permission/access/GetStateScope;
++
++    invoke-direct {v1, v0}, Lcom/android/server/permission/access/GetStateScope;-><init>(Lcom/android/server/permission/access/AccessState;)V
++
++    const-string/jumbo v5, "default:0"
++
++    const/4 v8, 0x0
++
++    const/4 v9, 0x0
++
++    :goto_0
++    array-length v0, p2
++
++    if-ge v8, v0, :cond_2
++
++    aget-object v4, p2, v8
++
++    move-object v0, p0
++
++    invoke-virtual/range {v0 .. v5}, Lcom/android/server/permission/access/permission/PermissionService;->isPermissionGranted(Lcom/android/server/permission/access/GetStateScope;Lcom/android/server/pm/pkg/PackageState;ILjava/lang/String;Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1
++
++    const/4 v0, 0x1
++
++    shl-int/2addr v0, v8
++
++    or-int/2addr v9, v0
++
++    :cond_1
++    add-int/lit8 v8, v8, 0x1
++
++    goto :goto_0
++
++    :cond_2
++    invoke-virtual {p4, p1, v9}, Landroid/util/SparseIntArray;->put(II)V
++
++    invoke-virtual {p3, p1, v10}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
++
++    return v9
++
++    :cond_3
++    invoke-virtual {p3, p1}, Landroid/util/SparseArray;->remove(I)V
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_4
++    invoke-virtual {p3, p1}, Landroid/util/SparseArray;->remove(I)V
++
++    const/4 v0, -0x1
++
++    return v0
++
++    :cond_5
++    invoke-virtual {p3, p1}, Landroid/util/SparseArray;->remove(I)V
++
++    const/4 v8, 0x0
++
++    const/4 v9, 0x0
++
++    :goto_1
++    array-length v0, p2
++
++    if-ge v8, v0, :cond_7
++
++    aget-object v0, p2, v8
++
++    invoke-virtual {p0, p1, v0}, Lcom/android/server/permission/access/permission/PermissionService;->isSystemUidPermissionGranted(ILjava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_6
++
++    const/4 v0, 0x1
++
++    shl-int/2addr v0, v8
++
++    or-int/2addr v9, v0
++
++    :cond_6
++    add-int/lit8 v8, v8, 0x1
++
++    goto :goto_1
++
++    :cond_7
++    return v9
++.end method

@@ -295,6 +295,8 @@
         <item>V@0530.0 (โรงงาน, 2021)</item>
         <item>V@0530.55.1 (โรงงาน, 2025)</item>
         <item>V@0849.0 (ก.ย. 2025, ค่าเริ่มต้น)</item>
-        <item>V@0863.1 (ธ.ค. 2025)</item>
+        <item>V@0863.1 (ธ.ค. 2025) · ทดลอง</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">ปุ่มลัดบนหน้าจอล็อคใกล้มุมมากขึ้น</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">ย้ายปุ่มสองปุ่มที่ด้านล่างของหน้าจอล็อค เช่น โทรศัพท์และกล้อง ให้ใกล้มุมมากขึ้น ปิดเพื่อใช้ตำแหน่งของ Samsung</string>
 </resources>

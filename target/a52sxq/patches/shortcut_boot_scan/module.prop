@@ -1,0 +1,4 @@
+id=a52sxq_shortcut_boot_scan
+name=App shortcuts are not read again from every app at each start
+author=K4
+description=On the first unlock after a start, ShortcutService.checkPackageChanges() reads the shortcut list of every installed app while it holds the service lock: 5.2 to 8.4 s in the dumpsys shortcut of saved bug reports. The home screen's shortcut queries wait for it. The S26 build passes 0 as the time of the last scan; the A52s stock (Android 14) passes the stored time, so only apps updated since then are read. This brings the stored time back. Every app is still read after a flash (the partition digest that PackageManager uses, because ro.build.fingerprint is the same in each K4 build) and after a backup is restored.

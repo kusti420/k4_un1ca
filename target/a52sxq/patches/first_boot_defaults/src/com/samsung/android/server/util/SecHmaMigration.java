@@ -99,6 +99,27 @@ final class SecHmaMigration {
         if (!value.equals(SystemProperties.get(key, ""))) throw new IllegalStateException();
     }
 
+    private static final String STAMP = PREFIX + "stamp";
+
+    /** Tells readers that remember the list (HideAppListStore.STAMP) to look again. */
+    private static void newStamp() {
+        checkedSet(STAMP, Long.toString(System.nanoTime() & ~1L));
+    }
+
+    /**
+     * Every boot: without a stamp (updated from a build that had none) or with an odd one (a writer died half way)
+     * readers read the whole list on every check. Nobody remembers anything from before the boot, so what is stored
+     * now can be given a stamp. A failure only leaves the slow reads.
+     */
+    static void settleStamp() {
+        try {
+            String now = SystemProperties.get(STAMP, "");
+            if (now.isEmpty() || (now.charAt(now.length() - 1) & 1) != 0) newStamp();
+        } catch (RuntimeException e) {
+            Slog.w(TAG, "hma_list stamp not set", e);
+        }
+    }
+
     private static void snapshot() {
         String old = load();
         int length = old == null ? 0 : old.length();
@@ -168,6 +189,8 @@ final class SecHmaMigration {
                 discardSnapshot();
                 SystemProperties.set(key, "pending");
                 if (!"pending".equals(SystemProperties.get(key, ""))) return false;
+                // Readers that remember the list (HideAppListStore) look again, and remember nothing while pending.
+                newStamp();
             } else if (!edited && !"pending".equals(state)) {
                 return false;
             }
@@ -186,6 +209,7 @@ final class SecHmaMigration {
                 // A failed cleanup can now be retried independently of edits.
                 SystemProperties.set(key, "ready");
                 if (!"ready".equals(SystemProperties.get(key, ""))) return false;
+                newStamp();
             }
             discardSnapshot();
         } catch (RuntimeException e) {

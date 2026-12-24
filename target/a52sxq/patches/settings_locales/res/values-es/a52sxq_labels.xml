@@ -186,7 +186,7 @@
         <item>V@0530.0 (de fábrica, 2021)</item>
         <item>V@0530.55.1 (de fábrica, 2025)</item>
         <item>V@0849.0 (sept. 2025, predeterminado)</item>
-        <item>V@0863.1 (dic. 2025)</item>
+        <item>V@0863.1 (dic. 2025) · Experimental</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">Resolución de pantalla, resolución, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">Modo de música solo con teclas y con Android apagado. Desactivado: Abyss no deja rastro en el sistema hasta que lo actives.</string>
@@ -312,4 +312,6 @@
     <string name="sec_ext_vulkan_title">Renderizador Vulkan</string>
     <string name="sec_ext_zram_zstd_summary">Caben más apps en la memoria, pero se usa más la CPU. Se aplica tras reiniciar.</string>
     <string name="sec_ext_zram_zstd_title">Más compresión de RAM (zstd)</string>
+    <string name="sec_ext_lock_shortcut_corners_title">Accesos directos de bloqueo cerca de las esquinas</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Acerca a las esquinas los dos botones inferiores de la pantalla de bloqueo, como Teléfono y Cámara. Desactívalo para usar la posición de Samsung</string>
 </resources>

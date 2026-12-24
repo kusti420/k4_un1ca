@@ -72,7 +72,7 @@ final class SlimThumbs {
     // reflection, looked up once
     private static boolean sLooked;
     private static Object sManager;
-    private static Method sGetSnapshot, sFromSnapshot, sSnapshotId, sCaptureTime;
+    private static Method sGetSnapshot, sFromSnapshot, sSnapshotId, sCaptureTime, sCloseBuffer;
 
     private static synchronized void lookUp() {
         if (sLooked) return;
@@ -85,6 +85,7 @@ final class SlimThumbs {
             sFromSnapshot = ThumbnailData.class.getMethod("fromSnapshot", snapshot);
             sSnapshotId = snapshot.getMethod("getId");
             sCaptureTime = snapshot.getMethod("getCaptureTime");
+            sCloseBuffer = snapshot.getMethod("closeBuffer");
         } catch (Throwable t) {
             Log.w(TAG, "TaskSnapshotManager unavailable, previews at full resolution", t);
             sGetSnapshot = null;
@@ -156,17 +157,21 @@ final class SlimThumbs {
         String why = "";
         if (sGetSnapshot != null) {
             for (int res : new int[] {RESOLUTION_LOW, RESOLUTION_ANY}) {
+                // ours to close (the system counts its users) until fromSnapshot takes it, which closes it itself
+                Object owned = null;
                 try {
                     Object snapshot = sGetSnapshot.invoke(sManager, taskId, res);
                     if (snapshot == null) {
                         why += (why.isEmpty() ? "" : "; ") + "no snapshot at resolution " + res;
                         continue;
                     }
+                    owned = snapshot;
                     long key = SlimLogic.snapshotKey((Long) sSnapshotId.invoke(snapshot), (Long) sCaptureTime.invoke(snapshot));
                     synchronized (sCache) {
                         if (sCache.get(taskId) != request) return null;
                         if (request.bitmap != null && request.key == key) return request.bitmap;
                     }
+                    owned = null;
                     Bitmap b = usable(sFromSnapshot.invoke(null, snapshot));
                     if (b == null) {
                         why += (why.isEmpty() ? "" : "; ") + "snapshot at resolution " + res + " could not be wrapped";
@@ -175,6 +180,14 @@ final class SlimThumbs {
                     return publish(taskId, request, key, scaled(b, request.width));
                 } catch (Throwable t) {
                     why += (why.isEmpty() ? "" : "; ") + "TaskSnapshotManager: " + t;
+                } finally {
+                    if (owned != null) {
+                        try {
+                            sCloseBuffer.invoke(owned);
+                        } catch (Throwable t) {
+                            Log.w(TAG, "snapshot of task " + taskId + " not closed", t);
+                        }
+                    }
                 }
             }
         }

@@ -24,7 +24,7 @@ def load(root, patch, cls):
                    cls)
 
 
-def props(root, model, package, app, gphotos):
+def props(root, model, package, app, gphotos, isolated):
     """(effects on the process, PackageManager calls, debug log) of one init."""
     effects, log, count = [], [], collections.Counter()
 
@@ -39,6 +39,8 @@ def props(root, model, package, app, gphotos):
         "Landroid/content/Context;->getPackageName": lambda c: package,
         "Landroid/content/Context;->getPackageManager": lambda c: "pm",
         "Landroid/content/pm/PackageManager;->getApplicationInfo": info,
+        "Landroid/os/Process;->isIsolated": lambda: isolated,
+        "Landroid/content/Context;->getApplicationInfo": lambda c: Obj("ApplicationInfo", flags=app),
         "Landroid/text/TextUtils;->isEmpty": lambda s: not s,
         "Ljava/lang/String;->equals": lambda s, o: s == o,
         "Ljava/lang/String;->startsWith": lambda s, o: s.startswith(o),
@@ -61,6 +63,44 @@ def props(root, model, package, app, gphotos):
     # everything init leaves behind that another method reads
     left = (statics.get("sPackageName"), statics.get("sContext") is context, statics.get("sSpoofModelProp"))
     return (effects, left), count["pm"], log
+
+
+KNOX = "Lcom/samsung/android/core/compat/KnoxPatchHooks;"
+
+
+def knox(root, package, app, isolated):
+    """(what KnoxPatchHooks.init leaves behind, PackageManager calls)."""
+    count = collections.Counter()
+
+    def info(pm, name, flags):
+        count["pm"] += 1
+        if isinstance(app, str):
+            raise JavaError(app)
+        return Obj("ApplicationInfo", flags=app)
+
+    patch = next((Path(root).resolve().parent / "knoxpatch/framework.jar").glob("*.patch")).read_text()
+    file = next(line.split("/", 1)[1] for line in patch.split("\n")
+                if line.startswith("+++ ") and line.endswith("KnoxPatchHooks.smali"))
+    code = {k: v for k, v in methods(patch_text(patch, file), KNOX).items() if "->init(" in k}
+    mocks = {
+        "Landroid/content/Context;->getPackageName": lambda c: package,
+        "Landroid/content/Context;->getPackageManager": lambda c: "pm",
+        "Landroid/content/pm/PackageManager;->getApplicationInfo": info,
+        "Landroid/os/Process;->isIsolated": lambda: isolated,
+        "Landroid/content/Context;->getApplicationInfo": lambda c: Obj("ApplicationInfo", flags=app),
+        "Landroid/text/TextUtils;->isEmpty": lambda s: not s,
+        "Ljava/lang/String;->equals": lambda s, o: s == o,
+        "Ljava/lang/StringBuilder;-><init>": lambda b, s: b.append(s),
+        "Ljava/lang/StringBuilder;->append": lambda b, s: b.append(s) or b,
+        "Ljava/lang/StringBuilder;->toString": "".join,
+        "Ljava/lang/Object;->getClass": lambda e: e.args[0],
+        "Ljava/lang/Class;->getName": lambda c: c,
+        KNOX + "->dlog": lambda m: None,
+    }
+    vm = VM(code, mocks, {})
+    vm.call(KNOX + "->init(Landroid/content/Context;)V", Obj("Context"))
+    statics = {k.split("->")[1].split(":")[0]: v for k, v in vm.statics.items()}
+    return statics, count["pm"]
 
 
 def dev(root, package, name, switch, boot, apps):
@@ -92,9 +132,12 @@ def main(root, older=None):
     apps = [0, 0x1, 0x80, 0x81, 0x4, "Ljava/lang/SecurityException;",
             "Landroid/content/pm/PackageManager$NameNotFoundException;", "null"]
     n = 0
-    for model, package, app, gphotos in itertools.product(
-            ("SM-S901B", "SM-S901U1", "SM-A528B", "SM-G991B"), packages, apps, (False, True)):
-        case = (model, package, app, gphotos)
+    for model, package, app, gphotos, isolated in itertools.product(
+            ("SM-S901B", "SM-S901U1", "SM-A528B", "SM-G991B"), packages, apps, (False, True), (False, True)):
+        # outside an isolated process the own package's ApplicationInfo is always there
+        if not isolated and not isinstance(app, int):
+            continue
+        case = (model, package, app, gphotos, isolated)
         result, calls, log = props(root, *case)
         n += 1
         s901 = model.startswith("SM-S901")
@@ -104,7 +147,7 @@ def main(root, older=None):
             if result[0] != want:
                 failures.append("init %s: %s, want %s" % (case, result[0], want))
         asks = s901 and package != "" and not package.startswith(("com.sec", "com.samsung"))
-        if calls > (1 if asks or package == "com.google.android.apps.photos" and s901 else 0):
+        if calls > (1 if isolated and asks or isolated and package == "com.google.android.apps.photos" and s901 else 0):
             costs.append("init %s: %d PackageManager call(s)" % (case, calls))
         if calls and isinstance(app, str) and not any(x.startswith("sIsUserApp = false; ") for x in log):
             failures.append("init %s: no log line for the failed query" % (case,))
@@ -113,6 +156,23 @@ def main(root, older=None):
             if old[0] != result:
                 failures.append("init %s: %s, older code %s" % (case, result, old[0]))
     print("hooks: init %d cases" % n)
+
+    n = 0
+    for package, app, isolated in itertools.product(packages + ["com.samsung.android.fmm"], apps[:-1], (False, True)):
+        if not isolated and not isinstance(app, int):
+            continue
+        case = (package, app, isolated)
+        statics, calls = knox(root, *case)
+        n += 1
+        if package:
+            want = isinstance(app, int) and not app & 0x81
+            if bool(statics.get("sSpoofKnox")) != want:
+                failures.append("knox %s: sSpoofKnox %s, want %s" % (case, statics.get("sSpoofKnox"), want))
+        if calls and not isolated:
+            costs.append("knox %s: %d PackageManager call(s)" % (case, calls))
+        if older and knox(older, *case)[0] != statics:
+            failures.append("knox differs from older code: %s" % (case,))
+    print("hooks: knox init %d cases" % n)
 
     n = 0
     for package, name, switch, boot, listed in itertools.product(

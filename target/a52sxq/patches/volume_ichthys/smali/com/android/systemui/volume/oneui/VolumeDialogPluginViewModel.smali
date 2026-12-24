@@ -66,30 +66,35 @@
 
 # virtual methods
 .method dismissNow()V
-    .registers 2
+    .registers 3
 
     .line 53
     iget-object v0, p0, Lcom/android/systemui/volume/oneui/VolumeDialogPluginViewModel;->showing:Lcom/android/systemui/volume/oneui/VolumeDialog;
 
     .line 54
-    if-eqz v0, :cond_9
+    const/4 v1, 0x0
 
-    .line 56
-    :try_start_4
-    invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->dismiss()V
-    :try_end_7
-    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_7} :catch_8
+    iput-object v1, p0, Lcom/android/systemui/volume/oneui/VolumeDialogPluginViewModel;->showing:Lcom/android/systemui/volume/oneui/VolumeDialog;
 
-    .line 58
-    goto :goto_9
+    .line 55
+    if-eqz v0, :cond_c
 
     .line 57
-    :catch_8
+    :try_start_7
+    invoke-virtual {v0}, Lcom/android/systemui/volume/oneui/VolumeDialog;->dismiss()V
+    :try_end_a
+    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_a} :catch_b
+
+    .line 59
+    goto :goto_c
+
+    .line 58
+    :catch_b
     move-exception v0
 
-    .line 60
-    :cond_9
-    :goto_9
+    .line 61
+    :cond_c
+    :goto_c
     return-void
 .end method
 

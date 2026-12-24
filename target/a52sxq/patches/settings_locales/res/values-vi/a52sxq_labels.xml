@@ -262,6 +262,8 @@
         <item>V@0530.0 (gốc, 2021)</item>
         <item>V@0530.55.1 (gốc, 2025)</item>
         <item>V@0849.0 (tháng 9/2025, mặc định)</item>
-        <item>V@0863.1 (tháng 12/2025)</item>
+        <item>V@0863.1 (tháng 12/2025) · Thử nghiệm</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Lối tắt màn hình khóa gần các góc hơn</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Đưa hai nút ở cuối màn hình khóa, như Điện thoại và Camera, đến gần các góc hơn. Tắt để dùng vị trí của Samsung</string>
 </resources>

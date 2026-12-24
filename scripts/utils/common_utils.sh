@@ -178,6 +178,32 @@ _HANDLE_SPECIAL_CHARS()
 }
 # ]
 
+# _RECORD_PREBUILT_ORIGIN <source file/dir> <work dir file/dir>
+# Keeps which file of prebuilts/ each APK/jar in the work dir was last added from
+# (configs/prebuilt_origins: <path in the work dir><TAB><prebuilt file>), for regen_app_profiles.sh: once a patch has
+# rebuilt the file, nothing else says whose profile belongs to it. Adding it from elsewhere drops the record.
+_RECORD_PREBUILT_ORIGIN()
+{
+    local SOURCE_FILE="${1%/.}"
+    local TARGET_FILE="${2%/.}"
+    local LIST="$WORK_DIR/configs/prebuilt_origins"
+    local FILE REL
+
+    [[ "$SOURCE_FILE" == "$SRC_DIR/prebuilts/"* ]] || [ -f "$LIST" ] || return 0
+
+    while IFS= read -r FILE; do
+        [[ "$FILE" == *.apk || "$FILE" == *.jar ]] || continue
+        REL="${TARGET_FILE#"$WORK_DIR/"}${FILE#"$SOURCE_FILE"}"
+
+        if [ -f "$LIST" ]; then
+            REL="$REL" awk -F '\t' '$1 != ENVIRON["REL"]' "$LIST" > "$LIST.tmp" && mv -f "$LIST.tmp" "$LIST" || return 1
+        fi
+        if [[ "$SOURCE_FILE" == "$SRC_DIR/prebuilts/"* ]]; then
+            printf '%s\t%s\n' "$REL" "$FILE" >> "$LIST" || return 1
+        fi
+    done < <(if [ -d "$SOURCE_FILE" ]; then find "$SOURCE_FILE" -name "*.apk" -o -name "*.jar"; else echo "$SOURCE_FILE"; fi)
+}
+
 # ADD_TO_WORK_DIR <source> <partition> <file/dir> <user> <group> <mode> <label>
 # Adds the supplied file/directory in work dir along with its entries in fs_config/file_context.
 #
@@ -272,6 +298,8 @@ ADD_TO_WORK_DIR()
         fi
         EVAL "cp -a -T \"$SOURCE_FILE\" \"$TARGET_FILE\"" || exit 1
     fi
+
+    _RECORD_PREBUILT_ORIGIN "$SOURCE_FILE" "$TARGET_FILE" || return 1
 
     local ENTRY="${TARGET_FILE//$WORK_DIR\//}"
     [[ "$PARTITION" == "system" ]] && ENTRY="${ENTRY//system\/system\//system/}"

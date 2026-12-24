@@ -231,14 +231,14 @@ public final class DialogScene implements Scene {
             ShoalTileView anchor = find(panel, ShoalTileView.class);
             Class<?> torch = null;
             for (Class<?> k : ShoalFlashlightPopup.class.getDeclaredClasses()) if (k.getSimpleName().equals("Torch")) torch = k;
-            java.lang.reflect.Constructor<?> tk = torch.getDeclaredConstructors()[0];
+            java.lang.reflect.Constructor<?> tk = ours(torch);
             tk.setAccessible(true);
             Object[] args = new Object[tk.getParameterCount()];
             for (int i = 0; i < args.length; i++) {
                 Class<?> t = tk.getParameterTypes()[i];
                 args[i] = t == android.hardware.camera2.CameraManager.class ? pc.getSystemService(t) : allocate(t);
             }
-            java.lang.reflect.Constructor<?> pk = ShoalFlashlightPopup.class.getDeclaredConstructors()[0];
+            java.lang.reflect.Constructor<?> pk = ours(ShoalFlashlightPopup.class);
             pk.setAccessible(true);
             Object popup = pk.newInstance(pc, panel, anchor, tile(pc, "Flashlight", null), tk.newInstance(args));
             for (Method m : ShoalPanelView.class.getDeclaredMethods()) if (m.getName().equals("showPopup")) { m.setAccessible(true); m.invoke(panel, popup); }
@@ -827,5 +827,13 @@ public final class DialogScene implements Scene {
         if (dialog != null) {
             try { dialog.dismiss(); } catch (Throwable ignored) { }
         }
+    }
+
+    /** The class's own constructor: Robolectric adds an empty one, and the order of the two differs between runs. */
+    private static java.lang.reflect.Constructor<?> ours(Class<?> c) {
+        java.lang.reflect.Constructor<?> most = null;
+        for (java.lang.reflect.Constructor<?> k : c.getDeclaredConstructors())
+            if (most == null || k.getParameterCount() > most.getParameterCount()) most = k;
+        return most;
     }
 }

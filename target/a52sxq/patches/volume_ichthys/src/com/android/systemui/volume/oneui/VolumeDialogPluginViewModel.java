@@ -51,6 +51,7 @@ final class VolumeDialogPluginViewModel implements VolumeDialogVisibilityInterac
     /** OneUiVolume.fail: take the dialog down at once. */
     void dismissNow() {
         VolumeDialog d = showing;
+        showing = null; // the dismiss listener runs nothing after a failure
         if (d != null) {
             try {
                 d.dismiss();

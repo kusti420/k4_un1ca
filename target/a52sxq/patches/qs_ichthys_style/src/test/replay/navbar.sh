@@ -5,7 +5,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 SRC_DIR="${SRC_DIR:-$(cd "$ROOT/../../../.." && pwd)}"
-APK="$SRC_DIR/out/target/a52sxq/apktool/system_ext/priv-app/SystemUI/SystemUI.apk"
+OUT="${OUT_DIR:-$SRC_DIR/out}"
+APK="$OUT/target/a52sxq/apktool/system_ext/priv-app/SystemUI/SystemUI.apk"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 python3 -I - "$ROOT" "$APK" "$TMP" <<'PY'
@@ -41,7 +42,7 @@ assert open(one(names[0])).read() == patched, "second pass changed the class"
 editor = open(root + "/smali/com/android/systemui/samsung/quicksetting/shoal/ShoalEditView.smali").read()
 assert '"k4SetPanelSurface"' in editor and "->surface(ZII)I" in editor, "the editor does not report its surface"
 PY
-java -cp "$SRC_DIR/out/tools/bin/apktool.jar" com.android.tools.smali.smali.Main a -a 34 -o "$TMP/lightbar.dex" \
+java -cp "$OUT/tools/bin/apktool.jar" com.android.tools.smali.smali.Main a -a 34 -o "$TMP/lightbar.dex" \
     "$TMP/smali/com/android/systemui/statusbar/phone/LightBarControllerImpl.smali"
 test -s "$TMP/lightbar.dex"
 echo "Navigation bar patch passed"

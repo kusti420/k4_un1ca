@@ -29,6 +29,9 @@ import com.android.systemupdater.DownloadTimeoutTest.*;""")
         code = code.replace("= baseUrl();", '= "http://fixture/";')
         code = code.replace('"/data/ota_package"', '"ota"').replace('"/cache/recovery/openrecoveryscript"', '"unused-queue"')
         code = code.replace('new File("ota")', 'new FixtureDirectory("ota")')
+        if name == "DownloadService.java":
+            # The fixture ZIP has 5 MiB: flush it as often in proportion.
+            code = code.replace("SYNC_EVERY = 64L << 20", "SYNC_EVERY = 1L << 20")
         if name == "Ota.java":
             code += (here / "Ownership.java").read_text()
         (root / name).write_text(code)
@@ -111,6 +114,15 @@ import com.android.systemupdater.DownloadTimeoutTest.*;""")
             failed.append(case)
     assert not failed, f"a missed boot broadcast was not made up for: {failed}"
     print("PASS missed BOOT_COMPLETED: screen, daily check and download finish the old job, one notice")
+
+    failed = []
+    for case in ("lost-link", "lost-process"):
+        try:
+            replay(case, root / case, BOOT="2")
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            failed.append(case)
+    assert not failed, f"an interrupted download was not continued: {failed}"
+    print("PASS connection closed early, process killed: the download continues with the bytes on disk")
 
     for case in ("tight-queued", "roomy-queued", "rehash-queued", "script-queued",
                  "job-legacy-changed", "job-legacy-denied-changed", "job-legacy-reused", "job-legacy-roundtrip",

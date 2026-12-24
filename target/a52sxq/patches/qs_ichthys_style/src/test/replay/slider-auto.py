@@ -9,7 +9,8 @@ slider = (root / "com/android/systemui/samsung/quicksetting/shoal/ShoalBrightnes
 names = ("toggleAuto toggleFloor finishDrag writeFloor readFloor updatePills enabledForUser canChange "
          "performAccessibilityAction onNight watch readSettings restricted setListening release").split()
 methods = []
-for name in names + ["acceptsInput", "canToggle", "refreshModes", "automatic", "rebindUser", "stopObserving", "sameUser"]:
+for name in names + ["acceptsInput", "canToggle", "refreshModes", "automatic", "rebindUser", "observe", "unwatch", "quiet",
+                     "unobserve", "sameUser"]:
     match = re.search(r"^    (?:(?:private|public) )?(?:static )?(?:void|boolean) " + name + r"\(.*?^    }",
                       slider, re.M | re.S)
     if match:
@@ -63,7 +64,11 @@ class Probe extends Parent {
     static class ContentResolver {
         int night, scheduled;
         java.util.Map<String, ContentObserver> subscriptions=new java.util.HashMap<>();
-        void registerContentObserver(String k,boolean b,ContentObserver o){subscriptions.put(k,o);}
+        static int registrations;
+        String failKey;
+        void registerContentObserver(String k,boolean b,ContentObserver o){
+            if(k.equals(failKey))throw new SecurityException();
+            registrations++;subscriptions.put(k,o);}
         void unregisterContentObserver(ContentObserver o){subscriptions.values().removeIf(x->x==o);}
         void notifyKey(String k){if(subscriptions.containsKey(k))subscriptions.get(k).onChange(false);}
         int mode, enabled, calls;
@@ -145,6 +150,8 @@ class Probe extends Parent {
     ShoalDialogs.DialogUser user;
     BroadcastReceiver userReceiver;
     ContentObserver observer;
+    ContentResolver observed;
+    ShoalDialogs.DialogUser observedUser;
     Object main;
     boolean nightTinted;
     int shape;
@@ -331,8 +338,32 @@ class Probe extends Parent {
         p.owner.switched();
         check(second.cr.subscriptions.size()==8 && p.nightMode==2,"recover identity");
         p.setListening(false);
-        check(p.owner.receiver==null && p.cr.subscriptions.isEmpty() && second.cr.subscriptions.isEmpty(),
-              "detach cleans up");
+        ContentObserver kept=second.cr.subscriptions.get("eye");
+        check(p.owner.receiver!=null && p.cr.subscriptions.isEmpty() && second.cr.subscriptions.size()==8,
+              "a close keeps one set, the foreground user's");
+        second.cr.night=0;second.cr.notifyKey("eye");p.owner.switched();
+        check(p.nightMode==2 && p.user==null,"closed ignores changes and switches");
+        int before=ContentResolver.registrations;
+        for(int i=0;i<10;i++){p.setListening(true);p.setListening(false);}
+        check(ContentResolver.registrations==before && second.cr.subscriptions.get("eye")==kept,
+              "10 opens register nothing again");
+        second.cr.night=1;p.setListening(true);
+        check(p.nightMode==2 && p.nightTinted,"an open reads what changed while closed");
+        second.cr.night=0;second.cr.notifyKey("eye");
+        check(p.nightMode==0 && !p.nightTinted,"the kept observer still delivers");
+        p.setListening(false);
+        ShoalDialogs.DialogUser.foreground=p.owner;
+        p.setListening(true);
+        check(second.cr.subscriptions.isEmpty() && p.cr.subscriptions.size()==8 && p.user.context==p.owner,
+              "a switch while closed moves the set");
+        p.setListening(false);
+        ShoalDialogs.DialogUser.foreground=second;
+        second.cr.failKey="eye";
+        p.setListening(true);p.setListening(false);
+        second.cr.failKey=null;
+        p.setListening(true);
+        check(second.cr.subscriptions.size()==8 && p.cr.subscriptions.isEmpty(),"a failed set is retried");
+        p.setListening(false);
         second.policy.blocked=true;
         p.setListening(true);
         p.toggleAuto();
@@ -340,7 +371,7 @@ class Probe extends Parent {
               "foreground policy");
         BroadcastReceiver previous=p.owner.receiver;
         p.release();
-        check(p.owner.receiver==null && second.cr.subscriptions.isEmpty(),"release");
+        check(p.owner.receiver==null && second.cr.subscriptions.isEmpty() && p.cr.subscriptions.isEmpty(),"release");
         ShoalDialogs.DialogUser.foreground=p.owner;
         p.setListening(true);
         if(previous!=null)previous.onReceive(p.owner,new Intent());

@@ -25,6 +25,7 @@ python3 "$HERE/gpu_import.py" "$U/GpuDriverActivity.java" "$TMP/GpuDriverActivit
 "$JAVA" -cp "$TMP" com.samsung.android.settings.extended.integrity.KeyboxHealthHostTest
 "$JAVA" -cp "$TMP" com.samsung.android.settings.extended.kernel.KernelHostTest
 python3 "$HERE/ui.py" "$HERE/.." "$TMP" "$JAVAC" "$JAVA"
+python3 "$HERE/kernel_confirm.py" "$HERE/.." "$TMP" "$JAVAC" "$JAVA"
 
 # Exercise picker callbacks and mirrored SettingsProvider failures in isolation.
 python3 "$HERE/selection_ui.py"

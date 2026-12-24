@@ -1,0 +1,11 @@
+--- a/smali/com/samsung/android/hardware/secinputdev/taas/ExternalApi.smali
++++ b/smali/com/samsung/android/hardware/secinputdev/taas/ExternalApi.smali
+@@ -602,7 +602,7 @@
+ .method public static getInHouse()Z
+     .locals 1
+ 
+-    sget-boolean v0, Lcom/samsung/android/hardware/secinputdev/utils/SemInputFeatures;->IS_IN_HOUSE_PROJECT:Z
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method

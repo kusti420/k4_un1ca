@@ -135,6 +135,9 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
     private int nightMode = ShoalSteps.MODE_OFF;
     private boolean nightTinted;
     private ContentObserver observer;
+    /** The resolver {@link #observer} is registered on, and whose it is once all keys are in. Kept while closed. */
+    private ContentResolver observed;
+    private ShoalDialogs.DialogUser observedUser;
     private ShoalDialogs.DialogUser user;
     private BroadcastReceiver userReceiver;
     private VelocityTracker velocity;
@@ -275,6 +278,7 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         controller.release();
         listening = false;
         watch(false);
+        unwatch();
         bindNight(null);
     }
 
@@ -323,8 +327,16 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         return user != null && user.active();
     }
 
+    /**
+     * The receiver and the observers live until {@link #release()}: a close keeps them and both ignore what arrives
+     * while closed. The next open registers again only for another foreground account.
+     */
     private void watch(boolean on) {
-        if (on) {
+        if (!on) {
+            quiet();
+            return;
+        }
+        if (userReceiver == null) {
             userReceiver = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context c, Intent i) {
@@ -338,19 +350,22 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
                 userReceiver = null;
                 Log.w(ShoalQs.TAG, "brightness: user receiver", t);
             }
-            rebindUser();
-        } else {
-            stopObserving();
-            try {
-                if (userReceiver != null) getContext().unregisterReceiver(userReceiver);
-            } catch (Throwable t) {
-                Log.w(ShoalQs.TAG, "brightness: user receiver off", t);
-            }
-            userReceiver = null;
         }
+        rebindUser();
     }
 
-    private void stopObserving() {
+    private void unwatch() {
+        unobserve();
+        try {
+            if (userReceiver != null) getContext().unregisterReceiver(userReceiver);
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "brightness: user receiver off", t);
+        }
+        userReceiver = null;
+    }
+
+    /** Closed or switching: no account is shown and a click still queued is dropped. */
+    private void quiet() {
         if (user != null) {
             // A posted click belongs to the account that pressed the pill.
             for (Pill pill : new Pill[]{auto, floorPill, night}) {
@@ -358,13 +373,18 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
                 pill.setPressed(false);
             }
         }
+        user = null;
+    }
+
+    private void unobserve() {
         try {
-            if (observer != null) user.context.getContentResolver().unregisterContentObserver(observer);
+            if (observer != null) observed.unregisterContentObserver(observer);
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "brightness: observer off", t);
         }
         observer = null;
-        user = null;
+        observed = null;
+        observedUser = null;
     }
 
     /** Settings and observers must follow the foreground account, even while the panel stays open. */
@@ -379,13 +399,19 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
         // display snapshot even when stopObserving() already cleared the previous user.
         known = false;
         controller.refreshForUser();
-        stopObserving();
-        user = ShoalDialogs.DialogUser.capture(getContext());
+        quiet();
+        if (observedUser != null && observedUser.active()) {
+            user = observedUser;
+        } else {
+            unobserve();
+            user = ShoalDialogs.DialogUser.capture(getContext());
+        }
         autoMode = showAuto = floorEnabled = nightTinted = false;
         nightMode = ShoalSteps.MODE_OFF;
         floorLevel = 0f;
         restrictedNow = true;
         if (!sameUser()) {
+            unobserve();
             user = null;
             bindNight(null);
             updatePills();
@@ -393,8 +419,15 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
             return;
         }
         restricted();
+        if (observer == null) observe();
+        readSettings();
+        bindNight(panel.findTile(NIGHT_TILE));
+    }
+
+    private void observe() {
         try {
             ContentResolver cr = user.context.getContentResolver();
+            observed = cr;
             observer = new ContentObserver(main) {
                 @Override
                 public void onChange(boolean selfChange) {
@@ -410,11 +443,10 @@ final class ShoalBrightnessSlider extends FrameLayout implements ShoalBrightness
             cr.registerContentObserver(Settings.System.getUriFor(ShoalColorDialogs.EC_ON), false, observer);
             cr.registerContentObserver(Settings.System.getUriFor(ShoalColorDialogs.EC_SCHEDULED), false, observer);
             cr.registerContentObserver(Settings.System.getUriFor(ShoalColorDialogs.EC_TYPE), false, observer);
+            observedUser = user;    // only a complete set is kept for the next open
         } catch (Throwable t) {
             Log.w(ShoalQs.TAG, "brightness: settings observer", t);
         }
-        readSettings();
-        bindNight(panel.findTile(NIGHT_TILE));
     }
 
     private void readSettings() {

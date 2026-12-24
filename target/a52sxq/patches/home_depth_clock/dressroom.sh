@@ -80,6 +80,13 @@ def h2(body):
     body = body.replace("    .locals %d\n\n" % n, "    .locals %d\n\n    move-object v%d, p0\n\n" % (n + 1, n), 1)
     return body.replace("    return-void\n", "    invoke-static {v%d}, %s->afterComponents(%s)V\n\n    return-void\n" % (n, HC, med))
 patch(f, "public final w(Landroid/os/Bundle;)V", h2, "ComponentMediator.w -> HomeClock.afterComponents")
+# ... and at its onDestroy, which releases the pictures the editor's drawing kept
+def h3(body):
+    n = nlocals(body)
+    hdr = "    .locals %d\n\n" % n
+    assert body.count(hdr) == 1 and low(body, "p0"), "ComponentMediator.onDestroy"
+    return body.replace(hdr, hdr + "    invoke-static {p0}, %s->end(%s)V\n\n" % (HC, med), 1)
+patch(f, "public final onDestroy()V", h3, "ComponentMediator.onDestroy -> HomeClock.end")
 
 # 2. ItemEditorController / BlurItemController: their item set (Set) goes through HomeClock.filter
 for text, what in (('"inflateEditor: "', "ItemEditorController"), ('"BlurItemController"', "BlurItemController")):

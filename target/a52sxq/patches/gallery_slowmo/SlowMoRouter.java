@@ -4,7 +4,7 @@
 // (currentPackageName, currentApplication), android.os.SystemProperties (getInt) and android.os.ServiceManager
 // (checkService), dex it with "d8 --release --min-api 34 --no-desugaring", disassemble with the baksmali inside
 // apktool.jar (com.android.tools.smali.baksmali.Main d), then put "blacklist" in front of every field and method name
-// and keep the comment block at the top of SlowMoRouter.smali.
+// and keep the comment block at the top of SlowMoRouter.smali. The save classes (save_smali/): build_save.sh.
 package com.samsung.android.media.slowmo;
 
 import android.app.ActivityThread;

@@ -1,0 +1,4 @@
+id=a52sxq_device_config_unchanged
+name=Google flag syncs only count flags that really changed
+author=K4
+description=SettingsState.setSettingsLocked decides "changed" by comparing String references, and Google Play services always sends new String objects, so each sync marks every flag of the namespace as changed (MEASURED in three saved dumps: 13984 of 14027 recorded device_config changes have the same old and new value; about 2000 flags after a boot). For each one Samsung's history keeper then works, RegiStar (if installed) gets a database insert (one dump: 52 s of SQL and 33 s of CPU in its process within 90 s of starting, all its inserts together), observers are notified, app caches are dropped and settings_config.xml is written again. Setting.update already returns whether anything (value, default, package, tag, restore flag) changed; its answer is now used. A real change is handled exactly as before.

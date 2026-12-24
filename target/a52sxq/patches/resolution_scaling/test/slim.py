@@ -16,7 +16,7 @@ for expression in ('if (newConfig.densityDpi == mDensityDpi) return;', 'if (mRoo
 def read(module):
     return (root/module/'customize.sh').read_text()
 home = read('resolution_launcher_edge')
-lock = read('lockscreen_shortcut_corners')
+lock = (root/'lockscreen_shortcut_corners/src/com/android/systemui/statusbar/phone/LockShortcutPosition.java').read_text()
 fp = read('fingerprint')
 if any(s not in home for s in ('%sdp</dimen>', 's = s.replace(old, new)')):
     raise ValueError('Home edge conversion missing')
@@ -25,7 +25,7 @@ for key in ('window_width_on_trigger','touch_minimum_width'):
     val, = re.findall(r'\("'+key+r'", "[\d.]+", "([\d.]+)"\)', home)
     dims[key] = float(val)
 for key in ('bottom','side'):
-    val, = re.findall(r'\("keyguard_default_shortcut_'+key+r'_margin", "([\d.]+)dp"\)',lock)
+    val, = re.findall(r'\b'+key.upper()+r'_DP\s*=\s*([\d.]+)f\b',lock)
     dims['lock_'+key] = float(val)
 if not re.search(r'density:F\s+const/high16 v12, 0x42100000[^\n]*\s+mul-float/2addr v11, v12\s+float-to-int v11, v11',fp):
     raise ValueError('review fingerprint Now Bar offset')

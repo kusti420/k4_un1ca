@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnLayoutChangeListener;
 
 
 # instance fields
@@ -24,13 +24,15 @@
 
 
 # virtual methods
-.method public final run()V
-    .registers 2
+.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
+    .registers 11
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda44;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$G-eC9E4kE95l7siPMKAz5B03XSM(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
+    move-object p0, v0
+
+    invoke-virtual/range {p0 .. p9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$13$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
 
     return-void
 .end method

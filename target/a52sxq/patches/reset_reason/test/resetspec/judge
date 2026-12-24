@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reference judge for resetspec.md. Usage: python3 -I judge.py [--rr-only] FILE...   prints: file<TAB>verdict<TAB>reason
+"""Reference judge for resetspec.md. Usage: python3 -I judge [--rr-only] FILE...   prints: file<TAB>verdict<TAB>reason
 A case file has key=value lines, then optionally "[entry]" and the newest bootloader entry as text.
 Values: a number, "missing" (never read, not in the report) or "unreadable" (read failed, wrong magic)."""
 import re, sys, os

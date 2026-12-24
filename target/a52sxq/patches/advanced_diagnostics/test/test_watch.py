@@ -57,8 +57,12 @@ STUBS = {
             public static String getUriFor(String k){return k;}
         }''',
     'android.os.SemSystemProperties': '''
-        public static String abyss="off", enabled="1";
-        public static String get(String s){return s.equals("sys.abyss.state")?abyss:enabled;}''',
+        public static String enabled="1";
+        // SystemUI is platform_app; of the Abyss properties the policy lets it read the switch only
+        // (abyss.cil). A denied read returns "" on the phone, so the value would never be known.
+        public static String get(String s){
+            assert s.equals("persist.abyss.enabled") : "SystemUI may not read "+s;
+            return enabled;}''',
     'android.content.res.Configuration': '''
         public static int SEM_DESKTOP_MODE_ENABLED=1, SEM_DESKTOP_MODE_DISABLED=0;
         public int semDesktopModeEnabled;
@@ -224,7 +228,7 @@ public class Verify {
         assert c.r.watched.contains("auto_adjust_touch") : c.r.watched;
         expect("touch_sensitivity=off","font_scale=same","rotation=same","package_version=good","default_home=same",
             "default_dialer=same","doze=same","tuning=same","property=same","permission=same",
-            "dex=idle","abyss=idle","camera=unknown","hotspot=idle",
+            "dex=idle","camera=unknown","hotspot=idle",
             "camera_other=unknown","owner_foreground=on");
         assert c.userSwitch;
         UserManager.foreground=false;
@@ -238,11 +242,11 @@ public class Verify {
         UserManager.denied=false;UserManager.foreground=true;
         event(Intent.ACTION_USER_SWITCHED);
         expect("user_switch=changed","owner_foreground=on");
-        c.r.raw="PRIVATE2"; SemSystemProperties.abyss="entering"; SemSystemProperties.enabled="0";
+        c.r.raw="PRIVATE2"; SemSystemProperties.enabled="0";
         c.config.semDesktopModeEnabled=1;
         c.r.listener.onChange(false);
         expect("font_scale=changed","rotation=changed","tuning=changed","property=changed",
-            "dex=active","abyss=active");
+            "dex=active");
         // Touch sensitivity is the glove-mode switch: its state, not just "changed".
         for(String[] touch:new String[][]{{"1","on"},{"0","off"},{"PRIVATE","unknown"},{null,"off"}}){
             c.r.touch=touch[0];

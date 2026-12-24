@@ -32,7 +32,7 @@
 
     move-object p0, v0
 
-    invoke-virtual/range {p0 .. p9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$12$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
+    invoke-virtual/range {p0 .. p9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$11$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
 
     return-void
 .end method

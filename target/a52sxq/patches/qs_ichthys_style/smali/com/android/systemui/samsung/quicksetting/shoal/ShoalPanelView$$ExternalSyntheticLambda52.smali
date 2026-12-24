@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
+.implements Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Listener;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .registers 11
+.method public final onNotesFraction(F)V
+    .registers 3
 
     .line 0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda52;->f$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    move-object p0, v0
-
-    invoke-virtual/range {p0 .. p9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->lambda$new$5$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
+    invoke-static {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->$r8$lambda$PsFNqqjFfoQAUew_0ZD8I1Ft3xM(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;F)V
 
     return-void
 .end method

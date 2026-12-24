@@ -43,22 +43,22 @@
 .method constructor <init>(Landroid/content/Context;ILjava/util/List;)V
     .registers 4
 
-    .line 261
+    .line 322
     invoke-direct {p0, p3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 258
+    .line 319
     new-instance p3, Ljava/util/HashMap;
 
     invoke-direct {p3}, Ljava/util/HashMap;-><init>()V
 
     iput-object p3, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->converted:Ljava/util/HashMap;
 
-    .line 262
+    .line 323
     iput-object p1, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->context:Landroid/content/Context;
 
-    .line 263
+    .line 324
     iput p2, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$Prepared;->type:I
 
-    .line 264
+    .line 325
     return-void
 .end method

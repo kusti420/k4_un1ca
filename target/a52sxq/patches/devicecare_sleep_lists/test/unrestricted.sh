@@ -19,7 +19,7 @@ import com.android.server.am.mars.database.scpm.deepsleep.ScpmPolicyForDeepSleep
 @SuppressWarnings({"unchecked","rawtypes"})
 public class U {
     static final int WAIT_MS=300, SOFT=0;
-    static String TAG="", FAS="";
+    static String TAG="", FAS="", LOADED="";
     static android.content.Context server=new android.content.Context();
     static Set<String> exempt=new HashSet<>(), inserted=new HashSet<>();
     static Map<String,Integer> listed=new HashMap<>();   // "type/pkg" -> MARs state
@@ -29,11 +29,16 @@ public class U {
         String[] getPackagesForUid(int uid){return new String[]{"app"};}
         Resolver getContentResolver(){ return new Resolver(); } }
     static class ContentValues { String pkg; void put(String k,Object v){ if(k.equals("package_name")) pkg=(String)v; } }
-    static class Resolver { void insert(String n, ContentValues v){ inserted.add(v.pkg); } }
+    static class ContentObserver { ContentObserver(Object handler){} public void onChange(boolean self){} }
+    static class Resolver { void insert(String n, ContentValues v){ inserted.add(v.pkg); }
+        void registerContentObserver(String uri,boolean descendants,ContentObserver o){}
+        void unregisterContentObserver(ContentObserver o){} }
     static class Settings { static class Global {
         static String getString(Resolver r,String n){return android.provider.Settings.Global.getString(server.resolver,n);}
-        static boolean putString(Resolver r,String n,String v){return android.provider.Settings.Global.putString(server.resolver,n,v);} } }
-    static class SystemClock { static long t; static long uptimeMillis(){return t;} static void sleep(int n){t+=n;} }
+        static boolean putString(Resolver r,String n,String v){return android.provider.Settings.Global.putString(server.resolver,n,v);}
+        static String getUriFor(String n){return n;} } }
+    static class SystemClock { static long uptimeMillis(){return System.nanoTime()/1000000;}
+        static void sleep(int n){try{Thread.sleep(n);}catch(InterruptedException e){throw new AssertionError(e);}} }
     static class Log { static void w(Object...a){} static void i(Object...a){} }
     static class kc { static class d { String a; int c=10123; d(String p){a=p;} } }
     static class SemAppRestrictionManager {

@@ -93,6 +93,7 @@ python3 -B "$HERE/replay/slider-auto.py" >&2
 python3 -B "$HERE/replay/brightness-queue.py" >&2
 python3 -B "$HERE/replay/media-user.py" >&2
 python3 -B "$HERE/replay/media-player-tick.py" >&2
+python3 -B "$HERE/replay/media-dock-tick.py" >&2
 # MotionTest exercises both ramps. Check the actual drawable wiring as well.
 python3 - "$HERE/../$PKG/ShoalPanelView.java" <<'PY'
 from pathlib import Path
@@ -106,4 +107,5 @@ for line in ("float content = ShoalMotion.contentAlpha(e, s);", "scroll.setAlpha
 if source.count("sheetGround.setAlpha(") != 1:
     sys.exit("Multiple sheet alpha owners")
 PY
+python3 -B "$HERE/dismissed.py"
 bash "$HERE/render/check.sh" >&2

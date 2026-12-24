@@ -22,7 +22,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 BIN="${ANDROID_HOST_BIN:-$HOME/git/android/out/host/linux-x86/bin}"
 
 # exact names -> ui_config_prop
-NAMES="persist.sys.qs_panel_style persist.sys.qs_panel_clock persist.sys.qs_panel_top persist.sys.qs_panel_wide persist.sys.recents_style persist.sys.zram_algorithm persist.sys.boot_sound persist.sys.a52sxq.k6x_perf sys.a52sxq.k6x_perf ro.boot.a52sxq.k612vb ro.boot.a52sxq.susfs ro.a52s.uffd_gc
+NAMES="persist.sys.qs_panel_style persist.sys.qs_panel_clock persist.sys.qs_panel_top persist.sys.qs_panel_wide persist.sys.recents_style persist.sys.zram_algorithm persist.sys.boot_sound persist.sys.a52sxq.k6x_perf sys.a52sxq.k6x_perf ro.boot.a52sxq.k612vb ro.boot.a52sxq.susfs ro.a52s.uffd_gc ro.a52s.iosched
 persist.sys.asks_check persist.sys.hwui_vulkan persist.sys.aod_brightness persist.sys.adaptive_idle_ms persist.sys.lock_bfu_snapshot persist.sys.remaster_dn_kpx persist.sys.samsung_wakeup persist.sys.wakeup_dsp_bits persist.sys.staged_base_fp persist.sys.setup_defaults_v1 sys.mainline.legacy sys.mainline.legacy_prefix sys.mainline.staged_boot
 ro.build.version.rom ro.build.version.rom_release ro.build.version.rom_commit ro.build.version.rom_name ro.build.version.rom_variant ro.build.version.rom_device ro.build.version.rom_timestamp"
 # prefix families -> ui_config_prop

@@ -1,0 +1,4 @@
+id=a52sxq_touch_diagnostics_off
+name=Do not run Samsung's in-house touch diagnostics
+author=K4_UN1CA
+description=system_server no longer copies every touch to a test collector whose results nothing on this phone uses.

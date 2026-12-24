@@ -1,0 +1,25 @@
+From: ROM <rom@localhost>
+Subject: [PATCH] Give the notification settings button the free width
+
+---
+diff --git a/res/layout/sec_status_bar_notification_shelf.xml b/res/layout/sec_status_bar_notification_shelf.xml
+--- a/res/layout/sec_status_bar_notification_shelf.xml
++++ b/res/layout/sec_status_bar_notification_shelf.xml
+@@ -5,11 +5,11 @@
+     <View android:id="@id/notification_shelf_divider" android:background="#ffa0a0a0" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/sec_notification_shelf_divider_height" />
+     <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/notification_shelf_text_area" android:paddingTop="@dimen/sec_notification_shelf_text_area_top_padding" android:paddingBottom="@dimen/sec_notification_shelf_text_area_bottom_padding_with_button_nav" android:focusable="true" android:descendantFocusability="afterDescendants" android:layout_width="match_parent" android:layout_height="match_parent">
+-            <LinearLayout android:gravity="start" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.48">
+-                <com.android.systemui.animation.view.LaunchableTextView android:ellipsize="end" android:id="@id/noti_setting" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/noti_setting_text" style="@style/TextAppearance.NotificationShelf" />
++            <LinearLayout android:gravity="start" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
++                <com.android.systemui.animation.view.LaunchableTextView android:ellipsize="end" android:singleLine="false" android:maxLines="2" android:id="@id/noti_setting" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/noti_setting_text" style="@style/TextAppearance.NotificationShelf" />
+             </LinearLayout>
+-            <Space android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.04" />
+-            <LinearLayout android:gravity="end" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.48">
++            <Space android:layout_width="12.0dp" android:layout_height="match_parent" />
++            <LinearLayout android:gravity="end" android:layout_width="wrap_content" android:layout_height="match_parent">
+                 <com.android.systemui.animation.view.LaunchableTextView android:ellipsize="end" android:id="@id/clear_all" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@string/clear_all_text" style="@style/TextAppearance.NotificationShelf" />
+             </LinearLayout>
+         </LinearLayout>
+-- 
+2.51.1

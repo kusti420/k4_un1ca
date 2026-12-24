@@ -1,0 +1,4 @@
+id=a52sxq_wifi_dns_pinger_sockets
+name=Wi-Fi monitor: close the DNS check sockets
+author=kusti420
+description=UNTESTED-ON-DEVICE. Samsung bug, same code in the stock A52s and S26U firmware (semwifi-service.jar, wcm.DnsThread.run). After each DNS check DnsPingerHandler.finish() posts ACTION_CANCEL_ALL_PINGS, the only place that closes the sockets of unanswered queries, and the next call is HandlerThread.quit(), which throws pending messages away. Every DNS server that did not answer left one DatagramSocket in system_server for the garbage collector ("A resource failed to call close", two per failed check on the daily phone, 2026-12-24). quitSafely() still runs messages that are already due and drops later ones, so the close happens. Timing, results and the decision to leave a dead Wi-Fi are unchanged.

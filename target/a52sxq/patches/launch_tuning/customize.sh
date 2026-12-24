@@ -2,8 +2,9 @@
 SRC="$SRC_DIR/target/a52sxq/patches/launch_tuning"
 EVAL "cp -f \"$SRC/a52sxq_launch_tuning.rc\" \"$WORK_DIR/system/system/etc/init/a52sxq_launch_tuning.rc\"" || ABORT "launch_tuning: failed to install the rc"
 SET_METADATA "system" "system/etc/init/a52sxq_launch_tuning.rc" 0 0 644 "u:object_r:system_file:s0"
-# zram compressor: the rc must write it before zram is sized and switched on, which this ROM does at sys.boot_completed
-# only (RAM Plus). A zram entry in the boot fstab or another trigger for fstab.ramplus would need the writes earlier.
+# zram compressor: the rc writes it on the trigger that sizes zram and switches it on (sys.boot_completed, RAM Plus), just
+# before the vendor's action. A zram entry in the boot fstab, another trigger for fstab.ramplus or a post_boot script that
+# sets zram up itself would come before the write.
 RAMPLUS_RC="$WORK_DIR/vendor/etc/init/init.ramplus.rc"
 [ -f "$RAMPLUS_RC" ] || ABORT "launch_tuning: init.ramplus.rc not found"
 [ "$(grep -v '^[[:space:]]*#' "$RAMPLUS_RC" | grep -v '^[[:space:]]*$' | tr -s '[:space:]' ' ' | sed 's/ $//')" = "on property:sys.boot_completed=1 swapon_all /vendor/etc/fstab.ramplus" ] \
@@ -12,6 +13,8 @@ RAMPLUS_RC="$WORK_DIR/vendor/etc/init/init.ramplus.rc"
     || ABORT "launch_tuning: zram is in the boot fstab (set up before the rc writes the compressor)"
 ! grep -q "comp_algorithm" "$WORK_DIR/system/system/bin/init" \
     || ABORT "launch_tuning: init itself writes the zram compressor now"
+[ "$(sed -n '/^function configure_memory_parameters() {$/{n;p;}' "$WORK_DIR/vendor/bin/init.kernel.post_boot-yupik.sh" | grep -c -E '^[[:space:]]*return( |$)')" = 1 ] \
+    || ABORT "launch_tuning: post_boot-yupik.sh sets up memory (zram) itself, before the rc writes the compressor"
 # 6.x kernel: the rc repeats the vendor post_boot script's WALT / governor writes on the 6.x names (/proc/sys/walt,
 # policyN/walt). Every value there is a copy of a line of init.kernel.post_boot-yupik.sh; a vendor that changes one
 # must change the rc with it, so each mirrored line has to be in the script exactly as copied, the script must still

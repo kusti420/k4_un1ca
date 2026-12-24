@@ -317,7 +317,6 @@ public class SaveReplay {
         static WeakReference<Object> sBaked;
         static int sets;
         static boolean identity(){return false;}
-        static Bitmap sBakedBg;
         static class SavedFrame {static void reset(){} static void save(Object m){}}
         static class Size {int getWidth(){return 100;} int getHeight(){return 200;}}
         static Size screen(Object m){return new Size();}

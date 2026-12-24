@@ -11,6 +11,10 @@
 # runtime profile days later. Converting the source profile to text against the source file and back against
 # the final file keeps Samsung's method list intact (same approach as regen_boot_profile.sh).
 #
+# The source file and profile are the ones the APK/jar really came from: a file a patch added from prebuilts/
+# (ADD_TO_WORK_DIR records it in configs/prebuilt_origins) uses that prebuilt and the .prof beside it, every
+# other file the source firmware's.
+#
 # Packages Samsung ships no profile for (Settings, launcher, ...) get the same verify-only treatment after
 # every flash; a text profile dumped from a used device (profman --dump-classes-and-methods) placed in
 # target/<codename>/profiles/<apk or jar name>.txt[.gz] is compiled in the same way. When both exist they are merged.
@@ -60,12 +64,37 @@ REGEN_PROFILE()
     LOCATION="$(DEX_LOCATION "$REL")"
     NAME="$(basename "$REL")"
 
+    DONE["$REL"]=1
     [ -f "$TARGET_FILE" ] || return 0
+
+    local ORIGIN="${PREBUILT[$REL]}"
+    if [ "$ORIGIN" ]; then
+        SOURCE_FILE="$ORIGIN"
+        SOURCE_PROFILE="$ORIGIN.prof"
+        if [ ! -s "$SOURCE_PROFILE" ] && { [ -e "$SOURCE_PROFILE" ] || [ -f "$SOURCE_DIR/$REL.prof" ]; }; then
+            LOGE "Missing or empty $NAME.prof beside the prebuilt $NAME comes from (${ORIGIN#"$SRC_DIR/"})"
+            exit 1
+        fi
+        if [ ! -f "$ORIGIN" ]; then # split in the repo (<file>.00, .01, ...)
+            SOURCE_FILE="$TMP/origin-$NAME"
+            if ! cat "$ORIGIN".[0-9][0-9] > "$SOURCE_FILE"; then
+                LOGE "Prebuilt not found: ${ORIGIN#"$SRC_DIR/"}"
+                exit 1
+            fi
+        fi
+        # an unmodified prebuilt that still has its own profile is left alone
+        [ ! -f "$EXTRA" ] && cmp -s "$SOURCE_FILE" "$TARGET_FILE" && cmp -s "$SOURCE_PROFILE" "$PROFILE" && return 0
+    fi
+
     : > "$TMP/profile.txt"
     if [ -f "$SOURCE_PROFILE" ] && [ -f "$SOURCE_FILE" ]; then
         if ! "$PROFMAN" --dump-classes-and-methods --profile-file="$SOURCE_PROFILE" --apk="$SOURCE_FILE" \
                 --dex-location="$LOCATION" >> "$TMP/profile.txt" 2> "$TMP/err.txt"; then
             LOGE "Failed to dump the source $NAME.prof ($(head -n 1 "$TMP/err.txt"))"
+            exit 1
+        fi
+        if [ "$ORIGIN" ] && ! grep -q -- "->" "$TMP/profile.txt"; then
+            LOGE "No methods in $NAME.prof of ${ORIGIN#"$SRC_DIR/"}"
             exit 1
         fi
     fi
@@ -111,6 +140,14 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 REGENERATED=0
 
+# <path in the work dir> -> prebuilt file it was added from
+declare -A PREBUILT=() DONE=()
+if [ -f "$WORK_DIR/configs/prebuilt_origins" ]; then
+    while IFS=$'\t' read -r REL ORIGIN; do
+        PREBUILT["$REL"]="$ORIGIN"
+    done < "$WORK_DIR/configs/prebuilt_origins"
+fi
+
 # 1. Source profiles whose APK/jar was modified by the build (apktool.sh deleted the stale .prof)
 while IFS= read -r SOURCE_PROFILE; do
     REL="${SOURCE_PROFILE#$SOURCE_DIR/}"
@@ -121,7 +158,13 @@ while IFS= read -r SOURCE_PROFILE; do
     REGEN_PROFILE "$REL"
 done < <(find "$SOURCE_DIR/system" "$SOURCE_DIR/product" "$SOURCE_DIR/odm" -name "*.prof" ! -name "boot-image.prof" 2> /dev/null | sort)
 
-# 2. The target's own text profiles, for APKs/jars not handled above
+# 2. Prebuilts with their own profile that the source firmware has none for
+while IFS= read -r REL; do
+    [ "$REL" ] && [ -z "${DONE[$REL]}" ] && [ -e "${PREBUILT[$REL]}.prof" ] && [ -f "$WORK_DIR/$REL" ] || continue
+    REGEN_PROFILE "$REL"
+done < <(printf '%s\n' "${!PREBUILT[@]}" | sort)
+
+# 3. The target's own text profiles, for APKs/jars not handled above
 if [ -d "$EXTRA_DIR" ]; then
     while IFS= read -r EXTRA; do
         NAME="$(basename "$EXTRA")"
@@ -133,8 +176,8 @@ if [ -d "$EXTRA_DIR" ]; then
             continue
         fi
         REL="${TARGET_FILE#$WORK_DIR/}"
-        # already merged in step 1 if the source profile was regenerated for a modified file
-        [ -f "$SOURCE_DIR/$REL.prof" ] && [ -f "$SOURCE_DIR/$REL" ] && ! cmp -s "$SOURCE_DIR/$REL" "$TARGET_FILE" && continue
+        # already merged in step 1 or 2
+        [ "${DONE[$REL]}" ] && continue
         REGEN_PROFILE "$REL"
     done < <(find "$EXTRA_DIR" -name "*.txt" -o -name "*.txt.gz" 2> /dev/null | sort)
 fi

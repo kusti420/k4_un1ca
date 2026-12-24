@@ -186,7 +186,7 @@
         <item>V@0530.0 (أصلي, 2021)</item>
         <item>V@0530.55.1 (أصلي, 2025)</item>
         <item>V@0849.0 (سبتمبر 2025، افتراضي)</item>
-        <item>V@0863.1 (ديسمبر 2025)</item>
+        <item>V@0863.1 (ديسمبر 2025) · تجريبي</item>
     </string-array>
     <string name="keywords_sec_ext_screen_resolution">دقة الشاشة, الدقة, FHD, HD, 1080p, 720p, 540p</string>
     <string name="sec_ext_abyss_enabled_summary">وضع موسيقى بالمفاتيح فقط مع إيقاف تشغيل Android. عند الإيقاف: لا يترك Abyss أي أثر في النظام حتى تقوم بتشغيله.</string>
@@ -256,4 +256,6 @@
     <string name="sec_ext_screen_resolution_zoom_unavailable">تكبير الشاشة وتصغيرها غير متاح بدقة 540p. غيّر دقة الشاشة إلى HD+ أو الأصلية لتعديله.</string>
     <string name="sec_ext_zram_zstd_summary">يتسع لعدد أكبر من التطبيقات في الذاكرة لكنه يستهلك المعالج أكثر. يسري بعد إعادة التشغيل.</string>
     <string name="sec_ext_zram_zstd_title">ضغط أقوى لذاكرة RAM (zstd)</string>
+    <string name="sec_ext_lock_shortcut_corners_title">اختصارات شاشة القفل أقرب إلى الزوايا</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">ينقل الزرين أسفل شاشة القفل، مثل الهاتف والكاميرا، إلى موضع أقرب من الزوايا. أوقف تشغيله لاستخدام موضع Samsung</string>
 </resources>

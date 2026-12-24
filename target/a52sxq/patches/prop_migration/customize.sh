@@ -1,4 +1,4 @@
-# See module.prop. Installs /system/bin/prop_migration.sh and runs it from init.rc right after load_persist_props.
+# See module.prop. Installs /system/bin/prop_migration.sh and runs it from init.rc right before and right after load_persist_props.
 LOG_STEP_IN "- Persisted values of the renamed properties move to their new names at boot"
 
 # The domain and the prop tool come from unica/mods/prophide (applied after the target patches): the script is
@@ -14,7 +14,8 @@ grep -q -F "(typetransition init vbmeta_props_exec process vbmeta_props)" "$PH/c
 EVAL "cp -f \"$MODPATH/prop_migration.sh\" \"$WORK_DIR/system/system/bin/prop_migration.sh\""
 SET_METADATA "system" "system/bin/prop_migration.sh" 0 2000 755 "u:object_r:vbmeta_props_exec:s0"
 
-# init.rc: in the post-fs-data action, directly after load_persist_props (the earliest point the stored values are
+# init.rc: in the post-fs-data action, directly before load_persist_props (names to delete leave the file, so they never
+# become live) and directly after it (the earliest point the stored values are
 # there; every reader runs later: the rest of this action, the other post-fs-data actions, early-boot triggers,
 # zygote). exec waits for it. The supplementary group cache: /cache is system:cache 0770 and the vbmeta_props domain
 # has no dac_override/dac_read_search, so as root alone the check for the old /cache evidence directory below could
@@ -25,12 +26,19 @@ INIT_RC="$WORK_DIR/system/system/etc/init/hw/init.rc"
 [ -f "$INIT_RC" ] || ABORT "prop_migration: no /system/etc/init/hw/init.rc"
 if ! grep -q "/system/bin/prop_migration.sh" "$INIT_RC"; then
     [ "$(grep -c "^    load_persist_props$" "$INIT_RC")" = 1 ] || ABORT "prop_migration: not exactly one load_persist_props in init.rc"
-    sed -i '/^    load_persist_props$/a\
+    sed -i -e '/^    load_persist_props$/i\
+    # Retired property names leave /data/property before they are loaded: a live name must not be deleted\
+    exec - root root -- /system/bin/prop_migration.sh stored' -e '/^    load_persist_props$/a\
     # Persisted values of renamed properties move to their current names before anything reads them\
     exec - root root cache system -- /system/bin/prop_migration.sh' "$INIT_RC"
 fi
-[ "$(grep -A 2 "^    load_persist_props$" "$INIT_RC" | tail -n 1)" = "    exec - root root cache system -- /system/bin/prop_migration.sh" ] || \
-    ABORT "prop_migration: the exec is not right after load_persist_props in init.rc"
+[ "$(grep -B 1 -A 2 "^    load_persist_props$" "$INIT_RC" | grep -v "^    #")" = "    exec - root root -- /system/bin/prop_migration.sh stored
+    load_persist_props
+    exec - root root cache system -- /system/bin/prop_migration.sh" ] || \
+    ABORT "prop_migration: init.rc does not run it right before and right after load_persist_props"
+# /data/property must exist by then
+[ "$(sed "/^    load_persist_props$/q" "$INIT_RC" | grep -c "^    mkdir /data/property ")" = 1 ] || \
+    ABORT "prop_migration: /data/property is not created before load_persist_props"
 
 # init (the prop tool) writes into the script's $(...) pipes; the script logs one line to the kernel log and looks for
 # the /cache evidence directory of builds up to 9.3.119 (play_system_updates moves it when told). The types

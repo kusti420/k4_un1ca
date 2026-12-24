@@ -46,7 +46,7 @@
         <item>V@0530.0 (origine, 2021)</item>
         <item>V@0530.55.1 (origine, 2025)</item>
         <item>V@0849.0 (sept. 2025, par défaut)</item>
-        <item>V@0863.1 (déc. 2025)</item>
+        <item>V@0863.1 (déc. 2025) · Expérimental</item>
     </string-array>
     <string name="sec_ext_gpu_driver_err_32bit">Ce pilote ne contient que des bibliothèques 32 bits (lib/). Le téléphone a besoin des bibliothèques 64 bits (lib64/).%1$s</string>
     <string name="sec_ext_gpu_driver_err_duplicate">%1$s est déjà dans la liste.</string>
@@ -256,4 +256,6 @@
     <string name="sec_ext_zram_zstd_summary">Plus d\'applications tiennent en mémoire, mais le processeur est davantage sollicité. Prend effet après un redémarrage.</string>
     <string name="sec_ext_zram_zstd_title">Compression RAM accrue (zstd)</string>
     <string name="settings_aod_brightness_legacy_highest">La plus élevée (ancienne)</string>
+    <string name="sec_ext_lock_shortcut_corners_title">Raccourcis de verrouillage plus près des coins</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">Rapproche des coins les deux boutons en bas de l\'écran de verrouillage, comme Téléphone et Appareil photo. Désactivez pour la position de Samsung</string>
 </resources>

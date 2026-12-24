@@ -32,7 +32,7 @@ import java.util.List;
  * v4 (2026-11-25): the Hide-my-applist list leaves Settings.Secure for hma_config_prop properties and every
  * "keybox" Settings key is deleted (SecHmaMigration): the Settings provider can be read and enumerated by any app.
  * Not marker-bound: SecManagerRepair (every boot) reinstalls the preloaded KernelSU manager when its code path is one
- * the kernel cannot recognise (clean installs).
+ * the kernel cannot recognise (clean installs), and SecHmaMigration.settleStamp lets readers remember the hma list.
  */
 public final class SecFirstBootDefaults {
     private static final String TAG = "SecFirstBootDefaults";
@@ -133,6 +133,7 @@ public final class SecFirstBootDefaults {
             SecManagerRepair.start(context);
             // Every boot: the owner's phone-wide choices also reach users made later.
             SecUserSettings.start(context);
+            SecHmaMigration.settleStamp();
             int level = SystemProperties.getInt(MARKER, 0);
             boolean pending = RETRY.isFile();
             if (level < 1 || pending) {

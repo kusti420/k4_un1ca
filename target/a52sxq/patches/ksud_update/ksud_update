@@ -1,0 +1,47 @@
+#!/system/bin/sh
+# Keeps /data/adb/ksud in step with the kernel's KernelSU UAPI after a ROM or kernel update
+# (target/a52sxq/patches/ksud_update). Runs at post-fs-data, before ksud's own stage. Touches nothing unless a
+# ReSukiSU/BakaSU ksud is already installed; every failure leaves the installed file as it was.
+ADB=${KSUD_UPDATE_ADB:-/data/adb}
+ROM=${KSUD_UPDATE_ROM:-/system/bin/ksud_rom}
+KERNEL=${KSUD_UPDATE_KERNEL:-"$ROM debug info"}
+OWNER=${KSUD_UPDATE_OWNER-0:0}
+LABEL=${KSUD_UPDATE_LABEL-u:object_r:ksu_file:s0}
+LOG=${KSUD_UPDATE_LOG:-/dev/kmsg}
+CUR=$ADB/ksud PREV=$ADB/ksud.rom-prev OURS=$ADB/ksud.rom-sum TMP=$ADB/ksud.rom-new
+
+[ -f "$CUR" ] && [ ! -L "$CUR" ] || exit 0
+
+log() { echo "ksud_update: $*" >> "$LOG" 2>/dev/null; }
+uapi() { grep -a -o '(uapi: [0-9]*)' "$1" 2>/dev/null | head -n 1 | tr -dc 0-9; }
+family() { grep -a -q -F com.resukisu.resukisu "$1"; }
+sum() { sha256sum "$1" 2>/dev/null | cut -d ' ' -f 1; }
+put() { # put SRC: replace $CUR by a complete, labelled copy of SRC in one rename
+    cp -f "$1" "$TMP" && chmod 755 "$TMP" &&
+        { [ -z "$OWNER" ] || chown "$OWNER" "$TMP"; } &&
+        { [ -z "$LABEL" ] || chcon "$LABEL" "$TMP"; } &&
+        [ "$(sum "$TMP")" = "$(sum "$1")" ] && sync && mv -f "$TMP" "$CUR"
+    rc=$?
+    rm -f "$TMP"
+    return $rc
+}
+
+K=$($KERNEL 2>/dev/null | sed -n 's/^uapi_version: \([0-9][0-9]*\)$/\1/p')
+case $K in ''|0) exit 0 ;; esac
+family "$CUR" || { log "installed ksud is not ReSukiSU/BakaSU, left alone"; exit 0; }
+C=$(uapi "$CUR")
+[ -n "$C" ] || exit 0
+
+if [ "$C" -lt "$K" ]; then
+    [ "$(uapi "$ROM")" = "$K" ] || { log "ROM ksud does not match kernel UAPI $K, left alone"; exit 0; }
+    cp -f "$CUR" "$PREV" && [ "$(sum "$PREV")" = "$(sum "$CUR")" ] || { rm -f "$PREV"; log "backup failed"; exit 1; }
+    sum "$ROM" > "$OURS" || exit 1
+    put "$ROM" || { log "update UAPI $C -> $K failed, old ksud kept"; exit 1; }
+    log "updated UAPI $C -> $K"
+elif [ "$C" -gt "$K" ] && [ -f "$PREV" ] && [ "$(uapi "$PREV")" = "$K" ] && [ "$(sum "$CUR")" = "$(cat "$OURS" 2>/dev/null)" ]; then
+    # Back on the older kernel, and the installed ksud is still the one this script put there: undo that.
+    put "$PREV" || { log "restore to UAPI $K failed"; exit 1; }
+    rm -f "$PREV" "$OURS"
+    log "restored UAPI $K ksud"
+fi
+exit 0

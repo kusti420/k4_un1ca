@@ -97,12 +97,6 @@ public final class K4Watch {
             // that a different camera was not already running.
             return cameras.isEmpty() ? "observed_end" : "active";
         }
-        static String abyss(String raw) {
-            if ("off".equals(raw)) return "idle";
-            if ("entering".equals(raw) || "active".equals(raw) ||
-                "leaving".equals(raw)) return "active";
-            return UNKNOWN;
-        }
         static String hotspot(int raw) {
             return raw == 13 ? "active" : raw == 11 ? "idle" : UNKNOWN;
         }
@@ -316,8 +310,8 @@ public final class K4Watch {
 
         void modes() {
             read("property", () -> SemSystemProperties.get("persist.abyss.enabled"));
-            try { emit("abyss", State.abyss(SemSystemProperties.get("sys.abyss.state"))); }
-            catch (RuntimeException | LinkageError e) { emit("abyss", UNKNOWN); }
+            // Not sys.abyss.state: SystemUI may not read it, and it does not run while Abyss is active
+            // (abyss.rc stops the zygote on enter and writes "off" right after starting it again).
             try {
                 Configuration config = context.getResources().getConfiguration();
                 int mode = Configuration.class.getField("semDesktopModeEnabled").getInt(config);

@@ -1,0 +1,21 @@
+--- a/smali/com/android/server/am/MARsHandler.smali
++++ b/smali/com/android/server/am/MARsHandler.smali
+@@ -444,7 +444,18 @@
+ 
+     iget-object p0, p0, Lcom/android/server/am/MARsHandler;->mMainHandler:Lcom/android/server/am/MARsHandler$MainHandler;
+ 
++    sget-boolean v1, Lcom/android/server/am/MARsPolicyManager;->isChinaModel:Z
++
++    if-eqz v1, :cond_1
++
+     const-wide/16 v1, 0x1388
++
++    goto :goto_0
++
++    :cond_1
++    const-wide/16 v1, 0x3a98
++
++    :goto_0
+ 
+     invoke-virtual {p0, v0, v1, v2}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
+ 

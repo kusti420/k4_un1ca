@@ -73,67 +73,10 @@
     return-void
 .end method
 
-.method static abyss(Ljava/lang/String;)Ljava/lang/String;
-    .registers 3
-
-    .line 101
-    const-string v0, "off"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_b
-
-    const-string p0, "idle"
-
-    return-object p0
-
-    .line 102
-    :cond_b
-    const-string v0, "entering"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    const-string v1, "active"
-
-    if-nez v0, :cond_27
-
-    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_27
-
-    .line 103
-    const-string v0, "leaving"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_24
-
-    goto :goto_27
-
-    .line 104
-    :cond_24
-    const-string p0, "unknown"
-
-    return-object p0
-
-    .line 103
-    :cond_27
-    :goto_27
-    return-object v1
-.end method
-
 .method static hotspot(I)Ljava/lang/String;
     .registers 2
 
-    .line 107
+    .line 101
     const/16 v0, 0xd
 
     if-ne p0, v0, :cond_7
@@ -172,7 +115,7 @@
 .method static pinned(ILjava/lang/String;J)Ljava/lang/String;
     .registers 7
 
-    .line 110
+    .line 104
     if-eqz p1, :cond_49
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -183,7 +126,7 @@
 
     goto :goto_49
 
-    .line 111
+    .line 105
     :cond_9
     invoke-static {}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$sfgetAPK()[Ljava/lang/String;
 
@@ -191,7 +134,7 @@
 
     aget-object v0, v0, p0
 
-    .line 112
+    .line 106
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -234,10 +177,10 @@
 
     if-nez p1, :cond_3b
 
-    .line 113
+    .line 107
     return-object v0
 
-    .line 114
+    .line 108
     :cond_3b
     const/4 p1, 0x1
 
@@ -257,7 +200,7 @@
     :goto_48
     return-object v0
 
-    .line 110
+    .line 104
     :cond_49
     :goto_49
     const-string p0, "unknown"

@@ -14,8 +14,8 @@ SKIPUNZIP=1
 #     SurfaceFlinger could no longer load the gralloc mapper - 9.3.64 test),
 #   - its a660 SQE microcode, if the set has one, bound over /vendor/firmware/a660_sqe.fw (kgsl reads it on the first
 #     /dev/kgsl-3d0 open, by the camera provider / SurfaceFlinger at boot, i.e. after early-boot),
-#   - for V@07xx and newer builds, android.hardware.vulkan.version 1.3 bound over the vendor's 1.1 feature file (the flag
-#     must match the driver: V@0530 builds report Vulkan 1.1, V@0849 / V@0863 1.3).
+#   - for V@0849 and newer builds, android.hardware.vulkan.version 1.3 bound over the vendor's 1.1 feature file (the flag
+#     must match the driver: on the 642L V@0530 to V@0837 report Vulkan 1.1, V@0849 / V@0863 1.3; PROVENANCE.txt).
 # Selection: persist.sys.gpudrv.driver = 530 | <id> | m_<module> | u_<added>. Unset (a new install, a Format Data):
 # gpudrv boot selects the default (ro.gpudrv.default = GPU_DEFAULT) on that boot with a trial boot, exactly like
 # a user-selected driver - init.rc's own post-fs-data block loads the persistent properties before this patch's
@@ -103,6 +103,11 @@ for v in $GPU_SETS; do
     for f in lib64/egl/libEGL_adreno.so lib64/egl/libGLESv1_CM_adreno.so lib64/hw/vulkan.adreno.so; do
         [ -f "$SRC/$f" ] || ABORT "adreno_driver: v$v has no $f"
     done
+    # A pack of two releases asks for private helper names (not*.so). Without them the linker cannot load its Vulkan
+    # driver: that is how v762 shipped in 9.3.129 and 9.3.130.
+    for f in $(cd "$SRC/lib64" && find . -name '*.so' -exec grep -a -o -h -E 'not(adreno_utils|gsl|llvm-glnext|llvm-qgl)\.so' {} + | LC_ALL=C sort -u); do
+        [ -f "$SRC/lib64/$f" ] || ABORT "adreno_driver: v$v needs $f, which is not in the set"
+    done
     DST="$WORK_DIR/vendor/gpudrv/v$v"
     EVAL "rm -rf \"$DST\" && mkdir -p \"$DST/egl\""
     BINDS=""
@@ -141,12 +146,12 @@ for v in $GPU_SETS; do
         GPU_SET_METADATA "vendor" "gpudrv/v$v/$d" 0 2000 755 "$LABEL"
     done <<< "$GPU_DIRS"
     eval "GPU_BINDS_$v=\"$BINDS\""
-    # the microcode is optional (without one the stock a660 SQE stays); V@07xx+ report Vulkan 1.3, V@0530 builds
-    # (stock and V@0530.55) Vulkan 1.1. Only a660_sqe.fw is ever bound: the unsigned command-processor microcode.
+    # the microcode is optional (without one the stock a660 SQE stays); V@0849+ report Vulkan 1.3, older
+    # builds Vulkan 1.1 on this GPU. Only a660_sqe.fw is ever bound: the unsigned command-processor microcode.
     # Signed firmware (zap shader, GMU) is never shipped or bound.
     [ -z "$(cd "$SRC" && find . -path "./firmware/*" ! -name a660_sqe.fw)" ] || ABORT "adreno_driver: v$v ships firmware other than a660_sqe.fw"
     if [ -f "$SRC/firmware/a660_sqe.fw" ]; then eval "GPU_SQE_$v=1"; else LOG "- adreno_driver: v$v has no a660_sqe.fw, the stock one stays"; fi
-    [ "${v%%_*}" -ge 700 ] && eval "GPU_VK_$v=1"
+    [ "${v%%_*}" -ge 849 ] && eval "GPU_VK_$v=1"  # VK13_MIN in gpudrv
     GPU_SET_METADATA "vendor" "gpudrv/v$v" 0 2000 755 "u:object_r:vendor_file:s0"
 done
 

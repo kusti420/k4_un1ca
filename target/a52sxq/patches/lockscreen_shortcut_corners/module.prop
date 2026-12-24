@@ -1,4 +1,4 @@
 id=a52sxq_lockscreen_shortcut_corners
 name=Galaxy A52s 5G: lock screen shortcuts closer to the corners
 author=kusti420
-description=The call and camera shortcuts on the lock screen sit nearer the bottom corners (10 dp from the side, 16 dp from the bottom instead of the lock screen plugin's ~26/30 dp), as on the Galaxy S26 Ultra. SystemUI uses its own keyguard_default_shortcut_side/bottom_margin instead of the face widget plugin's values.
+description=The call and camera shortcuts on the lock screen sit nearer the bottom corners (10 dp from the side, 16 dp from the bottom instead of the lock screen plugin's ~26/30 dp), as on the Galaxy S26 Ultra. A switch in the K4_UN1CA UI settings (Settings.System sec_ext_lock_shortcut_corners, on by default) puts them back where the lock screen plugin wants them.

@@ -310,8 +310,13 @@ public final class PanelScene implements Scene {
         return PanelCheck.note((ShoalPanelView) v, c);
     }
 
-    @Override public void close(View v, Case c) {
+    /** After the teardown (k4.shot.Teardown): the panel's own detach has released it, and nothing else ends the dock's listening. */
+    @Override public void close(View v, Case c) throws Exception {
+        Object dock = get(v, "mediaDock");
+        boolean left = (Boolean) get(v, "started") || (Boolean) get(dock, "listening") || get(dock, "sessionsListener") != null
+                || get(dock, "userSwitch") != null;
         ((ShoalPanelView) v).release();
+        if (left) throw new AssertionError("LISTENING the media dock still listens after the teardown");
     }
 
     /** The tile host: fixed tiles, one user. */

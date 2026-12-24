@@ -12,6 +12,8 @@
 
 .field static final PREFIX:Ljava/lang/String; = "persist.sys.hma_list."
 
+.field private static final STAMP:Ljava/lang/String; = "persist.sys.hma_list.stamp"
+
 .field private static final TABLES:[Ljava/lang/String;
 
 .field private static final TAG:Ljava/lang/String; = "SecFirstBootDefaults"
@@ -82,7 +84,7 @@
 .method private static delete(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)V
     .registers 6
 
-    .line 147
+    .line 168
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -109,14 +111,14 @@
 
     invoke-virtual {p0, v0, p1, p2, p3}, Landroid/content/ContentResolver;->call(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
 
-    .line 148
+    .line 169
     return-void
 .end method
 
 .method private static deleteSelection(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     .registers 8
 
-    .line 151
+    .line 172
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -147,14 +149,14 @@
 
     move-result-object v0
 
-    .line 152
+    .line 173
     const/4 v1, 0x0
 
     if-nez v0, :cond_23
 
     return v1
 
-    .line 153
+    .line 174
     :cond_23
     const-string v2, "result_rows_deleted"
 
@@ -162,7 +164,7 @@
 
     move-result-object v0
 
-    .line 154
+    .line 175
     const/4 v2, 0x1
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -177,7 +179,7 @@
 
     return v2
 
-    .line 156
+    .line 177
     :cond_35
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -204,7 +206,7 @@
 .method private static discardSnapshot()V
     .registers 4
 
-    .line 124
+    .line 145
     const-string v0, "persist.sys.hma_list.undo"
 
     const-string v1, ""
@@ -221,7 +223,7 @@
 
     invoke-static {v0, v1}, Lcom/samsung/android/server/util/SecHmaMigration;->checkedSet(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 125
+    .line 146
     :cond_11
     const/4 v2, 0x0
 
@@ -230,7 +232,7 @@
 
     if-ge v2, v3, :cond_48
 
-    .line 126
+    .line 147
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -275,13 +277,13 @@
 
     invoke-static {v3, v1}, Lcom/samsung/android/server/util/SecHmaMigration;->checkedSet(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 125
+    .line 146
     :cond_45
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_12
 
-    .line 128
+    .line 149
     :cond_48
     return-void
 .end method
@@ -289,7 +291,7 @@
 .method private static get(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
     .registers 6
 
-    .line 137
+    .line 158
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -318,7 +320,7 @@
 
     move-result-object p0
 
-    .line 140
+    .line 161
     if-eqz p0, :cond_2e
 
     const-string p1, "value"
@@ -329,7 +331,7 @@
 
     if-eqz p2, :cond_2e
 
-    .line 143
+    .line 164
     invoke-virtual {p0, p1}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -338,7 +340,7 @@
 
     return-object p0
 
-    .line 141
+    .line 162
     :cond_2e
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -435,7 +437,7 @@
 .method static moveHmaList(Landroid/content/ContentResolver;[ILjava/lang/String;)Z
     .registers 15
 
-    .line 164
+    .line 185
     const-string v0, ", "
 
     const-string v1, "SecFirstBootDefaults"
@@ -447,24 +449,24 @@
     :try_start_7
     const-string v4, "persist.sys.hma_list.edited"
 
-    .line 165
+    .line 186
     invoke-static {v4, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 166
+    .line 187
     const-string v6, "1"
 
     invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    .line 167
+    .line 188
     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
     :try_end_17
-    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_17} :catch_104
+    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_17} :catch_10a
 
     const-string v8, "pending"
 
@@ -481,28 +483,28 @@
 
     goto :goto_2d
 
-    .line 171
+    .line 194
     :cond_24
-    if-nez v6, :cond_3e
+    if-nez v6, :cond_41
 
     invoke-virtual {v8, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-nez v5, :cond_3e
+    if-nez v5, :cond_41
 
-    .line 172
+    .line 195
     return v3
 
-    .line 168
+    .line 189
     :cond_2d
     :goto_2d
     invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->discardSnapshot()V
 
-    .line 169
+    .line 190
     invoke-static {v4, v8}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 170
+    .line 191
     invoke-static {v4, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
@@ -515,8 +517,12 @@
 
     return v3
 
-    .line 174
+    .line 193
     :cond_3e
+    invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->newStamp()V
+
+    .line 197
+    :cond_41
     const-string v5, "secure"
 
     const-string v7, "sec_ext_hma_list"
@@ -525,36 +531,36 @@
 
     move-result-object v5
 
-    .line 175
-    if-nez v6, :cond_8a
+    .line 198
+    if-nez v6, :cond_90
 
-    .line 176
+    .line 199
     const-string v6, "persist.sys.hma_list.undo"
 
     invoke-static {v6, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
-    .line 177
-    if-eqz v5, :cond_6f
+    .line 200
+    if-eqz v5, :cond_72
 
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-nez v7, :cond_6f
+    if-nez v7, :cond_72
 
-    .line 178
+    .line 201
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result v6
 
-    if-eqz v6, :cond_5f
+    if-eqz v6, :cond_62
 
     invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->snapshot()V
 
-    .line 179
-    :cond_5f
+    .line 202
+    :cond_62
     invoke-static {v5, p2}, Lcom/samsung/android/server/util/SecHmaMigration;->withManager(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
@@ -563,38 +569,38 @@
 
     move-result p2
 
-    if-nez p2, :cond_7c
+    if-nez p2, :cond_7f
 
-    .line 180
+    .line 203
     const-string p0, "Selection copy incomplete, Settings value kept"
 
     invoke-static {v1, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 181
+    .line 204
     return v3
 
-    .line 183
-    :cond_6f
+    .line 206
+    :cond_72
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result p2
 
-    if-nez p2, :cond_7c
+    if-nez p2, :cond_7f
 
     invoke-static {v6}, Lcom/samsung/android/server/util/SecHmaMigration;->recover(Ljava/lang/String;)Z
 
     move-result p2
 
-    if-nez p2, :cond_7c
+    if-nez p2, :cond_7f
 
-    .line 184
+    .line 207
     return v3
 
-    .line 187
-    :cond_7c
+    .line 210
+    :cond_7f
     invoke-static {v4, v9}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 188
+    .line 211
     invoke-static {v4, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
@@ -603,72 +609,76 @@
 
     move-result p2
 
-    if-nez p2, :cond_8a
+    if-nez p2, :cond_8d
 
     return v3
 
-    .line 190
-    :cond_8a
+    .line 212
+    :cond_8d
+    invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->newStamp()V
+
+    .line 214
+    :cond_90
     invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->discardSnapshot()V
-    :try_end_8d
-    .catch Ljava/lang/RuntimeException; {:try_start_1d .. :try_end_8d} :catch_104
+    :try_end_93
+    .catch Ljava/lang/RuntimeException; {:try_start_1d .. :try_end_93} :catch_10a
 
-    .line 194
+    .line 218
     nop
 
-    .line 195
+    .line 219
     nop
 
-    .line 196
+    .line 220
     array-length p2, p1
 
     const/4 v2, 0x1
 
     move v4, v3
 
-    :goto_92
-    if-ge v4, p2, :cond_103
+    :goto_98
+    if-ge v4, p2, :cond_109
 
     aget v5, p1, v4
 
-    .line 197
+    .line 221
     sget-object v6, Lcom/samsung/android/server/util/SecHmaMigration;->TABLES:[Ljava/lang/String;
 
     array-length v7, v6
 
     move v8, v3
 
-    :goto_9a
-    if-ge v8, v7, :cond_100
+    :goto_a0
+    if-ge v8, v7, :cond_106
 
     aget-object v9, v6, v8
 
-    .line 198
+    .line 222
     const-string v10, "global"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
 
-    if-eqz v10, :cond_a9
+    if-eqz v10, :cond_af
 
-    if-eqz v5, :cond_a9
+    if-eqz v5, :cond_af
 
-    goto :goto_fd
+    goto :goto_103
 
-    .line 200
-    :cond_a9
-    :try_start_a9
+    .line 224
+    :cond_af
+    :try_start_af
     invoke-static {p0, v9, v5}, Lcom/samsung/android/server/util/SecHmaMigration;->deleteSelection(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
     move-result v10
 
-    if-nez v10, :cond_d5
+    if-nez v10, :cond_db
 
-    .line 201
+    .line 225
     nop
 
-    .line 202
+    .line 226
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -702,23 +712,23 @@
     move-result-object v2
 
     invoke-static {v1, v2}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_d4
-    .catch Ljava/lang/RuntimeException; {:try_start_a9 .. :try_end_d4} :catch_d6
+    :try_end_da
+    .catch Ljava/lang/RuntimeException; {:try_start_af .. :try_end_da} :catch_dc
 
     move v2, v3
 
-    .line 207
-    :cond_d5
-    goto :goto_fd
+    .line 231
+    :cond_db
+    goto :goto_103
 
-    .line 204
-    :catch_d6
+    .line 228
+    :catch_dc
     move-exception v2
 
-    .line 205
+    .line 229
     nop
 
-    .line 206
+    .line 230
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -755,44 +765,68 @@
 
     move v2, v3
 
-    .line 197
-    :goto_fd
+    .line 221
+    :goto_103
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_9a
+    goto :goto_a0
 
-    .line 196
-    :cond_100
+    .line 220
+    :cond_106
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_92
+    goto :goto_98
 
-    .line 210
-    :cond_103
+    .line 234
+    :cond_109
     return v2
 
-    .line 191
-    :catch_104
+    .line 215
+    :catch_10a
     move-exception p0
 
-    .line 192
+    .line 216
     const-string p1, "hma_list not moved"
 
     invoke-static {v1, p1, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 193
+    .line 217
     return v3
+.end method
+
+.method private static newStamp()V
+    .registers 4
+
+    .line 106
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v0
+
+    const-wide/16 v2, -0x2
+
+    and-long/2addr v0, v2
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "persist.sys.hma_list.stamp"
+
+    invoke-static {v1, v0}, Lcom/samsung/android/server/util/SecHmaMigration;->checkedSet(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 107
+    return-void
 .end method
 
 .method private static recover(Ljava/lang/String;)Z
     .registers 8
 
-    .line 112
+    .line 133
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p0
 
-    .line 113
+    .line 134
     const/4 v0, 0x0
 
     if-ltz p0, :cond_4d
@@ -803,13 +837,13 @@
 
     goto :goto_4d
 
-    .line 114
+    .line 135
     :cond_c
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 115
+    .line 136
     move v2, v0
 
     :goto_12
@@ -817,7 +851,7 @@
 
     if-ge v3, p0, :cond_44
 
-    .line 116
+    .line 137
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -842,7 +876,7 @@
 
     move-result-object v4
 
-    .line 117
+    .line 138
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -859,16 +893,16 @@
 
     return v0
 
-    .line 118
+    .line 139
     :cond_3e
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 115
+    .line 136
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_12
 
-    .line 120
+    .line 141
     :cond_44
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -880,7 +914,7 @@
 
     return p0
 
-    .line 113
+    .line 134
     :cond_4d
     :goto_4d
     return v0
@@ -889,10 +923,10 @@
 .method static removeKeyboxKeys(Landroid/content/ContentResolver;[I)Z
     .registers 20
 
-    .line 215
+    .line 239
     move-object/from16 v1, p1
 
-    .line 216
+    .line 240
     array-length v2, v1
 
     const/4 v0, 0x1
@@ -906,7 +940,7 @@
 
     aget v5, v1, v4
 
-    .line 217
+    .line 241
     sget-object v6, Lcom/samsung/android/server/util/SecHmaMigration;->TABLES:[Ljava/lang/String;
 
     array-length v7, v6
@@ -918,7 +952,7 @@
 
     aget-object v9, v6, v8
 
-    .line 218
+    .line 242
     const-string v10, "global"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -933,13 +967,13 @@
 
     goto/16 :goto_c2
 
-    .line 219
+    .line 243
     :cond_20
     new-instance v10, Ljava/util/ArrayList;
 
     invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
 
-    .line 221
+    .line 245
     :try_start_25
     new-instance v11, Ljava/lang/StringBuilder;
 
@@ -996,10 +1030,10 @@
     :try_end_57
     .catch Ljava/lang/RuntimeException; {:try_start_53 .. :try_end_57} :catch_93
 
-    .line 223
+    .line 247
     if-eqz v11, :cond_7a
 
-    .line 225
+    .line 249
     :goto_59
     :try_start_59
     invoke-interface {v11}, Landroid/database/Cursor;->moveToNext()Z
@@ -1008,12 +1042,12 @@
 
     if-eqz v12, :cond_71
 
-    .line 226
+    .line 250
     invoke-interface {v11, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v12
 
-    .line 227
+    .line 251
     if-eqz v12, :cond_70
 
     const-string v13, "keybox"
@@ -1028,28 +1062,28 @@
     :try_end_70
     .catchall {:try_start_59 .. :try_end_70} :catchall_75
 
-    .line 228
+    .line 252
     :cond_70
     goto :goto_59
 
-    .line 230
+    .line 254
     :cond_71
     :try_start_71
     invoke-interface {v11}, Landroid/database/Cursor;->close()V
 
-    .line 231
+    .line 255
     goto :goto_7a
 
-    .line 230
+    .line 254
     :catchall_75
     move-exception v0
 
     invoke-interface {v11}, Landroid/database/Cursor;->close()V
 
-    .line 231
+    .line 255
     throw v0
 
-    .line 233
+    .line 257
     :cond_7a
     :goto_7a
     invoke-interface {v10}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1080,13 +1114,13 @@
 
     goto :goto_7e
 
-    .line 237
+    .line 261
     :cond_90
     move-object/from16 v12, p0
 
     goto :goto_c2
 
-    .line 234
+    .line 258
     :catch_93
     move-exception v0
 
@@ -1097,11 +1131,11 @@
 
     move-object/from16 v12, p0
 
-    .line 235
+    .line 259
     :goto_98
     nop
 
-    .line 236
+    .line 260
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -1142,13 +1176,13 @@
 
     move v0, v3
 
-    .line 217
+    .line 241
     :goto_c2
     add-int/lit8 v8, v8, 0x1
 
     goto/16 :goto_e
 
-    .line 216
+    .line 240
     :cond_c6
     move-object/from16 v12, p0
 
@@ -1156,20 +1190,79 @@
 
     goto/16 :goto_6
 
-    .line 240
+    .line 264
     :cond_cc
     return v0
+.end method
+
+.method static settleStamp()V
+    .registers 3
+
+    .line 116
+    :try_start_0
+    const-string v0, "persist.sys.hma_list.stamp"
+
+    const-string v1, ""
+
+    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 117
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1c
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v0
+
+    and-int/lit8 v0, v0, 0x1
+
+    if-eqz v0, :cond_1f
+
+    :cond_1c
+    invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->newStamp()V
+    :try_end_1f
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_1f} :catch_20
+
+    .line 120
+    :cond_1f
+    goto :goto_28
+
+    .line 118
+    :catch_20
+    move-exception v0
+
+    .line 119
+    const-string v1, "SecFirstBootDefaults"
+
+    const-string v2, "hma_list stamp not set"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 121
+    :goto_28
+    return-void
 .end method
 
 .method private static snapshot()V
     .registers 6
 
-    .line 103
+    .line 124
     invoke-static {}, Lcom/samsung/android/server/util/SecHmaMigration;->load()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 104
+    .line 125
     const/4 v1, 0x0
 
     if-nez v0, :cond_9
@@ -1183,7 +1276,7 @@
 
     move-result v2
 
-    .line 105
+    .line 126
     :goto_d
     mul-int/lit8 v3, v1, 0x5b
 
@@ -1191,7 +1284,7 @@
 
     if-ge v3, v2, :cond_34
 
-    .line 106
+    .line 127
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1224,7 +1317,7 @@
 
     goto :goto_d
 
-    .line 108
+    .line 129
     :cond_34
     invoke-static {v2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
@@ -1232,7 +1325,7 @@
 
     invoke-static {v4, v0}, Lcom/samsung/android/server/util/SecHmaMigration;->checkedSet(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 109
+    .line 130
     return-void
 .end method
 
@@ -1504,17 +1597,17 @@
 .method private static user(I)Landroid/os/Bundle;
     .registers 3
 
-    .line 131
+    .line 152
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 132
+    .line 153
     const-string v1, "_user"
 
     invoke-virtual {v0, v1, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 133
+    .line 154
     return-object v0
 .end method
 

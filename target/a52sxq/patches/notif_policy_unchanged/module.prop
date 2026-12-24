@@ -1,0 +1,4 @@
+id=a52sxq_notif_policy_unchanged
+name=Notification settings file is written only when it changed
+author=K4
+description=system_server rewrites the whole notification_policy.xml (168 KB on a daily phone) whenever one of about 60 callers asks for a save, also when nothing changed: a Nearby Share target that disappears (onConversationRemoved) and every createNotificationChannelGroups call save always. MEASURED in saved logs: 105 whole-file writes per hour of use. The writer now builds the file in memory and compares it with the file on disk; equal content is not written. Also, createNotificationChannels kept only the answer for the last channel of a list, so a new channel before an unchanged one was not saved until the next save; each changed channel now asks for the save.

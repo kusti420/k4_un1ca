@@ -83,6 +83,80 @@ PROFILES() # <failing profman option>
 RED "source profile that cannot be read" "Failed to dump the source A.apk.prof" PROFILES --dump-classes
 RED "app profile that cannot be made" "Failed to create A.apk.prof" PROFILES --create-profile
 
+# A file added from prebuilts/ and then rebuilt takes that prebuilt's profile, not the source firmware's.
+# The fake APK is its method list; a fake profile is that list's checksum and methods, so it only reads against its APK.
+cat > "$T/fakeprofman" << 'PROFMAN'
+#!/usr/bin/env bash
+for A in "$@"; do
+    case "$A" in
+        --profile-file=*) P="${A#*=}" ;;
+        --apk=*) APK="${A#*=}" ;;
+        --create-profile-from=*) TXT="${A#*=}" ;;
+        --reference-profile-file=*) OUT="${A#*=}" ;;
+    esac
+done
+SUM="$(sha256sum < "$APK")"
+if [ "$TXT" ]; then
+    { echo "$SUM"; grep -x -F -f "$APK" "$TXT" || true; } > "$OUT"
+else
+    [ "$(head -n 1 "$P")" = "$SUM" ] || { echo "checksum mismatch" >&2; exit 1; }
+    tail -n +2 "$P"
+fi
+PROFMAN
+chmod +x "$T/fakeprofman"
+FAKEPROF() { sha256sum < "$1" > "$1.prof"; cat "$1" >> "$1.prof"; } # <apk>
+
+# ORIGIN <case>: the real ADD_TO_WORK_DIR and regen_app_profiles.sh; prints the resulting profiles' methods
+ORIGIN()
+{
+    local CASE="$1" W="$T/origin" A="system/system/app/A/A.apk" B="system/system/app/B/B.apk"
+    local P="$T/origin/src/prebuilts/samsung/p/system/app/A" F="$T/origin/fw/S_R"
+    rm -rf "$W"; mkdir -p "$P" "$F/system/system/app/A" "$F/system/system/app/B" "$W/work/configs"
+    cp -r "$T/src/scripts" "$W/src/"
+    printf 'La;->source()V\n' > "$F/$A"; FAKEPROF "$F/$A"
+    printf 'Lb;->source()V\n' > "$F/$B"; FAKEPROF "$F/$B"
+    printf 'La;->prebuilt()V\nLa;->more()V\n' > "$P/A.apk"; FAKEPROF "$P/A.apk"
+    case "$CASE" in
+        missing) rm "$P/A.apk.prof" ;;
+        empty) : > "$P/A.apk.prof" ;;
+        nomethods) sha256sum < "$P/A.apk" > "$P/A.apk.prof" ;;
+        nosource) rm "$F/$A.prof" ;;
+        split) head -n 1 "$P/A.apk" > "$P/A.apk.00"; tail -n +2 "$P/A.apk" > "$P/A.apk.01"; rm "$P/A.apk" ;;
+    esac
+    (
+        set -e
+        LOG() { :; }; LOGW() { :; }; LOGE() { echo "$*"; }
+        _CHECK_NON_EMPTY_PARAM() { :; }; IS_VALID_PARTITION_NAME() { [ "$1" = system ]; }; _HANDLE_SPECIAL_CHARS() { echo "$1"; }; _GET_SELINUX_LABEL() { echo x; }; EVAL() { eval "$1"; }
+        SRC_DIR="$W/src" FW_DIR="$W/fw" WORK_DIR="$W/work"
+        eval "$(sed -n '/^_RECORD_PREBUILT_ORIGIN()/,/^}/p; /^ADD_TO_WORK_DIR()/,/^}/p' "${D%/internal}/utils/common_utils.sh")"
+        if [ "$CASE" = directory ]; then
+            ADD_TO_WORK_DIR p system system/app/A 0 0 755 x
+        else
+            ADD_TO_WORK_DIR p system system/app/A/A.apk 0 0 644 x
+        fi
+        mkdir -p "$W/work/system/system/app/B"
+        cp "$F/$B" "$W/work/$B"
+        # "readded": a later add from the source firmware takes the record back
+        [ "$CASE" != readded ] || ADD_TO_WORK_DIR S/R system system/app/A/A.apk 0 0 644 x
+        echo 'Lnew;->patch()V' >> "$W/work/$A"; rm -f "$W/work/$A.prof"
+        echo 'Lnew;->patch()V' >> "$W/work/$B"
+    ) > /dev/null || { echo "setup failed"; return 1; }
+    (
+        SET_METADATA() { :; }; export -f SET_METADATA
+        env SRC_DIR="$W/src" FW_DIR="$W/fw" WORK_DIR="$W/work" SOURCE_FIRMWARE=S/R/x TARGET_FIRMWARE=T/R/x \
+            TARGET_CODENAME=none PROFMAN="$T/fakeprofman" bash "$D/regen_app_profiles.sh"
+    ) || return 1
+    for APK in "$A" "$B"; do tail -n +2 "$W/work/$APK.prof" | tr '\n' ' '; done
+}
+FROM_PREBUILT="La;->prebuilt()V La;->more()V Lb;->source()V"
+for CASE in file split directory nosource; do
+    OK "profile of a rebuilt prebuilt ($CASE)" "$FROM_PREBUILT" ORIGIN $CASE
+done
+OK "source profile once the source firmware's file is back" "La;->source()V Lb;->source()V" ORIGIN readded
+RED "prebuilt without a profile" "Missing or empty A.apk.prof" ORIGIN missing
+RED "prebuilt with an empty profile" "Missing or empty A.apk.prof" ORIGIN empty
+RED "prebuilt profile without methods" "No methods in A.apk.prof" ORIGIN nomethods
+
 # Google APEXes: one the source has and the ROM does not
 APEXES() # <apex missing from the ROM or empty>
 {

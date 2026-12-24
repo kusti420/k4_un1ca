@@ -465,7 +465,7 @@ index d25da8a..99014e7 100644
      invoke-static {p2}, Landroid/os/Process;->isSdkSandboxUid(I)Z
  
      move-result v0
-@@ -28814,6 +29151,152 @@
+@@ -28814,6 +29151,150 @@
      return v0
  .end method
  
@@ -486,17 +486,8 @@ index d25da8a..99014e7 100644
 +
 +    :hma_app_caller
 +
-+    invoke-static {}, Lcom/android/server/pm/ComputerEngine;->isBootCompleted()Z
-+
-+    move-result v0
-+
 +    const/4 v1, 0x0
 +
-+    if-nez v0, :cond_0
-+
-+    return v1
-+
-+    :cond_0
 +    if-nez p1, :cond_1
 +
 +    return v1
@@ -511,6 +502,19 @@ index d25da8a..99014e7 100644
 +    return v1
 +
 +    :cond_2
++    # nearly every package ends here: one property read and one hash lookup
++    invoke-static {p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->isListed(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_4
++
++    invoke-static {}, Lcom/android/server/pm/ComputerEngine;->isBootCompleted()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_4
++
 +    move v2, p2
 +
 +    invoke-virtual {p0, p2, p1}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(ILjava/lang/String;)Z
@@ -518,12 +522,6 @@ index d25da8a..99014e7 100644
 +    move-result v0
 +
 +    if-nez v0, :cond_4
-+
-+    invoke-static {p1}, Lcom/samsung/android/core/compat/HideAppListUtils;->isListed(Ljava/lang/String;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_4
 +
 +    invoke-virtual {p0, p2}, Lcom/android/server/pm/ComputerEngine;->isCallerSystem(I)Z
 +

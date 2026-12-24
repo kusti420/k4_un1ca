@@ -92,6 +92,8 @@ public class DownloadTimeoutTest {
         public String getHeaderField(String key) {
             if (!"Content-Range".equalsIgnoreCase(key) || test.equals("missing-range")) return null;
             if (test.startsWith("range-stop-")) { blocked.countDown(); await(resume); }
+            if (test.startsWith("lost-"))
+                return "bytes " + rangeStart() + "-" + (payload.length - 1) + "/" + payload.length;
             if (test.equals("eof-retry"))
                 return "bytes " + (responses == 1 ? prefix + 17 : prefix * 2 + 48) + "-" + (payload.length - 1) + "/" + payload.length;
             return (test.equals("mixed-case") ? "  BYTES " : "bytes ") + (test.equals("wrong-range") ? 0 : prefix) + "-" + (payload.length-(test.equals("wrong-end") ? 2 : 1))
@@ -144,6 +146,17 @@ public class DownloadTimeoutTest {
                 int count = responses == 1 ? prefix + 17 : responses == 2 ? prefix + 31 : payload.length - offset;
                 return new ByteArrayInputStream(payload, offset, count);
             }
+            if (test.startsWith("lost-")) {
+                int offset = rangeStart(), end = ++responses == 1 ? LOST_AT : payload.length;
+                // The platform's HTTP client reports a body shorter than its Content-Length this way, never as -1.
+                return new ByteArrayInputStream(payload, offset, end - offset) {
+                    public int read(byte[] b, int off, int len) {
+                        int n = super.read(b, off, len);
+                        if (n < 0) sneak(new ProtocolException("unexpected end of stream"));
+                        return n;
+                    }
+                };
+            }
             if (test.equals("rotate-build") && ++responses == 1)
                 return new ByteArrayInputStream(payload, 0, prefix + 17);
             int off = lastRange != null && !(test.equals("replaced-range") || test.startsWith("replay-")) ? prefix : 0;
@@ -151,6 +164,46 @@ public class DownloadTimeoutTest {
                 return new ByteArrayInputStream(Arrays.copyOf(payload, payload.length+131073), off, payload.length+131073-off);
             return new ByteArrayInputStream(payload, test.equals("wrong-range") ? 0 : off, payload.length - off);
         }
+    }
+
+    static final int LOST_AT = (3 << 20) + 17;
+    static int rangeStart() {
+        return lastRange == null ? 0 : Integer.parseInt(lastRange.substring(6, lastRange.length() - 1));
+    }
+    @SuppressWarnings("unchecked")
+    static <T extends Throwable> void sneak(Throwable e) throws T { throw (T) e; }
+
+    /** The connection ends in the middle of the ZIP; then nothing else, a killed process or a crash of the phone. */
+    static void lost(String name) throws Exception {
+        DownloadService first = new DownloadService();
+        first.onStartCommand(accepted(), 0, 1);
+        until(() -> released == 1);
+        drain();
+        require(Ota.PART.length() == LOST_AT, "lost partial");
+        int resumeAt = LOST_AT;
+        if (name.equals("lost-link")) {
+            require(delayed != null && DownloadService.state.running, "a closed connection was not retried");
+            fireRetry();
+        } else {
+            first.onStartCommand(new Intent().setAction("cancel"), 0, 2);
+            delayed = null;
+            if (name.equals("lost-power")) {
+                // f2fs keeps the length of a file whose last pages never reached the flash: they read as zeros.
+                int durable = (int) Context.prefs.getLong("part_synced", 0);
+                byte[] torn = Files.readAllBytes(Ota.PART.toPath());
+                Arrays.fill(torn, durable, torn.length, (byte) 0);
+                Files.write(Ota.PART.toPath(), torn);
+                Settings.Global.restarts++;
+                if (durable > 0) resumeAt = durable;
+            }
+            new DownloadService().onStartCommand(accepted(), 0, 3);
+        }
+        until(() -> released == 2);
+        drain();
+        require(ready && reason() == null, "the resumed download did not finish: " + reason());
+        require(rangeStart() == resumeAt, "resumed at " + rangeStart() + ", not " + resumeAt);
+        require(Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "wrong bytes");
+        if (name.equals("lost-power")) require(resumeAt >= 2 << 20, "too little of the download survived");
     }
 
     /** Gate the real SHA loop inside its first digest update, keeping the partial file regular. */
@@ -766,6 +819,7 @@ public class DownloadTimeoutTest {
         if (name.startsWith("reopen-")) { reopen(name); return; }
         if (name.startsWith("meter-")) { metering(name); return; }
         if (name.startsWith("offer-")) { offer(name); return; }
+        if (name.startsWith("lost-")) { lost(name); return; }
         if (name.equals("stop-before-delivery")) {
             CheckJobService job = new CheckJobService();
             JobParameters params = new JobParameters();
@@ -1569,9 +1623,10 @@ public class DownloadTimeoutTest {
     static class Settings {
         static class Global {
             static String BOOT_COUNT;
+            static int restarts;
             static int getInt(Object resolver,String key,int fallback) {
                 String boot = System.getenv("BOOT");
-                return boot == null ? fallback : Integer.parseInt(boot);
+                return boot == null ? fallback : Integer.parseInt(boot) + restarts;
             }
         }
     }

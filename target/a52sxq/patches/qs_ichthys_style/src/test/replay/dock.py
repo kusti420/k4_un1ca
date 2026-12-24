@@ -68,11 +68,12 @@ class DockReplay {
     }
     final MediaController first=new MediaController(), second=new MediaController();
     MediaController shown=first;
-    Set<Object> dismissed=new HashSet<>();
+    Map<Object,Object> dismissed=new HashMap<>();
+    void followDismissed(){} // its end listeners: dismissed.py
     boolean playing;
     boolean dismissable(){return shown!=null && !playing;}
     void pick(){
-        if(dismissed.contains(shown)) shown=second;
+        if(dismissed.containsKey(shown)) shown=second;
         disabled.alpha=DISABLED_ALPHA; // bind reapplies slot usability
         show(shown!=null);
     }
@@ -155,14 +156,14 @@ class DockReplay {
         check(translation==0 && art.alpha==1 && ground.alpha==255,"B7 spring interrupted by tap");
         drag(65);
         slide.frame(1);
-        check(shown==second && dismissed.contains(first) && visibility==VISIBLE && translation==0
+        check(shown==second && dismissed.containsKey(first) && visibility==VISIBLE && translation==0
                 && art.alpha==1 && ground.alpha==255,"B8 reserved paused successor");
         check(panelAlpha==.6f && disabled.alpha==DISABLED_ALPHA,"panel fade and disabled button");
         playing=true;
         drag(-80);
         check(translation==-8,"playing resistance");
         slide.frame(1);
-        check(translation==0 && !dismissed.contains(second),"playing spring");
+        check(translation==0 && !dismissed.containsKey(second),"playing spring");
     }
     void sizes(){
         panel.open=false;
@@ -297,6 +298,13 @@ class ShoalMediaDock {
      prior.onReceive(null,null);
      boolean closed=m.reads==reads && m.refresh==1 && m.picks==0;
      m.setListening(true);
+     check(m.settings.observer==old && m.userSwitch==prior && m.reg==2 && m.rec==1,"a reopen registered again");
+     m.release();
+     reads=m.reads;
+     old.onChange(false);
+     prior.onReceive(null,null);
+     closed&=m.reads==reads;
+     m.setListening(true);
      reads=m.reads;
      int refreshes=m.refresh, picks=m.picks;
      old.onChange(false);
@@ -307,7 +315,7 @@ class ShoalMediaDock {
      m.settings.observer.onChange(false);
      m.userSwitch.onReceive(null,null);
      check(m.current==7 && m.picks==picks+1 && m.refresh==refreshes+1,"active observer or switch lost");
-     m.setListening(false);
+     m.release();
      check(m.reg==4 && m.unreg==2 && m.rec==2 && m.unrec==2,"unbalanced registrations");
      check(snapshot && closed && reopened,
          "registered snapshot="+snapshot+" stale dropped when closed="+closed+" reopened="+reopened);

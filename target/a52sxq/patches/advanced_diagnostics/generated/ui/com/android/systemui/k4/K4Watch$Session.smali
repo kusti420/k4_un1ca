@@ -75,38 +75,38 @@
         }
     .end annotation
 
-    .line 120
+    .line 114
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
-    .line 121
+    .line 115
     new-instance p1, Lcom/android/systemui/k4/K4Watch$State;
 
     invoke-direct {p1}, Lcom/android/systemui/k4/K4Watch$State;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
-    .line 122
+    .line 116
     new-instance p1, Ljava/util/HashMap;
 
     invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
-    .line 123
+    .line 117
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
-    .line 159
+    .line 153
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
-    .line 160
+    .line 154
     new-instance p1, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -117,14 +117,14 @@
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
 
-    .line 161
+    .line 155
     new-instance p1, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda4;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->confirmDisplay:Ljava/lang/Runnable;
 
-    .line 184
+    .line 178
     const-string p1, "call"
 
     const-string v0, "audio"
@@ -139,7 +139,7 @@
 
     iput-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->reasons:[Ljava/lang/String;
 
-    .line 120
+    .line 114
     return-void
 .end method
 
@@ -154,7 +154,7 @@
 .method static synthetic lambda$listen$1(Landroid/media/AudioManager;Landroid/media/AudioManager$OnModeChangedListener;)V
     .registers 2
 
-    .line 228
+    .line 222
     invoke-virtual {p0, p1}, Landroid/media/AudioManager;->removeOnModeChangedListener(Landroid/media/AudioManager$OnModeChangedListener;)V
 
     return-void
@@ -163,7 +163,7 @@
 .method static synthetic lambda$listen$2(Landroid/media/AudioManager;Landroid/media/AudioManager$AudioPlaybackCallback;)V
     .registers 2
 
-    .line 235
+    .line 229
     invoke-virtual {p0, p1}, Landroid/media/AudioManager;->unregisterAudioPlaybackCallback(Landroid/media/AudioManager$AudioPlaybackCallback;)V
 
     return-void
@@ -177,7 +177,7 @@
         }
     .end annotation
 
-    .line 318
+    .line 312
     const-string v0, "persist.abyss.enabled"
 
     invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
@@ -190,7 +190,7 @@
 .method static synthetic lambda$watchCamera$1(Landroid/app/AppOpsManager;Landroid/app/AppOpsManager$OnOpActiveChangedListener;)V
     .registers 2
 
-    .line 384
+    .line 378
     invoke-virtual {p0, p1}, Landroid/app/AppOpsManager;->stopWatchingActive(Landroid/app/AppOpsManager$OnOpActiveChangedListener;)V
 
     return-void
@@ -201,7 +201,7 @@
 .method accessPoint()I
     .registers 5
 
-    .line 192
+    .line 186
     :try_start_0
     const-class v0, Landroid/net/wifi/WifiManager;
 
@@ -223,7 +223,7 @@
 
     const-class v3, Landroid/net/wifi/WifiManager;
 
-    .line 193
+    .line 187
     invoke-virtual {v1, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v1
@@ -236,7 +236,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 192
+    .line 186
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v0
@@ -246,7 +246,7 @@
 
     return v0
 
-    .line 194
+    .line 188
     :catch_24
     move-exception v0
 
@@ -258,7 +258,7 @@
 .method accessPoint(I)V
     .registers 4
 
-    .line 199
+    .line 193
     const/16 v0, 0xa
 
     const/4 v1, 0x1
@@ -275,7 +275,7 @@
 
     goto :goto_15
 
-    .line 200
+    .line 194
     :cond_e
     const/16 v0, 0xb
 
@@ -285,12 +285,12 @@
 
     goto :goto_18
 
-    .line 199
+    .line 193
     :cond_15
     :goto_15
     invoke-virtual {p0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->reason(I)V
 
-    .line 201
+    .line 195
     :cond_18
     :goto_18
     return-void
@@ -299,7 +299,7 @@
 .method apps()V
     .registers 9
 
-    .line 331
+    .line 325
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -308,7 +308,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 339
+    .line 333
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -317,7 +317,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 341
+    .line 335
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda2;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda2;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -326,7 +326,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 343
+    .line 337
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda3;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda3;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -335,10 +335,10 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 345
+    .line 339
     nop
 
-    .line 346
+    .line 340
     const-string v0, "good"
 
     const/4 v1, 0x0
@@ -356,7 +356,7 @@
 
     if-ge v2, v4, :cond_6c
 
-    .line 349
+    .line 343
     :try_start_35
     iget-object v4, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -378,7 +378,7 @@
 
     move-result-object v4
 
-    .line 350
+    .line 344
     iget-object v5, v4, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
 
     iget-object v5, v5, Landroid/content/pm/ApplicationInfo;->sourceDir:Ljava/lang/String;
@@ -394,7 +394,7 @@
     .catch Ljava/lang/Exception; {:try_start_35 .. :try_end_55} :catch_56
     .catch Ljava/lang/LinkageError; {:try_start_35 .. :try_end_55} :catch_56
 
-    .line 351
+    .line 345
     goto :goto_59
 
     :catch_56
@@ -402,7 +402,7 @@
 
     const-string v4, "unknown"
 
-    .line 352
+    .line 346
     :goto_59
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -412,7 +412,7 @@
 
     move-object v3, v4
 
-    .line 353
+    .line 347
     :cond_60
     const-string v4, "bad"
 
@@ -424,46 +424,46 @@
 
     goto :goto_6c
 
-    .line 346
+    .line 340
     :cond_69
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_2e
 
-    .line 355
+    .line 349
     :cond_6c
     :goto_6c
     const-string v0, "package_version"
 
     invoke-virtual {p0, v0, v3}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 356
+    .line 350
     return-void
 .end method
 
 .method attempt(Ljava/lang/Runnable;)V
     .registers 3
 
-    .line 284
+    .line 278
     :try_start_0
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
     :try_end_3
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3} :catch_4
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_3} :catch_4
 
-    .line 288
+    .line 282
     goto :goto_13
 
-    .line 285
+    .line 279
     :catch_4
     move-exception p1
 
-    .line 286
+    .line 280
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->failed:Z
 
-    .line 287
+    .line 281
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
     if-eqz p1, :cond_13
@@ -474,7 +474,7 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 289
+    .line 283
     :cond_13
     :goto_13
     return-void
@@ -483,7 +483,7 @@
 .method close()V
     .registers 4
 
-    .line 508
+    .line 502
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch$State;->-$$Nest$fgetcameras(Lcom/android/systemui/k4/K4Watch$State;)Ljava/util/HashMap;
@@ -492,14 +492,14 @@
 
     invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
 
-    .line 509
+    .line 503
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->confirmDisplay:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 510
+    .line 504
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -519,45 +519,45 @@
 
     check-cast v1, Ljava/lang/Runnable;
 
-    .line 511
+    .line 505
     :try_start_22
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
     :try_end_25
     .catch Ljava/lang/RuntimeException; {:try_start_22 .. :try_end_25} :catch_26
     .catch Ljava/lang/LinkageError; {:try_start_22 .. :try_end_25} :catch_26
 
-    .line 514
+    .line 508
     goto :goto_2e
 
-    .line 512
+    .line 506
     :catch_26
     move-exception v1
 
-    .line 513
+    .line 507
     const-string v1, "K4Watch"
 
     const-string v2, "Unregister failed"
 
     invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 515
+    .line 509
     :goto_2e
     goto :goto_16
 
-    .line 516
+    .line 510
     :cond_2f
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 517
+    .line 511
     return-void
 .end method
 
 .method display(Z)V
     .registers 7
 
-    .line 171
+    .line 165
     const-string v0, "unknown"
 
     const-string v1, "display"
@@ -577,14 +577,14 @@
 
     check-cast v2, Landroid/hardware/display/DisplayManager;
 
-    .line 172
+    .line 166
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/hardware/display/DisplayManager;->getDisplay(I)Landroid/view/Display;
 
     move-result-object v2
 
-    .line 173
+    .line 167
     if-nez v2, :cond_1a
 
     goto :goto_1e
@@ -594,7 +594,7 @@
 
     move-result v3
 
-    .line 174
+    .line 168
     :goto_1e
     const/4 v2, 0x2
 
@@ -606,13 +606,13 @@
 
     goto :goto_49
 
-    .line 175
+    .line 169
     :cond_27
     const/4 v2, 0x1
 
     if-ne v3, v2, :cond_46
 
-    .line 176
+    .line 170
     if-eqz p1, :cond_2f
 
     const-string v2, "bad"
@@ -625,7 +625,7 @@
     :goto_31
     invoke-virtual {p0, v1, v2}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 177
+    .line 171
     if-nez p1, :cond_49
 
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
@@ -644,14 +644,14 @@
 
     goto :goto_49
 
-    .line 178
+    .line 172
     :cond_46
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_49
     .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_49} :catch_4a
     .catch Ljava/lang/LinkageError; {:try_start_4 .. :try_end_49} :catch_4a
 
-    .line 179
+    .line 173
     :cond_49
     :goto_49
     goto :goto_4e
@@ -661,7 +661,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 180
+    .line 174
     :goto_4e
     return-void
 .end method
@@ -669,7 +669,7 @@
 .method emit(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 280
+    .line 274
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
     invoke-virtual {v0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -684,7 +684,7 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 281
+    .line 275
     :cond_f
     return-void
 .end method
@@ -692,28 +692,28 @@
 .method foreground()V
     .registers 3
 
-    .line 130
+    .line 124
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->switched:Z
 
     if-eqz v0, :cond_e
 
-    .line 131
+    .line 125
     const-string v0, "user_switch"
 
     const-string v1, "changed"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 132
+    .line 126
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->switched:Z
 
-    .line 134
+    .line 128
     :cond_e
     nop
 
-    .line 137
+    .line 131
     :try_start_f
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -723,14 +723,14 @@
 
     const-class v1, Landroid/os/UserManager;
 
-    .line 136
+    .line 130
     invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/os/UserManager;
 
-    .line 137
+    .line 131
     invoke-virtual {v0}, Landroid/os/UserManager;->isUserForeground()Z
 
     move-result v0
@@ -747,40 +747,40 @@
     .catch Ljava/lang/RuntimeException; {:try_start_f .. :try_end_28} :catch_29
     .catch Ljava/lang/LinkageError; {:try_start_f .. :try_end_28} :catch_29
 
-    .line 140
+    .line 134
     :goto_28
     goto :goto_2c
 
-    .line 138
+    .line 132
     :catch_29
     move-exception v0
 
     const-string v0, "unknown"
 
-    .line 141
+    .line 135
     :goto_2c
     const-string v1, "owner_foreground"
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 142
+    .line 136
     return-void
 .end method
 
 .method interval(JJ)V
     .registers 11
 
-    .line 246
+    .line 240
     iget-wide v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
     sub-long/2addr p1, v0
 
-    .line 247
+    .line 241
     iget-wide v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->offUptime:J
 
     sub-long/2addr p3, v0
 
-    .line 248
+    .line 242
     iget-wide v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
     const-wide/16 v2, 0x0
@@ -816,37 +816,37 @@
     :cond_26
     const/4 v0, 0x0
 
-    .line 250
+    .line 244
     :goto_27
     if-eqz v0, :cond_2c
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->look()V
 
-    .line 251
+    .line 245
     :cond_2c
     const-wide/16 v2, -0x1
 
     iput-wide v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
-    .line 252
+    .line 246
     const-string v2, "standby"
 
     const-string v3, "unknown"
 
     if-nez v0, :cond_3f
 
-    .line 253
+    .line 247
     invoke-virtual {p0, v2, v3}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 254
+    .line 248
     const-string p1, "watch"
 
     invoke-virtual {p0, p1, v3}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 255
+    .line 249
     return-void
 
-    .line 257
+    .line 251
     :cond_3f
     const-string v0, "off_elapsed_ms"
 
@@ -856,7 +856,7 @@
 
     invoke-virtual {p0, v0, v4}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 258
+    .line 252
     const-string v0, "off_uptime_ms"
 
     invoke-static {p3, p4}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
@@ -865,7 +865,7 @@
 
     invoke-virtual {p0, v0, v4}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 259
+    .line 253
     sub-long p3, p1, p3
 
     invoke-static {p3, p4}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
@@ -876,10 +876,10 @@
 
     invoke-virtual {p0, v4, v0}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 262
+    .line 256
     nop
 
-    .line 263
+    .line 257
     const-wide/32 v4, 0xea60
 
     cmp-long v0, p1, v4
@@ -894,7 +894,7 @@
 
     if-gez p1, :cond_9b
 
-    .line 264
+    .line 258
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->blind:Z
 
     const-string p2, "none"
@@ -916,7 +916,7 @@
     :goto_78
     move-object p1, v3
 
-    .line 265
+    .line 259
     :goto_79
     iget-object p3, p0, Lcom/android/systemui/k4/K4Watch$Session;->reasons:[Ljava/lang/String;
 
@@ -927,7 +927,7 @@
     :goto_7d
     if-ltz p3, :cond_8d
 
-    .line 266
+    .line 260
     iget p4, p0, Lcom/android/systemui/k4/K4Watch$Session;->awake:I
 
     shl-int v0, v1, p3
@@ -940,19 +940,19 @@
 
     aget-object p1, p1, p3
 
-    .line 265
+    .line 259
     :cond_8a
     add-int/lit8 p3, p3, -0x1
 
     goto :goto_7d
 
-    .line 267
+    .line 261
     :cond_8d
     const-string p3, "standby_why"
 
     invoke-virtual {p0, p3, p1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 268
+    .line 262
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
@@ -963,7 +963,7 @@
 
     goto :goto_9d
 
-    .line 270
+    .line 264
     :cond_9b
     const-string v3, "ok"
 
@@ -971,7 +971,7 @@
     :goto_9d
     invoke-virtual {p0, v2, v3}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 271
+    .line 265
     return-void
 .end method
 
@@ -983,7 +983,7 @@
         }
     .end annotation
 
-    .line 332
+    .line 326
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.MAIN"
@@ -996,7 +996,7 @@
 
     move-result-object v0
 
-    .line 333
+    .line 327
     iget-object v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v1}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1013,7 +1013,7 @@
 
     move-result-object v0
 
-    .line 335
+    .line 329
     if-eqz v0, :cond_35
 
     iget-object v1, v0, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
@@ -1024,7 +1024,7 @@
 
     iget-object v1, v1, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    .line 336
+    .line 330
     const-string v2, "android"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1035,7 +1035,7 @@
 
     goto :goto_35
 
-    .line 337
+    .line 331
     :cond_30
     iget-object v0, v0, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
@@ -1043,7 +1043,7 @@
 
     return-object v0
 
-    .line 336
+    .line 330
     :cond_35
     :goto_35
     const/4 v0, 0x0
@@ -1059,7 +1059,7 @@
         }
     .end annotation
 
-    .line 340
+    .line 334
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1089,7 +1089,7 @@
         }
     .end annotation
 
-    .line 341
+    .line 335
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1110,7 +1110,7 @@
 
     move-result-object v1
 
-    .line 342
+    .line 336
     invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v1
@@ -1119,7 +1119,7 @@
 
     move-result v0
 
-    .line 341
+    .line 335
     invoke-static {v0}, Ljava/lang/Boolean;->toString(Z)Ljava/lang/String;
 
     move-result-object v0
@@ -1135,7 +1135,7 @@
         }
     .end annotation
 
-    .line 343
+    .line 337
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1158,7 +1158,7 @@
 .method synthetic lambda$listen$0$com-android-systemui-k4-K4Watch$Session(I)V
     .registers 3
 
-    .line 225
+    .line 219
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Watch;)Lcom/android/systemui/k4/K4Watch$Session;
@@ -1173,7 +1173,7 @@
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->reason(I)V
 
-    .line 226
+    .line 220
     :cond_e
     return-void
 .end method
@@ -1181,7 +1181,7 @@
 .method synthetic lambda$new$0$com-android-systemui-k4-K4Watch$Session()V
     .registers 3
 
-    .line 162
+    .line 156
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Watch;)Lcom/android/systemui/k4/K4Watch$Session;
@@ -1196,7 +1196,7 @@
 
     goto :goto_2f
 
-    .line 164
+    .line 158
     :cond_d
     :try_start_d
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
@@ -1226,7 +1226,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_d .. :try_end_25} :catch_26
     .catch Ljava/lang/LinkageError; {:try_start_d .. :try_end_25} :catch_26
 
-    .line 165
+    .line 159
     :cond_25
     goto :goto_2e
 
@@ -1239,11 +1239,11 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 166
+    .line 160
     :goto_2e
     return-void
 
-    .line 162
+    .line 156
     :cond_2f
     :goto_2f
     return-void
@@ -1252,7 +1252,7 @@
 .method synthetic lambda$open$0$com-android-systemui-k4-K4Watch$Session()V
     .registers 2
 
-    .line 397
+    .line 391
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1267,7 +1267,7 @@
 .method synthetic lambda$open$1$com-android-systemui-k4-K4Watch$Session(Landroid/content/IntentFilter;)V
     .registers 4
 
-    .line 411
+    .line 405
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1278,14 +1278,14 @@
 
     invoke-virtual {v0, p0, p1, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 412
+    .line 406
     return-void
 .end method
 
 .method synthetic lambda$open$2$com-android-systemui-k4-K4Watch$Session(Ljava/lang/String;Landroid/database/ContentObserver;)V
     .registers 5
 
-    .line 419
+    .line 413
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1296,12 +1296,12 @@
 
     move-result-object v0
 
-    .line 420
+    .line 414
     invoke-static {p1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object p1
 
-    .line 419
+    .line 413
     const/4 v1, 0x0
 
     invoke-virtual {v0, p1, v1, p2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
@@ -1312,7 +1312,7 @@
 .method synthetic lambda$open$3$com-android-systemui-k4-K4Watch$Session(Landroid/database/ContentObserver;)V
     .registers 3
 
-    .line 422
+    .line 416
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1336,7 +1336,7 @@
         }
     .end annotation
 
-    .line 306
+    .line 300
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1364,7 +1364,7 @@
         }
     .end annotation
 
-    .line 307
+    .line 301
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1392,7 +1392,7 @@
         }
     .end annotation
 
-    .line 308
+    .line 302
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1415,7 +1415,7 @@
 .method synthetic lambda$watchCamera$0$com-android-systemui-k4-K4Watch$Session(Ljava/lang/String;ILjava/lang/String;Z)V
     .registers 8
 
-    .line 373
+    .line 367
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->ready()Z
 
     move-result p1
@@ -1424,7 +1424,7 @@
 
     return-void
 
-    .line 374
+    .line 368
     :cond_7
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
@@ -1432,7 +1432,7 @@
 
     move-result-object p1
 
-    .line 375
+    .line 369
     const-string v0, "camera"
 
     const-string v1, "camera_other"
@@ -1447,18 +1447,18 @@
 
     if-eqz p3, :cond_25
 
-    .line 376
+    .line 370
     :cond_1b
     iget-object p3, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
     invoke-virtual {p3, v1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 377
+    .line 371
     iget-object p3, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
     invoke-virtual {p3, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 379
+    .line 373
     :cond_25
     const-string p3, "unknown"
 
@@ -1478,17 +1478,17 @@
     :goto_32
     invoke-virtual {p0, v1, p3}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 380
+    .line 374
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 381
+    .line 375
     return-void
 .end method
 
 .method listen()V
     .registers 5
 
-    .line 223
+    .line 217
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -1504,12 +1504,12 @@
 
     check-cast v0, Landroid/media/AudioManager;
 
-    .line 224
+    .line 218
     new-instance v1, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda13;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda13;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
 
-    .line 227
+    .line 221
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v2}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -1522,7 +1522,7 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/media/AudioManager;->addOnModeChangedListener(Ljava/util/concurrent/Executor;Landroid/media/AudioManager$OnModeChangedListener;)V
 
-    .line 228
+    .line 222
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v3, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda14;
@@ -1531,17 +1531,17 @@
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 229
+    .line 223
     new-instance v1, Lcom/android/systemui/k4/K4Watch$Session$1;
 
     invoke-direct {v1, p0, v0}, Lcom/android/systemui/k4/K4Watch$Session$1;-><init>(Lcom/android/systemui/k4/K4Watch$Session;Landroid/media/AudioManager;)V
 
-    .line 234
+    .line 228
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
 
     invoke-virtual {v0, v1, v2}, Landroid/media/AudioManager;->registerAudioPlaybackCallback(Landroid/media/AudioManager$AudioPlaybackCallback;Landroid/os/Handler;)V
 
-    .line 235
+    .line 229
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v3, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda15;
@@ -1553,26 +1553,26 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3e} :catch_3f
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_3e} :catch_3f
 
-    .line 240
+    .line 234
     goto :goto_4a
 
-    .line 236
+    .line 230
     :catch_3f
     move-exception v0
 
-    .line 238
+    .line 232
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->deaf:Z
 
-    .line 239
+    .line 233
     const-string v0, "K4Watch"
 
     const-string v1, "Audio observer unavailable"
 
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 241
+    .line 235
     :goto_4a
     return-void
 .end method
@@ -1580,7 +1580,7 @@
 .method look()V
     .registers 5
 
-    .line 205
+    .line 199
     const/4 v0, 0x1
 
     :try_start_1
@@ -1604,14 +1604,14 @@
 
     const-string v2, "plugged"
 
-    .line 206
+    .line 200
     const/4 v3, -0x1
 
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 207
+    .line 201
     if-lez v1, :cond_21
 
     const/4 v1, 0x0
@@ -1620,7 +1620,7 @@
 
     goto :goto_25
 
-    .line 208
+    .line 202
     :cond_21
     if-gez v1, :cond_25
 
@@ -1629,7 +1629,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_25} :catch_26
     .catch Ljava/lang/LinkageError; {:try_start_1 .. :try_end_25} :catch_26
 
-    .line 209
+    .line 203
     :cond_25
     :goto_25
     goto :goto_29
@@ -1639,7 +1639,7 @@
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->blind:Z
 
-    .line 210
+    .line 204
     :goto_29
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->accessPoint()I
 
@@ -1647,7 +1647,7 @@
 
     invoke-virtual {p0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->accessPoint(I)V
 
-    .line 212
+    .line 206
     :try_start_30
     iget-object v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -1663,12 +1663,12 @@
 
     check-cast v1, Landroid/media/AudioManager;
 
-    .line 213
+    .line 207
     invoke-virtual {v1}, Landroid/media/AudioManager;->getMode()I
 
     move-result v2
 
-    .line 214
+    .line 208
     if-lez v2, :cond_49
 
     const/4 v2, 0x2
@@ -1677,13 +1677,13 @@
 
     goto :goto_4d
 
-    .line 215
+    .line 209
     :cond_49
     if-gez v2, :cond_4d
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->blind:Z
 
-    .line 216
+    .line 210
     :cond_4d
     :goto_4d
     invoke-virtual {v1}, Landroid/media/AudioManager;->isMusicActive()Z
@@ -1699,7 +1699,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_30 .. :try_end_57} :catch_58
     .catch Ljava/lang/LinkageError; {:try_start_30 .. :try_end_57} :catch_58
 
-    .line 217
+    .line 211
     :cond_57
     goto :goto_5b
 
@@ -1708,7 +1708,7 @@
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->blind:Z
 
-    .line 218
+    .line 212
     :goto_5b
     return-void
 .end method
@@ -1716,64 +1716,36 @@
 .method modes()V
     .registers 8
 
-    .line 318
-    const-string v0, "dex"
+    .line 312
+    const-string v0, "unknown"
 
-    const-string v1, "abyss"
+    const-string v1, "dex"
 
-    const-string v2, "unknown"
+    new-instance v2, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda7;
 
-    new-instance v3, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda7;
+    invoke-direct {v2}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda7;-><init>()V
 
-    invoke-direct {v3}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda7;-><init>()V
+    const-string v3, "property"
 
-    const-string v4, "property"
+    invoke-virtual {p0, v3, v2}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    invoke-virtual {p0, v4, v3}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
+    .line 316
+    :try_start_e
+    iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
-    .line 319
-    :try_start_10
-    const-string v3, "sys.abyss.state"
+    invoke-static {v2}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
 
-    invoke-static {v3}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object v3
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    invoke-static {v3}, Lcom/android/systemui/k4/K4Watch$State;->abyss(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object v3
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    invoke-virtual {p0, v1, v3}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_1d
-    .catch Ljava/lang/RuntimeException; {:try_start_10 .. :try_end_1d} :catch_1e
-    .catch Ljava/lang/LinkageError; {:try_start_10 .. :try_end_1d} :catch_1e
+    move-result-object v2
 
-    .line 320
-    goto :goto_22
-
-    :catch_1e
-    move-exception v3
-
-    invoke-virtual {p0, v1, v2}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 322
-    :goto_22
-    :try_start_22
-    iget-object v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
-
-    invoke-static {v1}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-
-    move-result-object v1
-
-    .line 323
+    .line 317
     const-class v3, Landroid/content/res/Configuration;
 
     const-string v4, "semDesktopModeEnabled"
@@ -1782,11 +1754,11 @@
 
     move-result-object v3
 
-    invoke-virtual {v3, v1}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
+    invoke-virtual {v3, v2}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
 
-    move-result v1
+    move-result v2
 
-    .line 324
+    .line 318
     const-class v3, Landroid/content/res/Configuration;
 
     const-string v4, "SEM_DESKTOP_MODE_ENABLED"
@@ -1801,7 +1773,7 @@
 
     move-result v3
 
-    .line 325
+    .line 319
     const-class v5, Landroid/content/res/Configuration;
 
     const-string v6, "SEM_DESKTOP_MODE_DISABLED"
@@ -1814,46 +1786,46 @@
 
     move-result v4
 
-    .line 326
-    if-ne v1, v3, :cond_5a
+    .line 320
+    if-ne v2, v3, :cond_46
 
-    const-string v1, "active"
+    const-string v2, "active"
 
-    goto :goto_60
+    goto :goto_4c
 
-    :cond_5a
-    if-ne v1, v4, :cond_5f
+    :cond_46
+    if-ne v2, v4, :cond_4b
 
-    const-string v1, "idle"
+    const-string v2, "idle"
 
-    goto :goto_60
+    goto :goto_4c
 
-    :cond_5f
-    move-object v1, v2
+    :cond_4b
+    move-object v2, v0
 
-    :goto_60
-    invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_63
-    .catch Ljava/lang/Exception; {:try_start_22 .. :try_end_63} :catch_64
-    .catch Ljava/lang/LinkageError; {:try_start_22 .. :try_end_63} :catch_64
+    :goto_4c
+    invoke-virtual {p0, v1, v2}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_4f
+    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_4f} :catch_50
+    .catch Ljava/lang/LinkageError; {:try_start_e .. :try_end_4f} :catch_50
 
-    .line 327
-    goto :goto_68
+    .line 321
+    goto :goto_54
 
-    :catch_64
-    move-exception v1
+    :catch_50
+    move-exception v2
 
-    invoke-virtual {p0, v0, v2}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 328
-    :goto_68
+    .line 322
+    :goto_54
     return-void
 .end method
 
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .registers 10
 
-    .line 435
+    .line 429
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {p1}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Watch;)Lcom/android/systemui/k4/K4Watch$Session;
@@ -1864,13 +1836,13 @@
 
     return-void
 
-    .line 436
+    .line 430
     :cond_9
     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 437
+    .line 431
     const-string v0, "android.intent.action.USER_SWITCHED"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1881,21 +1853,21 @@
 
     if-eqz v0, :cond_20
 
-    .line 438
+    .line 432
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->switched:Z
 
-    .line 439
+    .line 433
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
     if-eqz p1, :cond_1f
 
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->foreground()V
 
-    .line 440
+    .line 434
     :cond_1f
     return-void
 
-    .line 442
+    .line 436
     :cond_20
     const-string v0, "android.intent.action.SCREEN_OFF"
 
@@ -1909,14 +1881,14 @@
 
     if-eqz v0, :cond_5b
 
-    .line 443
+    .line 437
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
     if-nez p1, :cond_30
 
     return-void
 
-    .line 444
+    .line 438
     :cond_30
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -1924,35 +1896,35 @@
 
     iput-wide p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
-    .line 445
+    .line 439
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->offUptime:J
 
-    .line 446
+    .line 440
     iput v3, p0, Lcom/android/systemui/k4/K4Watch$Session;->awake:I
 
-    .line 447
+    .line 441
     iput-boolean v3, p0, Lcom/android/systemui/k4/K4Watch$Session;->blind:Z
 
-    .line 448
+    .line 442
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->look()V
 
-    .line 449
+    .line 443
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/android/systemui/k4/K4Watch$Session;->confirmDisplay:Ljava/lang/Runnable;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 450
+    .line 444
     const-string p1, "off"
 
     invoke-virtual {p0, v2, p1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 451
+    .line 445
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     invoke-static {p1}, Lcom/android/systemui/k4/K4Watch$State;->-$$Nest$fgetcameras(Lcom/android/systemui/k4/K4Watch$State;)Ljava/util/HashMap;
@@ -1961,13 +1933,13 @@
 
     invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
 
-    .line 452
+    .line 446
     iput-boolean v3, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
-    .line 453
+    .line 447
     return-void
 
-    .line 455
+    .line 449
     :cond_5b
     const-string v0, "android.intent.action.SCREEN_ON"
 
@@ -1979,49 +1951,49 @@
 
     if-eqz v0, :cond_c7
 
-    .line 456
+    .line 450
     iget-boolean p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
     if-eqz p1, :cond_6a
 
     return-void
 
-    .line 457
+    .line 451
     :cond_6a
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide p1
 
-    .line 458
+    .line 452
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v5
 
-    .line 459
+    .line 453
     iput-boolean v1, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
-    .line 461
+    .line 455
     const-string v0, "on"
 
     invoke-virtual {p0, v2, v0}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 462
+    .line 456
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->foreground()V
 
-    .line 463
+    .line 457
     invoke-virtual {p0, p1, p2, v5, v6}, Lcom/android/systemui/k4/K4Watch$Session;->interval(JJ)V
 
-    .line 464
+    .line 458
     invoke-virtual {p0, v3}, Lcom/android/systemui/k4/K4Watch$Session;->display(Z)V
 
-    .line 465
+    .line 459
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     iget p1, p1, Lcom/android/systemui/k4/K4Watch$State;->off:I
 
     if-eqz p1, :cond_99
 
-    .line 466
+    .line 460
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     iget p1, p1, Lcom/android/systemui/k4/K4Watch$State;->off:I
@@ -2034,12 +2006,12 @@
 
     invoke-virtual {p0, p2, p1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 467
+    .line 461
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     iput v3, p1, Lcom/android/systemui/k4/K4Watch$State;->off:I
 
-    .line 469
+    .line 463
     :cond_99
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
@@ -2049,29 +2021,29 @@
 
     invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
 
-    .line 470
+    .line 464
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
     const-string p2, "camera_other"
 
     invoke-virtual {p1, p2}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 471
+    .line 465
     iget-object p1, p0, Lcom/android/systemui/k4/K4Watch$Session;->last:Ljava/util/HashMap;
 
     const-string v0, "camera"
 
     invoke-virtual {p1, v0}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 472
+    .line 466
     const-string p1, "unknown"
 
     invoke-virtual {p0, p2, p1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 473
+    .line 467
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 474
+    .line 468
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->accessPoint()I
 
     move-result p1
@@ -2082,13 +2054,13 @@
 
     invoke-virtual {p0, v4, p1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 475
+    .line 469
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->sample()V
 
-    .line 476
+    .line 470
     return-void
 
-    .line 478
+    .line 472
     :cond_c7
     const-string v0, "android.intent.action.ACTION_POWER_CONNECTED"
 
@@ -2098,13 +2070,13 @@
 
     if-eqz v0, :cond_d3
 
-    .line 479
+    .line 473
     invoke-virtual {p0, v3}, Lcom/android/systemui/k4/K4Watch$Session;->reason(I)V
 
-    .line 480
+    .line 474
     return-void
 
-    .line 482
+    .line 476
     :cond_d3
     const-string v0, "android.net.wifi.WIFI_AP_STATE_CHANGED"
 
@@ -2122,17 +2094,17 @@
 
     if-nez v1, :cond_ea
 
-    .line 483
+    .line 477
     invoke-virtual {p2, v5, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result p1
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->accessPoint(I)V
 
-    .line 484
+    .line 478
     return-void
 
-    .line 486
+    .line 480
     :cond_ea
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->ready()Z
 
@@ -2142,7 +2114,7 @@
 
     return-void
 
-    .line 487
+    .line 481
     :cond_f1
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -2150,7 +2122,7 @@
 
     if-eqz v0, :cond_106
 
-    .line 488
+    .line 482
     invoke-virtual {p2, v5, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result p1
@@ -2161,13 +2133,13 @@
 
     invoke-virtual {p0, v4, p1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 489
+    .line 483
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->modes()V
 
-    .line 490
+    .line 484
     return-void
 
-    .line 492
+    .line 486
     :cond_106
     const-string v0, "android.intent.action.CONFIGURATION_CHANGED"
 
@@ -2177,16 +2149,16 @@
 
     if-eqz v0, :cond_115
 
-    .line 493
+    .line 487
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->modes()V
 
-    .line 494
+    .line 488
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->settings()V
 
-    .line 495
+    .line 489
     return-void
 
-    .line 497
+    .line 491
     :cond_115
     const-string v0, "android.intent.extra.REPLACING"
 
@@ -2194,7 +2166,7 @@
 
     move-result p2
 
-    .line 498
+    .line 492
     const-string v0, "update"
 
     if-eqz p2, :cond_12d
@@ -2207,22 +2179,22 @@
 
     if-eqz v1, :cond_12d
 
-    .line 499
+    .line 493
     const-string p1, "begin"
 
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 500
+    .line 494
     return-void
 
-    .line 502
+    .line 496
     :cond_12d
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->apps()V
 
-    .line 503
+    .line 497
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->modes()V
 
-    .line 504
+    .line 498
     if-eqz p2, :cond_142
 
     const-string p2, "android.intent.action.PACKAGE_ADDED"
@@ -2237,7 +2209,7 @@
 
     invoke-virtual {p0, v0, p1}, Lcom/android/systemui/k4/K4Watch$Session;->send(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 505
+    .line 499
     :cond_142
     return-void
 .end method
@@ -2245,14 +2217,14 @@
 .method open()V
     .registers 12
 
-    .line 388
+    .line 382
     const-string v1, "unknown"
 
     new-instance v0, Landroid/content/IntentFilter;
 
     invoke-direct {v0}, Landroid/content/IntentFilter;-><init>()V
 
-    .line 389
+    .line 383
     const-string v9, "android.intent.action.ACTION_POWER_CONNECTED"
 
     const-string v10, "android.net.wifi.WIFI_AP_STATE_CHANGED"
@@ -2286,15 +2258,15 @@
 
     aget-object v5, v2, v4
 
-    .line 394
+    .line 388
     invoke-virtual {v0, v5}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 389
+    .line 383
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1f
 
-    .line 396
+    .line 390
     :cond_2b
     :try_start_2b
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
@@ -2307,7 +2279,7 @@
 
     invoke-virtual {v2, p0, v0, v4}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 397
+    .line 391
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v2, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda8;
@@ -2316,7 +2288,7 @@
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 398
+    .line 392
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -2340,41 +2312,41 @@
     .catch Ljava/lang/RuntimeException; {:try_start_2b .. :try_end_53} :catch_c6
     .catch Ljava/lang/LinkageError; {:try_start_2b .. :try_end_53} :catch_c6
 
-    .line 406
+    .line 400
     nop
 
-    .line 407
+    .line 401
     new-instance v0, Landroid/content/IntentFilter;
 
     const-string v2, "android.intent.action.PACKAGE_REMOVED"
 
     invoke-direct {v0, v2}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 408
+    .line 402
     const-string v2, "android.intent.action.PACKAGE_ADDED"
 
     invoke-virtual {v0, v2}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 409
+    .line 403
     const-string v2, "package"
 
     invoke-virtual {v0, v2}, Landroid/content/IntentFilter;->addDataScheme(Ljava/lang/String;)V
 
-    .line 410
+    .line 404
     new-instance v2, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda9;
 
     invoke-direct {v2, p0, v0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda9;-><init>(Lcom/android/systemui/k4/K4Watch$Session;Landroid/content/IntentFilter;)V
 
     invoke-virtual {p0, v2}, Lcom/android/systemui/k4/K4Watch$Session;->attempt(Ljava/lang/Runnable;)V
 
-    .line 413
+    .line 407
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$2;
 
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->main:Landroid/os/Handler;
 
     invoke-direct {v0, p0, v2}, Lcom/android/systemui/k4/K4Watch$Session$2;-><init>(Lcom/android/systemui/k4/K4Watch$Session;Landroid/os/Handler;)V
 
-    .line 418
+    .line 412
     const-string v2, "peak_refresh_rate"
 
     const-string v5, "auto_adjust_touch"
@@ -2392,19 +2364,19 @@
 
     aget-object v5, v2, v3
 
-    .line 419
+    .line 413
     new-instance v6, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda10;
 
     invoke-direct {v6, p0, v5, v0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda10;-><init>(Lcom/android/systemui/k4/K4Watch$Session;Ljava/lang/String;Landroid/database/ContentObserver;)V
 
     invoke-virtual {p0, v6}, Lcom/android/systemui/k4/K4Watch$Session;->attempt(Ljava/lang/Runnable;)V
 
-    .line 418
+    .line 412
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_80
 
-    .line 422
+    .line 416
     :cond_8f
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
@@ -2414,30 +2386,30 @@
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 423
+    .line 417
     new-instance v0, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda12;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/k4/K4Watch$Session;->attempt(Ljava/lang/Runnable;)V
 
-    .line 424
+    .line 418
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->listen()V
 
-    .line 425
+    .line 419
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
     if-eqz v0, :cond_c5
 
-    .line 426
+    .line 420
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->foreground()V
 
-    .line 427
+    .line 421
     const-string v0, "camera_other"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 428
+    .line 422
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->accessPoint()I
 
     move-result v0
@@ -2450,30 +2422,30 @@
 
     invoke-virtual {p0, v2, v0}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 429
+    .line 423
     const-string v0, "camera"
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 430
+    .line 424
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->sample()V
 
-    .line 432
+    .line 426
     :cond_c5
     return-void
 
-    .line 399
+    .line 393
     :catch_c6
     move-exception v0
 
-    .line 401
+    .line 395
     const-string v0, "Screen observer unavailable"
 
     const-string v2, "K4Watch"
 
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 402
+    .line 396
     :try_start_ce
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -2487,7 +2459,7 @@
     :try_end_d9
     .catch Ljava/lang/RuntimeException; {:try_start_ce .. :try_end_d9} :catch_da
 
-    .line 403
+    .line 397
     goto :goto_e0
 
     :catch_da
@@ -2497,18 +2469,18 @@
 
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 404
+    .line 398
     :goto_e0
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->close()V
 
-    .line 405
+    .line 399
     return-void
 .end method
 
 .method otherCamera(IZ)Ljava/lang/String;
     .registers 8
 
-    .line 146
+    .line 140
     const-string v0, "unknown"
 
     :try_start_2
@@ -2516,7 +2488,7 @@
 
     move-result-object v1
 
-    .line 147
+    .line 141
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     invoke-static {v2}, Lcom/android/systemui/k4/K4Watch$State;->-$$Nest$fgetcameras(Lcom/android/systemui/k4/K4Watch$State;)Ljava/util/HashMap;
@@ -2554,12 +2526,12 @@
 
     move-result v3
 
-    .line 148
+    .line 142
     if-gez v3, :cond_29
 
     return-object v0
 
-    .line 149
+    .line 143
     :cond_29
     invoke-static {v3}, Landroid/os/UserHandle;->getUserHandleForUid(I)Landroid/os/UserHandle;
 
@@ -2573,11 +2545,11 @@
 
     return-object v4
 
-    .line 150
+    .line 144
     :cond_34
     goto :goto_14
 
-    .line 151
+    .line 145
     :cond_35
     if-nez p2, :cond_52
 
@@ -2595,7 +2567,7 @@
 
     if-eqz p2, :cond_52
 
-    .line 152
+    .line 146
     invoke-static {p1}, Landroid/os/UserHandle;->getUserHandleForUid(I)Landroid/os/UserHandle;
 
     move-result-object p1
@@ -2606,7 +2578,7 @@
 
     if-nez p1, :cond_52
 
-    .line 153
+    .line 147
     const-string p1, "observed_end"
     :try_end_51
     .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_51} :catch_53
@@ -2614,22 +2586,22 @@
 
     return-object p1
 
-    .line 154
+    .line 148
     :cond_52
     return-object v0
 
-    .line 155
+    .line 149
     :catch_53
     move-exception p1
 
-    .line 156
+    .line 150
     return-object v0
 .end method
 
 .method read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
     .registers 4
 
-    .line 300
+    .line 294
     :try_start_0
     invoke-interface {p2}, Lcom/android/systemui/k4/K4Watch$Read;->get()Ljava/lang/String;
 
@@ -2638,7 +2610,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_4} :catch_5
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_4} :catch_5
 
-    .line 301
+    .line 295
     goto :goto_7
 
     :catch_5
@@ -2646,7 +2618,7 @@
 
     const/4 p2, 0x0
 
-    .line 302
+    .line 296
     :goto_7
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
@@ -2656,14 +2628,14 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 303
+    .line 297
     return-void
 .end method
 
 .method ready()Z
     .registers 3
 
-    .line 292
+    .line 286
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Watch;)Lcom/android/systemui/k4/K4Watch$Session;
@@ -2676,7 +2648,7 @@
 
     return v1
 
-    .line 293
+    .line 287
     :cond_a
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->interactive:Z
 
@@ -2686,20 +2658,20 @@
 
     return v0
 
-    .line 294
+    .line 288
     :cond_10
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->state:Lcom/android/systemui/k4/K4Watch$State;
 
     invoke-virtual {v0}, Lcom/android/systemui/k4/K4Watch$State;->count()V
 
-    .line 295
+    .line 289
     return v1
 .end method
 
 .method reason(I)V
     .registers 6
 
-    .line 188
+    .line 182
     iget-wide v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->offElapsed:J
 
     const-wide/16 v2, 0x0
@@ -2725,7 +2697,7 @@
 .method sample()V
     .registers 3
 
-    .line 359
+    .line 353
     iget-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->failed:Z
 
     if-eqz v0, :cond_b
@@ -2736,24 +2708,24 @@
 
     invoke-virtual {p0, v0, v1}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 360
+    .line 354
     :cond_b
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->settings()V
 
-    .line 361
+    .line 355
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->modes()V
 
-    .line 362
+    .line 356
     invoke-virtual {p0}, Lcom/android/systemui/k4/K4Watch$Session;->apps()V
 
-    .line 363
+    .line 357
     return-void
 .end method
 
 .method send(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 274
+    .line 268
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcurrent(Lcom/android/systemui/k4/K4Watch;)Lcom/android/systemui/k4/K4Watch$Session;
@@ -2768,7 +2740,7 @@
 
     goto :goto_20
 
-    .line 275
+    .line 269
     :cond_d
     :try_start_d
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
@@ -2781,7 +2753,7 @@
     :try_end_16
     .catch Ljava/lang/RuntimeException; {:try_start_d .. :try_end_16} :catch_17
 
-    .line 276
+    .line 270
     goto :goto_1f
 
     :catch_17
@@ -2793,11 +2765,11 @@
 
     invoke-static {p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 277
+    .line 271
     :goto_1f
     return-void
 
-    .line 274
+    .line 268
     :cond_20
     :goto_20
     return-void
@@ -2806,7 +2778,7 @@
 .method settings()V
     .registers 5
 
-    .line 306
+    .line 300
     const-string v0, "unknown"
 
     const-string v1, "touch_sensitivity"
@@ -2819,7 +2791,7 @@
 
     invoke-virtual {p0, v3, v2}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 307
+    .line 301
     new-instance v2, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda17;
 
     invoke-direct {v2, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda17;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -2828,7 +2800,7 @@
 
     invoke-virtual {p0, v3, v2}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 308
+    .line 302
     new-instance v2, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda18;
 
     invoke-direct {v2, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda18;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
@@ -2837,7 +2809,7 @@
 
     invoke-virtual {p0, v3, v2}, Lcom/android/systemui/k4/K4Watch$Session;->read(Ljava/lang/String;Lcom/android/systemui/k4/K4Watch$Read;)V
 
-    .line 311
+    .line 305
     :try_start_22
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -2855,7 +2827,7 @@
 
     move-result-object v2
 
-    .line 312
+    .line 306
     const-string v3, "1"
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2868,7 +2840,7 @@
 
     goto :goto_4c
 
-    .line 313
+    .line 307
     :cond_3d
     if-eqz v2, :cond_4a
 
@@ -2891,14 +2863,14 @@
     :goto_4a
     const-string v2, "off"
 
-    .line 312
+    .line 306
     :goto_4c
     invoke-virtual {p0, v1, v2}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_4f
     .catch Ljava/lang/RuntimeException; {:try_start_22 .. :try_end_4f} :catch_50
     .catch Ljava/lang/LinkageError; {:try_start_22 .. :try_end_4f} :catch_50
 
-    .line 314
+    .line 308
     goto :goto_54
 
     :catch_50
@@ -2906,7 +2878,7 @@
 
     invoke-virtual {p0, v1, v0}, Lcom/android/systemui/k4/K4Watch$Session;->emit(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 315
+    .line 309
     :goto_54
     return-void
 .end method
@@ -2914,7 +2886,7 @@
 .method watchCamera()V
     .registers 5
 
-    .line 366
+    .line 360
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
     invoke-static {v0}, Lcom/android/systemui/k4/K4Watch;->-$$Nest$fgetcontext(Lcom/android/systemui/k4/K4Watch;)Landroid/content/Context;
@@ -2929,15 +2901,15 @@
 
     if-eqz v0, :cond_12
 
-    .line 368
+    .line 362
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->failed:Z
 
-    .line 369
+    .line 363
     return-void
 
-    .line 371
+    .line 365
     :cond_12
     iget-object v0, p0, Lcom/android/systemui/k4/K4Watch$Session;->this$0:Lcom/android/systemui/k4/K4Watch;
 
@@ -2953,12 +2925,12 @@
 
     check-cast v0, Landroid/app/AppOpsManager;
 
-    .line 372
+    .line 366
     new-instance v1, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda5;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemui/k4/K4Watch$Session;)V
 
-    .line 382
+    .line 376
     const-string v2, "android:camera"
 
     filled-new-array {v2}, [Ljava/lang/String;
@@ -2971,15 +2943,15 @@
 
     move-result-object v3
 
-    .line 383
+    .line 377
     invoke-virtual {v3}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
 
     move-result-object v3
 
-    .line 382
+    .line 376
     invoke-virtual {v0, v2, v3, v1}, Landroid/app/AppOpsManager;->startWatchingActive([Ljava/lang/String;Ljava/util/concurrent/Executor;Landroid/app/AppOpsManager$OnOpActiveChangedListener;)V
 
-    .line 384
+    .line 378
     iget-object v2, p0, Lcom/android/systemui/k4/K4Watch$Session;->cleanup:Ljava/util/ArrayList;
 
     new-instance v3, Lcom/android/systemui/k4/K4Watch$Session$$ExternalSyntheticLambda6;
@@ -2988,6 +2960,6 @@
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 385
+    .line 379
     return-void
 .end method

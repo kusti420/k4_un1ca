@@ -1,0 +1,4 @@
+id=a52sxq_ksud_update
+name=Galaxy A52s 5G: root daemon (ksud) follows the kernel
+author=kusti420
+description=With kernels that speak KernelSU UAPI 7 the ROM ships the BakaSU manager and its ksud (/system/bin/ksud_rom). At post-fs-data /system/bin/ksud_update replaces an installed ReSukiSU/BakaSU /data/adb/ksud whose UAPI is older than the kernel's, so modules run on the first boot without opening the manager. Without root, or with another fork's ksud, nothing changes. With UAPI 5 kernels the build is unchanged.

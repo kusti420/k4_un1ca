@@ -78,7 +78,7 @@ final class SecManagerRepair extends BroadcastReceiver implements Runnable {
     private static final String CHECKED = "sys.k4.ksu_manager";
     /**
      * Version and ROM build of the last restore. The name must not be a retired one: prop_migration deletes those at
-     * every boot, and init_props then packs the area over the libc backup slot, which loses every property in it.
+     * every boot. Up to 9.3.246 it deleted them live, after which a root module's resetprop -c could ruin the area.
      */
     private static final String RESTORED = "persist.sys.ksu_restored";
     private static final String ACTION_RESTORE = "com.samsung.android.server.util.RESTORE_KSU_MANAGER";

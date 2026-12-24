@@ -541,18 +541,23 @@ static void pipe_free_frames(Pipe* p) {
     free(p->nprev); free(p->ncur); free(p->nheld); free(p->tr_prev);
     p->prev = p->cur = p->held = NULL; p->w_prev = p->w_cur = NULL; p->nprev = p->ncur = p->nheld = NULL; p->tr_prev = NULL; p->seq.pend = p->seq.run = 0;
 }
-static void pipe_destroy(void* ud) {
-    Pipe* p = ud; if (!p) return;
-    if (p->fwd) { AIBinder_decStrong(p->fwd); engine_touch(-1); pthread_mutex_destroy(&p->mu); pthread_cond_destroy(&p->cv); free(p); return; }
-    if (p->wedged) {    // its threads were stuck at the flush/reset that failed it: no join (it could block forever), no free
-        pthread_mutex_lock(&p->mu); p->quit = 1; pthread_cond_broadcast(&p->cv); pthread_mutex_unlock(&p->mu);
-        engine_touch(-1); MFRC_LOG("wedged pipe released (its memory is kept)"); return;
-    }
-    pipe_stop(p); log_summary(p, "pipe released"); engine_touch(-1);
+static void pipe_free(Pipe* p, const char* why) {    // waits for the pipe's threads, then gives everything back
+    pipe_stop(p); log_summary(p, why); engine_touch(-1);
     pipe_free_bufs(p);
     if (p->cb) AIBinder_decStrong(p->cb);
     mfrc_session_destroy(p->ses); mfrc_session_destroy(p->ses_b); pipe_free_frames(p);
     pthread_mutex_destroy(&p->mu); pthread_cond_destroy(&p->cv); free(p);
+}
+static void* pipe_reap_main(void* ud) { pipe_free(ud, "wedged pipe released"); return NULL; }
+static void pipe_destroy(void* ud) {
+    Pipe* p = ud; if (!p) return;
+    if (p->fwd) { AIBinder_decStrong(p->fwd); engine_touch(-1); pthread_mutex_destroy(&p->mu); pthread_cond_destroy(&p->cv); free(p); return; }
+    if (p->wedged) {    // a thread may still be stuck in the DSP: a thread of its own waits for it, not this binder thread
+        pthread_t t;
+        if (pthread_create(&t, NULL, pipe_reap_main, p) == 0) { pthread_detach(t); return; }
+        engine_touch(-1); MFRC_LOG("wedged pipe: no thread to wait for it, its memory is kept"); return;
+    }
+    pipe_free(p, "pipe released");
 }
 
 // SehBuffer { id, type, NativeHandle { fds[], ints[] }, size } as written by the V1/V5 clients.
@@ -715,7 +720,7 @@ static binder_status_t mpp_tx(AIBinder* b, transaction_code_t code, const AParce
             while (p->busy || p->out_busy || p->work_has) if (cv_wait_until(&p->cv, &p->mu, deadline) == ETIMEDOUT) break;
             if (p->busy || p->out_busy || p->work_has) {
                 // the pipe is failed for good: every further call gets an error, the player is told, and the pipe's
-                // memory is left alone (its threads may still be inside it; pipe_destroy does not free a wedged pipe)
+                // memory is left alone while its threads may still be inside it (pipe_destroy frees it once they have ended)
                 p->wedged = 1; p->quit = 1; pthread_cond_broadcast(&p->cv);
                 pthread_mutex_unlock(&p->mu);
                 MFRC_LOG("%s: the pipe did not go idle within %.0f ms (busy %d, output busy %d, work %d); pipe failed",
@@ -766,7 +771,9 @@ static binder_status_t mpp_tx(AIBinder* b, transaction_code_t code, const AParce
 // ---------------------------------------------------------------------------------------------------------------
 // Diagnostic "spy" pipe (MFRC_MODE=-1): a transparent proxy in front of a classic pipe that logs every transaction and
 // every callback with a time stamp. Used to compare the classic pipe's behaviour with ours.
-typedef struct { AIBinder* target; AIBinder* client_cb; AIBinder* my_cb; double t0; int nfill, nout, nin; } Spy;
+// The proxy and each callback object given to the classic pipe hold one reference on the Spy; the last one frees it.
+typedef struct { AIBinder* target; AIBinder* client_cb; double t0; int nfill, nout, nin, refs; } Spy;
+static void spy_unref(void* ud) { Spy* s = ud; if (!s || __atomic_sub_fetch(&s->refs, 1, __ATOMIC_ACQ_REL)) return; if (s->client_cb) AIBinder_decStrong(s->client_cb); free(s); }
 static AIBinder_Class *cSpy, *cSpyCb;
 static void peek(const AParcel* p, int32_t pos, int32_t* v, int n) { int32_t save = AParcel_getDataPosition(p); AParcel_setDataPosition(p, pos); for (int i = 0; i < n; i++) { v[i] = 0; AParcel_readInt32(p, &v[i]); } AParcel_setDataPosition(p, save); }
 static binder_status_t spycb_tx(AIBinder* b, transaction_code_t code, const AParcel* in, AParcel* out) {
@@ -791,8 +798,9 @@ static binder_status_t spy_tx(AIBinder* b, transaction_code_t code, const AParce
         AParcel_readInt32(in, &nn); p0 = AParcel_getDataPosition(in); AParcel_readInt32(in, &sz); AParcel_setDataPosition(in, p0 + sz);
         int32_t cbpos = AParcel_getDataPosition(in);
         AParcel_readStrongBinder(in, &s->client_cb); if (s->client_cb) AIBinder_associateClass(s->client_cb, cCb);
-        s->my_cb = AIBinder_new(cSpyCb, s); markVintf(s->my_cb);
-        parcel_appendFrom(in, fin, pos, cbpos - pos); AParcel_writeStrongBinder(fin, s->my_cb);
+        __atomic_add_fetch(&s->refs, 1, __ATOMIC_RELAXED);
+        AIBinder* my_cb = AIBinder_new(cSpyCb, s); markVintf(my_cb);
+        parcel_appendFrom(in, fin, pos, cbpos - pos); AParcel_writeStrongBinder(fin, my_cb); AIBinder_decStrong(my_cb);    // the parcel, then the classic pipe, keep it
     } else if (size > pos) parcel_appendFrom(in, fin, pos, size - pos);
     double t = mfrc_now_ms();
     st = AIBinder_transact(s->target, code, &fin, &fout, 0);
@@ -805,7 +813,7 @@ static binder_status_t spy_tx(AIBinder* b, transaction_code_t code, const AParce
     if (fout) AParcel_delete(fout);
     return st;
 }
-static void spy_destroy(void* ud) { Spy* s = ud; if (!s) return; MFRC_LOG("SPY pipe released: %d in, %d fill, %d out", s->nin, s->nfill, s->nout); if (s->target) AIBinder_decStrong(s->target); if (s->client_cb) AIBinder_decStrong(s->client_cb); free(s); }
+static void spy_destroy(void* ud) { Spy* s = ud; if (!s) return; MFRC_LOG("SPY pipe released: %d in, %d fill, %d out", s->nin, s->nfill, s->nout); if (s->target) AIBinder_decStrong(s->target); spy_unref(s); }
 static int spy_create(int32_t type, AParcel* out) {
     AParcel *fin = NULL, *fout = NULL; AStatus* st = NULL; AIBinder* target = NULL; int ok = 0;
     AIBinder* stock = stock_get(); if (!stock) return 0;
@@ -816,7 +824,7 @@ static int spy_create(int32_t type, AParcel* out) {
     if (fout) AParcel_delete(fout);
     AIBinder_decStrong(stock);
     if (target && AIBinder_associateClass(target, cMpp)) {
-        Spy* s = calloc(1, sizeof *s); s->target = target; s->t0 = mfrc_now_ms();
+        Spy* s = calloc(1, sizeof *s); s->target = target; s->t0 = mfrc_now_ms(); s->refs = 1;
         AIBinder* mb = AIBinder_new(cSpy, s); if (g_vintf) markVintf(mb);
         write_ok(out); AParcel_writeStrongBinder(out, mb); AIBinder_decStrong(mb); ok = 1;
         MFRC_LOG("SPY create(type %d): proxy in front of the classic pipe", type);
@@ -1055,7 +1063,7 @@ int main(int argc, char** argv) {
     cMpp = AIBinder_Class_define(MPP, cls_create, pipe_destroy, mpp_tx);
     cCb = AIBinder_Class_define(CB, cls_create, cls_destroy_none, tx_none);
     cRender = AIBinder_Class_define(RENDER, cls_create, ren_destroy, ren_tx);
-    cSpy = AIBinder_Class_define(MPP, cls_create, spy_destroy, spy_tx); cSpyCb = AIBinder_Class_define(CB, cls_create, cls_destroy_none, spycb_tx);
+    cSpy = AIBinder_Class_define(MPP, cls_create, spy_destroy, spy_tx); cSpyCb = AIBinder_Class_define(CB, cls_create, spy_unref, spycb_tx);
     pool_setMax(8); pool_start();      // forwarded traffic must find a free thread even while some wait for the DSP
     // Register first and never exit afterwards: the system MPP client blocks in waitForService() for a declared
     // instance, so this process has to be there even when the classic store or the neural engine is not.

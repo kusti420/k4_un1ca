@@ -1,0 +1,6 @@
+# KernelSU UAPI of every kernel zip the ROM ships: "<sha256 of the zip> <uapi> <name>" (read by ksu_pin.sh).
+# A new or rebuilt kernel zip needs its own line, with the UAPI of the KernelSU driver it was built with
+# (uapi/supercall.h, KERNEL_SU_UAPI_VERSION). The manager and ksud the ROM ships follow from these lines.
+9d6ff6928c9db6c01b50dafe3aab80d5e10dd70b2f7fcb10553c81477f5cd435 5 5.4 bone-machine, ReSukiSU 8770c7e3
+74a32bd4b8c9bb43918dcf25f01967a1d7aacffdb8f013bd69cb46f2673893ba 5 6.12, ReSukiSU 8770c7e3
+e80530ee6cb566a8431710ab8f75468421288bd41253d5b583954032571d057a 5 6.12 SUSFS, ReSukiSU 8770c7e3

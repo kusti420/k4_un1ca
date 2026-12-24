@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 87
+    .line 90
     iput-object p1, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1;->val$copy:Ljava/util/List;
 
     iput-object p2, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1;->val$c:Landroid/content/Context;
@@ -67,10 +67,10 @@
 .method public run()V
     .registers 13
 
-    .line 90
+    .line 93
     iget-object v1, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1;->val$copy:Ljava/util/List;
 
-    .line 92
+    .line 95
     :try_start_2
     iget-object v0, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1;->val$c:Landroid/content/Context;
 
@@ -86,16 +86,16 @@
     :try_end_e
     .catchall {:try_start_2 .. :try_end_e} :catchall_10
 
-    .line 95
+    .line 98
     move-object v8, v1
 
     goto :goto_19
 
-    .line 93
+    .line 96
     :catchall_10
     move-exception v0
 
-    .line 94
+    .line 97
     const-string v2, "RestrictListFilter"
 
     const-string v3, "prepare"
@@ -104,11 +104,11 @@
 
     move-object v8, v1
 
-    .line 96
+    .line 99
     :goto_19
     nop
 
-    .line 97
+    .line 100
     iget-object v0, p0, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1;->val$ui:Landroid/os/Handler;
 
     new-instance v4, Lcom/samsung/android/sm/battery/ui/setting/RestrictListFilter$1$1;
@@ -129,6 +129,6 @@
 
     invoke-virtual {v0, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 110
+    .line 113
     return-void
 .end method

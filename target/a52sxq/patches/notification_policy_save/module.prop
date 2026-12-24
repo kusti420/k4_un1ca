@@ -1,0 +1,4 @@
+id=a52sxq_notification_policy_save
+name=Notification settings are not rewritten when nothing changed
+author=K4
+description=NotificationManagerInternal.onConversationRemoved() saves the whole notification_policy.xml each time an app drops a shortcut, also when no notification channel belonged to it. Google's Nearby Sharing removes a share target shortcut whenever a nearby phone goes out of range. The save now runs only if a conversation channel was marked deleted; that case is saved as before.

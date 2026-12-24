@@ -10,8 +10,20 @@ on early-init && property:ro.boot.a52sxq.k612vb=1
     # so a tester turns it on with: setprop persist.sys.fuse.bpf.override true, reboot.
     setprop ro.fuse.bpf.enabled false
 
-# Bluetooth media audio: software A2DP. A2DP offload (audio HAL -> ADSP encoder -> SLIMBUS_7 -> BT SoC) has never
-# produced sound on the 6.12 kernel, SCO calls work. persist.bluetooth.a2dp_offload.disabled=true is One UI's own switch
+# FUSE passthrough: MediaProvider hands the file under /sdcard to the kernel, so read/write/mmap go straight to f2fs
+# instead of through the daemon. MediaProvider asks for it only when persist.sys.fuse.passthrough.enable is true AND the
+# kernel says it can (/sys/fs/fuse/features/fuse_passthrough), so a 5.4 boot with the stored value ignores it. Files
+# that need redaction or transcoding still go through the daemon. Set only while unset: a tester's
+# "setprop persist.sys.fuse.passthrough.enable false" (then reboot) stays. This trigger runs before /sdcard is mounted.
+on property:ro.persistent_properties.ready=true && property:ro.boot.a52sxq.k612vb=1 && property:persist.sys.fuse.passthrough.enable=
+    setprop persist.sys.fuse.passthrough.enable true
+
+# Bluetooth media audio: software A2DP. A2DP offload (audio HAL -> ADSP encoder -> SLIMBUS_7 -> BT SoC) has not been
+# heard on the 6.12 kernel yet, SCO calls work. The kernel used to refuse the encoder load and Samsung's SSC format;
+# both are fixed since 2026-11-23, but no test with a headset since then is on record. To test, as root:
+#   setprop persist.sys.a2dp_6x_disabled false, reboot. Back: setprop persist.sys.a2dp_6x_disabled "", reboot.
+# Once proven, make offload the default by changing :-true to :-false below.
+# persist.bluetooth.a2dp_offload.disabled=true is One UI's own switch
 # for the path its Bluetooth app already uses for dual audio / multi sound: on every codec/device update the app
 # (A2dpServiceHelper.updateBtDevToAudio) then takes the software branch - native setOffloadMode(0), AudioManager
 # updateBluetoothDevice(.., offload 0), so the audio policy opens the "bluetooth" module (audio.bluetooth.default.so ->
@@ -26,7 +38,7 @@ on init && property:ro.boot.a52sxq.k612vb=1
 
 # again once /data's persistent properties are loaded (a stored false from a 5.4 boot would otherwise win)
 on property:ro.persistent_properties.ready=true && property:ro.boot.a52sxq.k612vb=1
-    setprop persist.bluetooth.a2dp_offload.disabled true
+    setprop persist.bluetooth.a2dp_offload.disabled ${persist.sys.a2dp_6x_disabled:-true}
 
 # HYPER's CoreNumPrimeMax writes this file directly as uid system. The other
 # core-count votes go through Qualcomm's root perf HAL. Keep the kernel's 0644.
@@ -72,6 +84,13 @@ on early-boot && property:ro.boot.a52sxq.k612vb=1 && property:sys.a52sxq.k6x_per
     chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/max_freq
     chown root system /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/min_freq
     chown root system /sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold-compute/max_freq
+    # 6.x schedules CPU time per cpuctl group first (CONFIG_FAIR_GROUP_SCHED; the 5.4 kernel is built without it, there
+    # only nice counts). Nobody sets the groups' weights, so all of them have 1024: the app on screen, with its UI
+    # thread at nice -10, gets no more than the background group or one nice 0 daemon on the same CPU. Emulated 6.12
+    # kernel, UI thread needing 5 ms per 8.3 ms frame against two nice 10 background hogs: 514 of 600 frames late, 123
+    # with 4096, 19 with the 5.4 rule. Not higher: with 10240 a nice 0 daemon (1 ms per frame) beside two busy app threads was
+    # late 260 of 600 times (at most 2 with 4096, 0 on 5.4). customize.sh puts the same value in HYPER's 6.x config as its default.
+    write /dev/cpuctl/top-app/cpu.shares 4096
 
 # debugfs: no action here on purpose. The vendor's init.qcom.rc and init.qti.kernel.rc used to run "mount debugfs
 # debugfs /sys/kernel/debug" at early-init. That only ever succeeded on a 6.x kernel (the 5.4 kernel has no

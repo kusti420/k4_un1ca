@@ -220,7 +220,7 @@ has gsl "bind $S/lib64/libgsl.so $R/vendor/lib64/libgsl.so" "$M"
 has kcl "bind $S/lib64/libkcl.so $R/vendor/lib64/libkcl.so" "$M"
 has vulkan "bind $S/lib64/hw/vulkan.adreno.so $R/vendor/lib64/hw/vulkan.adreno.so" "$M"
 has sqe "bind $S/firmware/a660_sqe.fw $R/vendor/firmware/a660_sqe.fw" "$M"
-has vk13 "bind $R/vendor/gpudrv/vulkan.version-1_3.xml" "$M"
+hasnt "744 keeps the Vulkan 1.1 declaration" "vulkan.version-1_3.xml" "$M"
 [ -f "$S/egl/libadreno_app_profiles.so" ] && ok || bad "a library with no stock counterpart goes to egl/"
 [ -f "$S/egl/libllvm-qgl.so" ] && ok || bad "libllvm-qgl.so goes to egl/"
 [ -f "$S/egl/libq3dtools_adreno.so" ] && ok || bad "the stock egl library the set lacks is kept"
@@ -1487,10 +1487,46 @@ for damage in truncated duplicate extra missing-core no-version wrong-version ch
     eq "$damage no mounts" "$(wc -l < "$M")" 0
 done
 
+CASE="Vulkan 1.3 is declared only from V@0849 on (744 to 837 report 1.1 on the 642L)"
+for version in V@0762.45 V@0837.6 V@0849.0 V@0863.1; do
+    device; ksu_module modules adreno_vk "$version"; boot
+    eq "$version mounted" "$(prop sys.gpudrv.user_active)" "$(mslot adreno_vk)"
+    case $version in
+        V@0849.0 | V@0863.1) has "$version 1.3" "bind $R/vendor/gpudrv/vulkan.version-1_3.xml" "$M" ;;
+        *) hasnt "$version 1.1" "vulkan.version-1_3.xml" "$M" ;;
+    esac
+done
+
+CASE="a pack of two releases needs its private helpers (v762 of 9.3.129 and 9.3.130)"
+mixed() { # <helpers present: 0 1 2>
+    device; ksu_module modules adreno_mix V@0762.45
+    V="$R/data/adb/modules/adreno_mix/vendor/lib64"
+    printf 'notadreno_utils.so\0notgsl.so\0notllvm-glnext.so\0' >> "$V/hw/vulkan.adreno.so"
+    [ "$1" = 0 ] || { fake_lib "$V/notadreno_utils.so" -; fake_lib "$V/notgsl.so" -; fake_lib "$V/notllvm-glnext.so" -
+        printf 'notllvm-qgl.so\0' >> "$V/notllvm-glnext.so"; }
+    [ "$1" != 2 ] || fake_lib "$V/notllvm-qgl.so" -
+    boot
+}
+mixed 0
+eq "without them: stock" "$(prop persist.sys.gpudrv.driver)" 530
+has "names them" "missing notadreno_utils.so notgsl.so notllvm-glnext.so" "$R/data/gpudrv/boot.log"
+eq "nothing mounted" "$(wc -l < "$M")" 0
+mixed 1
+eq "one helper of a helper missing: stock" "$(prop persist.sys.gpudrv.driver)" 530
+has "names it" "missing notllvm-qgl.so" "$R/data/gpudrv/boot.log"
+mixed 2
+S="$R/data/gpudrv/store/$(mslot adreno_mix)"
+eq "complete: on trial" "$(prop persist.sys.gpudrv.trial)" pending
+eq "complete: mounted" "$(prop sys.gpudrv.user_active)" "$(mslot adreno_mix)"
+for n in notadreno_utils.so notgsl.so notllvm-glnext.so notllvm-qgl.so; do
+    [ -f "$S/egl/$n" ] && ok || bad "$n is not in egl/"
+done
+hasnt "they cover no vendor file" "lib64/not" "$M"
+
 CASE="Vulkan feature preflight"
 for fault in source target stale legacy; do
     device
-    version=V@0744.0
+    version=V@0863.1
     [ "$fault" != legacy ] || version=V@0530.55.1
     staged u_vk "$version" verified
     setp persist.sys.gpudrv.driver u_vk
@@ -2287,6 +2323,10 @@ if as_init true 2> /dev/null; then
 else
     bad "no user namespace with a subuid range, the import without file permission overrides was not tested"
 fi
+
+CASE="built-in sets and lab tools"
+python3 -B "$HERE/deps.py" > "$T/out" 2>&1 && ok || bad "$(cat "$T/out")"
+bash "$HERE/lab762/test.sh" > "$T/out" 2>&1 && ok || bad "$(cat "$T/out")"
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

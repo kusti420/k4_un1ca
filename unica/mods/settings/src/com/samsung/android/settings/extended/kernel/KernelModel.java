@@ -507,16 +507,9 @@ final class KernelModel {
      */
     String tetheringBlock(Entry target) {
         mModuleFails = false;
-        if (target == null || !(target.id.equals("5.4") || target.id.startsWith("5.4-"))) return null;
-        // The reported release can differ from the kernel identified by boot markers.
-        String active = runningId();
-        boolean marked612 = mEnv != null && ("1".equals(mEnv.prop("ro.boot.a52sxq.k612vb"))
-                || "1".equals(mEnv.prop("ro.boot.a52sxq.susfs")));
-        if (!marked612 && (active.equals("5.4") || active.startsWith("5.4-"))) return null;
-        if (mTetheringKnown == null) return null;
+        if (!tetheringMatters(target)) return null;
         File dir = mTetheringKnown.getParentFile();
         File fallback = new File(dir, "a52_netd.o");
-        if (!mTetheringKnown.isFile() && !fallback.exists()) return null;
         long v = mEnv == null ? -1 : mEnv.tetheringVersion();
         if (v <= 0) return "?";
         List<String> lines = readLines(mTetheringKnown);
@@ -536,6 +529,22 @@ final class KernelModel {
         if (check == 0) return null;
         mModuleFails = check == 1;
         return String.valueOf(v);
+    }
+
+    /**
+     * Whether tetheringBlock() has something to look up for this switch (5.4 from another kernel, on a ROM with the
+     * gate's files). Quick enough for the main thread; tetheringBlock() is not: it hashes a file and may run
+     * a52_bpfcheck for up to 10 seconds.
+     */
+    boolean tetheringMatters(Entry target) {
+        if (target == null || !(target.id.equals("5.4") || target.id.startsWith("5.4-"))) return false;
+        // The reported release can differ from the kernel identified by boot markers.
+        String active = runningId();
+        boolean marked612 = mEnv != null && ("1".equals(mEnv.prop("ro.boot.a52sxq.k612vb"))
+                || "1".equals(mEnv.prop("ro.boot.a52sxq.susfs")));
+        if (!marked612 && (active.equals("5.4") || active.startsWith("5.4-"))) return false;
+        return mTetheringKnown != null && (mTetheringKnown.isFile()
+                || new File(mTetheringKnown.getParentFile(), "a52_netd.o").exists());
     }
 
     /** For the log (every page refresh, on every kernel): what tetheringBlock() would see. */

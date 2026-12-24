@@ -1,7 +1,7 @@
 """The "reboot to apply" dialog of Live blur and Vulkan: run the shipped setChecked in both directions.
 
 Both switches compare with what is in effect before the write; a read after it sees the new choice
-(FloatingFeatureHooks answers from the property just set, init copies the Vulkan choice at once).
+(FloatingFeatureHooks answers from the property just set, a target's init may copy the Vulkan choice at once).
 """
 from pathlib import Path
 import sys
@@ -67,7 +67,7 @@ def none(props, key):
 
 
 def renderer(props, key):
-    """a52sxq/patches/hwui_vulkan_default: on property:persist.sys.hwui_vulkan=true|false."""
+    """a target whose init copies the choice at once (a52sxq did until 2026-12-24, now at boot only)."""
     if key == 'persist.sys.hwui_vulkan':
         props['debug.hwui.renderer'] = 'skiavk' if props[key] == 'true' else 'skiagl'
 

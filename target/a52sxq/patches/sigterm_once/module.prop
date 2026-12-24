@@ -1,0 +1,4 @@
+id=a52sxq_sigterm_once
+name=Galaxy A52s 5G one SIGTERM per service stop
+author=kusti420
+description=The Android 16 libprocessgroup sends SIGTERM twice in killProcessGroupOnce, unlike the Android 14 one the A52s vendor daemons were written for. Send it once, so their signal handlers are not entered twice at shutdown.

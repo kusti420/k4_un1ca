@@ -262,6 +262,8 @@
         <item>V@0530.0 (gyári, 2021)</item>
         <item>V@0530.55.1 (gyári, 2025)</item>
         <item>V@0849.0 (2025. szept., alapértelmezett)</item>
-        <item>V@0863.1 (2025. dec.)</item>
+        <item>V@0863.1 (2025. dec.) · Kísérleti</item>
     </string-array>
+    <string name="sec_ext_lock_shortcut_corners_title">Zárolási képernyő parancsikonjai a sarkokhoz közelebb</string>
+    <string name="sec_ext_lock_shortcut_corners_summary">A zárolási képernyő alján lévő két gombot, például a Telefont és a Kamerát, közelebb viszi a sarkokhoz. Kapcsolja ki a Samsung szerinti helyhez</string>
 </resources>
