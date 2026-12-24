@@ -1,0 +1,4 @@
+id=a52sxq_sensor_mag_filter
+name=Galaxy A52s 5G: magnetometer filter
+author=kusti420
+description=The stock A52s switches the filter of its compass sensor on in /system/build.prop, the S26 Ultra in /vendor/build.prop. The ROM takes system from one and vendor from the other, so nobody set it.

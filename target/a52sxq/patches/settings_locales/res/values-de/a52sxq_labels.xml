@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Alle Apps schließen</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Ziehe zwei Finger auf der Liste zusammen, um alle Apps zu schließen.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">App anheften</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Wenn in den Sicherheitseinstellungen „Fenster anheften“ aktiv ist, kannst du die aktuelle App über die Stecknadel auf ihrer Karte anheften.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Wenn unter „Weitere Sicherheitseinstellungen“ die Option „Anheften von Apps an den Bildschirm zulassen“ aktiv ist, kannst du die aktuelle App über die Stecknadel auf ihrer Karte anheften.</string>
     <string name="sec_ext_gpu_driver_add_checking">Treiber wird geprüft…</string>
     <string name="sec_ext_kernel_list_title">Kernel</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -179,8 +179,8 @@
     <string name="sec_ext_kernel_failed_title">Kernelwechsel nicht abgeschlossen</string>
     <string name="sec_ext_kernel_failed_summary">%1$s wurde nicht installiert oder ist nicht gestartet. Aktiv: %2$s (Linux %3$s). TWRP-Protokoll: /cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">Wieder bei %1$s</string>
-    <string name="sec_ext_kernel_reverted_summary">%2$s wurde durch %1$s ersetzt, den Kernel dieser ROM-Version. Das passiert beim Flashen in TWRP (ein ROM-Update behält den ausgewählten Kernel bei). Über „Kernel wechseln…“ kannst du %2$s erneut installieren.</string>
-    <string name="sec_ext_kernel_not_kept_summary">Beim Update auf K4_UN1CA %3$s konnte %2$s nicht erneut installiert werden (Grund: %4$s). Daher verwendet das Telefon %1$s, den Kernel dieser ROM-Version. Über „Kernel wechseln…“ kannst du %2$s erneut installieren. TWRP-Protokoll: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_reverted_summary">Beim Flashen in TWRP wurde %2$s durch %1$s ersetzt, den Kernel dieser ROM-Version. ROM-Updates behalten den gewählten Kernel. Über „Kernel wechseln…“ kannst du %2$s erneut installieren.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Das Update auf K4_UN1CA %3$s konnte %2$s nicht installieren (Grund: %4$s). Jetzt läuft %1$s. %2$s erneut installieren: „Kernel wechseln…“. Protokoll: /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s ist in K4_UN1CA %3$s nicht enthalten. Daher blieb beim Update %1$s erhalten, der Kernel dieser ROM-Version.</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (Original, 2021)</item>

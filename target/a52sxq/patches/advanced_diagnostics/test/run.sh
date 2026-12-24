@@ -38,7 +38,7 @@ host_suite test/test_triage.py 0
 host_suite test/test_trace.py 14
 bash test/test-boot.sh
 python3 -B test/reports/score.py --self-test
-for check in test_components.py test_words.py test_reset_cause.py test_state.py test_wifi_export.py test_network.py test_data_cause.py test_sims.py test_radio.py test_moments.py test_flow.py test_inputs.py test_anr.py test_audio.py test_watch.py test_events.py test_persist.py test_session.py; do python3 -B "test/$check"; done
+for check in test_components.py test_words.py test_reset_cause.py test_state.py test_wake.py test_media.py test_failures.py test_art.py test_freeze.py test_wifi_export.py test_network.py test_data_cause.py test_sims.py test_radio.py test_moments.py test_flow.py test_inputs.py test_anr.py test_audio.py test_watch.py test_events.py test_persist.py test_session.py; do python3 -B "test/$check"; done
 if [[ ${K4_BENCH:-0} == 1 ]]; then python3 -B test/bench_events.py; fi
 timeout 120 javac --release 11 -d "$tmp" src/ui/K4{Rules,Catalog}.java test/{Replay,RulesTest}.java
 timeout 120 java -cp "$tmp" com.android.systemui.k4.RulesTest

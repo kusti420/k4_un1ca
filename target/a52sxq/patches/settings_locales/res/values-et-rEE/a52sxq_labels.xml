@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Ainult klahvidega muusikarežiim, Android on välja lülitatud. Väljas: enne sisselülitamist ei jäta Abyss süsteemi jälgi</string>
+    <string name="sec_ext_abyss_title">Abyssi juhtimiskeskus</string>
+    <string name="sec_ext_abyss_summary">Sisene Abyssi, Bluetooth, internet, moodulid</string>
+    <string name="k4_diagnostics_title">Täpsem diagnostika</string>
+    <string name="k4_diagnostics_summary">Seadme sündmuste salvestamine ja diagnostika ZIP-faili jagamine</string>
+    <string name="sec_ext_aod_brightness_title">AOD heledus</string>
+    <string name="settings_aod_brightness_legacy_highest">Kõrgeim (vana)</string>
+    <string name="k4_reset_title">Milline taasterežiim (recovery) on installitud?</string>
+    <string name="k4_reset_unknown">Ma ei ole kindel</string>
+    <string name="k4_reset_stop">Lähtestamine peatatud. Kontrollige oma taasterežiimi ja lugege ülaltoodud juhiseid.</string>
+    <string name="k4_reset_help">Seaded saavad selle telefoni lähtestada ainult Samsungi või K4 taasterežiimiga. Kui kahtlete, tühistage. Varundage failid telefonist välja ja kontrollige oma Google’i konto parooli. Rakenduste, seadete ja sisefailide jäädavaks kustutamiseks avage taasterežiim käsitsi.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → sisestage yes ja kinnitage. Swipe to Factory Reset jätab sisefailid alles.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → sisestage yes ja kinnitage. Taaskäivitage OrangeFoxi režiimi.</string>
+    <string name="sec_ext_hdr_brightness_title">Heledam ekraan HDR-i ajal</string>
+    <string name="sec_ext_hdr_brightness_summary">Suurendab ekraani heledust HDR-videote ja -fotode kuvamise ajal. Tavalise heleduse säilitamiseks lülitage välja.</string>
+    <string name="sec_ext_adaptive_delay_title">Kohanduva sujuvuse viivitus</string>
+    <string name="sec_ext_adaptive_delay_summary">Lülitumine 60 Hz-le %1$s pärast viimast puudutust; nõrgas valguses jääb 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Kasutatakse ainult siis, kui Sujuv liikumine on seatud valikule Kohanduv</string>
+    <string name="sec_ext_home_depth_clock_title">Avaekraani sügavuskell</string>
+    <string name="sec_ext_home_depth_clock_summary">Suur kell taustapildil oleva inimese või objekti taga, kui pilt on tehtud Galerii taustapildiredaktoriga. Kuvatakse ainult avaekraanil, ka siis, kui taustapilt on mõlemal ekraanil</string>
+    <string name="sec_ext_home_depth_clock_position_title">Kella asukoht</string>
+    <string name="sec_ext_home_depth_clock_color_title">Kella värv</string>
+    <string name="sec_ext_home_depth_clock_style_title">Kella stiil</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Muutke jaotises Taustpilt ja stiil &gt; Galerii: valige pilt, seejärel Määra taustapildiks &gt; Avaekraan</string>
+    <string name="sec_ext_zram_zstd_title">Tugevam RAM-i tihendamine (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Mällu mahub rohkem rakendusi, kuid protsessori koormus kasvab. Jõustub pärast taaskäivitust.</string>
+    <string name="sec_ext_pure_black_title">Puhasmust tume režiim</string>
+    <string name="sec_ext_pure_black_summary">Androidi tumedat teemat järgivates rakendustes kasutatakse tumehalli asemel päris musta. One UI enda kaarte ja paneele ei muudeta.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS-i kiirpaneel (katseline)</string>
+    <string name="sec_ext_shoal_qs_summary">Kiirseadete paanid IchthysOS-i paigutuses. Good Lock QuickStari nuppude ruudustik ja nupupildid ning One UI kiirpaneeli paigutuse seaded sel ajal ei kehti. Muutmisel taaskäivitub olekuriba</string>
+    <string name="sec_ext_shoal_accent_title">Rõhuvärv</string>
+    <string name="sec_ext_shoal_accent_summary">Aktiivsed paanid, punktid, kella sekundid ja liugurid teema värvi, nagu IchthysOS-is</string>
+    <string name="sec_ext_shoal_clock_title">Kell kokkupandud teavituste alas</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS-i sekunditega kell ka kokkupandud teavituste alas. Muutmisel taaskäivitub olekuriba</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Paanide haptiline tagasiside</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Värin paani sisse- või väljalülitamisel ja pikal vajutusel</string>
+    <string name="sec_ext_shoal_slider_title">Heleduse liugur</string>
+    <string name="sec_ext_shoal_slider_summary">Heleduse liuguri kuvamine kiirpaneelil</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Heleduse liugur paanide all</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Heleduse liuguri paigutamine paanide alla</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Heleduse liuguri värin</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Värin heleduse liuguri lohistamise ajal</string>
+    <string name="sec_ext_shoal_auto_pills_title">Automaatheleduse nupud</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Vähima heleduse ja automaatheleduse nuppude kuvamine liuguri kõrval</string>
+    <string name="sec_ext_shoal_floor_title">Automaatheleduse miinimum</string>
+    <string name="sec_ext_shoal_floor_summary">Automaatheledus ei lange kunagi alla liuguril seatud miinimumi</string>
+    <string name="sec_ext_shoal_weather_title">Ilm päises</string>
+    <string name="sec_ext_shoal_weather_summary">One UI ilmarakenduse ilmaolud, temperatuur ning päeva kõrgeim ja madalaim temperatuur</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Säilita meediumipleieri koht</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Säilita dokitud meediumipleieri ruum, kui midagi ei mängi</string>
+    <string name="sec_ext_shoal_dock_custom_title">Neljas meediumi nupp</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Rakenduse esimese kohandatud toimingu lisamine dokitud meediumipleierile</string>
+    <string name="sec_ext_shoal_show_edit_title">Redigeerimisnupp</string>
+    <string name="sec_ext_shoal_show_edit_summary">Paanide redaktorit avava nupu kuvamine</string>
+    <string name="sec_ext_shoal_notes_title">Märkmete leht</string>
+    <string name="sec_ext_shoal_notes_summary">Märkmete leht paanidest vasakul</string>
+    <string name="sec_ext_slim_recents_title">Slim-hiljutised (katseline)</string>
+    <string name="sec_ext_slim_recents_summary">Nupp Hiljutised avab hiljutiste rakenduste külgpaneeli, nagu IchthysOS-is, mitte One UI hiljutiste kuva. Pühkimisliigutused avavad endiselt One UI kuva</string>
+    <string name="sec_ext_slim_recents_main_title">Kasuta Slim-hiljutisi</string>
+    <string name="sec_ext_slim_recents_panel_category">Paneel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Paneeli asukoht</string>
+    <string name="sec_ext_slim_recents_scale_title">Paneeli suurus</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kaartide pisipildid</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Rakenduste maksimumarv</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kaardi nurkade ümarus</string>
+    <string name="sec_ext_slim_recents_animation_title">Avamise ja sulgemise animatsioon</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Peidetud rakendused</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Ikoonipakett</string>
+    <string name="sec_ext_slim_recents_membar_category">Mäluriba</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Kuva RAM-i riba</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Mälukasutuse riba kuvamine paneeli ülaosas</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Pikk vajutus sulgeb kõik</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Hoidke mäluriba all, et sulgeda kõik hiljutised rakendused peale lemmikute</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM-i riba värv</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM-i teksti värv</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Rakenduste külgriba</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Rakenduste külgriba kuvamine</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Valitud rakenduste veerg ekraani teises servas, kui paneel on avatud. Libistage rakendus hooga kõrvale, et see hiljutiste sulgumisel käivitada</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Külgriba rakendused</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Külgriba suurus</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Peida rakenduste nimed</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Ava koos paneeliga</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Külgriba taustavärv</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Külgriba teksti värv</string>
+    <string name="sec_ext_slim_recents_tips_title">Näpunäited</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Eelmine rakendus</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Eelmisele rakendusele lülitumiseks vajutage uuesti nuppu Hiljutised.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kaardi valikud</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Rakenduse teabe, poolitatud ekraani ja sunnitud peatamise jaoks hoidke kaarti all. Lemmikuks lisamiseks hoidke all selle ikooni.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Sulge kõik rakendused</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Kõigi rakenduste sulgemiseks tõmmake loend näpistades kokku.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Kinnita rakendus</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Kui lehel „Rohkem turvalisuse seadeid“ on sisse lülitatud „Luba rakenduste ekraanile kinnitamine“, kinnitab praeguse rakenduse kaardil olev nööpnõel selle ekraanile.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI helitugevuse liugur (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS-i One UI helitugevuse liugur: sale kapsel praeguse astmega</string>
+    <string name="keywords_sec_ext_screen_resolution">Ekraani eraldusvõime, Eraldusvõime, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Kuva rakenduste ekraanil</string>
+    <string name="sec_ext_drawer_icon_summary">K4_UN1CA seadete ikooni lisamine rakenduste ekraanile</string>
+    <string name="sec_ext_charging_in_use_title">Täiskiirusel laadimine kasutamise ajal</string>
+    <string name="sec_ext_charging_in_use_summary">Laadimist ei aeglustata, kui telefon kasutamise ajal soojeneb. Laeb kiiremini, kuid telefon läheb soojemaks. Aku temperatuurikaitse jääb sisse.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Eelmine eraldusvõime taastatakse %1$d s pärast.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Kas säilitada see eraldusvõime?</string>
+    <string name="sec_ext_screen_resolution_custom">Kohandatud</string>
+    <string name="sec_ext_screen_resolution_keep">Säilita</string>
+    <string name="sec_ext_screen_resolution_native">Algne FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Taasta eelmine</string>
+    <string name="sec_ext_screen_resolution_title">Ekraani eraldusvõime</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Ekraani suumimine pole 540p juures saadaval. Selle muutmiseks valige eraldusvõimeks HD+ või Algne.</string>
+    <string name="sec_ext_category_home_clock">Avaekraani kell</string>
+    <string name="sec_ext_category_experimental">Katseline</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Graafika</string>
+    <string name="sec_ext_category_performance">Aku ja mälu</string>
+    <string name="sec_ext_gpu_driver_active_title">Kasutusel olev GPU draiver</string>
+    <string name="sec_ext_gpu_driver_title">GPU draiver</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktiivne)</string>
+    <string name="sec_ext_gpu_driver_rootfree">See juurõigusteta käivitus kasutab tootja (vendor) draiverit. Teie valik salvestatakse juurõigustega käivitusteks.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Valitud: %1$s. Kasutamiseks taaskäivitage.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Vajalik on taaskäivitus</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s võetakse kasutusele pärast taaskäivitust. Seni jääb aktiivseks %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Taaskäivita kohe</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU draiveri muudatus võeti tagasi</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon ei käivitunud draiveriga %1$s lõpuni, seega naasti draiverile %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktiivne, ühendanud %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s ühendab draiveri %1$s, seega kasutatakse seda, mida iganes siin ka valida. Muu draiveri kasutamiseks keelake moodul %3$s (%2$s) ja taaskäivitage.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">teie juurõiguste haldur</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (kaustas /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Mooduli %1$s draiver</string>
+    <string name="sec_ext_gpu_driver_label_added">Lisatud draiver</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (lisatud: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (moodul %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU draiver pole saadaval</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s puudub või on kahjustatud, seega kasutatakse draiverit %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU draiverit ei installitud</string>
+    <string name="sec_ext_gpu_driver_add_title">Lisa draiver…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Adreno draiveri installimine ZIP-failist (draiverimoodul või pelgalt teegid)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Draiveri kontrollimine…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s on lisatud</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Kas kasutada seda GPU draiverina? See installitakse järgmisel taaskäivitusel. Kui telefon sellega lõpuni ei käivitu, minnakse pärast sellele järgnevat taaskäivitust tagasi draiverile %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Kasuta</string>
+    <string name="sec_ext_gpu_driver_add_later">Hiljem</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Draiverit ei lisatud</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Selles failis pole Adreno draiverit (puudub libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Selles draiveris on ainult 32-bitised teegid (lib/). Telefon vajab 64-bitiseid (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Draiver on puudulik. Puudu: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s ei ole 64-bitine ARM-teek.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">See fail ei ole Adreno draiveriteek: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">Failis %1$s puudub Adreno versioon (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Draiver on liiga suur (üle %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">See ei ole ZIP-fail.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s on juba loendis.</string>
+    <string name="sec_ext_gpu_driver_err_space">Vaba salvestusruumi pole piisavalt.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Faili ei saanud lugeda ega kopeerida.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Eemalda draiver…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Eemalda draiver</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s pärineb moodulist %3$s (%2$s). Eemaldamiseks desinstallige või keelake see moodul (%2$s) ja taaskäivitage. Kas peita see hoopis sellest loendist?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$s on ühendanud draiveri %1$s moodulist %3$s ja seda kasutatakse, mida iganes siin ka valida. Eemaldamiseks desinstallige või keelake see moodul (%2$s) ja taaskäivitage.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Peida</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Kas kustutada %1$s? Failid kustutatakse järgmisel taaskäivitusel.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Kas kustutada %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Kustuta</string>
+    <string name="sec_ext_gpu_driver_cancel">Tühista</string>
+    <string name="sec_ext_kbhealth_title">Keyboxi seisund</string>
+    <string name="sec_ext_kbhealth_checking">Kontrollimine…</string>
+    <string name="sec_ext_kbhealth_valid">Kehtib kuni %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Aegub %1$s. Tühistamist ei saanud kontrollida (võrguühendus puudub?)</string>
+    <string name="sec_ext_kbhealth_expired">Aegus %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">TÜHISTATUD (võti lekkinud)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">TÜHISTATUD (tarkvaraviga)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google on TÜHISTANUD</string>
+    <string name="sec_ext_kbhealth_suspended">Google on peatanud</string>
+    <string name="sec_ext_kbhealth_software">Tarkvaraline keybox: ei läbi seadme terviklikkuse kontrolli</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox leiti, kuid seda ei saa lugeda</string>
+    <string name="sec_ext_kbhealth_none">Keyboxi ei leitud</string>
+    <string name="sec_ext_kbhealth_none_rom">Keyboxi moodulit ei leitud. Kasutusel on ülalolev ROM-i keybox.</string>
+    <string name="sec_ext_kbhealth_unavailable">Olek pole saadaval. Uuesti kontrollimiseks puudutage.</string>
+    <string name="sec_ext_kbhealth_source">Allikas: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Tähelepanu</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play pood puudub teie keyboxi mooduli sihtrakenduste loendist</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Aktiivsed on kaks Play Integrity kihti: lülitage välja Play Integrity Fixi lüliti või PIF-moodul</string>
+    <string name="sec_ext_kbhealth_pif_double">Aktiivsed on kaks Play Integrity kihti: lülitage välja see lüliti või PIF-moodul</string>
+    <string name="sec_ext_kbhealth_pif_locked">Väljas: Play Integrity eest hoolitseb moodul %1$s</string>
+    <string name="sec_ext_play_profile_title">Värskenda Play seadmeprofiili</string>
+    <string name="sec_ext_play_profile_summary">Play poe andmete kustutamine, et see registreeriks seadme uuesti</string>
+    <string name="sec_ext_play_profile_dialog_title">Kas värskendada Play seadmeprofiili?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play poe andmed (seaded, otsinguajalugu) kustutatakse. Teie rakendused ja Google’i konto jäävad alles. Seejärel taaskäivitage telefon ja avage Play pood.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Tühjenda</string>
+    <string name="sec_ext_play_profile_dialog_negative">Tühista</string>
+    <string name="sec_ext_play_profile_done">Play poe andmed kustutatud. Taaskäivitage ja avage Play pood.</string>
+    <string name="sec_ext_play_profile_failed">Play poe andmete kustutamine nurjus</string>
+    <string name="sec_ext_kernel_active_title">Kasutusel olev kernel</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Pole sisseehitatud kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">sisseehitamata kernel</string>
+    <string name="sec_ext_kernel_title">Vaheta kernelit…</string>
+    <string name="sec_ext_kernel_summary">Sisseehitatud: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s – töötab</string>
+    <string name="sec_ext_kernel_switch_title">Kas minna üle kernelile %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Kas installida %1$s uuesti?</string>
+    <string name="sec_ext_kernel_msg_experimental">Katseline kernel: see ei pruugi käivituda või mõned funktsioonid ei pruugi töötada.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, vanem kernel, ehitatud koos selle ROM-iga. Juurõigused kaasas (ReSukiSU, juurõiguste peitmine SUSFS-iga). Mõni uuem Google Play süsteemivärskendus sellega ei tööta.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12, juurõigused (ReSukiSU) moodulina, ilma SUSFS-i juurõiguste peitmiseta. Mõnes telefonis juhuslikke taaskäivitusi; parandus pole veel kinnitatud.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, selle ROM-i vaikekernel. Juurõigused (ReSukiSU) ja nende peitmine (SUSFS) sees. Mõnes telefonis juhuslikke taaskäivitusi; parandus pole veel kinnitatud.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon taaskäivitub TWRP-sse, installib kerneli ja taaskäivitub ise (umbes minut). Ärge seda sel ajal puutuge.</string>
+    <string name="sec_ext_kernel_msg_default">See kirjutab tagasi selle ROM-i versiooni kerneli (boot, vendor_boot ja dtbo) täpselt nii, nagu ROM selle installib.</string>
+    <string name="sec_ext_kernel_msg_rollback">Kui telefon ei käivitu: avage TWRP (lülitage välja, seejärel hoidke all helitugevuse suurendamise nuppu + toitenuppu, USB-kaabel ühendatud), puudutage Install ja flashige %1$s. See püsib seal, kuni on valitud mõni muu kernel.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM-i värskendus säilitab kerneli %2$s: see installib uue versiooni ja seejärel uude versiooni sisseehitatud %2$s paketi. Kui see nurjub, käivitub telefon kerneliga %1$s ja see leht ütleb seda.</string>
+    <string name="sec_ext_kernel_install">Taaskäivita ja installi</string>
+    <string name="sec_ext_kernel_cancel">Tühista</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Kerneli ettevalmistamine…</string>
+    <string name="sec_ext_kernel_err_title">Kernelit ei muudetud</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s sisseehitatud pakett on kahjustatud (kontrollsumma ei klapi). Midagi ei muudetud.</string>
+    <string name="sec_ext_kernel_err_space">Kernelipakettide jaoks pole piisavalt vaba salvestusruumi. Midagi ei muudetud.</string>
+    <string name="sec_ext_kernel_err_space_at">Asukohas %1$s pole piisavalt vaba ruumi (vaba %2$d MB, vaja %3$d MB). Midagi ei muudetud.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefonil on ekraanilukk: taasterežiim võib enne kerneli installimist küsida PIN-koodi, mustrit või parooli. Jätkamiseks sisestage see seal.</string>
+    <string name="sec_ext_kernel_err_io">Installifaile ei saanud ette valmistada. Midagi ei muudetud.</string>
+    <string name="sec_ext_kernel_err_queued">Teine taasterežiimi ülesanne juba ootab. Taaskäivitage taasterežiimi, et see saaks käivituda, ja proovige uuesti. Kui te seda ei alustanud, varundage esmalt andmed, sest see võib need kustutada.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon ei saanud TWRP-sse taaskäivituda. Midagi ei muudetud.</string>
+    <string name="sec_ext_kernel_warn_tethering">See ROM ei saanud kontrollida, kas %1$s suudab käitada Tetheringi versiooni %2$s. Kui ei suuda, ei pruugi telefon kerneliga %1$s käivituda. Sel juhul taaskäivitage TWRP-sse, flashige see ROM uuesti ja jätke alles praegune kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s ei suuda käitada Tetheringi versiooni %2$s, mille installis Google Play süsteemivärskendus: telefon ei käivituks. Praegune kernel (%3$s) jäetakse alles.</string>
+    <string name="sec_ext_kernel_switch_anyway">Vaheta siiski</string>
+    <string name="sec_ext_kernel_err_tethering">See ROM ei saa kinnitada, et %1$s toetab Tetheringi versiooni %2$s. Jätke alles praegune kernel (%3$s). %1$s käsitsi flashimine TWRP-s jätab selle kontrolli vahele ja võib tekitada käivitustsükli. Oodake ühilduvat ROM-i versiooni.</string>
+    <string name="sec_ext_kernel_done_title">Kernel installitud</string>
+    <string name="sec_ext_kernel_done_summary">Töötab %1$s (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Kerneli vahetus jäi lõpetamata</string>
+    <string name="sec_ext_kernel_failed_summary">Kernelit %1$s ei installitud või see ei käivitunud. Töötab: %2$s (Linux %3$s). TWRP logi: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Taas kasutusel: %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s asemel on %1$s, selle ROM-i versiooni kernel: nii juhtub TWRP-s flashimisel (ROM-i värskendus säilitab valitud kerneli). %2$s saate tagasi: Vaheta kernelit…</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s ei saanud %2$s uuesti installida (põhjus: %4$s), töötab %1$s, selle ROM-i kernel. %2$s saate tagasi: Vaheta kernelit… TWRP logi: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s pole K4_UN1CA versiooni %3$s sisse ehitatud, seega jättis värskendus alles %1$s, selle ROM-i versiooni kerneli.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automaatne</item>
+        <item>Automaatne, heledam</item>
+        <item>Madalaim</item>
+        <item>Madal</item>
+        <item>Keskmine</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekund</item>
+        <item>1,5 sekundit</item>
+        <item>2 sekundit</item>
+        <item>2,5 sekundit</item>
+        <item>3 sekundit</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automaatne (objekti taga)</item>
+        <item>Üleval</item>
+        <item>Keskel</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automaatne</item>
+        <item>Valge</item>
+        <item>Teema värv</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (tehase, 2021)</item>
+        <item>V@0530.55.1 (tehase, 2025)</item>
+        <item>V@0849.0 (sept 2025, vaikimisi)</item>
+        <item>V@0863.1 (dets 2025)</item>
+    </string-array>
+</resources>

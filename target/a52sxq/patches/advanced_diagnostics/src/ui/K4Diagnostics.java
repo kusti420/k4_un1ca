@@ -9,7 +9,11 @@ import android.os.Bundle;
 
 /** Only the local, system-UID Settings page may operate the in-process recorder. */
 public final class K4Diagnostics extends ContentProvider {
-    @Override public boolean onCreate() { K4Events.init(getContext()); return true; }
+    @Override public boolean onCreate() {
+        K4Events.indicator = on -> K4Freeze.show(getContext(), on);
+        K4Events.init(getContext());
+        return true;
+    }
 
     @Override public Bundle call(String method, String arg, Bundle extras) {
         if (Binder.getCallingUid() != 1000 || !"com.android.settings".equals(getCallingPackage()))

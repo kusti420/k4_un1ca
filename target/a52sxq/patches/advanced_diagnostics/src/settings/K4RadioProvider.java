@@ -13,6 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * One method, one read at a time, only K4Radio's labels and numbers go back. */
 public final class K4RadioProvider extends ContentProvider {
     private static final AtomicBoolean BUSY = new AtomicBoolean();
+    private static final AtomicBoolean FREEZING = new AtomicBoolean();
 
     @Override public boolean onCreate() { return true; }
 
@@ -21,6 +22,26 @@ public final class K4RadioProvider extends ContentProvider {
         try { allowed = getContext().getPackageManager().getPackageUid("com.android.systemui",0); }
         catch (PackageManager.NameNotFoundException missing) { throw new SecurityException("K4 SystemUI only"); }
         if (Binder.getCallingUid() != allowed) throw new SecurityException("K4 SystemUI only");
+        if ("wake_on".equals(method) || "wake_off".equals(method)) {
+            long identity = Binder.clearCallingIdentity();
+            try {
+                K4Wake.screen(getContext(),"wake_on".equals(method),extras == null ? 0 : extras.getLong("at",0));
+            }
+            finally { Binder.restoreCallingIdentity(identity); }
+            return null;
+        }
+        if ("freeze".equals(method)) {
+            // Only on the user's tap, one at a time: four bounded dumps reduced to fixed words.
+            if (!FREEZING.compareAndSet(false,true)) return null;
+            Bundle answer = new Bundle();
+            long identity = Binder.clearCallingIdentity();
+            try { answer.putString("freeze",K4Freeze.snapshot()); }
+            finally {
+                Binder.restoreCallingIdentity(identity);
+                FREEZING.set(false);
+            }
+            return answer;
+        }
         if (!"radio".equals(method)) return null;
         Bundle result = new Bundle();
         if (!BUSY.compareAndSet(false,true)) {

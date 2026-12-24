@@ -2635,7 +2635,7 @@
     return-object p0
 .end method
 
-.method private static time(J)Ljava/lang/String;
+.method static time(J)Ljava/lang/String;
     .registers 4
 
     .line 57

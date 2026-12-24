@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Modo de música só com os botões, com o Android desligado. Desativado: o Abyss não deixa rastro no sistema até você ativá-lo</string>
+    <string name="sec_ext_abyss_title">Central de controle do Abyss</string>
+    <string name="sec_ext_abyss_summary">Entrar no Abyss, Bluetooth, internet, módulos</string>
+    <string name="k4_diagnostics_title">Diagnóstico avançado</string>
+    <string name="k4_diagnostics_summary">Registrar eventos do dispositivo e compartilhar um ZIP de diagnóstico</string>
+    <string name="sec_ext_aod_brightness_title">Brilho do AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Máximo (antigo)</string>
+    <string name="k4_reset_title">Qual recovery está instalado?</string>
+    <string name="k4_reset_unknown">Não tenho certeza</string>
+    <string name="k4_reset_stop">Restauração interrompida. Verifique o recovery e leia as instruções acima.</string>
+    <string name="k4_reset_help">As Configurações só podem restaurar este telefone com o recovery da Samsung ou o K4. Na dúvida, cancele. Faça backup dos arquivos fora do telefone e confira a senha da sua conta Google. Para apagar permanentemente apps, configurações e arquivos internos, abra o recovery manualmente.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → digite yes e confirme. Swipe to Factory Reset mantém os arquivos internos.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → digite yes e confirme. Reinicie no OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Aumentar brilho da tela para HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Aumenta o brilho da tela enquanto vídeos e fotos HDR são exibidos. Desative para manter o brilho normal.</string>
+    <string name="sec_ext_adaptive_delay_title">Atraso da suavidade adaptável</string>
+    <string name="sec_ext_adaptive_delay_summary">Muda para 60 Hz %1$s após o último toque; com pouca luz, permanece em 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Usado apenas quando Suavidade do movimento está em Adaptável</string>
+    <string name="sec_ext_home_depth_clock_title">Relógio com profundidade na tela inicial</string>
+    <string name="sec_ext_home_depth_clock_summary">Relógio grande atrás da pessoa ou objeto de um papel de parede criado no editor da Galeria. Aparece só na Tela inicial, mesmo que o papel de parede esteja nas duas telas</string>
+    <string name="sec_ext_home_depth_clock_position_title">Posição do relógio</string>
+    <string name="sec_ext_home_depth_clock_color_title">Cor do relógio</string>
+    <string name="sec_ext_home_depth_clock_style_title">Estilo do relógio</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Altere em Papel de parede e estilo &gt; Galeria: escolha a imagem e depois Definir como papel de parede &gt; Tela inicial</string>
+    <string name="sec_ext_zram_zstd_title">Compressão de RAM mais forte (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Cabem mais apps na memória, mas usa mais CPU. Tem efeito após reiniciar.</string>
+    <string name="sec_ext_pure_black_title">Modo escuro com preto puro</string>
+    <string name="sec_ext_pure_black_summary">Usa preto real em vez de cinza-escuro em apps que seguem o tema escuro do Android. Os cartões e painéis da própria One UI não mudam.</string>
+    <string name="sec_ext_shoal_qs_title">Painel rápido IchthysOS (experimental)</string>
+    <string name="sec_ext_shoal_qs_summary">Botões rápidos no layout do IchthysOS. A grade e os botões do Good Lock QuickStar e o layout do painel rápido da One UI não valem com isto ativo. A barra de status reinicia ao mudar</string>
+    <string name="sec_ext_shoal_accent_title">Cor de destaque</string>
+    <string name="sec_ext_shoal_accent_summary">Botões ativos, pontos, segundos do relógio e controles deslizantes na cor do tema, como no IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Relógio na aba recolhida</string>
+    <string name="sec_ext_shoal_clock_summary">O relógio do IchthysOS com segundos também na aba recolhida. A barra de status reinicia quando você muda isto</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Vibração dos botões</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibra quando um botão é ativado ou desativado e ao mantê-lo pressionado</string>
+    <string name="sec_ext_shoal_slider_title">Controle de brilho</string>
+    <string name="sec_ext_shoal_slider_summary">Mostra o controle de brilho no painel rápido</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Controle de brilho abaixo dos botões</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Coloca o controle de brilho embaixo dos botões</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Vibração do controle de brilho</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibra ao arrastar o controle de brilho</string>
+    <string name="sec_ext_shoal_auto_pills_title">Botões de brilho automático</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Mostra os botões de brilho mínimo e de brilho automático ao lado do controle</string>
+    <string name="sec_ext_shoal_floor_title">Brilho automático mínimo</string>
+    <string name="sec_ext_shoal_floor_summary">O brilho automático nunca fica abaixo do mínimo definido no controle</string>
+    <string name="sec_ext_shoal_weather_title">Clima no cabeçalho</string>
+    <string name="sec_ext_shoal_weather_summary">Condição, temperatura e máxima e mínima do dia do app Clima da One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Manter o lugar do player</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Mantém o espaço do player de mídia fixado quando nada está tocando</string>
+    <string name="sec_ext_shoal_dock_custom_title">Quarto botão de mídia</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Adiciona a primeira ação personalizada do app ao player de mídia fixado</string>
+    <string name="sec_ext_shoal_show_edit_title">Botão Editar</string>
+    <string name="sec_ext_shoal_show_edit_summary">Mostra o botão que abre o editor de botões</string>
+    <string name="sec_ext_shoal_notes_title">Página de notas</string>
+    <string name="sec_ext_shoal_notes_summary">Uma página de notas à esquerda dos botões</string>
+    <string name="sec_ext_slim_recents_title">Recentes Slim (experimental)</string>
+    <string name="sec_ext_slim_recents_summary">O botão Recentes abre um painel lateral de apps recentes, como no IchthysOS, em vez da tela de recentes da One UI. Os gestos de deslizar continuam abrindo a tela da One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Usar Recentes Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Painel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Posição do painel</string>
+    <string name="sec_ext_slim_recents_scale_title">Tamanho do painel</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniaturas nos cartões</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Máximo de apps</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Raio dos cantos dos cartões</string>
+    <string name="sec_ext_slim_recents_animation_title">Animação de abrir e fechar</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Apps ocultos</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Pacote de ícones</string>
+    <string name="sec_ext_slim_recents_membar_category">Barra de memória</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Mostrar barra de RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Mostra uma barra de uso de memória na parte superior do painel</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Manter pressionado para fechar tudo</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Mantenha a barra de memória pressionada para fechar todos os apps recentes, exceto os favoritos</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Cor da barra de RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Cor do texto da RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Barra lateral de apps</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Mostrar a barra lateral de apps</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Uma coluna de apps escolhidos na outra borda da tela com o painel aberto. Deslize um app para o lado para abri-lo quando os recentes fecharem</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Apps da barra lateral</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Tamanho da barra lateral</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Ocultar nomes dos apps</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Abrir junto com o painel</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Cor de fundo da barra lateral</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Cor do texto da barra lateral</string>
+    <string name="sec_ext_slim_recents_tips_title">Dicas</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">App anterior</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Toque em Recentes novamente para voltar ao app anterior.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opções dos cartões</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Mantenha um cartão pressionado para ver informações do app, tela dividida e forçar parada, ou mantenha o ícone pressionado para torná-lo favorito.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Fechar todos os apps</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Faça o gesto de pinça na lista para fechar todos os apps.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Fixar um app</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Com “Permitir que os aplicativos sejam fixados à tela” ativado em “Mais configurações de segurança”, o alfinete no cartão do app atual fixa esse app.</string>
+    <string name="sec_ext_oneui6_volume_title">Controle de volume One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">O controle de volume da One UI do IchthysOS: cápsula fina com o nível atual</string>
+    <string name="keywords_sec_ext_screen_resolution">Resolução da tela, Resolução, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Mostrar na tela de aplicativos</string>
+    <string name="sec_ext_drawer_icon_summary">Adiciona um ícone das Configurações K4_UN1CA à tela de aplicativos</string>
+    <string name="sec_ext_charging_in_use_title">Velocidade máxima de carga durante o uso</string>
+    <string name="sec_ext_charging_in_use_summary">Não reduz a velocidade de carga quando o telefone esquenta durante o uso. Carrega mais rápido, mas o telefone esquenta mais. A proteção de temperatura da bateria continua ativa.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">A resolução anterior será restaurada em %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Manter esta resolução?</string>
+    <string name="sec_ext_screen_resolution_custom">Personalizada</string>
+    <string name="sec_ext_screen_resolution_keep">Manter</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ nativa</string>
+    <string name="sec_ext_screen_resolution_revert">Reverter</string>
+    <string name="sec_ext_screen_resolution_title">Resolução da tela</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">O zoom da tela não está disponível em 540p. Mude a resolução da tela para HD+ ou Nativa para alterá-lo.</string>
+    <string name="sec_ext_category_home_clock">Relógio da tela inicial</string>
+    <string name="sec_ext_category_experimental">Experimental</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Gráficos</string>
+    <string name="sec_ext_category_performance">Bateria e memória</string>
+    <string name="sec_ext_gpu_driver_active_title">Driver da GPU em uso</string>
+    <string name="sec_ext_gpu_driver_title">Driver da GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (ativo)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Esta inicialização sem root usa o driver do fabricante. Sua escolha fica salva para inicializações com root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s selecionado. Reinicie para usá-lo.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Necessário reiniciar</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s será usado após reiniciar. Até lá, %2$s continua ativo.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Reiniciar agora</string>
+    <string name="sec_ext_gpu_driver_failed_title">Troca do driver da GPU desfeita</string>
+    <string name="sec_ext_gpu_driver_failed_summary">O telefone não terminou de iniciar com %1$s, então voltou para %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (ativo, montado por %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s monta %1$s, então ele é usado seja qual for a escolha aqui. Para usar outro driver, desative o módulo %3$s em %2$s e reinicie.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">seu gerenciador de root</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (em /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Driver do módulo %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Driver adicionado</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (adicionado: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (módulo %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Driver da GPU não disponível</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s está ausente ou danificado, então %2$s é usado.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Driver da GPU não instalado</string>
+    <string name="sec_ext_gpu_driver_add_title">Adicionar um driver…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instalar um driver Adreno de um arquivo zip (um módulo de driver ou só as bibliotecas)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Verificando o driver…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s adicionado</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Usar como driver da GPU? Ele é instalado na próxima reinicialização. Se o telefone não terminar de iniciar com ele, a reinicialização seguinte volta para %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Usar</string>
+    <string name="sec_ext_gpu_driver_add_later">Mais tarde</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Driver não adicionado</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Não há driver Adreno neste arquivo (sem libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Este driver só tem bibliotecas de 32 bits (lib/). O telefone precisa das de 64 bits (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">O driver está incompleto. Faltando: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s não é uma biblioteca ARM de 64 bits.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Este arquivo não é uma biblioteca de driver Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s não tem versão Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">O driver é grande demais (mais de %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Este não é um arquivo zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s já está na lista.</string>
+    <string name="sec_ext_gpu_driver_err_space">Espaço de armazenamento insuficiente.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Não foi possível ler ou copiar o arquivo.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Remover um driver…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Remover um driver</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s vem do módulo %3$s de %2$s. Para removê-lo, desinstale ou desative esse módulo em %2$s e reinicie. Ocultá-lo desta lista em vez disso?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s é montado por %2$s a partir do módulo %3$s e está em uso seja qual for a escolha aqui. Para removê-lo, desinstale ou desative esse módulo em %2$s e reinicie.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Ocultar</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Excluir %1$s? Os arquivos dele são excluídos na próxima reinicialização.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Excluir %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Excluir</string>
+    <string name="sec_ext_gpu_driver_cancel">Cancelar</string>
+    <string name="sec_ext_kbhealth_title">Integridade do keybox</string>
+    <string name="sec_ext_kbhealth_checking">Verificando…</string>
+    <string name="sec_ext_kbhealth_valid">Válido até %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Expira em %1$s. Não foi possível verificar se foi revogado (sem conexão?)</string>
+    <string name="sec_ext_kbhealth_expired">Expirou em %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">REVOGADO (chave comprometida)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">REVOGADO (falha de software)</string>
+    <string name="sec_ext_kbhealth_revoked_other">REVOGADO pelo Google</string>
+    <string name="sec_ext_kbhealth_suspended">Suspenso pelo Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox por software: não passa na integridade do dispositivo</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox encontrado, mas não pode ser lido</string>
+    <string name="sec_ext_kbhealth_none">Nenhum keybox encontrado</string>
+    <string name="sec_ext_kbhealth_none_rom">Nenhum módulo de keybox encontrado. O keybox da ROM acima está em uso.</string>
+    <string name="sec_ext_kbhealth_unavailable">Status não disponível. Toque para verificar de novo.</string>
+    <string name="sec_ext_kbhealth_source">De %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Atenção</string>
+    <string name="sec_ext_kbhealth_warn_vending">A Play Store não está na lista de alvos do módulo de keybox</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Duas camadas de Play Integrity ativas: desative a chave Play Integrity Fix ou o módulo PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Duas camadas de Play Integrity ativas: desative esta chave ou o módulo PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Desativado: o módulo %1$s cuida do Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Atualizar perfil do dispositivo no Play</string>
+    <string name="sec_ext_play_profile_summary">Apaga os dados da Play Store para que ela registre este dispositivo de novo</string>
+    <string name="sec_ext_play_profile_dialog_title">Atualizar o perfil do dispositivo no Play?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Os dados da Play Store (configurações, histórico de pesquisa) serão apagados. Seus apps e a conta Google permanecem. Depois, reinicie o telefone e abra a Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Apagar</string>
+    <string name="sec_ext_play_profile_dialog_negative">Cancelar</string>
+    <string name="sec_ext_play_profile_done">Dados da Play Store apagados. Reinicie e abra a Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Não foi possível apagar os dados da Play Store</string>
+    <string name="sec_ext_kernel_active_title">Kernel em uso</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Não é um kernel integrado\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">um kernel que não é integrado</string>
+    <string name="sec_ext_kernel_title">Mudar kernel…</string>
+    <string name="sec_ext_kernel_summary">Integrados: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - em execução</string>
+    <string name="sec_ext_kernel_switch_title">Mudar para %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Reinstalar %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Kernel experimental: ele pode não iniciar ou alguns recursos podem não funcionar.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, o kernel mais antigo, compilado com esta ROM. Root incluído (ReSukiSU com ocultação de root SUSFS). Algumas atualizações recentes do sistema Google Play não funcionam com ele.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 com root (ReSukiSU) como módulo, sem ocultação de root SUSFS. Há relatos de reinícios aleatórios em alguns telefones; a correção ainda não está confirmada.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, o kernel padrão desta ROM. Root (ReSukiSU) e ocultação de root SUSFS integrados. Há relatos de reinícios aleatórios em alguns telefones; correção ainda não confirmada.</string>
+    <string name="sec_ext_kernel_msg_how">O telefone reinicia no TWRP, instala o kernel e reinicia sozinho (cerca de um minuto). Não toque nele enquanto isso.</string>
+    <string name="sec_ext_kernel_msg_default">Isto grava de volta o kernel desta versão da ROM (boot, vendor_boot e dtbo), exatamente como a ROM o instala.</string>
+    <string name="sec_ext_kernel_msg_rollback">Se o telefone não iniciar: abra o TWRP (desligue e mantenha Aumentar volume + botão de energia pressionados com um cabo USB conectado), toque em Install e instale %1$s. Ele fica lá enquanto outro kernel está selecionado.</string>
+    <string name="sec_ext_kernel_msg_ota">Uma atualização da ROM mantém %2$s: instala a nova versão e depois o pacote de %2$s integrado a ela. Se isso falhar, o telefone inicia com %1$s e esta página avisa.</string>
+    <string name="sec_ext_kernel_install">Reiniciar e instalar</string>
+    <string name="sec_ext_kernel_cancel">Cancelar</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Preparando o kernel…</string>
+    <string name="sec_ext_kernel_err_title">Kernel não alterado</string>
+    <string name="sec_ext_kernel_err_damaged">O pacote integrado de %1$s está danificado (checksum não confere). Nada foi alterado.</string>
+    <string name="sec_ext_kernel_err_space">Espaço de armazenamento insuficiente para os pacotes de kernel. Nada foi alterado.</string>
+    <string name="sec_ext_kernel_err_space_at">Espaço insuficiente em %1$s (%2$d MB livres, %3$d MB necessários). Nada foi alterado.</string>
+    <string name="sec_ext_kernel_msg_lock">Seu telefone tem bloqueio de tela: o recovery pode pedir seu PIN, padrão ou senha antes de instalar o kernel. Digite lá para continuar.</string>
+    <string name="sec_ext_kernel_err_io">Não foi possível preparar os arquivos de instalação. Nada foi alterado.</string>
+    <string name="sec_ext_kernel_err_queued">Outra tarefa do recovery já está aguardando. Reinicie no recovery para executá-la e tente de novo. Se não foi você que a iniciou, faça backup dos dados antes, pois ela pode apagá-los.</string>
+    <string name="sec_ext_kernel_err_reboot">O telefone não conseguiu reiniciar no TWRP. Nada foi alterado.</string>
+    <string name="sec_ext_kernel_warn_tethering">Esta ROM não pôde verificar se %1$s executa o Tethering versão %2$s. Se não executar, o telefone pode não iniciar com %1$s. Nesse caso, reinicie no TWRP, instale esta ROM de novo e mantenha o kernel atual.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s não executa o Tethering versão %2$s, instalado por uma atualização do sistema Google Play: o telefone não iniciaria. Seu kernel atual (%3$s) foi mantido.</string>
+    <string name="sec_ext_kernel_switch_anyway">Mudar mesmo assim</string>
+    <string name="sec_ext_kernel_err_tethering">Esta ROM não pode confirmar que %1$s é compatível com o Tethering versão %2$s. Mantenha o kernel atual (%3$s). Instalar %1$s manualmente no TWRP ignora essa verificação e pode causar um loop de inicialização. Aguarde uma versão compatível da ROM.</string>
+    <string name="sec_ext_kernel_done_title">Kernel instalado</string>
+    <string name="sec_ext_kernel_done_summary">%1$s está em execução (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">A troca de kernel não foi concluída</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s não foi instalado ou não iniciou. Em execução: %2$s (Linux %3$s). Log do TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">De volta ao %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s foi substituído por %1$s, o kernel desta versão da ROM: uma instalação no TWRP faz isso (uma atualização da ROM mantém o kernel escolhido). Use Mudar kernel… para instalar %2$s de novo.</string>
+    <string name="sec_ext_kernel_not_kept_summary">A atualização para K4_UN1CA %3$s não reinstalou %2$s (motivo: %4$s); roda %1$s, o kernel desta ROM. Use Mudar kernel… para instalar %2$s. Log: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s não está integrado ao K4_UN1CA %3$s, então a atualização deixou %1$s, o kernel desta versão da ROM.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automático</item>
+        <item>Automático, mais claro</item>
+        <item>Mínimo</item>
+        <item>Baixo</item>
+        <item>Médio</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 segundo</item>
+        <item>1,5 segundo</item>
+        <item>2 segundos</item>
+        <item>2,5 segundos</item>
+        <item>3 segundos</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automática (atrás do objeto)</item>
+        <item>Parte superior</item>
+        <item>Meio</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automática</item>
+        <item>Branco</item>
+        <item>Cor do tema</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (de fábrica, 2021)</item>
+        <item>V@0530.55.1 (de fábrica, 2025)</item>
+        <item>V@0849.0 (set. de 2025, padrão)</item>
+        <item>V@0863.1 (dez. de 2025)</item>
+    </string-array>
+</resources>

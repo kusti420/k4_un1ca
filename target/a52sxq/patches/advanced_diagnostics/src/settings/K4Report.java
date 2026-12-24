@@ -183,6 +183,19 @@ public final class K4Report {
     private static String local(Context c, boolean boot, int[] dropped) {
         try {
             String text = boot ? K4Boot.summary(c) : K4State.summary(c);
+            if (!boot && text != null) {
+                // Their own lines, added only where they cannot push the rest over the limit.
+                String media = K4Media.summary(c);
+                if (text.length() + media.length() <= 12288) text += media;
+                String wake = K4Wake.summary(c);
+                if (text.length() + wake.length() <= 12288) text += wake;
+                String failures = K4Failures.summary(c);
+                // Left out in words: a report without these lines must not read as "no failures".
+                if (text.length() + failures.length() <= 12288) text += failures;
+                else if (text.length() + 20 <= 12288) text += "fail_box=omitted\n";
+                String art = K4Art.summary(c);
+                if (text.length() + art.length() <= 12288) text += art;
+            }
             if (text == null || text.isEmpty() || text.length() > (boot ? 32768 : 12288)) return null;
             StringBuilder kept = new StringBuilder();
             String[] lines = text.split("\n", -1);
@@ -200,9 +213,7 @@ public final class K4Report {
     private static boolean plain(String line, boolean boot) {
         if (boot && (line.startsWith("boot_device_") || line.startsWith("previous_boot_device_")))
             return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,: /-]+");
-        if (boot && line.startsWith("reset_cause="))
-            return line.matches("reset_cause=[a-zA-Z0-9_,:.=()-]+");
-        return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+");
+        return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@+=-]+");
     }
 
     private static final Pattern RADIO = Pattern.compile("[a-z0-9_]+=[a-z0-9_,]+|"
@@ -250,6 +261,8 @@ public final class K4Report {
                 && !"unknown".equals(f[3])) return false;
         if (rules) {
             if (!K4RuleIds.valid(f[1]) || !f[2].matches("info|warn|error|critical")) return false;
+        } else if (f[1].matches(K4Words.FREEZE_KEYS)) {
+            if (!f[2].matches(K4Words.FREEZE_VALUE) || !"unknown".equals(f[3])) return false;
         } else if ("call_phase".equals(f[1])) {
             if (!f[2].matches(K4Words.CALL_PHASE)) return false;
         } else if ("audio_mode".equals(f[1])) {

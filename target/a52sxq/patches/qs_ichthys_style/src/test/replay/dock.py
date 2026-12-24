@@ -313,6 +313,6 @@ class ShoalMediaDock {
          "registered snapshot="+snapshot+" stale dropped when closed="+closed+" reopened="+reopened);
      System.out.println("Dock listener lifetime replay passed");
  }
-""" + span("    void setListening(boolean on)", "    @Override\n    protected void onDetachedFromWindow()") + "}")
+""" + span("    void setListening(boolean on)", "    // No onDetachedFromWindow:") + "}")
 subprocess.run(["javac", "-d", out, listeners], check=True)
 subprocess.run(["java", "-cp", out, "ShoalMediaDock"], check=True)

@@ -20,7 +20,7 @@ javac -nowarn -source 11 -target 11 -d "$TMP" "$HERE/../$PKG/ShoalLayout.java" "
     "$HERE/../$PKG/ShoalBrightnessMath.java" \
     "$HERE/../$PKG/ShoalFit.java" "$HERE/$PKG/FitTest.java" \
     "$HERE/../$PKG/ShoalPages.java" "$HERE/../$PKG/ShoalColor.java" "$HERE/../$PKG/ShoalContrast.java" \
-    "$HERE/../$PKG/ShoalCam.java" "$HERE/$PKG/LayoutTest.java" "$HERE/$PKG/GeometryTest.java" \
+    "$HERE/../$PKG/ShoalCam.java" "$HERE/../$PKG/ShoalNavBar.java" "$HERE/$PKG/NavBarTest.java" "$HERE/$PKG/LayoutTest.java" "$HERE/$PKG/GeometryTest.java" \
     "$HERE/$PKG/BrightnessTest.java" "$HERE/$PKG/PagesTest.java" "$HERE/$PKG/ColorTest.java" \
     "$HERE/../$PKG/ShoalJunctions.java" "$HERE/$PKG/JunctionsTest.java" \
     "$HERE/../$PKG/ShoalCollapsedTiles.java" "$HERE/$PKG/CollapsedTest.java" \
@@ -54,10 +54,12 @@ java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.SplitTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.StepsTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.MediaTest
 java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.NotesTest
+java -cp "$TMP" com.android.systemui.samsung.quicksetting.shoal.NavBarTest
 # Replays ported from review/weekly-dec10 (shoal-localized-seconds, shoal-art).
 bash "$HERE/replay/locale.sh"
 bash "$HERE/replay/art.sh"
 bash "$HERE/replay/store.sh"
+bash "$HERE/replay/navbar.sh"
 python3 -B "$HERE/replay/split-profile.py" >&2
 python3 -B "$HERE/replay/dialogs.py"
 python3 -B "$HERE/replay/header-date.py"

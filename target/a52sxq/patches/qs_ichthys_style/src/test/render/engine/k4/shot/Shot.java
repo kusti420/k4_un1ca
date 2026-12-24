@@ -123,6 +123,7 @@ public class Shot {
                 for (ShotCanvas.Text t : canvas.texts) w.write("text " + t + " clip " + t.clip.toShortString() + "\n");
             }
         }
+        Teardown.check(a, window, faults);
         scene.close(view, c);
         ac.pause().stop().destroy();
         settle();

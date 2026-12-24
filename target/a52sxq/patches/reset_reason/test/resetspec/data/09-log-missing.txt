@@ -1,0 +1,13 @@
+# constructed: 01 with an empty log slot
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=18
+rwc_now=19
+rr=2
+prev_boot_t=1700000000
+boot_t=1700030293
+android_shutdown_t=missing
+console_end=missing
+
+[entry]

@@ -67,7 +67,7 @@ case "$op" in
             successor:400|legacy_successor:400|successor_orphan:400)
                 echo "[ 1490.123] WLAN host driver reinitiation completed" >> "$W/dmesg"
                 echo up > "$W/net/operstate" ;;
-            natural_relaunch:340|delayed_relaunch:340) kill -KILL "$PPID"; exit ;;
+            natural_relaunch:340|delayed_relaunch:340) [ "$PPID" = "$WATCHDOG_PID" ] && kill -KILL "$WATCHDOG_PID"; exit ;;
             natural_ready:400) echo "[ 1490.123] WLAN FW is ready" >> "$W/dmesg" ;;
             natural*:400|delayed_relaunch:640)
                 echo "[ 1490.123] WLAN host driver reinitiation completed" >> "$W/dmesg"
@@ -88,7 +88,8 @@ case "$op" in
             resume_ap_*:340) echo 0x1002 > "$W/swlan0/flags" ;;
             hotspot:280) echo 0x1003 > "$W/swlan0/flags" ;;
         esac
-        [ "$t" -lt "$END" ] || kill -TERM "$PPID" ;;
+        # Only the script this test started: an orphan's parent is the user's systemd, and SIGTERM there ends the session.
+        [ "$t" -lt "$END" ] || { [ "$PPID" = "$WATCHDOG_PID" ] && kill -TERM "$WATCHDOG_PID"; } ;;
     log) echo "$*" >> "$W/events" ;;
     dmesg)
         echo x >> "$W/dmesg_reads"
@@ -277,7 +278,7 @@ def replay(scenario, log, up=False, end=760, *, source):
                    WIFI_FW_RPROC=str(w / "rp"), WIFI_FW_NET=str(w / "net"), WIFI_FW_UPTIME=str(w / "uptime"),
                    WIFI_FW_TICK="60")
         script = w / "rescue"
-        script.write_text(source)
+        script.write_text("export WATCHDOG_PID=$$\n" + source)
         result = subprocess.run(["sh", str(script)], env=env, timeout=60)
         if scenario in ("natural_relaunch", "delayed_relaunch"):
             assert result.returncode in (-9, 137), result.returncode

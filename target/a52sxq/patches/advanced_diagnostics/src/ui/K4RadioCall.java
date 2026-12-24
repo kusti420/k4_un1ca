@@ -54,6 +54,17 @@ final class K4RadioCall {
         });
     }
 
+    /** The screen changed: Settings reads the kernel's wakeup counters once (K4Wake). */
+    static void wake(Context context, boolean on, long at) {
+        executor().execute(() -> {
+            Bundle extras = new Bundle();
+            extras.putLong("at",at);
+            try (ContentProviderClient client = context.getContentResolver().acquireUnstableContentProviderClient(AUTHORITY)) {
+                if (client != null) client.call(on ? "wake_on" : "wake_off",null,extras);
+            } catch (RemoteException | RuntimeException unavailable) { /* this interval is missing */ }
+        });
+    }
+
     // Own thread: a slow log read must not hold back the timeline's disk writes.
     private static synchronized ExecutorService executor() {
         if (worker == null) worker = Executors.newSingleThreadExecutor(task -> {

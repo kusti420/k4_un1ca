@@ -860,6 +860,88 @@ else:
 dst = os.path.join(dexroot, PKG)
 shutil.copytree(src, dst)
 print("  - %d panel classes -> %s" % (len(names), os.path.relpath(dst, root)))
+# == NAVBAR ==
+# The tile editor covers the navigation buttons, but LightBarControllerImpl colours them from the app below the shade.
+# The editor tells that owner what it is (k4SetPanelSurface), and the owner's own answer passes through ShoalNavBar.
+LBC = SUI + "statusbar/phone/LightBarControllerImpl"
+ME = "L" + LBC + ";"
+NAV = "L" + PKG + "/ShoalNavBar;"
+NAVSTATE = "Lcom/android/systemui/navigationbar/store/NavBarStateManagerImpl;"
+p = one(LBC + ".smali")
+s = open(p).read()
+if "k4NavigationLight" not in s:
+    for field in ("mQsExpanded:Z", "mBouncerVisible:Z", "mGlobalActionsVisible:Z",
+                  "mNavBarStateManager:Lcom/android/systemui/navigationbar/store/NavBarStateManager;"):
+        assert len(re.findall(r"^\.field [a-z ]*" + re.escape(field) + "$", s, re.M)) == 1, ("light bar field", field)
+    assert ".method public final reevaluate()V" in s, "LightBarControllerImpl.reevaluate gone"
+    a, b = method(s, "onNavigationBarAppearanceChanged(IIZZLjava/lang/String;)V")
+    body = s[a:b]
+    store = "    iput-boolean v5, v0, %s->mNavigationLight:Z\n" % ME
+    assert body.count(store) == 1 and "move-object/from16 v0, p0\n" in body, "light bar: navigation answer changed"
+    body = body.replace(store, "    %s\n    invoke-virtual {v0, v5}, %s->k4NavigationLight(Z)Z\n\n    move-result v5\n\n%s"
+                        % (MARK, ME, store))
+    s = s[:a] + body + s[b:]
+    s += """
+%(mark)s
+.field public mK4PanelSurface:I
+
+.method public final k4SetPanelSurface(I)V
+    .locals 1
+
+    iget v0, p0, %(me)s->mK4PanelSurface:I
+
+    if-eq v0, p1, :same
+
+    iput p1, p0, %(me)s->mK4PanelSurface:I
+
+    invoke-virtual {p0}, %(me)s->reevaluate()V
+
+    :same
+    return-void
+.end method
+
+.method public final k4NavigationLight(Z)Z
+    .locals 4
+
+    iget v1, p0, %(me)s->mK4PanelSurface:I
+
+    iget-boolean v2, p0, %(me)s->mQsExpanded:Z
+
+    iget-boolean v0, p0, %(me)s->mBouncerVisible:Z
+
+    if-nez v0, :hidden
+
+    iget-boolean v0, p0, %(me)s->mGlobalActionsVisible:Z
+
+    if-eqz v0, :seen
+
+    :hidden
+    const/4 v2, 0x0
+
+    :seen
+    const/4 v3, 0x0
+
+    iget-object v0, p0, %(me)s->mNavBarStateManager:Lcom/android/systemui/navigationbar/store/NavBarStateManager;
+
+    if-eqz v0, :decide
+
+    check-cast v0, %(state)s
+
+    invoke-virtual {v0}, %(state)s->isOpaqueNavigationBar()Z
+
+    move-result v3
+
+    :decide
+    invoke-static {p1, v1, v2, v3}, %(nav)s->dark(ZIZZ)Z
+
+    move-result v0
+
+    return v0
+.end method
+""" % {"mark": MARK, "me": ME, "state": NAVSTATE, "nav": NAV}
+    open(p, "w").write(s)
+has(NAVSTATE[1:-1] + ".smali", ".method public final isOpaqueNavigationBar()Z")
+# == /NAVBAR ==
 # == COLLAPSED ==
 # The collapsed-row hooks add method references to SecQuickQSPanelController, whose dex (smali_classes3 on this drop)
 # is at the 64K reference limit (apktool: "Unsigned short value out of range: 65536"). A class may live in any dex

@@ -1070,6 +1070,7 @@ final class ShoalPanelView extends FrameLayout implements QSHost.Callback {
     private boolean fingerDown, fitWaits;
 
     void syncFit() {
+        if (!started) return;       // released: the arrangement stands as it is, start() chooses again
         int height = column.getHeight() - column.getPaddingTop() - column.getPaddingBottom()
                 - stackedHeader() - footerActions.getHeight();
         int width = scroll.getWidth() - sheet.getPaddingLeft() - sheet.getPaddingRight();

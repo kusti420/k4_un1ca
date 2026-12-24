@@ -19,6 +19,7 @@ MODES = ('owner', 'switch', 'managed', 'stop', 'unknown', 'denied', 'restart', '
 
 def stubs():
     sources = events.STUBS.copy()
+    sources[PKG+'K4Freeze'] = 'final class K4Freeze{static void show(android.content.Context c,boolean on){}}'
     for name, body in watch.STUBS.items():
         if name in (PKG+'K4Network', 'android.os.Handler'):
             continue

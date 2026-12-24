@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Tutup semua aplikasi</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Cubit daftar untuk menutup semua aplikasi.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">Sematkan aplikasi</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Jika Sematkan jendela aktif di pengaturan Keamanan, pin pada kartu aplikasi saat ini akan menyematkannya.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Jika “Izinkan aplikasi untuk disematkan ke layar” aktif di “Pengaturan keamanan lainnya”, pin pada kartu aplikasi saat ini akan menyematkannya.</string>
     <string name="sec_ext_gpu_driver_add_checking">Memeriksa driver…</string>
     <string name="sec_ext_kernel_list_title">Kernel</string>
     <string-array name="sec_ext_aod_brightness_entries">

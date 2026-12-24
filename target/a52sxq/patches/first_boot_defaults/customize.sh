@@ -42,7 +42,7 @@ dirs =sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"s
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
 dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/samsung/android/server/util")
 # The generated classes (src/build.sh): the defaults helper, plus the KernelSU manager code path repair it starts
-names = ["SecFirstBootDefaults.smali", "SecHmaMigration.smali", "SecManagerPathRule.smali", "SecManagerRepair.smali", "SecManagerRepair$Status.smali",
+names = ["SecFirstBootDefaults.smali", "SecHmaMigration.smali", "SecManagerFitRule.smali", "SecManagerPathRule.smali", "SecManagerRepair.smali", "SecManagerRepair$Status.smali",
          "SecUserSettings.smali"]
 src = os.path.dirname(helper)
 for n in names:

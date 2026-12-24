@@ -558,6 +558,19 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
         expanded.restyle();
         collapsed.restyle();
         render();
+        reportNavSurface(isAttachedToWindow());
+    }
+
+    /** Tells the navigation buttons' owner what lies under them (ShoalNavBar). */
+    private void reportNavSurface(boolean attached) {
+        Object bar = ShoalDialogs.dependency("com.android.systemui.statusbar.phone.LightBarController");
+        if (bar == null) return;
+        try {
+            bar.getClass().getMethod("k4SetPanelSurface", int.class)
+                    .invoke(bar, ShoalNavBar.surface(attached, insetBottom, pal.ink));
+        } catch (Throwable t) {
+            Log.w(ShoalQs.TAG, "editor: navigation bar", t);
+        }
     }
 
     @Override
@@ -570,6 +583,7 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         applyInsets(null);
+        reportNavSurface(true);
         // PC/EditMode.kt:33 BackHandler { stopEditing() }: back leaves the editor only, the shade stays
         try {
             android.window.OnBackInvokedDispatcher d = findOnBackInvokedDispatcher();
@@ -608,6 +622,7 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
     @Override
     protected void onDetachedFromWindow() {
         dropBack();
+        reportNavSurface(false);
         super.onDetachedFromWindow();
     }
 
@@ -671,6 +686,7 @@ final class ShoalEditView extends FrameLayout implements QSHost.Callback {
             column.setPadding(column.getPaddingLeft(), top, column.getPaddingRight(), 0);
             expanded.tray.setPadding(0, 0, 0, bottom);
             collapsed.tray.setPadding(0, 0, 0, bottom);
+            if (isAttachedToWindow()) reportNavSurface(true);
         }
     }
 

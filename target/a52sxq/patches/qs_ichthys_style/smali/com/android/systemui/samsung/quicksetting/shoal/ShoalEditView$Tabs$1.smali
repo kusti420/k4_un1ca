@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 827
+    .line 843
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-direct {p0}, Landroid/view/accessibility/AccessibilityNodeProvider;-><init>()V
@@ -43,7 +43,7 @@
 .method public createAccessibilityNodeInfo(I)Landroid/view/accessibility/AccessibilityNodeInfo;
     .registers 14
 
-    .line 831
+    .line 847
     const/4 v0, -0x1
 
     const/4 v1, 0x2
@@ -56,7 +56,7 @@
 
     if-ne p1, v0, :cond_28
 
-    .line 832
+    .line 848
     :try_start_7
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -64,32 +64,32 @@
 
     move-result-object p1
 
-    .line 833
+    .line 849
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 834
+    .line 850
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {p1, v0, v3}, Landroid/view/accessibility/AccessibilityNodeInfo;->addChild(Landroid/view/View;I)V
 
-    .line 835
+    .line 851
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {p1, v0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->addChild(Landroid/view/View;I)V
 
-    .line 836
+    .line 852
     invoke-static {v4, v1, v3, v4}, Landroid/view/accessibility/AccessibilityNodeInfo$CollectionInfo;->obtain(IIZI)Landroid/view/accessibility/AccessibilityNodeInfo$CollectionInfo;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCollectionInfo(Landroid/view/accessibility/AccessibilityNodeInfo$CollectionInfo;)V
 
-    .line 838
+    .line 854
     return-object p1
 
-    .line 865
+    .line 881
     :catchall_24
     move-exception v0
 
@@ -97,7 +97,7 @@
 
     goto/16 :goto_ea
 
-    .line 840
+    .line 856
     :cond_28
     if-eqz p1, :cond_2d
 
@@ -105,7 +105,7 @@
 
     return-object v2
 
-    .line 841
+    .line 857
     :cond_2d
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -113,7 +113,7 @@
 
     move-result-object v0
 
-    .line 842
+    .line 858
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getContext()Landroid/content/Context;
@@ -126,17 +126,17 @@
 
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setPackageName(Ljava/lang/CharSequence;)V
 
-    .line 843
+    .line 859
     const-string v5, "android.widget.Button"
 
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 844
+    .line 860
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setParent(Landroid/view/View;)V
 
-    .line 845
+    .line 861
     if-nez p1, :cond_57
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
@@ -165,7 +165,7 @@
     :goto_61
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setText(Ljava/lang/CharSequence;)V
 
-    .line 846
+    .line 862
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     iget v5, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
@@ -182,16 +182,16 @@
     :goto_6d
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setSelected(Z)V
 
-    .line 847
+    .line 863
     invoke-virtual {v0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClickable(Z)V
 
-    .line 848
+    .line 864
     invoke-virtual {v0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->setEnabled(Z)V
 
-    .line 849
+    .line 865
     invoke-virtual {v0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->setFocusable(Z)V
 
-    .line 850
+    .line 866
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->isShown()Z
@@ -200,7 +200,7 @@
 
     invoke-virtual {v0, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->setVisibleToUser(Z)V
 
-    .line 851
+    .line 867
     invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getExtras()Landroid/os/Bundle;
 
     move-result-object v5
@@ -215,7 +215,7 @@
 
     invoke-virtual {v5, v6, v7}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 852
+    .line 868
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     iget v5, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
@@ -246,7 +246,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setCollectionItemInfo(Landroid/view/accessibility/AccessibilityNodeInfo$CollectionItemInfo;)V
 
-    .line 854
+    .line 870
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     iget p1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
@@ -257,7 +257,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
 
-    .line 855
+    .line 871
     :cond_b1
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -271,15 +271,15 @@
 
     goto :goto_be
 
-    .line 856
+    .line 872
     :cond_bc
     sget-object p1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_ACCESSIBILITY_FOCUS:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
-    .line 855
+    .line 871
     :goto_be
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
 
-    .line 857
+    .line 873
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$fgethovered(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;)I
@@ -298,40 +298,40 @@
     :goto_cc
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setAccessibilityFocused(Z)V
 
-    .line 858
+    .line 874
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-static {p1, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$mtabRect(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;I)Landroid/graphics/Rect;
 
     move-result-object p1
 
-    .line 859
+    .line 875
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setBoundsInParent(Landroid/graphics/Rect;)V
 
-    .line 860
+    .line 876
     new-array v1, v1, [I
 
-    .line 861
+    .line 877
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {v5, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getLocationOnScreen([I)V
 
-    .line 862
+    .line 878
     aget v3, v1, v3
 
     aget v1, v1, v4
 
     invoke-virtual {p1, v3, v1}, Landroid/graphics/Rect;->offset(II)V
 
-    .line 863
+    .line 879
     invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setBoundsInScreen(Landroid/graphics/Rect;)V
     :try_end_e9
     .catchall {:try_start_7 .. :try_end_e9} :catchall_24
 
-    .line 864
+    .line 880
     return-object v0
 
-    .line 866
+    .line 882
     :goto_ea
     const-string v0, "ShoalQs"
 
@@ -339,14 +339,14 @@
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 867
+    .line 883
     return-object v2
 .end method
 
 .method public performAction(IILandroid/os/Bundle;)Z
     .registers 6
 
-    .line 873
+    .line 889
     const/4 v0, -0x1
 
     if-ne p1, v0, :cond_a
@@ -359,7 +359,7 @@
 
     return p1
 
-    .line 874
+    .line 890
     :cond_a
     const/4 p3, 0x0
 
@@ -371,14 +371,14 @@
 
     return p3
 
-    .line 875
+    .line 891
     :cond_11
     sparse-switch p2, :sswitch_data_50
 
-    .line 891
+    .line 907
     return p3
 
-    .line 886
+    .line 902
     :sswitch_15
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -392,7 +392,7 @@
 
     invoke-static {p2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$fputhovered(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;I)V
 
-    .line 887
+    .line 903
     :cond_22
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -400,31 +400,31 @@
 
     invoke-static {p2, p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$msendTabEvent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;II)V
 
-    .line 889
+    .line 905
     return v1
 
-    .line 881
+    .line 897
     :sswitch_2a
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-static {p2, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$fputhovered(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;I)V
 
-    .line 882
+    .line 898
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-virtual {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->invalidate()V
 
-    .line 883
+    .line 899
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     const p3, 0x8000
 
     invoke-static {p2, p1, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$msendTabEvent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;II)V
 
-    .line 884
+    .line 900
     return v1
 
-    .line 877
+    .line 893
     :sswitch_3d
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
@@ -438,13 +438,13 @@
 
     invoke-interface {p2, p1}, Ljava/util/function/IntConsumer;->accept(I)V
 
-    .line 878
+    .line 894
     :cond_4a
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;
 
     invoke-static {p2, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->-$$Nest$msendTabEvent(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;II)V
 
-    .line 879
+    .line 895
     return v1
 
     :sswitch_data_50

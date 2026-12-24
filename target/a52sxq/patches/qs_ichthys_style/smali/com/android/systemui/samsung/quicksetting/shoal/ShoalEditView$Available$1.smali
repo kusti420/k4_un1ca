@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 1526
+    .line 1542
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available$1;->val$clickLabel:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available$1;->this$1:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available;
@@ -49,10 +49,10 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 5
 
-    .line 1529
+    .line 1545
     invoke-super {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 1530
+    .line 1546
     new-instance p1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
 
     const/16 v0, 0x10
@@ -63,6 +63,6 @@
 
     invoke-virtual {p2, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;)V
 
-    .line 1532
+    .line 1548
     return-void
 .end method

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Regjim muzike vetëm me butona, me Android të fikur. Fikur: Abyss nuk lë asnjë gjurmë në sistem derisa ta ndizni</string>
+    <string name="sec_ext_abyss_title">Qendra e kontrollit Abyss</string>
+    <string name="sec_ext_abyss_summary">Hyni në Abyss, Bluetooth, internet, module</string>
+    <string name="k4_diagnostics_title">Diagnostikim i avancuar</string>
+    <string name="k4_diagnostics_summary">Regjistroni ngjarjet e pajisjes dhe ndani një ZIP diagnostikues</string>
+    <string name="sec_ext_aod_brightness_title">Ndriçimi i AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Më i larti (i vjetër)</string>
+    <string name="k4_reset_title">Cili recovery është i instaluar?</string>
+    <string name="k4_reset_unknown">Nuk jam i sigurt</string>
+    <string name="k4_reset_stop">Rivendosja u ndal. Kontrolloni recovery-n tuaj dhe lexoni udhëzimet më sipër.</string>
+    <string name="k4_reset_help">Cilësimet mund ta rivendosin këtë telefon vetëm me recovery të Samsung ose K4. Nëse nuk jeni të sigurt, anulojeni. Kopjoni skedarët jashtë telefonit dhe kontrolloni fjalëkalimin e llogarisë Google. Për të fshirë përgjithmonë aplikacionet, cilësimet dhe skedarët e brendshëm, hapni recovery-n manualisht.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → shkruani yes dhe konfirmoni. Swipe to Factory Reset i mban skedarët e brendshëm.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → shkruani yes dhe konfirmoni. Riniseni në OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Ndriço ekranin për HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Rrit ndriçimin e ekranit kur shfaqen video dhe foto HDR. Fikeni për të ruajtur ndriçimin tuaj të zakonshëm.</string>
+    <string name="sec_ext_adaptive_delay_title">Vonesa e rrjedhshmërisë përshtatëse</string>
+    <string name="sec_ext_adaptive_delay_summary">Kalo në 60 Hz %1$s pas prekjes së fundit; në dritë të zbehtë mbetet 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Përdoret vetëm kur Rrjedhshmëria e lëvizjes është vendosur si Përshtatëse</string>
+    <string name="sec_ext_home_depth_clock_title">Ora me thellësi në ekranin bazë</string>
+    <string name="sec_ext_home_depth_clock_summary">Orë e madhe pas personit ose objektit në një sfond të bërë me redaktuesin e sfondit të Galerisë. Shfaqet vetëm në ekranin bazë, edhe kur sfondi është vendosur për të dy ekranet</string>
+    <string name="sec_ext_home_depth_clock_position_title">Pozicioni i orës</string>
+    <string name="sec_ext_home_depth_clock_color_title">Ngjyra e orës</string>
+    <string name="sec_ext_home_depth_clock_style_title">Stili i orës</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Ndryshojeni te Letra e murit dhe stili &gt; Galeria: zgjidhni foton, pastaj Vendose si sfond &gt; Ekrani bazë</string>
+    <string name="sec_ext_zram_zstd_title">Ngjeshje më e fortë e RAM (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Mban më shumë aplikacione në memorie, por përdor më shumë CPU. Hyn në fuqi pas rinisjes.</string>
+    <string name="sec_ext_pure_black_title">Modaliteti i errët me të zezë të plotë</string>
+    <string name="sec_ext_pure_black_summary">Përdor të zezë të vërtetë në vend të grisë së errët në aplikacionet që ndjekin temën e errët të Android. Kartat dhe panelet e vetë One UI nuk ndryshohen.</string>
+    <string name="sec_ext_shoal_qs_title">Paneli i shpejtë IchthysOS (eksperimental)</string>
+    <string name="sec_ext_shoal_qs_summary">Cilësime të shpejta si në IchthysOS. Kur është aktive, rrjeta dhe imazhet e butonave të Good Lock QuickStar dhe paraqitja e One UI nuk vlejnë. Shiriti i statusit riniset kur e ndryshoni</string>
+    <string name="sec_ext_shoal_accent_title">Ngjyra theksuese</string>
+    <string name="sec_ext_shoal_accent_summary">Pllakat aktive, pikat, sekondat e orës dhe rrëshqitësit me ngjyrën e temës, si te IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Ora në panelin e mbledhur</string>
+    <string name="sec_ext_shoal_clock_summary">Ora IchthysOS me sekonda edhe në panelin e mbledhur. Shiriti i statusit riniset kur e ndryshoni</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Dridhja e pllakave</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Dridhje kur një pllakë ndizet ose fiket dhe gjatë shtypjes së gjatë</string>
+    <string name="sec_ext_shoal_slider_title">Rrëshqitësi i ndriçimit</string>
+    <string name="sec_ext_shoal_slider_summary">Shfaq rrëshqitësin e ndriçimit në panelin e shpejtë</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Rrëshqitësi i ndriçimit nën pllaka</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Vendoseni rrëshqitësin e ndriçimit nën pllaka</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Dridhja e rrëshqitësit të ndriçimit</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Dridhje gjatë tërheqjes së rrëshqitësit të ndriçimit</string>
+    <string name="sec_ext_shoal_auto_pills_title">Butonat e ndriçimit automatik</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Shfaq butonat e ndriçimit minimal dhe automatik pranë rrëshqitësit</string>
+    <string name="sec_ext_shoal_floor_title">Ndriçimi automatik minimal</string>
+    <string name="sec_ext_shoal_floor_summary">Ndriçimi automatik nuk bie kurrë nën minimumin e vendosur në rrëshqitës</string>
+    <string name="sec_ext_shoal_weather_title">Moti në krye</string>
+    <string name="sec_ext_shoal_weather_summary">Gjendja, temperatura dhe maksimumi e minimumi i ditës nga One UI Weather</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Mbaj vendin e luajtësit</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Mbaj hapësirën e luajtësit të ankoruar të mediave kur nuk luhet asgjë</string>
+    <string name="sec_ext_shoal_dock_custom_title">Butoni i katërt i mediave</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Shton veprimin e parë të personalizuar të aplikacionit te luajtësi i ankoruar</string>
+    <string name="sec_ext_shoal_show_edit_title">Butoni i modifikimit</string>
+    <string name="sec_ext_shoal_show_edit_summary">Shfaq butonin që hap redaktuesin e pllakave</string>
+    <string name="sec_ext_shoal_notes_title">Faqja e shënimeve</string>
+    <string name="sec_ext_shoal_notes_summary">Një faqe shënimesh në të majtë të pllakave</string>
+    <string name="sec_ext_slim_recents_title">Së fundi Slim (eksperimentale)</string>
+    <string name="sec_ext_slim_recents_summary">Butoni Së fundi hap një panel anësor me aplikacionet e fundit, si te IchthysOS, në vend të ekranit Së fundi të One UI. Gjestet e rrëshqitjes hapin ende ekranin e One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Përdor Së fundi Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Paneli</string>
+    <string name="sec_ext_slim_recents_gravity_title">Pozicioni i panelit</string>
+    <string name="sec_ext_slim_recents_scale_title">Madhësia e panelit</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniaturat e kartave</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Numri maksimal i aplikacioneve</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Rrezja e qosheve të kartës</string>
+    <string name="sec_ext_slim_recents_animation_title">Animacioni i hapjes dhe mbylljes</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Aplikacionet e fshehura</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Paketa e ikonave</string>
+    <string name="sec_ext_slim_recents_membar_category">Shiriti i memories</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Shfaq shiritin e RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Shfaq një shirit të përdorimit të memories në krye të panelit</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Shtypje e gjatë për të pastruar të gjitha</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Shtypni gjatë shiritin e memories për të mbyllur të gjitha aplikacionet e fundit përveç të preferuarave</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Ngjyra e shiritit të RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Ngjyra e tekstit të RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Shiriti anësor i aplikacioneve</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Shfaq shiritin anësor të aplikacioneve</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Një kolonë aplikacionesh të zgjedhura në anën tjetër të ekranit kur paneli është i hapur. Hidheni një aplikacion anash për ta nisur kur mbyllet Së fundi</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Aplikacionet e shiritit anësor</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Madhësia e shiritit anësor</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Fshih emrat e aplikacioneve</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Hape bashkë me panelin</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Ngjyra e sfondit të shiritit anësor</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Ngjyra e tekstit të shiritit anësor</string>
+    <string name="sec_ext_slim_recents_tips_title">Këshilla</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Aplikacioni i mëparshëm</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Shtypni sërish Së fundi për të kaluar te aplikacioni i mëparshëm.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opsionet e kartës</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Mbani shtypur një kartë për informacion, ekran të ndarë dhe ndalim me detyrim, ose mbani shtypur ikonën për ta bërë të preferuar.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Mbyll të gjitha aplikacionet</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Mblidheni listën me dy gishta për të mbyllur të gjitha aplikacionet.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Ngulit një aplikacion</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Kur “Lejo app-et që të nguliten në ekran” është aktive te “Cilësime të tjera të sigurisë”, gozhda në kartën e aplikacionit aktual e ngulit atë.</string>
+    <string name="sec_ext_oneui6_volume_title">Rrëshqitësi i volumit One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Rrëshqitësi i volumit One UI i IchthysOS: kapsulë e hollë me hapin aktual</string>
+    <string name="keywords_sec_ext_screen_resolution">Rezolucioni i ekranit, Rezolucioni, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Shfaq te sirtari i aplikacioneve</string>
+    <string name="sec_ext_drawer_icon_summary">Shton një ikonë të cilësimeve K4_UN1CA te ekrani Aplikacionet</string>
+    <string name="sec_ext_charging_in_use_title">Karikim me shpejtësi të plotë gjatë përdorimit</string>
+    <string name="sec_ext_charging_in_use_summary">Mos e ngadalëso karikimin kur telefoni nxehet ndërsa e përdorni. Karikon më shpejt, por e ngroh më shumë telefonin. Mbrojtja nga temperatura e baterisë mbetet aktive.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Rezolucioni i mëparshëm do të rikthehet pas %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Të mbahet ky rezolucion?</string>
+    <string name="sec_ext_screen_resolution_custom">Personalizuar</string>
+    <string name="sec_ext_screen_resolution_keep">Mbaje</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ origjinal</string>
+    <string name="sec_ext_screen_resolution_revert">Riktheje</string>
+    <string name="sec_ext_screen_resolution_title">Rezolucioni i ekranit</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Zmadhimi i ekranit nuk ofrohet në 540p. Ndryshojeni rezolucionin në HD+ ose origjinal për ta ndryshuar.</string>
+    <string name="sec_ext_category_home_clock">Ora e ekranit bazë</string>
+    <string name="sec_ext_category_experimental">Eksperimentale</string>
+    <string name="sec_ext_category_kernel">Bërthama</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Bateria dhe memoria</string>
+    <string name="sec_ext_gpu_driver_active_title">Drejtuesi i GPU në përdorim</string>
+    <string name="sec_ext_gpu_driver_title">Drejtuesi i GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktiv)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Kjo nisje pa root përdor drejtuesin e prodhuesit. Zgjedhja juaj ruhet për nisjet me root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">U zgjodh %1$s. Riniseni për ta përdorur.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Nevojitet rinisje</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s do të përdoret pas rinisjes. Deri atëherë mbetet aktiv %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Rinis tani</string>
+    <string name="sec_ext_gpu_driver_failed_title">Ndryshimi i drejtuesit të GPU u zhbë</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefoni nuk e përfundoi nisjen me %1$s, ndaj u kthye te %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">Në rregull</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktiv, montuar nga %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s e monton %1$s, ndaj ai përdoret çfarëdo që të zgjidhet këtu. Për një drejtues tjetër, çaktivizoni modulin %3$s te %2$s dhe riniseni.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">menaxheri juaj i root</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (në /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Drejtuesi i modulit %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Drejtues i shtuar</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (shtuar: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (moduli %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Drejtuesi i GPU nuk ofrohet</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s mungon ose është i dëmtuar, ndaj përdoret %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Drejtuesi i GPU nuk u instalua</string>
+    <string name="sec_ext_gpu_driver_add_title">Shto një drejtues…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instaloni një drejtues Adreno nga një skedar zip (modul drejtuesi ose vetëm libraritë)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Po kontrollohet drejtuesi…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s u shtua</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Të përdoret si drejtues i GPU? Instalohet në rinisjen tjetër. Nëse telefoni nuk e përfundon nisjen me të, rinisja pas asaj kthehet te %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Përdore</string>
+    <string name="sec_ext_gpu_driver_add_later">Më vonë</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Drejtuesi nuk u shtua</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Nuk ka drejtues Adreno në këtë skedar (pa libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Ky drejtues ka vetëm librari 32-bit (lib/). Telefonit i duhen ato 64-bit (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Drejtuesi është i paplotë. Mungon: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s nuk është librari ARM 64-bit.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Ky skedar nuk është librari drejtuesi Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s nuk ka version Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Drejtuesi është shumë i madh (mbi %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Ky nuk është skedar zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s është tashmë në listë.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nuk ka hapësirë të mjaftueshme të lirë.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Skedari nuk mund të lexohej ose kopjohej.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Hiq një drejtues…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Hiq një drejtues</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s vjen nga moduli %3$s i %2$s. Për ta hequr, çinstalojeni ose çaktivizojeni atë modul te %2$s dhe riniseni. Të fshihet nga kjo listë në vend të kësaj?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s montohet nga %2$s prej modulit %3$s dhe përdoret çfarëdo që të zgjidhet këtu. Për ta hequr, çinstalojeni ose çaktivizojeni atë modul te %2$s dhe riniseni.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Fshih</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Dëshironi ta fshini %1$s? Skedarët e tij hiqen në rinisjen tjetër.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Dëshironi ta fshini %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Fshij</string>
+    <string name="sec_ext_gpu_driver_cancel">Anulo</string>
+    <string name="sec_ext_kbhealth_title">Gjendja e keybox</string>
+    <string name="sec_ext_kbhealth_checking">Po kontrollohet…</string>
+    <string name="sec_ext_kbhealth_valid">I vlefshëm deri më %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Skadon më %1$s. Nuk u kontrollua nëse është revokuar (jashtë linje?)</string>
+    <string name="sec_ext_kbhealth_expired">Skadoi më %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">I REVOKUAR (çelës i komprometuar)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">I REVOKUAR (defekt softuerik)</string>
+    <string name="sec_ext_kbhealth_revoked_other">I REVOKUAR nga Google</string>
+    <string name="sec_ext_kbhealth_suspended">Pezulluar nga Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox softuerik: nuk e kalon integritetin e pajisjes</string>
+    <string name="sec_ext_kbhealth_unreadable">U gjet keybox, por nuk mund të lexohet</string>
+    <string name="sec_ext_kbhealth_none">Nuk u gjet keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Nuk u gjet modul keybox. Po përdoret keybox i ROM-it më sipër.</string>
+    <string name="sec_ext_kbhealth_unavailable">Gjendja nuk ofrohet. Trokitni për të kontrolluar sërish.</string>
+    <string name="sec_ext_kbhealth_source">Nga %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Kujdes</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store nuk është në listën e synimeve të modulit tuaj keybox</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Dy shtresa Play Integrity aktive: fikni çelësin Play Integrity Fix ose modulin PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Dy shtresa Play Integrity aktive: fikni këtë çelës ose modulin PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Fikur: moduli %1$s merret me Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Rifresko profilin Play të pajisjes</string>
+    <string name="sec_ext_play_profile_summary">Pastro të dhënat e Play Store që ta regjistrojë sërish këtë pajisje</string>
+    <string name="sec_ext_play_profile_dialog_title">Të rifreskohet profili Play i pajisjes?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Të dhënat e Play Store (cilësimet, historiku i kërkimit) do të pastrohen. Aplikacionet dhe llogaria Google mbeten. Pastaj riniseni telefonin dhe hapni Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Pastro</string>
+    <string name="sec_ext_play_profile_dialog_negative">Anulo</string>
+    <string name="sec_ext_play_profile_done">Të dhënat e Play Store u pastruan. Riniseni, pastaj hapni Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Të dhënat e Play Store nuk u pastruan</string>
+    <string name="sec_ext_kernel_active_title">Bërthama në përdorim</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Jo bërthamë e integruar\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">një bërthamë jo e integruar</string>
+    <string name="sec_ext_kernel_title">Ndrysho bërthamën…</string>
+    <string name="sec_ext_kernel_summary">Të integruara: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Bërthama</string>
+    <string name="sec_ext_kernel_list_running">%1$s - në punë</string>
+    <string name="sec_ext_kernel_switch_title">Të kalohet te %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Të riinstalohet %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Bërthamë eksperimentale: telefoni mund të mos ndizet ose disa veçori mund të mos punojnë.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, bërthama më e vjetër, e ndërtuar me këtë ROM. Root i përfshirë (ReSukiSU me fshehje root SUSFS). Disa përditësime më të reja të sistemit Google Play nuk punojnë me të.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 me root (ReSukiSU) si modul, pa fshehje root SUSFS. Raportohen rinisje të rastësishme në disa telefona; rregullimi ende nuk është konfirmuar.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, bërthama që ky ROM instalon si parazgjedhje. Root (ReSukiSU) dhe fshehje root SUSFS të integruara. Rinisje të rastësishme në disa telefona; rregullimi i pakonfirmuar.</string>
+    <string name="sec_ext_kernel_msg_how">Telefoni riniset në TWRP, instalon bërthamën dhe riniset vetë (rreth një minutë). Mos e prekni ndërkohë.</string>
+    <string name="sec_ext_kernel_msg_default">Kjo rishkruan bërthamën e këtij versioni të ROM-it (boot, vendor_boot dhe dtbo), saktësisht siç e instalon ROM-i.</string>
+    <string name="sec_ext_kernel_msg_rollback">Nëse telefoni nuk ndizet: hapni TWRP (fikeni, pastaj mbani Volum lart + Ndezje me kabllo USB të lidhur), trokitni Install dhe flashoni %1$s. Qëndron aty për aq sa është zgjedhur një bërthamë tjetër.</string>
+    <string name="sec_ext_kernel_msg_ota">Përditësimi i ROM-it e mban %2$s: instalon versionin e ri, pastaj paketën %2$s të integruar në të. Nëse kjo dështon, telefoni niset me %1$s dhe kjo faqe e tregon.</string>
+    <string name="sec_ext_kernel_install">Rinis dhe instalo</string>
+    <string name="sec_ext_kernel_cancel">Anulo</string>
+    <string name="sec_ext_kernel_ok">Në rregull</string>
+    <string name="sec_ext_kernel_preparing">Po përgatitet bërthama…</string>
+    <string name="sec_ext_kernel_err_title">Bërthama nuk u ndryshua</string>
+    <string name="sec_ext_kernel_err_damaged">Paketa e integruar e %1$s është e dëmtuar (shuma e kontrollit nuk përputhet). Asgjë nuk u ndryshua.</string>
+    <string name="sec_ext_kernel_err_space">Nuk ka hapësirë të mjaftueshme të lirë për paketat e bërthamës. Asgjë nuk u ndryshua.</string>
+    <string name="sec_ext_kernel_err_space_at">Nuk ka hapësirë të mjaftueshme te %1$s (%2$d MB të lira, duhen %3$d MB). Asgjë nuk u ndryshua.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefoni ka kyçje ekrani: recovery mund të kërkojë PIN, model ose fjalëkalim para se të instalojë bërthamën. Futeni atje për të vazhduar.</string>
+    <string name="sec_ext_kernel_err_io">Skedarët e instalimit nuk mund të përgatiteshin. Asgjë nuk u ndryshua.</string>
+    <string name="sec_ext_kernel_err_queued">Një detyrë tjetër recovery është në pritje. Riniseni në recovery që të kryhet, pastaj provoni sërish. Nëse nuk e nisët ju, së pari kopjoni të dhënat, sepse mund t’i fshijë.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefoni nuk mund të rinisej në TWRP. Asgjë nuk u ndryshua.</string>
+    <string name="sec_ext_kernel_warn_tethering">Ky ROM nuk mundi të kontrollonte nëse %1$s mund të ekzekutojë Tethering versionin %2$s. Nëse jo, telefoni mund të mos ndizet me %1$s. Atëherë hyni në TWRP, flashoni sërish këtë ROM dhe mbani bërthamën aktuale.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s nuk mund të ekzekutojë Tethering versionin %2$s, instaluar nga një përditësim i sistemit Google Play: telefoni nuk do të ndizej. Bërthama aktuale (%3$s) u mbajt.</string>
+    <string name="sec_ext_kernel_switch_anyway">Kalo gjithsesi</string>
+    <string name="sec_ext_kernel_err_tethering">Ky ROM nuk mund të konfirmojë që %1$s e mbështet Tethering versionin %2$s. Mbani bërthamën aktuale (%3$s). Flashimi manual i %1$s në TWRP e anashkalon këtë kontroll dhe mund të shkaktojë lak nisjeje. Prisni një version të pajtueshëm të ROM-it.</string>
+    <string name="sec_ext_kernel_done_title">Bërthama u instalua</string>
+    <string name="sec_ext_kernel_done_summary">%1$s po punon (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Ndërrimi i bërthamës nuk përfundoi</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s nuk u instalua ose nuk u nis. Në punë: %2$s (Linux %3$s). Regjistri TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Përsëri te %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s u zëvendësua nga %1$s, bërthama e këtij versioni: këtë e bën flashimi në TWRP (përditësimi i ROM-it e mban të zgjedhurën). Me Ndrysho bërthamën… instaloni sërish %2$s.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Përditësimi K4_UN1CA %3$s s’e riinstaloi %2$s (arsyeja: %4$s), ndaj punon %1$s, bërthama e këtij versioni. Për %2$s: Ndrysho bërthamën…. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s nuk është e integruar në K4_UN1CA %3$s, ndaj përditësimi la %1$s, bërthamën e këtij versioni të ROM-it.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatik</item>
+        <item>Automatik, më i ndritshëm</item>
+        <item>Më i ulëti</item>
+        <item>I ulët</item>
+        <item>Mesatar</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekondë</item>
+        <item>1,5 sekonda</item>
+        <item>2 sekonda</item>
+        <item>2,5 sekonda</item>
+        <item>3 sekonda</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatik (pas subjektit)</item>
+        <item>Lart</item>
+        <item>Në mes</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatik</item>
+        <item>E bardhë</item>
+        <item>Ngjyra e temës</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (fabrike, 2021)</item>
+        <item>V@0530.55.1 (fabrike, 2025)</item>
+        <item>V@0849.0 (sht 2025, parazgjedhje)</item>
+        <item>V@0863.1 (dhj 2025)</item>
+    </string-array>
+</resources>

@@ -49,6 +49,7 @@ class FitReplay extends ViewGroup {
     final ShoalBrightnessSlider brightness=new ShoalBrightnessSlider(); final ShoalMediaDock mediaDock=new ShoalMediaDock();
     final ShoalGrid grid=new ShoalGrid(10,150);
     final List<Runnable> posted=new ArrayList<>();
+    boolean started=true;
     FitReplay(){super(0); scroll.w=350; pager.kids.add(grid); sheet.kids.add(brightness); sheet.kids.add(pager);}
     Context getContext(){return null;} boolean isShown(){return shown;} float contentAlphaNow(){return content;}
     int px(float f){return Math.round(f);} void post(Runnable r){posted.add(r);} static void guarded(Runnable r){r.run();}
@@ -89,6 +90,7 @@ class FitReplay extends ViewGroup {
             // stopped half way, started again
             p.mediaDock.room=false; p.syncFit(); p.fitAnim.frame(.5f); p.settleFit(); p.at(0,"stopped half way"); p.syncFit(); p.at(0,"half-way sizes stayed"); check(p.fitAnim==null,"moves after a stop");
             // closed: in place before it shows
+            p.started=false; p.mediaDock.room=true; p.syncFit(); p.at(0,"released panel"); check(p.fitAnim==null,"moves after release"); p.started=true; p.mediaDock.room=false;
             p.content=0; p.mediaDock.room=true; p.syncFit(); p.at(step,"closed panel"); check(p.fitAnim==null,"moves while closed");
             // the panel took the touch away
             p.touch(0); p.mediaDock.room=false; p.syncFit(); p.at(step,"cancelled touch"); p.touch(3); p.run(); p.at(0,"after a cancelled touch");

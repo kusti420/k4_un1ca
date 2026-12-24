@@ -1,0 +1,26 @@
+file	verdict	reason	origin	note
+01-reset.txt	reset proven	Watchdog Reset (AOP ARC TIMEOUT)	real	tester, r9; counter before = the entry before it, no Android record in the short report
+02-reset-next-boot.txt	reset proven	Watchdog Reset (AOP ARC TIMEOUT)	real	same phone, next boot
+03-old-rr2.txt	unknown	no_new_entry_no_shutdown_record	real	same phone, boot after 02: rr still 2, no entry 21 in the ring read later
+04-old-rr2-again.txt	unknown	no_new_entry_no_shutdown_record	real	same phone, one boot later: rr still 2, still no entry 21
+05-orderly-console.txt	orderly restart proven	no_new_entry_and_shutdown_record	real	tester, r15: rwc=70 new=0, console of the previous boot ends "reboot: Restarting system" at 419 s; start times not in the report
+06-orderly-android.txt	orderly restart proven	no_new_entry_and_shutdown_record	constructed	counter of a lab phone (739, new=0, rr=7) + start and REBOOT record distances of a tester phone (userrequested)
+07-orderly-old-rr2.txt	orderly restart proven	no_new_entry_and_shutdown_record	constructed	06 with the rr=2 that 6.12 leaves behind
+08-first-reading.txt	unknown	first_reading	real	lab phone, r15, after an adb reboot: rwc=232, today shown as new=1; entry text from the property, uptime not saved
+09-log-missing.txt	unknown	entry_missing	constructed	01 with an empty log slot
+10-counter-unreadable.txt	unknown	counter_unreadable	constructed	01 with a header whose magic is wrong or that cannot be read
+11-entry-too-old.txt	unknown	entry_is_not_the_newest	constructed	counter 21, slot still holds entry 20
+12-keys-held.txt	power key held	keys	constructed	entry 737 of a lab phone is real; counter before and start time filled in
+13-keys-flag-missing.txt	unknown	cause_and_flags_disagree	constructed	12 without PMIC_ABNORMAL_RESIN
+14-reset-rr7.txt	reset proven	Watchdog Reset (AOP ARC TIMEOUT)	constructed	01 with rr=7
+15-shutdown-and-entry.txt	unknown	new_entry_and_shutdown_record	constructed	02 plus an Android REBOOT record in the same boot (reset while shutting down?)
+16-uptime-mismatch.txt	unknown	uptime_does_not_match	constructed	entry 20 (4260 s) against a boot that lasted 12332 s
+17-counter-back.txt	unknown	counter_went_back	constructed	lab phone 739, then 20: other board or restored partition
+18-many-entries.txt	unknown	uptime_missing	real	lab phone in recovery (5.4.302): header write 737, read 593; 144 entries since the last read, start times unknown
+19-rr0-new-entry.txt	unknown	entry_missing	real	same lab phone two days later in recovery: write 738, read 737, but rr=0; entry not saved
+20-old-android-record.txt	unknown	no_new_entry_no_shutdown_record	constructed	start times and shutdown record of a tester phone are real (last record 18612 s before the previous start); counter filled in
+21-counter-not-recorded.txt	unknown	counter_missing	real	the same boot as 20 as it was reported: no counter, no rr (ROM 9.3.223)
+22-same-boot.txt	unknown	same_boot	constructed	01 judged twice in one boot
+23-entry-no-uptime.txt	unknown	uptime_missing	constructed	02 without the AOP log lines
+24-orderly-54.txt	orderly restart proven	no_new_entry_and_shutdown_record	constructed	06 on the shipped 5.4 kernel, which reads the same partition
+25-first-reading-full.txt	unknown	first_reading	constructed	01 without a stored counter: everything else would fit a reset

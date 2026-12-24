@@ -18,11 +18,14 @@ FAKES = {
 final class K4Events {
     static boolean interactive=true;
     static int alerts, healthy;
+    static java.util.function.Consumer<Boolean> indicator;
     static void init(android.content.Context c){}
     static boolean awake(){return interactive;}
     static void geometry(boolean suspicious){if(suspicious) alerts++; else healthy++;}
     static android.os.Bundle command(String name){return K4Trace.command(name);}
 }""",
+    # test_freeze drives the real one.
+    'com.android.systemui.k4.K4Freeze': 'final class K4Freeze {static void show(android.content.Context c, boolean on){}}',
     'android.content.Context': 'public class Context {}',
     'android.content.ContentValues': 'public class ContentValues {}',
     'android.database.Cursor': 'public interface Cursor {}',

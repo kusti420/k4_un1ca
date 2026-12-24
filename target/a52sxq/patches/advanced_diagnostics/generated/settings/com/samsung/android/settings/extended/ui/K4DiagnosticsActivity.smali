@@ -351,21 +351,21 @@
     .registers 10
 
     .line 422
-    const-string v7, "Raporlar yeniden ba\u015flatma ve \u00e7\u00f6kme ge\u00e7mi\u015fini, durum \u00e7ubu\u011fu d\u00fczenini, a\u011f de\u011fi\u015fikliklerini, uyku durumunu, pil ve s\u0131cakl\u0131k bilgilerini, ROM ve \u00e7ekirdek s\u00fcr\u00fcmlerini, ekran ve dil ayarlar\u0131n\u0131 ve Good Lock mod\u00fcllerini i\u00e7erebilir. Ekran g\u00f6r\u00fcnt\u00fcleri, mesajlar ve a\u011f adlar\u0131 dahil edilmez."
+    const-string v7, "Raporlar yeniden ba\u015flatma ve \u00e7\u00f6kme ge\u00e7mi\u015fini, durum \u00e7ubu\u011fu d\u00fczenini, a\u011f de\u011fi\u015fikliklerini, uyku durumunu, pil ve s\u0131cakl\u0131k bilgilerini, ROM ve \u00e7ekirdek s\u00fcr\u00fcmlerini, ekran ve dil ayarlar\u0131n\u0131 Good Lock mod\u00fcllerini ve en yeni foto\u011fraf ve videolar\u0131n adlar\u0131 olmadan durumunu i\u00e7erebilir. Ekran g\u00f6r\u00fcnt\u00fcleri, mesajlar ve a\u011f adlar\u0131 dahil edilmez."
 
-    const-string v8, "Les rapports peuvent contenir l\u2019historique des red\u00e9marrages et des plantages, la disposition de la barre d\u2019\u00e9tat, les changements de r\u00e9seau, la veille, la batterie et la temp\u00e9rature, les versions de la ROM et du noyau, les r\u00e9glages d\u2019affichage et de langue et les modules Good Lock. Aucune capture d\u2019\u00e9cran, aucun message ni nom de r\u00e9seau."
+    const-string v8, "Les rapports peuvent contenir l\u2019historique des red\u00e9marrages et des plantages, la disposition de la barre d\u2019\u00e9tat, les changements de r\u00e9seau, la veille, la batterie et la temp\u00e9rature, les versions de la ROM et du noyau, les r\u00e9glages d\u2019affichage et de langue les modules Good Lock et l\u2019\u00e9tat des photos et vid\u00e9os les plus r\u00e9centes, sans leurs noms. Aucune capture d\u2019\u00e9cran, aucun message ni nom de r\u00e9seau."
 
-    const-string v1, "Reports can include restart and crash history, status bar layout, network changes, sleep, battery and temperature, ROM and kernel versions, display and language settings and Good Lock modules. No screenshots, messages or network names."
+    const-string v1, "Reports can include restart and crash history, status bar layout, network changes, sleep, battery and temperature, ROM and kernel versions, display and language settings, Good Lock modules and the state of the newest photos and videos without their names. No screenshots, messages or network names."
 
-    const-string v2, "\u0642\u062f \u062a\u062a\u0636\u0645\u0646 \u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631 \u0633\u062c\u0644 \u0639\u0645\u0644\u064a\u0627\u062a \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0648\u0627\u0644\u0623\u0639\u0637\u0627\u0644\u060c \u0648\u062a\u062e\u0637\u064a\u0637 \u0634\u0631\u064a\u0637 \u0627\u0644\u062d\u0627\u0644\u0629\u060c \u0648\u062a\u063a\u064a\u064a\u0631\u0627\u062a \u0627\u0644\u0634\u0628\u0643\u0629\u060c \u0648\u0641\u062a\u0631\u0627\u062a \u0627\u0644\u0633\u0643\u0648\u0646\u060c \u0648\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0628\u0637\u0627\u0631\u064a\u0629 \u0648\u062f\u0631\u062c\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u0629\u060c \u0648\u0625\u0635\u062f\u0627\u0631\u0627\u062a ROM \u0648\u0627\u0644\u0646\u0648\u0627\u0629\u060c \u0648\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0634\u0627\u0634\u0629 \u0648\u0627\u0644\u0644\u063a\u0629\u060c \u0648\u0648\u062d\u062f\u0627\u062a Good Lock. \u0644\u0627 \u062a\u062a\u0636\u0645\u0646 \u0644\u0642\u0637\u0627\u062a \u0634\u0627\u0634\u0629 \u0623\u0648 \u0631\u0633\u0627\u0626\u0644 \u0623\u0648 \u0623\u0633\u0645\u0627\u0621 \u0634\u0628\u0643\u0627\u062a."
+    const-string v2, "\u0642\u062f \u062a\u062a\u0636\u0645\u0646 \u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631 \u0633\u062c\u0644 \u0639\u0645\u0644\u064a\u0627\u062a \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0648\u0627\u0644\u0623\u0639\u0637\u0627\u0644\u060c \u0648\u062a\u062e\u0637\u064a\u0637 \u0634\u0631\u064a\u0637 \u0627\u0644\u062d\u0627\u0644\u0629\u060c \u0648\u062a\u063a\u064a\u064a\u0631\u0627\u062a \u0627\u0644\u0634\u0628\u0643\u0629\u060c \u0648\u0641\u062a\u0631\u0627\u062a \u0627\u0644\u0633\u0643\u0648\u0646\u060c \u0648\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0628\u0637\u0627\u0631\u064a\u0629 \u0648\u062f\u0631\u062c\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u0629\u060c \u0648\u0625\u0635\u062f\u0627\u0631\u0627\u062a ROM \u0648\u0627\u0644\u0646\u0648\u0627\u0629\u060c \u0648\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0634\u0627\u0634\u0629 \u0648\u0627\u0644\u0644\u063a\u0629\u060c \u0648\u0648\u062d\u062f\u0627\u062a Good Lock\u060c \u0648\u062d\u0627\u0644\u0629 \u0623\u062d\u062f\u062b \u0627\u0644\u0635\u0648\u0631 \u0648\u0645\u0642\u0627\u0637\u0639 \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u062f\u0648\u0646 \u0623\u0633\u0645\u0627\u0626\u0647\u0627. \u0644\u0627 \u062a\u062a\u0636\u0645\u0646 \u0644\u0642\u0637\u0627\u062a \u0634\u0627\u0634\u0629 \u0623\u0648 \u0631\u0633\u0627\u0626\u0644 \u0623\u0648 \u0623\u0633\u0645\u0627\u0621 \u0634\u0628\u0643\u0627\u062a."
 
-    const-string v3, "Berichte k\u00f6nnen den Verlauf von Neustarts und Abst\u00fcrzen, die Anordnung der Statusleiste, Netzwerk\u00e4nderungen, Ruhezeiten, Akkudaten und Temperatur, ROM- und Kernelversionen, Anzeige- und Spracheinstellungen sowie Good Lock-Module enthalten. Keine Screenshots, Nachrichten oder Netzwerknamen."
+    const-string v3, "Berichte k\u00f6nnen den Verlauf von Neustarts und Abst\u00fcrzen, die Anordnung der Statusleiste, Netzwerk\u00e4nderungen, Ruhezeiten, Akkudaten und Temperatur, ROM- und Kernelversionen, Anzeige- und Spracheinstellungen Good Lock-Module sowie den Zustand der neuesten Fotos und Videos ohne deren Namen enthalten. Keine Screenshots, Nachrichten oder Netzwerknamen."
 
-    const-string v4, "Los informes pueden incluir el historial de reinicios y fallos, la disposici\u00f3n de la barra de estado, cambios de red, periodos de suspensi\u00f3n, bater\u00eda y temperatura, versiones de la ROM y del kernel, ajustes de pantalla e idioma y m\u00f3dulos de Good Lock. No incluyen capturas de pantalla, mensajes ni nombres de redes."
+    const-string v4, "Los informes pueden incluir el historial de reinicios y fallos, la disposici\u00f3n de la barra de estado, cambios de red, periodos de suspensi\u00f3n, bater\u00eda y temperatura, versiones de la ROM y del kernel, ajustes de pantalla e idioma m\u00f3dulos de Good Lock y el estado de las fotos y v\u00eddeos m\u00e1s recientes sin sus nombres. No incluyen capturas de pantalla, mensajes ni nombres de redes."
 
-    const-string v5, "\u30ec\u30dd\u30fc\u30c8\u306b\u306f\u3001\u518d\u8d77\u52d5\u3068\u30af\u30e9\u30c3\u30b7\u30e5\u306e\u5c65\u6b74\u3001\u30b9\u30c6\u30fc\u30bf\u30b9\u30d0\u30fc\u306e\u914d\u7f6e\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u306e\u5909\u5316\u3001\u30b9\u30ea\u30fc\u30d7\u3001\u30d0\u30c3\u30c6\u30ea\u30fc\u3068\u6e29\u5ea6\u3001ROM\u3068\u30ab\u30fc\u30cd\u30eb\u306e\u30d0\u30fc\u30b8\u30e7\u30f3\u3001\u753b\u9762\u3068\u8a00\u8a9e\u306e\u8a2d\u5b9a\u3001Good Lock\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002\u30b9\u30af\u30ea\u30fc\u30f3\u30b7\u30e7\u30c3\u30c8\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u540d\u306f\u542b\u307e\u308c\u307e\u305b\u3093\u3002"
+    const-string v5, "\u30ec\u30dd\u30fc\u30c8\u306b\u306f\u3001\u518d\u8d77\u52d5\u3068\u30af\u30e9\u30c3\u30b7\u30e5\u306e\u5c65\u6b74\u3001\u30b9\u30c6\u30fc\u30bf\u30b9\u30d0\u30fc\u306e\u914d\u7f6e\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u306e\u5909\u5316\u3001\u30b9\u30ea\u30fc\u30d7\u3001\u30d0\u30c3\u30c6\u30ea\u30fc\u3068\u6e29\u5ea6\u3001ROM\u3068\u30ab\u30fc\u30cd\u30eb\u306e\u30d0\u30fc\u30b8\u30e7\u30f3\u3001\u753b\u9762\u3068\u8a00\u8a9e\u306e\u8a2d\u5b9a\u3001Good Lock\u306e\u30e2\u30b8\u30e5\u30fc\u30eb\u3001\u6700\u65b0\u306e\u5199\u771f\u3068\u52d5\u753b\u306e\u72b6\u614b\uff08\u540d\u524d\u306f\u9664\u304f\uff09\u304c\u542b\u307e\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002\u30b9\u30af\u30ea\u30fc\u30f3\u30b7\u30e7\u30c3\u30c8\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u3001\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u540d\u306f\u542b\u307e\u308c\u307e\u305b\u3093\u3002"
 
-    const-string v6, "\u041e\u0442\u0447\u0451\u0442\u044b \u043c\u043e\u0433\u0443\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0438 \u0441\u0431\u043e\u0435\u0432, \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u0441\u0442\u0440\u043e\u043a\u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f, \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\u0445 \u0441\u0435\u0442\u0438, \u0441\u043f\u044f\u0449\u0435\u043c \u0440\u0435\u0436\u0438\u043c\u0435, \u0431\u0430\u0442\u0430\u0440\u0435\u0435 \u0438 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0435, \u0432\u0435\u0440\u0441\u0438\u044f\u0445 ROM \u0438 \u044f\u0434\u0440\u0430, \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u044d\u043a\u0440\u0430\u043d\u0430 \u0438 \u044f\u0437\u044b\u043a\u0430, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043c\u043e\u0434\u0443\u043b\u044f\u0445 Good Lock. \u0421\u043d\u0438\u043c\u043a\u0438 \u044d\u043a\u0440\u0430\u043d\u0430, \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u0441\u0435\u0442\u0435\u0439 \u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u044e\u0442\u0441\u044f."
+    const-string v6, "\u041e\u0442\u0447\u0451\u0442\u044b \u043c\u043e\u0433\u0443\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0438\u0441\u0442\u043e\u0440\u0438\u044e \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043e\u043a \u0438 \u0441\u0431\u043e\u0435\u0432, \u0441\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0438 \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u043e\u0432 \u0441\u0442\u0440\u043e\u043a\u0438 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f, \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\u0445 \u0441\u0435\u0442\u0438, \u0441\u043f\u044f\u0449\u0435\u043c \u0440\u0435\u0436\u0438\u043c\u0435, \u0431\u0430\u0442\u0430\u0440\u0435\u0435 \u0438 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0435, \u0432\u0435\u0440\u0441\u0438\u044f\u0445 ROM \u0438 \u044f\u0434\u0440\u0430, \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u044d\u043a\u0440\u0430\u043d\u0430 \u0438 \u044f\u0437\u044b\u043a\u0430, \u043c\u043e\u0434\u0443\u043b\u044f\u0445 Good Lock, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043e \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0438 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0445 \u0444\u043e\u0442\u043e \u0438 \u0432\u0438\u0434\u0435\u043e \u0431\u0435\u0437 \u0438\u0445 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0439. \u0421\u043d\u0438\u043c\u043a\u0438 \u044d\u043a\u0440\u0430\u043d\u0430, \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u0441\u0435\u0442\u0435\u0439 \u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0430\u044e\u0442\u0441\u044f."
 
     move-object v0, p0
 
@@ -2528,18 +2528,20 @@
 
     move-result v0
 
-    if-eqz v0, :cond_56
+    if-eqz v0, :cond_59
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->clear(Landroid/content/Context;)V
 
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Wake;->clear(Landroid/content/Context;)V
+
     .line 187
-    :cond_56
+    :cond_59
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->enabled(Landroid/content/Context;)Z
 
     move-result v0
-    :try_end_5a
-    .catch Ljava/lang/RuntimeException; {:try_start_35 .. :try_end_5a} :catch_60
-    .catch Ljava/lang/LinkageError; {:try_start_35 .. :try_end_5a} :catch_60
+    :try_end_5d
+    .catch Ljava/lang/RuntimeException; {:try_start_35 .. :try_end_5d} :catch_63
+    .catch Ljava/lang/LinkageError; {:try_start_35 .. :try_end_5d} :catch_63
 
     .line 188
     nop
@@ -2553,9 +2555,9 @@
 
     move v3, v0
 
-    goto :goto_64
+    goto :goto_67
 
-    :catch_60
+    :catch_63
     move-exception v0
 
     move v12, v3
@@ -2565,47 +2567,47 @@
     move v4, v12
 
     .line 190
-    :goto_64
+    :goto_67
     invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
     .line 191
-    if-nez v0, :cond_70
+    if-nez v0, :cond_73
 
     invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_7e
+    if-eqz v1, :cond_81
 
     .line 192
-    :cond_70
-    if-eqz v8, :cond_7b
+    :cond_73
+    if-eqz v8, :cond_7e
 
-    if-nez v9, :cond_7b
+    if-nez v9, :cond_7e
 
-    if-eqz v4, :cond_7b
+    if-eqz v4, :cond_7e
 
-    if-eqz v3, :cond_79
+    if-eqz v3, :cond_7c
 
-    goto :goto_7b
+    goto :goto_7e
 
-    :cond_79
+    :cond_7c
     move v1, v12
 
-    goto :goto_7c
+    goto :goto_7f
 
-    :cond_7b
-    :goto_7b
+    :cond_7e
+    :goto_7e
     move v1, v5
 
-    :goto_7c
+    :goto_7f
     sput-boolean v1, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
 
     .line 194
-    :cond_7e
-    if-eqz v0, :cond_8d
+    :cond_81
+    if-eqz v0, :cond_90
 
     .line 195
     sget-boolean v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
@@ -2613,29 +2615,29 @@
     sput-boolean v0, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->clearPending:Z
 
     .line 197
-    :try_start_84
+    :try_start_87
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Report;->clearCache(Landroid/content/Context;)V
 
     .line 198
     sput-boolean v12, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->cachePending:Z
-    :try_end_89
-    .catch Ljava/io/IOException; {:try_start_84 .. :try_end_89} :catch_8a
-    .catch Ljava/lang/RuntimeException; {:try_start_84 .. :try_end_89} :catch_8a
-    .catch Ljava/lang/LinkageError; {:try_start_84 .. :try_end_89} :catch_8a
+    :try_end_8c
+    .catch Ljava/io/IOException; {:try_start_87 .. :try_end_8c} :catch_8d
+    .catch Ljava/lang/RuntimeException; {:try_start_87 .. :try_end_8c} :catch_8d
+    .catch Ljava/lang/LinkageError; {:try_start_87 .. :try_end_8c} :catch_8d
 
     .line 201
-    goto :goto_8d
+    goto :goto_90
 
     .line 199
-    :catch_8a
+    :catch_8d
     move-exception v0
 
     .line 200
     sput-boolean v5, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->cachePending:Z
 
     .line 203
-    :cond_8d
-    :goto_8d
+    :cond_90
+    :goto_90
     sget-boolean v5, Lcom/samsung/android/settings/extended/ui/K4DiagnosticsActivity;->stopPending:Z
 
     move v2, v8

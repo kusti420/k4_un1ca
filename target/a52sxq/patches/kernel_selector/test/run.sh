@@ -565,7 +565,11 @@ stale)
 truncated) echo "half-written" > "$B";;
 missing) rm "$B";;
 other) echo "hdr Linux version 5.10.1-x (builder) #1" > "$B";;
-kill) kill -9 $PPID; sleep 1;;
+kill)
+    # Only the keep-kernel.sh that kk() started: the parent of an orphan is the user's systemd.
+    [ "$PPID" = "$(cat "$K4_KEEP_TEST_PID")" ] || { echo "parent $PPID is not the script under test"; exit 1; }
+    : > "$K4_KEEP_TEST_PID.killed"
+    kill -9 "$PPID"; sleep 1;;
 *) echo "half-written" > "$B"; exit 1;;
 esac
 exit 0
@@ -588,7 +592,9 @@ sim() { # <state text or "-" for no file>: a fresh stand-in root
     echo "the previous build's 5.4 package" > "$RT/data/ota_package/kernel-5.4-restore.zip"
     [ "$1" = "-" ] || printf '%b' "$1" > "$RT/data/ota_package/kernel-switch.state"
 }
-kk() { PATH="${KKPATH:-$PATH}" K4_KEEP_TESTMODE=1 K4_KEEP_TEST_ROOT="$RT" K4_FAKE="${FAKE:-ok}" sh "$KK" "$@" > "$RT/out" 2>&1; }
+# (sh writes down its own pid and then becomes keep-kernel.sh: same process, same pid)
+kk() { PATH="${KKPATH:-$PATH}" K4_KEEP_TESTMODE=1 K4_KEEP_TEST_ROOT="$RT" K4_KEEP_TEST_PID="$T/kk.pid" K4_FAKE="${FAKE:-ok}" \
+    sh -c 'echo $$ > "$K4_KEEP_TEST_PID"; exec sh "$@"' kk "$KK" "$@" > "$RT/out" 2>&1; }
 st() { cat "$RT/data/ota_package/kernel-switch.state" 2> /dev/null; }
 snap() { (cd "$RT" && find . -type f ! -name out ! -name k4-keep-kernel.prop -exec sha256sum {} + | LC_ALL=C sort); }
 pget() { sed -n "s/^$1=//p" "$RT/tmp/k4-keep-kernel.prop" 2> /dev/null; }
@@ -817,6 +823,7 @@ kk install "$T/sim-bad.conf" 6.12 9.3.170; eq "fail: package without an installe
 has "fail: package without an installer: recorded" "$(st)" "keepWhy=package"
 # killed half-way (battery, a recovery crash): must not read as kept
 sim "selected=6.12\n"; ( FAKE=kill kk install "$SIMCONF" 6.12 9.3.170 ) 2> /dev/null; [ "$?" != 0 ] && ok || bad "interrupted: exit 0"
+[ -e "$T/kk.pid.killed" ] && ok || bad "interrupted: keep-kernel.sh was never killed"
 eq "interrupted: state says in progress (Settings reads a leftover as interrupted)" "$(st | tr '\n' ' ')" "selected=6.12 keep=6.12 keepResult=running keepRom=9.3.170 "
 eq "interrupted: not kept for the updater-script (it writes the default kernel again)" "$(props)" "keep=6.12 state=selected result= "
 # called for a kernel that is not selected: refused before anything is touched

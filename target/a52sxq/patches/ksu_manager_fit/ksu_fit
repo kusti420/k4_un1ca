@@ -1,0 +1,104 @@
+#!/system/bin/sh
+# Helper of the KernelSU manager guard (target/a52sxq/patches/ksu_manager_fit). Runs in KernelSU's own domain.
+#   ksu_fit uapi   (post-fs-data) publishes the running kernel's KernelSU UAPI in sys.k4.ksu_uapi, 0 = unknown.
+#                  SecManagerRepair in services.jar compares it with the installed manager's.
+#   ksu_fit prefs  (manager checked, user 0 unlocked) switches the manager's own update hint off where the user has
+#                  never touched that switch. The manager compares version numbers only, not the kernel's UAPI. An
+#                  explicit choice, on or off, is stored by the manager under the same key and is left alone.
+PKG=com.resukisu.resukisu
+KSUD=${KSU_FIT_KSUD:-/data/adb/ksud}
+APK=${KSU_FIT_APK:-/system/preload/ReSukiSU/base.apk}
+# Work folder: only root can write in /data/adb, so nobody can swap what runs or is copied from here
+ADB=${KSU_FIT_TMP:-/data/adb}
+TMPD=$ADB/.ksu_fit
+USERS=${KSU_FIT_USERS:-/data/user}
+
+log() { /system/bin/log -t ksu_fit "$*" 2>/dev/null || echo "ksu_fit: $*"; }
+
+probe() { "$1" debug info 2>/dev/null | sed -n 's/^uapi_version: \([1-9][0-9]*\)$/\1/p' | head -n 1; }
+
+# Makes the work folder. mkdir without -p: one that is still there (or a link) is not ours and is not used.
+work() {
+    done_
+    mkdir -m 700 "$TMPD" || { log "$TMPD: cannot be made"; return 1; }
+}
+
+done_() {
+    [ -d "$TMPD" ] && [ ! -L "$TMPD" ] || return 0
+    rm -f "$TMPD/ksud" "$TMPD/settings.xml" "$TMPD/settings.xml.add"
+    rmdir "$TMPD" 2>/dev/null
+}
+
+uapi() {
+    local v=
+    [ -x "$KSUD" ] && v=$(probe "$KSUD")
+    if [ -z "$v" ] && [ -f "$APK" ]; then
+        # No usable ksud yet (clean install: the manager was never opened): ask with the ROM's own copy
+        work &&
+            unzip -p "$APK" lib/arm64-v8a/libksud.so > "$TMPD/ksud" 2>/dev/null && chmod 700 "$TMPD/ksud" &&
+            v=$(probe "$TMPD/ksud")
+        done_
+    fi
+    setprop sys.k4.ksu_uapi "${v:-0}"
+    log "kernel UAPI ${v:-unknown}"
+}
+
+has() { grep -q "name=\"$1\"" "$2"; }
+
+# seed DATA_DIR. The app owns this folder. SecManagerRepair only starts us for a package with the manager's signature;
+# still no link is followed here: the text is built in the work folder and put in place as a new file (noclobber).
+seed() {
+    local d="$1/shared_prefs" f="$1/shared_prefs/settings.xml" w="$TMPD/settings.xml" n own ctx
+    n="$f.ksu_fit"
+    own=$(stat -c %u:%g "$1") || return 1
+    ctx=$(stat -c %C "$1" 2>/dev/null)
+    [ ! -L "$d" ] && [ ! -L "$f" ] || { log "$f: is a link"; return 1; }
+    [ ! -e "$f.bak" ] || { log "$1: settings are being written, next time"; return 0; }
+    if [ ! -d "$d" ]; then
+        mkdir -m 771 "$d" && chown -h "$own" "$d" || return 1
+        case $ctx in u:*) chcon -h "$ctx" "$d" || return 1 ;; esac
+    fi
+    if [ -s "$f" ]; then
+        # text XML with one <map>, as SharedPreferences writes it; anything else is not ours to edit
+        head -n 1 "$f" | grep -q '^<?xml' && [ "$(grep -c '^<map' "$f")" = 1 ] &&
+            tail -n 1 "$f" | grep -q -x -e '</map>' -e '<map */>' || { log "$f: unknown format"; return 1; }
+        has check_update "$f" && return 0
+        sed -e 's|^<map */>$|<map>|' -e '/^<\/map>$/d' "$f" > "$w" || return 1
+    else
+        printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' > "$w" || return 1
+    fi
+    {
+        echo '    <boolean name="check_update" value="false" />'
+        has check_beta_update "$w" || echo '    <boolean name="check_beta_update" value="false" />'
+        # Module update hints follow check_update while they have no value of their own: keep them as they were (on)
+        has check_module_update "$w" || echo '    <boolean name="check_module_update" value="true" />'
+        echo '</map>'
+    } > "$w.add" && cat "$w.add" >> "$w" && [ "$(tail -n 1 "$w")" = "</map>" ] && has check_update "$w" ||
+        { log "$f: not changed"; return 1; }
+    rm -f "$n"
+    ( umask 117; set -C; cat "$w" > "$n" ) && cmp -s "$w" "$n" && chown -h "$own" "$n" ||
+        { rm -f "$n"; log "$f: not changed"; return 1; }
+    case $ctx in u:*) chcon -h "$ctx" "$n" || { rm -f "$n"; return 1; } ;; esac
+    # Opened meanwhile: it has read the old settings and may have written a choice
+    pidof "$PKG" >/dev/null 2>&1 && { rm -f "$n"; log "manager is open, next time"; return 0; }
+    mv -f "$n" "$f" || { rm -f "$n"; return 1; }
+    log "$f: update hint off (default; the switch in the app still works)"
+}
+
+prefs() {
+    local d rc=0
+    # A running manager holds its settings in memory and would write them back
+    pidof "$PKG" >/dev/null 2>&1 && { log "manager is open, next time"; return 0; }
+    for d in "$USERS"/[0-9]*/"$PKG"; do
+        [ -d "$d" ] || continue
+        work && seed "$d" || rc=1
+        done_
+    done
+    return $rc
+}
+
+case $1 in
+    uapi) uapi ;;
+    prefs) prefs ;;
+    *) exit 2 ;;
+esac

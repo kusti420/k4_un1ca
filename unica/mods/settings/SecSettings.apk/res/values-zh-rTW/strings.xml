@@ -36,7 +36,7 @@
     <string name="sec_ext_menu_item_reboot_recovery_title">重新啟動到 Recovery</string>
     <string name="sec_ext_menu_item_reboot_title">重新啟動</string>
     <string name="sec_ext_menu_reboot_title">重新啟動選項</string>
-    <string name="sec_ext_native_blur_title">啟用即使模糊</string>
+    <string name="sec_ext_native_blur_title">啟用即時模糊</string>
     <string name="sec_ext_pif_custom_title">從檔案匯入自訂 PIF 屬性</string>
     <string name="sec_ext_pif_summary">透過偽造裝置資訊以通過 Google Play 認證。</string>
     <string name="sec_ext_pif_title">Play Integrity Fix</string>
@@ -55,7 +55,7 @@
     <string name="sec_ext_system_settings_title">系統設定</string>
     <string name="sec_ext_ui_settings_title">UI 設定</string>
     <string name="sec_ext_updates_title">K4_UN1CA 更新</string>
-    <string name="sec_ext_vulkan_summary">這不穩定，可能會出現問題！</string>
-    <string name="sec_ext_vulkan_title">啟用 Vulkan 著色器</string>
+    <string name="sec_ext_vulkan_summary">實驗性功能。部分應用程式可能會顯示異常或當機。</string>
+    <string name="sec_ext_vulkan_title">啟用 Vulkan 渲染器</string>
     <string name="sec_ext_kernel_err_battery">請將電池充電至至少 %d%% 或連接充電器，然後再試一次。未做任何變更。</string>
 </resources>

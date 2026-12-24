@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">關閉 Android、僅以按鍵操作的音樂模式。關閉此項時，在您開啟之前 Abyss 不會在系統中留下任何痕跡</string>
+    <string name="sec_ext_abyss_title">Abyss 控制中心</string>
+    <string name="sec_ext_abyss_summary">進入 Abyss、藍牙、網際網路、模組</string>
+    <string name="k4_diagnostics_title">進階診斷</string>
+    <string name="k4_diagnostics_summary">記錄裝置事件並分享診斷 ZIP 檔案</string>
+    <string name="sec_ext_aod_brightness_title">Always On Display 亮度</string>
+    <string name="settings_aod_brightness_legacy_highest">最高（舊版）</string>
+    <string name="k4_reset_title">安裝的是哪一種復原模式（Recovery）？</string>
+    <string name="k4_reset_unknown">我不確定</string>
+    <string name="k4_reset_stop">重設已停止。請檢查您的復原模式（Recovery），並閱讀上方的說明。</string>
+    <string name="k4_reset_help">只有使用三星或 K4 復原模式時，「設定」才能重設此手機。如果不確定，請取消。請將檔案備份到手機以外的位置，並確認您的 Google 帳號密碼。若要永久清除應用程式、設定和內部檔案，請手動開啟復原模式。</string>
+    <string name="k4_reset_twrp">TWRP：Wipe → Format Data → 輸入 yes 並確認。Swipe to Factory Reset 會保留內部檔案。</string>
+    <string name="k4_reset_fox">OrangeFox：Menu → Manage Partitions → Data → Format Data → 輸入 yes 並確認。然後重新啟動進入 OrangeFox。</string>
+    <string name="sec_ext_hdr_brightness_title">播放 HDR 時調亮螢幕</string>
+    <string name="sec_ext_hdr_brightness_summary">顯示 HDR 影片和相片時提高螢幕亮度。關閉此項可維持平常的亮度。</string>
+    <string name="sec_ext_adaptive_delay_title">最佳化流暢度延遲</string>
+    <string name="sec_ext_adaptive_delay_summary">最後一次觸控 %1$s後切換為 60 Hz；光線昏暗時維持 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">僅在「動態流暢度」設為「最佳化」時使用</string>
+    <string name="sec_ext_home_depth_clock_title">主螢幕景深時鐘</string>
+    <string name="sec_ext_home_depth_clock_summary">在使用「媒體瀏覽器」桌布編輯器製作的桌布中，大型時鐘會顯示在人物或物體後方。僅顯示於主螢幕，即使桌布同時用於兩個螢幕也一樣</string>
+    <string name="sec_ext_home_depth_clock_position_title">時鐘位置</string>
+    <string name="sec_ext_home_depth_clock_color_title">時鐘顏色</string>
+    <string name="sec_ext_home_depth_clock_style_title">時鐘樣式</string>
+    <string name="sec_ext_home_depth_clock_style_summary">在「桌布與樣式」&gt;「媒體瀏覽器」中變更：選擇圖片，然後設為桌布 &gt; 主螢幕</string>
+    <string name="sec_ext_zram_zstd_title">更強的 RAM 壓縮（zstd）</string>
+    <string name="sec_ext_zram_zstd_summary">記憶體可容納更多應用程式，但會使用更多 CPU。重新啟動後生效。</string>
+    <string name="sec_ext_pure_black_title">純黑深色模式</string>
+    <string name="sec_ext_pure_black_summary">在遵循 Android 深色主題的應用程式中使用純黑色取代深灰色。One UI 本身的卡片和面板不會改變。</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS 快速面板（實驗性）</string>
+    <string name="sec_ext_shoal_qs_summary">以 IchthysOS 版面配置顯示快速設定按鈕。開啟時，Good Lock QuickStar 的按鈕格線和按鈕圖片，以及 One UI 快速面板版面配置設定都不會套用。變更此項時狀態列會重新啟動</string>
+    <string name="sec_ext_shoal_accent_title">強調色</string>
+    <string name="sec_ext_shoal_accent_summary">與 IchthysOS 相同，使用中的按鈕、圓點、時鐘秒數和滑桿採用主題顏色</string>
+    <string name="sec_ext_shoal_clock_title">收合通知面板中的時鐘</string>
+    <string name="sec_ext_shoal_clock_summary">收合的通知面板中也顯示含秒數的 IchthysOS 時鐘。變更此項時狀態列會重新啟動</string>
+    <string name="sec_ext_shoal_tile_haptic_title">按鈕震動回饋</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">按鈕開啟或關閉以及長按時震動</string>
+    <string name="sec_ext_shoal_slider_title">亮度滑桿</string>
+    <string name="sec_ext_shoal_slider_summary">在快速面板中顯示亮度滑桿</string>
+    <string name="sec_ext_shoal_slider_bottom_title">亮度滑桿位於按鈕下方</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">將亮度滑桿放在按鈕下方</string>
+    <string name="sec_ext_shoal_slider_haptic_title">亮度滑桿震動回饋</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">拖曳亮度滑桿時震動</string>
+    <string name="sec_ext_shoal_auto_pills_title">自動亮度按鈕</string>
+    <string name="sec_ext_shoal_auto_pills_summary">在滑桿旁顯示最低亮度按鈕和自動亮度按鈕</string>
+    <string name="sec_ext_shoal_floor_title">最低自動亮度</string>
+    <string name="sec_ext_shoal_floor_summary">自動亮度絕不會低於滑桿上設定的最低值</string>
+    <string name="sec_ext_shoal_weather_title">標題列顯示天氣</string>
+    <string name="sec_ext_shoal_weather_summary">來自 One UI「天氣」的天氣狀況、溫度，以及當日最高和最低溫</string>
+    <string name="sec_ext_shoal_dock_reserve_title">保留媒體播放器位置</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">沒有播放內容時，保留固定媒體播放器的空間</string>
+    <string name="sec_ext_shoal_dock_custom_title">第四個媒體按鈕</string>
+    <string name="sec_ext_shoal_dock_custom_summary">將應用程式的第一個自訂操作新增至固定媒體播放器</string>
+    <string name="sec_ext_shoal_show_edit_title">編輯按鈕</string>
+    <string name="sec_ext_shoal_show_edit_summary">顯示可開啟按鈕編輯器的按鈕</string>
+    <string name="sec_ext_shoal_notes_title">記事頁面</string>
+    <string name="sec_ext_shoal_notes_summary">位於按鈕左側的記事頁面</string>
+    <string name="sec_ext_slim_recents_title">Slim 最近使用的應用程式（實驗性）</string>
+    <string name="sec_ext_slim_recents_summary">與 IchthysOS 相同，按「最近使用的應用程式」按鈕會開啟最近使用應用程式的側邊面板，而非 One UI 的畫面。滑動手勢仍會開啟 One UI 的最近使用畫面</string>
+    <string name="sec_ext_slim_recents_main_title">使用 Slim 最近使用的應用程式</string>
+    <string name="sec_ext_slim_recents_panel_category">面板</string>
+    <string name="sec_ext_slim_recents_gravity_title">面板位置</string>
+    <string name="sec_ext_slim_recents_scale_title">面板大小</string>
+    <string name="sec_ext_slim_recents_expanded_title">卡片縮圖</string>
+    <string name="sec_ext_slim_recents_max_apps_title">應用程式數量上限</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">卡片圓角半徑</string>
+    <string name="sec_ext_slim_recents_animation_title">開啟和關閉動畫</string>
+    <string name="sec_ext_slim_recents_blacklist_title">隱藏的應用程式</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">圖示套件</string>
+    <string name="sec_ext_slim_recents_membar_category">記憶體列</string>
+    <string name="sec_ext_slim_recents_mem_display_title">顯示 RAM 列</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">在面板頂端顯示記憶體使用量列</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">長按清除全部</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">長按記憶體列即可關閉「我的最愛」以外的所有最近使用應用程式</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM 列顏色</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM 文字顏色</string>
+    <string name="sec_ext_slim_recents_sidebar_category">應用程式側邊欄</string>
+    <string name="sec_ext_slim_recents_sidebar_title">顯示應用程式側邊欄</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">面板開啟時，在螢幕另一側顯示一排所選的應用程式。將應用程式向側邊甩出，即可在最近使用畫面關閉時啟動它</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">側邊欄應用程式</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">側邊欄大小</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">隱藏應用程式名稱</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">與面板一起開啟</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">側邊欄背景顏色</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">側邊欄文字顏色</string>
+    <string name="sec_ext_slim_recents_tips_title">提示</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">上一個應用程式</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">再按一次「最近使用的應用程式」按鈕即可切換到上一個應用程式。</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">卡片選項</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">按住卡片可查看應用程式資訊、分割畫面和強制停止，按住其圖示可加入我的最愛。</string>
+    <string name="sec_ext_slim_recents_tips_close_title">關閉全部應用程式</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">在清單上用兩指向內捏合，即可關閉全部應用程式。</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">釘選應用程式</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">在「更多安全性設定」中開啟「允許將應用程式釘選到螢幕」後，可用目前應用程式卡片上的圖釘將其釘選。</string>
+    <string name="sec_ext_oneui6_volume_title">One UI 音量滑桿（IchthysOS）</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS 的 One UI 音量滑桿：顯示目前音量段數的細長膠囊</string>
+    <string name="keywords_sec_ext_screen_resolution">螢幕解析度, 解析度, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">在應用程式螢幕中顯示</string>
+    <string name="sec_ext_drawer_icon_summary">在應用程式螢幕新增 K4_UN1CA 設定圖示</string>
+    <string name="sec_ext_charging_in_use_title">使用中全速充電</string>
+    <string name="sec_ext_charging_in_use_summary">使用手機時即使發熱也不降低充電速度。充電較快，但手機溫度會較高。電池溫度保護仍保持開啟。</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">將在 %1$d 秒後還原先前的解析度。</string>
+    <string name="sec_ext_screen_resolution_confirm_title">要保留此解析度嗎？</string>
+    <string name="sec_ext_screen_resolution_custom">自訂</string>
+    <string name="sec_ext_screen_resolution_keep">保留</string>
+    <string name="sec_ext_screen_resolution_native">原生 FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">還原</string>
+    <string name="sec_ext_screen_resolution_title">螢幕解析度</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540p 下無法使用螢幕縮放。請將螢幕解析度切換為 HD+ 或原生，才能變更。</string>
+    <string name="sec_ext_category_home_clock">主螢幕時鐘</string>
+    <string name="sec_ext_category_experimental">實驗性功能</string>
+    <string name="sec_ext_category_kernel">核心</string>
+    <string name="sec_ext_category_graphics">圖形</string>
+    <string name="sec_ext_category_performance">電池和記憶體</string>
+    <string name="sec_ext_gpu_driver_active_title">使用中的 GPU 驅動程式</string>
+    <string name="sec_ext_gpu_driver_title">GPU 驅動程式</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s（使用中）</string>
+    <string name="sec_ext_gpu_driver_rootfree">本次未 Root 的開機使用廠商驅動程式。您的選擇會儲存，供已 Root 的開機使用。</string>
+    <string name="sec_ext_gpu_driver_selected_pending">已選擇 %1$s。重新啟動後即可使用。</string>
+    <string name="sec_ext_gpu_driver_restart_title">需要重新啟動</string>
+    <string name="sec_ext_gpu_driver_restart_summary">重新啟動後將使用 %1$s。在此之前仍使用 %2$s。</string>
+    <string name="sec_ext_gpu_driver_restart_button">立即重新啟動</string>
+    <string name="sec_ext_gpu_driver_failed_title">已復原 GPU 驅動程式變更</string>
+    <string name="sec_ext_gpu_driver_failed_summary">手機使用 %1$s 時未能完成啟動，因此已改回 %2$s。</string>
+    <string name="sec_ext_gpu_driver_failed_button">確定</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s（使用中，由 %2$s 掛載）</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s 掛載了 %1$s，因此無論在此選擇什麼都會使用它。若要使用其他驅動程式，請在 %2$s 中停用模組 %3$s 並重新啟動。</string>
+    <string name="sec_ext_gpu_driver_root_unknown">您的 Root 管理工具</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s（位於 /vendor）</string>
+    <string name="sec_ext_gpu_driver_label_module">模組 %1$s 的驅動程式</string>
+    <string name="sec_ext_gpu_driver_label_added">新增的驅動程式</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s（新增：%2$s）</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s（模組 %2$s）</string>
+    <string name="sec_ext_gpu_driver_missing_title">無法使用 GPU 驅動程式</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s 遺失或損毀，因此使用 %2$s。</string>
+    <string name="sec_ext_gpu_driver_rejected_title">未安裝 GPU 驅動程式</string>
+    <string name="sec_ext_gpu_driver_add_title">新增驅動程式…</string>
+    <string name="sec_ext_gpu_driver_add_summary">從 zip 檔案安裝 Adreno 驅動程式（驅動程式模組或單純的程式庫）</string>
+    <string name="sec_ext_gpu_driver_add_checking">正在檢查驅動程式…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">已新增 %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">要將其用作 GPU 驅動程式嗎？它會在下次重新啟動時安裝。如果手機使用它時未能完成啟動，再下一次重新啟動會改回 %1$s。</string>
+    <string name="sec_ext_gpu_driver_add_use">使用</string>
+    <string name="sec_ext_gpu_driver_add_later">稍後</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">未新增驅動程式</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">此檔案中沒有 Adreno 驅動程式（沒有 libGLESv2_adreno.so）。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">此驅動程式只有 32 位元程式庫（lib/）。手機需要 64 位元程式庫（lib64/）。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">驅動程式不完整。缺少：%1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s 不是 64 位元 ARM 程式庫。</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">此檔案不是 Adreno 驅動程式庫：%1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s 沒有 Adreno 版本（V@…）。</string>
+    <string name="sec_ext_gpu_driver_err_too_large">驅動程式過大（超過 %1$s MB）。</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">這不是 zip 檔案。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">清單中已有 %1$s。</string>
+    <string name="sec_ext_gpu_driver_err_space">可用儲存空間不足。%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">無法讀取或複製檔案。%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">移除驅動程式…</string>
+    <string name="sec_ext_gpu_driver_remove_title">移除驅動程式</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s 來自 %2$s 模組 %3$s。若要移除，請在 %2$s 中解除安裝或停用該模組並重新啟動。要改為從此清單中隱藏嗎？</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s 由 %2$s 從模組 %3$s 掛載，無論在此選擇什麼都會使用它。若要移除，請在 %2$s 中解除安裝或停用該模組並重新啟動。</string>
+    <string name="sec_ext_gpu_driver_remove_hide">隱藏</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">要刪除 %1$s 嗎？其檔案會在下次重新啟動時刪除。</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">要刪除 %1$s 嗎？</string>
+    <string name="sec_ext_gpu_driver_remove_delete">刪除</string>
+    <string name="sec_ext_gpu_driver_cancel">取消</string>
+    <string name="sec_ext_kbhealth_title">Keybox 狀態</string>
+    <string name="sec_ext_kbhealth_checking">正在檢查…</string>
+    <string name="sec_ext_kbhealth_valid">有效期限至 %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">到期日：%1$s。無法檢查是否已撤銷（是否離線？）</string>
+    <string name="sec_ext_kbhealth_expired">已於 %1$s 到期</string>
+    <string name="sec_ext_kbhealth_revoked">已撤銷（金鑰外洩）</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">已撤銷（軟體瑕疵）</string>
+    <string name="sec_ext_kbhealth_revoked_other">已遭 Google 撤銷</string>
+    <string name="sec_ext_kbhealth_suspended">已遭 Google 暫停使用</string>
+    <string name="sec_ext_kbhealth_software">軟體 Keybox：無法通過裝置完整性驗證</string>
+    <string name="sec_ext_kbhealth_unreadable">找到 Keybox，但無法讀取</string>
+    <string name="sec_ext_kbhealth_none">找不到 Keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">找不到 Keybox 模組。正在使用上方的 ROM Keybox。</string>
+    <string name="sec_ext_kbhealth_unavailable">無法取得狀態。輕觸即可重新檢查。</string>
+    <string name="sec_ext_kbhealth_source">來自 %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">注意</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play 商店不在您 Keybox 模組的目標清單中</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">有兩層 Play Integrity 同時啟用：請關閉 Play Integrity Fix 開關或 PIF 模組</string>
+    <string name="sec_ext_kbhealth_pif_double">有兩層 Play Integrity 同時啟用：請關閉此開關或 PIF 模組</string>
+    <string name="sec_ext_kbhealth_pif_locked">關閉：由 %1$s 模組處理 Play Integrity</string>
+    <string name="sec_ext_play_profile_title">重新整理 Play 裝置設定檔</string>
+    <string name="sec_ext_play_profile_summary">清除 Play 商店資料，讓它重新註冊此裝置</string>
+    <string name="sec_ext_play_profile_dialog_title">要重新整理 Play 裝置設定檔嗎？</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play 商店資料（設定、搜尋記錄）將被清除。您的應用程式和 Google 帳號會保留。之後請重新啟動手機，然後開啟 Play 商店。</string>
+    <string name="sec_ext_play_profile_dialog_positive">清除</string>
+    <string name="sec_ext_play_profile_dialog_negative">取消</string>
+    <string name="sec_ext_play_profile_done">已清除 Play 商店資料。請重新啟動，然後開啟 Play 商店。</string>
+    <string name="sec_ext_play_profile_failed">無法清除 Play 商店資料</string>
+    <string name="sec_ext_kernel_active_title">使用中的核心</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">非內建核心\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">非內建的核心</string>
+    <string name="sec_ext_kernel_title">變更核心…</string>
+    <string name="sec_ext_kernel_summary">內建：%1$s</string>
+    <string name="sec_ext_kernel_list_title">核心</string>
+    <string name="sec_ext_kernel_list_running">%1$s - 執行中</string>
+    <string name="sec_ext_kernel_switch_title">要切換至 %1$s 嗎？</string>
+    <string name="sec_ext_kernel_reinstall_title">要重新安裝 %1$s 嗎？</string>
+    <string name="sec_ext_kernel_msg_experimental">實驗性核心：可能無法啟動，或部分功能可能無法運作。</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4，較舊的核心，隨此 ROM 一起建置。內含 Root（ReSukiSU，含 SUSFS Root 隱藏）。部分較新的 Google Play 系統更新無法搭配使用。</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12，以模組形式提供 Root（ReSukiSU），沒有 SUSFS Root 隱藏。部分手機回報會隨機重新啟動；修正尚未獲得確認。</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12，此 ROM 預設安裝的核心。內建 Root（ReSukiSU）和 SUSFS Root 隱藏。部分手機回報會隨機重新啟動；修正尚未獲得確認。</string>
+    <string name="sec_ext_kernel_msg_how">手機會重新啟動進入 TWRP、安裝核心，然後自行重新啟動（約一分鐘）。在此期間請勿操作手機。</string>
+    <string name="sec_ext_kernel_msg_default">這會將此 ROM 版本的核心（boot、vendor_boot 和 dtbo）寫回，方式與 ROM 安裝時完全相同。</string>
+    <string name="sec_ext_kernel_msg_rollback">如果手機無法啟動：開啟 TWRP（關機後，在連接 USB 傳輸線的狀態下按住調高音量鍵 + 電源鍵），輕觸 Install 並刷入 %1$s。選用其他核心期間，該檔案會一直保留在那裡。</string>
+    <string name="sec_ext_kernel_msg_ota">ROM 更新會保留 %2$s：先安裝新版本，再安裝新版本內建的 %2$s 套件。如果失敗，手機會以 %1$s 啟動，本頁面也會告知您。</string>
+    <string name="sec_ext_kernel_install">重新啟動並安裝</string>
+    <string name="sec_ext_kernel_cancel">取消</string>
+    <string name="sec_ext_kernel_ok">確定</string>
+    <string name="sec_ext_kernel_preparing">正在準備核心…</string>
+    <string name="sec_ext_kernel_err_title">未變更核心</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s 的內建套件已損毀（總和檢查碼不符）。未做任何變更。</string>
+    <string name="sec_ext_kernel_err_space">可用儲存空間不足，無法存放核心套件。未做任何變更。</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s 的可用空間不足（可用 %2$d MB，需要 %3$d MB）。未做任何變更。</string>
+    <string name="sec_ext_kernel_msg_lock">您的手機設有螢幕鎖定：安裝核心前，復原模式可能會要求輸入 PIN 碼、圖形或密碼。請在該處輸入以繼續。</string>
+    <string name="sec_ext_kernel_err_io">無法準備安裝檔案。未做任何變更。</string>
+    <string name="sec_ext_kernel_err_queued">已有另一項復原模式工作在等待。請重新啟動進入復原模式讓它執行，然後再試一次。如果不是您啟動的，請先備份資料，因為它可能會清除資料。</string>
+    <string name="sec_ext_kernel_err_reboot">手機無法重新啟動進入 TWRP。未做任何變更。</string>
+    <string name="sec_ext_kernel_warn_tethering">此 ROM 無法檢查 %1$s 能否執行 %2$s 版的 Tethering。如果不能，手機可能無法以 %1$s 啟動。屆時請重新啟動進入 TWRP、重新刷入此 ROM，並保留目前的核心。</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s 無法執行由 Google Play 系統更新安裝的 Tethering %2$s 版：手機將無法啟動。保留目前的核心（%3$s）。</string>
+    <string name="sec_ext_kernel_switch_anyway">仍要切換</string>
+    <string name="sec_ext_kernel_err_tethering">此 ROM 無法確認 %1$s 支援 Tethering %2$s 版。請保留目前的核心（%3$s）。在 TWRP 中手動刷入 %1$s 會略過此檢查，可能導致無限重新啟動。請等待相容的 ROM 版本。</string>
+    <string name="sec_ext_kernel_done_title">核心已安裝</string>
+    <string name="sec_ext_kernel_done_summary">%1$s 正在執行（Linux %2$s）。</string>
+    <string name="sec_ext_kernel_failed_title">核心切換未完成</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s 未安裝或未能啟動。目前執行：%2$s（Linux %3$s）。TWRP 記錄檔：/cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">已回到 %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s 已被此 ROM 版本的核心 %1$s 取代：在 TWRP 中刷機會造成這種情況（ROM 更新則會保留所選核心）。請使用「變更核心…」重新安裝 %2$s。</string>
+    <string name="sec_ext_kernel_not_kept_summary">更新至 K4_UN1CA %3$s 時無法重裝 %2$s（%4$s），現執行 ROM 內建核心 %1$s。請用「變更核心…」重裝 %2$s。記錄：/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">K4_UN1CA %3$s 未內建 %2$s，因此更新後保留此 ROM 版本的核心 %1$s。</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>自動</item>
+        <item>自動（較亮）</item>
+        <item>最低</item>
+        <item>低</item>
+        <item>中</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 秒</item>
+        <item>1.5 秒</item>
+        <item>2 秒</item>
+        <item>2.5 秒</item>
+        <item>3 秒</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>自動（主體後方）</item>
+        <item>頂端</item>
+        <item>中間</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>自動</item>
+        <item>白色</item>
+        <item>主題顏色</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 （原廠，2021）</item>
+        <item>V@0530.55.1 （原廠，2025）</item>
+        <item>V@0849.0 （2025 年 9 月，預設）</item>
+        <item>V@0863.1 （2025 年 12 月）</item>
+    </string-array>
+</resources>

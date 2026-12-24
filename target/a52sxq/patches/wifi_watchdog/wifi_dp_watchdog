@@ -91,6 +91,85 @@ shutdown_idle() {
         powerctl="$(getprop sys.powerctl)" && [ -z "$powerctl" ]
 }
 
+# We switch Wi-Fi off, so we owe switching it on again. The debt is written down before the switch and is only settled by
+# seeing Wi-Fi on, or by seeing that somebody else used the switch meanwhile: failed commands, an airplane mode in
+# between, a killed script and a reboot do not cancel it.
+#   (empty)                nothing owed
+#   new@UPTIME:AIRPLANE    about to switch off, or just did
+#   ROW:AIRPLANE           Wi-Fi is off because of us; ROW is the id of that settings row
+# SettingsProvider gives a row a new id with every change. The same id therefore means that nobody touched the switch
+# since, and a different one that the user did: then we never switch Wi-Fi on.
+DEBT=persist.sys.wifi_dp_watchdog.restore
+debt=
+owe() {
+    debt=$1
+    setprop "$DEBT" "$1" || log "cannot save that Wi-Fi has to be switched on again"
+}
+
+# The restart does not happen after all: it costs no attempt and Wi-Fi was not touched.
+cancel_restart() {
+    actions=$((actions - 1))
+    owe ""
+}
+
+# Name the row of our own switch-off. Only right after it: later the row could be the user's.
+name_debt() {
+    case "$debt" in
+        new@*)
+            born=${debt#new@}
+            born=${born%%:*}
+            read -r checked _ < /proc/uptime || return 1
+            owed_for=$((${checked%%.*} - born))
+            if [ "$owed_for" -lt 0 ] || [ "$owed_for" -gt 30 ]; then
+                log "Wi-Fi is off and it cannot be told by whom: leaving it off"
+                owe ""
+                return 1
+            fi ;;
+    esac
+    row="$(content query --uri content://settings/global/wifi_on --projection _id:value 2>&1)" || return 1
+    case "$row" in "Row: 0 _id="*", value="*) ;; *) return 1 ;; esac
+    row_value=${row##*=}
+    row=${row#*_id=}
+    row=${row%%,*}
+    case "$row" in ''|*[!0-9]*) return 1 ;; esac
+    case "$debt" in
+        new@*)
+            [ "$row_value" = 0 ] || return 1
+            owe "$row:${debt##*:}" ;;
+    esac
+    return 0
+}
+
+# 0 = nothing owed any more, 1 = still owed, try again at the next poll.
+settle_debt() {
+    [ -n "$debt" ] || return 0
+    if ! owed_wifi="$(settings get global wifi_on 2>/dev/null)"; then
+        # While the settings service is down nobody can use the switch either: the time to name the row starts again.
+        case "$debt" in new@*) read -r checked _ < /proc/uptime && owe "new@${checked%%.*}:${debt##*:}" ;; esac
+        return 1
+    fi
+    case "$owed_wifi" in
+        1|2) owe ""; return 0 ;;
+        0) ;;
+        *) return 1 ;;
+    esac
+    # Reading the row starts a Java process (1.2 s on the phone). An airplane mode can last hours: do not ask meanwhile.
+    owed_ap="$(settings get global airplane_mode_on 2>/dev/null)" || return 1
+    case "$debt:$owed_ap" in new@*|*:0) ;; *) [ "$owed_ap" = "${debt##*:}" ] || return 1 ;; esac
+    name_debt || { [ -z "$debt" ]; return; }
+    [ "$owed_ap" = 0 ] || [ "$owed_ap" = "${debt##*:}" ] || return 1
+    if [ "$row" != "${debt%%:*}" ]; then
+        log "the Wi-Fi switch was used after our restart: leaving it as it is"
+        owe ""
+        return 0
+    fi
+    shutdown_idle || return 1
+    log "Wi-Fi is still off after our restart: switching it on"
+    svc wifi enable || return 1
+    [ "$(settings get global wifi_on 2>/dev/null)" = 1 ] || return 1
+    owe ""
+}
+
 # Only an observed link veto is idle. A failed or ambiguous query is
 # unknown and never authorizes recovery or spends an attempt.
 hostapd_idle() {
@@ -475,6 +554,7 @@ credit_at=0
 gave_up=       # gateway that two restarts did not bring back
 status idle
 log "started"
+debt="$(getprop "$DEBT")" || debt=
 while true; do
     sleep $TICK
     read -r now _ < /proc/uptime
@@ -485,6 +565,12 @@ while true; do
         dead=0; since=0; prev_rx=
     fi
     last_poll=$now
+    # Before the opt-out: whoever turns the watchdog off still gets the Wi-Fi back that it switched off.
+    if ! settle_debt; then
+        since=0
+        status failed
+        continue
+    fi
     if paused; then
         # Samples separated by a disabled interval are not consecutive.
         # Keep the retry limit and cooldown across a toggle.
@@ -725,6 +811,10 @@ while true; do
             status "$link_veto"
             continue
         fi
+        # Save the debt before the last look at the switches, not after it: nothing slow may stand between that look and
+        # the switch-off. Every way out from here to there cancels it.
+        read -r checked _ < /proc/uptime || checked=$now
+        owe "new@${checked%%.*}:$ap"
         # Provider output may still be in transit when the user changes
         # either switch. Recheck both, Wi-Fi last, under the same one-second
         # deadline. No Settings read can lock out a later user action.
@@ -732,43 +822,43 @@ while true; do
            [ "$queued_ap" != "$ap" ] ||
            ! queued_wifi="$(settings get global wifi_on 2>&1)" ||
            [ "$queued_wifi" != "$wifi" ]; then
-            actions=$((actions - 1))
+            cancel_restart
             status idle
             continue
         fi
         # Shutdown can begin while Settings is queued. A persisted disable
         # may survive reboot if init stops us before the matching enable.
         if ! shutdown_idle; then
-            actions=$((actions - 1))
+            cancel_restart
             status idle
             continue
         fi
         # Settings may have blocked while recovery was turned off.
         # Keep this read inside the deadline and recheck traffic and AP after it.
         if paused; then
-            actions=$((actions - 1))
+            cancel_restart
             continue
         fi
         set -- $(counters)
         if [ "$#" -ne 2 ] || [ "$1" != "$rx" ] || ! counter_ge "$2" "$tx"; then
-            actions=$((actions - 1))
+            cancel_restart
             status idle
             continue
         fi
         if ! hostapd_idle; then
-            actions=$((actions - 1))
+            cancel_restart
             status "$link_veto"
             continue
         fi
         if [ "$station_source" = sysfs ] && ! station_up_ap_idle; then
-            actions=$((actions - 1))
+            cancel_restart
             status "$link_veto"
             continue
         fi
         if [ -z "$intent_at" ] || ! read -r checked _ < /proc/uptime ||
            [ $((${checked%%.*} - now)) -ge "$TICK" ] ||
            counter_ge "$checked" "$intent_deadline"; then
-            actions=$((actions - 1))
+            cancel_restart
             status idle
             continue
         fi
@@ -777,10 +867,12 @@ while true; do
         restart_gw=
         if ! svc wifi disable; then
             log "Wi-Fi disable command failed"
+            [ "$(settings get global wifi_on 2>/dev/null)" = 0 ] || owe ""
             status failed
             since=0
             continue
         fi
+        name_debt || :
         sleep 3
         # the user may have turned on airplane mode in those 3 s: do not switch Wi-Fi back on over that
         # A transient Settings outage must not strand an otherwise healthy
@@ -809,8 +901,9 @@ while true; do
                 fi
             fi
             restart_gw=$gw
+            case "$(settings get global wifi_on 2>/dev/null)" in 1|2) owe "" ;; esac
         else
-            log "airplane mode changed or unreadable during the restart: leaving Wi-Fi off"
+            log "airplane mode changed or unreadable during the restart: Wi-Fi stays off for now"
         fi
         since=0
         # Finish restoring Wi-Fi first, but skip further active probes on opt-out.

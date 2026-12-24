@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">حالت موسیقی فقط با دکمه‌ها در حالی که Android خاموش است. وقتی خاموش باشد: Abyss تا زمانی که آن را روشن نکنید هیچ ردی در سیستم نمی‌گذارد</string>
+    <string name="sec_ext_abyss_title">مرکز کنترل Abyss</string>
+    <string name="sec_ext_abyss_summary">ورود به Abyss، Bluetooth، اینترنت، ماژول‌ها</string>
+    <string name="k4_diagnostics_title">عیب‌یابی پیشرفته</string>
+    <string name="k4_diagnostics_summary">ثبت رویدادهای دستگاه و اشتراک‌گذاری فایل ZIP عیب‌یابی</string>
+    <string name="sec_ext_aod_brightness_title">روشنایی AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">بالاترین (قدیمی)</string>
+    <string name="k4_reset_title">کدام ریکاوری نصب است؟</string>
+    <string name="k4_reset_unknown">مطمئن نیستم</string>
+    <string name="k4_reset_stop">بازنشانی متوقف شد. ریکاوری خود را بررسی کنید و دستورالعمل‌های بالا را بخوانید.</string>
+    <string name="k4_reset_help">تنظیمات فقط با ریکاوری Samsung یا K4 می‌تواند این تلفن را بازنشانی کند. اگر مطمئن نیستید، لغو کنید. از فایل‌ها در خارج از تلفن نسخه پشتیبان بگیرید و رمز عبور حساب Google خود را بررسی کنید. برای پاک کردن همیشگی برنامه‌ها، تنظیمات و فایل‌های داخلی، ریکاوری را دستی باز کنید.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → عبارت yes را تایپ و تأیید کنید. گزینه Swipe to Factory Reset فایل‌های داخلی را نگه می‌دارد.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → عبارت yes را تایپ و تأیید کنید. سپس به OrangeFox راه‌اندازی مجدد کنید.</string>
+    <string name="sec_ext_hdr_brightness_title">روشن‌تر کردن صفحه برای HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">هنگام نمایش ویدئوها و عکس‌های HDR روشنایی صفحه افزایش می‌یابد. برای حفظ روشنایی معمول خود آن را خاموش کنید.</string>
+    <string name="sec_ext_adaptive_delay_title">تأخیر نرمی حرکت تطبیقی</string>
+    <string name="sec_ext_adaptive_delay_summary">%1$s پس از آخرین لمس به 60 Hz تغییر می‌کند؛ در نور کم روی 120 Hz می‌ماند</string>
+    <string name="sec_ext_adaptive_delay_summary_off">فقط وقتی استفاده می‌شود که نرمی و همواری حرکت روی تطبیقی باشد</string>
+    <string name="sec_ext_home_depth_clock_title">ساعت سه‌بعدی صفحه اصلی</string>
+    <string name="sec_ext_home_depth_clock_summary">ساعت بزرگ پشت شخص یا شیء در تصویر زمینه‌ای که با ویرایشگر تصویر زمینه گالری ساخته شده است. فقط در صفحه اصلی نمایش داده می‌شود، حتی اگر تصویر زمینه برای هر دو صفحه تنظیم شده باشد</string>
+    <string name="sec_ext_home_depth_clock_position_title">موقعیت ساعت</string>
+    <string name="sec_ext_home_depth_clock_color_title">رنگ ساعت</string>
+    <string name="sec_ext_home_depth_clock_style_title">سبک ساعت</string>
+    <string name="sec_ext_home_depth_clock_style_summary">آن را در تصویر زمینه و سبک &gt; گالری تغییر دهید: تصویر را انتخاب کنید، سپس تنظیم به‌عنوان تصویر زمینه &gt; صفحه اصلی</string>
+    <string name="sec_ext_zram_zstd_title">فشرده‌سازی قوی‌تر RAM (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">برنامه‌های بیشتری در حافظه جا می‌شوند اما CPU بیشتری مصرف می‌شود. پس از راه‌اندازی مجدد اعمال می‌شود.</string>
+    <string name="sec_ext_pure_black_title">حالت تیره کاملاً سیاه</string>
+    <string name="sec_ext_pure_black_summary">در برنامه‌هایی که از تم تیره Android پیروی می‌کنند، به‌جای خاکستری تیره از سیاه خالص استفاده می‌شود. کارت‌ها و پنل‌های خود One UI تغییر نمی‌کنند.</string>
+    <string name="sec_ext_shoal_qs_title">پنل سریع IchthysOS (آزمایشی)</string>
+    <string name="sec_ext_shoal_qs_summary">کاشی‌های تنظیمات سریع به سبک IchthysOS. وقتی روشن است، شبکه و تصویر دکمه‌های Good Lock QuickStar و چیدمان پنل سریع One UI اعمال نمی‌شوند. با تغییر آن، نوار وضعیت دوباره راه‌اندازی می‌شود</string>
+    <string name="sec_ext_shoal_accent_title">رنگ تأکیدی</string>
+    <string name="sec_ext_shoal_accent_summary">کاشی‌های فعال، نقطه‌ها، ثانیه ساعت و لغزنده‌ها به رنگ تم، مانند IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">ساعت در پنل اعلان جمع‌شده</string>
+    <string name="sec_ext_shoal_clock_summary">ساعت IchthysOS با ثانیه در پنل اعلان جمع‌شده نیز نمایش داده می‌شود. با تغییر این گزینه، نوار وضعیت دوباره راه‌اندازی می‌شود</string>
+    <string name="sec_ext_shoal_tile_haptic_title">لرزش کاشی‌ها</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">لرزش هنگام روشن یا خاموش شدن کاشی و در لمس طولانی</string>
+    <string name="sec_ext_shoal_slider_title">لغزنده روشنایی</string>
+    <string name="sec_ext_shoal_slider_summary">نمایش لغزنده روشنایی در پنل سریع</string>
+    <string name="sec_ext_shoal_slider_bottom_title">لغزنده روشنایی زیر کاشی‌ها</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">لغزنده روشنایی زیر کاشی‌ها قرار می‌گیرد</string>
+    <string name="sec_ext_shoal_slider_haptic_title">لرزش لغزنده روشنایی</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">لرزش هنگام کشیدن لغزنده روشنایی</string>
+    <string name="sec_ext_shoal_auto_pills_title">دکمه‌های روشنایی خودکار</string>
+    <string name="sec_ext_shoal_auto_pills_summary">دکمه‌های حداقل روشنایی و روشنایی خودکار کنار لغزنده نمایش داده می‌شوند</string>
+    <string name="sec_ext_shoal_floor_title">حداقل روشنایی خودکار</string>
+    <string name="sec_ext_shoal_floor_summary">روشنایی خودکار هرگز از حداقل تنظیم‌شده روی لغزنده کمتر نمی‌شود</string>
+    <string name="sec_ext_shoal_weather_title">آب‌وهوا در سرصفحه</string>
+    <string name="sec_ext_shoal_weather_summary">وضعیت، دما و بیشترین و کمترین دمای روز از One UI Weather</string>
+    <string name="sec_ext_shoal_dock_reserve_title">حفظ جای پخش‌کننده رسانه</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">وقتی چیزی پخش نمی‌شود، فضای پخش‌کننده رسانه متصل حفظ می‌شود</string>
+    <string name="sec_ext_shoal_dock_custom_title">دکمه رسانه چهارم</string>
+    <string name="sec_ext_shoal_dock_custom_summary">اولین عملکرد سفارشی برنامه به پخش‌کننده رسانه متصل اضافه می‌شود</string>
+    <string name="sec_ext_shoal_show_edit_title">دکمه ویرایش</string>
+    <string name="sec_ext_shoal_show_edit_summary">نمایش دکمه‌ای که ویرایشگر کاشی‌ها را باز می‌کند</string>
+    <string name="sec_ext_shoal_notes_title">صفحه یادداشت‌ها</string>
+    <string name="sec_ext_shoal_notes_summary">صفحه یادداشت‌ها در سمت چپ کاشی‌ها</string>
+    <string name="sec_ext_slim_recents_title">موارد اخیر Slim (آزمایشی)</string>
+    <string name="sec_ext_slim_recents_summary">دکمه موارد اخیر به‌جای صفحه موارد اخیر One UI، پنل کناری برنامه‌های اخیر را مانند IchthysOS باز می‌کند. حرکت‌های کشیدن همچنان صفحه One UI را باز می‌کنند</string>
+    <string name="sec_ext_slim_recents_main_title">استفاده از موارد اخیر Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">پنل</string>
+    <string name="sec_ext_slim_recents_gravity_title">موقعیت پنل</string>
+    <string name="sec_ext_slim_recents_scale_title">اندازه پنل</string>
+    <string name="sec_ext_slim_recents_expanded_title">تصاویر کوچک کارت‌ها</string>
+    <string name="sec_ext_slim_recents_max_apps_title">حداکثر تعداد برنامه‌ها</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">شعاع گوشه کارت</string>
+    <string name="sec_ext_slim_recents_animation_title">انیمیشن باز و بسته شدن</string>
+    <string name="sec_ext_slim_recents_blacklist_title">برنامه‌های مخفی</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">بسته آیکون</string>
+    <string name="sec_ext_slim_recents_membar_category">نوار حافظه</string>
+    <string name="sec_ext_slim_recents_mem_display_title">نمایش نوار RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">نمایش نوار مصرف حافظه در بالای پنل</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">لمس طولانی برای پاک کردن همه</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">برای بستن همه برنامه‌های اخیر به‌جز موارد دلخواه، نوار حافظه را لمس کنید و نگه دارید</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">رنگ نوار RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">رنگ متن RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">نوار کناری برنامه‌ها</string>
+    <string name="sec_ext_slim_recents_sidebar_title">نمایش نوار کناری برنامه‌ها</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">ستونی از برنامه‌های انتخابی در لبه دیگر صفحه هنگام باز بودن پنل. برنامه را به پهلو پرتاب کنید تا پس از بسته شدن موارد اخیر اجرا شود</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">برنامه‌های نوار کناری</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">اندازه نوار کناری</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">مخفی کردن نام برنامه‌ها</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">باز شدن همراه با پنل</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">رنگ پس‌زمینه نوار کناری</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">رنگ متن نوار کناری</string>
+    <string name="sec_ext_slim_recents_tips_title">نکته‌ها</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">برنامه قبلی</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">برای رفتن به برنامه قبلی، دکمه موارد اخیر را دوباره فشار دهید.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">گزینه‌های کارت</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">برای اطلاعات برنامه، تقسیم صفحه و توقف اجباری، کارت را لمس کنید و نگه دارید؛ یا آیکون آن را نگه دارید تا دلخواه شود.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">بستن همه برنامه‌ها</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">برای بستن همه برنامه‌ها، فهرست را با دو انگشت جمع کنید.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">پین کردن برنامه</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">وقتی «اجازه دادن به برنامه‌ها برای پین شدن در صفحه» در «تنظیمات امنیتی بیشتر» روشن باشد، پین روی کارت برنامه فعلی آن را پین می‌کند.</string>
+    <string name="sec_ext_oneui6_volume_title">لغزنده صدای One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">لغزنده صدای One UI به سبک IchthysOS: کپسول باریک با مرحله فعلی</string>
+    <string name="keywords_sec_ext_screen_resolution">وضوح صفحه، وضوح، FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">نمایش در صفحه برنامه‌ها</string>
+    <string name="sec_ext_drawer_icon_summary">افزودن آیکون تنظیمات K4_UN1CA به صفحه برنامه‌ها</string>
+    <string name="sec_ext_charging_in_use_title">شارژ با سرعت کامل هنگام استفاده</string>
+    <string name="sec_ext_charging_in_use_summary">وقتی تلفن هنگام استفاده گرم می‌شود، سرعت شارژ کم نشود. شارژ سریع‌تر است اما تلفن گرم‌تر می‌شود. محافظت از دمای باتری روشن می‌ماند.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">وضوح قبلی تا %1$d ثانیه دیگر بازیابی می‌شود.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">این وضوح حفظ شود؟</string>
+    <string name="sec_ext_screen_resolution_custom">سفارشی</string>
+    <string name="sec_ext_screen_resolution_keep">حفظ</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ اصلی</string>
+    <string name="sec_ext_screen_resolution_revert">برگرداندن</string>
+    <string name="sec_ext_screen_resolution_title">وضوح صفحه</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">بزرگ‌نمایی صفحه در 540p در دسترس نیست. برای تغییر آن، وضوح صفحه را به HD+ یا اصلی تغییر دهید.</string>
+    <string name="sec_ext_category_home_clock">ساعت صفحه اصلی</string>
+    <string name="sec_ext_category_experimental">آزمایشی</string>
+    <string name="sec_ext_category_kernel">هسته</string>
+    <string name="sec_ext_category_graphics">گرافیک</string>
+    <string name="sec_ext_category_performance">باتری و حافظه</string>
+    <string name="sec_ext_gpu_driver_active_title">درایور GPU در حال استفاده</string>
+    <string name="sec_ext_gpu_driver_title">درایور GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (فعال)</string>
+    <string name="sec_ext_gpu_driver_rootfree">این راه‌اندازی بدون روت از درایور سازنده استفاده می‌کند. انتخاب شما برای راه‌اندازی‌های دارای روت ذخیره شده است.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s انتخاب شد. برای استفاده، راه‌اندازی مجدد کنید.</string>
+    <string name="sec_ext_gpu_driver_restart_title">راه‌اندازی مجدد لازم است</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s پس از راه‌اندازی مجدد استفاده می‌شود. تا آن زمان %2$s فعال می‌ماند.</string>
+    <string name="sec_ext_gpu_driver_restart_button">اکنون راه‌اندازی مجدد شود</string>
+    <string name="sec_ext_gpu_driver_failed_title">تغییر درایور GPU لغو شد</string>
+    <string name="sec_ext_gpu_driver_failed_summary">تلفن با %1$s به‌طور کامل راه‌اندازی نشد، بنابراین به %2$s برگشت.</string>
+    <string name="sec_ext_gpu_driver_failed_button">تأیید</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (فعال، mount شده توسط %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s درایور %1$s را mount می‌کند، بنابراین هر چه اینجا انتخاب شود همان استفاده می‌شود. برای استفاده از درایور دیگر، ماژول %3$s را در %2$s غیرفعال کرده و راه‌اندازی مجدد کنید.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">مدیر روت شما</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (در ‎/vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">درایور ماژول %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">درایور افزوده‌شده</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (افزوده‌شده: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (ماژول %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">درایور GPU در دسترس نیست</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s وجود ندارد یا آسیب دیده است، بنابراین از %2$s استفاده می‌شود.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">درایور GPU نصب نشد</string>
+    <string name="sec_ext_gpu_driver_add_title">افزودن درایور…</string>
+    <string name="sec_ext_gpu_driver_add_summary">نصب درایور Adreno از فایل zip (ماژول درایور یا خود کتابخانه‌ها)</string>
+    <string name="sec_ext_gpu_driver_add_checking">در حال بررسی درایور…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s افزوده شد</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">به‌عنوان درایور GPU استفاده شود؟ در راه‌اندازی مجدد بعدی نصب می‌شود. اگر تلفن با آن به‌طور کامل راه‌اندازی نشود، راه‌اندازی مجدد بعد از آن به %1$s برمی‌گردد.</string>
+    <string name="sec_ext_gpu_driver_add_use">استفاده</string>
+    <string name="sec_ext_gpu_driver_add_later">بعداً</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">درایور افزوده نشد</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">درایور Adreno در این فایل نیست (بدون libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">این درایور فقط کتابخانه‌های 32 بیتی (‎lib/‎) دارد. تلفن به نسخه‌های 64 بیتی (‎lib64/‎) نیاز دارد.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">درایور ناقص است. کم است: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s کتابخانه 64 بیتی ARM نیست.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">این فایل کتابخانه درایور Adreno نیست: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s نسخه Adreno (‎V@…) ندارد.</string>
+    <string name="sec_ext_gpu_driver_err_too_large">درایور بیش از حد بزرگ است (بیش از %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">این فایل zip نیست.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s از قبل در فهرست است.</string>
+    <string name="sec_ext_gpu_driver_err_space">فضای ذخیره‌سازی آزاد کافی نیست.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">فایل خوانده یا کپی نشد.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">حذف درایور…</string>
+    <string name="sec_ext_gpu_driver_remove_title">حذف درایور</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s از ماژول %3$s متعلق به %2$s است. برای حذف آن، آن ماژول را در %2$s حذف نصب یا غیرفعال کرده و راه‌اندازی مجدد کنید. در عوض از این فهرست مخفی شود؟</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s توسط %2$s از ماژول %3$s ‏mount شده و هر چه اینجا انتخاب شود در حال استفاده است. برای حذف آن، آن ماژول را در %2$s حذف نصب یا غیرفعال کرده و راه‌اندازی مجدد کنید.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">مخفی کردن</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s حذف شود؟ فایل‌های آن در راه‌اندازی مجدد بعدی حذف می‌شوند.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s حذف شود؟</string>
+    <string name="sec_ext_gpu_driver_remove_delete">حذف</string>
+    <string name="sec_ext_gpu_driver_cancel">لغو</string>
+    <string name="sec_ext_kbhealth_title">سلامت Keybox</string>
+    <string name="sec_ext_kbhealth_checking">در حال بررسی…</string>
+    <string name="sec_ext_kbhealth_valid">معتبر تا %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">تاریخ انقضا %1$s. باطل بودن آن بررسی نشد (آفلاین؟)</string>
+    <string name="sec_ext_kbhealth_expired">منقضی‌شده در %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">باطل‌شده (کلید لو رفته)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">باطل‌شده (نقص نرم‌افزاری)</string>
+    <string name="sec_ext_kbhealth_revoked_other">باطل‌شده توسط Google</string>
+    <string name="sec_ext_kbhealth_suspended">تعلیق‌شده توسط Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox نرم‌افزاری: یکپارچگی دستگاه را نمی‌گذراند</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox پیدا شد، اما خوانده نمی‌شود</string>
+    <string name="sec_ext_kbhealth_none">هیچ keybox پیدا نشد</string>
+    <string name="sec_ext_kbhealth_none_rom">ماژول keybox پیدا نشد. keybox رام در بالا در حال استفاده است.</string>
+    <string name="sec_ext_kbhealth_unavailable">وضعیت در دسترس نیست. برای بررسی دوباره ضربه بزنید.</string>
+    <string name="sec_ext_kbhealth_source">از %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">توجه</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store در فهرست هدف ماژول keybox شما نیست</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">دو لایه Play Integrity فعال است: کلید Play Integrity Fix یا ماژول PIF را خاموش کنید</string>
+    <string name="sec_ext_kbhealth_pif_double">دو لایه Play Integrity فعال است: این کلید یا ماژول PIF را خاموش کنید</string>
+    <string name="sec_ext_kbhealth_pif_locked">خاموش: ماژول %1$s مدیریت Play Integrity را بر عهده دارد</string>
+    <string name="sec_ext_play_profile_title">تازه‌سازی نمایه دستگاه Play</string>
+    <string name="sec_ext_play_profile_summary">داده‌های Play Store پاک می‌شود تا این دستگاه دوباره ثبت شود</string>
+    <string name="sec_ext_play_profile_dialog_title">نمایه دستگاه Play تازه‌سازی شود؟</string>
+    <string name="sec_ext_play_profile_dialog_msg">داده‌های Play Store (تنظیمات، سابقه جستجو) پاک می‌شود. برنامه‌ها و حساب Google شما باقی می‌مانند. سپس تلفن را راه‌اندازی مجدد کنید و Play Store را باز کنید.</string>
+    <string name="sec_ext_play_profile_dialog_positive">پاک کردن</string>
+    <string name="sec_ext_play_profile_dialog_negative">لغو</string>
+    <string name="sec_ext_play_profile_done">داده‌های Play Store پاک شد. راه‌اندازی مجدد کنید، سپس Play Store را باز کنید.</string>
+    <string name="sec_ext_play_profile_failed">داده‌های Play Store پاک نشد</string>
+    <string name="sec_ext_kernel_active_title">هسته در حال استفاده</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">هسته داخلی نیست\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">هسته‌ای که داخلی نیست</string>
+    <string name="sec_ext_kernel_title">تغییر هسته…</string>
+    <string name="sec_ext_kernel_summary">داخلی: %1$s</string>
+    <string name="sec_ext_kernel_list_title">هسته</string>
+    <string name="sec_ext_kernel_list_running">%1$s - در حال اجرا</string>
+    <string name="sec_ext_kernel_switch_title">به %1$s تغییر داده شود؟</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s دوباره نصب شود؟</string>
+    <string name="sec_ext_kernel_msg_experimental">هسته آزمایشی: ممکن است تلفن روشن نشود یا برخی قابلیت‌ها کار نکنند.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4، هسته قدیمی‌تر، ساخته‌شده همراه این رام. شامل روت (ReSukiSU با مخفی‌سازی روت SUSFS). برخی به‌روزرسانی‌های جدید سیستم Google Play با آن کار نمی‌کنند.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 با روت (ReSukiSU) به‌صورت ماژول، بدون مخفی‌سازی روت SUSFS. در برخی تلفن‌ها راه‌اندازی مجدد تصادفی گزارش شده؛ رفع آن هنوز تأیید نشده است.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12، هسته‌ای که این رام به‌طور پیش‌فرض نصب می‌کند. روت (ReSukiSU) و مخفی‌سازی روت SUSFS داخلی. در برخی تلفن‌ها راه‌اندازی مجدد تصادفی گزارش شده؛ رفع آن هنوز تأیید نشده.</string>
+    <string name="sec_ext_kernel_msg_how">تلفن به TWRP راه‌اندازی مجدد می‌شود، هسته را نصب می‌کند و خودش دوباره راه‌اندازی می‌شود (حدود یک دقیقه). در این مدت به آن دست نزنید.</string>
+    <string name="sec_ext_kernel_msg_default">این کار هسته این نسخه رام (boot، vendor_boot و dtbo) را دقیقاً همان‌طور که رام نصب می‌کند بازنویسی می‌کند.</string>
+    <string name="sec_ext_kernel_msg_rollback">اگر تلفن روشن نشد: TWRP را باز کنید (تلفن را خاموش کنید، سپس با کابل USB متصل، افزایش صدا + دکمه روشن/خاموش را نگه دارید)، روی Install ضربه بزنید و %1$s را فلش کنید. تا وقتی هسته دیگری انتخاب شده باشد، همان‌جا می‌ماند.</string>
+    <string name="sec_ext_kernel_msg_ota">به‌روزرسانی رام %2$s را نگه می‌دارد: نسخه جدید را نصب می‌کند، سپس بسته %2$s داخل نسخه جدید را. اگر ناموفق باشد، تلفن با %1$s روشن می‌شود و این صفحه آن را اعلام می‌کند.</string>
+    <string name="sec_ext_kernel_install">راه‌اندازی مجدد و نصب</string>
+    <string name="sec_ext_kernel_cancel">لغو</string>
+    <string name="sec_ext_kernel_ok">تأیید</string>
+    <string name="sec_ext_kernel_preparing">در حال آماده‌سازی هسته…</string>
+    <string name="sec_ext_kernel_err_title">هسته تغییر نکرد</string>
+    <string name="sec_ext_kernel_err_damaged">بسته داخلی %1$s آسیب دیده است (checksum مطابقت ندارد). چیزی تغییر نکرد.</string>
+    <string name="sec_ext_kernel_err_space">فضای ذخیره‌سازی آزاد برای بسته‌های هسته کافی نیست. چیزی تغییر نکرد.</string>
+    <string name="sec_ext_kernel_err_space_at">فضای آزاد در ‎%1$s کافی نیست (%2$d MB آزاد، %3$d MB لازم). چیزی تغییر نکرد.</string>
+    <string name="sec_ext_kernel_msg_lock">تلفن شما قفل صفحه دارد: ریکاوری ممکن است پیش از نصب هسته PIN، الگو یا رمز عبور بخواهد. برای ادامه آن را همان‌جا وارد کنید.</string>
+    <string name="sec_ext_kernel_err_io">فایل‌های نصب آماده نشدند. چیزی تغییر نکرد.</string>
+    <string name="sec_ext_kernel_err_queued">کار دیگری در ریکاوری در انتظار است. برای اجرای آن به ریکاوری راه‌اندازی مجدد کنید و دوباره امتحان کنید. اگر شما آن را شروع نکرده‌اید، اول از داده‌ها نسخه پشتیبان بگیرید، چون ممکن است آن‌ها را پاک کند.</string>
+    <string name="sec_ext_kernel_err_reboot">تلفن نتوانست به TWRP راه‌اندازی مجدد شود. چیزی تغییر نکرد.</string>
+    <string name="sec_ext_kernel_warn_tethering">این رام نتوانست بررسی کند که %1$s می‌تواند Tethering نسخه %2$s را اجرا کند یا نه. اگر نتواند، ممکن است تلفن با %1$s روشن نشود. در این صورت به TWRP بروید، این رام را دوباره فلش کنید و هسته فعلی را نگه دارید.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s نمی‌تواند Tethering نسخه %2$s را که با به‌روزرسانی سیستم Google Play نصب شده اجرا کند: تلفن روشن نمی‌شد. هسته فعلی شما (%3$s) حفظ شد.</string>
+    <string name="sec_ext_kernel_switch_anyway">به هر حال تغییر بده</string>
+    <string name="sec_ext_kernel_err_tethering">این رام نمی‌تواند تأیید کند که %1$s از Tethering نسخه %2$s پشتیبانی می‌کند. هسته فعلی (%3$s) را نگه دارید. فلش دستی %1$s در TWRP این بررسی را رد می‌کند و ممکن است باعث حلقه بوت شود. منتظر نسخه سازگار رام بمانید.</string>
+    <string name="sec_ext_kernel_done_title">هسته نصب شد</string>
+    <string name="sec_ext_kernel_done_summary">%1$s در حال اجراست (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">تغییر هسته کامل نشد</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s نصب نشد یا راه‌اندازی نشد. در حال اجرا: %2$s (Linux %3$s). گزارش TWRP: ‎/cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">بازگشت به %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s با %1$s، هسته این نسخه رام، جایگزین شده است: فلش در TWRP این کار را می‌کند (به‌روزرسانی رام هسته انتخابی را نگه می‌دارد). برای نصب دوباره %2$s از تغییر هسته… استفاده کنید.</string>
+    <string name="sec_ext_kernel_not_kept_summary">به‌روزرسانی K4_UN1CA %3$s نتوانست %2$s را دوباره نصب کند (دلیل: %4$s)؛ تلفن با %1$s، هسته این نسخه، کار می‌کند. برای نصب %2$s: تغییر هسته… گزارش: ‎/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s در K4_UN1CA %3$s موجود نیست، بنابراین به‌روزرسانی %1$s، هسته این نسخه رام، را باقی گذاشت.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>خودکار</item>
+        <item>خودکار، روشن‌تر</item>
+        <item>کمترین</item>
+        <item>کم</item>
+        <item>متوسط</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 ثانیه</item>
+        <item>1.5 ثانیه</item>
+        <item>2 ثانیه</item>
+        <item>2.5 ثانیه</item>
+        <item>3 ثانیه</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>خودکار (پشت سوژه)</item>
+        <item>بالا</item>
+        <item>وسط</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>خودکار</item>
+        <item>سفید</item>
+        <item>رنگ تم</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (اصلی، 2021)</item>
+        <item>V@0530.55.1 (اصلی، 2025)</item>
+        <item>V@0849.0 (سپتامبر 2025، پیش‌فرض)</item>
+        <item>V@0863.1 (دسامبر 2025)</item>
+    </string-array>
+</resources>

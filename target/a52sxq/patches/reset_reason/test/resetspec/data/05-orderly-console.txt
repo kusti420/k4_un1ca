@@ -1,0 +1,11 @@
+# real: tester, r15: rwc=70 new=0, console of the previous boot ends "reboot: Restarting system" at 419 s; start times not in the report
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=70
+rwc_now=70
+rr=missing
+prev_boot_t=1700000000
+boot_t=missing
+android_shutdown_t=missing
+console_end=restarting_system

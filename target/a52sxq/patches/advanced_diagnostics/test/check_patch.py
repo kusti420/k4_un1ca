@@ -3,6 +3,7 @@ import limits
 import argparse
 import hashlib
 import os
+import re
 from pathlib import Path
 import shutil
 import struct
@@ -21,6 +22,8 @@ def copy(base,dst,full):
         base/patch.S/patch.SCREEN,base/patch.S/'res/values/public.xml',patch.one(base/patch.S,'androidx/core/content/FileProvider')]
     paths.extend((base/patch.S).glob("res/xml*/k4_report_paths.xml"))
     paths.extend((base/patch.S).glob("res/values*/k4_diagnostics.xml"))
+    paths.extend([base/patch.S/'res/values/bools.xml',base/patch.S/'res/values-night/bools.xml'])
+    paths.extend((base/patch.S).glob(patch.THEME_PATH))
     for name in (patch.ROW,patch.ICON,patch.MODERN,patch.GROUP):
         file=patch.one(base/patch.U,name)
         if not full: paths.append(file)
@@ -70,6 +73,14 @@ def resources(dst):
     expected=ids['k4_report_paths']
     values=dst/'res/values'
     values.mkdir()
+    shutil.copyfile(dst/patch.S/patch.THEME_PATH,values/'theme.xml')
+    night=dst/'res/values-night'
+    night.mkdir()
+    for folder in (values,night):
+        found=ET.parse(dst/patch.S/'res'/folder.name/'bools.xml').getroot()
+        (folder/'bools.xml').write_text('<resources>'+''.join(
+            ET.tostring(e,encoding='unicode') for e in found
+            if e.get('name') in dict(patch.THEME_BOOLS).values())+'</resources>')
     for locale in ('','ar','de','es','ja','ru','tr','fr'):
         folder='values'+('-'+locale if locale else '')
         strings=dst/'res'/folder/'k4_diagnostics.xml'
@@ -102,6 +113,24 @@ def resources(dst):
         linked=limits.run([tool.with_name('aapt'),'dump','xmltree',dst/'linked.zip',name],
                               capture_output=True,text=True,check=True,timeout=20)
         need(value in linked.stdout,'linked XML missing '+value)
+    page_theme(tool,dst,dump.stdout)
+
+def page_theme(tool,dst,resources):
+    """The page's theme asks for dark system bar icons by day and light ones at night."""
+    tree=limits.run([tool,'dump','xmltree','--file','AndroidManifest.xml',dst/'linked.zip'],
+                    capture_output=True,text=True,check=True,timeout=20).stdout
+    activity=tree[tree.index('"'+patch.ACTIVITY+'"')-600:tree.index('"'+patch.ACTIVITY+'"')+200]
+    used=set(re.findall(r':theme\(0x01010000\)=@(0x[0-9a-f]+)',activity))
+    bools={}
+    for ident,name,body in re.findall(r'resource (0x7f\w+) bool/(\w+)\n((?: +\(.*\n)+)',resources):
+        bools[name]=(ident,dict(re.findall(r'\((.*?)\) (\w+)',body)))
+    style=re.search(r'resource (0x7f\w+) style/Theme\.K4Diagnostics\n((?: .*\n)+?)(?= *(?:resource|type) |\Z)',resources)
+    need(style and used=={style[1]},'diagnostics page does not use its own theme: '+str(used))
+    need('parent=android:style/Theme.DeviceDefault.DayNight' in style[2] or '0x010302e3' in style[2],'page theme parent')
+    for attr,(_,name) in zip(('0x010104e0','0x0101056c'),patch.THEME_BOOLS):
+        ident,values=bools[name]
+        need(re.search(attr+r'\)?=@(bool/'+name+'|'+ident+')',style[2]),'page theme lacks '+name)
+        need(values=={'':'true','night':'false'},name+' values '+str(values))
 
 
 def run(out,full):

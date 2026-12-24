@@ -46,30 +46,30 @@
         }
     .end annotation
 
-    .line 2160
+    .line 2176
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2161
+    .line 2177
     invoke-direct {p0, p2}, Landroid/view/ViewGroup;-><init>(Landroid/content/Context;)V
 
-    .line 2162
+    .line 2178
     iput-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
-    .line 2163
+    .line 2179
     iput-object p4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->last:Landroid/view/View;
 
-    .line 2164
+    .line 2180
     iput p5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->gap:I
 
-    .line 2165
+    .line 2181
     const/4 p1, -0x2
 
     invoke-virtual {p0, p3, p1, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->addView(Landroid/view/View;II)V
 
-    .line 2166
+    .line 2182
     invoke-virtual {p0, p4, p1, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->addView(Landroid/view/View;II)V
 
-    .line 2167
+    .line 2183
     return-void
 .end method
 
@@ -78,7 +78,7 @@
 .method protected onLayout(ZIIII)V
     .registers 12
 
-    .line 2182
+    .line 2198
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->getLayoutDirection()I
 
     move-result p1
@@ -94,7 +94,7 @@
     :cond_9
     move v1, v0
 
-    .line 2183
+    .line 2199
     :goto_a
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
@@ -108,7 +108,7 @@
 
     move-result v2
 
-    .line 2184
+    .line 2200
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->last:Landroid/view/View;
 
     invoke-virtual {v3}, Landroid/view/View;->getMeasuredWidth()I
@@ -121,7 +121,7 @@
 
     move-result v4
 
-    .line 2185
+    .line 2201
     if-eqz v1, :cond_28
 
     sub-int v5, p4, p2
@@ -145,7 +145,7 @@
 
     sub-int/2addr p4, v3
 
-    .line 2186
+    .line 2202
     :goto_2f
     iget-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->stacked:Z
 
@@ -160,7 +160,7 @@
 
     div-int/lit8 v0, p2, 0x2
 
-    .line 2187
+    .line 2203
     :goto_39
     iget-boolean p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->stacked:Z
 
@@ -185,7 +185,7 @@
 
     div-int/lit8 p2, p5, 0x2
 
-    .line 2188
+    .line 2204
     :goto_4b
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
@@ -195,7 +195,7 @@
 
     invoke-virtual {p3, v5, v0, p1, v2}, Landroid/view/View;->layout(IIII)V
 
-    .line 2189
+    .line 2205
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->last:Landroid/view/View;
 
     add-int/2addr v3, p4
@@ -204,24 +204,24 @@
 
     invoke-virtual {p1, p4, p2, v3, v4}, Landroid/view/View;->layout(IIII)V
 
-    .line 2190
+    .line 2206
     return-void
 .end method
 
 .method protected onMeasure(II)V
     .registers 7
 
-    .line 2171
+    .line 2187
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
     invoke-virtual {p0, v0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->measureChild(Landroid/view/View;II)V
 
-    .line 2172
+    .line 2188
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->last:Landroid/view/View;
 
     invoke-virtual {p0, v0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->measureChild(Landroid/view/View;II)V
 
-    .line 2173
+    .line 2189
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getMeasuredWidth()I
@@ -240,12 +240,12 @@
 
     add-int/2addr v0, v1
 
-    .line 2174
+    .line 2190
     invoke-static {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->resolveSize(II)I
 
     move-result p1
 
-    .line 2175
+    .line 2191
     if-le v0, p1, :cond_22
 
     const/4 v0, 0x1
@@ -258,7 +258,7 @@
     :goto_23
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->stacked:Z
 
-    .line 2176
+    .line 2192
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->first:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getMeasuredHeight()I
@@ -271,7 +271,7 @@
 
     move-result v1
 
-    .line 2177
+    .line 2193
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->stacked:Z
 
     if-eqz v2, :cond_40
@@ -302,6 +302,6 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$ControlPair;->setMeasuredDimension(II)V
 
-    .line 2178
+    .line 2194
     return-void
 .end method

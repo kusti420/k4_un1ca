@@ -198,6 +198,7 @@ public class DownloadService extends Service {
         try {
             transfer.check();
             wl.acquire(6 * 60 * 60 * 1000L);
+            catchUp(this);
             Ota.Meta m = Ota.fetch(this, transfer);
             transfer.check();
             // Check every fresh response, including retries and framework redelivery,
@@ -519,6 +520,11 @@ public class DownloadService extends Service {
                 + alert(c, "ota_result_still", Ota.currentVersion());
         String why = Ota.prefs(c).getString("result_why", null);
         return why == null ? text : text + "\n" + alert(c, why);
+    }
+
+    /** The boot cleanup, if BOOT_COMPLETED has not run it in this boot. Not on the main thread. */
+    static void catchUp(Context c) {
+        if (Ota.cleanupMissed(c)) announce(c);
     }
 
     /** One notification for the result Ota.cleanup has just recorded. The screens keep showing a failure. */

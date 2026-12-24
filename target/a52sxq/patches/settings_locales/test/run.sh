@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -B test/summary_fit.py
+python3 -B test/pin_name.py
 resource=system/priv-app/SecSettings/SecSettings.apk/res
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT

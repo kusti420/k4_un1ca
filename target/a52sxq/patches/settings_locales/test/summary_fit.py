@@ -15,10 +15,8 @@ import keys  # noqa: E402
 
 repo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[5]
 LIMIT = {'en': 225, 'ja': 110, 'zh': 110}
-# Too long by this count and not changed here: status banner texts of the kernel selector (KernelPreferenceController),
-# which has another owner. Whether the banner cuts them was not measured. An entry that fits again must leave the list.
-OPEN = {(lang, 'sec_ext_kernel_not_kept_summary') for lang in ('ar', 'de', 'es', 'fr', 'ja', 'ru', 'tr')} | \
-       {(lang, 'sec_ext_kernel_reverted_summary') for lang in ('de', 'es', 'fr', 'ru', 'tr')}
+# (language, key) of texts that are too long and wait for a shorter wording; one that fits again must leave the list.
+OPEN = set()
 
 texts = {('en', name): value for name, value in keys.collect(repo)[0].items()}
 for base in [keys.ME + 'res'] + [base for base, installed in keys.XML_DIRS.items() if installed]:

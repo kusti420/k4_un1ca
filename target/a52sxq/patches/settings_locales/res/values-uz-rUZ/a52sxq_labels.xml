@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Android o‘chirilgan holda faqat tugmalar bilan musiqa rejimi. O‘chiq: siz yoqmaguningizcha Abyss tizimda hech qanday iz qoldirmaydi</string>
+    <string name="sec_ext_abyss_title">Abyss boshqaruv markazi</string>
+    <string name="sec_ext_abyss_summary">Abyssga kirish, Bluetooth, internet, modullar</string>
+    <string name="k4_diagnostics_title">Kengaytirilgan diagnostika</string>
+    <string name="k4_diagnostics_summary">Qurilma hodisalarini yozib oling va diagnostika ZIP faylini ulashing</string>
+    <string name="sec_ext_aod_brightness_title">AOD yorqinligi</string>
+    <string name="settings_aod_brightness_legacy_highest">Eng yuqori (eski)</string>
+    <string name="k4_reset_title">Qaysi recovery o‘rnatilgan?</string>
+    <string name="k4_reset_unknown">Ishonchim komil emas</string>
+    <string name="k4_reset_stop">Tiklash to‘xtatildi. Recovery’ingizni tekshiring va yuqoridagi ko‘rsatmalarni o‘qing.</string>
+    <string name="k4_reset_help">Parametrlar bu telefonni faqat Samsung yoki K4 recovery bilan tiklay oladi. Ishonchingiz komil bo‘lmasa, bekor qiling. Fayllarning zaxira nusxasini telefondan tashqarida saqlang va Google hisobingiz parolini tekshiring. Ilovalar, parametrlar va ichki fayllarni butunlay o‘chirish uchun recovery’ni qo‘lda oching.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → yes deb yozing va tasdiqlang. Swipe to Factory Reset ichki fayllarni saqlab qoladi.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → yes deb yozing va tasdiqlang. OrangeFox’ga qayta ishga tushiring.</string>
+    <string name="sec_ext_hdr_brightness_title">HDR uchun ekranni yorqinlashtirish</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR video va suratlar ko‘rsatilayotganda ekran yorqinligini oshiradi. Odatdagi yorqinlikni saqlash uchun o‘chiring.</string>
+    <string name="sec_ext_adaptive_delay_title">Moslashuvchan ravonlik kechikishi</string>
+    <string name="sec_ext_adaptive_delay_summary">Oxirgi teginishdan %1$s o‘tgach 60 Hz’ga o‘tadi; xira yorug‘likda 120 Hz qoladi</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Faqat Harakat ravonligi Moslashuvchan qilinganda ishlatiladi</string>
+    <string name="sec_ext_home_depth_clock_title">Bosh ekranda chuqurlik soati</string>
+    <string name="sec_ext_home_depth_clock_summary">Galereyaning fon rasmi muharririda yaratilgan fon rasmidagi odam yoki buyum ortida katta soat. Fon rasmi ikkala ekranga qo‘yilganda ham faqat Bosh ekranda ko‘rsatiladi</string>
+    <string name="sec_ext_home_depth_clock_position_title">Soat joylashuvi</string>
+    <string name="sec_ext_home_depth_clock_color_title">Soat rangi</string>
+    <string name="sec_ext_home_depth_clock_style_title">Soat uslubi</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Fon rasmi va uslubi &gt; Galereya bo‘limida o‘zgartiring: rasmni tanlang, so‘ng Fon rasmi qilib o‘rnatish &gt; Bosh ekran</string>
+    <string name="sec_ext_zram_zstd_title">Kuchliroq RAM siqish (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Xotiraga ko‘proq ilova sig‘adi, lekin CPU ko‘proq ishlatiladi. Qayta ishga tushirilgandan keyin kuchga kiradi.</string>
+    <string name="sec_ext_pure_black_title">Sof qora tungi rejim</string>
+    <string name="sec_ext_pure_black_summary">Android’ning tungi mavzusiga amal qiladigan ilovalarda to‘q kulrang o‘rniga haqiqiy qora ishlatiladi. One UI’ning o‘z kartalari va panellari o‘zgarmaydi.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS tezkor paneli (tajriba)</string>
+    <string name="sec_ext_shoal_qs_summary">IchthysOS joylashuvidagi tezkor parametrlar. Yoqiqligida Good Lock QuickStar tugmalar to‘ri, rasmlari va One UI panel joylashuvi qo‘llanmaydi. O‘zgartirilsa, holat satri qayta ishga tushadi</string>
+    <string name="sec_ext_shoal_accent_title">Urg‘u rangi</string>
+    <string name="sec_ext_shoal_accent_summary">Faol plitkalar, nuqtalar, soat soniyalari va slayderlar IchthysOS’dagidek mavzu rangida</string>
+    <string name="sec_ext_shoal_clock_title">Yig‘ilgan bildirishnomalar panelida soat</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS soniyali soati yig‘ilgan bildirishnomalar panelida ham. Buni o‘zgartirsangiz, holat satri qayta ishga tushadi</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Plitkalar tebranishi</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Plitka yoqilganda yoki o‘chirilganda va uzoq bosilganda tebranish</string>
+    <string name="sec_ext_shoal_slider_title">Yorqinlik slayderi</string>
+    <string name="sec_ext_shoal_slider_summary">Tezkor panelda yorqinlik slayderini ko‘rsatish</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Yorqinlik slayderi plitkalar ostida</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Yorqinlik slayderini plitkalar ostiga qo‘yish</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Yorqinlik slayderi tebranishi</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Yorqinlik slayderini surganda tebranish</string>
+    <string name="sec_ext_shoal_auto_pills_title">Avtomatik yorqinlik tugmalari</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Slayder yonida eng past va avtomatik yorqinlik tugmalarini ko‘rsatish</string>
+    <string name="sec_ext_shoal_floor_title">Eng past avtomatik yorqinlik</string>
+    <string name="sec_ext_shoal_floor_summary">Avtomatik yorqinlik slayderda belgilangan eng past darajadan hech qachon pasaymaydi</string>
+    <string name="sec_ext_shoal_weather_title">Sarlavhada ob-havo</string>
+    <string name="sec_ext_shoal_weather_summary">One UI Weather’dan holat, harorat hamda kunning eng yuqori va eng past ko‘rsatkichi</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Media pleyer joyini saqlash</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Hech narsa ijro etilmayotganda mahkamlangan media pleyer joyini saqlash</string>
+    <string name="sec_ext_shoal_dock_custom_title">To‘rtinchi media tugmasi</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Ilovaning birinchi maxsus amalini mahkamlangan media pleyerga qo‘shadi</string>
+    <string name="sec_ext_shoal_show_edit_title">Tahrirlash tugmasi</string>
+    <string name="sec_ext_shoal_show_edit_summary">Plitka muharririni ochadigan tugmani ko‘rsatish</string>
+    <string name="sec_ext_shoal_notes_title">Qaydlar sahifasi</string>
+    <string name="sec_ext_shoal_notes_summary">Plitkalarning chap tomonida qaydlar sahifasi</string>
+    <string name="sec_ext_slim_recents_title">Slim Oxirgilar (tajriba)</string>
+    <string name="sec_ext_slim_recents_summary">Oxirgilar tugmasi One UI Oxirgilar ekrani o‘rniga IchthysOS’dagidek so‘nggi ilovalar yon panelini ochadi. Surish ishoralari baribir One UI ekranini ochadi</string>
+    <string name="sec_ext_slim_recents_main_title">Slim Oxirgilardan foydalanish</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Panel joylashuvi</string>
+    <string name="sec_ext_slim_recents_scale_title">Panel o‘lchami</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kartalardagi eskizlar</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Eng ko‘p ilovalar soni</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Karta burchagi radiusi</string>
+    <string name="sec_ext_slim_recents_animation_title">Ochilish va yopilish animatsiyasi</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Yashirilgan ilovalar</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Ikonkalar to‘plami</string>
+    <string name="sec_ext_slim_recents_membar_category">Xotira chizig‘i</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM chizig‘ini ko‘rsatish</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Panel tepasida xotira sarfi chizig‘ini ko‘rsatish</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Hammasini tozalash uchun uzoq bosing</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Tanlanganlardan tashqari barcha so‘nggi ilovalarni yopish uchun xotira chizig‘ini uzoq bosing</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM chizig‘i rangi</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM matni rangi</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Ilovalar yon paneli</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Ilovalar yon panelini ko‘rsatish</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Panel ochiqligida ekranning boshqa chetida tanlangan ilovalar ustuni. Oxirgilar yopilganda ishga tushirish uchun ilovani yonga otib yuboring</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Yon panel ilovalari</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Yon panel o‘lchami</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Ilova nomlarini yashirish</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Panel bilan birga ochish</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Yon panel fon rangi</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Yon panel matn rangi</string>
+    <string name="sec_ext_slim_recents_tips_title">Maslahatlar</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Oldingi ilova</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Oldingi ilovaga o‘tish uchun Oxirgilar tugmasini yana bosing.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Karta amallari</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Ilova ma’lumoti, ekranni bo‘lish va majburiy to‘xtatish uchun kartani bosib turing yoki tanlanganlarga qo‘shish uchun ikonkasini bosib turing.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Barcha ilovalarni yopish</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Barcha ilovalarni yopish uchun ro‘yxatni ikki barmoq bilan qising.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Ilovani qadash</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">“Ko‘proq xavfsizlik sozlamalari”da “Ilovalarning ekranga qadalishiga ruxsat” yoqilgan bo‘lsa, joriy ilova kartasidagi to‘g‘nag‘ich uni qadaydi.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI ovoz slayderi (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS’ning One UI ovoz slayderi: joriy qadamli ingichka kapsula</string>
+    <string name="keywords_sec_ext_screen_resolution">Ekran aniqlik darajasi, Aniqlik, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Ilovalar ro‘yxatida ko‘rsatish</string>
+    <string name="sec_ext_drawer_icon_summary">Ilovalar ekraniga K4_UN1CA Parametrlari ikonkasini qo‘shadi</string>
+    <string name="sec_ext_charging_in_use_title">Foydalanish paytida to‘liq tezlikda quvvatlash</string>
+    <string name="sec_ext_charging_in_use_summary">Foydalanayotganda telefon qizisa, quvvatlash sekinlatilmasin. Tezroq quvvatlaydi, lekin telefon ko‘proq qiziydi. Batareya harorati himoyasi yoqiqligicha qoladi.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Oldingi aniqlik %1$d soniyadan so‘ng tiklanadi.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Shu aniqlik saqlansinmi?</string>
+    <string name="sec_ext_screen_resolution_custom">Maxsus</string>
+    <string name="sec_ext_screen_resolution_keep">Saqlash</string>
+    <string name="sec_ext_screen_resolution_native">Asl FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Qaytarish</string>
+    <string name="sec_ext_screen_resolution_title">Ekran aniqlik darajasi</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540p’da ekran masshtabini o‘zgartirib bo‘lmaydi. Uni o‘zgartirish uchun aniqlikni HD+ yoki asl holatga o‘tkazing.</string>
+    <string name="sec_ext_category_home_clock">Bosh ekran soati</string>
+    <string name="sec_ext_category_experimental">Tajriba</string>
+    <string name="sec_ext_category_kernel">Yadro</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Batareya va xotira</string>
+    <string name="sec_ext_gpu_driver_active_title">Ishlatilayotgan GPU drayveri</string>
+    <string name="sec_ext_gpu_driver_title">GPU drayveri</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (faol)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Bu root’siz yuklash ishlab chiqaruvchi drayveridan foydalanadi. Tanlovingiz root’li yuklashlar uchun saqlangan.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s tanlandi. Ishlatish uchun qayta ishga tushiring.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Qayta ishga tushirish kerak</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s qayta ishga tushirilgandan keyin ishlatiladi. Ungacha %2$s faol qoladi.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Hozir qayta ishga tushirish</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU drayveri o‘zgarishi bekor qilindi</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon %1$s bilan yuklanishni tugatmadi, shuning uchun %2$s’ga qaytdi.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (faol, %2$s mount qilgan)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s %1$s drayverini mount qiladi, shuning uchun bu yerda nima tanlansa ham o‘sha ishlatiladi. Boshqa drayver uchun %2$s’da %3$s modulini o‘chirib qo‘yib, qayta ishga tushiring.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">root menejeringiz</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (/vendor’da)</string>
+    <string name="sec_ext_gpu_driver_label_module">%1$s moduli drayveri</string>
+    <string name="sec_ext_gpu_driver_label_added">Qo‘shilgan drayver</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (qo‘shilgan: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (%2$s moduli)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU drayveri mavjud emas</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s yo‘q yoki shikastlangan, shuning uchun %2$s ishlatiladi.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU drayveri o‘rnatilmadi</string>
+    <string name="sec_ext_gpu_driver_add_title">Drayver qo‘shish…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Zip fayldan Adreno drayverini o‘rnating (drayver moduli yoki faqat kutubxonalar)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Drayver tekshirilmoqda…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s qo‘shildi</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">GPU drayveri sifatida ishlatilsinmi? Keyingi qayta ishga tushirishda o‘rnatiladi. Telefon u bilan yuklanishni tugatmasa, undan keyingi qayta ishga tushirish %1$s’ga qaytaradi.</string>
+    <string name="sec_ext_gpu_driver_add_use">Ishlatish</string>
+    <string name="sec_ext_gpu_driver_add_later">Keyinroq</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Drayver qo‘shilmadi</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Bu faylda Adreno drayveri yo‘q (libGLESv2_adreno.so yo‘q).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Bu drayverda faqat 32 bitli kutubxonalar bor (lib/). Telefonga 64 bitlilari kerak (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Drayver to‘liq emas. Yetishmaydi: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s 64 bitli ARM kutubxonasi emas.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Bu fayl Adreno drayver kutubxonasi emas: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s faylida Adreno versiyasi yo‘q (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Drayver juda katta (%1$s MB dan ko‘p).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Bu zip fayl emas.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s allaqachon ro‘yxatda.</string>
+    <string name="sec_ext_gpu_driver_err_space">Bo‘sh joy yetarli emas.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Faylni o‘qib yoki nusxalab bo‘lmadi.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Drayverni olib tashlash…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Drayverni olib tashlash</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s %2$s’ning %3$s modulidan keladi. Olib tashlash uchun %2$s’da shu modulni o‘chiring yoki faolsizlantiring va qayta ishga tushiring. Buning o‘rniga ro‘yxatdan yashirilsinmi?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s %3$s modulidan %2$s tomonidan mount qilingan va bu yerda nima tanlansa ham ishlatilmoqda. Olib tashlash uchun %2$s’da shu modulni o‘chiring yoki faolsizlantiring va qayta ishga tushiring.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Yashirish</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s o‘chirilsinmi? Uning fayllari keyingi qayta ishga tushirishda o‘chiriladi.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s o‘chirilsinmi?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">O‘chirish</string>
+    <string name="sec_ext_gpu_driver_cancel">Bekor qilish</string>
+    <string name="sec_ext_kbhealth_title">Keybox holati</string>
+    <string name="sec_ext_kbhealth_checking">Tekshirilmoqda…</string>
+    <string name="sec_ext_kbhealth_valid">%1$s gacha amal qiladi</string>
+    <string name="sec_ext_kbhealth_unchecked">Muddati %1$s da tugaydi. Bekor qilinganini tekshirib bo‘lmadi (oflayn?)</string>
+    <string name="sec_ext_kbhealth_expired">Muddati %1$s da tugagan</string>
+    <string name="sec_ext_kbhealth_revoked">BEKOR QILINGAN (kalit oshkor bo‘lgan)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">BEKOR QILINGAN (dastur nuqsoni)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google BEKOR QILGAN</string>
+    <string name="sec_ext_kbhealth_suspended">Google to‘xtatib qo‘ygan</string>
+    <string name="sec_ext_kbhealth_software">Dasturiy keybox: qurilma yaxlitligi tekshiruvidan o‘ta olmaydi</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox topildi, lekin uni o‘qib bo‘lmaydi</string>
+    <string name="sec_ext_kbhealth_none">Keybox topilmadi</string>
+    <string name="sec_ext_kbhealth_none_rom">Keybox moduli topilmadi. Yuqoridagi ROM keybox’i ishlatilmoqda.</string>
+    <string name="sec_ext_kbhealth_unavailable">Holat mavjud emas. Qayta tekshirish uchun bosing.</string>
+    <string name="sec_ext_kbhealth_source">Manba: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Diqqat</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store keybox modulingizning maqsadlar ro‘yxatida yo‘q</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Ikkita Play Integrity qatlami faol: Play Integrity Fix tugmachasini yoki PIF modulini o‘chiring</string>
+    <string name="sec_ext_kbhealth_pif_double">Ikkita Play Integrity qatlami faol: shu tugmachani yoki PIF modulini o‘chiring</string>
+    <string name="sec_ext_kbhealth_pif_locked">O‘chiq: Play Integrity bilan %1$s moduli shug‘ullanadi</string>
+    <string name="sec_ext_play_profile_title">Play qurilma profilini yangilash</string>
+    <string name="sec_ext_play_profile_summary">Bu qurilmani qayta ro‘yxatdan o‘tkazishi uchun Play Store ma’lumotlarini tozalash</string>
+    <string name="sec_ext_play_profile_dialog_title">Play qurilma profili yangilansinmi?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play Store ma’lumotlari (parametrlar, qidiruv tarixi) tozalanadi. Ilovalaringiz va Google hisobingiz qoladi. So‘ng telefonni qayta ishga tushirib, Play Store’ni oching.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Tozalash</string>
+    <string name="sec_ext_play_profile_dialog_negative">Bekor qilish</string>
+    <string name="sec_ext_play_profile_done">Play Store ma’lumotlari tozalandi. Qayta ishga tushiring, so‘ng Play Store’ni oching.</string>
+    <string name="sec_ext_play_profile_failed">Play Store ma’lumotlarini tozalab bo‘lmadi</string>
+    <string name="sec_ext_kernel_active_title">Ishlatilayotgan yadro</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Ichki yadro emas\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ichki bo‘lmagan yadro</string>
+    <string name="sec_ext_kernel_title">Yadroni o‘zgartirish…</string>
+    <string name="sec_ext_kernel_summary">Ichki: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Yadro</string>
+    <string name="sec_ext_kernel_list_running">%1$s - ishlayapti</string>
+    <string name="sec_ext_kernel_switch_title">%1$s’ga o‘tilsinmi?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s qayta o‘rnatilsinmi?</string>
+    <string name="sec_ext_kernel_msg_experimental">Tajriba yadrosi: telefon yoqilmasligi yoki ba’zi funksiyalar ishlamasligi mumkin.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, shu ROM bilan yig‘ilgan eski yadro. Root kiritilgan (SUSFS root yashirishli ReSukiSU). Ba’zi yangi Google Play tizim yangilanishlari u bilan ishlamaydi.</string>
+    <string name="sec_ext_kernel_notes_6_12">Modul sifatida root’li (ReSukiSU) Linux 6.12, SUSFS root yashirishsiz. Ba’zi telefonlarda tasodifiy qayta yonishlar xabar qilingan; tuzatish hali tasdiqlanmagan.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, shu ROM standart o‘rnatadigan yadro. Root (ReSukiSU) va SUSFS root yashirish ichida. Ba’zi telefonlarda tasodifiy qayta yonishlar; tuzatish tasdiqlanmagan.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon TWRP’ga qayta ishga tushadi, yadroni o‘rnatadi va o‘zi qayta ishga tushadi (taxminan bir daqiqa). Bu vaqtda unga tegmang.</string>
+    <string name="sec_ext_kernel_msg_default">Bu shu ROM yig‘masining yadrosini (boot, vendor_boot va dtbo) ROM o‘rnatgandek aynan qayta yozadi.</string>
+    <string name="sec_ext_kernel_msg_rollback">Telefon yoqilmasa: TWRP’ni oching (o‘chiring, so‘ng USB kabel ulangan holda Ovozni oshirish + Quvvat tugmalarini bosib turing), Install’ni bosib, %1$s faylini flash qiling. Boshqa yadro tanlangan ekan, u o‘sha yerda qoladi.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM yangilanishi %2$s’ni saqlaydi: yangi yig‘mani, so‘ng uning ichidagi %2$s paketini o‘rnatadi. Bu amalga oshmasa, telefon %1$s bilan yonadi va bu sahifa buni bildiradi.</string>
+    <string name="sec_ext_kernel_install">Qayta ishga tushirib o‘rnatish</string>
+    <string name="sec_ext_kernel_cancel">Bekor qilish</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Yadro tayyorlanmoqda…</string>
+    <string name="sec_ext_kernel_err_title">Yadro o‘zgartirilmadi</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s’ning ichki paketi shikastlangan (nazorat yig‘indisi mos emas). Hech narsa o‘zgartirilmadi.</string>
+    <string name="sec_ext_kernel_err_space">Yadro paketlari uchun bo‘sh joy yetarli emas. Hech narsa o‘zgartirilmadi.</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s’da bo‘sh joy yetarli emas (%2$d MB bo‘sh, %3$d MB kerak). Hech narsa o‘zgartirilmadi.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefoningizda ekran bloki bor: recovery yadroni o‘rnatishdan oldin PIN-kod, chizma yoki parol so‘rashi mumkin. Davom etish uchun uni o‘sha yerda kiriting.</string>
+    <string name="sec_ext_kernel_err_io">O‘rnatish fayllarini tayyorlab bo‘lmadi. Hech narsa o‘zgartirilmadi.</string>
+    <string name="sec_ext_kernel_err_queued">Boshqa recovery vazifasi allaqachon kutmoqda. U bajarilishi uchun recovery’ga qayta ishga tushiring, so‘ng yana urinib ko‘ring. Uni siz boshlamagan bo‘lsangiz, avval ma’lumotlarning zaxira nusxasini oling, chunki u ularni o‘chirib yuborishi mumkin.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon TWRP’ga qayta ishga tusha olmadi. Hech narsa o‘zgartirilmadi.</string>
+    <string name="sec_ext_kernel_warn_tethering">Bu ROM %1$s Tethering %2$s versiyasini ishlata olishini tekshira olmadi. Ishlata olmasa, telefon %1$s bilan yoqilmasligi mumkin. Unda TWRP’ga kirib, shu ROM’ni qayta flash qiling va joriy yadroni qoldiring.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s Google Play tizim yangilanishi o‘rnatgan Tethering %2$s versiyasini ishlata olmaydi: telefon yoqilmagan bo‘lardi. Joriy yadroyingiz (%3$s) saqlab qolindi.</string>
+    <string name="sec_ext_kernel_switch_anyway">Baribir o‘tish</string>
+    <string name="sec_ext_kernel_err_tethering">Bu ROM %1$s Tethering %2$s versiyasini qo‘llashini tasdiqlay olmaydi. Joriy yadroni (%3$s) qoldiring. TWRP’da %1$s’ni qo‘lda flash qilish tekshiruvni chetlab o‘tadi va yuklanish halqasiga olib kelishi mumkin. Mos ROM yig‘masini kuting.</string>
+    <string name="sec_ext_kernel_done_title">Yadro o‘rnatildi</string>
+    <string name="sec_ext_kernel_done_summary">%1$s ishlayapti (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Yadroni almashtirish tugallanmadi</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s o‘rnatilmadi yoki yonmadi. Ishlayotgani: %2$s (Linux %3$s). TWRP jurnali: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Yana %1$s’da</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s shu yig‘ma yadrosi %1$s bilan almashtirilgan: buni TWRP’da flash qilish qiladi (ROM yangilanishi tanlovni saqlaydi). Qayta o‘rnatish: Yadroni o‘zgartirish… (%2$s).</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s yangilanishi %2$s’ni qayta o‘rnatmadi (sabab: %4$s), %1$s ishlayapti, shu yig‘ma yadrosi. %2$s uchun: Yadroni o‘zgartirish…. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s K4_UN1CA %3$s ichida yo‘q, shuning uchun yangilanish shu ROM yig‘masining yadrosi %1$s’ni qoldirdi.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Avtomatik</item>
+        <item>Avtomatik, yorqinroq</item>
+        <item>Eng past</item>
+        <item>Past</item>
+        <item>O‘rtacha</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 soniya</item>
+        <item>1,5 soniya</item>
+        <item>2 soniya</item>
+        <item>2,5 soniya</item>
+        <item>3 soniya</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Avtomatik (obyekt ortida)</item>
+        <item>Tepada</item>
+        <item>O‘rtada</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Avtomatik</item>
+        <item>Oq</item>
+        <item>Mavzu rangi</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (zavod, 2021)</item>
+        <item>V@0530.55.1 (zavod, 2025)</item>
+        <item>V@0849.0 (sen 2025, standart)</item>
+        <item>V@0863.1 (dek 2025)</item>
+    </string-array>
+</resources>

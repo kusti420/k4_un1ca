@@ -1,0 +1,22 @@
+# constructed: entry 20 (4260 s) against a boot that lasted 12332 s
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=19
+rwc_now=20
+rr=2
+prev_boot_t=1700000000
+boot_t=1700012332
+android_shutdown_t=missing
+console_end=missing
+
+[entry]
+@ Ramdump Auto Summary
+@ General Info (RWC=20)
+@ Upload Cause =  Watchdog Reset (AOP ARC TIMEOUT)
+ Warm Reset Reason : PS_HOLD
+ GCC_RESET_STATUS [2nd pass(XBL:0x146aa028)] ::0x00000003 = SECURE_WATCHDOG | PMIC_RESIN |
+@ AOP error logs:
+4260.138026: ARC_STATUS_AT_TIMEOUT 0x1112114e 0x221201b8 0x6606003e 0x1113104e
+4260.138080: DDRAUX_SEQUENCER_STATUS 0x27a 0x2e2 0x78127811 0x17800
+4260.163146: RAMDUMP_FATAL_ERROR 0x0 0x0 0x0 0x0

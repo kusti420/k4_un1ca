@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Android बंद करके केवल कुंजियों वाला संगीत मोड। बंद होने पर, आपके चालू करने तक Abyss सिस्टम पर कोई निशान नहीं छोड़ता</string>
+    <string name="sec_ext_abyss_title">Abyss कंट्रोल सेंटर</string>
+    <string name="sec_ext_abyss_summary">Abyss में जाएँ, Bluetooth, इंटरनेट, मॉड्यूल</string>
+    <string name="k4_diagnostics_title">उन्नत डायग्नोस्टिक्स</string>
+    <string name="k4_diagnostics_summary">डिवाइस इवेंट रिकॉर्ड करें और डायग्नोस्टिक ZIP साझा करें</string>
+    <string name="sec_ext_aod_brightness_title">AOD की चमक</string>
+    <string name="settings_aod_brightness_legacy_highest">सबसे अधिक (पुराना)</string>
+    <string name="k4_reset_title">कौन सी रिकवरी इंस्टॉल है?</string>
+    <string name="k4_reset_unknown">मुझे पक्का पता नहीं</string>
+    <string name="k4_reset_stop">रीसेट रोका गया। अपनी रिकवरी जाँचें और ऊपर दिए निर्देश पढ़ें।</string>
+    <string name="k4_reset_help">सेटिंग्स इस फोन को केवल Samsung या K4 रिकवरी के साथ रीसेट कर सकती है। पक्का न हो तो रद्द करें। फाइलों का फोन के बाहर बैकअप लें और अपना Google खाता पासवर्ड जाँचें। एप्स, सेटिंग्स और आंतरिक फाइलें स्थायी रूप से मिटाने के लिए अपनी रिकवरी खुद खोलें।</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → yes टाइप करें और पुष्टि करें। Swipe to Factory Reset आंतरिक फाइलें रखता है।</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → yes टाइप करें और पुष्टि करें। OrangeFox में रीस्टार्ट करें।</string>
+    <string name="sec_ext_hdr_brightness_title">HDR के लिए स्क्रीन की चमक बढ़ाएँ</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR वीडियो और फोटो दिखाते समय स्क्रीन की चमक बढ़ाएँ। सामान्य चमक रखने के लिए बंद करें।</string>
+    <string name="sec_ext_adaptive_delay_title">अनुकूलनीय सहजता में देरी</string>
+    <string name="sec_ext_adaptive_delay_summary">आखिरी टच के %1$s बाद 60 Hz पर जाएँ; धीमी रोशनी में 120 Hz रहता है</string>
+    <string name="sec_ext_adaptive_delay_summary_off">केवल तब, जब गति सहजता अनुकूलनीय पर सेट हो</string>
+    <string name="sec_ext_home_depth_clock_title">होम स्क्रीन पर डेप्थ इफेक्ट वाली घड़ी</string>
+    <string name="sec_ext_home_depth_clock_summary">गैलरी के वॉलपेपर एडिटर से बने वॉलपेपर में व्यक्ति या वस्तु के पीछे बड़ी घड़ी। केवल होम स्क्रीन पर दिखती है, चाहे वॉलपेपर दोनों स्क्रीन पर लगा हो</string>
+    <string name="sec_ext_home_depth_clock_position_title">घड़ी की स्थिति</string>
+    <string name="sec_ext_home_depth_clock_color_title">घड़ी का रंग</string>
+    <string name="sec_ext_home_depth_clock_style_title">घड़ी की शैली</string>
+    <string name="sec_ext_home_depth_clock_style_summary">वॉलपेपर और स्टाइल &gt; गैलरी में बदलें: तस्वीर चुनें, फिर वॉलपेपर के रूप में सेट करें &gt; होम स्क्रीन</string>
+    <string name="sec_ext_zram_zstd_title">ज्यादा RAM कंप्रेशन (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">मेमोरी में ज्यादा एप्स समाते हैं पर CPU ज्यादा लगता है। रीस्टार्ट के बाद लागू होता है।</string>
+    <string name="sec_ext_pure_black_title">पूरा काला डार्क मोड</string>
+    <string name="sec_ext_pure_black_summary">Android की डार्क थीम वाले एप्स में गहरे स्लेटी की जगह असली काला रंग। One UI के अपने कार्ड और पैनल नहीं बदलते।</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS क्विक पैनल (प्रायोगिक)</string>
+    <string name="sec_ext_shoal_qs_summary">IchthysOS लेआउट में शीघ्र सेटिंग टाइलें। चालू रहने पर Good Lock QuickStar के बटन ग्रिड व चित्र और One UI क्विक पैनल लेआउट लागू नहीं होते। इसे बदलने पर स्टेटस बार रीस्टार्ट होता है</string>
+    <string name="sec_ext_shoal_accent_title">एक्सेंट रंग</string>
+    <string name="sec_ext_shoal_accent_summary">IchthysOS की तरह चालू टाइलें, डॉट, घड़ी के सेकंड और स्लाइडर थीम रंग में</string>
+    <string name="sec_ext_shoal_clock_title">सिमटे हुए अधिसूचना पैनल में घड़ी</string>
+    <string name="sec_ext_shoal_clock_summary">सेकंड वाली IchthysOS घड़ी सिमटे हुए अधिसूचना पैनल में भी। इसे बदलने पर स्टेटस बार रीस्टार्ट होता है</string>
+    <string name="sec_ext_shoal_tile_haptic_title">टाइल कंपन</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">टाइल के चालू या बंद होने और लंबा दबाने पर कंपन करें</string>
+    <string name="sec_ext_shoal_slider_title">चमक स्लाइडर</string>
+    <string name="sec_ext_shoal_slider_summary">क्विक पैनल में चमक स्लाइडर दिखाएँ</string>
+    <string name="sec_ext_shoal_slider_bottom_title">टाइलों के नीचे चमक स्लाइडर</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">चमक स्लाइडर को टाइलों के नीचे रखें</string>
+    <string name="sec_ext_shoal_slider_haptic_title">चमक स्लाइडर कंपन</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">चमक स्लाइडर खींचते समय कंपन करें</string>
+    <string name="sec_ext_shoal_auto_pills_title">ऑटो चमक बटन</string>
+    <string name="sec_ext_shoal_auto_pills_summary">स्लाइडर के पास न्यूनतम चमक और ऑटो चमक के बटन दिखाएँ</string>
+    <string name="sec_ext_shoal_floor_title">न्यूनतम ऑटो चमक</string>
+    <string name="sec_ext_shoal_floor_summary">ऑटो चमक स्लाइडर पर तय न्यूनतम से नीचे नहीं जाती</string>
+    <string name="sec_ext_shoal_weather_title">हेडर में मौसम</string>
+    <string name="sec_ext_shoal_weather_summary">One UI मौसम से स्थिति, तापमान और दिन का अधिकतम व न्यूनतम</string>
+    <string name="sec_ext_shoal_dock_reserve_title">मीडिया प्लेयर की जगह रखें</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">कुछ न चलने पर भी डॉक किए गए मीडिया प्लेयर की जगह रखें</string>
+    <string name="sec_ext_shoal_dock_custom_title">चौथा मीडिया बटन</string>
+    <string name="sec_ext_shoal_dock_custom_summary">डॉक किए गए मीडिया प्लेयर में एप की पहली कस्टम कार्रवाई जोड़ें</string>
+    <string name="sec_ext_shoal_show_edit_title">एडिट बटन</string>
+    <string name="sec_ext_shoal_show_edit_summary">टाइल एडिटर खोलने वाला बटन दिखाएँ</string>
+    <string name="sec_ext_shoal_notes_title">नोट्स पेज</string>
+    <string name="sec_ext_shoal_notes_summary">टाइलों के बाईं ओर नोट्स पेज</string>
+    <string name="sec_ext_slim_recents_title">Slim हाल ही के एप्स (प्रायोगिक)</string>
+    <string name="sec_ext_slim_recents_summary">‘हाल ही के’ बटन से, IchthysOS की तरह, One UI की हाल ही के एप्स वाली स्क्रीन के बदले हाल ही के एप्स का साइड पैनल खुलता है। स्वाइप जेस्चर्स से One UI की स्क्रीन ही खुलती है</string>
+    <string name="sec_ext_slim_recents_main_title">Slim हाल ही के एप्स का उपयोग करें</string>
+    <string name="sec_ext_slim_recents_panel_category">पैनल</string>
+    <string name="sec_ext_slim_recents_gravity_title">पैनल की स्थिति</string>
+    <string name="sec_ext_slim_recents_scale_title">पैनल का आकार</string>
+    <string name="sec_ext_slim_recents_expanded_title">कार्ड थंबनेल</string>
+    <string name="sec_ext_slim_recents_max_apps_title">अधिकतम एप्स</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">कार्ड के कोनों की त्रिज्या</string>
+    <string name="sec_ext_slim_recents_animation_title">खुलने और बंद होने का एनीमेशन</string>
+    <string name="sec_ext_slim_recents_blacklist_title">छिपे हुए एप्स</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">आइकन पैक</string>
+    <string name="sec_ext_slim_recents_membar_category">मेमोरी बार</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM बार दिखाएँ</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">पैनल के ऊपर मेमोरी उपयोग बार दिखाएँ</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">सब हटाने के लिए देर तक दबाएँ</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">पसंदीदा को छोड़ सभी हाल ही के एप्स बंद करने के लिए मेमोरी बार को देर तक दबाएँ</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM बार का रंग</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM टेक्स्ट का रंग</string>
+    <string name="sec_ext_slim_recents_sidebar_category">एप साइडबार</string>
+    <string name="sec_ext_slim_recents_sidebar_title">एप साइडबार दिखाएँ</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">पैनल खुला रहने पर स्क्रीन के दूसरे किनारे चुने हुए एप्स का कॉलम। हाल ही के एप्स वाली स्क्रीन बंद होने पर एप शुरू करने के लिए उसे बगल में फ्लिंग करें</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">साइडबार के एप्स</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">साइडबार का आकार</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">एप के नाम छिपाएं</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">पैनल के साथ खोलें</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">साइडबार की पृष्ठभूमि का रंग</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">साइडबार टेक्स्ट का रंग</string>
+    <string name="sec_ext_slim_recents_tips_title">टिप्स</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">पिछला एप</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">पिछले एप पर जाने के लिए ‘हाल ही के’ बटन को फिर से दबाएँ।</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">कार्ड विकल्प</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">एप जानकारी, स्प्लिट स्क्रीन और फोर्स स्टॉप के लिए कार्ड को टच और होल्ड करें, या पसंदीदा बनाने के लिए उसके आइकन को।</string>
+    <string name="sec_ext_slim_recents_tips_close_title">सभी एप्स बंद करें</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">सभी एप्स बंद करने के लिए सूची को पिंच करके समेटें।</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">एप पिन करें</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">‘सुरक्षा संबंधी और सेटिंग्स’ में ‘एप्स को स्क्रीन पर पिन करने की अनुमति दें’ चालू होने पर, मौजूदा एप के कार्ड का पिन उसे पिन करता है।</string>
+    <string name="sec_ext_oneui6_volume_title">One UI वॉल्यूम स्लाइडर (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS का One UI वॉल्यूम स्लाइडर: मौजूदा स्तर दिखाता पतला कैप्सूल</string>
+    <string name="keywords_sec_ext_screen_resolution">स्क्रीन रिजॉल्यूशन, रिजॉल्यूशन, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">एप्स स्क्रीन में दिखाएँ</string>
+    <string name="sec_ext_drawer_icon_summary">एप्स स्क्रीन में K4_UN1CA सेटिंग्स का आइकन जोड़ें</string>
+    <string name="sec_ext_charging_in_use_title">उपयोग के दौरान पूरी गति से चार्जिंग</string>
+    <string name="sec_ext_charging_in_use_summary">उपयोग करते समय फोन गर्म होने पर चार्जिंग धीमी न करें। चार्जिंग तेज होती है पर फोन ज्यादा गर्म होता है। बैटरी तापमान सुरक्षा चालू रहती है।</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">पिछला रिजॉल्यूशन %1$d सेकंड में वापस आ जाएगा।</string>
+    <string name="sec_ext_screen_resolution_confirm_title">यह रिजॉल्यूशन रखें?</string>
+    <string name="sec_ext_screen_resolution_custom">कस्टम</string>
+    <string name="sec_ext_screen_resolution_keep">रखें</string>
+    <string name="sec_ext_screen_resolution_native">नेटिव FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">वापस लौटाएँ</string>
+    <string name="sec_ext_screen_resolution_title">स्क्रीन रिजॉल्यूशन</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540p पर स्क्रीन जूम उपलब्ध नहीं है। इसे बदलने के लिए रिजॉल्यूशन HD+ या नेटिव करें।</string>
+    <string name="sec_ext_category_home_clock">होम स्क्रीन घड़ी</string>
+    <string name="sec_ext_category_experimental">प्रायोगिक</string>
+    <string name="sec_ext_category_kernel">कर्नेल</string>
+    <string name="sec_ext_category_graphics">ग्राफिक्स</string>
+    <string name="sec_ext_category_performance">बैटरी और मेमोरी</string>
+    <string name="sec_ext_gpu_driver_active_title">उपयोग में GPU ड्राइवर</string>
+    <string name="sec_ext_gpu_driver_title">GPU ड्राइवर</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (सक्रिय)</string>
+    <string name="sec_ext_gpu_driver_rootfree">यह बिना रूट वाला बूट निर्माता का ड्राइवर उपयोग करता है। आपका चयन रूट वाले बूट के लिए सहेजा गया है।</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s चुना गया। उपयोग के लिए रीस्टार्ट करें।</string>
+    <string name="sec_ext_gpu_driver_restart_title">रीस्टार्ट जरूरी है</string>
+    <string name="sec_ext_gpu_driver_restart_summary">रीस्टार्ट के बाद %1$s का उपयोग होगा। तब तक %2$s सक्रिय रहेगा।</string>
+    <string name="sec_ext_gpu_driver_restart_button">अभी रीस्टार्ट करें</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU ड्राइवर का बदलाव वापस लिया गया</string>
+    <string name="sec_ext_gpu_driver_failed_summary">फोन %1$s के साथ चालू नहीं हो पाया, इसलिए वह %2$s पर लौट आया।</string>
+    <string name="sec_ext_gpu_driver_failed_button">ओके</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (सक्रिय, %2$s ने माउंट किया)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s %1$s को माउंट करता है, इसलिए यहाँ कुछ भी चुनें, वही उपयोग होता है। दूसरा ड्राइवर उपयोग करने के लिए %2$s में मॉड्यूल %3$s बंद करें और रीस्टार्ट करें।</string>
+    <string name="sec_ext_gpu_driver_root_unknown">रूट मैनेजर</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (/vendor में)</string>
+    <string name="sec_ext_gpu_driver_label_module">मॉड्यूल %1$s का ड्राइवर</string>
+    <string name="sec_ext_gpu_driver_label_added">जोड़ा गया ड्राइवर</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (जोड़ा गया: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (मॉड्यूल %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU ड्राइवर उपलब्ध नहीं</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s मौजूद नहीं है या खराब है, इसलिए %2$s उपयोग हो रहा है।</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU ड्राइवर इंस्टॉल नहीं हुआ</string>
+    <string name="sec_ext_gpu_driver_add_title">ड्राइवर जोड़ें…</string>
+    <string name="sec_ext_gpu_driver_add_summary">zip फाइल से Adreno ड्राइवर इंस्टॉल करें (ड्राइवर मॉड्यूल या केवल लाइब्रेरी)</string>
+    <string name="sec_ext_gpu_driver_add_checking">ड्राइवर जाँचा जा रहा है…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s जोड़ा गया</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">क्या इसे GPU ड्राइवर के रूप में उपयोग करें? यह अगले रीस्टार्ट पर इंस्टॉल होगा। अगर फोन इसके साथ चालू नहीं हो पाता, तो उसके बाद का रीस्टार्ट %1$s पर लौटेगा।</string>
+    <string name="sec_ext_gpu_driver_add_use">उपयोग करें</string>
+    <string name="sec_ext_gpu_driver_add_later">बाद में</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">ड्राइवर नहीं जोड़ा गया</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">इस फाइल में कोई Adreno ड्राइवर नहीं है (libGLESv2_adreno.so नहीं है)।%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">इस ड्राइवर में केवल 32-बिट लाइब्रेरी (lib/) हैं। फोन को 64-बिट (lib64/) चाहिए।%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">ड्राइवर अधूरा है। ये नहीं हैं: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s 64-बिट ARM लाइब्रेरी नहीं है।</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">यह फाइल Adreno ड्राइवर लाइब्रेरी नहीं है: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s में Adreno वर्शन (V@…) नहीं है।</string>
+    <string name="sec_ext_gpu_driver_err_too_large">ड्राइवर बहुत बड़ा है (%1$s MB से अधिक)।</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">यह zip फाइल नहीं है।%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s पहले से सूची में है।</string>
+    <string name="sec_ext_gpu_driver_err_space">पर्याप्त खाली स्टोरेज नहीं है।%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">फाइल पढ़ी या कॉपी नहीं की जा सकी।%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">ड्राइवर हटाएँ…</string>
+    <string name="sec_ext_gpu_driver_remove_title">ड्राइवर हटाएँ</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s, %2$s के मॉड्यूल %3$s से आता है। हटाने के लिए %2$s में उस मॉड्यूल को अनइंस्टॉल या बंद करें और रीस्टार्ट करें। इसके बजाय इसे सूची से छिपाएं?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s को %2$s ने मॉड्यूल %3$s से माउंट किया है और यहाँ कुछ भी चुनें, वही उपयोग में है। हटाने के लिए %2$s में उस मॉड्यूल को अनइंस्टॉल या बंद करें और रीस्टार्ट करें।</string>
+    <string name="sec_ext_gpu_driver_remove_hide">छिपाएं</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s को हटाएँ? इसकी फाइलें अगले रीस्टार्ट पर हट जाएँगी।</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s को हटाएँ?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">हटाएँ</string>
+    <string name="sec_ext_gpu_driver_cancel">रद्द करें</string>
+    <string name="sec_ext_kbhealth_title">Keybox की स्थिति</string>
+    <string name="sec_ext_kbhealth_checking">जाँच हो रही है…</string>
+    <string name="sec_ext_kbhealth_valid">%1$s तक मान्य</string>
+    <string name="sec_ext_kbhealth_unchecked">समाप्ति %1$s। रद्द होने की जाँच नहीं हो सकी (ऑफलाइन?)</string>
+    <string name="sec_ext_kbhealth_expired">%1$s को समाप्त हो गया</string>
+    <string name="sec_ext_kbhealth_revoked">रद्द किया गया (कुंजी लीक हुई)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">रद्द किया गया (सॉफ्टवेयर खामी)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google ने रद्द किया</string>
+    <string name="sec_ext_kbhealth_suspended">Google ने निलंबित किया</string>
+    <string name="sec_ext_kbhealth_software">सॉफ्टवेयर keybox: डिवाइस इंटीग्रिटी पास नहीं हो सकती</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox मिला, पर पढ़ा नहीं जा सकता</string>
+    <string name="sec_ext_kbhealth_none">कोई keybox नहीं मिला</string>
+    <string name="sec_ext_kbhealth_none_rom">कोई keybox मॉड्यूल नहीं मिला। ऊपर वाला ROM keybox उपयोग में है।</string>
+    <string name="sec_ext_kbhealth_unavailable">स्थिति उपलब्ध नहीं। फिर जाँचने के लिए टैप करें।</string>
+    <string name="sec_ext_kbhealth_source">%1$s से</string>
+    <string name="sec_ext_kbhealth_warning_title">ध्यान दें</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play स्टोर आपके keybox मॉड्यूल की टारगेट सूची में नहीं है</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">दो Play Integrity परतें सक्रिय हैं: Play Integrity Fix स्विच या PIF मॉड्यूल बंद करें</string>
+    <string name="sec_ext_kbhealth_pif_double">दो Play Integrity परतें सक्रिय हैं: यह स्विच या PIF मॉड्यूल बंद करें</string>
+    <string name="sec_ext_kbhealth_pif_locked">बंद: %1$s मॉड्यूल Play Integrity संभालता है</string>
+    <string name="sec_ext_play_profile_title">Play डिवाइस प्रोफाइल रीफ्रेश करें</string>
+    <string name="sec_ext_play_profile_summary">Play स्टोर डाटा मिटाएँ ताकि वह इस डिवाइस को फिर से पंजीकृत करे</string>
+    <string name="sec_ext_play_profile_dialog_title">Play डिवाइस प्रोफाइल रीफ्रेश करें?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play स्टोर डाटा (सेटिंग्स, खोज इतिहास) मिट जाएगा। आपके एप्स और Google खाता बने रहेंगे। बाद में फोन रीस्टार्ट करें, फिर Play स्टोर खोलें।</string>
+    <string name="sec_ext_play_profile_dialog_positive">मिटाएँ</string>
+    <string name="sec_ext_play_profile_dialog_negative">रद्द करें</string>
+    <string name="sec_ext_play_profile_done">Play स्टोर डाटा मिट गया। रीस्टार्ट करें, फिर Play स्टोर खोलें।</string>
+    <string name="sec_ext_play_profile_failed">Play स्टोर डाटा नहीं मिटाया जा सका</string>
+    <string name="sec_ext_kernel_active_title">उपयोग में कर्नेल</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">बिल्ट-इन कर्नेल नहीं\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">एक कर्नेल जो बिल्ट-इन नहीं है</string>
+    <string name="sec_ext_kernel_title">कर्नेल बदलें…</string>
+    <string name="sec_ext_kernel_summary">बिल्ट-इन: %1$s</string>
+    <string name="sec_ext_kernel_list_title">कर्नेल</string>
+    <string name="sec_ext_kernel_list_running">%1$s - चालू</string>
+    <string name="sec_ext_kernel_switch_title">%1$s पर स्विच करें?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s फिर से इंस्टॉल करें?</string>
+    <string name="sec_ext_kernel_msg_experimental">प्रायोगिक कर्नेल: हो सकता है यह चालू न हो, या कुछ सुविधाएँ काम न करें।</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, पुराना कर्नेल, इस ROM के साथ बना। रूट शामिल (SUSFS रूट छिपाने वाला ReSukiSU)। कुछ नए Google Play सिस्टम अपडेट इसके साथ काम नहीं करते।</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12, रूट (ReSukiSU) मॉड्यूल के रूप में, SUSFS रूट छिपाना नहीं। कुछ फोन पर अचानक रीस्टार्ट की रिपोर्ट है; सुधार की पुष्टि अभी नहीं हुई।</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, यह ROM डिफॉल्ट रूप से यही कर्नेल इंस्टॉल करता है। रूट (ReSukiSU) और SUSFS रूट छिपाना बिल्ट-इन। कुछ फोन पर अचानक रीस्टार्ट की रिपोर्ट है; सुधार की पुष्टि अभी नहीं हुई।</string>
+    <string name="sec_ext_kernel_msg_how">फोन TWRP में रीस्टार्ट होता है, कर्नेल इंस्टॉल करता है और खुद रीस्टार्ट होता है (लगभग एक मिनट)। इस दौरान उसे न छुएँ।</string>
+    <string name="sec_ext_kernel_msg_default">यह इस ROM बिल्ड का कर्नेल (boot, vendor_boot और dtbo) वापस लिखता है, ठीक वैसे ही जैसे ROM उसे इंस्टॉल करता है।</string>
+    <string name="sec_ext_kernel_msg_rollback">अगर फोन चालू न हो: TWRP खोलें (पावर बंद करें, फिर USB केबल लगाकर वॉल्यूम बढ़ाएँ + पावर दबाए रखें), Install टैप करें और %1$s फ्लैश करें। कोई दूसरा कर्नेल चुना रहने तक यह वहीं रहता है।</string>
+    <string name="sec_ext_kernel_msg_ota">ROM अपडेट %2$s को बनाए रखता है: वह नया बिल्ड इंस्टॉल करता है, फिर नए बिल्ड में शामिल %2$s का पैकेज। अगर यह विफल हो, तो फोन %1$s के साथ चालू होता है और यह पेज बताता है।</string>
+    <string name="sec_ext_kernel_install">रीस्टार्ट करें और इंस्टॉल करें</string>
+    <string name="sec_ext_kernel_cancel">रद्द करें</string>
+    <string name="sec_ext_kernel_ok">ओके</string>
+    <string name="sec_ext_kernel_preparing">कर्नेल तैयार हो रहा है…</string>
+    <string name="sec_ext_kernel_err_title">कर्नेल नहीं बदला गया</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s का बिल्ट-इन पैकेज खराब है (चेकसम मेल नहीं खाता)। कुछ नहीं बदला गया।</string>
+    <string name="sec_ext_kernel_err_space">कर्नेल पैकेज के लिए पर्याप्त खाली स्टोरेज नहीं है। कुछ नहीं बदला गया।</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s में पर्याप्त खाली जगह नहीं है (%2$d MB खाली, %3$d MB चाहिए)। कुछ नहीं बदला गया।</string>
+    <string name="sec_ext_kernel_msg_lock">आपके फोन में स्क्रीन लॉक है: कर्नेल इंस्टॉल करने से पहले रिकवरी आपका PIN, पैटर्न या पासवर्ड पूछ सकती है। जारी रखने के लिए वहाँ दर्ज करें।</string>
+    <string name="sec_ext_kernel_err_io">इंस्टॉल फाइलें तैयार नहीं की जा सकीं। कुछ नहीं बदला गया।</string>
+    <string name="sec_ext_kernel_err_queued">एक और रिकवरी कार्य पहले से प्रतीक्षा में है। उसे चलने देने के लिए रिकवरी में रीस्टार्ट करें, फिर दोबारा कोशिश करें। अगर आपने उसे शुरू नहीं किया, तो पहले अपने डाटा का बैकअप लें, क्योंकि वह उसे मिटा सकता है।</string>
+    <string name="sec_ext_kernel_err_reboot">फोन TWRP में रीस्टार्ट नहीं हो सका। कुछ नहीं बदला गया।</string>
+    <string name="sec_ext_kernel_warn_tethering">यह ROM जाँच नहीं सका कि %1$s, Tethering वर्शन %2$s चला सकता है या नहीं। अगर नहीं, तो फोन %1$s पर चालू नहीं हो सकता। तब TWRP में रीस्टार्ट करें, यह ROM फिर से फ्लैश करें और मौजूदा कर्नेल रखें।</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s, Google Play सिस्टम अपडेट से इंस्टॉल हुआ Tethering वर्शन %2$s नहीं चला सकता: फोन चालू नहीं होगा। आपका मौजूदा कर्नेल (%3$s) बना रहेगा।</string>
+    <string name="sec_ext_kernel_switch_anyway">फिर भी बदलें</string>
+    <string name="sec_ext_kernel_err_tethering">यह ROM पुष्टि नहीं कर सकता कि %1$s, Tethering वर्शन %2$s को सपोर्ट करता है। मौजूदा कर्नेल (%3$s) रखें। TWRP में %1$s को खुद फ्लैश करने से यह जाँच छूट जाती है और बूट लूप हो सकता है। संगत ROM बिल्ड की प्रतीक्षा करें।</string>
+    <string name="sec_ext_kernel_done_title">कर्नेल इंस्टॉल हो गया</string>
+    <string name="sec_ext_kernel_done_summary">%1$s चल रहा है (Linux %2$s)।</string>
+    <string name="sec_ext_kernel_failed_title">कर्नेल बदलना पूरा नहीं हुआ</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s इंस्टॉल नहीं हुआ या चालू नहीं हुआ। चल रहा है: %2$s (Linux %3$s)। TWRP लॉग: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">%1$s पर वापस</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s की जगह इस ROM बिल्ड का कर्नेल %1$s आ गया: TWRP में फ्लैश करने से ऐसा होता है (ROM अपडेट चुना हुआ कर्नेल रखता है)। %2$s को फिर से इंस्टॉल करने के लिए ‘कर्नेल बदलें…’ का उपयोग करें।</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s अपडेट %2$s दोबारा नहीं लगा सका (%4$s), अब ROM कर्नेल %1$s चालू है। %2$s हेतु कर्नेल बदलें… चुनें। लॉग: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">K4_UN1CA %3$s में %2$s शामिल नहीं है, इसलिए अपडेट के बाद इस ROM बिल्ड का कर्नेल %1$s रहा।</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>अपने-आप</item>
+        <item>अपने-आप, अधिक चमकीला</item>
+        <item>सबसे कम</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 सेकंड</item>
+        <item>1.5 सेकंड</item>
+        <item>2 सेकंड</item>
+        <item>2.5 सेकंड</item>
+        <item>3 सेकंड</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>अपने-आप (विषय के पीछे)</item>
+        <item>शीर्ष</item>
+        <item>बीच में</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>अपने-आप</item>
+        <item>सफेद</item>
+        <item>थीम रंग</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (मूल, 2021)</item>
+        <item>V@0530.55.1 (मूल, 2025)</item>
+        <item>V@0849.0 (सित 2025, डिफॉल्ट)</item>
+        <item>V@0863.1 (दिस 2025)</item>
+    </string-array>
+</resources>

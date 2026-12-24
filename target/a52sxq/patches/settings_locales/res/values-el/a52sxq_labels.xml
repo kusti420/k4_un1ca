@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Λειτουργία μουσικής μόνο με πλήκτρα, με το Android εκτός. Όταν είναι ανενεργό, το Abyss δεν αφήνει ίχνη στο σύστημα μέχρι να το ενεργοποιήσετε</string>
+    <string name="sec_ext_abyss_title">Κέντρο ελέγχου Abyss</string>
+    <string name="sec_ext_abyss_summary">Είσοδος στο Abyss, Bluetooth, internet, μονάδες</string>
+    <string name="k4_diagnostics_title">Προηγμένα διαγνωστικά</string>
+    <string name="k4_diagnostics_summary">Καταγραφή συμβάντων συσκευής και κοινή χρήση ZIP διαγνωστικών</string>
+    <string name="sec_ext_aod_brightness_title">Φωτεινότητα AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Μέγιστη (παλιά)</string>
+    <string name="k4_reset_title">Ποιο recovery είναι εγκατεστημένο;</string>
+    <string name="k4_reset_unknown">Δεν ξέρω σίγουρα</string>
+    <string name="k4_reset_stop">Η επαναφορά διακόπηκε. Ελέγξτε το recovery σας και διαβάστε τις παραπάνω οδηγίες.</string>
+    <string name="k4_reset_help">Οι Ρυθμίσεις μπορούν να επαναφέρουν το τηλέφωνο μόνο με recovery της Samsung ή K4. Αν δεν είστε σίγουροι, ακυρώστε. Κρατήστε αντίγραφα των αρχείων εκτός τηλεφώνου και ελέγξτε τον κωδικό του λογαριασμού Google. Για οριστική διαγραφή εφαρμογών, ρυθμίσεων και εσωτερικών αρχείων, ανοίξτε το recovery μη αυτόματα.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → πληκτρολογήστε yes και επιβεβαιώστε. Το Swipe to Factory Reset διατηρεί τα εσωτερικά αρχεία.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → πληκτρολογήστε yes και επιβεβαιώστε. Κάντε επανεκκίνηση στο OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Πιο φωτεινή οθόνη για HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Αυξάνει τη φωτεινότητα όσο εμφανίζονται βίντεο και φωτογραφίες HDR. Απενεργοποιήστε το για να διατηρείται η κανονική φωτεινότητα.</string>
+    <string name="sec_ext_adaptive_delay_title">Καθυστέρηση προσαρμόσιμης κίνησης</string>
+    <string name="sec_ext_adaptive_delay_summary">Μετάβαση σε 60 Hz %1$s μετά το τελευταίο άγγιγμα· σε χαμηλό φως μένει στα 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Χρησιμοποιείται μόνο όταν η Ομαλή κίνηση είναι σε Προσαρμόσιμη</string>
+    <string name="sec_ext_home_depth_clock_title">Ρολόι με βάθος στην Αρχική οθόνη</string>
+    <string name="sec_ext_home_depth_clock_summary">Μεγάλο ρολόι πίσω από το άτομο ή το αντικείμενο σε φόντο από τον επεξεργαστή της Συλλογής. Εμφανίζεται μόνο στην Αρχική οθόνη, ακόμα κι αν το φόντο ισχύει και για τις δύο</string>
+    <string name="sec_ext_home_depth_clock_position_title">Θέση ρολογιού</string>
+    <string name="sec_ext_home_depth_clock_color_title">Χρώμα ρολογιού</string>
+    <string name="sec_ext_home_depth_clock_style_title">Στιλ ρολογιού</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Αλλάξτε το στο Φόντο και στιλ &gt; Συλλογή: διαλέξτε εικόνα και μετά Ορισμός ως φόντου &gt; Αρχική οθόνη</string>
+    <string name="sec_ext_zram_zstd_title">Ισχυρότερη συμπίεση RAM (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Χωρούν περισσότερες εφαρμογές στη μνήμη, αλλά καταναλώνει περισσότερη CPU. Ισχύει μετά από επανεκκίνηση.</string>
+    <string name="sec_ext_pure_black_title">Σκουρόχρωμη λειτουργία με καθαρό μαύρο</string>
+    <string name="sec_ext_pure_black_summary">Πραγματικό μαύρο αντί για σκούρο γκρι σε εφαρμογές που ακολουθούν το σκούρο θέμα του Android. Οι κάρτες και οι πίνακες του One UI δεν αλλάζουν.</string>
+    <string name="sec_ext_shoal_qs_title">Πίνακας γρήγορης πρόσβασης IchthysOS (πειραματικό)</string>
+    <string name="sec_ext_shoal_qs_summary">Γρήγορες ρυθμίσεις σε διάταξη IchthysOS. Το πλέγμα και τα εικονίδια του Good Lock QuickStar και η διάταξη του One UI δεν ισχύουν. Η γραμμή κατάστασης επανεκκινείται στην αλλαγή</string>
+    <string name="sec_ext_shoal_accent_title">Χρώμα έμφασης</string>
+    <string name="sec_ext_shoal_accent_summary">Ενεργά πλακίδια, κουκκίδες, δευτερόλεπτα ρολογιού και ρυθμιστικά στο χρώμα του θέματος, όπως στο IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Ρολόι στον συμπτυγμένο πίνακα</string>
+    <string name="sec_ext_shoal_clock_summary">Το ρολόι IchthysOS με δευτερόλεπτα και στον συμπτυγμένο πίνακα. Η γραμμή κατάστασης επανεκκινείται όταν το αλλάζετε</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Δόνηση πλακιδίων</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Δόνηση όταν ένα πλακίδιο ενεργοποιείται ή απενεργοποιείται και σε παρατεταμένο πάτημα</string>
+    <string name="sec_ext_shoal_slider_title">Ρυθμιστικό φωτεινότητας</string>
+    <string name="sec_ext_shoal_slider_summary">Εμφάνιση του ρυθμιστικού φωτεινότητας στον πίνακα γρήγορης πρόσβασης</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Φωτεινότητα κάτω από τα πλακίδια</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Τοποθέτηση του ρυθμιστικού φωτεινότητας κάτω από τα πλακίδια</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Δόνηση ρυθμιστικού φωτεινότητας</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Δόνηση κατά τη μετακίνηση του ρυθμιστικού φωτεινότητας</string>
+    <string name="sec_ext_shoal_auto_pills_title">Κουμπιά αυτόματης φωτεινότητας</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Εμφάνιση κουμπιών ελάχιστης και αυτόματης φωτεινότητας δίπλα στο ρυθμιστικό</string>
+    <string name="sec_ext_shoal_floor_title">Ελάχιστη αυτόματη φωτεινότητα</string>
+    <string name="sec_ext_shoal_floor_summary">Η αυτόματη φωτεινότητα δεν πέφτει ποτέ κάτω από το ελάχιστο του ρυθμιστικού</string>
+    <string name="sec_ext_shoal_weather_title">Καιρός στην κεφαλίδα</string>
+    <string name="sec_ext_shoal_weather_summary">Κατάσταση καιρού, θερμοκρασία και μέγιστη και ελάχιστη της ημέρας από τον Καιρό του One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Διατήρηση χώρου αναπαραγωγέα</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Κρατά τον χώρο του σταθερού προγράμματος αναπαραγωγής όταν δεν παίζει τίποτα</string>
+    <string name="sec_ext_shoal_dock_custom_title">Τέταρτο κουμπί πολυμέσων</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Προσθήκη της πρώτης προσαρμοσμένης ενέργειας της εφαρμογής στο σταθερό πρόγραμμα αναπαραγωγής</string>
+    <string name="sec_ext_shoal_show_edit_title">Κουμπί επεξεργασίας</string>
+    <string name="sec_ext_shoal_show_edit_summary">Εμφάνιση του κουμπιού που ανοίγει την επεξεργασία πλακιδίων</string>
+    <string name="sec_ext_shoal_notes_title">Σελίδα σημειώσεων</string>
+    <string name="sec_ext_shoal_notes_summary">Σελίδα σημειώσεων αριστερά από τα πλακίδια</string>
+    <string name="sec_ext_slim_recents_title">Πρόσφατα Slim (πειραματικό)</string>
+    <string name="sec_ext_slim_recents_summary">Το κουμπί Πρόσφατα ανοίγει πλαϊνό πίνακα πρόσφατων εφαρμογών, όπως στο IchthysOS, αντί για την οθόνη του One UI. Οι κινήσεις σάρωσης ανοίγουν ακόμα την οθόνη του One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Χρήση Πρόσφατων Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Πίνακας</string>
+    <string name="sec_ext_slim_recents_gravity_title">Θέση πίνακα</string>
+    <string name="sec_ext_slim_recents_scale_title">Μέγεθος πίνακα</string>
+    <string name="sec_ext_slim_recents_expanded_title">Μικρογραφίες καρτών</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Μέγιστος αριθμός εφαρμογών</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Ακτίνα γωνιών καρτών</string>
+    <string name="sec_ext_slim_recents_animation_title">Εφέ ανοίγματος και κλεισίματος</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Κρυφές εφαρμογές</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Πακέτο εικονιδίων</string>
+    <string name="sec_ext_slim_recents_membar_category">Γραμμή μνήμης</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Εμφάνιση γραμμής RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Εμφάνιση γραμμής χρήσης μνήμης στο πάνω μέρος του πίνακα</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Παρατεταμένο πάτημα για εκκαθάριση</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Πατήστε παρατεταμένα τη γραμμή μνήμης για να κλείσουν όλες οι πρόσφατες εφαρμογές εκτός από τις αγαπημένες</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Χρώμα γραμμής RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Χρώμα κειμένου RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Πλαϊνή γραμμή εφαρμογών</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Εμφάνιση πλαϊνής γραμμής</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Στήλη επιλεγμένων εφαρμογών στην άλλη άκρη της οθόνης όσο ο πίνακας είναι ανοιχτός. Σαρώστε μια εφαρμογή στο πλάι για να ανοίξει όταν κλείσουν τα πρόσφατα</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Εφαρμογές πλαϊνής γραμμής</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Μέγεθος πλαϊνής γραμμής</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Απόκρυψη ονομάτων</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Άνοιγμα μαζί με τον πίνακα</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Χρώμα φόντου πλαϊνής γραμμής</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Χρώμα κειμένου πλαϊνής γραμμής</string>
+    <string name="sec_ext_slim_recents_tips_title">Συμβουλές</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Προηγούμενη εφαρμογή</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Πατήστε ξανά το κουμπί Πρόσφατα για μετάβαση στην προηγούμενη εφαρμογή.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Επιλογές καρτών</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Αγγίξτε παρατεταμένα κάρτα για πληροφορίες, διαχωρισμό οθόνης και διακοπή, ή το εικονίδιό της για προσθήκη στα αγαπημένα.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Κλείσιμο όλων των εφαρμογών</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Μαζέψτε τη λίστα με δύο δάχτυλα για να κλείσουν όλες οι εφαρμογές.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Καρφίτσωμα εφαρμογής</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Με ενεργή την επιλογή «Να επιτρέπεται το καρφίτσωμα εφαρμογών στην οθόνη» στις «Περισσότερες ρυθμίσ. ασφαλείας», η πινέζα στην κάρτα της τρέχουσας εφαρμογής την καρφιτσώνει.</string>
+    <string name="sec_ext_oneui6_volume_title">Ρυθμιστικό έντασης One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Το ρυθμιστικό έντασης One UI του IchthysOS: λεπτή κάψουλα με το τρέχον βήμα</string>
+    <string name="keywords_sec_ext_screen_resolution">Ανάλυση οθόνης, Ανάλυση, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Εμφάνιση στις εφαρμογές</string>
+    <string name="sec_ext_drawer_icon_summary">Προσθήκη εικονιδίου Ρυθμίσεων K4_UN1CA στην οθόνη εφαρμογών</string>
+    <string name="sec_ext_charging_in_use_title">Φόρτιση πλήρους ταχύτητας κατά τη χρήση</string>
+    <string name="sec_ext_charging_in_use_summary">Χωρίς επιβράδυνση φόρτισης όταν το τηλέφωνο ζεσταίνεται κατά τη χρήση. Φορτίζει γρηγορότερα αλλά ζεσταίνεται περισσότερο. Η προστασία θερμοκρασίας μπαταρίας παραμένει ενεργή.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Η προηγούμενη ανάλυση θα επανέλθει σε %1$d δ.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Διατήρηση αυτής της ανάλυσης;</string>
+    <string name="sec_ext_screen_resolution_custom">Προσαρμοσμένη</string>
+    <string name="sec_ext_screen_resolution_keep">Διατήρηση</string>
+    <string name="sec_ext_screen_resolution_native">Εγγενής FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Επαναφορά</string>
+    <string name="sec_ext_screen_resolution_title">Ανάλυση οθόνης</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Το Ζουμ οθόνης δεν διατίθεται σε 540p. Αλλάξτε την ανάλυση σε HD+ ή Εγγενής για να το ρυθμίσετε.</string>
+    <string name="sec_ext_category_home_clock">Ρολόι Αρχικής οθόνης</string>
+    <string name="sec_ext_category_experimental">Πειραματικά</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Γραφικά</string>
+    <string name="sec_ext_category_performance">Μπαταρία και μνήμη</string>
+    <string name="sec_ext_gpu_driver_active_title">Πρόγραμμα οδήγησης GPU σε χρήση</string>
+    <string name="sec_ext_gpu_driver_title">Πρόγραμμα οδήγησης GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (ενεργό)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Αυτή η εκκίνηση χωρίς root χρησιμοποιεί το πρόγραμμα του κατασκευαστή. Η επιλογή σας αποθηκεύεται για εκκινήσεις με root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Επιλέχθηκε το %1$s. Κάντε επανεκκίνηση για να χρησιμοποιηθεί.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Απαιτείται επανεκκίνηση</string>
+    <string name="sec_ext_gpu_driver_restart_summary">Το %1$s θα χρησιμοποιηθεί μετά από επανεκκίνηση. Μέχρι τότε παραμένει ενεργό το %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Επανεκκίνηση τώρα</string>
+    <string name="sec_ext_gpu_driver_failed_title">Η αλλαγή προγράμματος GPU αναιρέθηκε</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Το τηλέφωνο δεν ολοκλήρωσε την εκκίνηση με το %1$s, οπότε επέστρεψε στο %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (ενεργό, προσαρτημένο από %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">Το %2$s προσαρτά το %1$s, οπότε χρησιμοποιείται ό,τι κι αν επιλεγεί εδώ. Για άλλο πρόγραμμα, απενεργοποιήστε τη μονάδα %3$s στο %2$s και κάντε επανεκκίνηση.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">εργαλείο διαχείρισης root</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (στο /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Πρόγραμμα της μονάδας %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Προστιθέμενο πρόγραμμα</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (προστέθηκε: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (μονάδα %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Πρόγραμμα GPU μη διαθέσιμο</string>
+    <string name="sec_ext_gpu_driver_missing_summary">Το %1$s λείπει ή είναι κατεστραμμένο, οπότε χρησιμοποιείται το %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Το πρόγραμμα GPU δεν εγκαταστάθηκε</string>
+    <string name="sec_ext_gpu_driver_add_title">Προσθήκη προγράμματος…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Εγκατάσταση προγράμματος οδήγησης Adreno από αρχείο zip (μονάδα ή απλές βιβλιοθήκες)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Έλεγχος προγράμματος…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">Προστέθηκε το %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Χρήση ως πρόγραμμα GPU; Εγκαθίσταται στην επόμενη επανεκκίνηση. Αν το τηλέφωνο δεν ολοκληρώσει την εκκίνηση, η μεθεπόμενη επανεκκίνηση επιστρέφει στο %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Χρήση</string>
+    <string name="sec_ext_gpu_driver_add_later">Αργότερα</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Το πρόγραμμα δεν προστέθηκε</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Δεν υπάρχει πρόγραμμα Adreno στο αρχείο (χωρίς libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Το πρόγραμμα έχει μόνο βιβλιοθήκες 32 bit (lib/). Το τηλέφωνο χρειάζεται τις 64 bit (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Το πρόγραμμα είναι ελλιπές. Λείπει: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">Το %1$s δεν είναι βιβλιοθήκη ARM 64 bit.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Αυτό το αρχείο δεν είναι βιβλιοθήκη προγράμματος Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">Το %1$s δεν έχει έκδοση Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Το πρόγραμμα είναι πολύ μεγάλο (πάνω από %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Δεν είναι αρχείο zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">Το %1$s υπάρχει ήδη στη λίστα.</string>
+    <string name="sec_ext_gpu_driver_err_space">Δεν υπάρχει αρκετός ελεύθερος χώρος αποθήκευσης.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Δεν ήταν δυνατή η ανάγνωση ή η αντιγραφή του αρχείου.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Κατάργηση προγράμματος…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Κατάργηση προγράμματος</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">Το %1$s προέρχεται από τη μονάδα %3$s του %2$s. Για κατάργηση, απεγκαταστήστε ή απενεργοποιήστε τη μονάδα στο %2$s και κάντε επανεκκίνηση. Απόκρυψη από τη λίστα αντ’ αυτού;</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">Το %1$s προσαρτάται από το %2$s από τη μονάδα %3$s και χρησιμοποιείται ό,τι κι αν επιλεγεί εδώ. Για κατάργηση, απεγκαταστήστε ή απενεργοποιήστε τη μονάδα στο %2$s και κάντε επανεκκίνηση.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Απόκρυψη</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Διαγραφή του %1$s; Τα αρχεία του διαγράφονται στην επόμενη επανεκκίνηση.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Διαγραφή του %1$s;</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Διαγραφή</string>
+    <string name="sec_ext_gpu_driver_cancel">Ακύρωση</string>
+    <string name="sec_ext_kbhealth_title">Κατάσταση keybox</string>
+    <string name="sec_ext_kbhealth_checking">Έλεγχος…</string>
+    <string name="sec_ext_kbhealth_valid">Έγκυρο έως %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Λήγει %1$s. Δεν ήταν δυνατός ο έλεγχος ανάκλησης (εκτός σύνδεσης;)</string>
+    <string name="sec_ext_kbhealth_expired">Έληξε %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ΑΝΑΚΛΗΘΗΚΕ (το κλειδί παραβιάστηκε)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ΑΝΑΚΛΗΘΗΚΕ (σφάλμα λογισμικού)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ΑΝΑΚΛΗΘΗΚΕ από την Google</string>
+    <string name="sec_ext_kbhealth_suspended">Σε αναστολή από την Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox λογισμικού: δεν περνά τον έλεγχο ακεραιότητας συσκευής</string>
+    <string name="sec_ext_kbhealth_unreadable">Βρέθηκε keybox, αλλά δεν μπορεί να διαβαστεί</string>
+    <string name="sec_ext_kbhealth_none">Δεν βρέθηκε keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Δεν βρέθηκε μονάδα keybox. Χρησιμοποιείται το keybox της ROM παραπάνω.</string>
+    <string name="sec_ext_kbhealth_unavailable">Η κατάσταση δεν είναι διαθέσιμη. Πατήστε για νέο έλεγχο.</string>
+    <string name="sec_ext_kbhealth_source">Από %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Προσοχή</string>
+    <string name="sec_ext_kbhealth_warn_vending">Το Play Store δεν είναι στη λίστα στόχων της μονάδας keybox</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Δύο επίπεδα Play Integrity ενεργά: απενεργοποιήστε τον διακόπτη Play Integrity Fix ή τη μονάδα PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Δύο επίπεδα Play Integrity ενεργά: απενεργοποιήστε αυτόν τον διακόπτη ή τη μονάδα PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Ανενεργό: η μονάδα %1$s διαχειρίζεται το Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Ανανέωση προφίλ συσκευής στο Play</string>
+    <string name="sec_ext_play_profile_summary">Εκκαθάριση δεδομένων του Play Store ώστε να καταχωρίσει ξανά τη συσκευή</string>
+    <string name="sec_ext_play_profile_dialog_title">Ανανέωση προφίλ συσκευής στο Play;</string>
+    <string name="sec_ext_play_profile_dialog_msg">Τα δεδομένα του Play Store (ρυθμίσεις, ιστορικό αναζήτησης) θα διαγραφούν. Οι εφαρμογές και ο λογαριασμός Google παραμένουν. Έπειτα κάντε επανεκκίνηση και ανοίξτε το Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Εκκαθάριση</string>
+    <string name="sec_ext_play_profile_dialog_negative">Ακύρωση</string>
+    <string name="sec_ext_play_profile_done">Τα δεδομένα του Play Store διαγράφηκαν. Κάντε επανεκκίνηση και ανοίξτε το Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Δεν ήταν δυνατή η εκκαθάριση των δεδομένων του Play Store</string>
+    <string name="sec_ext_kernel_active_title">Kernel σε χρήση</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Όχι ενσωματωμένο kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ένα kernel που δεν είναι ενσωματωμένο</string>
+    <string name="sec_ext_kernel_title">Αλλαγή kernel…</string>
+    <string name="sec_ext_kernel_summary">Ενσωματωμένα: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - σε λειτουργία</string>
+    <string name="sec_ext_kernel_switch_title">Μετάβαση στο %1$s;</string>
+    <string name="sec_ext_kernel_reinstall_title">Επανεγκατάσταση του %1$s;</string>
+    <string name="sec_ext_kernel_msg_experimental">Πειραματικό kernel: ίσως δεν εκκινήσει ή κάποιες λειτουργίες δεν δουλέψουν.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, το παλαιότερο kernel, μεταγλωττισμένο με αυτή τη ROM. Περιλαμβάνει root (ReSukiSU με απόκρυψη root SUSFS). Ορισμένες νεότερες ενημερώσεις συστήματος Google Play δεν λειτουργούν με αυτό.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 με root (ReSukiSU) ως μονάδα, χωρίς απόκρυψη root SUSFS. Έχουν αναφερθεί τυχαίες επανεκκινήσεις σε ορισμένα τηλέφωνα· η διόρθωση δεν έχει επιβεβαιωθεί ακόμα.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, το προεπιλεγμένο kernel αυτής της ROM. Ενσωματωμένα root (ReSukiSU) και απόκρυψη SUSFS. Αναφορές τυχαίων επανεκκινήσεων σε μερικά τηλέφωνα· διόρθωση μη επιβεβαιωμένη.</string>
+    <string name="sec_ext_kernel_msg_how">Το τηλέφωνο κάνει επανεκκίνηση στο TWRP, εγκαθιστά το kernel και επανεκκινεί μόνο του (περίπου ένα λεπτό). Μην το αγγίξετε στο μεταξύ.</string>
+    <string name="sec_ext_kernel_msg_default">Γράφει ξανά το kernel αυτής της έκδοσης ROM (boot, vendor_boot και dtbo), ακριβώς όπως το εγκαθιστά η ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Αν το τηλέφωνο δεν εκκινεί: ανοίξτε το TWRP (απενεργοποιήστε το και κρατήστε τα πλήκτρα Αύξησης έντασης + Λειτουργίας με συνδεδεμένο καλώδιο USB), πατήστε Install και περάστε το %1$s. Μένει εκεί όσο είναι επιλεγμένο άλλο kernel.</string>
+    <string name="sec_ext_kernel_msg_ota">Μια ενημέρωση ROM διατηρεί το %2$s: εγκαθιστά τη νέα έκδοση και μετά το πακέτο του %2$s που περιέχει. Αν αποτύχει, το τηλέφωνο εκκινεί με %1$s και αυτή η σελίδα το αναφέρει.</string>
+    <string name="sec_ext_kernel_install">Επανεκκίνηση και εγκατάσταση</string>
+    <string name="sec_ext_kernel_cancel">Ακύρωση</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Προετοιμασία του kernel…</string>
+    <string name="sec_ext_kernel_err_title">Το kernel δεν άλλαξε</string>
+    <string name="sec_ext_kernel_err_damaged">Το ενσωματωμένο πακέτο του %1$s είναι κατεστραμμένο (ασυμφωνία αθροίσματος ελέγχου). Δεν άλλαξε τίποτα.</string>
+    <string name="sec_ext_kernel_err_space">Δεν υπάρχει αρκετός ελεύθερος χώρος για τα πακέτα kernel. Δεν άλλαξε τίποτα.</string>
+    <string name="sec_ext_kernel_err_space_at">Δεν υπάρχει αρκετός ελεύθερος χώρος στο %1$s (%2$d MB ελεύθερα, απαιτούνται %3$d MB). Δεν άλλαξε τίποτα.</string>
+    <string name="sec_ext_kernel_msg_lock">Το τηλέφωνο έχει κλείδωμα οθόνης: το recovery ίσως ζητήσει PIN, μοτίβο ή κωδικό πρόσβασης πριν εγκαταστήσει το kernel. Εισαγάγετέ το εκεί για να συνεχίσετε.</string>
+    <string name="sec_ext_kernel_err_io">Δεν ήταν δυνατή η προετοιμασία των αρχείων εγκατάστασης. Δεν άλλαξε τίποτα.</string>
+    <string name="sec_ext_kernel_err_queued">Μια άλλη εργασία recovery περιμένει ήδη. Κάντε επανεκκίνηση σε recovery για να εκτελεστεί και δοκιμάστε ξανά. Αν δεν την ξεκινήσατε εσείς, κρατήστε πρώτα αντίγραφο των δεδομένων σας, γιατί μπορεί να τα διαγράψει.</string>
+    <string name="sec_ext_kernel_err_reboot">Το τηλέφωνο δεν μπόρεσε να κάνει επανεκκίνηση στο TWRP. Δεν άλλαξε τίποτα.</string>
+    <string name="sec_ext_kernel_warn_tethering">Η ROM δεν μπόρεσε να ελέγξει αν το %1$s εκτελεί την έκδοση %2$s του Tethering. Αν όχι, το τηλέφωνο ίσως δεν εκκινήσει με το %1$s. Τότε μπείτε στο TWRP, περάστε ξανά αυτή τη ROM και κρατήστε το τρέχον kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">Το %1$s δεν μπορεί να εκτελέσει την έκδοση %2$s του Tethering, που εγκαταστάθηκε από ενημέρωση συστήματος Google Play: το τηλέφωνο δεν θα εκκινούσε. Το τρέχον kernel σας (%3$s) διατηρείται.</string>
+    <string name="sec_ext_kernel_switch_anyway">Αλλαγή παρ’ όλα αυτά</string>
+    <string name="sec_ext_kernel_err_tethering">Η ROM δεν μπορεί να επιβεβαιώσει ότι το %1$s υποστηρίζει την έκδοση %2$s του Tethering. Κρατήστε το τρέχον kernel (%3$s). Η χειροκίνητη εγκατάσταση του %1$s στο TWRP παρακάμπτει τον έλεγχο και μπορεί να προκαλέσει συνεχείς επανεκκινήσεις. Περιμένετε συμβατή έκδοση ROM.</string>
+    <string name="sec_ext_kernel_done_title">Το kernel εγκαταστάθηκε</string>
+    <string name="sec_ext_kernel_done_summary">Το %1$s εκτελείται (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Η αλλαγή kernel δεν ολοκληρώθηκε</string>
+    <string name="sec_ext_kernel_failed_summary">Το %1$s δεν εγκαταστάθηκε ή δεν εκκίνησε. Εκτελείται: %2$s (Linux %3$s). Αρχείο καταγραφής TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Πίσω στο %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">Το %1$s της ROM αντικατέστησε το %2$s: αυτό κάνει ένα flash στο TWRP (μια ενημέρωση ROM κρατά το kernel). Για το %2$s, χρησιμοποιήστε Αλλαγή kernel….</string>
+    <string name="sec_ext_kernel_not_kept_summary">Η ενημέρωση K4_UN1CA %3$s δεν εγκατέστησε το %2$s (αιτία: %4$s), άρα εκτελείται το %1$s της ROM. Για το %2$s: Αλλαγή kernel…. Καταγραφή: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">Το %2$s δεν είναι ενσωματωμένο στο K4_UN1CA %3$s, οπότε η ενημέρωση άφησε το %1$s, το kernel αυτής της έκδοσης ROM.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Αυτόματα</item>
+        <item>Αυτόματα, πιο φωτεινή</item>
+        <item>Ελάχιστη</item>
+        <item>Χαμηλή</item>
+        <item>Μεσαία</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 δευτερόλεπτο</item>
+        <item>1,5 δευτερόλεπτα</item>
+        <item>2 δευτερόλεπτα</item>
+        <item>2,5 δευτερόλεπτα</item>
+        <item>3 δευτερόλεπτα</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Αυτόματα (πίσω από το θέμα)</item>
+        <item>Επάνω</item>
+        <item>Στη μέση</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Αυτόματα</item>
+        <item>Λευκό</item>
+        <item>Χρώμα θέματος</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (εργοστασιακό, 2021)</item>
+        <item>V@0530.55.1 (εργοστασιακό, 2025)</item>
+        <item>V@0849.0 (Σεπ 2025, προεπιλογή)</item>
+        <item>V@0863.1 (Δεκ 2025)</item>
+    </string-array>
+</resources>

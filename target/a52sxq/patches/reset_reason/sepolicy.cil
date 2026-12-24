@@ -10,6 +10,9 @@
 ; /proc/reset_reason (Samsung 5.4; absent on 6.12) has the vendor's own label: see sepolicy_vendor_types.cil
 (allow k4_reset_reason block_device (dir (getattr search)))
 (allow k4_reset_reason block_device (lnk_file (read getattr)))
+; the kernel round (word a52round.id=) and the start of this boot
+(allow k4_reset_reason proc_cmdline (file (read getattr open)))
+(allow k4_reset_reason proc_uptime (file (read getattr open)))
 (allow k4_reset_reason devpts (chr_file (read write getattr ioctl)))
 (allow k4_reset_reason logd_socket (sock_file (write)))
 (allow k4_reset_reason logd (unix_stream_socket (connectto)))

@@ -177,6 +177,7 @@ public class MainActivity extends Activity {
         confirmed = null;
         render();
         new Thread(() -> {
+            DownloadService.catchUp(this);
             Ota.Meta result;
             try {
                 result = Ota.query(new Ota.Transfer());

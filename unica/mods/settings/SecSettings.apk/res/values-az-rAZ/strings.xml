@@ -48,7 +48,7 @@
     <string name="sec_ext_pif_toast_updated">Yeniləmə uğurla tamamlandı.</string>
     <string name="sec_ext_pif_update_title">Play Integrity Fix’i yenilə</string>
     <string name="sec_ext_rom_version_title">ROM versiyası</string>
-    <string name="sec_ext_secure_ss_title">Təhlükəsiz ekran görüntüsünə icazə ver</string>
+    <string name="sec_ext_secure_ss_title">Qorunan proqramlarda ekran görüntülərinə icazə ver</string>
     <string name="sec_ext_settings_title">K4_UN1CA Parametrləri</string>
     <string name="sec_ext_ss_detection_title">Ekran görüntüsü aşkarlanmasını deaktiv et</string>
     <string name="sec_ext_spoof_settings_title">Saxtakarlıq parametrləri</string>

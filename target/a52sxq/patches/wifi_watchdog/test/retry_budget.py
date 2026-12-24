@@ -532,6 +532,8 @@ case "$op" in
         fi
         if [ "$3" = wifi_on ]; then echo 1; else echo 0; fi ;;
     setprop)
+        # Status lines only; what is owed after a restart is another property.
+        [ "$1" = sys.wifi_dp_watchdog ] || exit 0
         case "$SCENARIO:$t:$2" in
             status_fail:40:ok|status_twice:40:ok|status_twice:50:ok) exit 1 ;;
         esac

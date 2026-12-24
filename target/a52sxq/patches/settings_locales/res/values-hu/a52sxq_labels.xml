@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Csak gombos zenemód, kikapcsolt Androiddal. Kikapcsolva: az Abyss semmilyen nyomot nem hagy a rendszeren, amíg be nem kapcsolja</string>
+    <string name="sec_ext_abyss_title">Abyss vezérlőközpont</string>
+    <string name="sec_ext_abyss_summary">Abyss indítása, Bluetooth, internet, modulok</string>
+    <string name="k4_diagnostics_title">Speciális diagnosztika</string>
+    <string name="k4_diagnostics_summary">Az eszköz eseményeinek rögzítése és diagnosztikai ZIP megosztása</string>
+    <string name="sec_ext_aod_brightness_title">AOD fényereje</string>
+    <string name="settings_aod_brightness_legacy_highest">Legmagasabb (régi)</string>
+    <string name="k4_reset_title">Melyik recovery van telepítve?</string>
+    <string name="k4_reset_unknown">Nem tudom biztosan</string>
+    <string name="k4_reset_stop">A visszaállítás leállt. Ellenőrizze a recovery fajtáját, és olvassa el a fenti utasításokat.</string>
+    <string name="k4_reset_help">A Beállítások csak Samsung vagy K4 recoveryvel tudja visszaállítani a telefont. Ha nem biztos benne, szakítsa meg. Mentse a fájlokat a telefonon kívülre, és ellenőrizze Google-fiókja jelszavát. Az alkalmazások, beállítások és belső fájlok végleges törléséhez nyissa meg kézzel a recoveryt.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → írja be: yes, majd erősítse meg. A Swipe to Factory Reset megtartja a belső fájlokat.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → írja be: yes, majd erősítse meg. Indítsa újra a telefont az OrangeFoxba.</string>
+    <string name="sec_ext_hdr_brightness_title">Fényesebb képernyő HDR-nél</string>
+    <string name="sec_ext_hdr_brightness_summary">Növeli a képernyő fényerejét HDR-videók és -fotók megjelenítésekor. Kapcsolja ki a megszokott fényerő megtartásához.</string>
+    <string name="sec_ext_adaptive_delay_title">Adaptív simaság késleltetése</string>
+    <string name="sec_ext_adaptive_delay_summary">%1$s elteltével az utolsó érintés után 60 Hz-re vált; gyenge fényben 120 Hz marad</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Csak akkor érvényes, ha a Simább mozgás Adaptív értékre van állítva</string>
+    <string name="sec_ext_home_depth_clock_title">Mélységi óra a kezdőképernyőn</string>
+    <string name="sec_ext_home_depth_clock_summary">Nagy óra a Galéria háttérkép-szerkesztőjében készített háttérkép alakja vagy tárgya mögött. Csak a Kezdőképernyőn látszik, akkor is, ha a háttérkép mindkét képernyőn be van állítva</string>
+    <string name="sec_ext_home_depth_clock_position_title">Óra helyzete</string>
+    <string name="sec_ext_home_depth_clock_color_title">Óra színe</string>
+    <string name="sec_ext_home_depth_clock_style_title">Óra stílusa</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Itt módosítható: Háttérkép és stílus &gt; Galéria: válassza ki a képet, majd Beállítás háttérképként &gt; Kezdőképernyő</string>
+    <string name="sec_ext_zram_zstd_title">Erősebb RAM-tömörítés (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Több alkalmazás fér a memóriába, de több CPU-t használ. Újraindítás után lép érvénybe.</string>
+    <string name="sec_ext_pure_black_title">Tiszta fekete sötét mód</string>
+    <string name="sec_ext_pure_black_summary">Valódi feketét használ sötétszürke helyett az Android sötét témáját követő alkalmazásokban. A One UI saját kártyái és paneljei nem változnak.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS gyorspanel (kísérleti)</string>
+    <string name="sec_ext_shoal_qs_summary">Gyorsbeállítás-csempék IchthysOS-elrendezésben. A Good Lock QuickStar rácsa és gombképei, valamint a One UI panelelrendezése ilyenkor nem érvényes. Módosításkor az állapotsor újraindul</string>
+    <string name="sec_ext_shoal_accent_title">Kiemelőszín</string>
+    <string name="sec_ext_shoal_accent_summary">Az aktív csempék, pontok, az óra másodpercei és a csúszkák a téma színében, mint az IchthysOS-ben</string>
+    <string name="sec_ext_shoal_clock_title">Óra az összecsukott panelen</string>
+    <string name="sec_ext_shoal_clock_summary">Az IchthysOS órája másodpercekkel az összecsukott panelen is. Módosításkor az állapotsor újraindul</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Csempék rezgése</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Rezgés a csempe be- vagy kikapcsolásakor és hosszú megnyomásakor</string>
+    <string name="sec_ext_shoal_slider_title">Fényerő-csúszka</string>
+    <string name="sec_ext_shoal_slider_summary">A fényerő-csúszka megjelenítése a gyorspanelen</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Fényerő-csúszka a csempék alatt</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">A fényerő-csúszkát a csempék alá helyezi</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Fényerő-csúszka rezgése</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Rezgés a fényerő-csúszka húzásakor</string>
+    <string name="sec_ext_shoal_auto_pills_title">Automatikus fényerő gombjai</string>
+    <string name="sec_ext_shoal_auto_pills_summary">A minimális és az automatikus fényerő gombjának megjelenítése a csúszka mellett</string>
+    <string name="sec_ext_shoal_floor_title">Minimális automatikus fényerő</string>
+    <string name="sec_ext_shoal_floor_summary">Az automatikus fényerő sosem megy a csúszkán beállított minimum alá</string>
+    <string name="sec_ext_shoal_weather_title">Időjárás a fejlécben</string>
+    <string name="sec_ext_shoal_weather_summary">Időjárási állapot, hőmérséklet és a napi maximum és minimum a One UI Időjárásból</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Médialejátszó helyének megtartása</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">A rögzített médialejátszó helye megmarad, ha semmi sem szól</string>
+    <string name="sec_ext_shoal_dock_custom_title">Negyedik médiagomb</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Az alkalmazás első egyéni műveletének hozzáadása a rögzített médialejátszóhoz</string>
+    <string name="sec_ext_shoal_show_edit_title">Szerkesztés gomb</string>
+    <string name="sec_ext_shoal_show_edit_summary">A csempeszerkesztőt megnyitó gomb megjelenítése</string>
+    <string name="sec_ext_shoal_notes_title">Jegyzetek oldal</string>
+    <string name="sec_ext_shoal_notes_summary">Jegyzetoldal a csempéktől balra</string>
+    <string name="sec_ext_slim_recents_title">Slim legutóbbiak (kísérleti)</string>
+    <string name="sec_ext_slim_recents_summary">A Legutóbbi gomb a One UI képernyője helyett oldalpanelt nyit a legutóbbi alkalmazásokkal, mint az IchthysOS-ben. A csúsztatási mozdulatok továbbra is a One UI képernyőjét nyitják meg</string>
+    <string name="sec_ext_slim_recents_main_title">Slim legutóbbiak használata</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Panel helyzete</string>
+    <string name="sec_ext_slim_recents_scale_title">Panel mérete</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kártyák bélyegképei</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Alkalmazások maximális száma</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kártyasarkok lekerekítése</string>
+    <string name="sec_ext_slim_recents_animation_title">Nyitási és zárási animáció</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Elrejtett alkalmazások</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Ikoncsomag</string>
+    <string name="sec_ext_slim_recents_membar_category">Memóriasáv</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM-sáv megjelenítése</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Memóriahasználati sáv megjelenítése a panel tetején</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Összes bezárása hosszú nyomásra</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Tartsa nyomva a memóriasávot a kedvencek kivételével az összes legutóbbi alkalmazás bezárásához</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM-sáv színe</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM-szöveg színe</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Alkalmazás-oldalsáv</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Oldalsáv megjelenítése</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Kiválasztott alkalmazások oszlopa a képernyő másik szélén, amíg a panel nyitva van. Pöccintsen oldalra egy alkalmazást, hogy a legutóbbiak bezárásakor elinduljon</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Oldalsáv alkalmazásai</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Oldalsáv mérete</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Alkalmazásnevek elrejtése</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Megnyitás a panellel együtt</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Oldalsáv háttérszíne</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Oldalsáv szövegszíne</string>
+    <string name="sec_ext_slim_recents_tips_title">Tippek</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Előző alkalmazás</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Nyomja meg újra a Legutóbbi gombot az előző alkalmazásra váltáshoz.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kártyaműveletek</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Tartsa nyomva a kártyát az alkalmazásinfóhoz, osztott képernyőhöz és kényszerleállításhoz, vagy tartsa nyomva az ikonját, hogy a kedvencek közé kerüljön.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Összes bezárása</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Csípje össze a listát az összes alkalmazás bezárásához.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Alkalmazás rögzítése</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Ha a „További biztonsági beállítások” oldalon be van kapcsolva az „Alkalmazások képernyőre rögzítésének engedélyezése” beállítás, az aktuális alkalmazás kártyáján lévő gombostű rögzíti azt.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI hangerőcsúszka (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Az IchthysOS One UI hangerőcsúszkája: keskeny kapszula az aktuális fokozattal</string>
+    <string name="keywords_sec_ext_screen_resolution">Képernyőfelbontás, Felbontás, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Megjelenítés az Alkalmazásokban</string>
+    <string name="sec_ext_drawer_icon_summary">K4_UN1CA Beállítások ikon hozzáadása az Alkalmazások képernyőhöz</string>
+    <string name="sec_ext_charging_in_use_title">Teljes sebességű töltés használatkor</string>
+    <string name="sec_ext_charging_in_use_summary">Nem lassítja a töltést, ha a telefon használat közben felmelegszik. Gyorsabban tölt, de a telefon melegebb lesz. Az akkumulátor hőmérséklet-védelme bekapcsolva marad.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Az előző felbontás %1$d mp múlva visszaáll.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Megtartja ezt a felbontást?</string>
+    <string name="sec_ext_screen_resolution_custom">Egyéni</string>
+    <string name="sec_ext_screen_resolution_keep">Megtartás</string>
+    <string name="sec_ext_screen_resolution_native">Natív FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Visszavonás</string>
+    <string name="sec_ext_screen_resolution_title">Képernyőfelbontás</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">A képernyő nagyítása 540p felbontásnál nem érhető el. A módosításához váltson HD+ vagy Natív felbontásra.</string>
+    <string name="sec_ext_category_home_clock">Kezdőképernyő órája</string>
+    <string name="sec_ext_category_experimental">Kísérleti</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Akkumulátor és memória</string>
+    <string name="sec_ext_gpu_driver_active_title">Használatban lévő GPU-illesztőprogram</string>
+    <string name="sec_ext_gpu_driver_title">GPU-illesztőprogram</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktív)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Ez a root nélküli indítás a gyártói illesztőprogramot használja. A választás a rootolt indításokhoz mentve marad.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Kiválasztva: %1$s. A használatához indítsa újra.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Újraindítás szükséges</string>
+    <string name="sec_ext_gpu_driver_restart_summary">Újraindítás után ez lesz használatban: %1$s. Addig ez marad aktív: %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Újraindítás most</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU-illesztőprogram módosítása visszavonva</string>
+    <string name="sec_ext_gpu_driver_failed_summary">A telefon nem indult el teljesen ezzel: %1$s, ezért visszaállt erre: %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktív, csatolta: %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">A(z) %2$s csatolja ezt: %1$s, így ez van használatban, bármit is választ itt. Másikhoz tiltsa le a(z) %3$s modult itt: %2$s, majd indítsa újra.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">root-kezelő</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (itt: /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">A(z) %1$s modul illesztőprogramja</string>
+    <string name="sec_ext_gpu_driver_label_added">Hozzáadott illesztőprogram</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (hozzáadva: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (%2$s modul)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU-illesztőprogram nem elérhető</string>
+    <string name="sec_ext_gpu_driver_missing_summary">Hiányzik vagy sérült: %1$s, ezért ez van használatban: %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU-illesztőprogram nincs telepítve</string>
+    <string name="sec_ext_gpu_driver_add_title">Illesztőprogram hozzáadása…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Adreno-illesztőprogram telepítése zip fájlból (illesztőprogram-modul vagy csak a könyvtárak)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Illesztőprogram ellenőrzése…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">Hozzáadva: %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Használja GPU-illesztőprogramként? A következő újraindításkor települ. Ha a telefon nem indul el vele teljesen, az azt követő újraindítás visszaáll erre: %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Használat</string>
+    <string name="sec_ext_gpu_driver_add_later">Később</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Illesztőprogram nincs hozzáadva</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Nincs Adreno-illesztőprogram ebben a fájlban (hiányzik: libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Ez az illesztőprogram csak 32 bites könyvtárakat tartalmaz (lib/). A telefonnak 64 bitesek (lib64/) kellenek.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Az illesztőprogram hiányos. Hiányzik: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">Nem 64 bites ARM-könyvtár: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Ez a fájl nem Adreno-illesztőprogram könyvtára: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">Nincs Adreno-verziója (V@…): %1$s</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Az illesztőprogram túl nagy (több mint %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Ez nem zip fájl.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">Már szerepel a listában: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_space">Nincs elég szabad tárhely.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">A fájlt nem sikerült beolvasni vagy másolni.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Illesztőprogram eltávolítása…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Illesztőprogram eltávolítása</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">A(z) %1$s forrása: %2$s, %3$s modul. Eltávolításához távolítsa el vagy tiltsa le a modult itt: %2$s, majd indítsa újra. Inkább elrejti a listából?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">A(z) %1$s elemet a(z) %2$s csatolja a(z) %3$s modulból, és az itteni választástól függetlenül használatban van. Eltávolításához távolítsa el vagy tiltsa le a modult itt: %2$s, majd indítsa újra.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Elrejtés</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Törli ezt: %1$s? A fájljai a következő újraindításkor törlődnek.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Törli ezt: %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Törlés</string>
+    <string name="sec_ext_gpu_driver_cancel">Mégse</string>
+    <string name="sec_ext_kbhealth_title">Keybox állapota</string>
+    <string name="sec_ext_kbhealth_checking">Ellenőrzés…</string>
+    <string name="sec_ext_kbhealth_valid">Érvényes eddig: %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Lejárat: %1$s. Nem sikerült ellenőrizni a visszavonást (offline?)</string>
+    <string name="sec_ext_kbhealth_expired">Lejárt: %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">VISSZAVONVA (feltört kulcs)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">VISSZAVONVA (szoftverhiba)</string>
+    <string name="sec_ext_kbhealth_revoked_other">A Google VISSZAVONTA</string>
+    <string name="sec_ext_kbhealth_suspended">A Google felfüggesztette</string>
+    <string name="sec_ext_kbhealth_software">Szoftveres keybox: nem megy át az eszközintegritáson</string>
+    <string name="sec_ext_kbhealth_unreadable">Van keybox, de nem olvasható</string>
+    <string name="sec_ext_kbhealth_none">Nem található keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Nem található keybox-modul. A fenti ROM-keybox van használatban.</string>
+    <string name="sec_ext_kbhealth_unavailable">Az állapot nem érhető el. Koppintson az újbóli ellenőrzéshez.</string>
+    <string name="sec_ext_kbhealth_source">Forrás: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Figyelem</string>
+    <string name="sec_ext_kbhealth_warn_vending">A Play Áruház nincs a keybox-modul céllistájában</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Két Play Integrity réteg aktív: kapcsolja ki a Play Integrity Fix kapcsolót vagy a PIF-modult</string>
+    <string name="sec_ext_kbhealth_pif_double">Két Play Integrity réteg aktív: kapcsolja ki ezt a kapcsolót vagy a PIF-modult</string>
+    <string name="sec_ext_kbhealth_pif_locked">Ki: a Play Integrityt ez a modul kezeli: %1$s</string>
+    <string name="sec_ext_play_profile_title">Play eszközprofil frissítése</string>
+    <string name="sec_ext_play_profile_summary">A Play Áruház adatainak törlése, hogy újra regisztrálja ezt az eszközt</string>
+    <string name="sec_ext_play_profile_dialog_title">Frissíti a Play eszközprofilt?</string>
+    <string name="sec_ext_play_profile_dialog_msg">A Play Áruház adatai (beállítások, keresési előzmények) törlődnek. Alkalmazásai és Google-fiókja megmaradnak. Ezután indítsa újra a telefont, és nyissa meg a Play Áruházat.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Törlés</string>
+    <string name="sec_ext_play_profile_dialog_negative">Mégse</string>
+    <string name="sec_ext_play_profile_done">A Play Áruház adatai törölve. Indítsa újra, majd nyissa meg a Play Áruházat.</string>
+    <string name="sec_ext_play_profile_failed">Nem sikerült törölni a Play Áruház adatait</string>
+    <string name="sec_ext_kernel_active_title">Használatban lévő kernel</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Nem beépített kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">egy nem beépített kernel</string>
+    <string name="sec_ext_kernel_title">Kernel módosítása…</string>
+    <string name="sec_ext_kernel_summary">Beépítve: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - fut</string>
+    <string name="sec_ext_kernel_switch_title">Átvált erre: %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Újratelepíti ezt: %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Kísérleti kernel: előfordulhat, hogy nem indul el, vagy egyes funkciók nem működnek.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, a régebbi kernel, ezzel a ROM-mal fordítva. Root mellékelve (ReSukiSU, SUSFS root-elrejtéssel). Néhány újabb Google Play-rendszerfrissítés nem működik vele.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 rootmodullal (ReSukiSU), SUSFS root-elrejtés nélkül. Egyes telefonokon véletlenszerű újraindulást jeleztek; a javítás még nem megerősített.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, a ROM alapértelmezett kernele. Beépített root (ReSukiSU) és SUSFS root-elrejtés. Egyes telefonokon véletlenszerű újraindulást jeleztek; a javítás nem megerősített.</string>
+    <string name="sec_ext_kernel_msg_how">A telefon TWRP-be indul, telepíti a kernelt, majd magától újraindul (kb. egy perc). Közben ne nyúljon hozzá.</string>
+    <string name="sec_ext_kernel_msg_default">Ez visszaírja ennek a ROM-verziónak a kernelét (boot, vendor_boot és dtbo), pontosan úgy, ahogy a ROM telepíti.</string>
+    <string name="sec_ext_kernel_msg_rollback">Ha a telefon nem indul el: nyissa meg a TWRP-t (kikapcsolás után tartsa nyomva a Hangerő fel + Bekapcsoló gombot csatlakoztatott USB-kábellel), koppintson az Install elemre, és telepítse ezt: %1$s. Ott marad, amíg más kernel van kiválasztva.</string>
+    <string name="sec_ext_kernel_msg_ota">A ROM frissítése megtartja ezt: %2$s. Telepíti az új verziót, majd a benne lévő %2$s csomagot. Ha ez nem sikerül, a telefon ezzel indul: %1$s, és ez az oldal jelzi.</string>
+    <string name="sec_ext_kernel_install">Újraindítás és telepítés</string>
+    <string name="sec_ext_kernel_cancel">Mégse</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Kernel előkészítése…</string>
+    <string name="sec_ext_kernel_err_title">A kernel nem módosult</string>
+    <string name="sec_ext_kernel_err_damaged">A beépített %1$s csomag sérült (eltérő ellenőrzőösszeg). Semmi sem módosult.</string>
+    <string name="sec_ext_kernel_err_space">Nincs elég szabad tárhely a kernelcsomagokhoz. Semmi sem módosult.</string>
+    <string name="sec_ext_kernel_err_space_at">Nincs elég szabad hely itt: %1$s (%2$d MB szabad, %3$d MB szükséges). Semmi sem módosult.</string>
+    <string name="sec_ext_kernel_msg_lock">A telefonon képernyőzár van: a recovery a kernel telepítése előtt kérheti a PIN-kódot, mintát vagy jelszót. A folytatáshoz ott adja meg.</string>
+    <string name="sec_ext_kernel_err_io">A telepítőfájlokat nem sikerült előkészíteni. Semmi sem módosult.</string>
+    <string name="sec_ext_kernel_err_queued">Már vár egy másik recovery-feladat. Indítsa újra recovery módban, hogy lefusson, majd próbálja újra. Ha nem Ön indította, előbb mentse az adatait, mert törölheti azokat.</string>
+    <string name="sec_ext_kernel_err_reboot">A telefon nem tudott TWRP-be újraindulni. Semmi sem módosult.</string>
+    <string name="sec_ext_kernel_warn_tethering">A ROM nem tudta ellenőrizni, hogy a(z) %1$s futtatni tudja-e a Tethering %2$s verzióját. Ha nem, a telefon lehet, hogy nem indul el vele: %1$s. Ekkor indítsa újra TWRP-be, telepítse újra ezt a ROM-ot, és tartsa meg a jelenlegi kernelt.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">A(z) %1$s nem tudja futtatni a Tethering %2$s verzióját, amelyet egy Google Play-rendszerfrissítés telepített: a telefon nem indulna el. A jelenlegi kernel (%3$s) megmarad.</string>
+    <string name="sec_ext_kernel_switch_anyway">Váltás mindenképp</string>
+    <string name="sec_ext_kernel_err_tethering">A ROM nem tudja igazolni, hogy a(z) %1$s támogatja a Tethering %2$s verzióját. Tartsa meg a jelenlegi kernelt (%3$s). A(z) %1$s kézi telepítése TWRP-ben kihagyja ezt az ellenőrzést, és indítási hurkot okozhat. Várjon kompatibilis ROM-verzióra.</string>
+    <string name="sec_ext_kernel_done_title">Kernel telepítve</string>
+    <string name="sec_ext_kernel_done_summary">Fut: %1$s (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">A kernelváltás nem fejeződött be</string>
+    <string name="sec_ext_kernel_failed_summary">Nem települt vagy nem indult el: %1$s. Fut: %2$s (Linux %3$s). TWRP-napló: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Visszaállt: %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">A(z) %2$s helyére %1$s, a ROM kernele került: ezt teszi a TWRP-s telepítés (a ROM-frissítés megtartja a választott kernelt). %2$s újratelepítése: Kernel módosítása…</string>
+    <string name="sec_ext_kernel_not_kept_summary">A K4_UN1CA %3$s frissítés nem telepítette újra: %2$s (ok: %4$s); a ROM kernele fut: %1$s. %2$s telepítése: Kernel módosítása… Napló: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">A K4_UN1CA %3$s nem tartalmazza ezt: %2$s, ezért a frissítés után ez maradt: %1$s, a ROM kernele.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatikus</item>
+        <item>Automatikus, világosabb</item>
+        <item>Legalacsonyabb</item>
+        <item>Alacsony</item>
+        <item>Közepes</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 másodperc</item>
+        <item>1,5 másodperc</item>
+        <item>2 másodperc</item>
+        <item>2,5 másodperc</item>
+        <item>3 másodperc</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatikus (az alany mögött)</item>
+        <item>Felül</item>
+        <item>Középen</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatikus</item>
+        <item>Fehér</item>
+        <item>Témaszín</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (gyári, 2021)</item>
+        <item>V@0530.55.1 (gyári, 2025)</item>
+        <item>V@0849.0 (2025. szept., alapértelmezett)</item>
+        <item>V@0863.1 (2025. dec.)</item>
+    </string-array>
+</resources>

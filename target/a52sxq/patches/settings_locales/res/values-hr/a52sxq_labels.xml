@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Glazbeni način samo s tipkama uz isključen Android. Kad je isključeno, Abyss ne ostavlja trag u sustavu dok ga ne uključite</string>
+    <string name="sec_ext_abyss_title">Abyss kontrolni centar</string>
+    <string name="sec_ext_abyss_summary">Ulazak u Abyss, Bluetooth, internet, moduli</string>
+    <string name="k4_diagnostics_title">Napredna dijagnostika</string>
+    <string name="k4_diagnostics_summary">Bilježite događaje uređaja i podijelite dijagnostički ZIP</string>
+    <string name="sec_ext_aod_brightness_title">Svjetlina AOD-a</string>
+    <string name="settings_aod_brightness_legacy_highest">Najviša (stari način)</string>
+    <string name="k4_reset_title">Koji je recovery instaliran?</string>
+    <string name="k4_reset_unknown">Nisam siguran</string>
+    <string name="k4_reset_stop">Vraćanje postavki je zaustavljeno. Provjerite svoj recovery i pročitajte gornje upute.</string>
+    <string name="k4_reset_help">Postavke mogu vratiti ovaj telefon na tvorničke postavke samo uz Samsungov ili K4 recovery. Ako niste sigurni, odustanite. Sigurnosno kopirajte datoteke izvan telefona i provjerite lozinku za Google račun. Za trajno brisanje aplikacija, postavki i internih datoteka ručno otvorite svoj recovery.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → upišite yes i potvrdite. Swipe to Factory Reset zadržava interne datoteke.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → upišite yes i potvrdite. Ponovno pokrenite u OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Posvijetli zaslon za HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Povećajte svjetlinu zaslona dok se prikazuju HDR videozapisi i fotografije. Isključite za zadržavanje uobičajene svjetline.</string>
+    <string name="sec_ext_adaptive_delay_title">Odgoda prilagodljive glatkoće</string>
+    <string name="sec_ext_adaptive_delay_summary">Prelazak na 60 Hz nakon zadnjeg dodira, odgoda: %1$s. Pri slabom svjetlu ostaje 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Koristi se samo kad je Glatkoća pokreta postavljena na Prilagodljiva</string>
+    <string name="sec_ext_home_depth_clock_title">Sat s dubinom na početnom zaslonu</string>
+    <string name="sec_ext_home_depth_clock_summary">Veliki sat iza osobe ili predmeta na pozadini izrađenoj u uređivaču pozadina Galerije. Prikazuje se samo na početnom zaslonu, i kad je pozadina postavljena na oba zaslona</string>
+    <string name="sec_ext_home_depth_clock_position_title">Položaj sata</string>
+    <string name="sec_ext_home_depth_clock_color_title">Boja sata</string>
+    <string name="sec_ext_home_depth_clock_style_title">Stil sata</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Promijenite u Pozadina i stil &gt; Galerija: odaberite sliku, zatim Postavi kao pozadinu &gt; Početni zaslon</string>
+    <string name="sec_ext_zram_zstd_title">Jača kompresija RAM-a (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">U memoriju stane više aplikacija, ali se više koristi procesor. Primjenjuje se nakon ponovnog pokretanja.</string>
+    <string name="sec_ext_pure_black_title">Potpuno crni tamni način</string>
+    <string name="sec_ext_pure_black_summary">Koristite pravu crnu umjesto tamnosive u aplikacijama koje prate tamnu temu Androida. Kartice i ploče samog sučelja One UI ne mijenjaju se.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS brze funkcije (eksperimentalno)</string>
+    <string name="sec_ext_shoal_qs_summary">Brze funkcije u rasporedu IchthysOS. Dok je uključeno, ne primjenjuju se mreža i slike gumba iz Good Lock QuickStara ni postavke rasporeda One UI. Promjena ponovno pokreće statusnu traku</string>
+    <string name="sec_ext_shoal_accent_title">Boja isticanja</string>
+    <string name="sec_ext_shoal_accent_summary">Aktivne pločice, točke, sekunde sata i klizači u boji teme, kao u IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Sat u sažetoj ploči obavijesti</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS sat sa sekundama i u sažetoj ploči obavijesti. Promjena ponovno pokreće statusnu traku</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Vibracija pločica</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibracija pri uključivanju ili isključivanju pločice i pri dugom pritisku</string>
+    <string name="sec_ext_shoal_slider_title">Klizač svjetline</string>
+    <string name="sec_ext_shoal_slider_summary">Prikažite klizač svjetline na ploči brzih funkcija</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Klizač svjetline ispod pločica</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Postavite klizač svjetline ispod pločica</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Vibracija klizača svjetline</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibracija tijekom povlačenja klizača svjetline</string>
+    <string name="sec_ext_shoal_auto_pills_title">Gumbi automatske svjetline</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Prikažite gumbe za minimalnu i automatsku svjetlinu pokraj klizača</string>
+    <string name="sec_ext_shoal_floor_title">Minimalna automatska svjetlina</string>
+    <string name="sec_ext_shoal_floor_summary">Automatska svjetlina nikad ne pada ispod minimuma postavljenog na klizaču</string>
+    <string name="sec_ext_shoal_weather_title">Vrijeme u zaglavlju</string>
+    <string name="sec_ext_shoal_weather_summary">Vremenski uvjeti, temperatura te najviša i najniža dnevna temperatura iz aplikacije One UI Weather</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Zadrži mjesto za media player</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Zadržite prostor usidrenog media playera dok se ništa ne reproducira</string>
+    <string name="sec_ext_shoal_dock_custom_title">Četvrti medijski gumb</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Dodajte prvu prilagođenu radnju aplikacije u usidreni media player</string>
+    <string name="sec_ext_shoal_show_edit_title">Gumb za uređivanje</string>
+    <string name="sec_ext_shoal_show_edit_summary">Prikažite gumb koji otvara uređivač pločica</string>
+    <string name="sec_ext_shoal_notes_title">Stranica s bilješkama</string>
+    <string name="sec_ext_shoal_notes_summary">Stranica s bilješkama lijevo od pločica</string>
+    <string name="sec_ext_slim_recents_title">Slim nedavne aplikacije (eksperimentalno)</string>
+    <string name="sec_ext_slim_recents_summary">Gumb Nedavno otvara bočnu ploču nedavnih aplikacija, kao u IchthysOS, umjesto One UI zaslona nedavnih. Geste prelaska prstom i dalje otvaraju One UI zaslon nedavnih</string>
+    <string name="sec_ext_slim_recents_main_title">Koristi Slim nedavne aplikacije</string>
+    <string name="sec_ext_slim_recents_panel_category">Ploča</string>
+    <string name="sec_ext_slim_recents_gravity_title">Položaj ploče</string>
+    <string name="sec_ext_slim_recents_scale_title">Veličina ploče</string>
+    <string name="sec_ext_slim_recents_expanded_title">Minijature kartica</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Najveći broj aplikacija</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Zaobljenost kutova kartica</string>
+    <string name="sec_ext_slim_recents_animation_title">Animacija otvaranja i zatvaranja</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Skrivene aplikacije</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Paket ikona</string>
+    <string name="sec_ext_slim_recents_membar_category">Traka memorije</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Prikaži traku RAM-a</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Prikažite traku upotrebe memorije na vrhu ploče</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Dugi pritisak za zatvaranje svih</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Dugo pritisnite traku memorije za zatvaranje svih nedavnih aplikacija osim favorita</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Boja trake RAM-a</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Boja teksta RAM-a</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Bočna traka aplikacija</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Prikaži bočnu traku aplikacija</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Stupac odabranih aplikacija na drugom rubu zaslona dok je ploča otvorena. Brzo povucite aplikaciju u stranu da se pokrene kad se nedavne aplikacije zatvore</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Aplikacije bočne trake</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Veličina bočne trake</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Sakrij nazive aplikacija</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Otvaraj zajedno s pločom</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Boja pozadine bočne trake</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Boja teksta bočne trake</string>
+    <string name="sec_ext_slim_recents_tips_title">Savjeti</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Prethodna aplikacija</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Ponovno pritisnite gumb Nedavno za prelazak na prethodnu aplikaciju.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opcije kartice</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Dodirnite i držite karticu za podatke o aplikaciji, podijeljeni zaslon i prisilno zaustavljanje ili dodirnite i držite njezinu ikonu da biste je dodali u favorite.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Zatvaranje svih aplikacija</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Skupite popis s dva prsta da biste zatvorili sve aplikacije.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Prikvačivanje aplikacije</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Kad je u „Više sigurnosnih postavki“ uključeno „Dopusti aplikacijama da se prikvače na zaslon“, pribadača na kartici trenutačne aplikacije prikvačuje je.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI klizač glasnoće (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">One UI klizač glasnoće iz IchthysOS-a: tanka pilula s trenutačnim korakom</string>
+    <string name="keywords_sec_ext_screen_resolution">Razlučivost zaslona, Razlučivost, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Prikaži na zaslonu aplikacija</string>
+    <string name="sec_ext_drawer_icon_summary">Dodajte ikonu K4_UN1CA postavki na zaslon aplikacija</string>
+    <string name="sec_ext_charging_in_use_title">Punjenje punom brzinom tijekom upotrebe</string>
+    <string name="sec_ext_charging_in_use_summary">Ne usporavajte punjenje kad se telefon zagrije dok ga koristite. Puni brže, ali telefon se više grije. Temperaturna zaštita baterije ostaje uključena.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Prethodna razlučivost vratit će se za %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Zadržati ovu razlučivost?</string>
+    <string name="sec_ext_screen_resolution_custom">Prilagođeno</string>
+    <string name="sec_ext_screen_resolution_keep">Zadrži</string>
+    <string name="sec_ext_screen_resolution_native">Izvorni FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Vrati</string>
+    <string name="sec_ext_screen_resolution_title">Razlučivost zaslona</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Zumiranje zaslona nije dostupno pri 540p. Za promjenu prebacite razlučivost zaslona na HD+ ili Izvornu.</string>
+    <string name="sec_ext_category_home_clock">Sat na početnom zaslonu</string>
+    <string name="sec_ext_category_experimental">Eksperimentalno</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Baterija i memorija</string>
+    <string name="sec_ext_gpu_driver_active_title">Upravljački program GPU-a u upotrebi</string>
+    <string name="sec_ext_gpu_driver_title">Upravljački program GPU-a</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktivan)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Ovo pokretanje bez roota koristi vendor upravljački program. Vaš je odabir spremljen za pokretanja s rootom.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s odabran. Ponovno pokrenite da biste ga koristili.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Potrebno je ponovno pokretanje</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s koristit će se nakon ponovnog pokretanja. Do tada ostaje aktivan %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Ponovno pokreni sada</string>
+    <string name="sec_ext_gpu_driver_failed_title">Promjena upravljačkog programa GPU-a poništena</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon se nije do kraja pokrenuo s programom %1$s, pa se vratio na %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">U redu</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktivan, montirao %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s montira %1$s, pa se koristi bez obzira na odabir ovdje. Za drugi upravljački program onemogućite modul %3$s u aplikaciji %2$s i ponovno pokrenite.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">vaš root upravitelj</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (u /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Upravljački program modula %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Dodani upravljački program</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (dodan: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modul %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Upravljački program GPU-a nije dostupan</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s nedostaje ili je oštećen, pa se koristi %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Upravljački program GPU-a nije instaliran</string>
+    <string name="sec_ext_gpu_driver_add_title">Dodaj upravljački program…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instalirajte Adreno upravljački program iz zip datoteke (modul s programom ili same biblioteke)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Provjera upravljačkog programa…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s dodan</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Koristiti ga kao upravljački program GPU-a? Instalira se pri sljedećem pokretanju. Ako se telefon s njim ne pokrene do kraja, pokretanje nakon toga vraća %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Koristi</string>
+    <string name="sec_ext_gpu_driver_add_later">Kasnije</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Upravljački program nije dodan</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">U ovoj datoteci nema Adreno upravljačkog programa (nema libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Ovaj upravljački program ima samo 32-bitne biblioteke (lib/). Telefonu trebaju 64-bitne (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Upravljački program nije potpun. Nedostaje: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s nije 64-bitna ARM biblioteka.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Ova datoteka nije biblioteka Adreno upravljačkog programa: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s nema Adreno verziju (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Upravljački program je prevelik (više od %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Ovo nije zip datoteka.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s već je na popisu.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nema dovoljno slobodne pohrane.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Datoteku nije moguće pročitati ili kopirati.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Ukloni upravljački program…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Uklanjanje upravljačkog programa</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s dolazi iz modula %3$s aplikacije %2$s. Za uklanjanje deinstalirajte ili onemogućite taj modul u aplikaciji %2$s i ponovno pokrenite. Želite li ga umjesto toga sakriti s popisa?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s montira %2$s iz modula %3$s i koristi se bez obzira na odabir ovdje. Za uklanjanje deinstalirajte ili onemogućite taj modul u aplikaciji %2$s i ponovno pokrenite.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Sakrij</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Izbrisati %1$s? Datoteke se brišu pri sljedećem pokretanju.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Izbrisati %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Izbriši</string>
+    <string name="sec_ext_gpu_driver_cancel">Odustani</string>
+    <string name="sec_ext_kbhealth_title">Stanje keyboxa</string>
+    <string name="sec_ext_kbhealth_checking">Provjera…</string>
+    <string name="sec_ext_kbhealth_valid">Vrijedi do %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Istječe %1$s. Opoziv nije moguće provjeriti (niste na mreži?)</string>
+    <string name="sec_ext_kbhealth_expired">Isteklo %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">OPOZVAN (ključ kompromitiran)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">OPOZVAN (softverska greška)</string>
+    <string name="sec_ext_kbhealth_revoked_other">OPOZVAO Google</string>
+    <string name="sec_ext_kbhealth_suspended">Google je obustavio</string>
+    <string name="sec_ext_kbhealth_software">Softverski keybox: ne može proći provjeru integriteta uređaja</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox je pronađen, ali ga nije moguće pročitati</string>
+    <string name="sec_ext_kbhealth_none">Keybox nije pronađen</string>
+    <string name="sec_ext_kbhealth_none_rom">Nije pronađen keybox modul. Koristi se gornji keybox iz ROM-a.</string>
+    <string name="sec_ext_kbhealth_unavailable">Stanje nije dostupno. Dodirnite za ponovnu provjeru.</string>
+    <string name="sec_ext_kbhealth_source">Izvor: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Pozor</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store nije na popisu ciljeva vašeg keybox modula</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Aktivna su dva sloja Play Integrity: isključite prekidač Play Integrity Fix ili PIF modul</string>
+    <string name="sec_ext_kbhealth_pif_double">Aktivna su dva sloja Play Integrity: isključite ovaj prekidač ili PIF modul</string>
+    <string name="sec_ext_kbhealth_pif_locked">Isključeno: Play Integrity rješava modul %1$s</string>
+    <string name="sec_ext_play_profile_title">Osvježi Play profil uređaja</string>
+    <string name="sec_ext_play_profile_summary">Izbrišite podatke Play Storea kako bi ponovno registrirao ovaj uređaj</string>
+    <string name="sec_ext_play_profile_dialog_title">Osvježiti Play profil uređaja?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Podaci Play Storea (postavke, povijest pretraživanja) bit će izbrisani. Aplikacije i Google račun ostaju. Nakon toga ponovno pokrenite telefon i otvorite Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Izbriši</string>
+    <string name="sec_ext_play_profile_dialog_negative">Odustani</string>
+    <string name="sec_ext_play_profile_done">Podaci Play Storea izbrisani. Ponovno pokrenite telefon i otvorite Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Podatke Play Storea nije moguće izbrisati</string>
+    <string name="sec_ext_kernel_active_title">Kernel u upotrebi</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Kernel nije ugrađen\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">kernel koji nije ugrađen</string>
+    <string name="sec_ext_kernel_title">Promijeni kernel…</string>
+    <string name="sec_ext_kernel_summary">Ugrađeno: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - pokrenut</string>
+    <string name="sec_ext_kernel_switch_title">Prebaciti na %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Ponovno instalirati %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Eksperimentalni kernel: možda se neće pokrenuti ili neke značajke neće raditi.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, stariji kernel, izrađen s ovim ROM-om. Root uključen (ReSukiSU sa SUSFS skrivanjem roota). Neke novije aktualizacije sustava Google Play ne rade s njim.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 s rootom (ReSukiSU) kao modulom, bez SUSFS skrivanja roota. Na nekim telefonima prijavljena su nasumična ponovna pokretanja; popravak još nije potvrđen.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, kernel koji ovaj ROM instalira prema zadanom. Ugrađeni root (ReSukiSU) i SUSFS skrivanje roota. Na nekima prijavljena nasumična ponovna pokretanja; popravak još nije potvrđen.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon se ponovno pokreće u TWRP, instalira kernel i sam se ponovno pokreće (oko minute). U međuvremenu ga ne dirajte.</string>
+    <string name="sec_ext_kernel_msg_default">Ovo ponovno zapisuje kernel ove verzije ROM-a (boot, vendor_boot i dtbo), točno onako kako ga ROM instalira.</string>
+    <string name="sec_ext_kernel_msg_rollback">Ako se telefon ne pokrene: otvorite TWRP (isključite ga, zatim držite tipke za pojačavanje zvuka i uključivanje uz spojen USB kabel), dodirnite Install i flashajte %1$s. Ostaje ondje dok je odabran drugi kernel.</string>
+    <string name="sec_ext_kernel_msg_ota">Aktualizacija ROM-a zadržava %2$s: instalira novu verziju, a zatim paket %2$s ugrađen u nju. Ako to ne uspije, telefon se pokreće s kernelom %1$s i ova stranica to prikazuje.</string>
+    <string name="sec_ext_kernel_install">Ponovno pokreni i instaliraj</string>
+    <string name="sec_ext_kernel_cancel">Odustani</string>
+    <string name="sec_ext_kernel_ok">U redu</string>
+    <string name="sec_ext_kernel_preparing">Priprema kernela…</string>
+    <string name="sec_ext_kernel_err_title">Kernel nije promijenjen</string>
+    <string name="sec_ext_kernel_err_damaged">Ugrađeni paket za %1$s je oštećen (kontrolni zbroj ne odgovara). Ništa nije promijenjeno.</string>
+    <string name="sec_ext_kernel_err_space">Nema dovoljno slobodne pohrane za pakete kernela. Ništa nije promijenjeno.</string>
+    <string name="sec_ext_kernel_err_space_at">Nema dovoljno slobodnog prostora u %1$s (slobodno %2$d MB, potrebno %3$d MB). Ništa nije promijenjeno.</string>
+    <string name="sec_ext_kernel_msg_lock">Vaš telefon ima zaključavanje zaslona: recovery može zatražiti PIN, uzorak ili lozinku prije instalacije kernela. Unesite ih ondje za nastavak.</string>
+    <string name="sec_ext_kernel_err_io">Instalacijske datoteke nije moguće pripremiti. Ništa nije promijenjeno.</string>
+    <string name="sec_ext_kernel_err_queued">Drugi recovery zadatak već čeka. Ponovno pokrenite u recovery da se izvrši, zatim pokušajte ponovno. Ako ga niste vi pokrenuli, prvo sigurnosno kopirajte podatke jer bi ih mogao izbrisati.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon se nije mogao ponovno pokrenuti u TWRP. Ništa nije promijenjeno.</string>
+    <string name="sec_ext_kernel_warn_tethering">Ovaj ROM nije mogao provjeriti može li %1$s pokretati Tethering verziju %2$s. Ako ne može, telefon se možda neće pokrenuti s %1$s. Tada ponovno pokrenite u TWRP, ponovno flashajte ovaj ROM i zadržite trenutačni kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s ne može pokretati Tethering verziju %2$s koju je instalirala aktualizacija sustava Google Play: telefon se ne bi pokrenuo. Zadržava se trenutačni kernel (%3$s).</string>
+    <string name="sec_ext_kernel_switch_anyway">Svejedno prebaci</string>
+    <string name="sec_ext_kernel_err_tethering">Ovaj ROM ne može potvrditi da %1$s podržava Tethering verziju %2$s. Zadržite trenutačni kernel (%3$s). Ručno flashanje %1$s u TWRP-u preskače ovu provjeru i može izazvati petlju pokretanja. Pričekajte kompatibilnu verziju ROM-a.</string>
+    <string name="sec_ext_kernel_done_title">Kernel instaliran</string>
+    <string name="sec_ext_kernel_done_summary">%1$s je pokrenut (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Promjena kernela nije dovršena</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s nije instaliran ili se nije pokrenuo. Pokrenut: %2$s (Linux %3$s). TWRP zapisnik: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Ponovno na %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s zamijenjen je s %1$s, kernelom ove verzije ROM-a: to čini flashanje u TWRP-u (aktualizacija ROM-a zadržava odabrani kernel). Za ponovnu instalaciju %2$s upotrijebite Promijeni kernel….</string>
+    <string name="sec_ext_kernel_not_kept_summary">Aktualizacija na K4_UN1CA %3$s nije ponovno instalirala %2$s (razlog: %4$s), pa radi %1$s, kernel ovog ROM-a. Za %2$s upotrijebite Promijeni kernel…. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s nije ugrađen u K4_UN1CA %3$s, pa je nakon aktualizacije ostao %1$s, kernel ove verzije ROM-a.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatski</item>
+        <item>Automatski, svjetlije</item>
+        <item>Najniža</item>
+        <item>Niska</item>
+        <item>Srednja</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekunda</item>
+        <item>1,5 sekundi</item>
+        <item>2 sekunde</item>
+        <item>2,5 sekundi</item>
+        <item>3 sekunde</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatski (iza subjekta)</item>
+        <item>Vrh</item>
+        <item>Sredina</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatski</item>
+        <item>Bijela</item>
+        <item>Boja teme</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (tvornički, 2021.)</item>
+        <item>V@0530.55.1 (tvornički, 2025.)</item>
+        <item>V@0849.0 (ruj 2025., zadano)</item>
+        <item>V@0863.1 (pro 2025.)</item>
+    </string-array>
+</resources>

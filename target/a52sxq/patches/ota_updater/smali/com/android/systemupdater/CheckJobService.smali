@@ -412,7 +412,9 @@
     .registers 6
 
     .line 0
-    :try_start_0
+    invoke-static {p0}, Lcom/android/systemupdater/DownloadService;->catchUp(Landroid/content/Context;)V
+
+    :try_start_3
     invoke-static {p1}, Lcom/android/systemupdater/Ota;->query(Lcom/android/systemupdater/Ota$Transfer;)Lcom/android/systemupdater/Ota$Meta;
 
     move-result-object v0
@@ -426,12 +428,12 @@
     invoke-direct {v2, p0, p2, p1, v0}, Lcom/android/systemupdater/CheckJobService$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemupdater/CheckJobService;Landroid/app/job/JobParameters;Lcom/android/systemupdater/Ota$Transfer;Lcom/android/systemupdater/Ota$Meta;)V
 
     invoke-interface {v1, v2}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
-    :try_end_10
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_10} :catch_11
+    :try_end_13
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_13} :catch_14
 
     return-void
 
-    :catch_11
+    :catch_14
     invoke-virtual {p0}, Lcom/android/systemupdater/CheckJobService;->getMainExecutor()Ljava/util/concurrent/Executor;
 
     move-result-object v0

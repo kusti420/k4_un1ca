@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Musikläge med bara knappar och Android avstängt. Av: Abyss lämnar inga spår i systemet förrän du slår på det</string>
+    <string name="sec_ext_abyss_title">Abyss-kontrollcenter</string>
+    <string name="sec_ext_abyss_summary">Starta Abyss, Bluetooth, internet, moduler</string>
+    <string name="k4_diagnostics_title">Avancerad diagnostik</string>
+    <string name="k4_diagnostics_summary">Spela in enhetshändelser och dela en diagnostik-ZIP</string>
+    <string name="sec_ext_aod_brightness_title">AOD-ljusstyrka</string>
+    <string name="settings_aod_brightness_legacy_highest">Högsta (äldre)</string>
+    <string name="k4_reset_title">Vilken recovery är installerad?</string>
+    <string name="k4_reset_unknown">Jag vet inte säkert</string>
+    <string name="k4_reset_stop">Återställningen stoppades. Kontrollera din recovery och läs anvisningarna ovan.</string>
+    <string name="k4_reset_help">Inställningar kan bara återställa den här telefonen med Samsungs eller K4:s recovery. Avbryt om du är osäker. Säkerhetskopiera filer utanför telefonen och kontrollera lösenordet till ditt Google-konto. Öppna recovery manuellt för att radera appar, inställningar och interna filer permanent.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → skriv yes och bekräfta. Swipe to Factory Reset behåller interna filer.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → skriv yes och bekräfta. Starta om till OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Ljusare skärm för HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Höj skärmens ljusstyrka medan HDR-videor och -foton visas. Stäng av för att behålla din vanliga ljusstyrka.</string>
+    <string name="sec_ext_adaptive_delay_title">Fördröjning för adaptiv utjämning</string>
+    <string name="sec_ext_adaptive_delay_summary">Växlar till 60 Hz %1$s efter senaste tryckningen; i svagt ljus stannar det på 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Används bara när Rörelseutjämning är inställd på Adaptivt</string>
+    <string name="sec_ext_home_depth_clock_title">Djupklocka på hemskärmen</string>
+    <string name="sec_ext_home_depth_clock_summary">Stor klocka bakom personen eller föremålet i en bakgrund som skapats med Galleriets bakgrundsredigerare. Visas bara på hemskärmen, även när bakgrunden används på båda skärmarna</string>
+    <string name="sec_ext_home_depth_clock_position_title">Klockans position</string>
+    <string name="sec_ext_home_depth_clock_color_title">Klockans färg</string>
+    <string name="sec_ext_home_depth_clock_style_title">Klockans stil</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Ändra det i Bakgrund och stil &gt; Galleri: välj bilden och sedan Ställ in som bakgrund &gt; Hemskärm</string>
+    <string name="sec_ext_zram_zstd_title">Starkare RAM-komprimering (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Fler appar får plats i minnet, men processorn belastas mer. Börjar gälla efter omstart.</string>
+    <string name="sec_ext_pure_black_title">Helsvart mörkt läge</string>
+    <string name="sec_ext_pure_black_summary">Använd äkta svart i stället för mörkgrått i appar som följer Androids mörka tema. One UI:s egna kort och paneler ändras inte.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS-snabbpanel (experimentell)</string>
+    <string name="sec_ext_shoal_qs_summary">Snabbinställningar i IchthysOS-layout. QuickStars knapprutnät och knappbilder och One UI:s panellayout gäller inte då. Statusfältet startas om vid ändring</string>
+    <string name="sec_ext_shoal_accent_title">Accentfärg</string>
+    <string name="sec_ext_shoal_accent_summary">Aktiva rutor, punkter, klockans sekunder och reglage i temafärgen, som i IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Klockan i hopfällt meddelandefält</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS-klockan med sekunder även i det hopfällda meddelandefältet. Statusfältet startas om när du ändrar detta</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Haptik för rutor</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibrera när en ruta slås på eller av och vid lång tryckning</string>
+    <string name="sec_ext_shoal_slider_title">Ljusstyrkereglage</string>
+    <string name="sec_ext_shoal_slider_summary">Visa ljusstyrkereglaget i snabbpanelen</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Ljusstyrkereglage under rutorna</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Placera ljusstyrkereglaget under rutorna</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Haptik för ljusstyrkereglaget</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibrera medan du drar i ljusstyrkereglaget</string>
+    <string name="sec_ext_shoal_auto_pills_title">Knappar för autoljusstyrka</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Visa knapparna för lägsta ljusstyrka och autoljusstyrka bredvid reglaget</string>
+    <string name="sec_ext_shoal_floor_title">Lägsta automatiska ljusstyrka</string>
+    <string name="sec_ext_shoal_floor_summary">Autoljusstyrkan går aldrig under det minimum som ställts in på reglaget</string>
+    <string name="sec_ext_shoal_weather_title">Väder i sidhuvudet</string>
+    <string name="sec_ext_shoal_weather_summary">Väderläge, temperatur och dagens högsta och lägsta temperatur från One UI Väder</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Behåll mediaspelarens plats</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Behåll utrymmet för den dockade mediaspelaren när inget spelas</string>
+    <string name="sec_ext_shoal_dock_custom_title">Fjärde medieknappen</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Lägg till appens första anpassade åtgärd i den dockade mediaspelaren</string>
+    <string name="sec_ext_shoal_show_edit_title">Redigeringsknapp</string>
+    <string name="sec_ext_shoal_show_edit_summary">Visa knappen som öppnar rutredigeraren</string>
+    <string name="sec_ext_shoal_notes_title">Anteckningssida</string>
+    <string name="sec_ext_shoal_notes_summary">En anteckningssida till vänster om rutorna</string>
+    <string name="sec_ext_slim_recents_title">Slim Senaste (experimentell)</string>
+    <string name="sec_ext_slim_recents_summary">Knappen Senaste öppnar en sidopanel med senaste appar, som i IchthysOS, i stället för One UI:s skärm Senaste. Svepgester öppnar fortfarande One UI-skärmen</string>
+    <string name="sec_ext_slim_recents_main_title">Använd Slim Senaste</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Panelens position</string>
+    <string name="sec_ext_slim_recents_scale_title">Panelens storlek</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniatyrer på korten</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Högsta antal appar</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kortens hörnradie</string>
+    <string name="sec_ext_slim_recents_animation_title">Öppnings- och stängningsanimering</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Dolda appar</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Ikonpaket</string>
+    <string name="sec_ext_slim_recents_membar_category">Minnesfält</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Visa RAM-fältet</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Visa ett fält för minnesanvändning överst i panelen</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Lång tryckning för att rensa allt</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Håll ned på minnesfältet för att stänga alla senaste appar utom favoriter</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM-fältets färg</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM-textens färg</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Sidofält med appar</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Visa sidofältet med appar</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">En kolumn med valda appar vid skärmens andra kant medan panelen är öppen. Svep en app snabbt åt sidan för att starta den när Senaste stängs</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Appar i sidofältet</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Sidofältets storlek</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Dölj appnamn</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Öppna tillsammans med panelen</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Sidofältets bakgrundsfärg</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Sidofältets textfärg</string>
+    <string name="sec_ext_slim_recents_tips_title">Tips</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Föregående app</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Tryck på Senaste igen för att växla till föregående app.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kortalternativ</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Håll ned på ett kort för appinfo, delad skärm och tvingat stopp, eller håll ned på dess ikon för att göra det till en favorit.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Stäng alla appar</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Nyp ihop listan för att stänga alla appar.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Fästa en app</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">När ”Tillåt att appar får fästas på skärmen” är på under ”Fler säkerhetsinställningar” fäster nålen på kortet för den aktuella appen den på skärmen.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI-volymreglage (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">One UI-volymreglaget från IchthysOS: en smal kapsel med aktuellt steg</string>
+    <string name="keywords_sec_ext_screen_resolution">Skärmupplösning, Upplösning, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Visa i applådan</string>
+    <string name="sec_ext_drawer_icon_summary">Lägg till en ikon för K4_UN1CA-inställningar på appskärmen</string>
+    <string name="sec_ext_charging_in_use_title">Full laddningshastighet vid användning</string>
+    <string name="sec_ext_charging_in_use_summary">Sakta inte ned laddningen när telefonen blir varm under användning. Laddar snabbare men gör telefonen varmare. Batteriets temperaturskydd förblir på.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Den tidigare upplösningen återställs om %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Vill du behålla den här upplösningen?</string>
+    <string name="sec_ext_screen_resolution_custom">Anpassad</string>
+    <string name="sec_ext_screen_resolution_keep">Behåll</string>
+    <string name="sec_ext_screen_resolution_native">Inbyggd FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Återgå</string>
+    <string name="sec_ext_screen_resolution_title">Skärmupplösning</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Skärmzoom är inte tillgängligt med 540p. Byt skärmupplösning till HD+ eller Inbyggd för att ändra den.</string>
+    <string name="sec_ext_category_home_clock">Klockan på hemskärmen</string>
+    <string name="sec_ext_category_experimental">Experimentellt</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Grafik</string>
+    <string name="sec_ext_category_performance">Batteri och minne</string>
+    <string name="sec_ext_gpu_driver_active_title">GPU-drivrutin som används</string>
+    <string name="sec_ext_gpu_driver_title">GPU-drivrutin</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktiv)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Den här rootfria starten använder tillverkarens (vendor) drivrutin. Ditt val sparas för starter med root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s har valts. Starta om för att använda den.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Omstart krävs</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s används efter omstart. Tills dess är %2$s aktiv.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Starta om nu</string>
+    <string name="sec_ext_gpu_driver_failed_title">Byte av GPU-drivrutin ångrades</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefonen startade inte klart med %1$s och gick därför tillbaka till %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktiv, monterad av %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s monterar %1$s, så den används oavsett vad du väljer här. Vill du använda en annan drivrutin inaktiverar du modulen %3$s i %2$s och startar om.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">din roothanterare</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (i /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Drivrutin från modulen %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Tillagd drivrutin</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (tillagd: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modul %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU-drivrutinen är inte tillgänglig</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s saknas eller är skadad, så %2$s används.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU-drivrutinen installerades inte</string>
+    <string name="sec_ext_gpu_driver_add_title">Lägg till en drivrutin…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Installera en Adreno-drivrutin från en zip-fil (en drivrutinsmodul eller bara biblioteken)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Kontrollerar drivrutinen…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s har lagts till</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Vill du använda den som GPU-drivrutin? Den installeras vid nästa omstart. Om telefonen inte startar klart med den går omstarten därefter tillbaka till %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Använd</string>
+    <string name="sec_ext_gpu_driver_add_later">Senare</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Drivrutinen lades inte till</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Ingen Adreno-drivrutin i filen (ingen libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Drivrutinen har bara 32-bitarsbibliotek (lib/). Telefonen behöver 64-bitarsbiblioteken (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Drivrutinen är ofullständig. Saknas: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s är inte ett 64-bitars ARM-bibliotek.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Filen är inte ett bibliotek för en Adreno-drivrutin: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s saknar Adreno-version (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Drivrutinen är för stor (mer än %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Det här är ingen zip-fil.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s finns redan i listan.</string>
+    <string name="sec_ext_gpu_driver_err_space">Inte tillräckligt med ledigt lagringsutrymme.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Filen kunde inte läsas eller kopieras.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Ta bort en drivrutin…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Ta bort en drivrutin</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s kommer från %2$s-modulen %3$s. Du tar bort den genom att avinstallera eller inaktivera modulen i %2$s och starta om. Vill du hellre dölja den i listan?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s monteras av %2$s från modulen %3$s och används oavsett vad du väljer här. Du tar bort den genom att avinstallera eller inaktivera modulen i %2$s och starta om.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Dölj</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Vill du ta bort %1$s? Filerna tas bort vid nästa omstart.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Vill du ta bort %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Ta bort</string>
+    <string name="sec_ext_gpu_driver_cancel">Avbryt</string>
+    <string name="sec_ext_kbhealth_title">Keyboxens status</string>
+    <string name="sec_ext_kbhealth_checking">Kontrollerar…</string>
+    <string name="sec_ext_kbhealth_valid">Giltig till %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Går ut %1$s. Det gick inte att kontrollera om den har återkallats (offline?)</string>
+    <string name="sec_ext_kbhealth_expired">Gick ut %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ÅTERKALLAD (nyckeln har läckt)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ÅTERKALLAD (programvarufel)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ÅTERKALLAD av Google</string>
+    <string name="sec_ext_kbhealth_suspended">Avstängd av Google</string>
+    <string name="sec_ext_kbhealth_software">Programvarubaserad keybox: klarar inte enhetsintegritet</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox hittades men kan inte läsas</string>
+    <string name="sec_ext_kbhealth_none">Ingen keybox hittades</string>
+    <string name="sec_ext_kbhealth_none_rom">Ingen keybox-modul hittades. ROM-keyboxen ovan används.</string>
+    <string name="sec_ext_kbhealth_unavailable">Status inte tillgänglig. Tryck för att kontrollera igen.</string>
+    <string name="sec_ext_kbhealth_source">Från %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Obs!</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Butik saknas i keybox-modulens mållista</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Två lager av Play Integrity är aktiva: stäng av reglaget Play Integrity Fix eller PIF-modulen</string>
+    <string name="sec_ext_kbhealth_pif_double">Två lager av Play Integrity är aktiva: stäng av det här reglaget eller PIF-modulen</string>
+    <string name="sec_ext_kbhealth_pif_locked">Av: modulen %1$s hanterar Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Uppdatera Play-enhetsprofilen</string>
+    <string name="sec_ext_play_profile_summary">Radera Play Butiks data så att enheten registreras igen</string>
+    <string name="sec_ext_play_profile_dialog_title">Vill du uppdatera Play-enhetsprofilen?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Data i Play Butik (inställningar, sökhistorik) raderas. Dina appar och ditt Google-konto finns kvar. Starta sedan om telefonen och öppna Play Butik.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Radera</string>
+    <string name="sec_ext_play_profile_dialog_negative">Avbryt</string>
+    <string name="sec_ext_play_profile_done">Play Butiks data har raderats. Starta om och öppna sedan Play Butik.</string>
+    <string name="sec_ext_play_profile_failed">Det gick inte att radera Play Butiks data</string>
+    <string name="sec_ext_kernel_active_title">Kernel som används</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Inte en inbyggd kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">en kernel som inte är inbyggd</string>
+    <string name="sec_ext_kernel_title">Byt kernel…</string>
+    <string name="sec_ext_kernel_summary">Inbyggda: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - körs</string>
+    <string name="sec_ext_kernel_switch_title">Vill du byta till %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Vill du installera om %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Experimentell kernel: den kanske inte startar, eller så fungerar inte vissa funktioner.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, den äldre kerneln, byggd med denna ROM. Root ingår (ReSukiSU med döljning av root via SUSFS). Vissa nyare Google Play-systemuppdateringar fungerar inte med den.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 med root (ReSukiSU) som modul, utan döljning av root via SUSFS. Slumpmässiga omstarter har rapporterats på vissa telefoner; ingen bekräftad lösning än.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, kerneln som denna ROM installerar som standard. Root (ReSukiSU) och döljning av root (SUSFS) inbyggt. Slumpmässiga omstarter på vissa telefoner; ingen bekräftad lösning än.</string>
+    <string name="sec_ext_kernel_msg_how">Telefonen startar om till TWRP, installerar kerneln och startar om av sig själv (cirka en minut). Rör den inte under tiden.</string>
+    <string name="sec_ext_kernel_msg_default">Detta skriver tillbaka kerneln i den här ROM-versionen (boot, vendor_boot och dtbo), exakt så som ROM:en installerar den.</string>
+    <string name="sec_ext_kernel_msg_rollback">Om telefonen inte startar: öppna TWRP (stäng av och håll sedan in Volym upp + Strömknappen med en USB-kabel ansluten), tryck på Install och flasha %1$s. Den ligger kvar där så länge en annan kernel är vald.</string>
+    <string name="sec_ext_kernel_msg_ota">En ROM-uppdatering behåller %2$s: den installerar den nya versionen och sedan paketet för %2$s som ingår i den. Om det misslyckas startar telefonen med %1$s och det står på den här sidan.</string>
+    <string name="sec_ext_kernel_install">Starta om och installera</string>
+    <string name="sec_ext_kernel_cancel">Avbryt</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Förbereder kerneln…</string>
+    <string name="sec_ext_kernel_err_title">Kerneln ändrades inte</string>
+    <string name="sec_ext_kernel_err_damaged">Det inbyggda paketet för %1$s är skadat (fel kontrollsumma). Ingenting har ändrats.</string>
+    <string name="sec_ext_kernel_err_space">Inte tillräckligt med ledigt utrymme för kernelpaketen. Ingenting har ändrats.</string>
+    <string name="sec_ext_kernel_err_space_at">Inte tillräckligt med ledigt utrymme i %1$s (%2$d MB ledigt, %3$d MB behövs). Ingenting har ändrats.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefonen har ett skärmlås: recovery kan be om din PIN-kod, ditt mönster eller lösenord innan kerneln installeras. Ange det där för att fortsätta.</string>
+    <string name="sec_ext_kernel_err_io">Installationsfilerna kunde inte förberedas. Ingenting har ändrats.</string>
+    <string name="sec_ext_kernel_err_queued">En annan recoveryuppgift väntar redan. Starta om till recovery så att den körs och försök igen. Om du inte startade den ska du först säkerhetskopiera dina data, eftersom den kan radera dem.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefonen kunde inte starta om till TWRP. Ingenting har ändrats.</string>
+    <string name="sec_ext_kernel_warn_tethering">Denna ROM kunde inte kontrollera om %1$s kan köra Tethering version %2$s. Om den inte kan det startar telefonen kanske inte med %1$s. Starta då om till TWRP, flasha denna ROM igen och behåll din nuvarande kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s kan inte köra Tethering version %2$s, som installerats av en Google Play-systemuppdatering: telefonen skulle inte starta. Din nuvarande kernel (%3$s) behålls.</string>
+    <string name="sec_ext_kernel_switch_anyway">Byt ändå</string>
+    <string name="sec_ext_kernel_err_tethering">Denna ROM kan inte bekräfta att %1$s stöder Tethering version %2$s. Behåll din nuvarande kernel (%3$s). Manuell flashning av %1$s i TWRP hoppar över kontrollen och kan ge en bootloop. Vänta på en kompatibel ROM-version.</string>
+    <string name="sec_ext_kernel_done_title">Kerneln har installerats</string>
+    <string name="sec_ext_kernel_done_summary">%1$s körs (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Kernelbytet slutfördes inte</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s installerades inte eller startade inte. Körs: %2$s (Linux %3$s). TWRP-logg: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Tillbaka på %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s har ersatts av %1$s, kerneln i den här ROM-versionen: det sker vid flashning i TWRP (en ROM-uppdatering behåller vald kernel). Installera %2$s igen med Byt kernel…</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s kunde inte installera %2$s igen (orsak: %4$s). Nu körs %1$s, kerneln i denna ROM. Få tillbaka %2$s med Byt kernel… TWRP-logg: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s ingår inte i K4_UN1CA %3$s, så uppdateringen lämnade kvar %1$s, kerneln i den här ROM-versionen.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatisk</item>
+        <item>Automatisk, ljusare</item>
+        <item>Lägsta</item>
+        <item>Låg</item>
+        <item>Medel</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekund</item>
+        <item>1,5 sekunder</item>
+        <item>2 sekunder</item>
+        <item>2,5 sekunder</item>
+        <item>3 sekunder</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatisk (bakom motivet)</item>
+        <item>Överst</item>
+        <item>Mitten</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatisk</item>
+        <item>Vit</item>
+        <item>Temafärg</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (original, 2021)</item>
+        <item>V@0530.55.1 (original, 2025)</item>
+        <item>V@0849.0 (sep 2025, standard)</item>
+        <item>V@0863.1 (dec 2025)</item>
+    </string-array>
+</resources>

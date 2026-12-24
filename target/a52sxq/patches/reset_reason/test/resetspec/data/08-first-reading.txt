@@ -1,0 +1,16 @@
+# real: lab phone, r15, after an adb reboot: rwc=232, today shown as new=1; entry text from the property, uptime not saved
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=missing
+rwc_now=232
+rr=7
+prev_boot_t=1700000000
+boot_t=missing
+android_shutdown_t=missing
+console_end=missing
+
+[entry]
+@ General Info (RWC=232)
+@ Upload Cause = User press reset keys for 7 sec
+OEM_RESET_REASON: [TZBSP_ERR_FATAL_RPM_ERR]

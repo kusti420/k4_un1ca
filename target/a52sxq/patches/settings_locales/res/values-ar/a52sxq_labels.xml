@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">إغلاق الكل</string>
     <string name="sec_ext_slim_recents_tips_close_summary">ضمّ إصبعين على القائمة لإغلاق كل التطبيقات.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">تثبيت تطبيق</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">إذا فعّلت تثبيت النوافذ في إعدادات الحماية، يمكنك تثبيت التطبيق الحالي باستخدام رمز الدبوس على بطاقته.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">إذا فعّلت «السماح بتثبيت التطبيقات على الشاشة» في «مزيد من ضبط الحماية»، يمكنك تثبيت التطبيق الحالي باستخدام رمز الدبوس على بطاقته.</string>
     <string name="sec_ext_gpu_driver_add_checking">جارٍ التحقق من برنامج التشغيل…</string>
     <string name="sec_ext_kernel_list_title">النواة</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -180,7 +180,7 @@
     <string name="sec_ext_kernel_failed_summary">تعذّر تثبيت %1$s أو تشغيلها. النواة قيد التشغيل: %2$s ‏(Linux %3$s). سجل TWRP: ‎/cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">تمت العودة إلى %1$s</string>
     <string name="sec_ext_kernel_reverted_summary">أدّى التثبيت عبر TWRP إلى استبدال %2$s بالنواة %1$s الخاصة بإصدار النظام هذا. يحتفظ تحديث النظام بالنواة المحددة. لإعادة تثبيت %2$s، اختر «تغيير النواة…».</string>
-    <string name="sec_ext_kernel_not_kept_summary">تعذّرت إعادة تثبيت %2$s عند التحديث إلى K4_UN1CA %3$s (السبب: %4$s)، لذا يستخدم الهاتف النواة %1$s الخاصة بإصدار النظام هذا. لإعادة تثبيت %2$s، اختر «تغيير النواة…». سجل TWRP: ‎/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_summary">تعذّرت إعادة تثبيت %2$s عند التحديث إلى K4_UN1CA %3$s (السبب: %4$s)، لذا يعمل الهاتف بالنواة %1$s. لإعادة تثبيت %2$s، اختر «تغيير النواة…». السجل: ‎/cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">النواة %2$s غير مضمّنة في K4_UN1CA %3$s، لذا أبقى التحديث على النواة %1$s الخاصة بإصدار النظام هذا.</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (أصلي, 2021)</item>

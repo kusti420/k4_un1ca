@@ -53,7 +53,7 @@ public final class K4State {
         out.append(key).append('=').append(value).append('\n');
     }
 
-    private static String time(long stamp) {
+    static String time(long stamp) {
         if (stamp < 946684800000L || stamp >= 4102444800000L) return NA;
         return Instant.ofEpochMilli(stamp).truncatedTo(ChronoUnit.MINUTES).toString();
     }

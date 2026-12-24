@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Muziekmodus met alleen toetsen en Android uitgeschakeld. Uit: Abyss laat geen spoor na op het systeem totdat je het inschakelt</string>
+    <string name="sec_ext_abyss_title">Abyss-bedieningscentrum</string>
+    <string name="sec_ext_abyss_summary">Abyss starten, Bluetooth, internet, modules</string>
+    <string name="k4_diagnostics_title">Geavanceerde diagnose</string>
+    <string name="k4_diagnostics_summary">Apparaatgebeurtenissen vastleggen en een diagnose-ZIP delen</string>
+    <string name="sec_ext_aod_brightness_title">AOD-helderheid</string>
+    <string name="settings_aod_brightness_legacy_highest">Hoogste (oud)</string>
+    <string name="k4_reset_title">Welke recovery is geïnstalleerd?</string>
+    <string name="k4_reset_unknown">Ik weet het niet zeker</string>
+    <string name="k4_reset_stop">Resetten gestopt. Controleer je recovery en lees de instructies hierboven.</string>
+    <string name="k4_reset_help">Instellingen kan deze telefoon alleen resetten met de Samsung- of K4-recovery. Annuleer bij twijfel. Maak een back-up van bestanden buiten de telefoon en controleer je Google-accountwachtwoord. Open je recovery handmatig om apps, instellingen en interne bestanden definitief te wissen.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → typ yes en bevestig. Swipe to Factory Reset behoudt interne bestanden.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → typ yes en bevestig. Start opnieuw op in OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Scherm helderder voor HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Verhoog de schermhelderheid terwijl HDR-video’s en -foto’s worden weergegeven. Schakel uit om je normale helderheid te behouden.</string>
+    <string name="sec_ext_adaptive_delay_title">Vertraging aanpasbare vloeiendheid</string>
+    <string name="sec_ext_adaptive_delay_summary">Overschakelen naar 60 Hz %1$s na de laatste aanraking; bij weinig licht blijft het 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Alleen gebruikt als Vloeiende beweging op Aanpasbaar staat</string>
+    <string name="sec_ext_home_depth_clock_title">Diepteklok op startscherm</string>
+    <string name="sec_ext_home_depth_clock_summary">Grote klok achter de persoon of het object op een achtergrond die met de achtergrondeditor van Galerij is gemaakt. Alleen op het startscherm, ook als de achtergrond op beide schermen staat</string>
+    <string name="sec_ext_home_depth_clock_position_title">Klokpositie</string>
+    <string name="sec_ext_home_depth_clock_color_title">Klokkleur</string>
+    <string name="sec_ext_home_depth_clock_style_title">Klokstijl</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Wijzig dit in Achtergrond en stijl &gt; Galerij: kies de afbeelding en dan Als achtergrond instellen &gt; Startscherm</string>
+    <string name="sec_ext_zram_zstd_title">Sterkere RAM-compressie (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Er passen meer apps in het geheugen, maar de processor wordt meer belast. Werkt na opnieuw starten.</string>
+    <string name="sec_ext_pure_black_title">Puur zwarte donkere stand</string>
+    <string name="sec_ext_pure_black_summary">Gebruik echt zwart in plaats van donkergrijs in apps die het donkere thema van Android volgen. De eigen kaarten en panelen van One UI veranderen niet.</string>
+    <string name="sec_ext_shoal_qs_title">Quick panel van IchthysOS (experimenteel)</string>
+    <string name="sec_ext_shoal_qs_summary">Snelle instellingen in IchthysOS-indeling. Het knoppenraster en de knopafbeeldingen van QuickStar en de One UI-paneelindeling gelden dan niet. Bij wijzigen herstart de statusbalk</string>
+    <string name="sec_ext_shoal_accent_title">Accentkleur</string>
+    <string name="sec_ext_shoal_accent_summary">Actieve tegels, stippen, klokseconden en schuifregelaars in de themakleur, zoals in IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Klok in ingeklapt meldingenvenster</string>
+    <string name="sec_ext_shoal_clock_summary">De IchthysOS-klok met seconden ook in het ingeklapte meldingenvenster. Bij wijzigen start de statusbalk opnieuw</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Haptiek van tegels</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Trillen als een tegel aan- of uitgaat en bij lang indrukken</string>
+    <string name="sec_ext_shoal_slider_title">Helderheidsschuifregelaar</string>
+    <string name="sec_ext_shoal_slider_summary">De helderheidsschuifregelaar in het Quick panel tonen</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Helderheidsregelaar onder de tegels</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Zet de helderheidsschuifregelaar onder de tegels</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Haptiek van helderheidsregelaar</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Trillen tijdens het slepen van de helderheidsschuifregelaar</string>
+    <string name="sec_ext_shoal_auto_pills_title">Knoppen voor auto-helderheid</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Knoppen voor minimale en automatische helderheid naast de schuifregelaar tonen</string>
+    <string name="sec_ext_shoal_floor_title">Minimale automatische helderheid</string>
+    <string name="sec_ext_shoal_floor_summary">De automatische helderheid gaat nooit onder het minimum dat op de schuifregelaar is ingesteld</string>
+    <string name="sec_ext_shoal_weather_title">Weer in de koptekst</string>
+    <string name="sec_ext_shoal_weather_summary">Weersomstandigheid, temperatuur en de hoogste en laagste temperatuur van vandaag uit One UI Weer</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Plek van mediaspeler behouden</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">De ruimte van de vastgezette mediaspeler behouden als er niets speelt</string>
+    <string name="sec_ext_shoal_dock_custom_title">Vierde mediaknop</string>
+    <string name="sec_ext_shoal_dock_custom_summary">De eerste eigen actie van de app aan de vastgezette mediaspeler toevoegen</string>
+    <string name="sec_ext_shoal_show_edit_title">Bewerkknop</string>
+    <string name="sec_ext_shoal_show_edit_summary">De knop tonen die de tegeleditor opent</string>
+    <string name="sec_ext_shoal_notes_title">Notitiepagina</string>
+    <string name="sec_ext_shoal_notes_summary">Een notitiepagina links van de tegels</string>
+    <string name="sec_ext_slim_recents_title">Slim Recent (experimenteel)</string>
+    <string name="sec_ext_slim_recents_summary">De knop Recent opent een zijpaneel met recente apps, zoals in IchthysOS, in plaats van het scherm Recent van One UI. Met veegbewegingen open je nog het One UI-scherm</string>
+    <string name="sec_ext_slim_recents_main_title">Slim Recent gebruiken</string>
+    <string name="sec_ext_slim_recents_panel_category">Paneel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Positie van paneel</string>
+    <string name="sec_ext_slim_recents_scale_title">Grootte van paneel</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniaturen op kaarten</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maximumaantal apps</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Hoekafronding van kaarten</string>
+    <string name="sec_ext_slim_recents_animation_title">Open- en sluitanimatie</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Verborgen apps</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Pictogrampakket</string>
+    <string name="sec_ext_slim_recents_membar_category">Geheugenbalk</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM-balk tonen</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Bovenaan het paneel een balk met het geheugengebruik tonen</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Lang indrukken om alles te sluiten</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Houd de geheugenbalk ingedrukt om alle recente apps te sluiten behalve favorieten</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Kleur van RAM-balk</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Kleur van RAM-tekst</string>
+    <string name="sec_ext_slim_recents_sidebar_category">App-zijbalk</string>
+    <string name="sec_ext_slim_recents_sidebar_title">De app-zijbalk tonen</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Een kolom met gekozen apps aan de andere schermrand terwijl het paneel open is. Veeg een app snel opzij om hem te starten als Recent sluit</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Apps in zijbalk</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Grootte van zijbalk</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Appnamen verbergen</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Samen met het paneel openen</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Achtergrondkleur van zijbalk</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Tekstkleur van zijbalk</string>
+    <string name="sec_ext_slim_recents_tips_title">Tips</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Vorige app</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Druk nogmaals op Recent om naar de vorige app te gaan.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kaartopties</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Houd een kaart ingedrukt voor app-info, gesplitst scherm en gedwongen stoppen, of houd het pictogram ingedrukt om er een favoriet van te maken.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Alle apps sluiten</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Knijp de lijst samen om alle apps te sluiten.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Een app vastmaken</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Als “Toestaan dat apps worden vastgemaakt aan het scherm” is ingeschakeld in “Meer beveiligingsinstellingen”, maak je de huidige app vast met de speld op de kaart.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI-volumeregelaar (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">De One UI-volumeregelaar van IchthysOS: een smalle pil met de huidige stap</string>
+    <string name="keywords_sec_ext_screen_resolution">Schermresolutie, Resolutie, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Tonen in app-lade</string>
+    <string name="sec_ext_drawer_icon_summary">Een pictogram voor K4_UN1CA-instellingen aan het Apps-scherm toevoegen</string>
+    <string name="sec_ext_charging_in_use_title">Op volle snelheid opladen bij gebruik</string>
+    <string name="sec_ext_charging_in_use_summary">Niet langzamer opladen als de telefoon warm wordt tijdens gebruik. Laadt sneller op, maar maakt de telefoon warmer. De temperatuurbeveiliging van de batterij blijft aan.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">De vorige resolutie wordt over %1$d s hersteld.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Deze resolutie behouden?</string>
+    <string name="sec_ext_screen_resolution_custom">Aangepast</string>
+    <string name="sec_ext_screen_resolution_keep">Behouden</string>
+    <string name="sec_ext_screen_resolution_native">Eigen FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Terugzetten</string>
+    <string name="sec_ext_screen_resolution_title">Schermresolutie</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Inzoomen op scherm is niet beschikbaar bij 540p. Zet de schermresolutie op HD+ of Eigen om het te wijzigen.</string>
+    <string name="sec_ext_category_home_clock">Klok op startscherm</string>
+    <string name="sec_ext_category_experimental">Experimenteel</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Grafisch</string>
+    <string name="sec_ext_category_performance">Batterij en geheugen</string>
+    <string name="sec_ext_gpu_driver_active_title">GPU-stuurprogramma in gebruik</string>
+    <string name="sec_ext_gpu_driver_title">GPU-stuurprogramma</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (actief)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Deze start zonder root gebruikt het stuurprogramma van de fabrikant (vendor). Je keuze wordt bewaard voor starts met root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s geselecteerd. Start opnieuw om het te gebruiken.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Opnieuw starten vereist</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s wordt na opnieuw starten gebruikt. Tot dan blijft %2$s actief.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Nu opnieuw starten</string>
+    <string name="sec_ext_gpu_driver_failed_title">Wijziging van GPU-stuurprogramma ongedaan gemaakt</string>
+    <string name="sec_ext_gpu_driver_failed_summary">De telefoon startte niet volledig op met %1$s en is daarom teruggegaan naar %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (actief, gekoppeld door %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s koppelt %1$s, dus dat wordt gebruikt, wat je hier ook kiest. Schakel de module %3$s uit in %2$s en start opnieuw om een ander stuurprogramma te gebruiken.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">je rootbeheerder</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (in /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Stuurprogramma van module %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Toegevoegd stuurprogramma</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (toegevoegd: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (module %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU-stuurprogramma niet beschikbaar</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s ontbreekt of is beschadigd, dus wordt %2$s gebruikt.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU-stuurprogramma niet geïnstalleerd</string>
+    <string name="sec_ext_gpu_driver_add_title">Stuurprogramma toevoegen…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Een Adreno-stuurprogramma uit een zipbestand installeren (een stuurprogrammamodule of alleen de bibliotheken)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Stuurprogramma controleren…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s toegevoegd</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Als GPU-stuurprogramma gebruiken? Het wordt bij de volgende herstart geïnstalleerd. Als de telefoon er niet volledig mee opstart, gaat de herstart daarna terug naar %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Gebruiken</string>
+    <string name="sec_ext_gpu_driver_add_later">Later</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Stuurprogramma niet toegevoegd</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Geen Adreno-stuurprogramma in dit bestand (geen libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Dit stuurprogramma heeft alleen 32-bits bibliotheken (lib/). De telefoon heeft de 64-bits bibliotheken (lib64/) nodig.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Het stuurprogramma is onvolledig. Ontbreekt: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s is geen 64-bits ARM-bibliotheek.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Dit bestand is geen bibliotheek van een Adreno-stuurprogramma: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s heeft geen Adreno-versie (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Het stuurprogramma is te groot (meer dan %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Dit is geen zipbestand.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s staat al in de lijst.</string>
+    <string name="sec_ext_gpu_driver_err_space">Niet genoeg vrije opslagruimte.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Het bestand kan niet worden gelezen of gekopieerd.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Stuurprogramma verwijderen…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Een stuurprogramma verwijderen</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s komt van de %2$s-module %3$s. Verwijder of schakel die module uit in %2$s en start opnieuw om het te verwijderen. Wil je het in plaats daarvan in deze lijst verbergen?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s is door %2$s gekoppeld vanuit de module %3$s en is in gebruik, wat je hier ook kiest. Verwijder of schakel die module uit in %2$s en start opnieuw om het te verwijderen.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Verbergen</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s verwijderen? De bestanden worden bij de volgende herstart verwijderd.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s verwijderen?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Verwijderen</string>
+    <string name="sec_ext_gpu_driver_cancel">Annuleren</string>
+    <string name="sec_ext_kbhealth_title">Status van keybox</string>
+    <string name="sec_ext_kbhealth_checking">Controleren…</string>
+    <string name="sec_ext_kbhealth_valid">Geldig tot %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Verloopt op %1$s. Intrekking kan niet worden gecontroleerd (offline?)</string>
+    <string name="sec_ext_kbhealth_expired">Verlopen op %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">INGETROKKEN (sleutel gelekt)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">INGETROKKEN (softwarefout)</string>
+    <string name="sec_ext_kbhealth_revoked_other">INGETROKKEN door Google</string>
+    <string name="sec_ext_kbhealth_suspended">Opgeschort door Google</string>
+    <string name="sec_ext_kbhealth_software">Software-keybox: haalt apparaatintegriteit niet</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox gevonden, maar kan niet worden gelezen</string>
+    <string name="sec_ext_kbhealth_none">Geen keybox gevonden</string>
+    <string name="sec_ext_kbhealth_none_rom">Geen keybox-module gevonden. De ROM-keybox hierboven wordt gebruikt.</string>
+    <string name="sec_ext_kbhealth_unavailable">Status niet beschikbaar. Tik om opnieuw te controleren.</string>
+    <string name="sec_ext_kbhealth_source">Van %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Let op</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store staat niet in de doellijst van je keybox-module</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Twee Play Integrity-lagen actief: schakel de Play Integrity Fix-schakelaar of de PIF-module uit</string>
+    <string name="sec_ext_kbhealth_pif_double">Twee Play Integrity-lagen actief: schakel deze schakelaar of de PIF-module uit</string>
+    <string name="sec_ext_kbhealth_pif_locked">Uit: de module %1$s regelt Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Play-apparaatprofiel vernieuwen</string>
+    <string name="sec_ext_play_profile_summary">Gegevens van Play Store wissen zodat dit apparaat opnieuw wordt geregistreerd</string>
+    <string name="sec_ext_play_profile_dialog_title">Play-apparaatprofiel vernieuwen?</string>
+    <string name="sec_ext_play_profile_dialog_msg">De gegevens van Play Store (instellingen, zoekgeschiedenis) worden gewist. Je apps en Google-account blijven behouden. Start daarna de telefoon opnieuw en open Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Wissen</string>
+    <string name="sec_ext_play_profile_dialog_negative">Annuleren</string>
+    <string name="sec_ext_play_profile_done">Gegevens van Play Store gewist. Start opnieuw en open dan Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Gegevens van Play Store kunnen niet worden gewist</string>
+    <string name="sec_ext_kernel_active_title">Kernel in gebruik</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Geen ingebouwde kernel\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">een niet-ingebouwde kernel</string>
+    <string name="sec_ext_kernel_title">Kernel wijzigen…</string>
+    <string name="sec_ext_kernel_summary">Ingebouwd: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - actief</string>
+    <string name="sec_ext_kernel_switch_title">Overschakelen naar %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s opnieuw installeren?</string>
+    <string name="sec_ext_kernel_msg_experimental">Experimentele kernel: mogelijk start deze niet of werken sommige functies niet.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, de oudere kernel, gebouwd met deze ROM. Root inbegrepen (ReSukiSU met root verbergen door SUSFS). Sommige nieuwere Google Play-systeemupdates werken er niet mee.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 met root (ReSukiSU) als module, zonder root verbergen door SUSFS. Willekeurige herstarts op sommige telefoons; oplossing nog niet bevestigd.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, de standaardkernel van deze ROM. Root (ReSukiSU) en root verbergen (SUSFS) ingebouwd. Willekeurige herstarts op sommige telefoons; oplossing nog niet bevestigd.</string>
+    <string name="sec_ext_kernel_msg_how">De telefoon start opnieuw in TWRP, installeert de kernel en start vanzelf opnieuw (ongeveer een minuut). Raak hem intussen niet aan.</string>
+    <string name="sec_ext_kernel_msg_default">Hiermee wordt de kernel van deze ROM-build teruggezet (boot, vendor_boot en dtbo), precies zoals de ROM die installeert.</string>
+    <string name="sec_ext_kernel_msg_rollback">Als de telefoon niet start: open TWRP (zet uit en houd dan Volume omhoog + Aan/uit ingedrukt met een USB-kabel aangesloten), tik op Install en flash %1$s. Die blijft daar zolang een andere kernel is gekozen.</string>
+    <string name="sec_ext_kernel_msg_ota">Een ROM-update behoudt %2$s: eerst wordt de nieuwe build geïnstalleerd, dan het pakket van %2$s dat in de nieuwe build zit. Mislukt dat, dan start de telefoon met %1$s en meldt deze pagina dat.</string>
+    <string name="sec_ext_kernel_install">Opnieuw starten en installeren</string>
+    <string name="sec_ext_kernel_cancel">Annuleren</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Kernel voorbereiden…</string>
+    <string name="sec_ext_kernel_err_title">Kernel niet gewijzigd</string>
+    <string name="sec_ext_kernel_err_damaged">Het ingebouwde pakket van %1$s is beschadigd (controlesom klopt niet). Er is niets gewijzigd.</string>
+    <string name="sec_ext_kernel_err_space">Niet genoeg vrije opslagruimte voor de kernelpakketten. Er is niets gewijzigd.</string>
+    <string name="sec_ext_kernel_err_space_at">Niet genoeg vrije ruimte in %1$s (%2$d MB vrij, %3$d MB nodig). Er is niets gewijzigd.</string>
+    <string name="sec_ext_kernel_msg_lock">Je telefoon heeft een schermvergrendeling: recovery kan om je pincode, patroon of wachtwoord vragen voordat de kernel wordt geïnstalleerd. Voer die daar in om door te gaan.</string>
+    <string name="sec_ext_kernel_err_io">De installatiebestanden konden niet worden voorbereid. Er is niets gewijzigd.</string>
+    <string name="sec_ext_kernel_err_queued">Er wacht al een andere recoverytaak. Start opnieuw in recovery om die uit te voeren en probeer het opnieuw. Heb je die niet gestart? Maak dan eerst een back-up, want de taak kan je gegevens wissen.</string>
+    <string name="sec_ext_kernel_err_reboot">De telefoon kon niet opnieuw starten in TWRP. Er is niets gewijzigd.</string>
+    <string name="sec_ext_kernel_warn_tethering">Deze ROM kon niet controleren of %1$s Tethering-versie %2$s kan draaien. Zo niet, dan start de telefoon mogelijk niet met %1$s. Start dan opnieuw in TWRP, flash deze ROM opnieuw en houd je huidige kernel.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s kan Tethering-versie %2$s niet draaien, geïnstalleerd door een Google Play-systeemupdate: de telefoon zou niet starten. Je huidige kernel (%3$s) blijft behouden.</string>
+    <string name="sec_ext_kernel_switch_anyway">Toch overschakelen</string>
+    <string name="sec_ext_kernel_err_tethering">Deze ROM kan niet bevestigen dat %1$s Tethering-versie %2$s ondersteunt. Houd je huidige kernel (%3$s). %1$s handmatig flashen in TWRP slaat deze controle over en kan een bootloop veroorzaken. Wacht op een compatibele ROM-build.</string>
+    <string name="sec_ext_kernel_done_title">Kernel geïnstalleerd</string>
+    <string name="sec_ext_kernel_done_summary">%1$s is actief (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Kernelwissel niet voltooid</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s is niet geïnstalleerd of niet gestart. Actief: %2$s (Linux %3$s). TWRP-logboek: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Terug op %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s is vervangen door %1$s, de kernel van deze ROM-build: dat doet flashen in TWRP (een ROM-update behoudt de gekozen kernel). Installeer %2$s opnieuw via Kernel wijzigen…</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s kon %2$s niet terugzetten (reden: %4$s). Actief: %1$s, de kernel van deze build. %2$s weer installeren: Kernel wijzigen… TWRP-log: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s zit niet in K4_UN1CA %3$s, dus heeft de update %1$s achtergelaten, de kernel van deze ROM-build.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatisch</item>
+        <item>Automatisch, helderder</item>
+        <item>Laagste</item>
+        <item>Laag</item>
+        <item>Gemiddeld</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 seconde</item>
+        <item>1,5 seconden</item>
+        <item>2 seconden</item>
+        <item>2,5 seconden</item>
+        <item>3 seconden</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatisch (achter het onderwerp)</item>
+        <item>Boven</item>
+        <item>Midden</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatisch</item>
+        <item>Wit</item>
+        <item>Themakleur</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (origineel, 2021)</item>
+        <item>V@0530.55.1 (origineel, 2025)</item>
+        <item>V@0849.0 (sep 2025, standaard)</item>
+        <item>V@0863.1 (dec 2025)</item>
+    </string-array>
+</resources>

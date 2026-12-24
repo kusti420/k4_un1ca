@@ -44,13 +44,10 @@ final class K4BootEvidence {
                 switch (field) {
                     case "rescueparty": case "rescueparty_warm_reboot": case "rescueparty_hard_reboot":
                         return "rescueparty";
-                    case "kernel_panic": case "kpon": return "kernel_panic";
+                    case "kernel_panic": return "kernel_panic";
                     case "wdog": case "watchdog": case "watchdog_bite": case "watchdog_reset":
-                    case "kernel_watchdog": case "hw_watchdog": case "wdog_bite": case "dpon": return "watchdog";
-                    // Samsung bootloader codes (sys.k4.reset_reason, reset_reason patch): PMIC warm reset, sudden
-                    // power loss, power-key reset, power reset and modem crash all end the boot without Android
-                    case "wpon": case "spon": case "mpon": case "ppon": case "cpon": return "hardware_reset";
-                    case "thermal": case "thermal_shutdown": case "tpon": return "thermal";
+                    case "kernel_watchdog": case "hw_watchdog": case "wdog_bite": return "watchdog";
+                    case "thermal": case "thermal_shutdown": return "thermal";
                     case "battery": case "low_battery": fallback = "battery"; break;
                     case "ota": case "update": case "ota_update": case "system_update": fallback = "update"; break;
                     case "userrequested": case "user": fallback = "user"; break;
@@ -68,27 +65,70 @@ final class K4BootEvidence {
                 ? v.replace(' ', ',') : "invalid";
     }
 
-    /** persist.sys.bootreset_history: "seconds:REASON" per boot, newest first. */
-    static String resetHistory(String v) {
-        if (v == null || v.isEmpty()) return "unknown";
-        return v.length() <= 91 && v.matches("[0-9]{1,10}:[A-Za-z_-]+(,[0-9]{1,10}:[A-Za-z_-]+){0,9}") ? v : "unreadable";
+    private static final String COUNT = "([0-9]{1,10}|missing|unreadable)";
+    private static final String CAUSE_NAMES = "aop_arc_timeout|reset_keys|tz_rpm_err|tz_noc_error|tz_non_secure_wdt"
+            + "|tz_bimc_error|tz_xpu_violation|tz_unlisted|cpu_watchdog|secure_watchdog|kernel_panic|unlisted";
+    private static final String VERDICT = "reset_proven (" + CAUSE_NAMES + ")|power_key_held keys"
+            + "|orderly_restart_proven no_new_entry_and_shutdown_record|unknown (counter_missing|counter_unreadable"
+            + "|boot_id_missing|first_reading|counter_went_back|no_new_entry_no_shutdown_record|entry_missing"
+            + "|entry_is_not_the_newest|new_entry_and_shutdown_record|entry_incomplete|uptime_missing"
+            + "|uptime_does_not_match|cause_and_flags_disagree)";
+    private static final String ENTRY = "missing|n=[0-9]{1,10} c=(" + CAUSE_NAMES + ")( up=([0-9]{1,10}|-))?"
+            + "( f=(0x[0-9a-fA-F]{1,8}|-))?( q=([0-9]{1,9}[.][0-9]|-))?( s=([0-9]{1,10}:[0-9]{1,10}|-))?"
+            + "( cpu=([Rp]{1,8}|-))?( more=cut)?";
+    private static final String ROUND = "r[0-9]{1,3}-[0-9a-f]{8,12}|unknown";
+    private static final String BOOT = "boot=[0-9a-f]{8} start=([0-9]{1,10}|unknown) round=(" + ROUND
+            + ") rr=([0-9]{1,10}|na) before=([0-9]{1,10}|first) now=" + COUNT;
+    private static final String PAST = "boot=[0-9a-f]{8} verdict=(reset_proven|power_key_held|orderly_restart_proven"
+            + "|unknown) why=[a-z_]{1,40}( up=[0-9]{1,10})?";
+
+    /** Missing is "unknown", never "no reset"; anything else than the script's own forms is "unreadable". */
+    private static String fixed(String value, String allowed) {
+        if (value == null || value.isEmpty()) return "unknown";
+        return value.matches(allowed) ? value.replace(' ', ',') : "unreadable";
     }
 
-    /** sys.k4.reset_cause, the bootloader's summary of the last abnormal reset. */
-    static String cause(String v) {
-        // "unreadable" is a cause that was there and failed the filter: not the same as none.
-        if (v == null || v.isEmpty() || "unavailable".equals(v)) return "unknown";
-        if (!v.matches("rwc=[0-9]{1,10} new=[01] [A-Za-z0-9_=|:.() /-]{1,91}")) return "unreadable";
-        // The text is the bootloader's: withhold anything shaped like a number someone owns or an address.
-        int summary = v.indexOf(' ', v.indexOf(" new=") + 1) + 1;
-        if (PERSONAL.matcher(v.substring(summary)).find())
-            return v.substring(0, summary).replace(' ', '_') + "withheld";
-        return v.replace(' ', '_').replace('|', ',').replace('/', ':');
+    /** The k4_reset_reason facts, always in the report: get reads a property, release is uname -r. */
+    static String resetFacts(java.util.function.Function<String, String> get, String release) {
+        StringBuilder out = new StringBuilder();
+        line(out, "reset_verdict", fixed(get.apply("sys.k4.reset_verdict"), VERDICT));
+        line(out, "reset_unexpected", fixed(get.apply("sys.k4.reset_unexpected"), "1|0|unknown"));
+        line(out, "reset_uptime", fixed(get.apply("sys.k4.reset_uptime"), "[0-9]{1,10}"));
+        line(out, "reset_counter", fixed(get.apply("sys.k4.reset_counter"),
+                "now=" + COUNT + " before=([0-9]{1,10}|first) new=(1|0|unknown)( rose=[0-9]{1,10})?"));
+        String raw = raw(get.apply("sys.k4.reset_raw"));
+        line(out, "reset_raw", "unavailable".equals(raw) ? "unknown" : raw);
+        line(out, "reset_round", fixed(get.apply("sys.k4.reset_round"), ROUND));
+        line(out, "uname_release", release != null && release.matches("[A-Za-z0-9._+-]{1,80}") ? release : "unknown");
+        String id = get.apply("sys.k4.reset_boot_id");
+        line(out, "reset_boot_id", id != null && id.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+                ? id.substring(0, 8) : "unknown");
+        line(out, "reset_start", fixed(get.apply("sys.k4.reset_start"), "[0-9]{1,10}|unknown"));
+        for (int n = 0; n < 10; n++) {
+            String entry = get.apply("sys.k4.reset_entry_" + n);
+            if (entry != null && !entry.isEmpty()) line(out, "reset_entry_" + n, fixed(entry, ENTRY));
+        }
+        for (int n = 0; n < 6; n++) {
+            String boot = get.apply("persist.sys.bootreset_boot_" + n);
+            if (boot == null || boot.isEmpty()) continue;
+            line(out, "reset_past_" + n, fixed(boot, BOOT));
+            line(out, "reset_past_" + n + "_verdict", fixed(get.apply("persist.sys.bootreset_verdict_" + n), PAST));
+        }
+        return out.toString();
     }
 
-    /** Seven or more digits (phone, IMSI, ICCID, cell id, IPv4), a MAC or an IPv6 address. */
-    private static final Pattern PERSONAL = Pattern.compile("([0-9][ .:-]?){7}"
-            + "|([0-9A-Fa-f]{2}[:.-]){5}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2}");
+    private static void line(StringBuilder out, String key, String value) {
+        out.append(key).append('=').append(value).append('\n');
+    }
+
+    /** The label for history and the notice. A proven reset comes from the verdict, never from rr. */
+    static String why(String verdict, String android) {
+        if (verdict == null || !verdict.matches("reset_proven (" + CAUSE_NAMES + ")")) return android;
+        String cause = verdict.substring("reset_proven ".length());
+        if ("kernel_panic".equals(cause)) return "kernel_panic";
+        return "aop_arc_timeout".equals(cause) || cause.endsWith("_watchdog") || cause.endsWith("_wdt")
+                ? "watchdog" : "hardware_reset";
+    }
 
     // Testers post reports publicly, so nothing is copied from the console unless a crash or reset pattern below
     // defines it. A rule emits its own words and captured fields; the rest of the line never leaves. Captures are

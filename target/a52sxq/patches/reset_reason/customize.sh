@@ -14,7 +14,7 @@ SET_METADATA "system" "system/etc/init/k4_reset_reason.rc" 0 0 644 "u:object_r:s
 [ -f "$CIL" ] || ABORT "reset_reason: plat_sepolicy.cil not found"
 [ -f "$VCIL" ] || ABORT "reset_reason: vendor_sepolicy.cil not found"
 if ! grep -q -x -F "(type k4_reset_reason)" "$CIL"; then
-    for t in init shell_exec toolbox_exec system_file proc block_device devpts logd logd_socket logdw_socket \
+    for t in init shell_exec toolbox_exec system_file proc proc_cmdline proc_uptime block_device devpts logd logd_socket logdw_socket \
         property_socket shell system_app dumpstate; do
         grep -q -x -F "(type $t)" "$CIL" || ABORT "reset_reason: type $t not in plat_sepolicy.cil, review sepolicy.cil"
     done
@@ -46,5 +46,5 @@ fi
 grep -q -x -F "(allow k4_reset_reason shell_exec (file (read getattr map execute open entrypoint)))" "$CIL" || \
     ABORT "reset_reason: rules missing from plat_sepolicy.cil"
 
-LOG "- Added k4_reset_reason (sys.k4.reset_reason: why the last restart happened, also on 6.12)"
+LOG "- Added k4_reset_reason (sys.k4.reset_verdict: was the last restart a reset; sys.k4.reset_round: kernel round)"
 unset SRC SYS CIL VCIL RULE t a PC

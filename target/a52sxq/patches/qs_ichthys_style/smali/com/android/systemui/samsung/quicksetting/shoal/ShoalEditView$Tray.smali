@@ -46,13 +46,13 @@
         }
     .end annotation
 
-    .line 1318
+    .line 1334
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 1319
+    .line 1335
     invoke-direct {p0, p2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1312
+    .line 1328
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -61,53 +61,53 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->surface:Landroid/graphics/Paint;
 
-    .line 1313
+    .line 1329
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
-    .line 1314
+    .line 1330
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
-    .line 1315
+    .line 1331
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->shownHeight:I
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->targetHeight:I
 
-    .line 1320
+    .line 1336
     const/4 v2, 0x0
 
     invoke-virtual {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setWillNotDraw(Z)V
 
-    .line 1321
+    .line 1337
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setClipChildren(Z)V
 
-    .line 1322
+    .line 1338
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setClickable(Z)V
 
-    .line 1323
+    .line 1339
     new-instance v2, Landroid/widget/ScrollView;
 
     invoke-direct {v2, p2}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
-    .line 1324
+    .line 1340
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     const/4 v2, 0x2
 
     invoke-virtual {p2, v2}, Landroid/widget/ScrollView;->setOverScrollMode(I)V
 
-    .line 1325
+    .line 1341
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
@@ -118,14 +118,14 @@
 
     invoke-virtual {p0, p2, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1326
+    .line 1342
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p2, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1327
+    .line 1343
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -142,7 +142,7 @@
 
     invoke-virtual {p2, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1328
+    .line 1344
     return-void
 .end method
 
@@ -151,7 +151,7 @@
 .method synthetic lambda$onMeasure$0$com-android-systemui-samsung-quicksetting-shoal-ShoalEditView$Tray(IILandroid/animation/ValueAnimator;)V
     .registers 5
 
-    .line 1371
+    .line 1387
     int-to-float v0, p1
 
     sub-int/2addr p2, p1
@@ -178,17 +178,17 @@
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->shownHeight:I
 
-    .line 1372
+    .line 1388
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->requestLayout()V
 
-    .line 1373
+    .line 1389
     return-void
 .end method
 
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 11
 
-    .line 1390
+    .line 1406
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getWidth()I
 
     move-result v0
@@ -201,7 +201,7 @@
 
     int-to-float v1, v1
 
-    .line 1391
+    .line 1407
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     const/high16 v3, 0x41b00000    # 22.0f
@@ -212,7 +212,7 @@
 
     int-to-float v2, v2
 
-    .line 1392
+    .line 1408
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->surface:Landroid/graphics/Paint;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -223,12 +223,12 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1393
+    .line 1409
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->reset()V
 
-    .line 1394
+    .line 1410
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     new-instance v4, Landroid/graphics/RectF;
@@ -279,14 +279,14 @@
 
     invoke-virtual {v3, v4, v1, v5}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;[FLandroid/graphics/Path$Direction;)V
 
-    .line 1396
+    .line 1412
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->surface:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1397
+    .line 1413
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -297,7 +297,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1398
+    .line 1414
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
     invoke-virtual {v1}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -308,17 +308,17 @@
 
     div-float/2addr v1, v3
 
-    .line 1399
+    .line 1415
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
 
-    .line 1400
+    .line 1416
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     invoke-virtual {v4, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1401
+    .line 1417
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     new-instance v5, Landroid/graphics/RectF;
@@ -333,14 +333,14 @@
 
     invoke-virtual {v4, v5, v7, v8, v6}, Landroid/graphics/Path;->arcTo(Landroid/graphics/RectF;FFZ)V
 
-    .line 1402
+    .line 1418
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     sub-float v2, v0, v2
 
     invoke-virtual {v4, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 1403
+    .line 1419
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     new-instance v4, Landroid/graphics/RectF;
@@ -355,21 +355,21 @@
 
     invoke-virtual {v2, v4, v0, v8, v6}, Landroid/graphics/Path;->arcTo(Landroid/graphics/RectF;FFZ)V
 
-    .line 1404
+    .line 1420
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->edge:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1405
+    .line 1421
     return-void
 .end method
 
 .method protected onLayout(ZIIII)V
     .registers 10
 
-    .line 1382
+    .line 1398
     const/4 p1, 0x0
 
     move p3, p1
@@ -381,12 +381,12 @@
 
     if-ge p3, p5, :cond_21
 
-    .line 1383
+    .line 1399
     invoke-virtual {p0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getChildAt(I)Landroid/view/View;
 
     move-result-object p5
 
-    .line 1384
+    .line 1400
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getPaddingTop()I
 
     move-result v0
@@ -405,12 +405,12 @@
 
     invoke-virtual {p5, p1, v0, v1, v2}, Landroid/view/View;->layout(IIII)V
 
-    .line 1382
+    .line 1398
     add-int/lit8 p3, p3, 0x1
 
     goto :goto_2
 
-    .line 1386
+    .line 1402
     :cond_21
     return-void
 .end method
@@ -418,10 +418,10 @@
 .method protected onMeasure(II)V
     .registers 12
 
-    .line 1334
+    .line 1350
     nop
 
-    .line 1335
+    .line 1351
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
     move-result v0
@@ -432,12 +432,12 @@
 
     if-eqz v0, :cond_34
 
-    .line 1336
+    .line 1352
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result p2
 
-    .line 1337
+    .line 1353
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getPaddingTop()I
 
     move-result v0
@@ -454,7 +454,7 @@
 
     move-result v0
 
-    .line 1338
+    .line 1354
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     const/high16 v4, 0x42e00000    # 112.0f
@@ -471,7 +471,7 @@
 
     sub-int/2addr p2, v0
 
-    .line 1339
+    .line 1355
     const/high16 v0, -0x80000000
 
     invoke-static {p2, v0}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
@@ -486,27 +486,27 @@
 
     goto :goto_37
 
-    .line 1335
+    .line 1351
     :cond_34
     const v0, 0x7fffffff
 
-    .line 1341
+    .line 1357
     :goto_37
     invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V
 
-    .line 1345
+    .line 1361
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v3, v2}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
 
-    .line 1346
+    .line 1362
     instance-of v4, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available;
 
     if-eqz v4, :cond_83
 
-    .line 1347
+    .line 1363
     move-object v4, v3
 
     check-cast v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Available;
@@ -515,14 +515,14 @@
 
     move-result-object v4
 
-    .line 1348
+    .line 1364
     invoke-virtual {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->getVisibility()I
 
     move-result v5
 
     if-nez v5, :cond_83
 
-    .line 1349
+    .line 1365
     invoke-virtual {v3}, Landroid/view/View;->getMeasuredHeight()I
 
     move-result v5
@@ -543,7 +543,7 @@
 
     sub-int/2addr v5, v6
 
-    .line 1350
+    .line 1366
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v6}, Landroid/widget/ScrollView;->getMeasuredHeight()I
@@ -554,7 +554,7 @@
 
     const/4 v2, 0x1
 
-    .line 1351
+    .line 1367
     :cond_6c
     invoke-static {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->-$$Nest$fgetexpanded(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;)Z
 
@@ -562,30 +562,30 @@
 
     if-eq v2, v5, :cond_83
 
-    .line 1352
+    .line 1368
     invoke-static {v4, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->-$$Nest$fputexpanded(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;Z)V
 
-    .line 1353
+    .line 1369
     invoke-virtual {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$CappedScroll;->forceLayout()V
 
-    .line 1354
+    .line 1370
     invoke-virtual {v3}, Landroid/view/View;->forceLayout()V
 
-    .line 1355
+    .line 1371
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v2}, Landroid/widget/ScrollView;->forceLayout()V
 
-    .line 1356
+    .line 1372
     invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V
 
-    .line 1360
+    .line 1376
     :cond_83
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getMeasuredHeight()I
 
     move-result p1
 
-    .line 1361
+    .line 1377
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->targetHeight:I
 
     if-ltz p2, :cond_cc
@@ -598,19 +598,19 @@
 
     goto :goto_cc
 
-    .line 1363
+    .line 1379
     :cond_92
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->targetHeight:I
 
     if-eq p1, p2, :cond_d0
 
-    .line 1364
+    .line 1380
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->targetHeight:I
 
-    .line 1365
+    .line 1381
     iget p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->shownHeight:I
 
-    .line 1366
+    .line 1382
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
     if-eqz v2, :cond_a3
@@ -619,7 +619,7 @@
 
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 1367
+    .line 1383
     :cond_a3
     new-array v1, v1, [F
 
@@ -631,21 +631,21 @@
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
-    .line 1368
+    .line 1384
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
     const-wide/16 v2, 0x1ce
 
     invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 1369
+    .line 1385
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
     sget-object v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->SPRING:Landroid/animation/TimeInterpolator;
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 1370
+    .line 1386
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray$$ExternalSyntheticLambda0;
@@ -654,21 +654,21 @@
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1374
+    .line 1390
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->sizeAnim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->start()V
 
     goto :goto_d0
 
-    .line 1362
+    .line 1378
     :cond_cc
     :goto_cc
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->shownHeight:I
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->targetHeight:I
 
-    .line 1376
+    .line 1392
     :cond_d0
     :goto_d0
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->getMeasuredWidth()I
@@ -683,7 +683,7 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->setMeasuredDimension(II)V
 
-    .line 1377
+    .line 1393
     return-void
 
     :array_de
@@ -696,7 +696,7 @@
 .method show(Landroid/view/View;)V
     .registers 6
 
-    .line 1408
+    .line 1424
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getChildCount()I
@@ -719,18 +719,18 @@
 
     return-void
 
-    .line 1409
+    .line 1425
     :cond_13
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v0, v2, v2}, Landroid/widget/ScrollView;->scrollTo(II)V
 
-    .line 1410
+    .line 1426
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     invoke-virtual {v0}, Landroid/widget/ScrollView;->removeAllViews()V
 
-    .line 1411
+    .line 1427
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tray;->body:Landroid/widget/ScrollView;
 
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
@@ -743,6 +743,6 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1412
+    .line 1428
     return-void
 .end method

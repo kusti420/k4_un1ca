@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Tümünü kapat</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Tüm uygulamaları kapatmak için listede iki parmağınızı birbirine yaklaştırın.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">Uygulama sabitleme</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Güvenlik ayarlarında Pencereleri sabitle açıksa geçerli uygulamayı kartındaki raptiye simgesiyle sabitleyebilirsiniz.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">“Daha fazla güvenlik ayarı” bölümünde “Uygulamaların ekrana sabitlenmesine izin ver” açıksa geçerli uygulamayı kartındaki raptiye simgesiyle sabitleyebilirsiniz.</string>
     <string name="sec_ext_gpu_driver_add_checking">Sürücü kontrol ediliyor…</string>
     <string name="sec_ext_kernel_list_title">Çekirdek</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -179,8 +179,8 @@
     <string name="sec_ext_kernel_failed_title">Çekirdek değişikliği tamamlanamadı</string>
     <string name="sec_ext_kernel_failed_summary">%1$s yüklenemedi veya başlatılamadı. Çalışan çekirdek: %2$s (Linux %3$s). TWRP günlüğü: /cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">%1$s çekirdeğine geri dönüldü</string>
-    <string name="sec_ext_kernel_reverted_summary">TWRP ile yükleme yapıldığında %2$s yerine bu ROM sürümünün çekirdeği olan %1$s yüklenir. ROM güncellemesi ise seçili çekirdeği korur. %2$s çekirdeğini yeniden yüklemek için Çekirdeği değiştir… seçeneğini kullanın.</string>
-    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s güncellemesi %2$s çekirdeğini yeniden yükleyemedi (neden: %4$s). Telefon bu ROM sürümünün çekirdeği olan %1$s ile çalışıyor. %2$s çekirdeğini yeniden yüklemek için Çekirdeği değiştir… seçeneğini kullanın. TWRP günlüğü: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_reverted_summary">TWRP ile yükleme, %2$s yerine bu ROM’un çekirdeği %1$s çekirdeğini kurdu. ROM güncellemesi seçili çekirdeği korur. %2$s için Çekirdeği değiştir… seçeneğini kullanın.</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s güncellemesi %2$s çekirdeğini yükleyemedi (neden: %4$s). Şu an %1$s çalışıyor. %2$s için Çekirdeği değiştir… seçeneğini kullanın. Günlük: /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s çekirdeği K4_UN1CA %3$s sürümüne dahil olmadığından güncelleme bu ROM sürümünün çekirdeği olan %1$s ile tamamlandı.</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (orijinal, 2021)</item>

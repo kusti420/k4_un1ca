@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Музикален режим само с бутони при изключен Android. Изкл.: Abyss не оставя следа в системата, докато не го включите</string>
+    <string name="sec_ext_abyss_title">Контролен център на Abyss</string>
+    <string name="sec_ext_abyss_summary">Вход в Abyss, Bluetooth, интернет, модули</string>
+    <string name="k4_diagnostics_title">Разширена диагностика</string>
+    <string name="k4_diagnostics_summary">Записване на събития от устройството и споделяне на диагностичен ZIP</string>
+    <string name="sec_ext_aod_brightness_title">Яркост на AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Най-висока (стара)</string>
+    <string name="k4_reset_title">Кое recovery е инсталирано?</string>
+    <string name="k4_reset_unknown">Не знам със сигурност</string>
+    <string name="k4_reset_stop">Нулирането е спряно. Проверете своето recovery и прочетете инструкциите по-горе.</string>
+    <string name="k4_reset_help">От „Настройки“ този телефон може да се нулира само с recovery на Samsung или K4. Ако не сте сигурни, откажете. Архивирайте файловете извън телефона и проверете паролата за акаунта си за Google. За да изтриете окончателно приложенията, настройките и вътрешните файлове, отворете recovery ръчно.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → въведете yes и потвърдете. Swipe to Factory Reset запазва вътрешните файлове.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → въведете yes и потвърдете. Рестартирайте в OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Изсветляване на екрана за HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Увеличава яркостта на екрана, докато се показват HDR видеоклипове и снимки. Изключете, за да запазите обичайната яркост.</string>
+    <string name="sec_ext_adaptive_delay_title">Забавяне на адаптивната плавност</string>
+    <string name="sec_ext_adaptive_delay_summary">Преминаване към 60 Hz %1$s след последното докосване; при слаба светлина остава 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Използва се само когато Плавност на движението е на Адаптивно</string>
+    <string name="sec_ext_home_depth_clock_title">Часовник с дълбочина на началния екран</string>
+    <string name="sec_ext_home_depth_clock_summary">Голям часовник зад човека или обекта в тапет от редактора за тапети на Галерия. Показва се само на началния екран, дори тапетът да е зададен и за двата екрана</string>
+    <string name="sec_ext_home_depth_clock_position_title">Позиция на часовника</string>
+    <string name="sec_ext_home_depth_clock_color_title">Цвят на часовника</string>
+    <string name="sec_ext_home_depth_clock_style_title">Стил на часовника</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Променете го в Тапет и стил &gt; Галерия: изберете снимката, после Задаване като тапет &gt; Начален екран</string>
+    <string name="sec_ext_zram_zstd_title">По-силна компресия на RAM (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Побират се повече приложения в паметта, но се натоварва повече CPU. Влиза в сила след рестарт.</string>
+    <string name="sec_ext_pure_black_title">Тъмен режим с чисто черно</string>
+    <string name="sec_ext_pure_black_summary">Истинско черно вместо тъмносиво в приложенията, които следват тъмната тема на Android. Картите и панелите на One UI не се променят.</string>
+    <string name="sec_ext_shoal_qs_title">Бърз панел IchthysOS (експериментален)</string>
+    <string name="sec_ext_shoal_qs_summary">Бързи настройки с вид на IchthysOS. Мрежата и бутоните на Good Lock QuickStar и оформлението на One UI не важат, докато е вкл. При промяна лентата на състоянието се рестартира</string>
+    <string name="sec_ext_shoal_accent_title">Акцентен цвят</string>
+    <string name="sec_ext_shoal_accent_summary">Активните панели, точките, секундите на часовника и плъзгачите са в цвета на темата, както в IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Часовник в свития панел</string>
+    <string name="sec_ext_shoal_clock_summary">Часовникът на IchthysOS със секунди и в свития панел. При промяна лентата на състоянието се рестартира</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Вибрация на бутоните</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Вибриране при включване или изключване на бутон и при продължително натискане</string>
+    <string name="sec_ext_shoal_slider_title">Плъзгач за яркост</string>
+    <string name="sec_ext_shoal_slider_summary">Показване на плъзгача за яркост в бързия панел</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Плъзгач за яркост под бутоните</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Поставяне на плъзгача за яркост под бутоните в панела</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Вибрация на плъзгача за яркост</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Вибриране при плъзгане на плъзгача за яркост</string>
+    <string name="sec_ext_shoal_auto_pills_title">Бутони за автом. яркост</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Показване на бутоните за минимална и автоматична яркост до плъзгача</string>
+    <string name="sec_ext_shoal_floor_title">Минимална автоматична яркост</string>
+    <string name="sec_ext_shoal_floor_summary">Автоматичната яркост никога не пада под минимума, зададен на плъзгача</string>
+    <string name="sec_ext_shoal_weather_title">Времето в горната част</string>
+    <string name="sec_ext_shoal_weather_summary">Състояние, температура и най-висока и най-ниска за деня от Времето на One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Запазване мястото на плейъра</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Запазва мястото на закачения мултимедиен плейър, когато нищо не се възпроизвежда</string>
+    <string name="sec_ext_shoal_dock_custom_title">Четвърти мултимедиен бутон</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Добавяне на първото персонализирано действие на приложението към закачения мултимедиен плейър</string>
+    <string name="sec_ext_shoal_show_edit_title">Бутон за редактиране</string>
+    <string name="sec_ext_shoal_show_edit_summary">Показване на бутона, който отваря редактора на панелите</string>
+    <string name="sec_ext_shoal_notes_title">Страница за бележки</string>
+    <string name="sec_ext_shoal_notes_summary">Страница за бележки вляво от бутоните в панела</string>
+    <string name="sec_ext_slim_recents_title">Slim скорошни (експериментално)</string>
+    <string name="sec_ext_slim_recents_summary">Бутонът за скорошни отваря страничен панел с приложения, както в IchthysOS, вместо екрана за скорошни на One UI. Жестовете с плъзгане още отварят екрана на One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Използване на Slim скорошни</string>
+    <string name="sec_ext_slim_recents_panel_category">Панел</string>
+    <string name="sec_ext_slim_recents_gravity_title">Позиция на панела</string>
+    <string name="sec_ext_slim_recents_scale_title">Размер на панела</string>
+    <string name="sec_ext_slim_recents_expanded_title">Миниатюри в картите</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Максимален брой приложения</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Заобленост на ъглите на картите</string>
+    <string name="sec_ext_slim_recents_animation_title">Анимация при отваряне и затваряне</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Скрити приложения</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Пакет икони</string>
+    <string name="sec_ext_slim_recents_membar_category">Лента на паметта</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Показване на лента за RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Показване на лента за използваната памет в горната част на панела</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Изчистване с продълж. натискане</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Натиснете продължително лентата на паметта, за да затворите всички скорошни приложения освен любимите</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Цвят на лентата за RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Цвят на текста за RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Странична лента с приложения</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Показване на странична лента</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Колона с избрани приложения на другия край на екрана, докато панелът е отворен. Плъзнете приложение настрани, за да се стартира, когато скорошните се затворят</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Приложения в страничната лента</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Размер на страничната лента</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Скриване на имената</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Отваряне заедно с панела</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Цвят на фона на страничната лента</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Цвят на текста в страничната лента</string>
+    <string name="sec_ext_slim_recents_tips_title">Съвети</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Предишно приложение</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Натиснете бутона за скорошни отново, за да превключите към предишното приложение.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Опции на картите</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Задръжте карта за информация, разделен екран и принудително спиране или иконата ѝ, за да я добавите в любими.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Затваряне на всички приложения</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Съберете списъка с два пръста, за да затворите всички приложения.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Закачане на приложение</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Когато „Разрешаване на закачване на приложения на екрана“ е включено в „Още настройки за защита“, кабарчето на картата на текущото приложение го закача.</string>
+    <string name="sec_ext_oneui6_volume_title">Плъзгач за звука One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Плъзгачът за звука на One UI от IchthysOS: тънка капсула с текущата стъпка</string>
+    <string name="keywords_sec_ext_screen_resolution">Разделителна способност на екрана, Разделителна способност, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Показване в приложенията</string>
+    <string name="sec_ext_drawer_icon_summary">Добавяне на икона за настройките на K4_UN1CA в екрана за приложения</string>
+    <string name="sec_ext_charging_in_use_title">Пълна скорост на зареждане при употреба</string>
+    <string name="sec_ext_charging_in_use_summary">Без забавяне на зареждането, когато телефонът се затопли при употреба. Зарежда по-бързо, но загрява повече. Защитата на батерията от прегряване остава включена.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Предишната разделителна способност ще се възстанови след %1$d сек.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Запазване на тази разделителна способност?</string>
+    <string name="sec_ext_screen_resolution_custom">По избор</string>
+    <string name="sec_ext_screen_resolution_keep">Запазване</string>
+    <string name="sec_ext_screen_resolution_native">Собствена FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Връщане</string>
+    <string name="sec_ext_screen_resolution_title">Разделителна способност на екрана</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Мащабирането на екрана не е налично при 540p. Изберете разделителна способност HD+ или Собствена, за да го промените.</string>
+    <string name="sec_ext_category_home_clock">Часовник на началния екран</string>
+    <string name="sec_ext_category_experimental">Експериментални</string>
+    <string name="sec_ext_category_kernel">Ядро</string>
+    <string name="sec_ext_category_graphics">Графика</string>
+    <string name="sec_ext_category_performance">Батерия и памет</string>
+    <string name="sec_ext_gpu_driver_active_title">Използван GPU драйвер</string>
+    <string name="sec_ext_gpu_driver_title">GPU драйвер</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (активен)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Това стартиране без root използва драйвера на производителя. Изборът ви е запазен за стартиранията с root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Избран: %1$s. Рестартирайте, за да се използва.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Изисква се рестарт</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s ще се използва след рестарт. Дотогава остава активен %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Рестартиране сега</string>
+    <string name="sec_ext_gpu_driver_failed_title">Смяната на GPU драйвера е отменена</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Телефонът не завърши стартирането с %1$s, затова се върна към %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (активен, монтиран от %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">Чрез %2$s се монтира %1$s, затова той се използва независимо от избора тук. За друг драйвер деактивирайте модула %3$s в %2$s и рестартирайте.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">вашия root мениджър</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (в /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Драйвер от модул %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Добавен драйвер</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (добавен: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (модул %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU драйверът не е наличен</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s липсва или е повреден, затова се използва %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU драйверът не е инсталиран</string>
+    <string name="sec_ext_gpu_driver_add_title">Добавяне на драйвер…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Инсталиране на драйвер за Adreno от zip файл (модул с драйвер или само библиотеките)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Проверка на драйвера…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s е добавен</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Да се използва ли като GPU драйвер? Инсталира се при следващия рестарт. Ако телефонът не завърши стартирането с него, следващият рестарт връща %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Използване</string>
+    <string name="sec_ext_gpu_driver_add_later">По-късно</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Драйверът не е добавен</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">В този файл няма драйвер за Adreno (липсва libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Този драйвер има само 32-битови библиотеки (lib/). Телефонът изисква 64-битовите (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Драйверът е непълен. Липсва: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s не е 64-битова ARM библиотека.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Този файл не е библиотека на драйвер за Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s няма версия за Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Драйверът е твърде голям (над %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Това не е zip файл.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s вече е в списъка.</string>
+    <string name="sec_ext_gpu_driver_err_space">Няма достатъчно свободно място за съхранение.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Файлът не можа да бъде прочетен или копиран.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Премахване на драйвер…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Премахване на драйвер</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s идва от модула %3$s на %2$s. За да го премахнете, деинсталирайте или деактивирайте модула в %2$s и рестартирайте. Да се скрие ли вместо това от списъка?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s е монтиран от %2$s от модула %3$s и се използва независимо от избора тук. За да го премахнете, деинсталирайте или деактивирайте модула в %2$s и рестартирайте.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Скриване</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Да се изтрие ли %1$s? Файловете му се изтриват при следващия рестарт.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Да се изтрие ли %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Изтриване</string>
+    <string name="sec_ext_gpu_driver_cancel">Отказ</string>
+    <string name="sec_ext_kbhealth_title">Състояние на keybox</string>
+    <string name="sec_ext_kbhealth_checking">Проверка…</string>
+    <string name="sec_ext_kbhealth_valid">Валидна до %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Изтича на %1$s. Не можа да се провери дали е анулирана (офлайн?)</string>
+    <string name="sec_ext_kbhealth_expired">Изтекла на %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">АНУЛИРАНА (компрометиран ключ)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">АНУЛИРАНА (софтуерен дефект)</string>
+    <string name="sec_ext_kbhealth_revoked_other">АНУЛИРАНА от Google</string>
+    <string name="sec_ext_kbhealth_suspended">Временно спряна от Google</string>
+    <string name="sec_ext_kbhealth_software">Софтуерна keybox: не минава проверката за цялост на устройството</string>
+    <string name="sec_ext_kbhealth_unreadable">Намерена е keybox, но не може да се прочете</string>
+    <string name="sec_ext_kbhealth_none">Няма намерена keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Няма намерен модул с keybox. Използва се keybox на ROM по-горе.</string>
+    <string name="sec_ext_kbhealth_unavailable">Състоянието не е налично. Докоснете за нова проверка.</string>
+    <string name="sec_ext_kbhealth_source">От %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Внимание</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store не е в списъка с цели на вашия keybox модул</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Активни са два слоя Play Integrity: изключете превключвателя Play Integrity Fix или модула PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Активни са два слоя Play Integrity: изключете този превключвател или модула PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Изкл.: модулът %1$s отговаря за Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Обновяване на профила в Play</string>
+    <string name="sec_ext_play_profile_summary">Изчистване на данните на Play Store, за да регистрира устройството отново</string>
+    <string name="sec_ext_play_profile_dialog_title">Обновяване на профила на устройството в Play?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Данните на Play Store (настройки, история на търсенията) ще бъдат изчистени. Приложенията и акаунтът за Google остават. После рестартирайте телефона и отворете Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Изчистване</string>
+    <string name="sec_ext_play_profile_dialog_negative">Отказ</string>
+    <string name="sec_ext_play_profile_done">Данните на Play Store са изчистени. Рестартирайте и отворете Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Данните на Play Store не можаха да бъдат изчистени</string>
+    <string name="sec_ext_kernel_active_title">Използвано ядро</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Не е вградено ядро\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ядро, което не е вградено</string>
+    <string name="sec_ext_kernel_title">Смяна на ядрото…</string>
+    <string name="sec_ext_kernel_summary">Вградени: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Ядро</string>
+    <string name="sec_ext_kernel_list_running">%1$s - работи</string>
+    <string name="sec_ext_kernel_switch_title">Да се премине ли към %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Да се преинсталира ли %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Експериментално ядро: може да не стартира или някои функции да не работят.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, по-старото ядро, компилирано с тази ROM. Включен root (ReSukiSU със скриване на root чрез SUSFS). Някои по-нови системни актуализации от Google Play не работят с него.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 с root (ReSukiSU) като модул, без скриване на root чрез SUSFS. Има съобщения за случайни рестарти на някои телефони; поправката още не е потвърдена.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, ядрото по подразбиране на тази ROM. Вградени root (ReSukiSU) и скриване със SUSFS. Съобщения за случайни рестарти при някои телефони; поправката не е потвърдена.</string>
+    <string name="sec_ext_kernel_msg_how">Телефонът се рестартира в TWRP, инсталира ядрото и се рестартира сам (около минута). Не го пипайте междувременно.</string>
+    <string name="sec_ext_kernel_msg_default">Това записва отново ядрото на тази версия на ROM (boot, vendor_boot и dtbo) точно както го инсталира ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Ако телефонът не стартира: отворете TWRP (изключете го, после задръжте бутона за усилване на звука + бутона за захранване със свързан USB кабел), докоснете Install и флашнете %1$s. Файлът остава там, докато е избрано друго ядро.</string>
+    <string name="sec_ext_kernel_msg_ota">Актуализацията на ROM запазва %2$s: инсталира новата версия, после пакета на %2$s, вграден в нея. Ако това не успее, телефонът стартира с %1$s и тази страница го съобщава.</string>
+    <string name="sec_ext_kernel_install">Рестарт и инсталиране</string>
+    <string name="sec_ext_kernel_cancel">Отказ</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Подготовка на ядрото…</string>
+    <string name="sec_ext_kernel_err_title">Ядрото не е сменено</string>
+    <string name="sec_ext_kernel_err_damaged">Вграденият пакет на %1$s е повреден (несъответствие на контролната сума). Нищо не е променено.</string>
+    <string name="sec_ext_kernel_err_space">Няма достатъчно свободно място за пакетите с ядра. Нищо не е променено.</string>
+    <string name="sec_ext_kernel_err_space_at">Няма достатъчно свободно място в %1$s (свободни %2$d MB, нужни %3$d MB). Нищо не е променено.</string>
+    <string name="sec_ext_kernel_msg_lock">Телефонът ви има заключване на екрана: recovery може да поиска вашия PIN, шаблон или парола, преди да инсталира ядрото. Въведете ги там, за да продължите.</string>
+    <string name="sec_ext_kernel_err_io">Инсталационните файлове не можаха да бъдат подготвени. Нищо не е променено.</string>
+    <string name="sec_ext_kernel_err_queued">Друга задача за recovery вече чака. Рестартирайте в recovery, за да се изпълни, и опитайте отново. Ако не сте я стартирали вие, първо архивирайте данните си, защото тя може да ги изтрие.</string>
+    <string name="sec_ext_kernel_err_reboot">Телефонът не можа да се рестартира в TWRP. Нищо не е променено.</string>
+    <string name="sec_ext_kernel_warn_tethering">Тази ROM не можа да провери дали %1$s може да изпълнява версия %2$s на Tethering. Ако не може, телефонът може да не стартира с %1$s. Тогава рестартирайте в TWRP, флашнете тази ROM отново и запазете текущото си ядро.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s не може да изпълнява версия %2$s на Tethering, инсталирана със системна актуализация от Google Play: телефонът няма да стартира. Текущото ви ядро (%3$s) се запазва.</string>
+    <string name="sec_ext_kernel_switch_anyway">Смяна въпреки това</string>
+    <string name="sec_ext_kernel_err_tethering">Тази ROM не може да потвърди, че %1$s поддържа версия %2$s на Tethering. Запазете текущото си ядро (%3$s). Ръчното флашване на %1$s в TWRP прескача тази проверка и може да доведе до безкрайно рестартиране. Изчакайте съвместима версия на ROM.</string>
+    <string name="sec_ext_kernel_done_title">Ядрото е инсталирано</string>
+    <string name="sec_ext_kernel_done_summary">%1$s работи (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Смяната на ядрото не завърши</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s не беше инсталирано или не стартира. Работи: %2$s (Linux %3$s). Дневник на TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Отново %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%1$s, ядрото на тази ROM, замени %2$s: така става при флашване в TWRP (актуализация на ROM запазва ядрото). Ползвайте „Смяна на ядрото…“ за %2$s.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Обновяването до K4_UN1CA %3$s не инсталира %2$s (причина: %4$s), затова работи %1$s от ROM. Ползвайте „Смяна на ядрото…“ за %2$s. Дневник: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s не е вградено в K4_UN1CA %3$s, затова актуализацията остави %1$s, ядрото на тази версия на ROM.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Автоматично</item>
+        <item>Автоматично, по-ярко</item>
+        <item>Най-ниска</item>
+        <item>Ниска</item>
+        <item>Средна</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 секунда</item>
+        <item>1,5 секунди</item>
+        <item>2 секунди</item>
+        <item>2,5 секунди</item>
+        <item>3 секунди</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Автоматично (зад обекта)</item>
+        <item>Горе</item>
+        <item>В средата</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Автоматично</item>
+        <item>Бял</item>
+        <item>Цвят на темата</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (фабричен, 2021)</item>
+        <item>V@0530.55.1 (фабричен, 2025)</item>
+        <item>V@0849.0 (сеп. 2025, по подразб.)</item>
+        <item>V@0863.1 (дек. 2025)</item>
+    </string-array>
+</resources>

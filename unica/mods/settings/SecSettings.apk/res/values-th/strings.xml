@@ -9,7 +9,7 @@
     <string name="sec_ext_dialog_reboot_positive">รีสตาร์ท</string>
     <string name="sec_ext_dialog_reboot_title">จำเป็นต้องรีสตาร์ท</string>
     <string name="sec_ext_extra_settings_title">การตั้งค่าเพิ่มเติม</string>
-    <string name="sec_ext_games_spoof_title">ปลดล็อค FPS ที่สูงขี้นในเกม</string>
+    <string name="sec_ext_games_spoof_title">ปลดล็อค FPS ที่สูงขึ้นในเกม</string>
     <string name="sec_ext_keybox_toast_error">มีปัญหาบางอย่างเกิดขึ้น</string>
     <string name="sec_ext_max_refresh_rate_title">บังคับให้รีเฟรชเรทหน้าจอสูงตลอด</string>
     <string name="sec_ext_native_blur_title">เปิดใช้งาน live blur</string>
@@ -17,7 +17,7 @@
     <string name="sec_ext_pif_toast_error">มีปัญหาบางอย่างเกิดขึ้น</string>
     <string name="sec_ext_pif_toast_up_to_date">"คุณกำลังใช้เวอร์ชั่นล่าสุด"</string>
     <string name="sec_ext_pif_toast_updated">อัพเดทเสร็จสมบูรณ์</string>
-    <string name="sec_ext_rom_version_title">เวอรชั่นรอม</string>
+    <string name="sec_ext_rom_version_title">เวอร์ชัน ROM</string>
     <string name="sec_ext_secure_ss_title">อนุญาตให้ถ่ายภาพหน้าจอในแอพที่ไม่อนุญาต</string>
     <string name="sec_ext_settings_title">การตั้งค่า K4_UN1CA</string>
     <string name="sec_ext_spoof_settings_title">การตั้งค่าสปูฟ</string>

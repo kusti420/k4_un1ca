@@ -1,4 +1,4 @@
 id=a52sxq_reset_reason
-name=Galaxy A52s 5G: reason of the last reset
+name=Galaxy A52s 5G: proven reset verdict and kernel round
 author=kusti420
-description=The 6.12 kernels have no /proc/reset_reason, so a kernel panic, a watchdog or a PMIC reset looked like a plain "reboot" (#11257/#11520, #11588). Once per boot /system/bin/k4_reset_reason (root, own enforcing domain, read-only) reads the Samsung bootloader's last_rst_reason from the ap_health record of the debug partition (5.4 layout) and sets sys.k4.reset_reason (KPON, DPON, WPON, ... as on 5.4), sys.k4.reset_raw, sys.k4.reset_unexpected and the bounded persist.sys.bootreset_history (newest first, up to 10 in 91 bytes); on 5.4 it copies /proc/reset_reason. Bug reports and Advanced diagnostics show it. --consume (clear the record as 5.4 does) is not used at boot until it has run on a phone.
+description=Once per boot /system/bin/k4_reset_reason (root, own enforcing domain, read-only) compares the bootloader's reset counter with the previous boot, reads its ten log entries, the shutdown record init leaves and the kernel round, and sets sys.k4.reset_verdict (reset proven, power key held, orderly restart proven or unknown). rr is only shown raw. Advanced diagnostics puts it in the report.

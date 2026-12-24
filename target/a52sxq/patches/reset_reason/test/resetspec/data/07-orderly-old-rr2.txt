@@ -1,0 +1,11 @@
+# constructed: 06 with the rr=2 that 6.12 leaves behind
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=739
+rwc_now=739
+rr=2
+prev_boot_t=1700000000
+boot_t=1700000389
+android_shutdown_t=1700000137
+console_end=missing

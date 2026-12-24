@@ -12,6 +12,12 @@ assert re.search(r'RADIO_AUTH\}" android:exported="true" android:directBootAware
                  (SRC.parent/'apply.py').read_text()), 'the radio provider must be directBootAware'
 SOURCES = [SRC/'ui/K4Moments.java', SRC/'settings/K4Radio.java', SRC/'settings/K4RadioProvider.java']
 STUBS = {
+# K4Wake has its own test (test_wake); here only who reaches it.
+# test_freeze has the collector; here only the provider's other methods are called.
+'com.samsung.android.settings.extended.ui.K4Freeze': 'public class K4Freeze{public static String snapshot(){return "";}}',
+'com.samsung.android.settings.extended.ui.K4Wake': '''
+public class K4Wake{public static String calls="";
+ static void screen(android.content.Context c,boolean on,long at){calls+=on?"on ":"off ";}}''',
 'android.content.ContentProvider': '''public abstract class ContentProvider{
  public static Context context; public Context getContext(){return context;}
  public abstract boolean onCreate(); public android.os.Bundle call(String m,String a,android.os.Bundle e){return null;}
@@ -72,6 +78,7 @@ public class Bridge{
 HARNESS = r'''package com.android.systemui.k4;
 import com.samsung.android.settings.extended.ui.Bridge;
 import com.samsung.android.settings.extended.ui.K4RadioProvider;
+import com.samsung.android.settings.extended.ui.K4Wake;
 import java.util.*;
 
 public class MomentHarness{
@@ -338,12 +345,16 @@ public class MomentHarness{
   Bridge.busy(true);
   for(int uid:new int[]{0,1000,2000,10078,1010077}){
    android.os.Binder.uid=uid;
-   for(String method:new String[]{"radio","other"}){
+   for(String method:new String[]{"radio","wake_on","wake_off","other"}){
     try{provider.call(method,null,null);throw new AssertionError("accepted "+uid);}catch(SecurityException refused){}
    }
   }
   android.os.Binder.uid=10077;
   if(provider.call("other",null,null)!=null)throw new AssertionError("unknown method");
+  // The counters are read also while a radio read runs; another caller never reached them.
+  if(!K4Wake.calls.isEmpty())throw new AssertionError(K4Wake.calls);
+  provider.call("wake_off",null,null); provider.call("wake_on",null,null);
+  if(!K4Wake.calls.equals("off on "))throw new AssertionError(K4Wake.calls);
   if(!provider.call("radio",null,null).getString("radio").equals("status=busy\n"))throw new AssertionError("second read started");
   Bridge.busy(false);
   // No /system/bin/logcat on the host: the failure is reported, and the reader is free again.

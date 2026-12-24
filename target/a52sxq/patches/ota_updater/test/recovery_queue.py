@@ -29,6 +29,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.io.FileDescriptor;
 
 class QueueTest {
     static final File ORS = new File("cache/openrecoveryscript");
@@ -78,6 +79,8 @@ class QueueTest {
     }
     static int links;
     static void unpublish(Path path) throws IOException {
+        if (mode.equals("cleanup-delete-failure") && path.getFileName().toString().equals("openrecoveryscript"))
+            throw new IOException("disk error");
         Files.delete(path);
         // Stop at a named removal, whatever order the source removes in.
         boolean command = path.getFileName().toString().equals("command");
@@ -88,8 +91,49 @@ class QueueTest {
     static class PowerManager {
         void reboot(String target) {
             if (!target.equals("recovery")) throw new AssertionError(target);
+            if (mode.equals("powercut")) Os.powerCut();
             if (mode.startsWith("refuse") || mode.startsWith("die-retract")) throw new SecurityException("mock refused reboot");
             Runtime.getRuntime().halt(72); // an accepted reboot does not return through finally
+        }
+    }
+    // android.system on the host. "durable" is what a power cut keeps of the folder: the names present at the last fsync.
+    static class ErrnoException extends Exception {}
+    static class OsConstants { static final int O_RDONLY = 0; }
+    static class Os {
+        static final Map<Path, Path> durable = new HashMap<>(); // name -> a hard link that outlives its removal
+        static int failures;
+        static void settle() {
+            try {
+                Path shadow = Files.createTempDirectory(Path.of("."), "disk");
+                for (File name : new File[] {ORS, new File(ORS.getParentFile(), "command")}) {
+                    Path path = name.toPath().toAbsolutePath();
+                    durable.remove(path);
+                    if (Files.exists(path)) durable.put(path, Files.createLink(shadow.resolve(name.getName()), path));
+                }
+            } catch (IOException e) { throw new UncheckedIOException(e); }
+        }
+        static final Map<FileDescriptor, Path> open = new HashMap<>();
+        static FileDescriptor open(String path, int flags, int perms) throws ErrnoException {
+            if (mode.startsWith("sync-open-failure")) throw new ErrnoException();
+            FileDescriptor fd = new FileDescriptor();
+            Os.open.put(fd, Path.of(path));
+            return fd;
+        }
+        static void fsync(FileDescriptor fd) throws ErrnoException {
+            if (mode.contains("sync-failure") && (!mode.endsWith("-once") || failures++ == 0)) throw new ErrnoException();
+            if (mode.equals("die-sync")) Runtime.getRuntime().halt(71);
+            settle();
+        }
+        static void close(FileDescriptor fd) { Os.open.remove(fd); }
+        static void powerCut() {
+            try {
+                for (File name : new File[] {ORS, new File(ORS.getParentFile(), "command")}) {
+                    Path path = name.toPath().toAbsolutePath();
+                    Files.deleteIfExists(path);
+                    if (durable.containsKey(path)) Files.createLink(path, durable.get(path));
+                }
+            } catch (IOException e) { throw new UncheckedIOException(e); }
+            Runtime.getRuntime().halt(71);
         }
     }
     static class SharedPreferences {
@@ -102,7 +146,7 @@ class QueueTest {
         boolean contains(String k){return data.containsKey(k);}
         String getString(String k,String def){return data.getProperty(k,def);}
         int getInt(String k,int def){return Integer.parseInt(getString(k,Integer.toString(def)));}
-        SharedPreferences putString(String k,String v){data.setProperty(k,v);return this;}
+        SharedPreferences putString(String k,String v){if (v == null) data.remove(k); else data.setProperty(k,v);return this;}
         SharedPreferences putInt(String k,int v){return putString(k,Integer.toString(v));}
         SharedPreferences remove(String k){data.remove(k);return this;}
         SharedPreferences putLong(String k,long v){return putString(k,Long.toString(v));}
@@ -122,6 +166,7 @@ class QueueTest {
             }
             try(OutputStream out=Files.newOutputStream(STORE)){data.store(out,null);}
             catch(IOException e){throw new UncheckedIOException(e);}
+            if (mode.endsWith("-powercut") && !data.containsKey("installing")) Os.powerCut();
             if (mode.equals("publish-transient") && data.containsKey("installing")) {
                 try { Files.writeString(ORS.toPath(), "print independent\n", StandardOpenOption.CREATE_NEW); }
                 catch(IOException e){throw new UncheckedIOException(e);}
@@ -145,8 +190,20 @@ class QueueTest {
     static class Failure extends IOException { Failure(String detail, Reason reason) { super(detail); } }
     public static void main(String[] args) throws Exception {
         mode=args[0];
+        if(mode.endsWith("powercut")) Os.settle(); // what is there at the start is on disk
+        if(mode.equals("twice-commit-transient")) {
+            System.out.println("announce=" + cleanup(new Context()));
+            System.out.println("announce=" + cleanupMissed(new Context())); return;
+        }
+        if(mode.equals("open") || mode.equals("secondary-open")) {
+            // By name, so that a source without it answers "nothing ran" and fails on behaviour.
+            Object ran = false;
+            try { ran = QueueTest.class.getDeclaredMethod("cleanupMissed", Context.class).invoke(null, new Context()); }
+            catch (NoSuchMethodException absent) {}
+            System.out.println("announce=" + ran); return;
+        }
         if(mode.equals("pending")) { System.out.println("pending=" + recoveryPending()); return; }
-        if(mode.equals("cleanup") || mode.equals("secondary") || mode.equals("missing")
+        if(mode.equals("cleanup") || mode.startsWith("cleanup-") || mode.equals("secondary") || mode.equals("missing")
                 || mode.equals("die-cleanup")) System.out.println("announce=" + cleanup(new Context()));
         else if(mode.equals("kernel")) {
             if (!KernelModel.writeOrs(ORS,"print kernel-test\n")) System.exit(2);
@@ -168,6 +225,10 @@ with tempfile.TemporaryDirectory() as d:
     root = Path(d)
     source = root / "QueueTest.java"
     methods = methods.replace("android.os.Process.myUid()", "Ownership.myUid()")
+    methods = methods.replace("android.system.OsConstants.", "OsConstants.")
+    for call in ("open(", "fsync(", "close("):
+        methods = methods.replace("android.system.Os." + call, "Os." + call)
+    methods = methods.replace("android.system.ErrnoException e)", "ErrnoException e)")
     methods = methods.replace("android.system.Os.", "Ownership.").replace("android.system.ErrnoException", "Ownership.ErrnoException")
     assert methods.count("Files.createLink(") == 1
     methods = methods.replace("Files.createLink(", "publish(").replace("Files.delete(", "unpublish(")
@@ -294,6 +355,153 @@ with tempfile.TemporaryDirectory() as d:
 
     rows = (check_stage, check_commit, check_first_link, check_second_link, check_queued, check_retract,
             check_cleanup, check_queued_write, check_old_receipt)
+    def check_power_cut():
+        # The names are linked and "queued" is saved, then the power goes before the reboot.
+        for name, first in (("power-cut", None), ("power-cut-retry", "die-before-publish"),
+                            ("power-cut-half", "die-link1")):
+            case, queue = row(name, first) if first else test("stop-" + name)
+            run(case, "powercut", 71)
+            assert "install_state=queued" in saved(case), saved(case)
+            assert queue.exists() and (case/"cache/command").exists(), "the job's names were lost"
+            output = run(case, "cleanup", boot=2)
+            assert "announce=false" in output and "fail" not in saved(case), ("a false report", saved(case))
+
+    def check_sync_order():
+        case, queue = row("die-sync", "die-sync")
+        assert queue.exists() and (case/"cache/command").exists(), "synced before both names were linked"
+        assert "install_state=prepared" in saved(case), "queued saved before the names were on disk"
+
+    def check_sync_failure():
+        for name, mode, first in (("sync", "sync-failure-once", None),
+                                  ("sync-retry", "sync-failure-once", "die-link1")):
+            case, queue = row(name, first) if first else test("stop-" + name)
+            output = run(case, mode, 1)
+            assert "Could not queue update." in output, output
+            assert not queue.exists() and not (case/"cache/command").exists(), "job left behind"
+            assert "installing" not in saved(case) and "pending=false" in run(case, "pending")
+
+    # The disk keeps refusing: the job is taken back, "withdrawn" stays and the next boot says nothing.
+    def check_takeback_unsynced():
+        for name, mode in (("sync-dead", "sync-failure"), ("sync-open-dead", "sync-open-failure")):
+            case, queue = test("stop-" + name)
+            run(case, mode, 1)
+            assert not queue.exists() and not (case/"cache/command").exists(), "job left behind"
+            assert "install_state=withdrawn" in saved(case) and "pending=false" in run(case, "pending")
+            assert "announce=false" in run(case, "cleanup", boot=2) and "fail" not in saved(case)
+            assert "installing" not in saved(case)
+
+    def check_takeback_power_cut():
+        case, queue = test("stop-takeback-cut")
+        run(case, "refuse-powercut", 71)
+        assert not queue.exists() and not (case/"cache/command").exists(), "a taken back job came back"
+
+    def check_cleanup_power_cut():
+        case, queue = test("stop-cleanup-cut")
+        run(case, "install", 72)
+        run(case, "cleanup-powercut", 71, boot=2)
+        assert not queue.exists() and not (case/"cache/command").exists(), "a removed job came back"
+
+    def check_delete_error_then_open():
+        for name, finished, mode in (("delete-withdrawn", False, "cleanup-delete-failure"),
+                                     ("delete-finished", True, "cleanup-delete-failure"),
+                                     ("unsynced-finished", True, "cleanup-sync-failure")):
+            case, queue = test("stop-" + name)
+            run(case, "install", 72)
+            if finished: (case/"cache/command").unlink()
+            assert "announce=false" in run(case, mode, boot=2) and "installing" in saved(case)
+            assert not (case/"cache/command").exists()
+            assert ("install_state=withdrawn" in saved(case)) != finished
+            output = run(case, "open", boot=2)
+            assert f"announce={str(finished).lower()}" in output, (name, output)
+            assert "installing" not in saved(case) and ("result=fail" in saved(case)) == finished
+            assert not queue.exists() and "announce=false" in run(case, "open", boot=2)
+
+    def check_commit_error_then_open():
+        for name, finished in (("commit-withdrawn", False), ("commit-finished", True)):
+            for one_process in (False, True):
+                case, queue = test(f"stop-{name}-{one_process}")
+                run(case, "install", 72)
+                if finished: (case/"cache/command").unlink()
+                if one_process:
+                    said = run(case, "twice-commit-transient", boot=2).split()
+                else:
+                    said = [run(case, m, boot=2).strip() for m in ("cleanup-commit-transient", "open")]
+                assert said == ["announce=false", f"announce={str(finished).lower()}"], (name, one_process, said)
+                assert "installing" not in saved(case) and ("result=fail" in saved(case)) == finished
+                assert "announce=false" in run(case, "open", boot=2)
+
+    # The boot cleanup when BOOT_COMPLETED is late or never comes: the updater is opened instead.
+    def old_job(name, state=True):
+        case, queue = test("stop-" + name)
+        run(case, "install", 72)
+        (case/"cache/command").unlink()   # the recovery ran and left
+        if not state:   # 242 and earlier: no state in the receipt
+            (case/"preferences").write_text("\n".join(line for line in saved(case).splitlines()
+                if not line.startswith(("install_state", "cleanup_boot"))) + "\n")
+        return case, queue
+
+    def check_open_after_broadcast():
+        case, queue = old_job("broadcast-open")
+        assert "announce=true" in run(case, "cleanup", boot=2)
+        before = saved(case)
+        assert "announce=false" in run(case, "open", boot=2) and saved(case) == before
+
+    def check_open_first():
+        for name, state in (("open-broadcast", True), ("open-242-receipt", False)):
+            case, queue = old_job(name, state)
+            assert "pending=true" in run(case, "pending")
+            assert "announce=true" in run(case, "open", boot=2), "the open did not finish the old job"
+            assert "result=fail" in saved(case) and "installing" not in saved(case)
+            assert not queue.exists() and "pending=false" in run(case, "pending")
+            for late in ("cleanup", "open"):
+                assert "announce=false" in run(case, late, boot=2), "announced twice"
+
+    def check_once_per_boot():
+        case, queue = test("stop-once-per-boot")
+        run(case, "open", boot=2)
+        # A receipt that would be finished if the cleanup ran a second time in this boot.
+        with (case/"preferences").open("a") as f: f.write("installing=9.3.195\ninstall_boot=1\n")
+        for again in ("open", "cleanup"):
+            run(case, again, boot=2)
+            assert "installing" in saved(case), again + " ran the cleanup again"
+        run(case, "cleanup", boot=3)
+        assert "installing" not in saved(case)
+
+    def check_open_queued_now():
+        for name, opened_before in (("queued-open", False), ("open-queued-broadcast", True)):
+            case, queue = test("stop-" + name)
+            if opened_before: run(case, "open", boot=1)
+            run(case, "install", 72)
+            for late in ("open", "cleanup"):
+                assert "announce=false" in run(case, late, boot=1)
+                assert queue.exists() and (case/"cache/command").exists(), late + " took back a waiting job"
+                assert "install_state=queued" in saved(case)
+
+    def check_open_second_user():
+        case, queue = old_job("open-profile")
+        before = saved(case)
+        assert "announce=false" in run(case, "secondary-open", boot=2)
+        assert saved(case) == before and queue.exists(), "a second user touched the owner's state"
+
+    def check_open_unknown_boot():
+        case, queue = old_job("open-unknown-boot")
+        before = saved(case)
+        for boot in (-1, "denied"):
+            assert "announce=false" in run(case, "open", boot=boot)
+            assert saved(case) == before and queue.exists()
+
+    def check_killed_cleanup():
+        case, queue = old_job("killed-cleanup")
+        (case/"cache/command").write_text(f"--update_package={case/'data/update.zip'}\n")
+        run(case, "die-cleanup", 71, boot=2)
+        assert "installing" in saved(case)
+        run(case, "open", boot=2)
+        assert "installing" not in saved(case), "a cleanup that never finished counted as run"
+
+    rows += (check_power_cut, check_sync_order, check_sync_failure, check_open_after_broadcast, check_open_first,
+             check_once_per_boot, check_open_queued_now, check_open_second_user, check_open_unknown_boot,
+             check_killed_cleanup, check_takeback_unsynced, check_takeback_power_cut, check_cleanup_power_cut,
+             check_delete_error_then_open, check_commit_error_then_open)
     wrong = []
     for check in rows:
         try:

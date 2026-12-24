@@ -154,12 +154,12 @@
     <string name="sec_ext_kernel_msg_ota">Une mise à jour de la ROM conserve %2$s : elle installe la nouvelle version, puis le paquet de %2$s intégré à cette version. En cas d\'échec, le téléphone démarre avec %1$s et cette page l\'indique.</string>
     <string name="sec_ext_kernel_msg_rollback">Si le téléphone ne démarre pas : ouvrez TWRP (éteignez-le, puis maintenez Volume haut + Marche/Arrêt avec un câble USB branché), appuyez sur Install et flashez %1$s. Le fichier y reste tant qu\'un autre noyau est sélectionné.</string>
     <string name="sec_ext_kernel_not_built_in">un noyau non intégré</string>
-    <string name="sec_ext_kernel_not_kept_summary">La mise à jour vers K4_UN1CA %3$s n\'a pas pu réinstaller %2$s (raison : %4$s) ; le téléphone utilise donc %1$s, le noyau de cette version de la ROM. Utilisez Changer de noyau… pour réinstaller %2$s. Journal TWRP : /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_summary">La mise à jour vers K4_UN1CA %3$s n\'a pas pu réinstaller %2$s (raison : %4$s). Noyau actuel : %1$s. Pour réinstaller %2$s : Changer de noyau… Journal : /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s n\'est pas intégré à K4_UN1CA %3$s ; la mise à jour a donc laissé %1$s, le noyau de cette version de la ROM.</string>
     <string name="sec_ext_kernel_ok">OK</string>
     <string name="sec_ext_kernel_preparing">Préparation du noyau…</string>
     <string name="sec_ext_kernel_reinstall_title">Réinstaller %1$s ?</string>
-    <string name="sec_ext_kernel_reverted_summary">%2$s a été remplacé par %1$s, le noyau de cette version de la ROM : c\'est l\'effet d\'un flash dans TWRP (une mise à jour de la ROM conserve le noyau choisi). Utilisez Changer de noyau… pour réinstaller %2$s.</string>
+    <string name="sec_ext_kernel_reverted_summary">Un flash dans TWRP a remplacé %2$s par %1$s, le noyau de cette ROM. Une mise à jour de la ROM conserve le noyau choisi. Utilisez Changer de noyau… pour réinstaller %2$s.</string>
     <string name="sec_ext_kernel_reverted_title">Retour à %1$s</string>
     <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
     <string name="sec_ext_kernel_running_unknown">Noyau non intégré\nLinux %1$s</string>
@@ -250,7 +250,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Tout fermer</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Pincez la liste pour fermer toutes les applications.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">Épingler une application</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Quand l\'épinglage de fenêtres est activé (paramètres de sécurité), touchez l\'épingle sur la carte de l\'application en cours pour l\'épingler.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Si « Autorisez l\'épinglage des applications à l\'écran » est activé dans « Autres paramètres de sécurité », touchez l’épingle sur la carte de l’application en cours pour l’épingler.</string>
     <string name="sec_ext_slim_recents_tips_title">Astuces</string>
     <string name="sec_ext_slim_recents_title">Slim recents (expérimental)</string>
     <string name="sec_ext_zram_zstd_summary">Plus d\'applications tiennent en mémoire, mais le processeur est davantage sollicité. Prend effet après un redémarrage.</string>

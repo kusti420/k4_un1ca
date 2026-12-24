@@ -55,7 +55,7 @@ STRINGS = (
     ("sec_ext_slim_recents_tips_close_title", "Close all apps"),
     ("sec_ext_slim_recents_tips_close_summary", "Pinch the list together to close all apps."),
     ("sec_ext_slim_recents_tips_pin_title", "Pin an app"),
-    ("sec_ext_slim_recents_tips_pin_summary", "With Pin windows on in Security settings, the pin on the card of the current app pins it."),
+    ("sec_ext_slim_recents_tips_pin_summary", "With “Allow apps to be pinned to screen” on in “More security settings”, the pin on the card of the current app pins it."),
 )
 
 _cache = {}

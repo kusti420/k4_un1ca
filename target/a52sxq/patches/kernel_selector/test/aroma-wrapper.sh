@@ -217,13 +217,16 @@ def term(*args):
     if mode == "stop-term":
         os._exit(0)
 signal.signal(signal.SIGTERM, term)
-pid = os.getppid()
-while True:
-    assert os.getsid(pid) == os.getsid(0)
+# Look at the whole chain before the first signal: it has to end at the wrapper this test started. If a parent
+# is already dead, the chain leads to the user's systemd instead and nobody is stopped.
+top = int((root/"wrapper.pid").read_text())
+assert os.getsid(0) == top, "not in the session of this test"
+chain = [os.getppid()]
+while chain[-1] != top:
+    assert chain[-1] > 1 and os.getsid(chain[-1]) == top, "a parent outside this test"
+    chain.append(int(Path(f"/proc/{chain[-1]}/stat").read_text().rsplit(") ", 1)[1].split()[1]))
+for pid in chain:
     os.kill(pid, signal.SIGSTOP)
-    if pid == os.getsid(0):
-        break
-    pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(") ", 1)[1].split()[1])
 (root/"muted").touch()
 if mode == "stop-crash":
     os._exit(139)
@@ -237,9 +240,10 @@ import os, signal, subprocess, sys, time
 from pathlib import Path
 
 root = Path(sys.argv[2])
-for name in ("term", "muted", "chosen", "updater.args"):
+for name in ("term", "muted", "chosen", "updater.args", "wrapper.pid"):
     (root/name).unlink(missing_ok=True)
-p = subprocess.Popen(["sh", sys.argv[1], "3", "1", root/"rom.zip"], start_new_session=True,
+# sh writes down its own pid and then becomes the wrapper: same process, same pid.
+p = subprocess.Popen(["sh", "-c", 'echo $$ > "$0/wrapper.pid"; exec sh "$@"', root, sys.argv[1], "3", "1", root/"rom.zip"], start_new_session=True,
                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 def await_event(name, seconds):
     deadline = time.monotonic() + seconds

@@ -4,6 +4,6 @@ Same dtbo, vendor_boot device tree, installer and TITLE as r17. Changed: kernel/
 - SUSFS: fix for opening redirected files.
 - wlan.ko: reports a stalled transmit queue with its cause; small fixes.
 NEED_TMP_KB follows the size of the members. SHA256SUMS.
-Source: a52sxq-mainline k97/r20@1e5d2fbe; wlan.ko from k97/r19@abae1661; packed with r20.py.
+Source: a52sxq-mainline k97/source244@013e712a (r17 modules of 0e5fdc1c, r20 root changes, wlan.ko of k97/r19); packed with r20.py.
 Checks: prebuilt-release.py ok; grant test in QEMU on 6.12.122 with the same patch; both packages boot in QEMU, 290 of 296 modules load (the rest need Wi-Fi hardware), no kernel warning
 Open: any run on a phone.

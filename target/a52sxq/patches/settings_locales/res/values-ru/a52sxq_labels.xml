@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Закрыть все</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Сведите два пальца на списке, чтобы закрыть все приложения.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">Закрепление приложения</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Если в настройках безопасности включено закрепление окон, нажмите булавку на карточке текущего приложения, чтобы закрепить его.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Если в разделе «Другие настройки безопасности» включен параметр «Разрешить закрепление приложений на экране», нажмите булавку на карточке текущего приложения, чтобы закрепить его.</string>
     <string name="sec_ext_gpu_driver_add_checking">Проверка драйвера…</string>
     <string name="sec_ext_kernel_list_title">Ядро</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -179,8 +179,8 @@
     <string name="sec_ext_kernel_failed_title">Смена ядра не завершена</string>
     <string name="sec_ext_kernel_failed_summary">%1$s не установлено или не запустилось. Запущено %2$s (Linux %3$s). Журнал TWRP: /cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">Возврат к %1$s</string>
-    <string name="sec_ext_kernel_reverted_summary">Вместо %2$s установлено %1$s — ядро этой сборки. Это происходит при прошивке через TWRP (при обновлении прошивки выбранное ядро сохраняется). Чтобы снова установить %2$s, выберите «Сменить ядро…».</string>
-    <string name="sec_ext_kernel_not_kept_summary">При обновлении до K4_UN1CA %3$s не удалось повторно установить %2$s (причина: %4$s), поэтому используется %1$s — ядро этой сборки. Чтобы снова установить %2$s, выберите «Сменить ядро…». Журнал TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_reverted_summary">При прошивке через TWRP вместо %2$s установлено %1$s — ядро этой сборки. Обновление прошивки сохраняет выбранное ядро. Чтобы вернуть %2$s, выберите «Сменить ядро…».</string>
+    <string name="sec_ext_kernel_not_kept_summary">При обновлении до K4_UN1CA %3$s не удалось вернуть %2$s (причина: %4$s). Сейчас работает %1$s. Чтобы вернуть %2$s: «Сменить ядро…». Журнал: /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s не входит в состав K4_UN1CA %3$s, поэтому после обновления осталось %1$s — ядро этой сборки.</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (штатный, 2021)</item>

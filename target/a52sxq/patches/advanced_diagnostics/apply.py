@@ -139,6 +139,18 @@ def localize_entry(snippet,include_summary=False):
 
 INTRO=localize_entry(LEGACY_INTRO,include_summary=True)
 PAGE=localize_entry(LEGACY_PAGE)
+# DeviceDefault's light theme asks for no dark system bar icons. Settings' own themes do, through these two
+# bools (false in values-night), so the page follows them and a theme change needs no code.
+THEME_PATH='res/values/k4_diagnostics_theme.xml'
+THEME_BOOLS=(('windowLightStatusBar','sec_use_light_status_bar'),('windowLightNavigationBar','sec_use_light_navi_bar'))
+THEME_XML=('<resources>\n    <style name="Theme.K4Diagnostics" parent="@android:style/Theme.DeviceDefault.DayNight">\n'
+    +''.join(f'        <item name="android:{item}">@bool/{name}</item>\n' for item,name in THEME_BOOLS)
+    +'    </style>\n</resources>\n')
+# Up to 9.3.244 the page used the framework theme. A partial build applies on top of such a tree.
+ACTIVITY_244=PAGE.split('\n')[0]
+FRAMEWORK_THEME='@android:style/Theme.DeviceDefault.DayNight'
+need(PAGE.count(FRAMEWORK_THEME)==1,'diagnostics page theme changed')
+PAGE=PAGE.replace(FRAMEWORK_THEME,'@style/Theme.K4Diagnostics')
 
 
 def entry_strings(settings,changes):
@@ -196,10 +208,16 @@ def settings_contract(settings,manifest,changes):
     need(not path.exists() or path.read_text()==PATH_XML,'report paths changed')
     need(all(p==path for p in settings.glob('res/xml*/k4_report_paths.xml')),'alternate report paths')
     changes[path]=PATH_XML
+    theme=settings/THEME_PATH
+    need(not theme.exists() or theme.read_text()==THEME_XML,'diagnostics theme collision')
+    changes[theme]=THEME_XML
     # apktool pins existing IDs via public.xml. Allocate after the last XML entry.
     public=settings/'res/values/public.xml'
     colors={e.get('name') for e in ET.fromstring(changes.get(public) or public.read_text()).findall("public[@type='color']")}
     need(not set(PAGE_COLORS)-colors,'Settings colours missing: '+', '.join(sorted(set(PAGE_COLORS)-colors)))
+    bools={e.get('name') for e in ET.fromstring(changes.get(public) or public.read_text()).findall("public[@type='bool']")}
+    missing={name for _,name in THEME_BOOLS}-bools
+    need(not missing,'Settings bools missing: '+', '.join(sorted(missing)))
     text=public.read_text()
     entries=ET.fromstring(text).findall("public[@type='xml']")
     ids=[int(e.attrib['id'],16) for e in entries]
@@ -238,6 +256,7 @@ def apply(root):
             text=text.replace(LEGACY_PAGE,page)
             other=PAGE if owner else PAGE.replace('<receiver android:name="'+BOOT+'" android:enabled="false"','<receiver android:name="'+BOOT+'" android:enabled="true"')
             text=text.replace(other,page)
+            text=text.replace(ACTIVITY_244,page.split('\n')[0])
         need(text.count(identity)==int(snippet in text),'duplicate or changed '+identity)
         changes[path]=insert(text,'    </application>',snippet)
     manifest=changes[settings/'AndroidManifest.xml']

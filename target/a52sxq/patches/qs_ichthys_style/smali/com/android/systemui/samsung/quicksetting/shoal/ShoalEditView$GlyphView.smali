@@ -36,16 +36,16 @@
         }
     .end annotation
 
-    .line 1718
+    .line 1734
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$GlyphView;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 1719
+    .line 1735
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1720
+    .line 1736
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$GlyphView;->glyph:I
 
-    .line 1721
+    .line 1737
     return-void
 .end method
 
@@ -54,7 +54,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 9
 
-    .line 1725
+    .line 1741
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$GlyphView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -89,6 +89,6 @@
 
     invoke-static/range {v0 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditParts;->glyph(Landroid/graphics/Canvas;Landroid/content/Context;IFFFI)V
 
-    .line 1726
+    .line 1742
     return-void
 .end method

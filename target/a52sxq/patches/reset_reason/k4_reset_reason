@@ -1,113 +1,289 @@
 #!/system/bin/sh
-# k4_reset_reason - why did the phone restart last time? (target/a52sxq/patches/reset_reason)
+# k4_reset_reason - did the phone reset, and which kernel round runs? (target/a52sxq/patches/reset_reason)
 #
-#   adb shell su -c k4_reset_reason     prints the reason of the last reset and the raw values
+#   adb shell su -c k4_reset_reason     prints the facts and the verdict again; sets nothing
 #
-# 5.4 has /proc/reset_reason (Samsung sec_debug). The 6.12 kernels do not, so every unexpected restart there looked
-# like a plain "reboot". The Samsung bootloader writes the reason into the ap_health record of the "debug" partition
-# (5.4 include/linux/samsung/debug/sec_debug_partition_type.h: offset 8 KiB, magic "APHEALTH", u32 last_rst_reason
-# after the 16-byte header; codes = enum USER_UPLOAD_CAUSE_* in sec_debug.h) and the 5.4 kernel sets it back to 0
-# after reading it (sec_debug_user_reset.c). On 6.12 this script reads it once per boot, as root, read-only (the
-# 5.4-style consume step is --consume, not used at boot until it has run on a phone):
-#   sys.k4.reset_reason=<KPON|DPON|WPON|SPON|MPON|PPON|RPON|BPON|NPON|TPON|CPON|none|unavailable>
-#   sys.k4.reset_raw=src=<proc|ap_health|none> rr=<n> pon=<hex> fault=<hex>
-#   sys.k4.reset_unexpected=1|0|unknown (1 = kernel panic, watchdog, PMIC reset, key reset, thermal, modem crash;
-#                                     unknown = a 6.12 record that says reboot/power-on/none: 6.12 does not arm the
-#                                     IMEM crash magic as 5.4 does, so the bootloader may call a hang a normal reboot)
-#   persist.sys.bootreset_history=<epoch>:<reason>,...   newest first, up to 10 entries in 91 bytes, survives the next reset
-# and one logcat line (tag K4Reset).
-# Testing: RR_ROOT=<dir> prefixes /proc and /dev paths; --boot then prints the properties instead of setting them.
+# Only the bootloader's counter in the "debug" partition, compared with the value saved at the previous boot, can
+# prove a reset, and the new log entry must fit the length of that boot. An unchanged counter plus a shutdown record
+# proves an orderly restart. Everything else is unknown. rr (ap_health) decides nothing and is only shown raw.
+# Runs once per boot as root and only reads the partition (header 0x41114729 and counter at 0, ap_health at 8 KiB,
+# ten 4 KiB text entries at 16 KiB, entry n in slot (n-1)%10).
+#
+# Properties, all labelled k4_reset_reason_prop (sys.k4.reset_* and persist.sys.bootreset_*):
+#   sys.k4.reset_boot_id     boot id (init saves it in persist.sys.bootreset_down at shutdown, see the .rc)
+#   sys.k4.reset_start       start of this boot, seconds since 1970
+#   sys.k4.reset_counter     now=<n|missing|unreadable> before=<n|first> new=<1|0|unknown> [rose=<n>]
+#   sys.k4.reset_round       on 6.12 the build round from the command line word a52round.id=, else unknown
+#   sys.k4.reset_raw         src=<proc|ap_health|none> rr=<n> pon=<hex> fault=<hex>
+#   sys.k4.reset_verdict     <reset_proven|power_key_held|orderly_restart_proven|unknown> <cause or reason>
+#   sys.k4.reset_unexpected  1 = reset proven, 0 = orderly restart proven, unknown = anything else
+#   sys.k4.reset_uptime      seconds the previous boot ran until the reset (only when the entry belongs to it)
+#   sys.k4.reset_entry_0..9  bootloader entries, newest first: n= c= up= f= q= s= cpu=, or "missing"
+#   persist.sys.bootreset_boot_0..5, _verdict_0..5  the last six boots, newest first
+#   persist.sys.bootreset_state  "<boot id> <counter> <start>" of the last boot that ran this
+# Testing: RR_ROOT=<dir> prefixes /proc and /dev paths, reads properties from <dir>/props (name=value), takes the
+# time from RR_NOW and the release from RR_UNAME, and prints properties instead of setting them.
 
-BOOT=0; CONSUME=0
-for a in "$@"; do
-    case "$a" in --boot) BOOT=1 ;; --consume) CONSUME=1 ;; esac
-done
+BOOT=0
+[ "$1" = --boot ] && BOOT=1
 R="$RR_ROOT"
+NL='
+'
+
+gp() { if [ -n "$R" ]; then sed -n "s/^$1=//p" "$R/props" 2>/dev/null; else getprop "$1"; fi; }
+sp() { if [ "$BOOT" != 1 ]; then return 0; elif [ -n "$R" ]; then echo "$1=$2"; else setprop "$1" "$2"; fi; }
+isnum() { case "$1" in ''|*[!0-9]*) return 1 ;; esac; [ ${#1} -le 10 ]; }
+
 DEV=""
 for d in "$R/dev/block/by-name/debug" "$R/dev/block/bootdevice/by-name/debug"; do
     [ -e "$d" ] && { DEV="$d"; break; }
 done
-OFF=8192            # SEC_DEBUG_AP_HEALTH_OFFSET
-MAGIC=48544c4145485041
-RR_OFF=$((OFF + 16))
-PON_OFF=$((OFF + 96))   # last_dcvs.pon.pon_reason (u64), then fault_reason
-
-name() { # USER_UPLOAD_CAUSE_* -> 5.4 /proc/reset_reason text
-    case "$1" in
-        1) echo SPON ;; 2) echo WPON ;; 3) echo DPON ;; 4) echo KPON ;; 5) echo MPON ;; 6) echo PPON ;;
-        7) echo RPON ;; 8) echo BPON ;; 9) echo NPON ;; 10) echo TPON ;; 11) echo CPON ;; 12) echo NPON ;;
-        0) echo none ;; *) echo unknown ;;
-    esac
-}
 num() { od -A n -t "$1" -j "$2" -N "$3" "$DEV" 2>/dev/null | tr -d ' \n'; }
 
-SRC=none; RR=""; PON=""; FAULT=""; REASON=unavailable
-P="$(cat "$R/proc/reset_reason" 2>/dev/null | head -n 1 | tr -cd 'A-Z')"
-if [ -n "$P" ]; then
-    SRC=proc; REASON="$P"
-elif [ -n "$DEV" ] && [ "$(num x8 $OFF 8)" = "$MAGIC" ]; then
+# ---- facts of this boot
+ID="$(head -n 1 "$R/proc/sys/kernel/random/boot_id" 2>/dev/null)"
+echo "$ID" | grep -qxE '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' || ID=""
+
+T="$(date +%s 2>/dev/null)"
+[ -n "$R" ] && [ -n "$RR_NOW" ] && T="$RR_NOW"
+UP=""
+read -r UP _ 2>/dev/null < "$R/proc/uptime"
+UP="${UP%%.*}"
+START=""
+isnum "$T" && isnum "$UP" && START=$((T - UP))
+
+NOW=missing
+if [ -n "$DEV" ]; then
+    NOW=unreadable
+    if [ "$(num x4 0 4)" = 41114729 ]; then
+        v="$(num u4 4 4)"
+        # nine digits at most: mksh counts in 32 bits
+        isnum "$v" && [ ${#v} -le 9 ] && NOW="$v"
+    fi
+fi
+
+# The kernel round; nothing else of the command line is kept (it holds serial numbers). Only on 6.12: flashing just
+# "boot" leaves the word behind in vendor_boot. Known limit: another 6.12 kernel on our vendor_boot shows our round.
+REL="$(uname -r 2>/dev/null)"
+[ -n "$R" ] && REL="$RR_UNAME"
+ROUND=unknown
+if case "$REL" in 6.12.*) true ;; *) false ;; esac && [ "$(tr ' ' '\n' 2>/dev/null < "$R/proc/cmdline" | grep -c '^a52round\.id=')" = 1 ]; then
+    v="$(tr ' ' '\n' 2>/dev/null < "$R/proc/cmdline" | sed -n 's/^a52round\.id=//p')"
+    echo "$v" | grep -qxE 'r[0-9]{1,3}-[0-9a-f]{8,12}' && ROUND="$v"
+    v=""
+fi
+
+SRC=none; RR=""; PON=""; FAULT=""
+if [ -n "$(head -n 1 "$R/proc/reset_reason" 2>/dev/null | tr -cd 'A-Z')" ]; then
+    SRC=proc    # reading it clears rr in Samsung's kernel; the counter does not move
+elif [ -n "$DEV" ] && [ "$(num x8 8192 8)" = 48544c4145485041 ]; then
     SRC=ap_health
-    RR="$(num u4 $RR_OFF 4)"
-    PON="$(num x8 $PON_OFF 8)"
-    FAULT="$(num x8 $((PON_OFF + 8)) 8)"
-    REASON="$(name "$RR")"
-    # consume it as the 5.4 kernel does, so the next boot never reports this reset again
-    if [ "$CONSUME" = 1 ] && [ -n "$RR" ] && [ "$RR" != 0 ]; then
-        printf '\000\000\000\000' | dd of="$DEV" bs=1 seek=$RR_OFF count=4 conv=notrunc 2>/dev/null
-        [ "$(num u4 $RR_OFF 4)" = 0 ] || REASON="$REASON-uncleared"
-    fi
+    RR="$(num u4 8208 4)"
+    PON="$(num x8 8288 8)"
+    FAULT="$(num x8 8296 8)"
 fi
-# The bootloader's own account of the last abnormal reset: the "Ramdump Auto Summary" ring at 16 KiB of the debug
-# partition (5.4 sec_debug_partition_type.h: SEC_DEBUG_RESET_HISTORY_OFFSET, 10 slots of 4 KiB, written by XBL, only
-# read by 5.4's sec_debug_user_reset.c). The reset header's u32 at offset 4 is the write count (RWC); the newest
-# entry is slot (RWC-1)%10 and names it "General Info (RWC=n)". 5.4 shows the same fields as TZ_RR for WPON
-# (sec_hw_param.c:1374). sys.k4.reset_cause=rwc=<n> new=<1|0> <upload cause>|<OEM_RESET_REASON, = if the same>|<GCC flags>
-# (new=0: no abnormal reset was recorded since the last boot that ran this, so the entry is an old one).
-CAUSE=unavailable; RWC=""
-if [ -n "$DEV" ] && [ "$(num x4 0 4)" = 41114729 ]; then
-    RWC="$(num u4 4 4)"
-    if [ -n "$RWC" ] && [ "$RWC" -gt 0 ] 2>/dev/null; then
-        S="$(dd if="$DEV" bs=4096 skip=$((4 + (RWC - 1) % 10)) count=1 2>/dev/null | strings -n 4 | head -n 80)"
-        if echo "$S" | grep -q "General Info (RWC=$RWC)"; then
-            UC="$(echo "$S" | sed -n -e 's/^@ Upload Cause = *0x[0-9a-f]* \/ *//p' -e t -e 's/^@ Upload Cause = *//p' | head -n 1)"
-            OEM="$(echo "$S" | sed -n 's/^OEM_RESET_REASON: \[\(.*\)\].*/\1/p' | head -n 1)"
-            GCC="$(echo "$S" | sed -n 's/^ *GCC_RESET_STATUS.*= //p' | head -n 1 | tr -d ' ' | sed 's/|$//')"
-            [ -n "$OEM" ] && [ "$OEM" = "$UC" ] && OEM="="   # TZ fatal errors repeat the upload cause; keep 91 bytes for GCC
-            NEW=1; [ "$RWC" = "${RR_LAST_RWC:-$(getprop persist.sys.bootreset_rwc 2>/dev/null)}" ] && NEW=0
-            CAUSE="$(echo "rwc=$RWC new=$NEW ${UC:-none}|${OEM:-none}|${GCC:-none}" | tr -cd 'A-Za-z0-9_=|:.() -' | cut -c1-91)"
-        fi
-    fi
-fi
-case "$REASON" in
-    KPON*|DPON*|WPON*|SPON*|MPON*|PPON*|TPON*|CPON*) UNEXP=1 ;;
-    *) UNEXP=0 ;;
-esac
-[ "$SRC" = ap_health ] && [ "$UNEXP" = 0 ] && UNEXP=unknown
-hist() { # hist <old>: prepend this boot, keep 10 and at most 91 bytes (a longer value makes setprop fail: PROP_VALUE_MAX)
-    H=""
-    for e in $(echo "$(date +%s 2>/dev/null || echo 0):$REASON,$1" | tr ',' '\n' | grep -E '^[0-9]+:[A-Za-z_-]+$' | head -n 10); do
-        C="${H:+$H,}$e"
-        [ ${#C} -le 91 ] || break
-        H="$C"
-    done
-    echo "$H"
-}
 RAW="src=$SRC rr=${RR:-na} pon=${PON:-na} fault=${FAULT:-na}"
-if [ "$BOOT" = 1 ]; then
-    if [ -n "$R" ]; then
-        echo "sys.k4.reset_reason=$REASON"; echo "sys.k4.reset_raw=$RAW"; echo "sys.k4.reset_unexpected=$UNEXP"
-        echo "persist.sys.bootreset_history=$(hist "${RR_HISTORY:-}")"
-        echo "sys.k4.reset_cause=$CAUSE"
-    else
-        setprop persist.sys.bootreset_history "$(hist "$(getprop persist.sys.bootreset_history)")"
-        setprop sys.k4.reset_raw "$RAW"
-        setprop sys.k4.reset_unexpected "$UNEXP"
-        setprop sys.k4.reset_cause "$CAUSE"
-        [ -n "$RWC" ] && setprop persist.sys.bootreset_rwc "$RWC"
-        setprop sys.k4.reset_reason "$REASON"
-        log -t K4Reset -p "$([ $UNEXP = 1 ] && echo w || echo i)" "last reset $REASON ($RAW)"
-    fi
+
+# ---- what the previous boot left
+STATE="$(gp persist.sys.bootreset_state)"
+PREV_ID=""; BEFORE=""; PREV_START=""
+if [ -n "$STATE" ]; then
+    read_state() { PREV_ID="$1"; BEFORE="$2"; PREV_START="$3"; }
+    set -f; read_state $STATE; set +f
 else
-    echo "last reset: $REASON (unexpected=$UNEXP) $RAW"
-    echo "bootloader summary: $CAUSE"
+    # the ROM before this one saved only the counter
+    BEFORE="$(gp persist.sys.bootreset_rwc)"
 fi
+isnum "$BEFORE" && [ ${#BEFORE} -le 9 ] || BEFORE=""
+isnum "$PREV_START" || PREV_START=""
+if [ -n "$ID" ] && [ "$ID" = "$PREV_ID" ]; then
+    echo "kept: unknown same_boot (verdict of this boot: $(gp sys.k4.reset_verdict))"
+    exit 0
+fi
+
+# ---- the bootloader's entries
+cause_name() { # text of "Upload Cause" -> a name from this list, never the text itself
+    case "$1" in
+        *"AOP ARC TIMEOUT"*) C=aop_arc_timeout ;;
+        "User press reset keys"*) C=reset_keys ;;
+        *TZBSP_ERR_FATAL_*)
+            v="${1##*TZBSP_ERR_FATAL_}"; v="${v%%[!A-Z_]*}"
+            case "$v" in
+                RPM_ERR) C=tz_rpm_err ;; NOC_ERROR) C=tz_noc_error ;; NON_SECURE_WDT) C=tz_non_secure_wdt ;;
+                BIMC_ERROR) C=tz_bimc_error ;; XPU_VIOLATION) C=tz_xpu_violation ;; *) C=tz_unlisted ;;
+            esac ;;
+        *NON_SECURE_WDT*) C=cpu_watchdog ;;
+        *SECURE_WDT*) C=secure_watchdog ;;
+        *[Kk]"ernel "[Pp]anic*) C=kernel_panic ;;
+        *) C=unlisted ;;
+    esac
+}
+stamp() { # stamp <seconds.fraction> : S = seconds, MS = milliseconds, FRAC = 1 if there is a fraction
+    S="${1%%.*}"; v="${1#*.}"
+    case "$1" in *.*) ;; *) return 1 ;; esac
+    isnum "$S" && [ ${#S} -le 9 ] && case "$v" in ''|*[!0-9]*) false ;; esac || return 1
+    FRAC=0; case "$v" in *[1-9]*) FRAC=1 ;; esac
+    v="${v}000"; v="1${v%"${v#???}"}"; MS=$((v - 1000))
+}
+parse() { # parse <entry text> : e_* variables
+    e_rwc=""; e_cause=""; e_gcc=""; e_hasgcc=0; e_flags=""; e_up=""; e_ceil=""; e_upms=""
+    e_ddr=""; e_ddrms=""; e_sleeps=""; e_cpu=""
+    aop=0
+    set -f; oifs="$IFS"; IFS="$NL"
+    for l in $1; do
+        if [ "$aop" = 1 ]; then
+            aop=2
+            case "$l" in
+                [0-9]*.[0-9]*": "[A-Z]*) stamp "${l%%: *}" && { e_up=$S; e_upms=$MS; e_ceil=$((S + FRAC)); } ;;
+            esac
+        fi
+        case "$l" in
+            *"General Info (RWC="*) v="${l#*"(RWC="}"; e_rwc="${v%%")"*}" ;;
+            "@ Upload Cause ="*)
+                if [ -z "$e_cause" ]; then
+                    v="${l#*=}"; v="${v#"${v%%[! ]*}"}"
+                    case "$v" in 0x*" / "*) v="${v#* / }"; v="${v#"${v%%[! ]*}"}" ;; esac
+                    e_cause="${v%"${v##*[! ]}"}"
+                fi ;;
+            *GCC_RESET_STATUS*"= "*)
+                if [ "$e_hasgcc" = 0 ]; then
+                    e_hasgcc=1; e_gcc="${l##*= }"
+                    case "$l" in *"::0x"*) v="${l#*::0x}"; v="${v%%[!0-9a-fA-F]*}"
+                        v="${v#"${v%%[!0]*}"}"; [ ${#v} -le 8 ] && e_flags="0x${v:-0}" ;;
+                    esac
+                fi ;;
+            "@ AOP error logs:"*) [ "$aop" = 0 ] && aop=1 ;;
+            [0-9]*.[0-9]*:*" MHz"*) stamp "${l%%:*}" && { e_ddr=$S; e_ddrms=$MS; } ;;
+            *"DDR PowerCollapse["*"Restore["*)
+                v="${l#*"PowerCollapse["}"; a="${v%%"]"*}"; v="${l#*"Restore["}"; v="${v%%"]"*}"
+                isnum "$a" && isnum "$v" && e_sleeps="$a:$v" ;;
+            CPU[0-7]": [Running]"*) e_cpu="${e_cpu}R" ;;
+            CPU[0-7]": [Power Collapsed]"*) e_cpu="${e_cpu}p" ;;
+        esac
+    done
+    IFS="$oifs"; set +f
+    isnum "$e_rwc" && [ ${#e_rwc} -le 9 ] || e_rwc=""
+}
+add() { # add <name> <value> : append to LINE if the whole field fits in a property (91 bytes, room for " more=cut")
+    v="$LINE $1=$2"
+    if [ ${#v} -le 82 ] && [ "$CUT" = 0 ]; then LINE="$v"; else CUT=1; fi
+}
+slot() { dd if="$DEV" bs=4096 skip=$((4 + ($1 - 1) % 10)) count=1 2>/dev/null | strings -n 4; }
+
+NEWEST=""
+if isnum "$NOW"; then
+    k=0
+    while [ $k -lt 10 ] && [ $((NOW - k)) -gt 0 ]; do
+        n=$((NOW - k))
+        text="$(slot $n)"
+        [ $k = 0 ] && NEWEST="$text"
+        parse "$text"
+        LINE=missing
+        if [ "$e_rwc" = "$n" ]; then
+            LINE="n=$n"; CUT=0
+            cause_name "$e_cause"
+            add c "$C"
+            add up "${e_up:--}"
+            add f "${e_flags:--}"
+            q=-
+            # mksh counts in 32 bits: milliseconds only fit below 2000000 s
+            if [ -n "$e_ddr" ] && [ -n "$e_up" ] && [ $((e_up - e_ddr)) -lt 2000000 ]; then
+                v=$(((e_up - e_ddr) * 1000 + e_upms - e_ddrms))
+                [ $v -ge 0 ] && { v=$(((v + 50) / 100)); q="$((v / 10)).$((v % 10))"; }
+            fi
+            add q "$q"
+            add s "${e_sleeps:--}"
+            add cpu "${e_cpu:--}"
+            [ "$CUT" = 1 ] && LINE="$LINE more=cut"
+        fi
+        sp "sys.k4.reset_entry_$k" "$LINE"
+        [ "$BOOT" = 1 ] || echo "entry $k: $LINE"
+        k=$((k + 1))
+    done
+fi
+
+# ---- the verdict (resetspec.md section 5, first match wins)
+RECORD=0
+[ -n "$PREV_ID" ] && [ "$(gp persist.sys.bootreset_down)" = "$PREV_ID" ] && RECORD=1
+UPTIME=""
+judge() {
+    V=unknown
+    case "$NOW" in missing|unreadable) WHY=counter_$NOW; return ;; esac
+    [ -n "$ID" ] || { WHY=boot_id_missing; return; }
+    [ -n "$BEFORE" ] || { WHY=first_reading; return; }
+    [ "$NOW" -ge "$BEFORE" ] || { WHY=counter_went_back; return; }
+    if [ "$NOW" = "$BEFORE" ]; then
+        if [ $RECORD = 1 ]; then V=orderly_restart_proven; WHY=no_new_entry_and_shutdown_record
+        else WHY=no_new_entry_no_shutdown_record; fi
+        return
+    fi
+    parse "$NEWEST"
+    [ -n "$e_rwc" ] || { WHY=entry_missing; return; }
+    [ "$e_rwc" = "$NOW" ] || { WHY=entry_is_not_the_newest; return; }
+    [ $RECORD = 0 ] || { WHY=new_entry_and_shutdown_record; return; }
+    [ -n "$e_cause" ] && [ $e_hasgcc = 1 ] || { WHY=entry_incomplete; return; }
+    [ -n "$e_up" ] && [ -n "$START" ] && [ -n "$PREV_START" ] || { WHY=uptime_missing; return; }
+    # this start - previous start - uptime in the entry: -5 to 90 s (seen: 19 and 27)
+    d=$((START - PREV_START))
+    [ "$e_up" -ge $((d - 90)) ] && [ "$e_ceil" -le $((d + 5)) ] || { WHY=uptime_does_not_match; return; }
+    keys=0; case "$e_cause" in "User press reset keys"*) keys=1 ;; esac
+    abnormal=0
+    case "|$(echo "$e_gcc" | tr -d ' ')|" in *"|PMIC_ABNORMAL_RESIN|"*) abnormal=1 ;; esac
+    [ $keys = $abnormal ] || { WHY=cause_and_flags_disagree; return; }
+    UPTIME=$e_up
+    if [ $keys = 1 ]; then V=power_key_held; WHY=keys; else V=reset_proven; cause_name "$e_cause"; WHY=$C; fi
+}
+judge
+case $V in reset_proven) UNEXP=1 ;; orderly_restart_proven) UNEXP=0 ;; *) UNEXP=unknown ;; esac
+
+NEW=unknown; ROSE=""
+if isnum "$NOW" && [ -n "$BEFORE" ]; then
+    [ "$NOW" = "$BEFORE" ] && NEW=0
+    [ "$NOW" -gt "$BEFORE" ] && NEW=1
+    [ $((NOW - BEFORE)) -gt 1 ] && ROSE=" rose=$((NOW - BEFORE))"
+fi
+COUNTER="now=$NOW before=${BEFORE:-first} new=$NEW$ROSE"
+
+if [ "$BOOT" != 1 ]; then
+    echo "counter: $COUNTER"
+    echo "kernel round: $ROUND, $RAW"
+    if [ -n "$(gp sys.k4.reset_verdict)" ]; then echo "verdict of this boot: $(gp sys.k4.reset_verdict)"
+    else echo "verdict if saved now: $V $WHY"; fi
+    exit 0
+fi
+
+sp sys.k4.reset_boot_id "$ID"
+sp sys.k4.reset_start "${START:-unknown}"
+sp sys.k4.reset_counter "$COUNTER"
+sp sys.k4.reset_round "$ROUND"
+sp sys.k4.reset_raw "$RAW"
+sp sys.k4.reset_unexpected "$UNEXP"
+[ -n "$UPTIME" ] && sp sys.k4.reset_uptime "$UPTIME"
+sp sys.k4.reset_verdict "$V $WHY"
+
+if [ -n "$ID" ]; then
+    SHORT="${ID%%-*}"
+    # a repeated run after a half written one replaces its own line instead of adding a second
+    case "$(gp persist.sys.bootreset_boot_0)" in
+        "boot=$SHORT "*) ;;
+        *)  i=5
+            while [ $i -gt 0 ]; do
+                for p in boot verdict; do
+                    v="$(gp persist.sys.bootreset_${p}_$((i - 1)))"
+                    [ -n "$v" ] && sp "persist.sys.bootreset_${p}_$i" "$v"
+                done
+                i=$((i - 1))
+            done ;;
+    esac
+    # a property holds 91 bytes and setprop refuses more, which would leave the line of an older boot here. rr is a
+    # small code; with a longest round and nine digit counters the round goes (sys.k4.reset_round still has it).
+    r="${RR:-na}"; [ ${#r} -le 3 ] || r=na
+    past() { v="boot=$SHORT start=${START:-unknown} round=$1 rr=$r before=${BEFORE:-first} now=$NOW"; }
+    past "$ROUND"; [ ${#v} -le 91 ] || past unknown
+    sp persist.sys.bootreset_boot_0 "$v"
+    sp persist.sys.bootreset_verdict_0 "boot=$SHORT verdict=$V why=$WHY${UPTIME:+ up=$UPTIME}"
+    # last: until it is written a second run starts again from the same "before"
+    sv=-; isnum "$NOW" && sv="$NOW"
+    sp persist.sys.bootreset_state "$ID $sv ${START:--}"
+fi
+[ -n "$R" ] || log -t K4Reset -p "$([ $UNEXP = 1 ] && echo w || echo i)" "$V $WHY ($COUNTER, round $ROUND, $RAW)"

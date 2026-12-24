@@ -176,6 +176,9 @@
 
     iput-object p2, p0, Lcom/samsung/android/settings/extended/spoof/HideDeveloperStatusFragment;->mAppPickerView:Landroidx/picker/widget/SeslAppPickerListView;
 
+    # long app names wrap to a second line (PickerTitles)
+    invoke-static {p2}, Lcom/samsung/android/settings/extended/picker/PickerTitles;->wrap(Landroidx/recyclerview/widget/RecyclerView;)V
+
     iget-object p2, p0, Lcom/samsung/android/settings/extended/spoof/HideDeveloperStatusFragment;->mContext:Landroid/content/Context;
 
     invoke-static {p2, v1}, Lcom/android/settings/Utils;->getListHorizontalPadding(Landroid/content/Context;Landroidx/core/graphics/Insets;)I

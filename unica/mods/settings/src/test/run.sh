@@ -31,3 +31,10 @@ python3 "$HERE/selection_ui.py"
 SEL="$HERE/../selection"
 "$JAVAC" --release 11 -d "$TMP/selection" "$SEL/SelectionSave.java" "$SEL/OwnerOnly.java" $(find "$SEL/test" -name '*.java')
 "$JAVA" -cp "$TMP/selection" SelectionSaveTest
+
+# The ROM-built app lists wrap long app names (PickerTitles), against fake views.
+python3 "$HERE/picker_titles.py"
+"$JAVAC" --release 11 -nowarn -d "$TMP/picker" "$HERE/../com/samsung/android/settings/extended/picker/PickerTitles.java" \
+    $(find "$HERE/picker" -name '*.java')
+"$JAVA" -cp "$TMP/picker" PickerTitlesTest rows
+"$JAVA" -cp "$TMP/picker" PickerTitlesTest noid

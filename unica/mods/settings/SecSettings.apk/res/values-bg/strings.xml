@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_allow_downgrade_title">Позволяване на даунгрейд на приложения</string>
-    <string name="sec_ext_allow_sdkbypass_title">Изключване на блокирането на ниски SDK версии</string>
+    <string name="sec_ext_allow_sdkbypass_title">Разрешаване на приложения за стари версии на Android</string>
     <string name="sec_ext_asks_title">Изключване на ASKS</string>
     <string name="sec_ext_boot_sound_title">Пускане на звуков ефект при включване</string>
     <string name="sec_ext_device_name_title">Име на устройството</string>
@@ -12,17 +12,17 @@
     <string name="sec_ext_extra_settings_title">Допълнителни настройки</string>
     <string name="sec_ext_games_spoof_title">Отключване на по-висок FPS в игри</string>
     <string name="sec_ext_gphotos_title">Неограничено място за съхранение в Google Снимки</string>
-    <string name="sec_ext_hma_summary">Предотвратете откриването на други инсталирани приложения от приложения.</string>
+    <string name="sec_ext_hma_summary">Не позволява на приложенията да откриват другите инсталирани приложения.</string>
     <string name="sec_ext_hma_title">Скриване на инсталирани приложения</string>
     <string name="sec_ext_hide_dev_title">Скриване на статуса на разработчика</string>
-    <string name="sec_ext_keybox_clear_title">Изтриване keybox данните</string>
+    <string name="sec_ext_keybox_clear_title">Изтриване на данните за keybox</string>
     <string name="sec_ext_keybox_load_title">Импортиране на XML keybox файл</string>
     <string name="sec_ext_keybox_status_checking">Проверка на валидността…</string>
-    <string name="sec_ext_keybox_status_loaded">Keybox-ът е зареден</string>
+    <string name="sec_ext_keybox_status_loaded">Keybox е заредена</string>
     <string name="sec_ext_keybox_status_no_data">Няма keybox данни</string>
-    <string name="sec_ext_keybox_status_revoked">Отказан keybox</string>
-    <string name="sec_ext_keybox_status_valid">Валиден keybox</string>
-    <string name="sec_ext_keybox_title">Атестация на фалшив хардуер</string>
+    <string name="sec_ext_keybox_status_revoked">Анулирана keybox</string>
+    <string name="sec_ext_keybox_status_valid">Валидна keybox</string>
+    <string name="sec_ext_keybox_title">Подправяне на хардуерната атестация</string>
     <string name="sec_ext_keybox_toast_cleared">Keybox данните са изчистени.</string>
     <string name="sec_ext_keybox_toast_error">Настъпи грешка.</string>
     <string name="sec_ext_keybox_toast_error_xml">XML файлът не може да се анализира.</string>
@@ -30,15 +30,15 @@
     <string name="sec_ext_keybox_toast_not_gak">Keybox-ът не е подписан от Google.</string>
     <string name="sec_ext_keybox_toast_not_valid">Keybox файлът не е валиден.</string>
     <string name="sec_ext_launcher_anim_type_title">Тип анимация на лаунчера</string>
-    <string name="sec_ext_max_refresh_rate_title">Заключване на най-високата честота на опресняване</string>
+    <string name="sec_ext_max_refresh_rate_title">Принудителна максимална честота на опресняване</string>
     <string name="sec_ext_menu_item_reboot_download_title">Рестартиране в режим Download</string>
     <string name="sec_ext_menu_item_reboot_fastboot_title">Рестартиране в режим Fastboot</string>
     <string name="sec_ext_menu_item_reboot_recovery_title">Рестартиране в режим Recovery</string>
     <string name="sec_ext_menu_item_reboot_title">Рестартиране</string>
     <string name="sec_ext_menu_reboot_title">Опции за рестартиране</string>
-    <string name="sec_ext_native_blur_title">Включване на blur ефект</string>
+    <string name="sec_ext_native_blur_title">Замъгляване в реално време</string>
     <string name="sec_ext_pif_custom_title">Импортиране на персонализирани PIF свойства от файл</string>
-    <string name="sec_ext_pif_summary">\"Прикрийте\" устройството си, за да преминете атестацията в Google Play.</string>
+    <string name="sec_ext_pif_summary">Подправя идентичността на устройството, за да премине атестацията на Google Play.</string>
     <string name="sec_ext_pif_title">Play Integrity Fix</string>
     <string name="sec_ext_pif_toast_checking">Проверка за актуализации…</string>
     <string name="sec_ext_pif_toast_custom">Заредени са персонализираните свойства.</string>
@@ -47,15 +47,15 @@
     <string name="sec_ext_pif_toast_up_to_date">"Вие използвате най-новата версия."</string>
     <string name="sec_ext_pif_toast_updated">Актуализацията премина успешно.</string>
     <string name="sec_ext_pif_update_title">Актуализация на Play Integrity Fix</string>
-    <string name="sec_ext_rom_version_title">ROM версия</string>
-    <string name="sec_ext_secure_ss_title">Позволяване на скрийншот в защитени приложения</string>
-    <string name="sec_ext_settings_title">K4_UN1CA Настройки</string>
+    <string name="sec_ext_rom_version_title">Версия на ROM</string>
+    <string name="sec_ext_secure_ss_title">Позволяване на екранни снимки в защитени приложения</string>
+    <string name="sec_ext_settings_title">Настройки на K4_UN1CA</string>
     <string name="sec_ext_ss_detection_title">Деактивиране на откриването на заснемане на екрана</string>
-    <string name="sec_ext_spoof_settings_title">Spoof настройки</string>
+    <string name="sec_ext_spoof_settings_title">Настройки за spoof</string>
     <string name="sec_ext_system_settings_title">Системни настройки</string>
-    <string name="sec_ext_ui_settings_title">UI настройки</string>
-    <string name="sec_ext_updates_title">K4_UN1CA Актуализации</string>
-    <string name="sec_ext_vulkan_summary">Това е нестабилно и може да причини проблеми!</string>
-    <string name="sec_ext_vulkan_title">Активиране на Vulkan renderer</string>
+    <string name="sec_ext_ui_settings_title">Настройки на интерфейса</string>
+    <string name="sec_ext_updates_title">Актуализации на K4_UN1CA</string>
+    <string name="sec_ext_vulkan_summary">Експериментално. Някои приложения може да имат графични дефекти или да се сринат.</string>
+    <string name="sec_ext_vulkan_title">Рендъринг с Vulkan</string>
     <string name="sec_ext_kernel_err_battery">Заредете батерията поне до %d%% или свържете зарядното устройство и опитайте отново. Нищо не е променено.</string>
 </resources>

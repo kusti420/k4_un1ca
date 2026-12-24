@@ -1,0 +1,11 @@
+# real: the same boot as 20 as it was reported: no counter, no rr (ROM 9.3.223)
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=missing
+rwc_now=missing
+rr=missing
+prev_boot_t=1700000000
+boot_t=1700004133
+android_shutdown_t=1699981388
+console_end=missing

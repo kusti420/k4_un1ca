@@ -23,13 +23,16 @@ public final class K4BootTest {
         };
         for (String[] row: cases) equal(row[1], K4BootEvidence.reason(row[0]));
         equal("bootchecker",K4BootEvidence.reason("reboot","reboot,rescuehardy_by_coldchecker_r2"));
-        // reset_reason patch: the bootloader's code wins over the 6.12 kernel's plain "reboot" (#11257, #11588)
-        equal("kernel_panic",K4BootEvidence.reason("KPON","reboot","reboot"));
-        equal("watchdog",K4BootEvidence.reason("DPON","reboot"));
-        equal("hardware_reset",K4BootEvidence.reason("WPON","reboot"));
-        equal("hardware_reset",K4BootEvidence.reason("SPON-uncleared","reboot"));
-        equal("thermal",K4BootEvidence.reason("TPON","reboot"));
-        equal("unknown",K4BootEvidence.reason("RPON","reboot"));
+        // rr decides nothing (reset_reason patch): only a proven reset changes Android's own reason
+        equal("unknown",K4BootEvidence.reason("KPON","reboot"));
+        equal("watchdog",K4BootEvidence.why("reset_proven aop_arc_timeout","unknown"));
+        equal("watchdog",K4BootEvidence.why("reset_proven tz_non_secure_wdt","unknown"));
+        equal("watchdog",K4BootEvidence.why("reset_proven cpu_watchdog","unknown"));
+        equal("hardware_reset",K4BootEvidence.why("reset_proven tz_rpm_err","unknown"));
+        equal("kernel_panic",K4BootEvidence.why("reset_proven kernel_panic","user"));
+        equal("user",K4BootEvidence.why("power_key_held keys","user"));
+        equal("unknown",K4BootEvidence.why("unknown first_reading","unknown"));
+        equal("unknown",K4BootEvidence.why("","unknown"));
         equal("user",K4BootEvidence.reason("NPON","reboot,userrequested"));
         equal("unknown",K4BootEvidence.reason("unavailable","reboot"));
         if(!K4BootEvidence.unexpected("hardware_reset")) throw new AssertionError("hardware_reset");

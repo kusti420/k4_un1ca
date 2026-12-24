@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Musiikkitila pelkillä painikkeilla, Android sammutettuna. Pois: Abyss ei jätä järjestelmään jälkiä ennen kuin otat sen käyttöön</string>
+    <string name="sec_ext_abyss_title">Abyss-ohjauskeskus</string>
+    <string name="sec_ext_abyss_summary">Siirry Abyssiin, Bluetooth, internet, moduulit</string>
+    <string name="k4_diagnostics_title">Lisädiagnostiikka</string>
+    <string name="k4_diagnostics_summary">Tallenna laitteen tapahtumat ja jaa diagnostiikka-ZIP</string>
+    <string name="sec_ext_aod_brightness_title">AOD-kirkkaus</string>
+    <string name="settings_aod_brightness_legacy_highest">Suurin (vanha)</string>
+    <string name="k4_reset_title">Mikä recovery on asennettuna?</string>
+    <string name="k4_reset_unknown">En ole varma</string>
+    <string name="k4_reset_stop">Palautus keskeytettiin. Tarkista recovery ja lue yllä olevat ohjeet.</string>
+    <string name="k4_reset_help">Asetukset voi palauttaa tämän puhelimen vain Samsungin tai K4:n recoveryllä. Jos et ole varma, peruuta. Varmuuskopioi tiedostot puhelimen ulkopuolelle ja tarkista Google-tilisi salasana. Jos haluat poistaa sovellukset, asetukset ja sisäiset tiedostot pysyvästi, avaa recovery käsin.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → kirjoita yes ja vahvista. Swipe to Factory Reset säilyttää sisäiset tiedostot.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → kirjoita yes ja vahvista. Käynnistä uudelleen OrangeFoxiin.</string>
+    <string name="sec_ext_hdr_brightness_title">Kirkkaampi näyttö HDR:lle</string>
+    <string name="sec_ext_hdr_brightness_summary">Nosta näytön kirkkautta, kun HDR-videoita ja -kuvia näytetään. Poista käytöstä, jos haluat pitää tavallisen kirkkauden.</string>
+    <string name="sec_ext_adaptive_delay_title">Mukautuvan sujuvuuden viive</string>
+    <string name="sec_ext_adaptive_delay_summary">Vaihtuu 60 Hz:iin %1$s viimeisen kosketuksen jälkeen; hämärässä pysytään 120 Hz:ssä</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Käytössä vain, kun Liikkeen sujuvuus on asetettu tilaan Mukautuva</string>
+    <string name="sec_ext_home_depth_clock_title">Alkunäytön syvyyskello</string>
+    <string name="sec_ext_home_depth_clock_summary">Suuri kello taustakuvan henkilön tai kohteen takana, kun kuva on tehty Gallerian taustakuvaeditorilla. Näkyy vain alkunäytöllä, vaikka taustakuva on molemmilla näytöillä</string>
+    <string name="sec_ext_home_depth_clock_position_title">Kellon sijainti</string>
+    <string name="sec_ext_home_depth_clock_color_title">Kellon väri</string>
+    <string name="sec_ext_home_depth_clock_style_title">Kellon tyyli</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Muuta kohdassa Taustakuva ja tyyli &gt; Galleria: valitse kuva ja sitten Aseta taustakuvaksi &gt; Alkunäyttö</string>
+    <string name="sec_ext_zram_zstd_title">Vahvempi RAM-pakkaus (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Muistiin mahtuu enemmän sovelluksia, mutta suoritin kuormittuu enemmän. Tulee voimaan uudelleenkäynnistyksen jälkeen.</string>
+    <string name="sec_ext_pure_black_title">Täysin musta tumma tila</string>
+    <string name="sec_ext_pure_black_summary">Käytä aitoa mustaa tummanharmaan sijaan sovelluksissa, jotka noudattavat Androidin tummaa teemaa. One UI:n omia kortteja ja paneeleja ei muuteta.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS-pikapaneeli (kokeellinen)</string>
+    <string name="sec_ext_shoal_qs_summary">Pika-asetukset IchthysOS-asettelussa. QuickStarin painikeruudukko ja -kuvat sekä One UI:n paneeliasettelu eivät ole silloin voimassa. Tilapalkki käynnistyy uudelleen muutettaessa</string>
+    <string name="sec_ext_shoal_accent_title">Korostusväri</string>
+    <string name="sec_ext_shoal_accent_summary">Aktiiviset laatat, pisteet, kellon sekunnit ja liukusäätimet teeman värillä, kuten IchthysOS:ssä</string>
+    <string name="sec_ext_shoal_clock_title">Kello suljetussa ilmoituspaneelissa</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS:n sekuntikello myös suljetussa ilmoituspaneelissa. Tilapalkki käynnistyy uudelleen, kun muutat tätä</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Laattojen haptiikka</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Värinä, kun laatta otetaan käyttöön tai poistetaan käytöstä ja pitkällä painalluksella</string>
+    <string name="sec_ext_shoal_slider_title">Kirkkauden liukusäädin</string>
+    <string name="sec_ext_shoal_slider_summary">Näytä kirkkauden liukusäädin pikapaneelissa</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Kirkkaussäädin laattojen alla</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Sijoita kirkkauden liukusäädin laattojen alle</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Kirkkaussäätimen haptiikka</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Värinä kirkkauden liukusäädintä vedettäessä</string>
+    <string name="sec_ext_shoal_auto_pills_title">Automaattisen kirkkauden painikkeet</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Näytä vähimmäiskirkkauden ja automaattisen kirkkauden painikkeet säätimen vieressä</string>
+    <string name="sec_ext_shoal_floor_title">Automaattikirkkauden alaraja</string>
+    <string name="sec_ext_shoal_floor_summary">Automaattinen kirkkaus ei koskaan laske liukusäätimellä asetetun vähimmäisarvon alle</string>
+    <string name="sec_ext_shoal_weather_title">Sää ylätunnisteessa</string>
+    <string name="sec_ext_shoal_weather_summary">Säätila, lämpötila sekä päivän ylin ja alin lämpötila One UI Säästä</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Säilytä mediasoittimen paikka</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Säilytä telakoidun mediasoittimen tila, kun mitään ei toisteta</string>
+    <string name="sec_ext_shoal_dock_custom_title">Neljäs mediapainike</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Lisää sovelluksen ensimmäinen mukautettu toiminto telakoituun mediasoittimeen</string>
+    <string name="sec_ext_shoal_show_edit_title">Muokkauspainike</string>
+    <string name="sec_ext_shoal_show_edit_summary">Näytä painike, joka avaa laattojen muokkaimen</string>
+    <string name="sec_ext_shoal_notes_title">Muistiinpanosivu</string>
+    <string name="sec_ext_shoal_notes_summary">Muistiinpanosivu laattojen vasemmalla puolella</string>
+    <string name="sec_ext_slim_recents_title">Slim-viimeisimmät (kokeellinen)</string>
+    <string name="sec_ext_slim_recents_summary">Viimeisimmät-painike avaa viimeisimpien sovellusten sivupaneelin, kuten IchthysOS:ssä, eikä One UI:n Viimeisimmät-näkymää. Pyyhkäisyeleet avaavat yhä One UI:n näkymän</string>
+    <string name="sec_ext_slim_recents_main_title">Käytä Slim-viimeisimpiä</string>
+    <string name="sec_ext_slim_recents_panel_category">Paneeli</string>
+    <string name="sec_ext_slim_recents_gravity_title">Paneelin sijainti</string>
+    <string name="sec_ext_slim_recents_scale_title">Paneelin koko</string>
+    <string name="sec_ext_slim_recents_expanded_title">Korttien pikkukuvat</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Sovellusten enimmäismäärä</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Korttien kulmien pyöristys</string>
+    <string name="sec_ext_slim_recents_animation_title">Avaus- ja sulkemisanimaatio</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Piilotetut sovellukset</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Kuvakepaketti</string>
+    <string name="sec_ext_slim_recents_membar_category">Muistipalkki</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Näytä RAM-palkki</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Näytä muistin käyttöä kuvaava palkki paneelin yläosassa</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Tyhjennä kaikki pitkällä painalluksella</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Paina muistipalkkia pitkään, niin kaikki viimeisimmät sovellukset suljetaan suosikkeja lukuun ottamatta</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM-palkin väri</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM-tekstin väri</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Sovellusten sivupalkki</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Näytä sovellusten sivupalkki</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Valittujen sovellusten sarake näytön toisessa reunassa, kun paneeli on auki. Käynnistä sovellus Viimeisimpien sulkeutuessa sivalluttamalla se sivuun</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Sivupalkin sovellukset</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Sivupalkin koko</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Piilota sovellusten nimet</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Avaa paneelin kanssa</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Sivupalkin taustaväri</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Sivupalkin tekstin väri</string>
+    <string name="sec_ext_slim_recents_tips_title">Vinkit</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Edellinen sovellus</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Siirry edelliseen sovellukseen painamalla Viimeisimmät-painiketta uudelleen.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kortin valinnat</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Pidä korttia painettuna nähdäksesi sovelluksen tiedot, jaetun näytön tai pakotetun lopetuksen, tai pidä sen kuvaketta painettuna lisätäksesi sen suosikkeihin.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Sulje kaikki sovellukset</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Sulje kaikki sovellukset nipistämällä luettelo yhteen.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Kiinnitä sovellus</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Kun ”Salli, että sovellukset kiinnitetään näyttöön” on käytössä kohdassa ”Lisää suojausasetuksia”, nykyisen sovelluksen kortin nasta kiinnittää sen näyttöön.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI:n äänenvoimakkuussäädin (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS:n One UI -äänenvoimakkuussäädin: kapea pilleri ja nykyinen porras</string>
+    <string name="keywords_sec_ext_screen_resolution">Näyttötarkkuus, Tarkkuus, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Näytä sovellusvalikossa</string>
+    <string name="sec_ext_drawer_icon_summary">Lisää K4_UN1CA-asetusten kuvake Sovellukset-näyttöön</string>
+    <string name="sec_ext_charging_in_use_title">Täysi latausnopeus käytön aikana</string>
+    <string name="sec_ext_charging_in_use_summary">Älä hidasta latausta, kun puhelin lämpenee käytön aikana. Lataa nopeammin, mutta lämmittää puhelinta enemmän. Akun lämpötilasuojaus pysyy käytössä.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Edellinen tarkkuus palautetaan %1$d s kuluttua.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Säilytetäänkö tämä tarkkuus?</string>
+    <string name="sec_ext_screen_resolution_custom">Mukautettu</string>
+    <string name="sec_ext_screen_resolution_keep">Säilytä</string>
+    <string name="sec_ext_screen_resolution_native">Alkuperäinen FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Palauta</string>
+    <string name="sec_ext_screen_resolution_title">Näyttötarkkuus</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Näytön zoomaus ei ole käytettävissä 540p-tarkkuudella. Muuta sitä vaihtamalla näyttötarkkuudeksi HD+ tai Alkuperäinen.</string>
+    <string name="sec_ext_category_home_clock">Alkunäytön kello</string>
+    <string name="sec_ext_category_experimental">Kokeellinen</string>
+    <string name="sec_ext_category_kernel">Ydin</string>
+    <string name="sec_ext_category_graphics">Grafiikka</string>
+    <string name="sec_ext_category_performance">Akku ja muisti</string>
+    <string name="sec_ext_gpu_driver_active_title">Käytössä oleva GPU-ajuri</string>
+    <string name="sec_ext_gpu_driver_title">GPU-ajuri</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (käytössä)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Tämä rootiton käynnistys käyttää valmistajan (vendor) ajuria. Valintasi tallennetaan root-käynnistyksiä varten.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s valittu. Ota se käyttöön käynnistämällä uudelleen.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Uudelleenkäynnistys vaaditaan</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s otetaan käyttöön uudelleenkäynnistyksen jälkeen. Siihen asti %2$s pysyy käytössä.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Käynnistä uudelleen nyt</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU-ajurin vaihto peruttiin</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Puhelin ei käynnistynyt loppuun ajurilla %1$s, joten palattiin ajuriin %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (käytössä, liittänyt %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s liittää ajurin %1$s, joten sitä käytetään, valitsit tässä mitä tahansa. Jos haluat käyttää toista ajuria, poista moduuli %3$s käytöstä (%2$s) ja käynnistä uudelleen.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">root-hallintasovelluksesi</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (kohteessa /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Moduulin %1$s ajuri</string>
+    <string name="sec_ext_gpu_driver_label_added">Lisätty ajuri</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (lisätty: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (moduuli %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU-ajuri ei ole käytettävissä</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s puuttuu tai on vioittunut, joten käytetään ajuria %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU-ajuria ei asennettu</string>
+    <string name="sec_ext_gpu_driver_add_title">Lisää ajuri…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Asenna Adreno-ajuri zip-tiedostosta (ajurimoduuli tai pelkät kirjastot)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Tarkistetaan ajuria…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s lisätty</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Käytetäänkö sitä GPU-ajurina? Se asennetaan seuraavassa uudelleenkäynnistyksessä. Jos puhelin ei käynnisty sillä loppuun, sitä seuraava käynnistys palaa ajuriin %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Käytä</string>
+    <string name="sec_ext_gpu_driver_add_later">Myöhemmin</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Ajuria ei lisätty</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Tiedostossa ei ole Adreno-ajuria (ei libGLESv2_adreno.so-tiedostoa).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Ajurissa on vain 32-bittiset kirjastot (lib/). Puhelin tarvitsee 64-bittiset (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Ajuri on puutteellinen. Puuttuu: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s ei ole 64-bittinen ARM-kirjasto.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Tiedosto ei ole Adreno-ajurin kirjasto: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">Tiedostossa %1$s ei ole Adreno-versiota (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Ajuri on liian suuri (yli %1$s Mt).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Tämä ei ole zip-tiedosto.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s on jo luettelossa.</string>
+    <string name="sec_ext_gpu_driver_err_space">Vapaata tallennustilaa ei ole tarpeeksi.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Tiedostoa ei voitu lukea tai kopioida.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Poista ajuri…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Poista ajuri</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s tulee %2$s-moduulista %3$s. Poista se poistamalla moduuli asennuksesta tai käytöstä (%2$s) ja käynnistämällä uudelleen. Piilotetaanko se sen sijaan tästä luettelosta?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%2$s liittää ajurin %1$s moduulista %3$s, ja sitä käytetään, valitsit tässä mitä tahansa. Poista se poistamalla moduuli asennuksesta tai käytöstä (%2$s) ja käynnistämällä uudelleen.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Piilota</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Poistetaanko %1$s? Sen tiedostot poistetaan seuraavassa uudelleenkäynnistyksessä.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Poistetaanko %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Poista</string>
+    <string name="sec_ext_gpu_driver_cancel">Peruuta</string>
+    <string name="sec_ext_kbhealth_title">Keyboxin kunto</string>
+    <string name="sec_ext_kbhealth_checking">Tarkistetaan…</string>
+    <string name="sec_ext_kbhealth_valid">Voimassa %1$s asti</string>
+    <string name="sec_ext_kbhealth_unchecked">Vanhenee %1$s. Mitätöintiä ei voitu tarkistaa (ei yhteyttä?)</string>
+    <string name="sec_ext_kbhealth_expired">Vanhentui %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">MITÄTÖITY (avain vuotanut)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">MITÄTÖITY (ohjelmistovirhe)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Googlen MITÄTÖIMÄ</string>
+    <string name="sec_ext_kbhealth_suspended">Googlen jäädyttämä</string>
+    <string name="sec_ext_kbhealth_software">Ohjelmistopohjainen keybox: ei läpäise laitteen eheystarkistusta</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox löytyi, mutta sitä ei voi lukea</string>
+    <string name="sec_ext_kbhealth_none">Keyboxia ei löytynyt</string>
+    <string name="sec_ext_kbhealth_none_rom">Keybox-moduulia ei löytynyt. Yllä oleva ROM:n keybox on käytössä.</string>
+    <string name="sec_ext_kbhealth_unavailable">Tila ei ole saatavilla. Tarkista uudelleen napauttamalla.</string>
+    <string name="sec_ext_kbhealth_source">Lähde: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Huomio</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Kauppa ei ole keybox-moduulisi kohdeluettelossa</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Kaksi Play Integrity -kerrosta käytössä: poista Play Integrity Fix -kytkin tai PIF-moduuli käytöstä</string>
+    <string name="sec_ext_kbhealth_pif_double">Kaksi Play Integrity -kerrosta käytössä: poista tämä kytkin tai PIF-moduuli käytöstä</string>
+    <string name="sec_ext_kbhealth_pif_locked">Pois: moduuli %1$s hoitaa Play Integrityn</string>
+    <string name="sec_ext_play_profile_title">Päivitä Play-laiteprofiili</string>
+    <string name="sec_ext_play_profile_summary">Tyhjennä Play Kaupan tiedot, jotta tämä laite rekisteröidään uudelleen</string>
+    <string name="sec_ext_play_profile_dialog_title">Päivitetäänkö Play-laiteprofiili?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play Kaupan tiedot (asetukset, hakuhistoria) tyhjennetään. Sovelluksesi ja Google-tilisi säilyvät. Käynnistä sitten puhelin uudelleen ja avaa Play Kauppa.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Tyhjennä</string>
+    <string name="sec_ext_play_profile_dialog_negative">Peruuta</string>
+    <string name="sec_ext_play_profile_done">Play Kaupan tiedot tyhjennetty. Käynnistä uudelleen ja avaa Play Kauppa.</string>
+    <string name="sec_ext_play_profile_failed">Play Kaupan tietojen tyhjentäminen epäonnistui</string>
+    <string name="sec_ext_kernel_active_title">Käytössä oleva ydin</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Ei sisäänrakennettu ydin\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">ydin, joka ei ole sisäänrakennettu</string>
+    <string name="sec_ext_kernel_title">Vaihda ydin…</string>
+    <string name="sec_ext_kernel_summary">Sisäänrakennetut: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Ydin</string>
+    <string name="sec_ext_kernel_list_running">%1$s - käynnissä</string>
+    <string name="sec_ext_kernel_switch_title">Vaihdetaanko ytimeen %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Asennetaanko %1$s uudelleen?</string>
+    <string name="sec_ext_kernel_msg_experimental">Kokeellinen ydin: se ei ehkä käynnisty, tai jotkin toiminnot eivät ehkä toimi.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, vanhempi ydin, käännetty tämän ROM:n mukana. Root sisältyy (ReSukiSU ja SUSFS-rootpiilotus). Jotkin uudemmat Google Play -järjestelmäpäivitykset eivät toimi sen kanssa.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12, root (ReSukiSU) moduulina, ilman SUSFS-rootpiilotusta. Satunnaisia uudelleenkäynnistyksiä joissakin puhelimissa; korjausta ei ole vielä vahvistettu.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, tämän ROM:n oletusydin. Root (ReSukiSU) ja SUSFS-rootpiilotus sisäänrakennettuina. Satunnaisia uudelleenkäynnistyksiä joissakin puhelimissa; korjausta ei vielä vahvistettu.</string>
+    <string name="sec_ext_kernel_msg_how">Puhelin käynnistyy uudelleen TWRP:hen, asentaa ytimen ja käynnistyy itse uudelleen (noin minuutti). Älä koske siihen sillä aikaa.</string>
+    <string name="sec_ext_kernel_msg_default">Tämä kirjoittaa tämän ROM-koontiversion ytimen takaisin (boot, vendor_boot ja dtbo) täsmälleen niin kuin ROM asentaa sen.</string>
+    <string name="sec_ext_kernel_msg_rollback">Jos puhelin ei käynnisty: avaa TWRP (sammuta virta, pidä sitten äänenvoimakkuuden lisäys + virtapainike painettuina USB-kaapeli kytkettynä), napauta Install ja flashaa %1$s. Se pysyy siellä niin kauan kuin toinen ydin on valittuna.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM-päivitys säilyttää ytimen %2$s: se asentaa uuden koontiversion ja sitten siihen sisäänrakennetun %2$s-paketin. Jos se epäonnistuu, puhelin käynnistyy ytimellä %1$s ja tämä sivu kertoo sen.</string>
+    <string name="sec_ext_kernel_install">Käynnistä uudelleen ja asenna</string>
+    <string name="sec_ext_kernel_cancel">Peruuta</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Valmistellaan ydintä…</string>
+    <string name="sec_ext_kernel_err_title">Ydintä ei vaihdettu</string>
+    <string name="sec_ext_kernel_err_damaged">Sisäänrakennettu %1$s-paketti on vioittunut (tarkistussumma ei täsmää). Mitään ei muutettu.</string>
+    <string name="sec_ext_kernel_err_space">Ydinpaketeille ei ole tarpeeksi vapaata tallennustilaa. Mitään ei muutettu.</string>
+    <string name="sec_ext_kernel_err_space_at">Kohteessa %1$s ei ole tarpeeksi vapaata tilaa (%2$d Mt vapaana, %3$d Mt tarvitaan). Mitään ei muutettu.</string>
+    <string name="sec_ext_kernel_msg_lock">Puhelimessa on näytön lukitus: recovery voi pyytää PIN-koodia, kuviota tai salasanaa ennen ytimen asentamista. Jatka syöttämällä se siellä.</string>
+    <string name="sec_ext_kernel_err_io">Asennustiedostoja ei voitu valmistella. Mitään ei muutettu.</string>
+    <string name="sec_ext_kernel_err_queued">Toinen recovery-tehtävä odottaa jo. Käynnistä recoveryyn, jotta se suoritetaan, ja yritä uudelleen. Jos et käynnistänyt sitä itse, varmuuskopioi ensin tietosi, koska se voi poistaa ne.</string>
+    <string name="sec_ext_kernel_err_reboot">Puhelin ei voinut käynnistyä uudelleen TWRP:hen. Mitään ei muutettu.</string>
+    <string name="sec_ext_kernel_warn_tethering">Tämä ROM ei voinut tarkistaa, pystyykö %1$s suorittamaan Tethering-versiota %2$s. Jos ei pysty, puhelin ei ehkä käynnisty ytimellä %1$s. Käynnistä silloin TWRP, flashaa tämä ROM uudelleen ja pidä nykyinen ydin.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s ei pysty suorittamaan Tethering-versiota %2$s, jonka Google Play -järjestelmäpäivitys asensi: puhelin ei käynnistyisi. Nykyinen ydin (%3$s) säilytetään.</string>
+    <string name="sec_ext_kernel_switch_anyway">Vaihda silti</string>
+    <string name="sec_ext_kernel_err_tethering">Tämä ROM ei voi vahvistaa, että %1$s tukee Tethering-versiota %2$s. Pidä nykyinen ydin (%3$s). %1$s-ytimen flashaaminen käsin TWRP:ssä ohittaa tarkistuksen ja voi aiheuttaa käynnistyssilmukan. Odota yhteensopivaa ROM-versiota.</string>
+    <string name="sec_ext_kernel_done_title">Ydin asennettu</string>
+    <string name="sec_ext_kernel_done_summary">%1$s on käynnissä (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Ytimen vaihto jäi kesken</string>
+    <string name="sec_ext_kernel_failed_summary">Ydintä %1$s ei asennettu tai se ei käynnistynyt. Käynnissä: %2$s (Linux %3$s). TWRP-loki: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Palattiin ytimeen %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s korvattiin ytimellä %1$s, tämän ROM-version ytimellä: näin käy, kun flashataan TWRP:ssä (ROM-päivitys säilyttää valitun ytimen). Asenna %2$s uudelleen: Vaihda ydin…</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s ei voinut asentaa %2$s uudelleen (syy: %4$s). Käytössä on %1$s, tämän ROM:n ydin. Asenna %2$s: Vaihda ydin… TWRP-loki: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s ei sisälly K4_UN1CA %3$s -versioon, joten päivitys jätti ytimen %1$s, tämän ROM-version ytimen.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automaattinen</item>
+        <item>Automaattinen, kirkkaampi</item>
+        <item>Pienin</item>
+        <item>Pieni</item>
+        <item>Keskitaso</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekunti</item>
+        <item>1,5 sekuntia</item>
+        <item>2 sekuntia</item>
+        <item>2,5 sekuntia</item>
+        <item>3 sekuntia</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automaattinen (kohteen takana)</item>
+        <item>Ylhäällä</item>
+        <item>Keskellä</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automaattinen</item>
+        <item>Valkoinen</item>
+        <item>Teeman väri</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (alkuperäinen, 2021)</item>
+        <item>V@0530.55.1 (alkuperäinen, 2025)</item>
+        <item>V@0849.0 (syyskuu 2025, oletus)</item>
+        <item>V@0863.1 (joulukuu 2025)</item>
+    </string-array>
+</resources>

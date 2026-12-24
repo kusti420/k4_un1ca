@@ -31,4 +31,10 @@ public final class K4Words {
     public static final String FLAG = "on|off|unknown";
     public static final String CAMERA = "active|observed_end|unknown";
     public static final String USER_SWITCH = "changed";
+    // The freeze snapshot (K4Freeze): window and activity owners as words.
+    public static final String FREEZE_KEYS = "freeze|freeze_(focus|input_focus|top|top[1-8]|top_more|consumers|resumed|transition)";
+    private static final String OWNER = "launcher|recents|systemui|shade|statusbar|navbar|keyboard|wallpaper|bouncer|recents_input|pip_input|settings|camera|gallery|edge_panel|monitor|other";
+    public static final String FREEZE_VALUE = "requested|saved|failed|yes|none|unavailable|idle|running|"
+            + "(" + OWNER + ")_(full|part)_(focus|nofocus)_(overlay|window)|"
+            + "(" + OWNER + "|pip)(_(" + OWNER + "|pip)){0,3}";
 }

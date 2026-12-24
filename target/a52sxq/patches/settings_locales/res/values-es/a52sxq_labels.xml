@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">Cerrar todo</string>
     <string name="sec_ext_slim_recents_tips_close_summary">Junta dos dedos sobre la lista para cerrar todas las aplicaciones.</string>
     <string name="sec_ext_slim_recents_tips_pin_title">Fijar una aplicación</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">Si activas Fijar ventanas en los ajustes de seguridad, toca la chincheta de la tarjeta de la aplicación actual para fijarla.</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Si activas «Permitir anclar aplicaciones a la pantalla» en «Más ajustes de seguridad», toca la chincheta de la tarjeta de la aplicación actual para fijarla.</string>
     <string name="sec_ext_gpu_driver_add_checking">Comprobando el controlador…</string>
     <string name="sec_ext_kernel_list_title">Núcleo</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -179,8 +179,8 @@
     <string name="sec_ext_kernel_failed_title">No se ha completado el cambio de núcleo</string>
     <string name="sec_ext_kernel_failed_summary">%1$s no se ha instalado o no se ha iniciado. En ejecución: %2$s (Linux %3$s). Registro de TWRP: /cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">Se ha vuelto a %1$s</string>
-    <string name="sec_ext_kernel_reverted_summary">Se ha sustituido %2$s por %1$s, el núcleo de esta compilación de la ROM. Esto ocurre al flashear en TWRP (al actualizar la ROM se conserva el núcleo seleccionado). Usa «Cambiar núcleo…» para volver a instalar %2$s.</string>
-    <string name="sec_ext_kernel_not_kept_summary">Al actualizar a K4_UN1CA %3$s no se ha podido reinstalar %2$s (motivo: %4$s), por lo que el teléfono usa %1$s, el núcleo de esta compilación de la ROM. Usa «Cambiar núcleo…» para volver a instalar %2$s. Registro de TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_reverted_summary">Al flashear en TWRP, %2$s se sustituyó por %1$s, el núcleo de esta ROM. Al actualizar la ROM se conserva el núcleo elegido. Usa «Cambiar núcleo…» para reinstalar %2$s.</string>
+    <string name="sec_ext_kernel_not_kept_summary">La actualización a K4_UN1CA %3$s no pudo reinstalar %2$s (motivo: %4$s). Ahora se usa %1$s. Reinstala %2$s con «Cambiar núcleo…». Registro: /cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$s no está incluido en K4_UN1CA %3$s, por lo que tras la actualización se ha mantenido %1$s, el núcleo de esta compilación de la ROM.</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (de fábrica, 2021)</item>

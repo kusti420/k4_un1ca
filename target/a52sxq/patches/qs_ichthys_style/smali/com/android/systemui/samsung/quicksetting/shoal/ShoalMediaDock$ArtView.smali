@@ -36,10 +36,10 @@
 .method constructor <init>(Landroid/content/Context;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;F)V
     .registers 5
 
-    .line 1277
+    .line 1274
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1269
+    .line 1266
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x3
@@ -48,44 +48,44 @@
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->paint:Landroid/graphics/Paint;
 
-    .line 1270
+    .line 1267
     new-instance p1, Landroid/graphics/Path;
 
     invoke-direct {p1}, Landroid/graphics/Path;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->clip:Landroid/graphics/Path;
 
-    .line 1271
+    .line 1268
     new-instance p1, Landroid/graphics/RectF;
 
     invoke-direct {p1}, Landroid/graphics/RectF;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->box:Landroid/graphics/RectF;
 
-    .line 1272
+    .line 1269
     new-instance p1, Landroid/graphics/Rect;
 
     invoke-direct {p1}, Landroid/graphics/Rect;-><init>()V
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->src:Landroid/graphics/Rect;
 
-    .line 1274
+    .line 1271
     const/high16 p1, 0x41600000    # 14.0f
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->radiusDp:F
 
-    .line 1278
+    .line 1275
     iput-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
-    .line 1279
+    .line 1276
     iput p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->density:F
 
-    .line 1280
+    .line 1277
     const/4 p1, 0x2
 
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->setImportantForAccessibility(I)V
 
-    .line 1281
+    .line 1278
     return-void
 .end method
 
@@ -94,7 +94,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 12
 
-    .line 1291
+    .line 1288
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->getWidth()I
 
     move-result v0
@@ -103,14 +103,14 @@
 
     move-result v1
 
-    .line 1292
+    .line 1289
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->radiusDp:F
 
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->density:F
 
     mul-float/2addr v2, v3
 
-    .line 1293
+    .line 1290
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->box:Landroid/graphics/RectF;
 
     int-to-float v0, v0
@@ -121,10 +121,10 @@
 
     invoke-virtual {v3, v4, v4, v0, v1}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1294
+    .line 1291
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->bitmap:Landroid/graphics/Bitmap;
 
-    .line 1295
+    .line 1292
     if-eqz v3, :cond_77
 
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->isRecycled()Z
@@ -145,12 +145,12 @@
 
     if-lez v4, :cond_77
 
-    .line 1296
+    .line 1293
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->clip:Landroid/graphics/Path;
 
     invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
 
-    .line 1297
+    .line 1294
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->clip:Landroid/graphics/Path;
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->box:Landroid/graphics/RectF;
@@ -159,7 +159,7 @@
 
     invoke-virtual {v4, v5, v2, v2, v6}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 1298
+    .line 1295
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v2
@@ -168,7 +168,7 @@
 
     move-result v4
 
-    .line 1299
+    .line 1296
     int-to-float v5, v2
 
     div-float v5, v0, v5
@@ -181,7 +181,7 @@
 
     move-result v5
 
-    .line 1300
+    .line 1297
     div-float/2addr v0, v5
 
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
@@ -194,7 +194,7 @@
 
     move-result v1
 
-    .line 1301
+    .line 1298
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->src:Landroid/graphics/Rect;
 
     sub-int/2addr v2, v0
@@ -211,15 +211,15 @@
 
     invoke-virtual {v5, v2, v4, v0, v1}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 1302
+    .line 1299
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1303
+    .line 1300
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->clip:Landroid/graphics/Path;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 1304
+    .line 1301
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->src:Landroid/graphics/Rect;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->box:Landroid/graphics/RectF;
@@ -228,13 +228,13 @@
 
     invoke-virtual {p1, v3, v0, v1, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 1305
+    .line 1302
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1306
+    .line 1303
     return-void
 
-    .line 1309
+    .line 1306
     :cond_77
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->paint:Landroid/graphics/Paint;
 
@@ -242,7 +242,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1310
+    .line 1307
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->paint:Landroid/graphics/Paint;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
@@ -253,14 +253,14 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1311
+    .line 1308
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->box:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v2, v2, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1312
+    .line 1309
     const/high16 v2, 0x41a00000    # 20.0f
 
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->density:F
@@ -277,10 +277,10 @@
 
     mul-float v6, v3, v2
 
-    .line 1313
+    .line 1310
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1314
+    .line 1311
     sub-float/2addr v0, v6
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -293,7 +293,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 1315
+    .line 1312
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->panel:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->theme:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTheme;
@@ -310,30 +310,30 @@
 
     invoke-static/range {v4 .. v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->drawGlyph(Landroid/graphics/Canvas;IFILandroid/graphics/Paint;Landroid/graphics/Path;)V
 
-    .line 1316
+    .line 1313
     invoke-virtual {v4}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1317
+    .line 1314
     return-void
 .end method
 
 .method setBitmap(Landroid/graphics/Bitmap;)V
     .registers 3
 
-    .line 1284
+    .line 1281
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->bitmap:Landroid/graphics/Bitmap;
 
     if-ne p1, v0, :cond_5
 
     return-void
 
-    .line 1285
+    .line 1282
     :cond_5
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->bitmap:Landroid/graphics/Bitmap;
 
-    .line 1286
+    .line 1283
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$ArtView;->invalidate()V
 
-    .line 1287
+    .line 1284
     return-void
 .end method

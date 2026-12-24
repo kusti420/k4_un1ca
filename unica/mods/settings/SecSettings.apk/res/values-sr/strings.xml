@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_allow_downgrade_title">Дозволи враћање апликација на старију верзију</string>
-    <string name="sec_ext_allow_sdkbypass_title">Онемогући ниско циљни SDK блок</string>
+    <string name="sec_ext_allow_sdkbypass_title">Дозволи апликације за старе верзије Android-а</string>
     <string name="sec_ext_asks_title">Онемогући ASKS</string>
     <string name="sec_ext_boot_sound_title">Пусти звук током покретања уређаја</string>
     <string name="sec_ext_device_name_title">Име уређаја</string>
@@ -11,8 +11,8 @@
     <string name="sec_ext_dialog_reboot_title">Поновно покретање је потребно</string>
     <string name="sec_ext_extra_settings_title">Додатна подешавања</string>
     <string name="sec_ext_games_spoof_title">Откључај већи FPS у играма</string>
-    <string name="sec_ext_gphotos_title">Бесконачан простор на Google сликама</string>
-    <string name="sec_ext_hma_summary">Спречи апликације да бришу друге инсталиране апликације.</string>
+    <string name="sec_ext_gphotos_title">Неограничен простор на Google Photos</string>
+    <string name="sec_ext_hma_summary">Спречава апликације да открију друге инсталиране апликације.</string>
     <string name="sec_ext_hma_title">Сакриј инсталиране апликације</string>
     <string name="sec_ext_hide_dev_title">Сакриј статус програмера</string>
     <string name="sec_ext_keybox_clear_title">Обриши податке за keybox</string>
@@ -27,35 +27,35 @@
     <string name="sec_ext_keybox_toast_error">Дошло је до грешке.</string>
     <string name="sec_ext_keybox_toast_error_xml">Неуспешно рашчланивање XML документа.</string>
     <string name="sec_ext_keybox_toast_loaded">Keybox документ учитан.</string>
-    <string name="sec_ext_keybox_toast_not_gak">Keybox није оверен од стране Google-а.</string>
+    <string name="sec_ext_keybox_toast_not_gak">Keybox није потписао Google.</string>
     <string name="sec_ext_keybox_toast_not_valid">Keybox није валидан.</string>
     <string name="sec_ext_launcher_anim_type_title">Врста анимације покретача</string>
     <string name="sec_ext_max_refresh_rate_title">Форсирај највишу брзину освежавања</string>
-    <string name="sec_ext_menu_item_reboot_download_title">Поново покрени за инсталацију</string>
+    <string name="sec_ext_menu_item_reboot_download_title">Поново покрени у Download</string>
     <string name="sec_ext_menu_item_reboot_fastboot_title">Поново покрени у Fastboot</string>
     <string name="sec_ext_menu_item_reboot_recovery_title">Поново покрени у Recovery</string>
     <string name="sec_ext_menu_item_reboot_title">Поново покрени</string>
     <string name="sec_ext_menu_reboot_title">Опције за поновно покретање</string>
     <string name="sec_ext_native_blur_title">Омогућите ефекат замућења уживо</string>
-    <string name="sec_ext_pif_custom_title">Увези прилагођене PIF реквизите из датотеке</string>
-    <string name="sec_ext_pif_summary">Лажно преуредите свој уређај да бисте прошли Google Play блокирање.</string>
+    <string name="sec_ext_pif_custom_title">Увези прилагођена PIF својства из фајла</string>
+    <string name="sec_ext_pif_summary">Лажно представља уређај да би прошао Google Play атестацију.</string>
     <string name="sec_ext_pif_title">Play Integrity Fix</string>
     <string name="sec_ext_pif_toast_checking">Провера ажурирања…</string>
-    <string name="sec_ext_pif_toast_custom">Прилагођени реквизити су учитани.</string>
+    <string name="sec_ext_pif_toast_custom">Прилагођена својства су учитана.</string>
     <string name="sec_ext_pif_toast_error">Дошло је до грешке.</string>
     <string name="sec_ext_pif_toast_error_custom">Неважећа датотека.</string>
     <string name="sec_ext_pif_toast_up_to_date">"Користите најновију верзију."</string>
     <string name="sec_ext_pif_toast_updated">Ажурирање је успешно завршено.</string>
     <string name="sec_ext_pif_update_title">Ажурирај Play Integrity Fix</string>
     <string name="sec_ext_rom_version_title">ROM верзија</string>
-    <string name="sec_ext_secure_ss_title">Дозволи сигуран снимак екрана</string>
+    <string name="sec_ext_secure_ss_title">Дозволи снимке екрана у заштићеним апликацијама</string>
     <string name="sec_ext_settings_title">K4_UN1CA подешавања</string>
     <string name="sec_ext_ss_detection_title">Онемогући откривање снимања екрана</string>
-    <string name="sec_ext_spoof_settings_title">Корисна подешавања</string>
+    <string name="sec_ext_spoof_settings_title">Подешавања лажирања</string>
     <string name="sec_ext_system_settings_title">Подешавања система</string>
     <string name="sec_ext_ui_settings_title">UI подешавања</string>
     <string name="sec_ext_updates_title">K4_UN1CA ажурирања</string>
-    <string name="sec_ext_vulkan_summary">Ово је нестабилно и може да изазове проблеме!</string>
+    <string name="sec_ext_vulkan_summary">Експериментално. Неке апликације могу да имају графичке грешке или да се руше.</string>
     <string name="sec_ext_vulkan_title">Укључи Vulkan рендерер</string>
     <string name="sec_ext_kernel_err_battery">Напуните батерију најмање до %d%% или прикључите пуњач, па покушајте поново. Ништа није промењено.</string>
 </resources>

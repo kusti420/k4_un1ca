@@ -47,7 +47,14 @@ public class Os {
         return "K4ANR v1\n[systemui]\nstatus=no_anr_in_24h\n"; } }''',
     PKG+'K4State': r'''class K4State { static String summary(android.content.Context c){
         if ("partial".equals(c.mode)) throw new LinkageError("PRIVATE");
-        return "kernel_release=6.12.81\n"; } }''',
+        return "kernel_release=6.12.81\nkernel_wakelocks=tsp:5000:10+qrtr_ws:900:4\n"; } }''',
+    PKG+'K4Wake': r'''class K4Wake { static String summary(android.content.Context c){
+        return "wake_sources=available\nwake_1_count=tsp:1000:15+other:350:8\n"; } }''',
+    PKG+'K4Art': 'class K4Art { static String summary(android.content.Context c){ return "art_systemui=speed\\n"; } }',
+    PKG+'K4Failures': r'''class K4Failures { static String summary(android.content.Context c){
+        return "fail_box=read\nfail_server_crash=24h:0,7d:0,ahead:0,newest:none\n"; } }''',
+    PKG+'K4Media': r'''class K4Media { static String summary(android.content.Context c){
+        return "media_rows_scope=all\nmedia_row_1=pending:0,owner:camera,file:ok\n"; } }''',
     'android.os.Build': 'public class Build { public static class VERSION { public static int SDK_INT=34; } }',
     'android.os.SystemClock': 'public class SystemClock { public static long elapsedRealtime(){return 123000;} }',
     'android.os.Bundle': '''
@@ -409,6 +416,13 @@ class Report(unittest.TestCase):
                      'boot_dropped=1', 'radio_dropped=1'):
             self.assertIn(line, summary)
         self.assertFalse([line for line in summary if line.startswith('state_dropped')])
+        with zipfile.ZipFile(self.reports / name) as z:
+            state = z.read('state.txt').decode('ascii')
+        # Rows are joined by '+'; the wake intervals follow the state.
+        self.assertIn('kernel_wakelocks=tsp:5000:10+qrtr_ws:900:4\n', state)
+        self.assertIn('wake_sources=available\nwake_1_count=tsp:1000:15+other:350:8\n', state)
+        self.assertIn('media_rows_scope=all\nmedia_row_1=pending:0,owner:camera,file:ok\n', state)
+        self.assertIn('fail_box=read\nfail_server_crash=24h:0,7d:0,ahead:0,newest:none\n', state)
 
     def test_planted(self):
         text = self.contents(mode='planted')

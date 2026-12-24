@@ -71,8 +71,8 @@ public final class LogicTest {
         for (int behind : new int[] {0, 64, 128, 192, 255}) {
             double track = behind * (1 - a) + (tint & 255) * a;
             double level = (colors.fill & 255) * fa + track * (1 - fa);
-            check(theme + " glyph on the track over " + behind, ratio(glyph, lum(track)) >= 3);
-            check(theme + " glyph on the level over " + behind, ratio(glyph, lum(level)) >= 3);
+            check(theme + " glyph on the track over " + behind, ratio(glyph, lum(track)) >= 4.5);
+            check(theme + " glyph on the level over " + behind, ratio(glyph, lum(level)) >= 4.5);
             check(theme + " level over " + behind, level - track >= 40);
         }
     }

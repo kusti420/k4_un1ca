@@ -55,7 +55,7 @@
     <string name="sec_ext_system_settings_title">系统设置</string>
     <string name="sec_ext_ui_settings_title">界面设置</string>
     <string name="sec_ext_updates_title">K4_UN1CA更新</string>
-    <string name="sec_ext_vulkan_summary">此功能不稳定，可能会导致问题！</string>
+    <string name="sec_ext_vulkan_summary">实验性功能。部分应用可能会显示异常或崩溃。</string>
     <string name="sec_ext_vulkan_title">启用 Vulkan 渲染器</string>
     <string name="sec_ext_kernel_err_battery">请将电池充电至至少 %d%% 或连接充电器，然后重试。未做任何更改。</string>
 </resources>

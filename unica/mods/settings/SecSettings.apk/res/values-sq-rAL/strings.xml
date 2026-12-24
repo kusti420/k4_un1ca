@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sec_ext_allow_downgrade_title">Lejo instalimi e versioneve të vjetra të app-eve</string>
+    <string name="sec_ext_allow_downgrade_title">Lejo instalimin e versioneve më të vjetra të aplikacioneve</string>
     <string name="sec_ext_allow_sdkbypass_title">Çaktivizo bllokimin për SDK me target të ulët</string>
     <string name="sec_ext_asks_title">Çaktivizo ASKS</string>
     <string name="sec_ext_boot_sound_title">Luaj zërin e ndezjes</string>
-    <string name="sec_ext_device_name_title">Emri i paisjes</string>
+    <string name="sec_ext_device_name_title">Emri i pajisjes</string>
     <string name="sec_ext_dialog_reboot_msg">Që të aplikohen ndryshimet, një rinisje kërkohet.</string>
     <string name="sec_ext_dialog_reboot_negative">Jo tani</string>
-    <string name="sec_ext_dialog_reboot_positive">Rinisje</string>
+    <string name="sec_ext_dialog_reboot_positive">Rinis</string>
     <string name="sec_ext_dialog_reboot_title">Rinisja kërkohet</string>
     <string name="sec_ext_extra_settings_title">Cilësimet ekstra</string>
-    <string name="sec_ext_games_spoof_title">Aktivizo FPS të lartë në lojra</string>
-    <string name="sec_ext_gphotos_title">Hapësirë palimit në Google Photos</string>
+    <string name="sec_ext_games_spoof_title">Aktivizo FPS më të lartë në lojëra</string>
+    <string name="sec_ext_gphotos_title">Hapësirë e pakufizuar në Google Photos</string>
     <string name="sec_ext_hma_summary">Ndalo aplikacionet të shohin aplikacionet e tjera të instaluara.</string>
     <string name="sec_ext_hma_title">Fshih aplikacionet e instaluara</string>
     <string name="sec_ext_hide_dev_title">Fshih statusin e programuesit</string>
@@ -27,10 +27,10 @@
     <string name="sec_ext_keybox_toast_error">Ndodhi një gabim.</string>
     <string name="sec_ext_keybox_toast_error_xml">Nuk mund të hapet skedari XML.</string>
     <string name="sec_ext_keybox_toast_loaded">Skedari keybox u ngarkua.</string>
-    <string name="sec_ext_keybox_toast_not_gak">Keybox nuk është i verifikuar nga Google.</string>
+    <string name="sec_ext_keybox_toast_not_gak">Keybox nuk është nënshkruar nga Google.</string>
     <string name="sec_ext_keybox_toast_not_valid">Skedari i keybox-it nuk është i vlefshëm.</string>
     <string name="sec_ext_launcher_anim_type_title">Lloji i animacionit të launcher-it</string>
-    <string name="sec_ext_max_refresh_rate_title">Forco rrjedhshmërin maksimale</string>
+    <string name="sec_ext_max_refresh_rate_title">Detyro shpejtësinë maksimale të rifreskimit</string>
     <string name="sec_ext_menu_item_reboot_download_title">Rinis në Download</string>
     <string name="sec_ext_menu_item_reboot_fastboot_title">Rinis në Fastboot</string>
     <string name="sec_ext_menu_item_reboot_recovery_title">Rinis në Recovery</string>
@@ -38,17 +38,17 @@
     <string name="sec_ext_menu_reboot_title">Opsionet e rinisjes</string>
     <string name="sec_ext_native_blur_title">Aktivizo efektin e turbullimit në kohë reale</string>
     <string name="sec_ext_pif_custom_title">Importo vetitë PIF të personalizuara nga skedari</string>
-    <string name="sec_ext_pif_summary">Falsifiko pajisjen tënde për të kaluar verifikimin e Google Play.</string>
+    <string name="sec_ext_pif_summary">Falsifikoni pajisjen tuaj për të kaluar verifikimin e Google Play.</string>
     <string name="sec_ext_pif_title">Play Integrity Fix</string>
-    <string name="sec_ext_pif_toast_checking">Duke kontrolluar për përditsime…</string>
+    <string name="sec_ext_pif_toast_checking">Po kontrollohet për përditësime…</string>
     <string name="sec_ext_pif_toast_custom">Vetitë e personalizuara u ngarkuan.</string>
     <string name="sec_ext_pif_toast_error">Ndodhi një gabim.</string>
     <string name="sec_ext_pif_toast_error_custom">Skedar i pavlefshëm.</string>
-    <string name="sec_ext_pif_toast_up_to_date">"Ti je duke përdorur versionin më të ri."</string>
+    <string name="sec_ext_pif_toast_up_to_date">"Po përdorni versionin më të ri."</string>
     <string name="sec_ext_pif_toast_updated">Përditësimi u krye me sukses.</string>
     <string name="sec_ext_pif_update_title">Përditëso Play Integrity Fix</string>
     <string name="sec_ext_rom_version_title">Versioni i ROM</string>
-    <string name="sec_ext_secure_ss_title">Lejo pamjen e çastit të sigurt</string>
+    <string name="sec_ext_secure_ss_title">Lejo pamjet e ekranit në aplikacionet e mbrojtura</string>
     <string name="sec_ext_settings_title">Cilësimet e K4_UN1CA</string>
     <string name="sec_ext_ss_detection_title">Çaktivizo zbulimin e kapjes së ekranit</string>
     <string name="sec_ext_spoof_settings_title">Cilësimet e maskimit</string>

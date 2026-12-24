@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Mūzikas režīms tikai ar pogām, kamēr Android ir izslēgts. Ja izslēgts, Abyss neatstāj sistēmā nekādas pēdas, līdz to ieslēdzat</string>
+    <string name="sec_ext_abyss_title">Abyss vadības centrs</string>
+    <string name="sec_ext_abyss_summary">Ieiet Abyss, Bluetooth, internets, moduļi</string>
+    <string name="k4_diagnostics_title">Papildu diagnostika</string>
+    <string name="k4_diagnostics_summary">Ierakstiet ierīces notikumus un kopīgojiet diagnostikas ZIP</string>
+    <string name="sec_ext_aod_brightness_title">AOD spilgtums</string>
+    <string name="settings_aod_brightness_legacy_highest">Augstākais (vecais veids)</string>
+    <string name="k4_reset_title">Kurš recovery ir instalēts?</string>
+    <string name="k4_reset_unknown">Neesmu drošs</string>
+    <string name="k4_reset_stop">Atiestate apturēta. Pārbaudiet savu recovery un izlasiet iepriekš sniegtos norādījumus.</string>
+    <string name="k4_reset_help">Iestatījumi var atiestatīt šo tālruni tikai ar Samsung vai K4 recovery. Ja neesat drošs, atceliet. Izveidojiet failu dublējumus ārpus tālruņa un pārbaudiet Google konta paroli. Lai neatgriezeniski dzēstu programmas, iestatījumus un iekšējos failus, atveriet recovery manuāli.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → ierakstiet yes un apstipriniet. Swipe to Factory Reset saglabā iekšējos failus.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → ierakstiet yes un apstipriniet. Restartējiet tālruni OrangeFox režīmā.</string>
+    <string name="sec_ext_hdr_brightness_title">Izgaismot ekrānu HDR saturam</string>
+    <string name="sec_ext_hdr_brightness_summary">Palieliniet ekrāna spilgtumu, kamēr tiek rādīti HDR video un fotoattēli. Izslēdziet, lai saglabātu parasto spilgtumu.</string>
+    <string name="sec_ext_adaptive_delay_title">Adaptīvā vienmērīguma aizkave</string>
+    <string name="sec_ext_adaptive_delay_summary">Pārslēgšana uz 60 Hz pēc pēdējā pieskāriena, aizkave: %1$s. Vājā apgaismojumā paliek 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Tiek izmantots tikai tad, ja Kustības vienmērīgums ir iestatīts uz Adaptīvais</string>
+    <string name="sec_ext_home_depth_clock_title">Dziļuma pulkstenis sākuma ekrānā</string>
+    <string name="sec_ext_home_depth_clock_summary">Liels pulkstenis aiz cilvēka vai priekšmeta fona attēlā, kas izveidots Galerijas fona attēlu redaktorā. Redzams tikai sākuma ekrānā, arī ja fona attēls iestatīts abiem ekrāniem</string>
+    <string name="sec_ext_home_depth_clock_position_title">Pulksteņa pozīcija</string>
+    <string name="sec_ext_home_depth_clock_color_title">Pulksteņa krāsa</string>
+    <string name="sec_ext_home_depth_clock_style_title">Pulksteņa stils</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Mainiet sadaļā Fona attēls un stils &gt; Galerija: izvēlieties attēlu, tad Iestatīt kā fona attēlu &gt; Sākuma ekrāns</string>
+    <string name="sec_ext_zram_zstd_title">Spēcīgāka RAM saspiešana (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Atmiņā ietilpst vairāk programmu, bet vairāk tiek noslogots procesors. Stājas spēkā pēc restartēšanas.</string>
+    <string name="sec_ext_pure_black_title">Pilnīgi melns tumšais režīms</string>
+    <string name="sec_ext_pure_black_summary">Programmās, kas seko Android tumšajam motīvam, tumši pelēkās vietā lietot īstu melnu. Pašas One UI kartītes un paneļi netiek mainīti.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS ātrais panelis (eksperimentāls)</string>
+    <string name="sec_ext_shoal_qs_summary">Ātro iestatījumu elementi IchthysOS izkārtojumā. Kamēr ieslēgts, nedarbojas Good Lock QuickStar pogu režģis un attēli un One UI izkārtojuma iestatījumi. Mainot restartējas statusa josla</string>
+    <string name="sec_ext_shoal_accent_title">Akcenta krāsa</string>
+    <string name="sec_ext_shoal_accent_summary">Aktīvie elementi, punkti, pulksteņa sekundes un slīdņi motīva krāsā, kā IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Pulkstenis sakļautajā paziņojumu panelī</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS pulkstenis ar sekundēm arī sakļautajā paziņojumu panelī. Mainot šo, restartējas statusa josla</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Elementu vibrācija</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibrēt, ieslēdzot vai izslēdzot elementu un ilgi nospiežot</string>
+    <string name="sec_ext_shoal_slider_title">Spilgtuma slīdnis</string>
+    <string name="sec_ext_shoal_slider_summary">Rādīt spilgtuma slīdni ātrajā panelī</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Spilgtuma slīdnis zem elementiem</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Novietot spilgtuma slīdni zem elementiem</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Spilgtuma slīdņa vibrācija</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibrēt, velkot spilgtuma slīdni</string>
+    <string name="sec_ext_shoal_auto_pills_title">Automātiskā spilgtuma pogas</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Rādīt minimālā un automātiskā spilgtuma pogas blakus slīdnim</string>
+    <string name="sec_ext_shoal_floor_title">Minimālais automātiskais spilgtums</string>
+    <string name="sec_ext_shoal_floor_summary">Automātiskais spilgtums nekad nenokrīt zem slīdnī iestatītā minimuma</string>
+    <string name="sec_ext_shoal_weather_title">Laikapstākļi galvenē</string>
+    <string name="sec_ext_shoal_weather_summary">Laikapstākļi, temperatūra un dienas augstākā un zemākā temperatūra no One UI Weather</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Saglabāt multivides atskaņotāja vietu</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Saglabāt dokotā multivides atskaņotāja vietu, kamēr nekas netiek atskaņots</string>
+    <string name="sec_ext_shoal_dock_custom_title">Ceturtā multivides poga</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Pievienot dokotajam multivides atskaņotājam programmas pirmo pielāgoto darbību</string>
+    <string name="sec_ext_shoal_show_edit_title">Rediģēšanas poga</string>
+    <string name="sec_ext_shoal_show_edit_summary">Rādīt pogu, kas atver elementu redaktoru</string>
+    <string name="sec_ext_shoal_notes_title">Piezīmju lapa</string>
+    <string name="sec_ext_shoal_notes_summary">Piezīmju lapa pa kreisi no elementiem</string>
+    <string name="sec_ext_slim_recents_title">Slim pēdējās programmas (eksperimentāli)</string>
+    <string name="sec_ext_slim_recents_summary">Poga Pēdējie atver pēdējo programmu sānu paneli, kā IchthysOS, nevis One UI pēdējo programmu ekrānu. Pavilkšanas žesti joprojām atver One UI pēdējo programmu ekrānu</string>
+    <string name="sec_ext_slim_recents_main_title">Lietot Slim pēdējās programmas</string>
+    <string name="sec_ext_slim_recents_panel_category">Panelis</string>
+    <string name="sec_ext_slim_recents_gravity_title">Paneļa pozīcija</string>
+    <string name="sec_ext_slim_recents_scale_title">Paneļa lielums</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kartīšu sīktēli</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maksimālais programmu skaits</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kartīšu stūru rādiuss</string>
+    <string name="sec_ext_slim_recents_animation_title">Atvēršanas un aizvēršanas animācija</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Paslēptās programmas</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Ikonu pakotne</string>
+    <string name="sec_ext_slim_recents_membar_category">Atmiņas josla</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Rādīt RAM joslu</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Rādīt atmiņas lietojuma joslu paneļa augšdaļā</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Ilgi nospiest, lai aizvērtu visu</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Ilgi nospiediet atmiņas joslu, lai aizvērtu visas pēdējās programmas, izņemot izlasi</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM joslas krāsa</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM teksta krāsa</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Programmu sānjosla</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Rādīt programmu sānjoslu</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Izvēlētu programmu kolonna ekrāna otrā malā, kamēr panelis ir atvērts. Ātri pavelciet programmu sāņus, lai to palaistu, kad pēdējās programmas aizveras</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Sānjoslas programmas</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Sānjoslas lielums</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Paslēpt programmu nosaukumus</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Atvērt kopā ar paneli</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Sānjoslas fona krāsa</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Sānjoslas teksta krāsa</string>
+    <string name="sec_ext_slim_recents_tips_title">Padomi</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Iepriekšējā programma</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Vēlreiz nospiediet Pēdējie, lai pārslēgtos uz iepriekšējo programmu.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kartītes opcijas</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Pieskarieties kartītei un turiet, lai skatītu programmas informāciju, dalītu ekrānu un piespiedu apturēšanu, vai turiet tās ikonu, lai pievienotu izlasei.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Visu programmu aizvēršana</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Savelciet sarakstu ar diviem pirkstiem, lai aizvērtu visas programmas.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Programmas piespraušana</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Ja sadaļā „Citi drošības iestatījumi“ ir ieslēgts „Atļaujiet programmu piespraušanu ekrānā“, spraudīte pašreizējās programmas kartītē to piesprauž.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI skaļuma slīdnis (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS One UI skaļuma slīdnis: tieva kapsula ar pašreizējo līmeni</string>
+    <string name="keywords_sec_ext_screen_resolution">Ekrāna izšķirtspēja, Izšķirtspēja, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Rādīt programmu ekrānā</string>
+    <string name="sec_ext_drawer_icon_summary">Pievienot K4_UN1CA iestatījumu ikonu programmu ekrānā</string>
+    <string name="sec_ext_charging_in_use_title">Pilna ātruma uzlāde lietošanas laikā</string>
+    <string name="sec_ext_charging_in_use_summary">Nepalēnināt uzlādi, ja tālrunis lietošanas laikā sasilst. Uzlādē ātrāk, bet tālrunis vairāk silst. Akumulatora temperatūras aizsardzība paliek ieslēgta.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Iepriekšējā izšķirtspēja tiks atjaunota pēc %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Vai paturēt šo izšķirtspēju?</string>
+    <string name="sec_ext_screen_resolution_custom">Pielāgots</string>
+    <string name="sec_ext_screen_resolution_keep">Paturēt</string>
+    <string name="sec_ext_screen_resolution_native">Sākotnējā FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Atjaunot</string>
+    <string name="sec_ext_screen_resolution_title">Ekrāna izšķirtspēja</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Ar 540p ekrāna tālummaiņa nav pieejama. Lai to mainītu, pārslēdziet ekrāna izšķirtspēju uz HD+ vai sākotnējo.</string>
+    <string name="sec_ext_category_home_clock">Pulkstenis sākuma ekrānā</string>
+    <string name="sec_ext_category_experimental">Eksperimentāli</string>
+    <string name="sec_ext_category_kernel">Kodols</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Akumulators un atmiņa</string>
+    <string name="sec_ext_gpu_driver_active_title">Izmantotais GPU draiveris</string>
+    <string name="sec_ext_gpu_driver_title">GPU draiveris</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktīvs)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Šajā startēšanā bez root tiek izmantots vendor draiveris. Jūsu izvēle ir saglabāta startēšanai ar root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Izvēlēts: %1$s. Restartējiet, lai to lietotu.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Nepieciešama restartēšana</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s tiks izmantots pēc restartēšanas. Līdz tam aktīvs paliek %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Restartēt tūlīt</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU draivera maiņa atsaukta</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Tālrunis ar draiveri %1$s nepabeidza startēšanu, tāpēc atgriezās pie %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">Labi</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktīvs, montēja %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s montē %1$s, tāpēc tas tiek lietots neatkarīgi no šeit izvēlētā. Lai lietotu citu draiveri, programmā %2$s atspējojiet moduli %3$s un restartējiet.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">jūsu root pārvaldnieks</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (mapē /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Moduļa %1$s draiveris</string>
+    <string name="sec_ext_gpu_driver_label_added">Pievienots draiveris</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (pievienots: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modulis %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU draiveris nav pieejams</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s trūkst vai ir bojāts, tāpēc tiek lietots %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU draiveris nav instalēts</string>
+    <string name="sec_ext_gpu_driver_add_title">Pievienot draiveri…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instalējiet Adreno draiveri no zip faila (draivera moduli vai tikai bibliotēkas)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Notiek draivera pārbaude…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s pievienots</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Vai lietot to kā GPU draiveri? To instalē nākamajā restartēšanā. Ja tālrunis ar to nepabeidz startēšanu, restartēšana pēc tam atjauno %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Lietot</string>
+    <string name="sec_ext_gpu_driver_add_later">Vēlāk</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Draiveris nav pievienots</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Šajā failā nav Adreno draivera (nav libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Šim draiverim ir tikai 32 bitu bibliotēkas (lib/). Tālrunim vajag 64 bitu (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Draiveris nav pilnīgs. Trūkst: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s nav 64 bitu ARM bibliotēka.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Šis fails nav Adreno draivera bibliotēka: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s nav Adreno versijas (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Draiveris ir pārāk liels (vairāk nekā %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Šis nav zip fails.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s jau ir sarakstā.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nepietiek brīvas vietas krātuvē.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Failu neizdevās nolasīt vai kopēt.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Noņemt draiveri…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Draivera noņemšana</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s nāk no programmas %2$s moduļa %3$s. Lai to noņemtu, programmā %2$s atinstalējiet vai atspējojiet šo moduli un restartējiet. Vai tā vietā paslēpt to šajā sarakstā?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s montē %2$s no moduļa %3$s, un tas tiek lietots neatkarīgi no šeit izvēlētā. Lai to noņemtu, programmā %2$s atinstalējiet vai atspējojiet šo moduli un restartējiet.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Paslēpt</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Vai dzēst %1$s? Tā faili tiks dzēsti nākamajā restartēšanā.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Vai dzēst %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Dzēst</string>
+    <string name="sec_ext_gpu_driver_cancel">Atcelt</string>
+    <string name="sec_ext_kbhealth_title">Keybox stāvoklis</string>
+    <string name="sec_ext_kbhealth_checking">Notiek pārbaude…</string>
+    <string name="sec_ext_kbhealth_valid">Derīgs līdz %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Beigsies %1$s. Neizdevās pārbaudīt, vai nav atsaukts (bezsaistē?)</string>
+    <string name="sec_ext_kbhealth_expired">Beidzās %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ATSAUKTS (atslēga kompromitēta)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ATSAUKTS (programmatūras nepilnība)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ATSAUCIS Google</string>
+    <string name="sec_ext_kbhealth_suspended">Google apturējis</string>
+    <string name="sec_ext_kbhealth_software">Programmatūras keybox: neiztur ierīces integritātes pārbaudi</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox atrasts, bet to nevar nolasīt</string>
+    <string name="sec_ext_kbhealth_none">Keybox nav atrasts</string>
+    <string name="sec_ext_kbhealth_none_rom">Keybox modulis nav atrasts. Tiek lietots iepriekš norādītais ROM keybox.</string>
+    <string name="sec_ext_kbhealth_unavailable">Statuss nav pieejams. Pieskarieties, lai pārbaudītu vēlreiz.</string>
+    <string name="sec_ext_kbhealth_source">Avots: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Uzmanību</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play veikals nav jūsu keybox moduļa mērķu sarakstā</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Aktīvi divi Play Integrity slāņi: izslēdziet Play Integrity Fix slēdzi vai PIF moduli</string>
+    <string name="sec_ext_kbhealth_pif_double">Aktīvi divi Play Integrity slāņi: izslēdziet šo slēdzi vai PIF moduli</string>
+    <string name="sec_ext_kbhealth_pif_locked">Izslēgts: Play Integrity pārvalda modulis %1$s</string>
+    <string name="sec_ext_play_profile_title">Atsvaidzināt Play ierīces profilu</string>
+    <string name="sec_ext_play_profile_summary">Notīriet Play veikala datus, lai tas reģistrētu šo ierīci no jauna</string>
+    <string name="sec_ext_play_profile_dialog_title">Vai atsvaidzināt Play ierīces profilu?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play veikala dati (iestatījumi, meklēšanas vēsture) tiks notīrīti. Programmas un Google konts saglabāsies. Pēc tam restartējiet tālruni un atveriet Play veikalu.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Notīrīt</string>
+    <string name="sec_ext_play_profile_dialog_negative">Atcelt</string>
+    <string name="sec_ext_play_profile_done">Play veikala dati notīrīti. Restartējiet un atveriet Play veikalu.</string>
+    <string name="sec_ext_play_profile_failed">Neizdevās notīrīt Play veikala datus</string>
+    <string name="sec_ext_kernel_active_title">Izmantotais kodols</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Nav iebūvēts kodols\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">neiebūvēts kodols</string>
+    <string name="sec_ext_kernel_title">Mainīt kodolu…</string>
+    <string name="sec_ext_kernel_summary">Iebūvēti: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kodols</string>
+    <string name="sec_ext_kernel_list_running">%1$s - darbojas</string>
+    <string name="sec_ext_kernel_switch_title">Vai pārslēgties uz %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Vai pārinstalēt %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Eksperimentāls kodols: tas var nestartēt vai dažas funkcijas var nedarboties.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, vecāks kodols, kompilēts kopā ar šo ROM. Root iekļauts (ReSukiSU ar SUSFS root slēpšanu). Daži jaunāki Google Play sistēmas atjauninājumi ar to nedarbojas.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 ar root (ReSukiSU) kā moduli, bez SUSFS root slēpšanas. Dažos tālruņos ziņots par nejaušām restartēšanām; labojums vēl nav apstiprināts.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, kodols, ko šis ROM instalē pēc noklusējuma. Iebūvēts root (ReSukiSU) un SUSFS root slēpšana. Dažos tālruņos ziņots par nejaušām restartēšanām; labojums vēl nav apstiprināts.</string>
+    <string name="sec_ext_kernel_msg_how">Tālrunis restartējas TWRP režīmā, instalē kodolu un pats restartējas (apmēram minūti). Tikmēr to neaiztieciet.</string>
+    <string name="sec_ext_kernel_msg_default">Šādi tiek ierakstīts šī ROM laidiena kodols (boot, vendor_boot un dtbo) tieši tā, kā to instalē ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Ja tālrunis nestartē: atveriet TWRP (izslēdziet to, tad ar pievienotu USB kabeli turiet skaļuma palielināšanas un ieslēgšanas pogu), pieskarieties Install un iezibiniet %1$s. Tas tur paliek, kamēr izvēlēts cits kodols.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM atjaunināšana saglabā %2$s: tiek instalēts jaunais laidiens un tad tajā iebūvētā %2$s pakotne. Ja tas neizdodas, tālrunis startē ar %1$s un šī lapa to norāda.</string>
+    <string name="sec_ext_kernel_install">Restartēt un instalēt</string>
+    <string name="sec_ext_kernel_cancel">Atcelt</string>
+    <string name="sec_ext_kernel_ok">Labi</string>
+    <string name="sec_ext_kernel_preparing">Notiek kodola sagatavošana…</string>
+    <string name="sec_ext_kernel_err_title">Kodols nav nomainīts</string>
+    <string name="sec_ext_kernel_err_damaged">Iebūvētā %1$s pakotne ir bojāta (kontrolsumma neatbilst). Nekas nav mainīts.</string>
+    <string name="sec_ext_kernel_err_space">Nepietiek brīvas vietas krātuvē kodola pakotnēm. Nekas nav mainīts.</string>
+    <string name="sec_ext_kernel_err_space_at">Nepietiek brīvas vietas %1$s (brīvi %2$d MB, vajag %3$d MB). Nekas nav mainīts.</string>
+    <string name="sec_ext_kernel_msg_lock">Tālrunim ir ekrāna bloķēšana: recovery pirms kodola instalēšanas var prasīt PIN, kombināciju vai paroli. Ievadiet to tur, lai turpinātu.</string>
+    <string name="sec_ext_kernel_err_io">Neizdevās sagatavot instalēšanas failus. Nekas nav mainīts.</string>
+    <string name="sec_ext_kernel_err_queued">Jau gaida cits recovery uzdevums. Restartējiet tālruni recovery režīmā, lai tas izpildītos, tad mēģiniet vēlreiz. Ja jūs to nesākāt, vispirms dublējiet datus, jo tas var tos izdzēst.</string>
+    <string name="sec_ext_kernel_err_reboot">Tālruni neizdevās restartēt TWRP režīmā. Nekas nav mainīts.</string>
+    <string name="sec_ext_kernel_warn_tethering">Šis ROM nevarēja pārbaudīt, vai %1$s var darbināt Tethering versiju %2$s. Ja nevar, tālrunis ar %1$s var nestartēt. Tad restartējiet tālruni TWRP režīmā, vēlreiz iezibiniet šo ROM un paturiet pašreizējo kodolu.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s nevar darbināt Tethering versiju %2$s, ko instalējis Google Play sistēmas atjauninājums: tālrunis nestartētu. Paliek pašreizējais kodols (%3$s).</string>
+    <string name="sec_ext_kernel_switch_anyway">Tomēr pārslēgt</string>
+    <string name="sec_ext_kernel_err_tethering">Šis ROM nevar apstiprināt, ka %1$s atbalsta Tethering versiju %2$s. Paturiet pašreizējo kodolu (%3$s). Manuāli iezibinot %1$s TWRP, šī pārbaude tiek izlaista un var rasties startēšanas cilpa. Gaidiet saderīgu ROM laidienu.</string>
+    <string name="sec_ext_kernel_done_title">Kodols instalēts</string>
+    <string name="sec_ext_kernel_done_summary">%1$s darbojas (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Kodola maiņa netika pabeigta</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s netika instalēts vai nestartēja. Darbojas: %2$s (Linux %3$s). TWRP žurnāls: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Atkal %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s vietā tagad ir %1$s, šī ROM laidiena kodols: tā notiek, iezibinot TWRP (ROM atjaunināšana saglabā izvēlēto). Lai atkal instalētu %2$s, lietojiet „Mainīt kodolu…“.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Atjaunināšana uz K4_UN1CA %3$s neatjaunoja %2$s (iemesls: %4$s), tāpēc darbojas %1$s, šī ROM kodols. %2$s instalējiet ar „Mainīt kodolu…“. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s nav iebūvēts K4_UN1CA %3$s, tāpēc pēc atjaunināšanas palika %1$s, šī ROM laidiena kodols.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automātiski</item>
+        <item>Automātiski, spilgtāk</item>
+        <item>Zemākais</item>
+        <item>Zems</item>
+        <item>Vidējs</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekunde</item>
+        <item>1,5 sekundes</item>
+        <item>2 sekundes</item>
+        <item>2,5 sekundes</item>
+        <item>3 sekundes</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automātiski (aiz objekta)</item>
+        <item>Augšā</item>
+        <item>Vidū</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automātiski</item>
+        <item>Balta</item>
+        <item>Motīva krāsa</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (rūpnīcas, 2021)</item>
+        <item>V@0530.55.1 (rūpnīcas, 2025)</item>
+        <item>V@0849.0 (2025. g. sept., noklusējums)</item>
+        <item>V@0863.1 (2025. g. dec.)</item>
+    </string-array>
+</resources>

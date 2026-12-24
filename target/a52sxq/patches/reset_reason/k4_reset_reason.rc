@@ -1,5 +1,5 @@
-# Reason of the last reset (target/a52sxq/patches/reset_reason): once per boot, read-only, after the persistent
-# properties are loaded (it extends persist.sys.bootreset_history). Sets sys.k4.reset_reason/_raw/_unexpected.
+# Did the phone reset, and which kernel round runs (target/a52sxq/patches/reset_reason): once per boot, read-only,
+# after the persistent properties are loaded. Sets sys.k4.reset_* and the persist.sys.bootreset_* history.
 service k4_reset_reason /system/bin/sh /system/bin/k4_reset_reason --boot
     user root
     group root
@@ -9,3 +9,8 @@ service k4_reset_reason /system/bin/sh /system/bin/k4_reset_reason --boot
 
 on property:ro.persistent_properties.ready=true
     start k4_reset_reason
+
+# Shutdown record: every restart and power off that Android asks for (sys.powerctl, reboot to recovery too) runs
+# this trigger before init stops services and unmounts /data. A crash, a key reset or power loss does not.
+on shutdown && property:sys.k4.reset_boot_id=*
+    setprop persist.sys.bootreset_down ${sys.k4.reset_boot_id}

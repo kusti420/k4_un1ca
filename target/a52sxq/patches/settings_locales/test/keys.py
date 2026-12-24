@@ -9,7 +9,7 @@ from pathlib import Path
 
 LANGS = ('tr', 'ja', 'ar', 'de', 'ru', 'es', 'fr')
 # Also translated here, but a text added later may stay English until someone translates it (run.sh counts them).
-PARTIAL = ('in',)
+PARTIAL = ('in', 'it', 'pl', 'pt-rBR', 'ro', 'hu', 'cs', 'zh-rCN', 'uk', 'vi', 'hi', 'zh-rTW', 'zh-rHK', 'pt-rPT', 'bg', 'el', 'sr', 'b+sr+Latn', 'th', 'fa', 'bs', 'mk-rMK', 'sq-rAL', 'az-rAZ', 'be-rBY', 'uz-rUZ', 'mr-rIN', 'et-rEE', 'nl', 'sv', 'da', 'fi', 'nb', 'ko', 'hr', 'sk', 'sl', 'lt', 'lv')
 ME = 'target/a52sxq/patches/settings_locales/'
 P = 'target/a52sxq/patches/'
 SHARED = 'unica/mods/settings/SecSettings.apk/res/'
@@ -31,16 +31,17 @@ SAME_AS_ENGLISH = {
     'sec_ext_abyss_enabled_title': LANGS + PARTIAL,
     'sec_ext_pif_title': LANGS + PARTIAL,
     'sec_ext_kernel_running': LANGS + PARTIAL,
-    'sec_ext_category_experimental': ('es',),
-    'sec_ext_category_kernel': ('de', 'es', 'in'),
-    'sec_ext_gpu_driver_failed_button': ('de', 'fr', 'in', 'ja'),
-    'sec_ext_gpu_driver_label_vendor': ('de',),
-    'sec_ext_gpu_driver_module_name': ('fr',),
+    'sec_ext_category_experimental': ('es', 'pt-rBR', 'ro', 'pt-rPT'),
+    'sec_ext_category_kernel': ('de', 'es', 'in', 'it', 'pt-rBR', 'hu', 'vi', 'pt-rPT', 'el', 'et-rEE', 'nl', 'sv', 'da', 'hr'),
+    'sec_ext_gpu_driver_failed_button': ('de', 'fr', 'in', 'ja', 'it', 'pl', 'pt-rBR', 'ro', 'hu', 'cs', 'vi', 'pt-rPT', 'bg', 'el', 'sr', 'b+sr+Latn', 'az-rAZ', 'uz-rUZ', 'et-rEE', 'nl', 'sv', 'da', 'fi', 'nb', 'sk'),
+    'sec_ext_gpu_driver_label_vendor': ('de', 'it', 'nl'),
+    'sec_ext_gpu_driver_module_name': ('fr', 'nl'),
     'sec_ext_kbhealth_warning_title': ('fr',),
-    'sec_ext_kernel_list_title': ('de', 'in'),
-    'sec_ext_kernel_ok': ('de', 'fr', 'in', 'ja'),
-    'sec_ext_slim_recents_panel_category': ('es', 'in', 'tr'),
-    'sec_ext_slim_recents_tips_title': ('in',),
+    'sec_ext_kernel_list_title': ('de', 'in', 'it', 'pt-rBR', 'hu', 'vi', 'pt-rPT', 'el', 'et-rEE', 'nl', 'sv', 'da', 'hr'),
+    'sec_ext_kernel_ok': ('de', 'fr', 'in', 'ja', 'it', 'pl', 'pt-rBR', 'ro', 'hu', 'cs', 'vi', 'pt-rPT', 'bg', 'el', 'sr', 'b+sr+Latn', 'az-rAZ', 'uz-rUZ', 'et-rEE', 'nl', 'sv', 'da', 'fi', 'nb', 'sk'),
+    'sec_ext_slim_recents_panel_category': ('es', 'in', 'tr', 'pl', 'hu', 'cs', 'b+sr+Latn', 'bs', 'az-rAZ', 'uz-rUZ', 'sv', 'da', 'nb', 'sk'),
+    'sec_ext_slim_recents_tips_title': ('in', 'nl', 'sv', 'da', 'nb'),
+    'sec_ext_gpu_driver_add_later': ('nl',),
 }
 
 # Scripts that write SecSettings strings: the variables that hold them.

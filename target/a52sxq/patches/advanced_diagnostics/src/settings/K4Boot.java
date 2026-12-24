@@ -83,9 +83,9 @@ public final class K4Boot extends BroadcastReceiver {
     }
 
     private static String reason() {
-        // The bootloader's own reason (reset_reason patch) first: on 6.12 sys.boot.reason says "reboot" for every reset.
-        return K4BootEvidence.reason(property("sys.k4.reset_reason"), property("sys.boot.reason"),
-                property("ro.boot.bootreason"));
+        // Android's own reason, unless k4_reset_reason proved a reset: on 6.12 it says "reboot" for every reset.
+        return K4BootEvidence.why(property("sys.k4.reset_verdict"),
+                K4BootEvidence.reason(property("sys.boot.reason"), property("ro.boot.bootreason")));
     }
 
     @Override public void onReceive(Context c, Intent i) {
@@ -337,7 +337,6 @@ public final class K4Boot extends BroadcastReceiver {
         if (!captured || !notice.matches("not_needed|blocked|posted|unavailable")) notice = "not_captured";
         String out = "boot_capture=" + (on ? "on" : "off")
                 + "\nboot_reason=" + (captured ? reason() : "unknown")
-                + "\nreset_raw=" + (captured ? K4BootEvidence.raw(property("sys.k4.reset_raw")) : "unknown")
                 + "\nboot_history=" + K4BootEvidence.history(p.getString("events", ""), false)
                 + "\nboot_releases=" + K4BootEvidence.history(p.getString("versions", ""), true)
                 + "\nboot_notice=" + notice + "\npstore=" + pstore + "\nlast_log=" + last
@@ -345,8 +344,8 @@ public final class K4Boot extends BroadcastReceiver {
                 + "\nprevious_boot_reset_raw=" + (captured ? safe(p.getString("prev_reset_raw", "")) : "not_captured")
                 + "\n" + factsBlock(p, 0, captured ? "current" : "last_recorded")
                 + factsBlock(p, 1, "previous_recorded")
-                + "reset_cause=" + K4BootEvidence.cause(property("sys.k4.reset_cause")) + "\n"
-                + "reset_history=" + K4BootEvidence.resetHistory(property("persist.sys.bootreset_history")) + "\n";
+                + K4BootEvidence.resetFacts(K4Boot::property,
+                        System.getProperty("os.version", ""));   // uname -r
         // K4Report refuses a boot section over 32768 characters: the console takes only what is left.
         int room = Math.min(CONSOLE, 32000 - out.length());
         String tail = captured ? p.getString("console", "") : "";

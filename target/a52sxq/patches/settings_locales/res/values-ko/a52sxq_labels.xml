@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Android를 끈 상태에서 버튼만으로 조작하는 음악 모드입니다. 끄면 직접 켜기 전까지 Abyss는 시스템에 아무 흔적도 남기지 않습니다</string>
+    <string name="sec_ext_abyss_title">Abyss 제어 센터</string>
+    <string name="sec_ext_abyss_summary">Abyss 시작, 블루투스, 인터넷, 모듈</string>
+    <string name="k4_diagnostics_title">고급 진단</string>
+    <string name="k4_diagnostics_summary">기기 이벤트를 기록하고 진단 ZIP을 공유합니다</string>
+    <string name="sec_ext_aod_brightness_title">AOD 밝기</string>
+    <string name="settings_aod_brightness_legacy_highest">가장 밝게(이전 방식)</string>
+    <string name="k4_reset_title">어떤 리커버리가 설치되어 있나요?</string>
+    <string name="k4_reset_unknown">잘 모르겠습니다</string>
+    <string name="k4_reset_stop">초기화를 중단했습니다. 리커버리를 확인하고 위의 안내를 읽어 주세요.</string>
+    <string name="k4_reset_help">설정에서는 삼성 또는 K4 리커버리를 사용하는 경우에만 이 폰을 초기화할 수 있습니다. 잘 모르면 취소하세요. 파일을 폰 밖에 백업하고 Google 계정 비밀번호를 확인하세요. 앱, 설정, 내부 파일을 영구적으로 삭제하려면 리커버리를 직접 여세요.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → yes를 입력하고 확인. Swipe to Factory Reset은 내부 파일을 남깁니다.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → yes를 입력하고 확인. OrangeFox로 다시 시작하세요.</string>
+    <string name="sec_ext_hdr_brightness_title">HDR에서 화면 밝게</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR 동영상과 사진을 표시하는 동안 화면 밝기를 높입니다. 평소 밝기를 유지하려면 끄세요.</string>
+    <string name="sec_ext_adaptive_delay_title">최적화 화면 전환 지연 시간</string>
+    <string name="sec_ext_adaptive_delay_summary">마지막 터치 %1$s 후 60Hz로 전환합니다. 어두운 곳에서는 120Hz를 유지합니다</string>
+    <string name="sec_ext_adaptive_delay_summary_off">부드러운 모션 및 화면 전환이 최적화로 설정된 경우에만 사용됩니다</string>
+    <string name="sec_ext_home_depth_clock_title">홈 화면 입체 시계</string>
+    <string name="sec_ext_home_depth_clock_summary">갤러리 배경화면 편집기로 만든 배경화면에서 인물이나 사물 뒤에 큰 시계를 표시합니다. 배경화면을 두 화면에 설정해도 홈 화면에만 표시됩니다</string>
+    <string name="sec_ext_home_depth_clock_position_title">시계 위치</string>
+    <string name="sec_ext_home_depth_clock_color_title">시계 색상</string>
+    <string name="sec_ext_home_depth_clock_style_title">시계 스타일</string>
+    <string name="sec_ext_home_depth_clock_style_summary">배경화면 및 스타일 &gt; 갤러리에서 변경하세요. 사진을 선택한 후 배경화면으로 설정 &gt; 홈 화면을 누르세요</string>
+    <string name="sec_ext_zram_zstd_title">강화된 RAM 압축(zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">메모리에 더 많은 앱을 유지하지만 CPU를 더 사용합니다. 다시 시작한 후 적용됩니다.</string>
+    <string name="sec_ext_pure_black_title">완전한 검정 다크 모드</string>
+    <string name="sec_ext_pure_black_summary">Android 다크 테마를 따르는 앱에서 진한 회색 대신 완전한 검은색을 사용합니다. One UI 자체의 카드와 패널은 바뀌지 않습니다.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS 빠른 설정창(실험적)</string>
+    <string name="sec_ext_shoal_qs_summary">IchthysOS 배치의 빠른 설정 버튼입니다. 켜 두면 Good Lock QuickStar의 버튼 격자와 버튼 이미지, One UI 빠른 설정창 배치 설정은 적용되지 않습니다. 변경하면 상태표시줄이 다시 시작됩니다</string>
+    <string name="sec_ext_shoal_accent_title">강조 색상</string>
+    <string name="sec_ext_shoal_accent_summary">IchthysOS처럼 켜진 버튼, 점, 시계의 초, 슬라이더를 테마 색상으로 표시합니다</string>
+    <string name="sec_ext_shoal_clock_title">접힌 알림창의 시계</string>
+    <string name="sec_ext_shoal_clock_summary">접힌 알림창에도 초가 표시되는 IchthysOS 시계를 표시합니다. 변경하면 상태표시줄이 다시 시작됩니다</string>
+    <string name="sec_ext_shoal_tile_haptic_title">버튼 진동 피드백</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">버튼을 켜거나 끌 때와 길게 누를 때 진동합니다</string>
+    <string name="sec_ext_shoal_slider_title">밝기 조절바</string>
+    <string name="sec_ext_shoal_slider_summary">빠른 설정창에 밝기 조절바를 표시합니다</string>
+    <string name="sec_ext_shoal_slider_bottom_title">버튼 아래 밝기 조절바</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">밝기 조절바를 버튼 아래에 배치합니다</string>
+    <string name="sec_ext_shoal_slider_haptic_title">밝기 조절바 진동 피드백</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">밝기 조절바를 끄는 동안 진동합니다</string>
+    <string name="sec_ext_shoal_auto_pills_title">자동 밝기 버튼</string>
+    <string name="sec_ext_shoal_auto_pills_summary">조절바 옆에 최소 밝기 및 자동 밝기 버튼을 표시합니다</string>
+    <string name="sec_ext_shoal_floor_title">최소 자동 밝기</string>
+    <string name="sec_ext_shoal_floor_summary">자동 밝기가 조절바에 설정한 최솟값 아래로 내려가지 않습니다</string>
+    <string name="sec_ext_shoal_weather_title">상단에 날씨 표시</string>
+    <string name="sec_ext_shoal_weather_summary">One UI 날씨의 날씨 상태, 현재 온도, 오늘의 최고·최저 기온</string>
+    <string name="sec_ext_shoal_dock_reserve_title">미디어 플레이어 자리 유지</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">재생 중인 항목이 없어도 고정된 미디어 플레이어의 공간을 유지합니다</string>
+    <string name="sec_ext_shoal_dock_custom_title">네 번째 미디어 버튼</string>
+    <string name="sec_ext_shoal_dock_custom_summary">고정된 미디어 플레이어에 앱의 첫 번째 맞춤 동작을 추가합니다</string>
+    <string name="sec_ext_shoal_show_edit_title">편집 버튼</string>
+    <string name="sec_ext_shoal_show_edit_summary">버튼 편집기를 여는 버튼을 표시합니다</string>
+    <string name="sec_ext_shoal_notes_title">메모 페이지</string>
+    <string name="sec_ext_shoal_notes_summary">빠른 설정 버튼 왼쪽의 메모 페이지</string>
+    <string name="sec_ext_slim_recents_title">Slim 최근 앱(실험적)</string>
+    <string name="sec_ext_slim_recents_summary">최근 앱 버튼을 누르면 IchthysOS처럼 One UI 최근 앱 화면 대신 최근 앱 측면 패널이 열립니다. 스와이프 제스처는 계속 One UI 최근 앱 화면을 엽니다</string>
+    <string name="sec_ext_slim_recents_main_title">Slim 최근 앱 사용</string>
+    <string name="sec_ext_slim_recents_panel_category">패널</string>
+    <string name="sec_ext_slim_recents_gravity_title">패널 위치</string>
+    <string name="sec_ext_slim_recents_scale_title">패널 크기</string>
+    <string name="sec_ext_slim_recents_expanded_title">카드 미리보기</string>
+    <string name="sec_ext_slim_recents_max_apps_title">최대 앱 개수</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">카드 모서리 반경</string>
+    <string name="sec_ext_slim_recents_animation_title">열기 및 닫기 애니메이션</string>
+    <string name="sec_ext_slim_recents_blacklist_title">숨긴 앱</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">아이콘 팩</string>
+    <string name="sec_ext_slim_recents_membar_category">메모리 표시줄</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM 표시줄 표시</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">패널 상단에 메모리 사용량 표시줄을 표시합니다</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">길게 눌러 모두 닫기</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">메모리 표시줄을 길게 누르면 즐겨찾기를 제외한 모든 최근 앱을 닫습니다</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM 표시줄 색상</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM 글자 색상</string>
+    <string name="sec_ext_slim_recents_sidebar_category">앱 사이드바</string>
+    <string name="sec_ext_slim_recents_sidebar_title">앱 사이드바 표시</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">패널이 열려 있는 동안 화면 반대쪽 가장자리에 선택한 앱을 세로로 표시합니다. 앱을 옆으로 튕기면 최근 앱이 닫힐 때 실행됩니다</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">사이드바 앱</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">사이드바 크기</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">앱 이름 숨기기</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">패널과 함께 열기</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">사이드바 배경 색상</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">사이드바 글자 색상</string>
+    <string name="sec_ext_slim_recents_tips_title">팁</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">이전 앱</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">최근 앱 버튼을 한 번 더 누르면 이전 앱으로 전환합니다.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">카드 옵션</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">카드를 길게 누르면 앱 정보, 분할 화면, 강제 중지를 사용할 수 있고, 아이콘을 길게 누르면 즐겨찾기에 추가됩니다.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">모든 앱 닫기</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">목록을 두 손가락으로 모으면 모든 앱이 닫힙니다.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">앱 고정</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">“기타 보안 설정”에서 “화면에 앱 고정 허용”을 켜면 현재 앱 카드의 핀으로 앱을 고정할 수 있습니다.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI 음량 조절바(IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS의 One UI 음량 조절바: 현재 단계를 표시하는 슬림한 알약 모양</string>
+    <string name="keywords_sec_ext_screen_resolution">화면 해상도, 해상도, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">앱스 화면에 표시</string>
+    <string name="sec_ext_drawer_icon_summary">앱스 화면에 K4_UN1CA 설정 아이콘을 추가합니다</string>
+    <string name="sec_ext_charging_in_use_title">사용 중 최고 속도 충전</string>
+    <string name="sec_ext_charging_in_use_summary">사용 중 폰이 따뜻해져도 충전 속도를 낮추지 않습니다. 더 빨리 충전되지만 폰이 더 뜨거워집니다. 배터리 온도 보호 기능은 계속 작동합니다.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">%1$d초 후 이전 해상도로 돌아갑니다.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">이 해상도를 유지할까요?</string>
+    <string name="sec_ext_screen_resolution_custom">직접 설정</string>
+    <string name="sec_ext_screen_resolution_keep">유지</string>
+    <string name="sec_ext_screen_resolution_native">기본 FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">되돌리기</string>
+    <string name="sec_ext_screen_resolution_title">화면 해상도</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540p에서는 화면 크게/작게를 사용할 수 없습니다. 변경하려면 화면 해상도를 HD+ 또는 기본 해상도로 바꾸세요.</string>
+    <string name="sec_ext_category_home_clock">홈 화면 시계</string>
+    <string name="sec_ext_category_experimental">실험적</string>
+    <string name="sec_ext_category_kernel">커널</string>
+    <string name="sec_ext_category_graphics">그래픽</string>
+    <string name="sec_ext_category_performance">배터리 및 메모리</string>
+    <string name="sec_ext_gpu_driver_active_title">사용 중인 GPU 드라이버</string>
+    <string name="sec_ext_gpu_driver_title">GPU 드라이버</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s(사용 중)</string>
+    <string name="sec_ext_gpu_driver_rootfree">루트 없는 이번 부팅에서는 vendor 드라이버를 사용합니다. 선택 항목은 루팅된 부팅을 위해 저장됩니다.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s 선택됨. 사용하려면 다시 시작하세요.</string>
+    <string name="sec_ext_gpu_driver_restart_title">다시 시작 필요</string>
+    <string name="sec_ext_gpu_driver_restart_summary">다시 시작하면 %1$s을(를) 사용합니다. 그때까지는 %2$s을(를) 계속 사용합니다.</string>
+    <string name="sec_ext_gpu_driver_restart_button">지금 다시 시작</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU 드라이버 변경 취소됨</string>
+    <string name="sec_ext_gpu_driver_failed_summary">%1$s(으)로는 폰 시작이 완료되지 않아 %2$s(으)로 되돌렸습니다.</string>
+    <string name="sec_ext_gpu_driver_failed_button">확인</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s(사용 중, %2$s에서 마운트)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s이(가) %1$s을(를) 마운트하므로 여기에서 무엇을 선택하든 이 드라이버를 사용합니다. 다른 드라이버를 사용하려면 %2$s에서 %3$s 모듈을 끄고 다시 시작하세요.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">루트 관리자</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s(/vendor에 있음)</string>
+    <string name="sec_ext_gpu_driver_label_module">%1$s 모듈의 드라이버</string>
+    <string name="sec_ext_gpu_driver_label_added">추가한 드라이버</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s(추가됨: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s(%2$s 모듈)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU 드라이버를 사용할 수 없음</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s이(가) 없거나 손상되어 %2$s을(를) 사용합니다.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU 드라이버를 설치하지 않음</string>
+    <string name="sec_ext_gpu_driver_add_title">드라이버 추가…</string>
+    <string name="sec_ext_gpu_driver_add_summary">zip 파일(드라이버 모듈 또는 라이브러리 파일)에서 Adreno 드라이버를 설치합니다</string>
+    <string name="sec_ext_gpu_driver_add_checking">드라이버 확인 중…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s 추가됨</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">GPU 드라이버로 사용할까요? 다음에 다시 시작할 때 설치됩니다. 이 드라이버로 폰 시작이 완료되지 않으면 그다음 다시 시작할 때 %1$s(으)로 되돌립니다.</string>
+    <string name="sec_ext_gpu_driver_add_use">사용</string>
+    <string name="sec_ext_gpu_driver_add_later">나중에</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">드라이버를 추가하지 않음</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">이 파일에 Adreno 드라이버가 없습니다(libGLESv2_adreno.so 없음).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">이 드라이버에는 32비트 라이브러리(lib/)만 있습니다. 이 폰에는 64비트 라이브러리(lib64/)가 필요합니다.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">드라이버가 불완전합니다. 누락: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s은(는) 64비트 ARM 라이브러리가 아닙니다.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Adreno 드라이버 라이브러리가 아닌 파일입니다: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s에 Adreno 버전(V@…)이 없습니다.</string>
+    <string name="sec_ext_gpu_driver_err_too_large">드라이버가 너무 큽니다(%1$sMB 초과).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">zip 파일이 아닙니다.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s은(는) 이미 목록에 있습니다.</string>
+    <string name="sec_ext_gpu_driver_err_space">저장공간이 부족합니다.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">파일을 읽거나 복사할 수 없습니다.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">드라이버 삭제…</string>
+    <string name="sec_ext_gpu_driver_remove_title">드라이버 삭제</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s은(는) %2$s 모듈 %3$s에서 제공됩니다. 삭제하려면 %2$s에서 해당 모듈을 제거하거나 끄고 다시 시작하세요. 대신 이 목록에서 숨길까요?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s은(는) %2$s이(가) %3$s 모듈에서 마운트하며, 여기에서 무엇을 선택하든 사용됩니다. 삭제하려면 %2$s에서 해당 모듈을 제거하거나 끄고 다시 시작하세요.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">숨기기</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s을(를) 삭제할까요? 파일은 다음에 다시 시작할 때 삭제됩니다.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s을(를) 삭제할까요?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">삭제</string>
+    <string name="sec_ext_gpu_driver_cancel">취소</string>
+    <string name="sec_ext_kbhealth_title">keybox 상태</string>
+    <string name="sec_ext_kbhealth_checking">확인 중…</string>
+    <string name="sec_ext_kbhealth_valid">%1$s까지 유효</string>
+    <string name="sec_ext_kbhealth_unchecked">%1$s에 만료됩니다. 해지 여부를 확인하지 못했습니다(오프라인?)</string>
+    <string name="sec_ext_kbhealth_expired">%1$s에 만료됨</string>
+    <string name="sec_ext_kbhealth_revoked">해지됨(키 유출)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">해지됨(소프트웨어 결함)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google에서 해지함</string>
+    <string name="sec_ext_kbhealth_suspended">Google에서 일시중지함</string>
+    <string name="sec_ext_kbhealth_software">소프트웨어 keybox: 기기 무결성 검사를 통과할 수 없습니다</string>
+    <string name="sec_ext_kbhealth_unreadable">keybox를 찾았지만 읽을 수 없습니다</string>
+    <string name="sec_ext_kbhealth_none">keybox를 찾을 수 없음</string>
+    <string name="sec_ext_kbhealth_none_rom">keybox 모듈이 없습니다. 위의 ROM keybox를 사용 중입니다.</string>
+    <string name="sec_ext_kbhealth_unavailable">상태를 알 수 없습니다. 다시 확인하려면 누르세요.</string>
+    <string name="sec_ext_kbhealth_source">출처: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">주의</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play 스토어가 keybox 모듈의 대상 목록에 없습니다</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Play Integrity 계층 두 개가 작동 중입니다. Play Integrity Fix 스위치나 PIF 모듈을 끄세요</string>
+    <string name="sec_ext_kbhealth_pif_double">Play Integrity 계층 두 개가 작동 중입니다. 이 스위치나 PIF 모듈을 끄세요</string>
+    <string name="sec_ext_kbhealth_pif_locked">꺼짐: %1$s 모듈이 Play Integrity를 처리합니다</string>
+    <string name="sec_ext_play_profile_title">Play 기기 프로필 새로 고치기</string>
+    <string name="sec_ext_play_profile_summary">Play 스토어 데이터를 삭제하여 이 기기를 다시 등록하게 합니다</string>
+    <string name="sec_ext_play_profile_dialog_title">Play 기기 프로필을 새로 고칠까요?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play 스토어 데이터(설정, 검색 기록)가 삭제됩니다. 앱과 Google 계정은 유지됩니다. 이후 폰을 다시 시작한 다음 Play 스토어를 여세요.</string>
+    <string name="sec_ext_play_profile_dialog_positive">삭제</string>
+    <string name="sec_ext_play_profile_dialog_negative">취소</string>
+    <string name="sec_ext_play_profile_done">Play 스토어 데이터를 삭제했습니다. 다시 시작한 다음 Play 스토어를 여세요.</string>
+    <string name="sec_ext_play_profile_failed">Play 스토어 데이터를 삭제하지 못했습니다</string>
+    <string name="sec_ext_kernel_active_title">사용 중인 커널</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">내장 커널이 아님\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">내장되지 않은 커널</string>
+    <string name="sec_ext_kernel_title">커널 변경…</string>
+    <string name="sec_ext_kernel_summary">내장: %1$s</string>
+    <string name="sec_ext_kernel_list_title">커널</string>
+    <string name="sec_ext_kernel_list_running">%1$s - 실행 중</string>
+    <string name="sec_ext_kernel_switch_title">%1$s(으)로 전환할까요?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s을(를) 다시 설치할까요?</string>
+    <string name="sec_ext_kernel_msg_experimental">실험적 커널: 폰이 시작되지 않거나 일부 기능이 작동하지 않을 수 있습니다.</string>
+    <string name="sec_ext_kernel_notes_5_4">이 ROM과 함께 빌드된 이전 커널 Linux 5.4입니다. 루트 포함(ReSukiSU, SUSFS 루트 숨김). 일부 최신 Google Play 시스템 업데이트는 호환되지 않습니다.</string>
+    <string name="sec_ext_kernel_notes_6_12">루트(ReSukiSU)가 모듈 방식인 Linux 6.12이며 SUSFS 루트 숨김은 없습니다. 일부 폰에서 임의 재시작이 보고되었고, 해결은 아직 확인되지 않았습니다.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">이 ROM이 기본으로 설치하는 Linux 6.12 커널입니다. 루트(ReSukiSU)와 SUSFS 루트 숨김 내장. 일부 폰에서 임의 재시작이 보고되었고, 해결은 아직 확인되지 않았습니다.</string>
+    <string name="sec_ext_kernel_msg_how">폰이 TWRP로 다시 시작해 커널을 설치한 후 스스로 다시 시작합니다(약 1분). 그동안 폰을 만지지 마세요.</string>
+    <string name="sec_ext_kernel_msg_default">이 ROM 빌드의 커널(boot, vendor_boot, dtbo)을 ROM이 설치하는 그대로 다시 씁니다.</string>
+    <string name="sec_ext_kernel_msg_rollback">폰이 시작되지 않으면 TWRP를 열고(전원을 끈 후 USB 케이블을 연결한 상태에서 음량 올림 + 전원 버튼 길게 누르기) Install을 눌러 %1$s을(를) 플래시하세요. 다른 커널이 선택된 동안 이 파일은 그곳에 남습니다.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM을 업데이트해도 %2$s은(는) 유지됩니다. 새 빌드를 설치한 후 새 빌드에 내장된 %2$s 패키지를 설치합니다. 실패하면 폰이 %1$s(으)로 시작하고 이 페이지에 표시됩니다.</string>
+    <string name="sec_ext_kernel_install">다시 시작 및 설치</string>
+    <string name="sec_ext_kernel_cancel">취소</string>
+    <string name="sec_ext_kernel_ok">확인</string>
+    <string name="sec_ext_kernel_preparing">커널 준비 중…</string>
+    <string name="sec_ext_kernel_err_title">커널이 변경되지 않음</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s의 내장 패키지가 손상되었습니다(체크섬 불일치). 아무것도 변경되지 않았습니다.</string>
+    <string name="sec_ext_kernel_err_space">커널 패키지를 위한 저장공간이 부족합니다. 아무것도 변경되지 않았습니다.</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s의 여유 공간이 부족합니다(%2$dMB 남음, %3$dMB 필요). 아무것도 변경되지 않았습니다.</string>
+    <string name="sec_ext_kernel_msg_lock">폰에 화면 잠금이 설정되어 있습니다. 리커버리에서 커널을 설치하기 전에 PIN, 패턴 또는 비밀번호를 요청할 수 있습니다. 계속하려면 거기에서 입력하세요.</string>
+    <string name="sec_ext_kernel_err_io">설치 파일을 준비할 수 없습니다. 아무것도 변경되지 않았습니다.</string>
+    <string name="sec_ext_kernel_err_queued">다른 리커버리 작업이 이미 대기 중입니다. 리커버리로 다시 시작해 작업을 실행한 후 다시 시도하세요. 직접 시작한 작업이 아니라면 데이터가 삭제될 수 있으니 먼저 백업하세요.</string>
+    <string name="sec_ext_kernel_err_reboot">폰을 TWRP로 다시 시작할 수 없습니다. 아무것도 변경되지 않았습니다.</string>
+    <string name="sec_ext_kernel_warn_tethering">이 ROM은 %1$s에서 Tethering 버전 %2$s을(를) 실행할 수 있는지 확인하지 못했습니다. 실행할 수 없으면 폰이 %1$s(으)로 시작되지 않을 수 있습니다. 그럴 때는 TWRP로 다시 시작해 이 ROM을 다시 플래시하고 현재 커널을 유지하세요.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s은(는) Google Play 시스템 업데이트로 설치된 Tethering 버전 %2$s을(를) 실행할 수 없어 폰이 시작되지 않습니다. 현재 커널(%3$s)을 유지합니다.</string>
+    <string name="sec_ext_kernel_switch_anyway">그래도 전환</string>
+    <string name="sec_ext_kernel_err_tethering">이 ROM은 %1$s이(가) Tethering 버전 %2$s을(를) 지원하는지 확인할 수 없습니다. 현재 커널(%3$s)을 유지하세요. TWRP에서 %1$s을(를) 직접 플래시하면 이 검사를 건너뛰어 부팅 반복이 생길 수 있습니다. 호환되는 ROM 빌드를 기다리세요.</string>
+    <string name="sec_ext_kernel_done_title">커널 설치됨</string>
+    <string name="sec_ext_kernel_done_summary">%1$s 실행 중(Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">커널 전환이 완료되지 않음</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s이(가) 설치되지 않았거나 시작되지 않았습니다. 실행 중: %2$s(Linux %3$s). TWRP 로그: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">%1$s(으)로 돌아옴</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s이(가) 이 ROM 빌드의 커널 %1$s(으)로 교체되었습니다. TWRP에서 플래시하면 이렇게 됩니다(ROM 업데이트는 선택한 커널을 유지합니다). %2$s을(를) 다시 설치하려면 커널 변경…을 사용하세요.</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s 업데이트에서 %2$s을(를) 다시 설치하지 못해(이유: %4$s) 이 ROM의 커널 %1$s(으)로 실행 중입니다. 커널 변경…으로 %2$s을(를) 다시 설치하세요. TWRP 로그: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s은(는) K4_UN1CA %3$s에 내장되어 있지 않아 업데이트 후 이 ROM 빌드의 커널 %1$s이(가) 남았습니다.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>자동</item>
+        <item>자동(더 밝게)</item>
+        <item>가장 낮음</item>
+        <item>낮음</item>
+        <item>중간</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1초</item>
+        <item>1.5초</item>
+        <item>2초</item>
+        <item>2.5초</item>
+        <item>3초</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>자동(피사체 뒤)</item>
+        <item>상단</item>
+        <item>중앙</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>자동</item>
+        <item>흰색</item>
+        <item>테마 색상</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (순정, 2021)</item>
+        <item>V@0530.55.1 (순정, 2025)</item>
+        <item>V@0849.0 (2025년 9월, 기본)</item>
+        <item>V@0863.1 (2025년 12월)</item>
+    </string-array>
+</resources>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Hudební režim ovládaný jen tlačítky, s vypnutým Androidem. Vypnuto: Abyss nezanechá v systému žádnou stopu, dokud jej nezapnete</string>
+    <string name="sec_ext_abyss_title">Ovládací centrum Abyss</string>
+    <string name="sec_ext_abyss_summary">Spuštění Abyss, Bluetooth, internet, moduly</string>
+    <string name="k4_diagnostics_title">Pokročilá diagnostika</string>
+    <string name="k4_diagnostics_summary">Zaznamenávání událostí zařízení a sdílení diagnostického souboru ZIP</string>
+    <string name="sec_ext_aod_brightness_title">Jas AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Nejvyšší (starší)</string>
+    <string name="k4_reset_title">Které recovery je nainstalováno?</string>
+    <string name="k4_reset_unknown">Nevím jistě</string>
+    <string name="k4_reset_stop">Resetování zastaveno. Zkontrolujte recovery a přečtěte si pokyny výše.</string>
+    <string name="k4_reset_help">Nastavení umí tento telefon resetovat jen s recovery od Samsungu nebo K4. Pokud si nejste jisti, zrušte akci. Zálohujte soubory mimo telefon a zkontrolujte heslo k účtu Google. Chcete-li trvale vymazat aplikace, nastavení a vnitřní soubory, otevřete recovery ručně.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → napište yes a potvrďte. Swipe to Factory Reset zachová vnitřní soubory.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → napište yes a potvrďte. Restartujte do OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Zjasnit obrazovku pro HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Zvýší jas obrazovky při zobrazení videí a fotografií HDR. Vypnutím zachováte obvyklý jas.</string>
+    <string name="sec_ext_adaptive_delay_title">Prodleva adaptivní plynulosti</string>
+    <string name="sec_ext_adaptive_delay_summary">Přepnutí na 60 Hz po posledním dotyku (prodleva: %1$s); při slabém světle zůstává 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Použije se, jen když je Plynulost pohybu nastavena na Adaptivní</string>
+    <string name="sec_ext_home_depth_clock_title">Hodiny s hloubkou na domovské obrazovce</string>
+    <string name="sec_ext_home_depth_clock_summary">Velké hodiny za osobou nebo objektem na pozadí vytvořeném v editoru pozadí Galerie. Zobrazují se jen na Domovské obrazovce, i když je pozadí nastaveno pro obě obrazovky</string>
+    <string name="sec_ext_home_depth_clock_position_title">Umístění hodin</string>
+    <string name="sec_ext_home_depth_clock_color_title">Barva hodin</string>
+    <string name="sec_ext_home_depth_clock_style_title">Styl hodin</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Změníte v Pozadí a styl &gt; Galerie: vyberte obrázek a pak Nastavit jako pozadí &gt; Domovská obrazovka</string>
+    <string name="sec_ext_zram_zstd_title">Silnější komprese RAM (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Do paměti se vejde více aplikací, ale více se zatíží CPU. Projeví se po restartování.</string>
+    <string name="sec_ext_pure_black_title">Tmavý režim s čistě černou</string>
+    <string name="sec_ext_pure_black_summary">V aplikacích, které přebírají tmavý motiv Androidu, použije skutečnou černou místo tmavě šedé. Vlastní karty a panely One UI se nemění.</string>
+    <string name="sec_ext_shoal_qs_title">Panel rychlého spuštění IchthysOS (experimentální)</string>
+    <string name="sec_ext_shoal_qs_summary">Dlaždice rychlého nastavení v rozložení IchthysOS. Mřížka a tlačítka Good Lock QuickStar a rozložení panelu One UI se přitom nepoužijí. Po změně se restartuje stavový panel</string>
+    <string name="sec_ext_shoal_accent_title">Barva zvýraznění</string>
+    <string name="sec_ext_shoal_accent_summary">Aktivní dlaždice, tečky, sekundy na hodinách a posuvníky v barvě motivu, jako v IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Hodiny ve sbaleném panelu</string>
+    <string name="sec_ext_shoal_clock_summary">Hodiny IchthysOS se sekundami i ve sbaleném panelu. Po změně se restartuje stavový panel</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Vibrace dlaždic</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibrace při zapnutí nebo vypnutí dlaždice a při dlouhém stisknutí</string>
+    <string name="sec_ext_shoal_slider_title">Posuvník jasu</string>
+    <string name="sec_ext_shoal_slider_summary">Zobrazit posuvník jasu v panelu rychlého spuštění</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Posuvník jasu pod dlaždicemi</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Umístit posuvník jasu pod dlaždice</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Vibrace posuvníku jasu</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibrovat při tažení posuvníku jasu</string>
+    <string name="sec_ext_shoal_auto_pills_title">Tlačítka automatického jasu</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Zobrazit vedle posuvníku tlačítka minimálního a automatického jasu</string>
+    <string name="sec_ext_shoal_floor_title">Minimální automatický jas</string>
+    <string name="sec_ext_shoal_floor_summary">Automatický jas nikdy neklesne pod minimum nastavené na posuvníku</string>
+    <string name="sec_ext_shoal_weather_title">Počasí v záhlaví</string>
+    <string name="sec_ext_shoal_weather_summary">Stav počasí, teplota a dnešní maximum a minimum z aplikace Počasí One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Ponechat místo přehrávače</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Ponechat místo ukotveného přehrávače médií, i když nic nehraje</string>
+    <string name="sec_ext_shoal_dock_custom_title">Čtvrté mediální tlačítko</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Přidat první vlastní akci aplikace do ukotveného přehrávače médií</string>
+    <string name="sec_ext_shoal_show_edit_title">Tlačítko Upravit</string>
+    <string name="sec_ext_shoal_show_edit_summary">Zobrazit tlačítko, které otevře editor dlaždic</string>
+    <string name="sec_ext_shoal_notes_title">Stránka poznámek</string>
+    <string name="sec_ext_shoal_notes_summary">Stránka poznámek vlevo od dlaždic</string>
+    <string name="sec_ext_slim_recents_title">Slim poslední (experimentální)</string>
+    <string name="sec_ext_slim_recents_summary">Tlačítko Poslední otevře boční panel posledních aplikací jako v IchthysOS místo obrazovky posledních v One UI. Gesta přejetím dál otevírají obrazovku One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Používat Slim poslední</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Umístění panelu</string>
+    <string name="sec_ext_slim_recents_scale_title">Velikost panelu</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniatury na kartách</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maximální počet aplikací</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Zaoblení rohů karet</string>
+    <string name="sec_ext_slim_recents_animation_title">Animace otevření a zavření</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Skryté aplikace</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Balíček ikon</string>
+    <string name="sec_ext_slim_recents_membar_category">Lišta paměti</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Zobrazit lištu RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Zobrazit lištu využití paměti v horní části panelu</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Dlouhým stiskem zavřít vše</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Dlouhým stisknutím lišty paměti zavřete všechny poslední aplikace kromě oblíbených</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Barva lišty RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Barva textu RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Boční panel aplikací</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Zobrazit boční panel aplikací</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Sloupec vybraných aplikací na druhém okraji obrazovky, když je panel otevřený. Potáhněte aplikaci stranou a spustí se po zavření posledních</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Aplikace bočního panelu</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Velikost bočního panelu</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Skrýt názvy aplikací</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Otevírat společně s panelem</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Barva pozadí bočního panelu</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Barva textu bočního panelu</string>
+    <string name="sec_ext_slim_recents_tips_title">Tipy</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Předchozí aplikace</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Dalším stisknutím tlačítka Poslední přepnete na předchozí aplikaci.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Možnosti karty</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Podržením karty zobrazíte informace o aplikaci, rozdělenou obrazovku a vynucené zastavení, podržením ikony přidáte aplikaci do oblíbených.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Zavřít všechny aplikace</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Sevřením seznamu prsty zavřete všechny aplikace.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Připnutí aplikace</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Je-li v nabídce „Další nastavení zabezpečení“ zapnuto „Povolit připnutí aplikací k obrazovce“, aktuální aplikaci připnete špendlíkem na její kartě.</string>
+    <string name="sec_ext_oneui6_volume_title">Posuvník hlasitosti One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Posuvník hlasitosti One UI z IchthysOS: úzká kapsle s aktuálním krokem</string>
+    <string name="keywords_sec_ext_screen_resolution">Rozlišení obrazovky, Rozlišení, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Zobrazit mezi aplikacemi</string>
+    <string name="sec_ext_drawer_icon_summary">Přidat ikonu Nastavení K4_UN1CA na obrazovku Aplikace</string>
+    <string name="sec_ext_charging_in_use_title">Nabíjení plnou rychlostí při používání</string>
+    <string name="sec_ext_charging_in_use_summary">Nezpomalovat nabíjení, když se telefon při používání zahřívá. Nabíjí rychleji, ale telefon se více zahřívá. Teplotní ochrana baterie zůstává zapnutá.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Předchozí rozlišení se obnoví za %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Ponechat toto rozlišení?</string>
+    <string name="sec_ext_screen_resolution_custom">Vlastní</string>
+    <string name="sec_ext_screen_resolution_keep">Ponechat</string>
+    <string name="sec_ext_screen_resolution_native">Nativní FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Vrátit</string>
+    <string name="sec_ext_screen_resolution_title">Rozlišení obrazovky</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Zvětšení obrazovky není při 540p k dispozici. Chcete-li je změnit, přepněte rozlišení obrazovky na HD+ nebo Nativní.</string>
+    <string name="sec_ext_category_home_clock">Hodiny na domovské obrazovce</string>
+    <string name="sec_ext_category_experimental">Experimentální</string>
+    <string name="sec_ext_category_kernel">Jádro</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Baterie a paměť</string>
+    <string name="sec_ext_gpu_driver_active_title">Používaný ovladač GPU</string>
+    <string name="sec_ext_gpu_driver_title">Ovladač GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktivní)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Toto spuštění bez rootu používá ovladač výrobce. Váš výběr se uloží pro spuštění s rootem.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Vybráno: %1$s. Pro použití restartujte.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Je vyžadován restart</string>
+    <string name="sec_ext_gpu_driver_restart_summary">Po restartování se použije %1$s. Do té doby zůstává aktivní %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Restartovat</string>
+    <string name="sec_ext_gpu_driver_failed_title">Změna ovladače GPU vrácena zpět</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon se s ovladačem %1$s nespustil do konce, proto se vrátil k %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktivní, připojila aplikace %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">Aplikace %2$s připojuje %1$s, takže se používá bez ohledu na zdejší výběr. Pro jiný ovladač zakažte v aplikaci %2$s modul %3$s a restartujte.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">správce rootu</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (ve /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Ovladač modulu %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Přidaný ovladač</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (přidáno: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modul %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Ovladač GPU není k dispozici</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s chybí nebo je poškozen, proto se používá %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Ovladač GPU nenainstalován</string>
+    <string name="sec_ext_gpu_driver_add_title">Přidat ovladač…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instalovat ovladač Adreno ze souboru zip (modul ovladače nebo jen knihovny)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Probíhá kontrola ovladače…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s přidán</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Použít jako ovladač GPU? Nainstaluje se při příštím restartu. Pokud se s ním telefon nespustí do konce, další restart se vrátí k %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Použít</string>
+    <string name="sec_ext_gpu_driver_add_later">Později</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Ovladač nepřidán</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">V tomto souboru není žádný ovladač Adreno (chybí libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Tento ovladač obsahuje jen 32bitové knihovny (lib/). Telefon potřebuje 64bitové (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Ovladač není úplný. Chybí: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s není 64bitová knihovna ARM.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Tento soubor není knihovna ovladače Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s nemá verzi Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Ovladač je příliš velký (více než %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Toto není soubor zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s už je v seznamu.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nedostatek volného místa v úložišti.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Soubor nelze přečíst nebo zkopírovat.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Odebrat ovladač…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Odebrat ovladač</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s pochází z modulu %3$s v aplikaci %2$s. Odeberete jej odinstalováním nebo zakázáním modulu v aplikaci %2$s a restartem. Místo toho jej skrýt z tohoto seznamu?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s připojuje aplikace %2$s z modulu %3$s a používá se bez ohledu na zdejší výběr. Odeberete jej odinstalováním nebo zakázáním modulu v aplikaci %2$s a restartem.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Skrýt</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Odstranit %1$s? Soubory se odstraní při příštím restartu.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Odstranit %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Odstranit</string>
+    <string name="sec_ext_gpu_driver_cancel">Zrušit</string>
+    <string name="sec_ext_kbhealth_title">Stav keyboxu</string>
+    <string name="sec_ext_kbhealth_checking">Probíhá kontrola…</string>
+    <string name="sec_ext_kbhealth_valid">Platí do %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Vyprší %1$s. Odvolání nelze ověřit (offline?)</string>
+    <string name="sec_ext_kbhealth_expired">Platnost vypršela %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ODVOLÁNO (kompromitovaný klíč)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ODVOLÁNO (softwarová chyba)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ODVOLÁNO společností Google</string>
+    <string name="sec_ext_kbhealth_suspended">Pozastaveno společností Google</string>
+    <string name="sec_ext_kbhealth_software">Softwarový keybox: neprojde kontrolou integrity zařízení</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox nalezen, ale nelze jej přečíst</string>
+    <string name="sec_ext_kbhealth_none">Nenalezen žádný keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Nenalezen žádný modul keyboxu. Používá se výše uvedený keybox z ROM.</string>
+    <string name="sec_ext_kbhealth_unavailable">Stav není k dispozici. Klepnutím zkontrolujete znovu.</string>
+    <string name="sec_ext_kbhealth_source">Zdroj: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Pozor</string>
+    <string name="sec_ext_kbhealth_warn_vending">Obchod Play není v seznamu cílů modulu keyboxu</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Aktivní dvě vrstvy Play Integrity: vypněte přepínač Play Integrity Fix nebo modul PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Aktivní dvě vrstvy Play Integrity: vypněte tento přepínač nebo modul PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Vypnuto: Play Integrity obstarává modul %1$s</string>
+    <string name="sec_ext_play_profile_title">Obnovit profil zařízení v Play</string>
+    <string name="sec_ext_play_profile_summary">Smazat data Obchodu Play, aby toto zařízení znovu zaregistroval</string>
+    <string name="sec_ext_play_profile_dialog_title">Obnovit profil zařízení v Play?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Data Obchodu Play (nastavení, historie vyhledávání) budou smazána. Aplikace a účet Google zůstanou. Poté restartujte telefon a otevřete Obchod Play.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Smazat</string>
+    <string name="sec_ext_play_profile_dialog_negative">Zrušit</string>
+    <string name="sec_ext_play_profile_done">Data Obchodu Play smazána. Restartujte a otevřete Obchod Play.</string>
+    <string name="sec_ext_play_profile_failed">Data Obchodu Play nelze smazat</string>
+    <string name="sec_ext_kernel_active_title">Používané jádro</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Není vestavěné jádro\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">jádro, které není vestavěné</string>
+    <string name="sec_ext_kernel_title">Změnit jádro…</string>
+    <string name="sec_ext_kernel_summary">Vestavěná jádra: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Jádro</string>
+    <string name="sec_ext_kernel_list_running">%1$s - spuštěno</string>
+    <string name="sec_ext_kernel_switch_title">Přepnout na %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Přeinstalovat %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Experimentální jádro: nemusí se spustit nebo nemusí fungovat některé funkce.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, starší jádro, sestavené s touto ROM. Obsahuje root (ReSukiSU se skrýváním rootu SUSFS). Některé novější aktualizace systému Google Play s ním nefungují.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 s rootem (ReSukiSU) jako modulem, bez skrývání rootu SUSFS. Na některých telefonech hlášeny náhodné restarty; oprava zatím není potvrzena.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, výchozí jádro této ROM. Vestavěný root (ReSukiSU) a skrývání rootu SUSFS. Na některých telefonech hlášeny náhodné restarty; oprava nepotvrzena.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon se restartuje do TWRP, nainstaluje jádro a sám se restartuje (asi minutu). Mezitím se ho nedotýkejte.</string>
+    <string name="sec_ext_kernel_msg_default">Zapíše zpět jádro tohoto sestavení ROM (boot, vendor_boot a dtbo) přesně tak, jak jej instaluje ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Pokud se telefon nespustí: otevřete TWRP (vypněte, pak držte Zvýšit hlasitost + Napájení s připojeným kabelem USB), klepněte na Install a nainstalujte %1$s. Zůstává tam, dokud je vybráno jiné jádro.</string>
+    <string name="sec_ext_kernel_msg_ota">Aktualizace ROM zachová %2$s: nainstaluje nové sestavení a pak balíček %2$s, který je v něm vestavěný. Pokud to selže, telefon se spustí s %1$s a tato stránka to oznámí.</string>
+    <string name="sec_ext_kernel_install">Restartovat a instalovat</string>
+    <string name="sec_ext_kernel_cancel">Zrušit</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Příprava jádra…</string>
+    <string name="sec_ext_kernel_err_title">Jádro nezměněno</string>
+    <string name="sec_ext_kernel_err_damaged">Vestavěný balíček %1$s je poškozený (nesouhlasí kontrolní součet). Nic se nezměnilo.</string>
+    <string name="sec_ext_kernel_err_space">Nedostatek volného místa pro balíčky jádra. Nic se nezměnilo.</string>
+    <string name="sec_ext_kernel_err_space_at">Nedostatek volného místa v %1$s (volné %2$d MB, potřeba %3$d MB). Nic se nezměnilo.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefon má zámek obrazovky: recovery může před instalací jádra požadovat PIN, gesto nebo heslo. Pro pokračování je zadejte tam.</string>
+    <string name="sec_ext_kernel_err_io">Instalační soubory nelze připravit. Nic se nezměnilo.</string>
+    <string name="sec_ext_kernel_err_queued">Jiná úloha pro recovery už čeká. Restartujte do recovery, aby proběhla, a zkuste to znovu. Pokud není od vás, nejdřív zálohujte data, protože by je mohla vymazat.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon se nemohl restartovat do TWRP. Nic se nezměnilo.</string>
+    <string name="sec_ext_kernel_warn_tethering">Tato ROM nemohla ověřit, zda %1$s dokáže spustit Tethering verze %2$s. Pokud ne, telefon se s %1$s nemusí spustit. Pak restartujte do TWRP, znovu nainstalujte tuto ROM a ponechte aktuální jádro.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s nedokáže spustit Tethering verze %2$s nainstalovaný aktualizací systému Google Play: telefon by se nespustil. Aktuální jádro (%3$s) je ponecháno.</string>
+    <string name="sec_ext_kernel_switch_anyway">Přesto přepnout</string>
+    <string name="sec_ext_kernel_err_tethering">Tato ROM nemůže potvrdit, že %1$s podporuje Tethering verze %2$s. Ponechte aktuální jádro (%3$s). Ruční instalace %1$s v TWRP tuto kontrolu přeskočí a může způsobit smyčku spouštění. Počkejte na kompatibilní sestavení ROM.</string>
+    <string name="sec_ext_kernel_done_title">Jádro nainstalováno</string>
+    <string name="sec_ext_kernel_done_summary">%1$s je spuštěno (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Změna jádra nebyla dokončena</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s nebylo nainstalováno nebo se nespustilo. Spuštěno: %2$s (Linux %3$s). Protokol TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Zpět na %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s bylo nahrazeno %1$s, jádrem této ROM: to udělá instalace v TWRP (aktualizace ROM vybrané jádro zachová). Volbou Změnit jádro… nainstalujete %2$s znovu.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Aktualizace na K4_UN1CA %3$s neobnovila %2$s (důvod: %4$s); běží %1$s, jádro této ROM. Volbou Změnit jádro… nainstalujte %2$s. Protokol: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s není vestavěno v K4_UN1CA %3$s, takže po aktualizaci zůstalo %1$s, jádro tohoto sestavení ROM.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automaticky</item>
+        <item>Automaticky, jasnější</item>
+        <item>Nejnižší</item>
+        <item>Nízká</item>
+        <item>Střední</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekunda</item>
+        <item>1,5 sekundy</item>
+        <item>2 sekundy</item>
+        <item>2,5 sekundy</item>
+        <item>3 sekundy</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automaticky (za objektem)</item>
+        <item>Nahoře</item>
+        <item>Uprostřed</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automaticky</item>
+        <item>Bílá</item>
+        <item>Barva motivu</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (tovární, 2021)</item>
+        <item>V@0530.55.1 (tovární, 2025)</item>
+        <item>V@0849.0 (září 2025, výchozí)</item>
+        <item>V@0863.1 (prosinec 2025)</item>
+    </string-array>
+</resources>

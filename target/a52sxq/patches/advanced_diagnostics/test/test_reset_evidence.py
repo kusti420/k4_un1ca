@@ -14,9 +14,9 @@ stubs = dict(STUBS)
 del stubs[PKG + ".ReceiverTest"]
 stubs["android.os.SemSystemProperties"] = """
 public class SemSystemProperties {
- public static String cause="rwc=739 new=1 KP / Fatal|=|PS_HOLD";
+ public static String cause="n=739 c=aop_arc_timeout up=5";
  public static String get(String k){
-  return k.equals("sys.k4.reset_cause")?cause:k.equals("sys.k4.reset_reason")?"KPON":"reboot";}
+  return k.equals("sys.k4.reset_entry_0")?cause:k.equals("sys.k4.reset_verdict")?"reset_proven kernel_panic":"reboot";}
 }"""
 stubs[PKG + ".EvidenceTest"] = r'''
 import android.content.*;
@@ -53,14 +53,14 @@ public class EvidenceTest {
   check("finding2 last_log from suffixed tag",s.contains("last_log=kernel_panic\nlast_log_source=system_last_kmsg"));
   check("finding2 entry named",s.contains("last_kmsg_entry="+KMSG+"\n"));
   // finding 3: the bootloader's cause
-  check("finding3 reset cause",s.contains("reset_cause=rwc=739_new=1_KP_:_Fatal,=,PS_HOLD\n"));
+  check("finding3 reset cause",s.contains("reset_entry_0=n=739,c=aop_arc_timeout,up=5\n")&&s.contains("reset_verdict=reset_proven,kernel_panic\n"));
   for(String p:new String[]{"358401234567","040 123-4567","244051234567890","8935801234567890123","10.23.45.67",
       "02:00:00:aa:bb:cc","a4-b1-c2-d3-e4-f5","fe80::1c2d","2001:db8:0:1"}){
-   android.os.SemSystemProperties.cause="rwc=739 new=1 KP|"+p+"|PS_HOLD";
-   check("cause withholds "+p,K4Boot.summary(c).contains("reset_cause=rwc=739_new=1_withheld\n"));
+   android.os.SemSystemProperties.cause="n=739 c="+p;
+   check("cause withholds "+p,K4Boot.summary(c).contains("reset_entry_0=unreadable\n")&&!K4Boot.summary(c).contains(p));
   }
-  android.os.SemSystemProperties.cause="unavailable";
-  check("unknown cause stays unknown",K4Boot.summary(c).contains("reset_cause=unknown\n"));
+  android.os.SemSystemProperties.cause="";
+  check("missing entry is not invented",!K4Boot.summary(c).contains("reset_entry_0="));
   boolean clean=true; for(String line:s.split("\n")) if(!line.startsWith("boot_device_") && !line.startsWith("previous_boot_device_")) clean&=line.matches(LINE);
   check("every line passes K4Report",clean);
 

@@ -188,7 +188,7 @@
 .method private static states(I)Landroid/content/res/ColorStateList;
     .registers 5
 
-    .line 130
+    .line 133
     new-instance v0, Landroid/content/res/ColorStateList;
 
     const v1, -0x101009e
@@ -379,7 +379,15 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/Button;->setMinHeight(I)V
 
-    .line 119
+    .line 120
+    const v0, 0x7fffffff
+
+    invoke-virtual {p2, v0}, Landroid/widget/Button;->setMaxLines(I)V
+
+    .line 121
+    invoke-virtual {p2, v3}, Landroid/widget/Button;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 122
     const/16 v0, 0x14
 
     invoke-direct {p0, v0}, Lcom/samsung/android/settings/extended/ui/K4Page;->dp(I)I
@@ -402,14 +410,14 @@
 
     invoke-virtual {p2, v1, v3, v0, v4}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 120
+    .line 123
     invoke-direct {p0, p3, v2, v2}, Lcom/samsung/android/settings/extended/ui/K4Page;->wide(III)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p3
 
     invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 121
+    .line 124
     return-void
 .end method
 
@@ -569,7 +577,7 @@
 .method progress(Landroid/widget/LinearLayout;Landroid/view/View;)V
     .registers 5
 
-    .line 125
+    .line 128
     const/4 v0, 0x0
 
     const/16 v1, 0xc
@@ -580,7 +588,7 @@
 
     invoke-virtual {p1, p2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 126
+    .line 129
     return-void
 .end method
 
@@ -776,7 +784,7 @@
 .method window(Landroid/widget/LinearLayout;)V
     .registers 4
 
-    .line 135
+    .line 138
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Page;->host:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -793,7 +801,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 136
+    .line 139
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Page;->host:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -804,7 +812,7 @@
 
     return-void
 
-    .line 137
+    .line 140
     :cond_1b
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Page;->host:Landroid/app/Activity;
 
@@ -816,7 +824,7 @@
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setDisplayShowTitleEnabled(Z)V
 
-    .line 138
+    .line 141
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Page;->host:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -827,7 +835,7 @@
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setElevation(F)V
 
-    .line 139
+    .line 142
     iget-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Page;->host:Landroid/app/Activity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -844,6 +852,6 @@
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 140
+    .line 143
     return-void
 .end method

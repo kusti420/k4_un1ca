@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Android söndürülmüş halda yalnız düymələrlə musiqi rejimi. Sönülüdür: siz yandırana qədər Abyss sistemdə heç bir iz buraxmır</string>
+    <string name="sec_ext_abyss_title">Abyss idarəetmə mərkəzi</string>
+    <string name="sec_ext_abyss_summary">Abyss-ə daxil ol, Bluetooth, internet, modullar</string>
+    <string name="k4_diagnostics_title">Qabaqcıl diaqnostika</string>
+    <string name="k4_diagnostics_summary">Cihaz hadisələrini qeydə alın və diaqnostika ZIP faylını paylaşın</string>
+    <string name="sec_ext_aod_brightness_title">AOD parlaqlığı</string>
+    <string name="settings_aod_brightness_legacy_highest">Ən yüksək (köhnə)</string>
+    <string name="k4_reset_title">Hansı recovery quraşdırılıb?</string>
+    <string name="k4_reset_unknown">Əmin deyiləm</string>
+    <string name="k4_reset_stop">Sıfırlama dayandırıldı. Recovery-nizi yoxlayın və yuxarıdakı təlimatları oxuyun.</string>
+    <string name="k4_reset_help">Parametrlər bu telefonu yalnız Samsung və ya K4 recovery ilə sıfırlaya bilər. Əmin deyilsinizsə, ləğv edin. Faylların ehtiyat nüsxəsini telefondan kənarda saxlayın və Google hesabınızın parolunu yoxlayın. Proqramları, parametrləri və daxili faylları həmişəlik silmək üçün recovery-ni əl ilə açın.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → yes yazın və təsdiqləyin. Swipe to Factory Reset daxili faylları saxlayır.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → yes yazın və təsdiqləyin. OrangeFox-a yenidən başladın.</string>
+    <string name="sec_ext_hdr_brightness_title">HDR üçün ekranı parlaqlaşdır</string>
+    <string name="sec_ext_hdr_brightness_summary">HDR video və fotolar göstərilərkən ekranın parlaqlığını artırır. Adi parlaqlığınızı saxlamaq üçün söndürün.</string>
+    <string name="sec_ext_adaptive_delay_title">Adaptiv rahatlıq gecikməsi</string>
+    <string name="sec_ext_adaptive_delay_summary">Son toxunuşdan %1$s sonra 60 Hz-ə keçir; zəif işıqda 120 Hz qalır</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Yalnız Hərəkətin rahatlığı Adaptiv seçildikdə istifadə olunur</string>
+    <string name="sec_ext_home_depth_clock_title">Əsas ekranda dərinlik saatı</string>
+    <string name="sec_ext_home_depth_clock_summary">Qalereyanın divar kağızı redaktorunda hazırlanmış divar kağızındakı şəxsin və ya əşyanın arxasında böyük saat. Divar kağızı hər iki ekrana qoyulsa da, yalnız Əsas ekranda göstərilir</string>
+    <string name="sec_ext_home_depth_clock_position_title">Saatın mövqeyi</string>
+    <string name="sec_ext_home_depth_clock_color_title">Saatın rəngi</string>
+    <string name="sec_ext_home_depth_clock_style_title">Saatın üslubu</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Divar kağızı və üslub &gt; Qalereya bölməsində dəyişin: şəkli seçin, sonra Divar kağızı kimi təyin et &gt; Əsas ekran</string>
+    <string name="sec_ext_zram_zstd_title">Daha güclü RAM sıxılması (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Yaddaşa daha çox proqram sığır, lakin CPU daha çox işlənir. Yenidən başladıldıqdan sonra qüvvəyə minir.</string>
+    <string name="sec_ext_pure_black_title">Tam qara tünd rejim</string>
+    <string name="sec_ext_pure_black_summary">Android-in tünd mövzusunu izləyən proqramlarda tünd boz əvəzinə əsl qara istifadə olunur. One UI-nin öz kartları və panelləri dəyişmir.</string>
+    <string name="sec_ext_shoal_qs_title">IchthysOS cəld paneli (eksperimental)</string>
+    <string name="sec_ext_shoal_qs_summary">IchthysOS düzülüşündə cəld parametrlər. Aktiv ikən Good Lock QuickStar düymə şəbəkəsi, şəkilləri və One UI panel düzülüşü tətbiq olunmur. Dəyişəndə status paneli yenidən başlayır</string>
+    <string name="sec_ext_shoal_accent_title">Vurğu rəngi</string>
+    <string name="sec_ext_shoal_accent_summary">Aktiv plitələr, nöqtələr, saatın saniyələri və sürgülər IchthysOS kimi mövzu rəngində</string>
+    <string name="sec_ext_shoal_clock_title">Yığılmış bildiriş panelində saat</string>
+    <string name="sec_ext_shoal_clock_summary">IchthysOS saniyəli saatı yığılmış bildiriş panelində də. Bunu dəyişəndə status paneli yenidən başlayır</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Plitələrin vibrasiyası</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Plitə açılıb-bağlananda və uzun basanda vibrasiya</string>
+    <string name="sec_ext_shoal_slider_title">Parlaqlıq sürgüsü</string>
+    <string name="sec_ext_shoal_slider_summary">Cəld paneldə parlaqlıq sürgüsünü göstər</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Parlaqlıq sürgüsü plitələrin altında</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Parlaqlıq sürgüsünü plitələrin altına qoy</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Parlaqlıq sürgüsünün vibrasiyası</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Parlaqlıq sürgüsünü çəkərkən vibrasiya</string>
+    <string name="sec_ext_shoal_auto_pills_title">Avtomatik parlaqlıq düymələri</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Sürgünün yanında minimum və avtomatik parlaqlıq düymələrini göstər</string>
+    <string name="sec_ext_shoal_floor_title">Minimum avtomatik parlaqlıq</string>
+    <string name="sec_ext_shoal_floor_summary">Avtomatik parlaqlıq heç vaxt sürgüdə təyin edilmiş minimumdan aşağı düşmür</string>
+    <string name="sec_ext_shoal_weather_title">Başlıqda hava</string>
+    <string name="sec_ext_shoal_weather_summary">One UI Weather-dən vəziyyət, temperatur və günün ən yüksək və ən aşağı göstəricisi</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Media pleyerin yerini saxla</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Heç nə oxunmayanda bərkidilmiş media pleyerin yerini saxla</string>
+    <string name="sec_ext_shoal_dock_custom_title">Dördüncü media düyməsi</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Proqramın ilk xüsusi əməliyyatını bərkidilmiş media pleyerə əlavə edir</string>
+    <string name="sec_ext_shoal_show_edit_title">Redaktə düyməsi</string>
+    <string name="sec_ext_shoal_show_edit_summary">Plitə redaktorunu açan düyməni göstər</string>
+    <string name="sec_ext_shoal_notes_title">Qeydlər səhifəsi</string>
+    <string name="sec_ext_shoal_notes_summary">Plitələrdən solda qeydlər səhifəsi</string>
+    <string name="sec_ext_slim_recents_title">Slim Sonuncular (eksperimental)</string>
+    <string name="sec_ext_slim_recents_summary">Sonuncular düyməsi One UI Sonuncular ekranı əvəzinə IchthysOS kimi son proqramların yan panelini açır. Sürüşdürmə jestləri yenə One UI ekranını açır</string>
+    <string name="sec_ext_slim_recents_main_title">Slim Sonunculardan istifadə et</string>
+    <string name="sec_ext_slim_recents_panel_category">Panel</string>
+    <string name="sec_ext_slim_recents_gravity_title">Panelin mövqeyi</string>
+    <string name="sec_ext_slim_recents_scale_title">Panelin ölçüsü</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kartlarda miniatürlər</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Maksimum proqram sayı</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kart küncünün radiusu</string>
+    <string name="sec_ext_slim_recents_animation_title">Açılma və bağlanma animasiyası</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Gizlədilmiş proqramlar</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">İkon paketi</string>
+    <string name="sec_ext_slim_recents_membar_category">Yaddaş zolağı</string>
+    <string name="sec_ext_slim_recents_mem_display_title">RAM zolağını göstər</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Panelin yuxarısında yaddaş istifadəsi zolağını göstər</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Hamısını silmək üçün uzun basın</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Sevimlilər istisna olmaqla bütün son proqramları bağlamaq üçün yaddaş zolağını uzun basın</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM zolağının rəngi</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM mətninin rəngi</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Proqram yan paneli</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Proqram yan panelini göstər</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Panel açıq olarkən ekranın digər kənarında seçilmiş proqramlar sütunu. Sonuncular bağlananda başlatmaq üçün proqramı yana atın</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Yan panel proqramları</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Yan panelin ölçüsü</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Proqram adlarını gizlət</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Panellə birlikdə aç</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Yan panelin fon rəngi</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Yan panelin mətn rəngi</string>
+    <string name="sec_ext_slim_recents_tips_title">Məsləhətlər</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Əvvəlki proqram</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Əvvəlki proqrama keçmək üçün Sonuncular düyməsinə yenidən basın.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kart seçimləri</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Proqram məlumatı, bölünmüş ekran və məcburi dayandırma üçün kartı basıb saxlayın, sevimli etmək üçün isə ikonu basıb saxlayın.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Bütün proqramları bağla</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Bütün proqramları bağlamaq üçün siyahını iki barmaqla sıxın.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Proqramı bərkidin</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">“Daha çox təhlükəs. parametri”ndə “Proqramların ekrana bərkidilməsinə icazə ver” aktiv olduqda cari proqramın kartındakı sancaq onu bərkidir.</string>
+    <string name="sec_ext_oneui6_volume_title">One UI səs sürgüsü (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">IchthysOS-un One UI səs sürgüsü: cari addımı göstərən nazik kapsul</string>
+    <string name="keywords_sec_ext_screen_resolution">Ekran ölçüsü, Ölçü, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Proqramlar siyahısında göstər</string>
+    <string name="sec_ext_drawer_icon_summary">Proqramlar ekranına K4_UN1CA Parametrləri ikonu əlavə edin</string>
+    <string name="sec_ext_charging_in_use_title">İstifadə zamanı tam sürətlə doldurma</string>
+    <string name="sec_ext_charging_in_use_summary">İstifadə edərkən telefon isinəndə doldurmanı yavaşlatma. Daha tez doldurur, lakin telefon daha çox isinir. Batareyanın temperatur qoruması aktiv qalır.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Əvvəlki ekran ölçüsü %1$d san. sonra bərpa olunacaq.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Bu ekran ölçüsü saxlanılsın?</string>
+    <string name="sec_ext_screen_resolution_custom">Fərdi</string>
+    <string name="sec_ext_screen_resolution_keep">Saxla</string>
+    <string name="sec_ext_screen_resolution_native">Orijinal FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Geri qaytar</string>
+    <string name="sec_ext_screen_resolution_title">Ekran ölçüsü</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">540p-də ekran miqyası əlçatan deyil. Onu dəyişmək üçün ekran ölçüsünü HD+ və ya orijinala keçirin.</string>
+    <string name="sec_ext_category_home_clock">Əsas ekran saatı</string>
+    <string name="sec_ext_category_experimental">Eksperimental</string>
+    <string name="sec_ext_category_kernel">Nüvə</string>
+    <string name="sec_ext_category_graphics">Qrafika</string>
+    <string name="sec_ext_category_performance">Batareya və yaddaş</string>
+    <string name="sec_ext_gpu_driver_active_title">İstifadədə olan GPU drayveri</string>
+    <string name="sec_ext_gpu_driver_title">GPU drayveri</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktiv)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Bu root-suz açılış istehsalçının drayverindən istifadə edir. Seçiminiz root-lu açılışlar üçün saxlanılıb.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s seçildi. İstifadə etmək üçün yenidən başladın.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Yenidən başlatma tələb olunur</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s yenidən başladıldıqdan sonra istifadə olunacaq. O vaxta qədər %2$s aktiv qalır.</string>
+    <string name="sec_ext_gpu_driver_restart_button">İndi yenidən başlat</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU drayverinin dəyişikliyi ləğv edildi</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefon %1$s ilə açılışı tamamlamadı, ona görə %2$s drayverinə qayıtdı.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktiv, %2$s tərəfindən mount edilib)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s %1$s drayverini mount edir, ona görə burada nə seçilsə də o istifadə olunur. Başqa drayver üçün %2$s-də %3$s modulunu deaktiv edib yenidən başladın.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">root meneceriniz</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (/vendor-da)</string>
+    <string name="sec_ext_gpu_driver_label_module">%1$s modulunun drayveri</string>
+    <string name="sec_ext_gpu_driver_label_added">Əlavə edilmiş drayver</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (əlavə edilib: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (%2$s modulu)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU drayveri əlçatan deyil</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s yoxdur və ya zədələnib, ona görə %2$s istifadə olunur.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU drayveri quraşdırılmadı</string>
+    <string name="sec_ext_gpu_driver_add_title">Drayver əlavə et…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Zip faylından Adreno drayveri quraşdırın (drayver modulu və ya sadəcə kitabxanalar)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Drayver yoxlanılır…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s əlavə edildi</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">GPU drayveri kimi istifadə edilsin? Növbəti yenidən başlatmada quraşdırılır. Telefon onunla açılışı tamamlamasa, ondan sonrakı yenidən başlatma %1$s drayverinə qaytarır.</string>
+    <string name="sec_ext_gpu_driver_add_use">İstifadə et</string>
+    <string name="sec_ext_gpu_driver_add_later">Daha sonra</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Drayver əlavə edilmədi</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Bu faylda Adreno drayveri yoxdur (libGLESv2_adreno.so yoxdur).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Bu drayverdə yalnız 32-bit kitabxanalar var (lib/). Telefona 64-bit olanlar lazımdır (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Drayver natamamdır. Çatışmır: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s 64-bit ARM kitabxanası deyil.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Bu fayl Adreno drayver kitabxanası deyil: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s faylında Adreno versiyası yoxdur (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Drayver çox böyükdür (%1$s MB-dan çox).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Bu, zip faylı deyil.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s artıq siyahıdadır.</string>
+    <string name="sec_ext_gpu_driver_err_space">Kifayət qədər boş yaddaş yeri yoxdur.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Faylı oxumaq və ya köçürmək mümkün olmadı.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Drayveri sil…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Drayveri sil</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s %2$s-in %3$s modulundan gəlir. Silmək üçün %2$s-də həmin modulu silin və ya deaktiv edib yenidən başladın. Əvəzində siyahıdan gizlədilsin?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s %3$s modulundan %2$s tərəfindən mount edilib və burada nə seçilsə də istifadədədir. Silmək üçün %2$s-də həmin modulu silin və ya deaktiv edib yenidən başladın.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Gizlət</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">%1$s silinsin? Faylları növbəti yenidən başlatmada silinəcək.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">%1$s silinsin?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Sil</string>
+    <string name="sec_ext_gpu_driver_cancel">Ləğv et</string>
+    <string name="sec_ext_kbhealth_title">Keybox vəziyyəti</string>
+    <string name="sec_ext_kbhealth_checking">Yoxlanılır…</string>
+    <string name="sec_ext_kbhealth_valid">%1$s tarixinədək etibarlıdır</string>
+    <string name="sec_ext_kbhealth_unchecked">%1$s tarixində bitir. Ləğv edilib-edilmədiyini yoxlamaq olmadı (oflayn?)</string>
+    <string name="sec_ext_kbhealth_expired">%1$s tarixində vaxtı bitib</string>
+    <string name="sec_ext_kbhealth_revoked">LƏĞV EDİLİB (açar ifşa olunub)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">LƏĞV EDİLİB (proqram qüsuru)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google tərəfindən LƏĞV EDİLİB</string>
+    <string name="sec_ext_kbhealth_suspended">Google tərəfindən dayandırılıb</string>
+    <string name="sec_ext_kbhealth_software">Proqram keybox-u: cihaz bütövlüyü yoxlamasından keçə bilməz</string>
+    <string name="sec_ext_kbhealth_unreadable">Keybox tapıldı, lakin oxuna bilmir</string>
+    <string name="sec_ext_kbhealth_none">Keybox tapılmadı</string>
+    <string name="sec_ext_kbhealth_none_rom">Keybox modulu tapılmadı. Yuxarıdakı ROM keybox-u istifadədədir.</string>
+    <string name="sec_ext_kbhealth_unavailable">Vəziyyət əlçatan deyil. Yenidən yoxlamaq üçün toxunun.</string>
+    <string name="sec_ext_kbhealth_source">Mənbə: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Diqqət</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store keybox modulunuzun hədəf siyahısında deyil</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">İki Play Integrity qatı aktivdir: Play Integrity Fix açarını və ya PIF modulunu söndürün</string>
+    <string name="sec_ext_kbhealth_pif_double">İki Play Integrity qatı aktivdir: bu açarı və ya PIF modulunu söndürün</string>
+    <string name="sec_ext_kbhealth_pif_locked">Sönülü: Play Integrity ilə %1$s modulu məşğul olur</string>
+    <string name="sec_ext_play_profile_title">Play cihaz profilini yenilə</string>
+    <string name="sec_ext_play_profile_summary">Bu cihazı yenidən qeydiyyata alması üçün Play Store məlumatlarını silin</string>
+    <string name="sec_ext_play_profile_dialog_title">Play cihaz profili yenilənsin?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Play Store məlumatları (parametrlər, axtarış tarixçəsi) silinəcək. Proqramlarınız və Google hesabınız qalır. Sonra telefonu yenidən başladın və Play Store-u açın.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Sil</string>
+    <string name="sec_ext_play_profile_dialog_negative">Ləğv et</string>
+    <string name="sec_ext_play_profile_done">Play Store məlumatları silindi. Yenidən başladın, sonra Play Store-u açın.</string>
+    <string name="sec_ext_play_profile_failed">Play Store məlumatlarını silmək olmadı</string>
+    <string name="sec_ext_kernel_active_title">İstifadədə olan nüvə</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Daxili nüvə deyil\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">daxili olmayan nüvə</string>
+    <string name="sec_ext_kernel_title">Nüvəni dəyiş…</string>
+    <string name="sec_ext_kernel_summary">Daxili: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Nüvə</string>
+    <string name="sec_ext_kernel_list_running">%1$s - işləyir</string>
+    <string name="sec_ext_kernel_switch_title">%1$s nüvəsinə keçilsin?</string>
+    <string name="sec_ext_kernel_reinstall_title">%1$s yenidən quraşdırılsın?</string>
+    <string name="sec_ext_kernel_msg_experimental">Eksperimental nüvə: telefon açılmaya və ya bəzi funksiyalar işləməyə bilər.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, bu ROM ilə yığılmış köhnə nüvə. Root daxildir (SUSFS root gizlətməsi ilə ReSukiSU). Bəzi yeni Google Play sistem yeniləmələri onunla işləmir.</string>
+    <string name="sec_ext_kernel_notes_6_12">Modul kimi root-lu (ReSukiSU) Linux 6.12, SUSFS root gizlətməsi yoxdur. Bəzi telefonlarda təsadüfi yenidən başlamalar bildirilib; həlli hələ təsdiqlənməyib.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, bu ROM-un standart quraşdırdığı nüvə. Root (ReSukiSU) və SUSFS root gizlətməsi daxildir. Bəzi telefonlarda təsadüfi yenidən başlamalar; həlli təsdiqlənməyib.</string>
+    <string name="sec_ext_kernel_msg_how">Telefon TWRP-yə yenidən başlayır, nüvəni quraşdırır və özü yenidən başlayır (təxminən bir dəqiqə). Bu müddətdə ona toxunmayın.</string>
+    <string name="sec_ext_kernel_msg_default">Bu, bu ROM versiyasının nüvəsini (boot, vendor_boot və dtbo) ROM quraşdırdığı kimi dəqiqliklə geri yazır.</string>
+    <string name="sec_ext_kernel_msg_rollback">Telefon açılmasa: TWRP-ni açın (söndürün, sonra USB kabel qoşulu halda Səsi artır + Güc düymələrini basıb saxlayın), Install-a toxunub %1$s faylını flash edin. Başqa nüvə seçili olduqca o orada qalır.</string>
+    <string name="sec_ext_kernel_msg_ota">ROM yeniləməsi %2$s nüvəsini saxlayır: yeni versiyanı, sonra onun daxilindəki %2$s paketini quraşdırır. Bu alınmasa, telefon %1$s ilə açılır və bu səhifə bunu bildirir.</string>
+    <string name="sec_ext_kernel_install">Yenidən başlat və quraşdır</string>
+    <string name="sec_ext_kernel_cancel">Ləğv et</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Nüvə hazırlanır…</string>
+    <string name="sec_ext_kernel_err_title">Nüvə dəyişdirilmədi</string>
+    <string name="sec_ext_kernel_err_damaged">%1$s nüvəsinin daxili paketi zədələnib (yoxlama cəmi uyğun gəlmir). Heç nə dəyişdirilmədi.</string>
+    <string name="sec_ext_kernel_err_space">Nüvə paketləri üçün kifayət qədər boş yaddaş yeri yoxdur. Heç nə dəyişdirilmədi.</string>
+    <string name="sec_ext_kernel_err_space_at">%1$s bölməsində kifayət qədər boş yer yoxdur (%2$d MB boş, %3$d MB lazımdır). Heç nə dəyişdirilmədi.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefonunuzda ekran kilidi var: recovery nüvəni quraşdırmazdan əvvəl PIN, simvol və ya parol istəyə bilər. Davam etmək üçün onu orada daxil edin.</string>
+    <string name="sec_ext_kernel_err_io">Quraşdırma fayllarını hazırlamaq olmadı. Heç nə dəyişdirilmədi.</string>
+    <string name="sec_ext_kernel_err_queued">Başqa recovery tapşırığı artıq gözləyir. İcra olunması üçün recovery-yə yenidən başladın, sonra yenə cəhd edin. Onu siz başlatmamısınızsa, əvvəlcə məlumatların ehtiyat nüsxəsini çıxarın, çünki onları silə bilər.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefon TWRP-yə yenidən başlaya bilmədi. Heç nə dəyişdirilmədi.</string>
+    <string name="sec_ext_kernel_warn_tethering">Bu ROM %1$s nüvəsinin Tethering %2$s versiyasını işlədə bildiyini yoxlaya bilmədi. İşlədə bilməsə, telefon %1$s ilə açılmaya bilər. Onda TWRP-yə keçin, bu ROM-u yenidən flash edin və cari nüvəni saxlayın.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s Google Play sistem yeniləməsi ilə quraşdırılmış Tethering %2$s versiyasını işlədə bilmir: telefon açılmazdı. Cari nüvəniz (%3$s) saxlanıldı.</string>
+    <string name="sec_ext_kernel_switch_anyway">Yenə də keç</string>
+    <string name="sec_ext_kernel_err_tethering">Bu ROM %1$s nüvəsinin Tethering %2$s versiyasını dəstəklədiyini təsdiq edə bilmir. Cari nüvəni (%3$s) saxlayın. TWRP-də %1$s nüvəsini əl ilə flash etmək yoxlamanı ötür və açılış dövrəsinə səbəb ola bilər. Uyğun ROM versiyasını gözləyin.</string>
+    <string name="sec_ext_kernel_done_title">Nüvə quraşdırıldı</string>
+    <string name="sec_ext_kernel_done_summary">%1$s işləyir (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Nüvə dəyişikliyi tamamlanmadı</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s quraşdırılmadı və ya açılmadı. İşləyən: %2$s (Linux %3$s). TWRP jurnalı: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">%1$s nüvəsinə qayıdıldı</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s bu ROM versiyasının nüvəsi %1$s ilə əvəz edilib: bunu TWRP-də flash edir (ROM yeniləməsi seçilmiş nüvəni saxlayır). %2$s nüvəsini yenidən quraşdırmaq üçün Nüvəni dəyiş… seçin.</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$s yeniləməsi %2$s nüvəsini yenidən quraşdırmadı (səbəb: %4$s), %1$s işləyir, bu versiyanın nüvəsi. %2$s üçün: Nüvəni dəyiş…. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s K4_UN1CA %3$s daxilində yoxdur, ona görə yeniləmə bu ROM versiyasının nüvəsini (%1$s) saxladı.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Avtomatik</item>
+        <item>Avtomatik, daha parlaq</item>
+        <item>Ən aşağı</item>
+        <item>Aşağı</item>
+        <item>Orta</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 saniyə</item>
+        <item>1,5 saniyə</item>
+        <item>2 saniyə</item>
+        <item>2,5 saniyə</item>
+        <item>3 saniyə</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Avtomatik (obyektin arxasında)</item>
+        <item>Yuxarı</item>
+        <item>Orta</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Avtomatik</item>
+        <item>Ağ</item>
+        <item>Mövzu rəngi</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (zavod, 2021)</item>
+        <item>V@0530.55.1 (zavod, 2025)</item>
+        <item>V@0849.0 (sen 2025, standart)</item>
+        <item>V@0863.1 (dek 2025)</item>
+    </string-array>
+</resources>

@@ -82,13 +82,13 @@
         }
     .end annotation
 
-    .line 789
+    .line 805
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 790
+    .line 806
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 784
+    .line 800
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -97,47 +97,47 @@
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->border:Landroid/graphics/Paint;
 
-    .line 785
+    .line 801
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->fillPaint:Landroid/graphics/Paint;
 
-    .line 786
+    .line 802
     new-instance v0, Landroid/text/TextPaint;
 
     invoke-direct {v0, v1}, Landroid/text/TextPaint;-><init>(I)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
-    .line 787
+    .line 803
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
 
-    .line 824
+    .line 840
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
-    .line 826
+    .line 842
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs$1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;)V
 
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->provider:Landroid/view/accessibility/AccessibilityNodeProvider;
 
-    .line 791
+    .line 807
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->border:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 792
+    .line 808
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->border:Landroid/graphics/Paint;
 
     const/high16 v2, 0x3f800000    # 1.0f
@@ -154,10 +154,10 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 793
+    .line 809
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
-    .line 794
+    .line 810
     invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -166,7 +166,7 @@
 
     move-result-object p2
 
-    .line 793
+    .line 809
     const/4 v0, 0x2
 
     const/high16 v2, 0x41400000    # 12.0f
@@ -177,20 +177,20 @@
 
     invoke-virtual {p1, p2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 795
+    .line 811
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->setClickable(Z)V
 
-    .line 796
+    .line 812
     invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->setFocusable(Z)V
 
-    .line 797
+    .line 813
     return-void
 .end method
 
 .method private indexAt(F)I
     .registers 7
 
-    .line 810
+    .line 826
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getLayoutDirection()I
 
     move-result v0
@@ -208,7 +208,7 @@
     :cond_a
     move v0, v1
 
-    .line 811
+    .line 827
     :goto_b
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getWidth()I
 
@@ -229,7 +229,7 @@
     :cond_18
     move v1, v2
 
-    .line 812
+    .line 828
     :goto_19
     if-eqz v0, :cond_1d
 
@@ -242,24 +242,24 @@
 .method private sendTabEvent(II)V
     .registers 6
 
-    .line 932
+    .line 948
     :try_start_0
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
-    .line 933
+    .line 949
     if-nez v0, :cond_7
 
     return-void
 
-    .line 934
+    .line 950
     :cond_7
     invoke-static {p2}, Landroid/view/accessibility/AccessibilityEvent;->obtain(I)Landroid/view/accessibility/AccessibilityEvent;
 
     move-result-object p2
 
-    .line 935
+    .line 951
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -270,12 +270,12 @@
 
     invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityEvent;->setPackageName(Ljava/lang/CharSequence;)V
 
-    .line 936
+    .line 952
     const-string v1, "android.widget.Button"
 
     invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityEvent;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 937
+    .line 953
     invoke-virtual {p2}, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;
 
     move-result-object v1
@@ -304,29 +304,29 @@
     :goto_32
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 938
+    .line 954
     invoke-virtual {p2, p0, p1}, Landroid/view/accessibility/AccessibilityEvent;->setSource(Landroid/view/View;I)V
 
-    .line 939
+    .line 955
     invoke-interface {v0, p0, p2}, Landroid/view/ViewParent;->requestSendAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
     :try_end_3b
     .catchall {:try_start_0 .. :try_end_3b} :catchall_3c
 
-    .line 942
+    .line 958
     goto :goto_44
 
-    .line 940
+    .line 956
     :catchall_3c
     move-exception p1
 
-    .line 941
+    .line 957
     const-string p2, "ShoalQs"
 
     const-string v0, "editor tabs: event"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 943
+    .line 959
     :goto_44
     return-void
 .end method
@@ -334,7 +334,7 @@
 .method private tabRect(I)Landroid/graphics/Rect;
     .registers 6
 
-    .line 947
+    .line 963
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getLayoutDirection()I
 
     move-result v0
@@ -350,7 +350,7 @@
     :cond_9
     move v2, v1
 
-    .line 948
+    .line 964
     :goto_a
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getWidth()I
 
@@ -358,12 +358,12 @@
 
     div-int/lit8 v0, v0, 0x2
 
-    .line 949
+    .line 965
     if-eqz v2, :cond_14
 
     rsub-int/lit8 p1, p1, 0x1
 
-    .line 950
+    .line 966
     :cond_14
     new-instance v2, Landroid/graphics/Rect;
 
@@ -393,10 +393,10 @@
 .method public dispatchHoverEvent(Landroid/view/MotionEvent;)Z
     .registers 6
 
-    .line 905
+    .line 921
     nop
 
-    .line 906
+    .line 922
     :try_start_1
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getContext()Landroid/content/Context;
 
@@ -410,7 +410,7 @@
 
     check-cast v0, Landroid/view/accessibility/AccessibilityManager;
 
-    .line 907
+    .line 923
     if-eqz v0, :cond_52
 
     invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityManager;->isTouchExplorationEnabled()Z
@@ -421,13 +421,13 @@
 
     goto :goto_52
 
-    .line 908
+    .line 924
     :cond_16
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 909
+    .line 925
     const/16 v1, 0x9
 
     const/16 v2, 0x100
@@ -442,7 +442,7 @@
 
     goto :goto_37
 
-    .line 919
+    .line 935
     :cond_25
     const/16 v1, 0xa
 
@@ -452,24 +452,24 @@
 
     if-ltz v0, :cond_36
 
-    .line 920
+    .line 936
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
     invoke-direct {p0, v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->sendTabEvent(II)V
 
-    .line 921
+    .line 937
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
-    .line 922
+    .line 938
     return v3
 
-    .line 926
+    .line 942
     :cond_36
     goto :goto_5f
 
-    .line 910
+    .line 926
     :cond_37
     :goto_37
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -480,33 +480,33 @@
 
     move-result v0
 
-    .line 911
+    .line 927
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
     if-eq v0, v1, :cond_51
 
-    .line 912
+    .line 928
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
-    .line 913
+    .line 929
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->hovered:I
 
-    .line 914
+    .line 930
     if-ltz v1, :cond_4c
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->sendTabEvent(II)V
 
-    .line 915
+    .line 931
     :cond_4c
     const/16 v1, 0x80
 
     invoke-direct {p0, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->sendTabEvent(II)V
 
-    .line 917
+    .line 933
     :cond_51
     return v3
 
-    .line 907
+    .line 923
     :cond_52
     :goto_52
     invoke-super {p0, p1}, Landroid/view/View;->dispatchHoverEvent(Landroid/view/MotionEvent;)Z
@@ -517,18 +517,18 @@
 
     return p1
 
-    .line 924
+    .line 940
     :catchall_57
     move-exception v0
 
-    .line 925
+    .line 941
     const-string v1, "ShoalQs"
 
     const-string v2, "editor tabs: hover"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 927
+    .line 943
     :goto_5f
     invoke-super {p0, p1}, Landroid/view/View;->dispatchHoverEvent(Landroid/view/MotionEvent;)Z
 
@@ -540,7 +540,7 @@
 .method public getAccessibilityNodeProvider()Landroid/view/accessibility/AccessibilityNodeProvider;
     .registers 2
 
-    .line 898
+    .line 914
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->provider:Landroid/view/accessibility/AccessibilityNodeProvider;
 
     return-object v0
@@ -549,7 +549,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 19
 
-    .line 955
+    .line 971
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -566,7 +566,7 @@
 
     int-to-float v8, v3
 
-    .line 956
+    .line 972
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->border:Landroid/graphics/Paint;
 
     invoke-virtual {v3}, Landroid/graphics/Paint;->getStrokeWidth()F
@@ -577,7 +577,7 @@
 
     div-float/2addr v3, v9
 
-    .line 957
+    .line 973
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->border:Landroid/graphics/Paint;
 
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -588,7 +588,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 958
+    .line 974
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
 
     sub-float v5, v2, v3
@@ -597,7 +597,7 @@
 
     invoke-virtual {v4, v3, v3, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 960
+    .line 976
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
 
     div-float v4, v8, v9
@@ -606,7 +606,7 @@
 
     invoke-virtual {v1, v3, v4, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 961
+    .line 977
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     const/high16 v4, 0x40400000    # 3.0f
@@ -617,14 +617,14 @@
 
     int-to-float v10, v3
 
-    .line 962
+    .line 978
     mul-float v3, v10, v9
 
     sub-float/2addr v2, v3
 
     div-float v11, v2, v9
 
-    .line 963
+    .line 979
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->getLayoutDirection()I
 
     move-result v2
@@ -642,7 +642,7 @@
     :cond_4c
     move v14, v12
 
-    .line 964
+    .line 980
     :goto_4d
     iget-object v2, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -664,7 +664,7 @@
 
     move-result-object v15
 
-    .line 965
+    .line 981
     move v2, v12
 
     :goto_62
@@ -672,7 +672,7 @@
 
     if-ge v2, v3, :cond_108
 
-    .line 966
+    .line 982
     if-eqz v14, :cond_6a
 
     rsub-int/lit8 v3, v2, 0x1
@@ -682,7 +682,7 @@
     :cond_6a
     move v3, v2
 
-    .line 967
+    .line 983
     :goto_6b
     int-to-float v3, v3
 
@@ -690,7 +690,7 @@
 
     add-float/2addr v3, v10
 
-    .line 968
+    .line 984
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
 
     add-float v5, v3, v11
@@ -699,7 +699,7 @@
 
     invoke-virtual {v4, v3, v10, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 969
+    .line 985
     iget v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
 
     if-ne v2, v3, :cond_7d
@@ -711,11 +711,11 @@
     :cond_7d
     move v3, v12
 
-    .line 970
+    .line 986
     :goto_7e
     if-eqz v3, :cond_a0
 
-    .line 971
+    .line 987
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->fillPaint:Landroid/graphics/Paint;
 
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->this$0:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
@@ -726,7 +726,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 972
+    .line 988
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
 
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->r:Landroid/graphics/RectF;
@@ -749,7 +749,7 @@
 
     invoke-virtual {v1, v4, v5, v6, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 974
+    .line 990
     :cond_a0
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
@@ -769,7 +769,7 @@
     :goto_ad
     invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 975
+    .line 991
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
     if-eqz v3, :cond_b7
@@ -788,7 +788,7 @@
 
     invoke-virtual {v4, v3}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 976
+    .line 992
     aget-object v3, v15, v2
 
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
@@ -799,7 +799,7 @@
 
     move-result-object v3
 
-    .line 977
+    .line 993
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
     invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
@@ -810,14 +810,14 @@
 
     move-result v4
 
-    .line 978
+    .line 994
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v5}, Landroid/text/TextPaint;->getFontMetrics()Landroid/graphics/Paint$FontMetrics;
 
     move-result-object v5
 
-    .line 979
+    .line 995
     move v6, v4
 
     invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
@@ -864,7 +864,7 @@
 
     invoke-virtual/range {v1 .. v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/CharSequence;IIFFLandroid/graphics/Paint;)V
 
-    .line 965
+    .line 981
     add-int/lit8 v2, v9, 0x1
 
     move-object/from16 v1, p1
@@ -873,7 +873,7 @@
 
     goto/16 :goto_62
 
-    .line 981
+    .line 997
     :cond_108
     return-void
 .end method
@@ -881,22 +881,22 @@
 .method public onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
     .registers 3
 
-    .line 985
+    .line 1001
     invoke-super {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 986
+    .line 1002
     const-string v0, "android.widget.TabWidget"
 
     invoke-virtual {p1, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
 
-    .line 987
+    .line 1003
     return-void
 .end method
 
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 4
 
-    .line 818
+    .line 834
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
@@ -921,7 +921,7 @@
 
     invoke-interface {v0, p1}, Ljava/util/function/IntConsumer;->accept(I)V
 
-    .line 819
+    .line 835
     :cond_18
     return v1
 .end method
@@ -929,21 +929,21 @@
 .method setPage(I)V
     .registers 3
 
-    .line 800
+    .line 816
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
 
     if-ne v0, p1, :cond_5
 
     return-void
 
-    .line 801
+    .line 817
     :cond_5
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->page:I
 
-    .line 802
+    .line 818
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView$Tabs;->invalidate()V
 
-    .line 804
+    .line 820
     const/4 v0, 0x4
 
     :try_start_b
@@ -951,14 +951,14 @@
     :try_end_e
     .catchall {:try_start_b .. :try_end_e} :catchall_f
 
-    .line 806
+    .line 822
     goto :goto_10
 
-    .line 805
+    .line 821
     :catchall_f
     move-exception p1
 
-    .line 807
+    .line 823
     :goto_10
     return-void
 .end method

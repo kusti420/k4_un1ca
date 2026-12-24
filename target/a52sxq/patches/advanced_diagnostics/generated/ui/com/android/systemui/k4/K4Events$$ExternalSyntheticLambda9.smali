@@ -22,7 +22,7 @@
     .registers 1
 
     .line 0
-    invoke-static {}, Lcom/android/systemui/k4/K4Events;->lambda$flushNow$0()V
+    invoke-static {}, Lcom/android/systemui/k4/K4Events;->$r8$lambda$Fmqh5lGE-7rM97i9nWIp0OtU1n8()V
 
     return-void
 .end method

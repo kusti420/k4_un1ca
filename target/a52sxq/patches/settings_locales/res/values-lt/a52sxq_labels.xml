@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Muzikos režimas, valdomas tik mygtukais, kai „Android“ išjungta. Išjungus „Abyss“ nepalieka sistemoje jokių pėdsakų, kol jo neįjungiate</string>
+    <string name="sec_ext_abyss_title">„Abyss“ valdymo centras</string>
+    <string name="sec_ext_abyss_summary">Įjungti „Abyss“, „Bluetooth“, internetas, moduliai</string>
+    <string name="k4_diagnostics_title">Išplėstinė diagnostika</string>
+    <string name="k4_diagnostics_summary">Įrašykite įrenginio įvykius ir bendrinkite diagnostikos ZIP</string>
+    <string name="sec_ext_aod_brightness_title">AOD ryškumas</string>
+    <string name="settings_aod_brightness_legacy_highest">Didžiausias (senas būdas)</string>
+    <string name="k4_reset_title">Kuris „recovery“ įdiegtas?</string>
+    <string name="k4_reset_unknown">Nesu tikras</string>
+    <string name="k4_reset_stop">Atkūrimas sustabdytas. Patikrinkite savo „recovery“ ir perskaitykite pirmiau pateiktas instrukcijas.</string>
+    <string name="k4_reset_help">Nustatymai gali atkurti šį telefoną tik su „Samsung“ arba K4 „recovery“. Jei nesate tikri, atšaukite. Išsaugokite atsargines failų kopijas ne telefone ir patikrinkite „Google“ paskyros slaptažodį. Norėdami visam laikui ištrinti programas, nustatymus ir vidinius failus, „recovery“ atidarykite rankiniu būdu.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → įveskite yes ir patvirtinkite. Swipe to Factory Reset palieka vidinius failus.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → įveskite yes ir patvirtinkite. Paleiskite iš naujo į OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Pašviesinti ekraną HDR turiniui</string>
+    <string name="sec_ext_hdr_brightness_summary">Padidinkite ekrano ryškumą, kai rodomi HDR vaizdo įrašai ir nuotraukos. Išjunkite, jei norite išlaikyti įprastą ryškumą.</string>
+    <string name="sec_ext_adaptive_delay_title">Prisitaikančio sklandumo delsa</string>
+    <string name="sec_ext_adaptive_delay_summary">Perjungimas į 60 Hz po paskutinio prisilietimo, delsa: %1$s. Prietemoje lieka 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Naudojama tik tada, kai „Judesių sklandumas“ nustatytas į „Prisitaikantis“</string>
+    <string name="sec_ext_home_depth_clock_title">Gylio laikrodis pradžios ekrane</string>
+    <string name="sec_ext_home_depth_clock_summary">Didelis laikrodis už žmogaus ar objekto ekrano fone, sukurtame „Galerijos“ fono rengyklėje. Rodomas tik pradžios ekrane, net kai fonas nustatytas abiem ekranams</string>
+    <string name="sec_ext_home_depth_clock_position_title">Laikrodžio vieta</string>
+    <string name="sec_ext_home_depth_clock_color_title">Laikrodžio spalva</string>
+    <string name="sec_ext_home_depth_clock_style_title">Laikrodžio stilius</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Keiskite skiltyje Ekrano fonas ir stilius &gt; Galerija: pasirinkite nuotrauką, tada Nustatyti kaip ekrano foną &gt; Pradžios ekranas</string>
+    <string name="sec_ext_zram_zstd_title">Stipresnis RAM glaudinimas (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Atmintyje telpa daugiau programų, bet labiau naudojamas procesorius. Įsigalioja paleidus iš naujo.</string>
+    <string name="sec_ext_pure_black_title">Grynai juodas tamsus režimas</string>
+    <string name="sec_ext_pure_black_summary">Programose, kurios paiso tamsios „Android“ temos, vietoj tamsiai pilkos naudojama tikra juoda. Pačios „One UI“ kortelės ir skydai nekeičiami.</string>
+    <string name="sec_ext_shoal_qs_title">„IchthysOS“ greitasis skydas (bandomasis)</string>
+    <string name="sec_ext_shoal_qs_summary">Plytelės „IchthysOS“ išdėstymu. Kol įjungta, netaikomi „Good Lock QuickStar“ mygtukų tinklelis ir vaizdai bei „One UI“ išdėstymas. Pakeitus būsenos juosta paleidžiama iš naujo</string>
+    <string name="sec_ext_shoal_accent_title">Išskirtinė spalva</string>
+    <string name="sec_ext_shoal_accent_summary">Aktyvios plytelės, taškai, laikrodžio sekundės ir slankikliai temos spalva, kaip „IchthysOS“</string>
+    <string name="sec_ext_shoal_clock_title">Laikrodis suskleistame pranešimų skyde</string>
+    <string name="sec_ext_shoal_clock_summary">„IchthysOS“ laikrodis su sekundėmis ir suskleistame pranešimų skyde. Pakeitus būsenos juosta paleidžiama iš naujo</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Plytelių vibravimas</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibruoti įjungiant ar išjungiant plytelę ir ilgai paspaudus</string>
+    <string name="sec_ext_shoal_slider_title">Ryškumo slankiklis</string>
+    <string name="sec_ext_shoal_slider_summary">Rodyti ryškumo slankiklį greitajame skyde</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Ryškumo slankiklis po plytelėmis</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Perkelti ryškumo slankiklį po plytelėmis</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Ryškumo slankiklio vibravimas</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibruoti velkant ryškumo slankiklį</string>
+    <string name="sec_ext_shoal_auto_pills_title">Automatinio ryškumo mygtukai</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Rodyti mažiausio ir automatinio ryškumo mygtukus šalia slankiklio</string>
+    <string name="sec_ext_shoal_floor_title">Mažiausias automatinis ryškumas</string>
+    <string name="sec_ext_shoal_floor_summary">Automatinis ryškumas niekada nenukrenta žemiau slankikliu nustatytos mažiausios vertės</string>
+    <string name="sec_ext_shoal_weather_title">Orai antraštėje</string>
+    <string name="sec_ext_shoal_weather_summary">Oro sąlygos, temperatūra ir dienos aukščiausia bei žemiausia temperatūra iš „One UI Weather“</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Palikti medijos leistuvės vietą</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Palikti prisegtos medijos leistuvės vietą, kai niekas neleidžiama</string>
+    <string name="sec_ext_shoal_dock_custom_title">Ketvirtas medijos mygtukas</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Pridėti pirmąjį pasirinktinį programos veiksmą į prisegtą medijos leistuvę</string>
+    <string name="sec_ext_shoal_show_edit_title">Redagavimo mygtukas</string>
+    <string name="sec_ext_shoal_show_edit_summary">Rodyti mygtuką, atveriantį plytelių rengyklę</string>
+    <string name="sec_ext_shoal_notes_title">Užrašų puslapis</string>
+    <string name="sec_ext_shoal_notes_summary">Užrašų puslapis kairiau plytelių</string>
+    <string name="sec_ext_slim_recents_title">„Slim“ naujausios programos (bandomasis)</string>
+    <string name="sec_ext_slim_recents_summary">Mygtukas „Naujausi“ atveria šoninį naujausių programų skydelį, kaip „IchthysOS“, vietoj „One UI“ naujausių ekrano. Braukimo gestai vis tiek atveria „One UI“ naujausių ekraną</string>
+    <string name="sec_ext_slim_recents_main_title">Naudoti „Slim“ naujausias programas</string>
+    <string name="sec_ext_slim_recents_panel_category">Skydelis</string>
+    <string name="sec_ext_slim_recents_gravity_title">Skydelio vieta</string>
+    <string name="sec_ext_slim_recents_scale_title">Skydelio dydis</string>
+    <string name="sec_ext_slim_recents_expanded_title">Kortelių miniatiūros</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Didžiausias programų skaičius</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Kortelių kampų spindulys</string>
+    <string name="sec_ext_slim_recents_animation_title">Atvėrimo ir užvėrimo animacija</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Paslėptos programos</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Piktogramų paketas</string>
+    <string name="sec_ext_slim_recents_membar_category">Atminties juosta</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Rodyti RAM juostą</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Rodyti atminties naudojimo juostą skydelio viršuje</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Ilgai paspausti, kad užvertumėte visas</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Ilgai paspauskite atminties juostą, kad užvertumėte visas naujausias programas, išskyrus mėgstamas</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">RAM juostos spalva</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">RAM teksto spalva</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Programų šoninė juosta</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Rodyti programų šoninę juostą</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Pasirinktų programų stulpelis kitame ekrano krašte, kol atvertas skydelis. Brūkštelėkite programą į šoną, kad ji būtų paleista užsivėrus naujausioms</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Šoninės juostos programos</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Šoninės juostos dydis</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Slėpti programų pavadinimus</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Atverti kartu su skydeliu</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Šoninės juostos fono spalva</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Šoninės juostos teksto spalva</string>
+    <string name="sec_ext_slim_recents_tips_title">Patarimai</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Ankstesnė programa</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Dar kartą paspauskite „Naujausi“, kad persijungtumėte į ankstesnę programą.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Kortelės parinktys</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Palieskite ir palaikykite kortelę, kad pasiektumėte programos informaciją, padalytą ekraną ir priverstinį sustabdymą, arba palaikykite jos piktogramą, kad įtrauktumėte į mėgstamas.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Visų programų užvėrimas</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Dviem pirštais suspauskite sąrašą, kad užvertumėte visas programas.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Programos prisegimas</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Kai skiltyje „Daugiau saugumo nustatymų“ įjungta „Leisti prisegti programas ekrane“, smeigtukas dabartinės programos kortelėje ją prisega.</string>
+    <string name="sec_ext_oneui6_volume_title">„One UI“ garsumo slankiklis („IchthysOS“)</string>
+    <string name="sec_ext_oneui6_volume_summary">„One UI“ garsumo slankiklis iš „IchthysOS“: siaura piliulė su dabartiniu lygiu</string>
+    <string name="keywords_sec_ext_screen_resolution">Ekrano raiška, Raiška, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Rodyti programų ekrane</string>
+    <string name="sec_ext_drawer_icon_summary">Pridėti K4_UN1CA nustatymų piktogramą į programų ekraną</string>
+    <string name="sec_ext_charging_in_use_title">Įkrovimas visu greičiu naudojant</string>
+    <string name="sec_ext_charging_in_use_summary">Nelėtinti įkrovimo, kai naudojamas telefonas įšyla. Įkraunama greičiau, bet telefonas labiau kaista. Akumuliatoriaus temperatūros apsauga lieka įjungta.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Ankstesnė raiška bus atkurta po %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Palikti šią raišką?</string>
+    <string name="sec_ext_screen_resolution_custom">Pasirinktinė</string>
+    <string name="sec_ext_screen_resolution_keep">Palikti</string>
+    <string name="sec_ext_screen_resolution_native">Gimtoji FHD+</string>
+    <string name="sec_ext_screen_resolution_revert">Grąžinti</string>
+    <string name="sec_ext_screen_resolution_title">Ekrano raiška</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Esant 540p ekrano mastelis nepasiekiamas. Norėdami jį keisti, perjunkite ekrano raišką į HD+ arba gimtąją.</string>
+    <string name="sec_ext_category_home_clock">Laikrodis pradžios ekrane</string>
+    <string name="sec_ext_category_experimental">Bandomoji funkcija</string>
+    <string name="sec_ext_category_kernel">Branduolys</string>
+    <string name="sec_ext_category_graphics">Grafika</string>
+    <string name="sec_ext_category_performance">Akumuliatorius ir atmintis</string>
+    <string name="sec_ext_gpu_driver_active_title">Naudojama GPU tvarkyklė</string>
+    <string name="sec_ext_gpu_driver_title">GPU tvarkyklė</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (aktyvi)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Šis paleidimas be „root“ naudoja „vendor“ tvarkyklę. Jūsų pasirinkimas išsaugotas paleidimams su „root“.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Pasirinkta: %1$s. Kad naudotumėte, paleiskite iš naujo.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Reikia paleisti iš naujo</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s bus naudojama paleidus iš naujo. Iki tol aktyvi lieka %2$s.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Paleisti iš naujo dabar</string>
+    <string name="sec_ext_gpu_driver_failed_title">GPU tvarkyklės keitimas atšauktas</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefonas su tvarkykle %1$s nebuvo iki galo paleistas, todėl grįžo prie %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">Gerai</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (aktyvi, prijungė %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s prijungia %1$s, todėl ji naudojama, kad ir kas čia pasirinkta. Kad naudotumėte kitą tvarkyklę, programoje %2$s išjunkite modulį %3$s ir paleiskite iš naujo.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">jūsų „root“ tvarkytuvė</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (aplanke /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Modulio %1$s tvarkyklė</string>
+    <string name="sec_ext_gpu_driver_label_added">Pridėta tvarkyklė</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (pridėta: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modulis %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">GPU tvarkyklė nepasiekiama</string>
+    <string name="sec_ext_gpu_driver_missing_summary">Trūksta %1$s arba ji sugadinta, todėl naudojama %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">GPU tvarkyklė neįdiegta</string>
+    <string name="sec_ext_gpu_driver_add_title">Pridėti tvarkyklę…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Įdiekite „Adreno“ tvarkyklę iš zip failo (tvarkyklės modulį arba vien bibliotekas)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Tikrinama tvarkyklė…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s pridėta</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Naudoti ją kaip GPU tvarkyklę? Ji įdiegiama kitą kartą paleidžiant iš naujo. Jei su ja telefonas nebus iki galo paleistas, po to paleidus iš naujo bus grąžinta %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Naudoti</string>
+    <string name="sec_ext_gpu_driver_add_later">Vėliau</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Tvarkyklė nepridėta</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Šiame faile nėra „Adreno“ tvarkyklės (nėra libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Šioje tvarkyklėje yra tik 32 bitų bibliotekos (lib/). Telefonui reikia 64 bitų (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Tvarkyklė nepilna. Trūksta: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s nėra 64 bitų ARM biblioteka.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Šis failas nėra „Adreno“ tvarkyklės biblioteka: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s neturi „Adreno“ versijos (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Tvarkyklė per didelė (daugiau kaip %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Tai nėra zip failas.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s jau yra sąraše.</string>
+    <string name="sec_ext_gpu_driver_err_space">Nepakanka laisvos vietos saugykloje.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Nepavyko perskaityti arba nukopijuoti failo.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Pašalinti tvarkyklę…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Tvarkyklės šalinimas</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s yra iš programos %2$s modulio %3$s. Kad ją pašalintumėte, programoje %2$s išdiekite arba išjunkite šį modulį ir paleiskite iš naujo. Vietoj to paslėpti ją šiame sąraše?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s prijungia %2$s iš modulio %3$s ir ji naudojama, kad ir kas čia pasirinkta. Kad ją pašalintumėte, programoje %2$s išdiekite arba išjunkite šį modulį ir paleiskite iš naujo.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Slėpti</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Ištrinti %1$s? Jos failai bus ištrinti kitą kartą paleidžiant iš naujo.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Ištrinti %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Ištrinti</string>
+    <string name="sec_ext_gpu_driver_cancel">Atšaukti</string>
+    <string name="sec_ext_kbhealth_title">„Keybox“ būklė</string>
+    <string name="sec_ext_kbhealth_checking">Tikrinama…</string>
+    <string name="sec_ext_kbhealth_valid">Galioja iki %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Baigs galioti %1$s. Nepavyko patikrinti, ar neatšauktas (nėra ryšio?)</string>
+    <string name="sec_ext_kbhealth_expired">Nebegalioja nuo %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ATŠAUKTAS (raktas sukompromituotas)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ATŠAUKTAS (programinės įrangos spraga)</string>
+    <string name="sec_ext_kbhealth_revoked_other">ATŠAUKĖ „Google“</string>
+    <string name="sec_ext_kbhealth_suspended">Laikinai sustabdė „Google“</string>
+    <string name="sec_ext_kbhealth_software">Programinis „keybox“: nepraeina įrenginio vientisumo patikros</string>
+    <string name="sec_ext_kbhealth_unreadable">„Keybox“ rastas, bet jo nepavyksta perskaityti</string>
+    <string name="sec_ext_kbhealth_none">„Keybox“ nerastas</string>
+    <string name="sec_ext_kbhealth_none_rom">„Keybox“ modulis nerastas. Naudojamas pirmiau nurodytas ROM „keybox“.</string>
+    <string name="sec_ext_kbhealth_unavailable">Būsena nepasiekiama. Palieskite, kad patikrintumėte dar kartą.</string>
+    <string name="sec_ext_kbhealth_source">Šaltinis: %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Dėmesio</string>
+    <string name="sec_ext_kbhealth_warn_vending">„Play“ parduotuvės nėra jūsų „keybox“ modulio tikslų sąraše</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Aktyvūs du „Play Integrity“ sluoksniai: išjunkite „Play Integrity Fix“ jungiklį arba PIF modulį</string>
+    <string name="sec_ext_kbhealth_pif_double">Aktyvūs du „Play Integrity“ sluoksniai: išjunkite šį jungiklį arba PIF modulį</string>
+    <string name="sec_ext_kbhealth_pif_locked">Išjungta: „Play Integrity“ tvarko modulis %1$s</string>
+    <string name="sec_ext_play_profile_title">Atnaujinti „Play“ įrenginio profilį</string>
+    <string name="sec_ext_play_profile_summary">Išvalykite „Play“ parduotuvės duomenis, kad ji iš naujo užregistruotų šį įrenginį</string>
+    <string name="sec_ext_play_profile_dialog_title">Atnaujinti „Play“ įrenginio profilį?</string>
+    <string name="sec_ext_play_profile_dialog_msg">„Play“ parduotuvės duomenys (nustatymai, paieškos istorija) bus išvalyti. Programos ir „Google“ paskyra liks. Po to paleiskite telefoną iš naujo ir atverkite „Play“ parduotuvę.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Valyti</string>
+    <string name="sec_ext_play_profile_dialog_negative">Atšaukti</string>
+    <string name="sec_ext_play_profile_done">„Play“ parduotuvės duomenys išvalyti. Paleiskite iš naujo ir atverkite „Play“ parduotuvę.</string>
+    <string name="sec_ext_play_profile_failed">Nepavyko išvalyti „Play“ parduotuvės duomenų</string>
+    <string name="sec_ext_kernel_active_title">Naudojamas branduolys</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Neįtaisytas branduolys\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">neįtaisytas branduolys</string>
+    <string name="sec_ext_kernel_title">Keisti branduolį…</string>
+    <string name="sec_ext_kernel_summary">Įtaisyta: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Branduolys</string>
+    <string name="sec_ext_kernel_list_running">%1$s - veikia</string>
+    <string name="sec_ext_kernel_switch_title">Perjungti į %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Įdiegti %1$s iš naujo?</string>
+    <string name="sec_ext_kernel_msg_experimental">Bandomasis branduolys: jis gali nepasileisti arba kai kurios funkcijos gali neveikti.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, senesnis branduolys, sukompiliuotas su šiuo ROM. „Root“ įtraukta (ReSukiSU su SUSFS „root“ slėpimu). Kai kurie naujesni „Google Play“ sistemos naujiniai su juo neveikia.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 su „root“ (ReSukiSU) kaip moduliu, be SUSFS „root“ slėpimo. Kai kuriuose telefonuose pranešta apie atsitiktinius perkrovimus; pataisymas dar nepatvirtintas.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, branduolys, kurį šis ROM įdiegia pagal numatytuosius nustatymus. Įtaisyta „root“ (ReSukiSU) ir SUSFS „root“ slėpimas. Kai kuriuose telefonuose pranešta apie atsitiktinius perkrovimus; pataisymas dar nepatvirtintas.</string>
+    <string name="sec_ext_kernel_msg_how">Telefonas paleidžiamas iš naujo į TWRP, įdiegia branduolį ir pats pasileidžia iš naujo (apie minutę). Tuo metu jo nelieskite.</string>
+    <string name="sec_ext_kernel_msg_default">Taip įrašomas šios ROM versijos branduolys (boot, vendor_boot ir dtbo) tiksliai taip, kaip jį įdiegia ROM.</string>
+    <string name="sec_ext_kernel_msg_rollback">Jei telefonas nepasileidžia: atverkite TWRP (išjunkite, tada prijungę USB laidą palaikykite garsumo didinimo ir įjungimo mygtukus), palieskite Install ir įrašykite %1$s. Jis ten lieka, kol pasirinktas kitas branduolys.</string>
+    <string name="sec_ext_kernel_msg_ota">Atnaujinus ROM %2$s išlieka: įdiegiama nauja versija, tada į ją įtaisytas %2$s paketas. Jei nepavyksta, telefonas pasileidžia su %1$s ir šiame puslapyje tai nurodoma.</string>
+    <string name="sec_ext_kernel_install">Paleisti iš naujo ir įdiegti</string>
+    <string name="sec_ext_kernel_cancel">Atšaukti</string>
+    <string name="sec_ext_kernel_ok">Gerai</string>
+    <string name="sec_ext_kernel_preparing">Ruošiamas branduolys…</string>
+    <string name="sec_ext_kernel_err_title">Branduolys nepakeistas</string>
+    <string name="sec_ext_kernel_err_damaged">Įtaisytasis %1$s paketas sugadintas (kontrolinė suma nesutampa). Niekas nepakeista.</string>
+    <string name="sec_ext_kernel_err_space">Branduolio paketams nepakanka laisvos vietos saugykloje. Niekas nepakeista.</string>
+    <string name="sec_ext_kernel_err_space_at">Nepakanka laisvos vietos %1$s (laisva %2$d MB, reikia %3$d MB). Niekas nepakeista.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefone nustatytas ekrano užraktas: prieš įdiegiant branduolį „recovery“ gali paprašyti PIN kodo, atrakinimo piešinio ar slaptažodžio. Įveskite jį ten, kad tęstumėte.</string>
+    <string name="sec_ext_kernel_err_io">Nepavyko paruošti diegimo failų. Niekas nepakeista.</string>
+    <string name="sec_ext_kernel_err_queued">Jau laukia kita „recovery“ užduotis. Paleiskite iš naujo į „recovery“, kad ji būtų įvykdyta, tada bandykite dar kartą. Jei jos nepradėjote, pirmiausia pasidarykite atsarginę duomenų kopiją, nes ji gali juos ištrinti.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefono nepavyko paleisti iš naujo į TWRP. Niekas nepakeista.</string>
+    <string name="sec_ext_kernel_warn_tethering">Šis ROM negalėjo patikrinti, ar %1$s gali vykdyti „Tethering“ versiją %2$s. Jei negali, telefonas su %1$s gali nepasileisti. Tada paleiskite iš naujo į TWRP, dar kartą įrašykite šį ROM ir palikite dabartinį branduolį.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s negali vykdyti „Tethering“ versijos %2$s, įdiegtos „Google Play“ sistemos naujiniu: telefonas nepasileistų. Paliekamas dabartinis branduolys (%3$s).</string>
+    <string name="sec_ext_kernel_switch_anyway">Vis tiek perjungti</string>
+    <string name="sec_ext_kernel_err_tethering">Šis ROM negali patvirtinti, kad %1$s palaiko „Tethering“ versiją %2$s. Palikite dabartinį branduolį (%3$s). Įrašant %1$s rankiniu būdu per TWRP ši patikra praleidžiama ir gali prasidėti paleidimo ciklas. Palaukite suderinamos ROM versijos.</string>
+    <string name="sec_ext_kernel_done_title">Branduolys įdiegtas</string>
+    <string name="sec_ext_kernel_done_summary">%1$s veikia (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Branduolio keitimas nebaigtas</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s neįdiegtas arba nepasileido. Veikia: %2$s (Linux %3$s). TWRP žurnalas: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Vėl naudojamas %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">Vietoj %2$s dabar yra %1$s, šios ROM versijos branduolys: taip nutinka įrašant per TWRP (atnaujinus ROM pasirinktasis lieka). Kad vėl įdiegtumėte %2$s, naudokite „Keisti branduolį…“.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Atnaujinant į K4_UN1CA %3$s nepavyko atkurti %2$s (priežastis: %4$s), todėl veikia šio ROM branduolys %1$s. %2$s įdiekite per „Keisti branduolį…“. TWRP: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s nėra įtaisytas į K4_UN1CA %3$s, todėl po naujinimo liko šios ROM versijos branduolys %1$s.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automatinis</item>
+        <item>Automatinis, šviesesnis</item>
+        <item>Žemiausias</item>
+        <item>Žemas</item>
+        <item>Vidutinis</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 sekundė</item>
+        <item>1,5 sekundės</item>
+        <item>2 sekundės</item>
+        <item>2,5 sekundės</item>
+        <item>3 sekundės</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automatinė (už objekto)</item>
+        <item>Viršuje</item>
+        <item>Viduryje</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automatinė</item>
+        <item>Balta</item>
+        <item>Temos spalva</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (gamyklinė, 2021)</item>
+        <item>V@0530.55.1 (gamyklinė, 2025)</item>
+        <item>V@0849.0 (2025 rugs., numatytoji)</item>
+        <item>V@0863.1 (2025 gruod.)</item>
+    </string-array>
+</resources>

@@ -411,11 +411,8 @@ final class ShoalMediaDock extends LinearLayout {
         }
     }
 
-    @Override
-    protected void onDetachedFromWindow() {
-        guarded(() -> setListening(false));
-        super.onDetachedFromWindow();
-    }
+    // No onDetachedFromWindow: the panel owns listening and ends it in release(), once its children are detached. Ended from
+    // here it chose a new arrangement and moved the slider while the column was still walking its children (SystemUI crash).
 
     // The Method of a boot class never changes, so it is looked up once; the user is asked on every call.
     private static java.lang.reflect.Method currentUserMethod;

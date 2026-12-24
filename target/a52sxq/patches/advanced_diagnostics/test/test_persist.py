@@ -175,6 +175,15 @@ public class Restart {
             assert !cur.isFile() || cur.length()==0 : "unthrottled write";
             SystemClock.now=4000; s.event("screen","off");
             drain();
+            // The freeze snapshot: listed words only, on disk before the answer.
+            SystemClock.now=4100;
+            boolean[] stored={false};
+            K4Events.freeze("freeze_focus=shade\nfreeze_focus=PRIVATE\nevil=on\nfreeze=saved\n",ok->stored[0]=ok);
+            drain();
+            assert stored[0] : "snapshot not stored";
+            String disk=new String(java.nio.file.Files.readAllBytes(cur.toPath()));
+            assert disk.contains("4100\tfreeze_focus\tshade\tunknown\n4100\tfreeze\tsaved\tunknown\n") : disk;
+            assert !disk.contains("PRIVATE") && !disk.contains("evil") : disk;
             System.out.println("before restart: "+K4Events.command("snapshot").get("events").replace("\n","|"));
             return;                            // process dies here, no stop
         }

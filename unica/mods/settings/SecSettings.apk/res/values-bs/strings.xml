@@ -11,7 +11,7 @@
     <string name="sec_ext_dialog_reboot_title">Potrebno ponovno pokretanje</string>
     <string name="sec_ext_extra_settings_title">Dodatne postavke</string>
     <string name="sec_ext_games_spoof_title">Otključaj veći FPS u igrama</string>
-    <string name="sec_ext_gphotos_title">Beskonačno memorije u Google Fotografijama</string>
+    <string name="sec_ext_gphotos_title">Neograničena pohrana na Google Fotografijama</string>
     <string name="sec_ext_hma_summary">Spriječite aplikacije da pronađu druge instalirane aplikacije.</string>
     <string name="sec_ext_hma_title">Sakrijte instalirane aplikacije</string>
     <string name="sec_ext_hide_dev_title">Sakrij programerski status</string>
@@ -26,7 +26,7 @@
     <string name="sec_ext_keybox_toast_cleared">Keybox podaci obrisani.</string>
     <string name="sec_ext_keybox_toast_error">Desila se greška.</string>
     <string name="sec_ext_keybox_toast_error_xml">Nije bilo moguće analizirati XML datoteku.</string>
-    <string name="sec_ext_keybox_toast_loaded">Keybox datoteka nije učitana.</string>
+    <string name="sec_ext_keybox_toast_loaded">Keybox datoteka je učitana.</string>
     <string name="sec_ext_keybox_toast_not_gak">Keybox nije potpisan od strane Google-a.</string>
     <string name="sec_ext_keybox_toast_not_valid">Keybox datoteka nije validna.</string>
     <string name="sec_ext_launcher_anim_type_title">Vrsta animacije pokretača</string>
@@ -48,7 +48,7 @@
     <string name="sec_ext_pif_toast_updated">Ažuriranje je završeno uspješno.</string>
     <string name="sec_ext_pif_update_title">Ažuriranje Play Integrity Fix</string>
     <string name="sec_ext_rom_version_title">Verzija ROM-a</string>
-    <string name="sec_ext_secure_ss_title">Dozvoli sigurni snimak ekrana</string>
+    <string name="sec_ext_secure_ss_title">Dozvoli snimke ekrana u zaštićenim aplikacijama</string>
     <string name="sec_ext_settings_title">K4_UN1CA Postavke</string>
     <string name="sec_ext_ss_detection_title">Isključi detekciju snimka ekrana</string>
     <string name="sec_ext_spoof_settings_title">Postavke lažiranja</string>

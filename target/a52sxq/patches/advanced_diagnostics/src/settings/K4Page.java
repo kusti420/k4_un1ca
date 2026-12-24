@@ -116,6 +116,9 @@ final class K4Page {
         button.setAllCaps(false);
         button.setStateListAnimator(null);
         button.setMinHeight(dp(52));
+        // DeviceDefault's button ends after two lines: the clear button's "delete" was cut off.
+        button.setMaxLines(Integer.MAX_VALUE);
+        button.setEllipsize(null);
         button.setPadding(dp(20),dp(12),dp(20),dp(12));
         list.addView(button,wide(0,12,12));
     }

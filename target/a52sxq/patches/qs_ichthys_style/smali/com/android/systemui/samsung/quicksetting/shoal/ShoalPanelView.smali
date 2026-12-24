@@ -601,22 +601,22 @@
 
     iput v10, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitStep:I
 
-    .line 1436
+    .line 1437
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedS:F
 
-    .line 1438
+    .line 1439
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedShade:F
 
-    .line 1737
+    .line 1738
     const/4 v11, 0x1
 
     iput-boolean v11, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPref:Z
 
-    .line 2071
+    .line 2072
     new-instance v0, Landroid/graphics/Rect;
 
     invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
@@ -1307,7 +1307,7 @@
 .method private applyEditFade()V
     .registers 5
 
-    .line 2178
+    .line 2179
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditMotion;->panelAlpha(F)F
@@ -1320,7 +1320,7 @@
 
     move-result v1
 
-    .line 2180
+    .line 2181
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
     const/4 v3, 0x0
@@ -1338,7 +1338,7 @@
 
     invoke-virtual {v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setAlpha(F)V
 
-    .line 2181
+    .line 2182
     :cond_1c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -1351,7 +1351,7 @@
     :cond_23
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2182
+    .line 2183
     :goto_25
     if-eqz v0, :cond_2f
 
@@ -1363,7 +1363,7 @@
 
     invoke-virtual {v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setAlpha(F)V
 
-    .line 2183
+    .line 2184
     :cond_2f
     return-void
 .end method
@@ -1371,22 +1371,22 @@
 .method private applyExpansion(FF)V
     .registers 14
 
-    .line 1542
+    .line 1543
     invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMotion;->contentAlpha(FF)F
 
     move-result v0
 
-    .line 1543
+    .line 1544
     invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMotion;->headerAlpha(FF)F
 
     move-result v1
 
-    .line 1544
+    .line 1545
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->gridTravel()F
 
     move-result v2
 
-    .line 1545
+    .line 1546
     const/high16 v3, 0x42f00000    # 120.0f
 
     invoke-direct {p0, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -1399,7 +1399,7 @@
 
     move-result v3
 
-    .line 1546
+    .line 1547
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getAlpha()F
 
     move-result v4
@@ -1412,7 +1412,7 @@
 
     invoke-virtual {p0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->setAlpha(F)V
 
-    .line 1547
+    .line 1548
     :cond_24
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getTranslationY()F
 
@@ -1426,7 +1426,7 @@
 
     invoke-virtual {p0, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->setTranslationY(F)V
 
-    .line 1549
+    .line 1550
     :cond_30
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheetGround:Landroid/graphics/drawable/GradientDrawable;
 
@@ -1440,17 +1440,17 @@
 
     invoke-virtual {v4, v7}, Landroid/graphics/drawable/GradientDrawable;->setAlpha(I)V
 
-    .line 1550
+    .line 1551
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v4, v0}, Landroid/widget/ScrollView;->setAlpha(F)V
 
-    .line 1551
+    .line 1552
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v4, v3}, Landroid/widget/ScrollView;->setTranslationY(F)V
 
-    .line 1553
+    .line 1554
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getParent()Landroid/view/ViewParent;
@@ -1472,7 +1472,7 @@
     :cond_54
     move v4, v9
 
-    .line 1554
+    .line 1555
     :goto_55
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -1488,7 +1488,7 @@
     :goto_5c
     invoke-virtual {v7, v10}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setAlpha(F)V
 
-    .line 1555
+    .line 1556
     iget-object v7, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     if-eqz v4, :cond_65
@@ -1503,17 +1503,17 @@
     :goto_66
     invoke-virtual {v7, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setTranslationY(F)V
 
-    .line 1556
+    .line 1557
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     if-eqz v4, :cond_82
 
-    .line 1557
+    .line 1558
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-virtual {v4, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setAlpha(F)V
 
-    .line 1558
+    .line 1559
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     const/high16 v7, 0x42480000    # 50.0f
@@ -1530,7 +1530,7 @@
 
     invoke-virtual {v4, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setTranslationY(F)V
 
-    .line 1560
+    .line 1561
     :cond_82
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMotion;->travel(F)F
 
@@ -1556,27 +1556,27 @@
 
     mul-float/2addr v5, v4
 
-    .line 1561
+    .line 1562
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setAlpha(F)V
 
-    .line 1562
+    .line 1563
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setTranslationY(F)V
 
-    .line 1563
+    .line 1564
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->footerActions:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
 
     invoke-virtual {v4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->setAlpha(F)V
 
-    .line 1564
+    .line 1565
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->footerActions:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
 
     invoke-virtual {v4, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->setTranslationY(F)V
 
-    .line 1566
+    .line 1567
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-eqz v4, :cond_b4
@@ -1585,7 +1585,7 @@
 
     invoke-virtual {v4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->setAlpha(F)V
 
-    .line 1568
+    .line 1569
     :cond_b4
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->popup:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;
 
@@ -1595,13 +1595,13 @@
 
     invoke-virtual {v4, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->setAlpha(F)V
 
-    .line 1569
+    .line 1570
     :cond_bd
     invoke-static {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMotion;->visible(FF)Z
 
     move-result v4
 
-    .line 1570
+    .line 1571
     if-eqz v4, :cond_c5
 
     move v5, v9
@@ -1611,7 +1611,7 @@
     :cond_c5
     const/4 v5, 0x4
 
-    .line 1571
+    .line 1572
     :goto_c6
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getVisibility()I
 
@@ -1621,7 +1621,7 @@
 
     invoke-virtual {p0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->setVisibility(I)V
 
-    .line 1572
+    .line 1573
     :cond_cf
     cmpl-float v5, p1, v6
 
@@ -1632,7 +1632,7 @@
     :cond_d4
     move v8, v9
 
-    .line 1573
+    .line 1574
     :goto_d5
     if-nez v8, :cond_e4
 
@@ -1648,13 +1648,13 @@
 
     invoke-virtual {v5, v9, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->setPage(IZ)V
 
-    .line 1576
+    .line 1577
     :cond_e4
     if-nez v8, :cond_e9
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditor;->cancelUnlock(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 1577
+    .line 1578
     :cond_e9
     if-nez v8, :cond_f9
 
@@ -1662,7 +1662,7 @@
 
     if-eqz v5, :cond_f9
 
-    .line 1578
+    .line 1579
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->main:Landroid/os/Handler;
 
     new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda58;
@@ -1671,7 +1671,7 @@
 
     invoke-virtual {v5, v6}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1584
+    .line 1585
     :cond_f9
     if-nez v8, :cond_109
 
@@ -1679,7 +1679,7 @@
 
     if-eqz v5, :cond_109
 
-    .line 1585
+    .line 1586
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->main:Landroid/os/Handler;
 
     new-instance v6, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda59;
@@ -1688,19 +1688,19 @@
 
     invoke-virtual {v5, v6}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1590
+    .line 1591
     :cond_109
     invoke-direct {p0, v8}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->setListening(Z)V
 
-    .line 1591
+    .line 1592
     invoke-static {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsed;->setExpansion(F)V
 
-    .line 1592
+    .line 1593
     iget-boolean v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->motionLog:Z
 
     if-eqz v5, :cond_167
 
-    .line 1593
+    .line 1594
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1783,21 +1783,21 @@
 
     invoke-static {p2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1596
+    .line 1597
     :cond_167
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 1597
+    .line 1598
     return-void
 .end method
 
 .method private applyFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
     .registers 5
 
-    .line 1142
+    .line 1143
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
-    .line 1143
+    .line 1144
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     iget v1, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->labelGap:I
@@ -1806,10 +1806,10 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setFit(II)V
 
-    .line 1144
+    .line 1145
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applySliderMargins()V
 
-    .line 1145
+    .line 1146
     const/4 v0, 0x0
 
     :goto_f
@@ -1835,7 +1835,7 @@
 
     goto :goto_f
 
-    .line 1146
+    .line 1147
     :cond_25
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
@@ -1843,7 +1843,7 @@
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setFull(I)V
 
-    .line 1147
+    .line 1148
     return-void
 .end method
 
@@ -2128,14 +2128,14 @@
 .method private applyMirror()V
     .registers 5
 
-    .line 1703
+    .line 1704
     const/high16 v0, 0x3f800000    # 1.0f
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirror:F
 
     sub-float/2addr v0, v1
 
-    .line 1704
+    .line 1705
     const/4 v1, 0x0
 
     :goto_6
@@ -2147,38 +2147,38 @@
 
     if-ge v1, v2, :cond_1e
 
-    .line 1705
+    .line 1706
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 1706
+    .line 1707
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     if-eq v2, v3, :cond_1b
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 1704
+    .line 1705
     :cond_1b
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_6
 
-    .line 1708
+    .line 1709
     :cond_1e
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setRowAlpha(F)V
 
-    .line 1709
+    .line 1710
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->contentAlphaNow()F
 
     move-result v1
 
-    .line 1710
+    .line 1711
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     if-eqz v2, :cond_35
@@ -2193,7 +2193,7 @@
 
     invoke-virtual {v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setAlpha(F)V
 
-    .line 1711
+    .line 1712
     :cond_35
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
@@ -2201,19 +2201,19 @@
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setAlpha(F)V
 
-    .line 1712
+    .line 1713
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->footerActions:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;->setAlpha(F)V
 
-    .line 1713
+    .line 1714
     return-void
 .end method
 
 .method private applySideMargins()V
     .registers 6
 
-    .line 1334
+    .line 1335
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2222,22 +2222,22 @@
 
     check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 1335
+    .line 1336
     iget v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     const/4 v2, 0x0
 
     if-eqz v1, :cond_14
 
-    .line 1336
+    .line 1337
     iput v2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 1337
+    .line 1338
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1339
+    .line 1340
     :cond_14
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -2247,7 +2247,7 @@
 
     check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 1340
+    .line 1341
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -2272,7 +2272,7 @@
 
     move v2, v1
 
-    .line 1341
+    .line 1342
     :cond_2e
     iget v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
@@ -2284,26 +2284,26 @@
 
     return-void
 
-    .line 1342
+    .line 1343
     :cond_37
     iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1343
+    .line 1344
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 1344
+    .line 1345
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1345
+    .line 1346
     return-void
 .end method
 
 .method private applySliderMargins()V
     .registers 6
 
-    .line 1167
+    .line 1168
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->side()I
@@ -2312,13 +2312,13 @@
 
     if-lez v0, :cond_c
 
-    .line 1168
+    .line 1169
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applySideMargins()V
 
-    .line 1169
+    .line 1170
     return-void
 
-    .line 1171
+    .line 1172
     :cond_c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
@@ -2328,7 +2328,7 @@
 
     check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 1172
+    .line 1173
     iget v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tilesTop()I
@@ -2337,19 +2337,19 @@
 
     if-eq v1, v2, :cond_27
 
-    .line 1173
+    .line 1174
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tilesTop()I
 
     move-result v1
 
     iput v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 1174
+    .line 1175
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1176
+    .line 1177
     :cond_27
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -2357,18 +2357,18 @@
 
     move-result-object v0
 
-    .line 1177
+    .line 1178
     instance-of v1, v0, Landroid/widget/LinearLayout$LayoutParams;
 
     if-nez v1, :cond_32
 
     return-void
 
-    .line 1178
+    .line 1179
     :cond_32
     check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 1179
+    .line 1180
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     if-eqz v1, :cond_3d
@@ -2391,7 +2391,7 @@
 
     move-result v2
 
-    .line 1180
+    .line 1181
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderBelow()Z
 
     move-result v3
@@ -2414,7 +2414,7 @@
 
     move v1, v2
 
-    .line 1181
+    .line 1182
     :cond_57
     iget v2, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
@@ -2426,19 +2426,19 @@
 
     return-void
 
-    .line 1182
+    .line 1183
     :cond_60
     iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1183
+    .line 1184
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 1184
+    .line 1185
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1185
+    .line 1186
     return-void
 .end method
 
@@ -2506,12 +2506,12 @@
 .method private bindUser()V
     .registers 2
 
-    .line 1854
+    .line 1855
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     if-eqz v0, :cond_27
 
-    .line 1855
+    .line 1856
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
@@ -2520,21 +2520,21 @@
 
     if-eqz v0, :cond_1c
 
-    .line 1856
+    .line 1857
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda11;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1857
+    .line 1858
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda12;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1859
+    .line 1860
     :cond_1c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
@@ -2546,13 +2546,13 @@
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->retryTiles()V
 
-    .line 1861
+    .line 1862
     :cond_27
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     if-eqz v0, :cond_46
 
-    .line 1862
+    .line 1863
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
@@ -2567,7 +2567,7 @@
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1863
+    .line 1864
     :cond_3b
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
@@ -2579,7 +2579,7 @@
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->retryTiles()V
 
-    .line 1865
+    .line 1866
     :cond_46
     return-void
 .end method
@@ -2636,20 +2636,20 @@
 .method private cancelFit()V
     .registers 3
 
-    .line 1129
+    .line 1130
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitAnim:Landroid/animation/ValueAnimator;
 
-    .line 1130
+    .line 1131
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitAnim:Landroid/animation/ValueAnimator;
 
-    .line 1131
+    .line 1132
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 1132
+    .line 1133
     :cond_a
     return-void
 .end method
@@ -2676,7 +2676,7 @@
 .method private chooseBeside(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;I)[I
     .registers 19
 
-    .line 1217
+    .line 1218
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -2703,7 +2703,7 @@
 
     sub-int/2addr v2, v3
 
-    .line 1218
+    .line 1219
     iget-object v3, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getWidth()I
@@ -2728,16 +2728,16 @@
 
     return-object v4
 
-    .line 1219
+    .line 1220
     :cond_2e
     new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;
 
     invoke-direct {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;-><init>()V
 
-    .line 1220
+    .line 1221
     iput v2, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->height:I
 
-    .line 1221
+    .line 1222
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->inset()I
@@ -2750,17 +2750,17 @@
 
     iput v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->tileInset:I
 
-    .line 1222
+    .line 1223
     iget-boolean v5, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderShown:Z
 
     iput-boolean v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderShown:Z
 
-    .line 1223
+    .line 1224
     iget v5, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderLabel:I
 
     iput v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderLabel:I
 
-    .line 1224
+    .line 1225
     const/high16 v5, 0x41000000    # 8.0f
 
     invoke-direct {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -2769,17 +2769,17 @@
 
     iput v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderEdge:I
 
-    .line 1225
+    .line 1226
     iget-boolean v5, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
     iput-boolean v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
-    .line 1226
+    .line 1227
     iget v5, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockGap:I
 
     iput v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockGap:I
 
-    .line 1227
+    .line 1228
     iget-object v5, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->besideHeight()I
@@ -2788,12 +2788,12 @@
 
     iput v5, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockText:I
 
-    .line 1228
+    .line 1229
     iget-boolean v1, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->textFitsSmallTile:Z
 
     iput-boolean v1, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->textFitsSmallTile:Z
 
-    .line 1229
+    .line 1230
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     const/high16 v5, 0x43680000    # 232.0f
@@ -2808,7 +2808,7 @@
 
     iput v1, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sideFixed:I
 
-    .line 1230
+    .line 1231
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getChildCount()I
@@ -2819,10 +2819,10 @@
 
     iput-object v1, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->pages:[[I
 
-    .line 1231
+    .line 1232
     nop
 
-    .line 1232
+    .line 1233
     sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->CIRCLES_BESIDE:[I
 
     array-length v7, v1
@@ -2838,7 +2838,7 @@
 
     aget v11, v1, v9
 
-    .line 1233
+    .line 1234
     move v12, v8
 
     :goto_87
@@ -2848,7 +2848,7 @@
 
     if-ge v12, v13, :cond_ac
 
-    .line 1234
+    .line 1235
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v13, v12}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getChildAt(I)Landroid/view/View;
@@ -2865,30 +2865,30 @@
 
     iget v15, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
 
-    .line 1235
+    .line 1236
     invoke-static {v8, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->of(IF)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     move-result-object v15
 
     iget v15, v15, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->sectionGap:I
 
-    .line 1234
+    .line 1235
     invoke-virtual {v13, v14, v11, v15}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;->namesFit(III)Z
 
     move-result v13
 
     if-nez v13, :cond_a9
 
-    .line 1235
+    .line 1236
     return-object v10
 
-    .line 1233
+    .line 1234
     :cond_a9
     add-int/lit8 v12, v12, 0x1
 
     goto :goto_87
 
-    .line 1237
+    .line 1238
     :cond_ac
     move v10, v8
 
@@ -2919,7 +2919,7 @@
 
     goto :goto_ad
 
-    .line 1238
+    .line 1239
     :cond_c5
     iget v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
 
@@ -2927,12 +2927,12 @@
 
     move-result v10
 
-    .line 1239
+    .line 1240
     if-gez v10, :cond_ce
 
     return-object v4
 
-    .line 1240
+    .line 1241
     :cond_ce
     new-array v12, v6, [I
 
@@ -2942,7 +2942,7 @@
 
     aput v11, v12, v13
 
-    .line 1241
+    .line 1242
     iget v11, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
 
     invoke-static {v10, v11}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->of(IF)Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
@@ -2963,7 +2963,7 @@
 
     goto :goto_eb
 
-    .line 1232
+    .line 1233
     :cond_e7
     add-int/lit8 v9, v9, 0x1
 
@@ -2971,7 +2971,7 @@
 
     goto :goto_82
 
-    .line 1243
+    .line 1244
     :cond_eb
     :goto_eb
     return-object v10
@@ -2997,14 +2997,14 @@
 .method private clearEditorArea()V
     .registers 3
 
-    .line 2209
+    .line 2210
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAreaSet:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2210
+    .line 2211
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -3014,19 +3014,19 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2211
+    .line 2212
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAreaSet:Z
 
-    .line 2212
+    .line 2213
     return-void
 .end method
 
 .method private clearPagerAreas()V
     .registers 5
 
-    .line 2029
+    .line 2030
     const/4 v0, 0x0
 
     move v1, v0
@@ -3050,25 +3050,25 @@
 
     goto :goto_2
 
-    .line 2030
+    .line 2031
     :cond_14
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerAreaCount:I
 
-    .line 2031
+    .line 2032
     return-void
 .end method
 
 .method private clearSliderArea()V
     .registers 3
 
-    .line 1999
+    .line 2000
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderAreaSet:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2000
+    .line 2001
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -3078,19 +3078,19 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2001
+    .line 2002
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderAreaSet:Z
 
-    .line 2002
+    .line 2003
     return-void
 .end method
 
 .method private clearTileAreas()V
     .registers 6
 
-    .line 2062
+    .line 2063
     const/4 v0, 0x0
 
     move v1, v0
@@ -3128,11 +3128,11 @@
 
     goto :goto_2
 
-    .line 2063
+    .line 2064
     :cond_23
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tileAreaCount:I
 
-    .line 2064
+    .line 2065
     return-void
 .end method
 
@@ -3196,7 +3196,7 @@
 .method private dockInRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;)Z
     .registers 6
 
-    .line 1251
+    .line 1252
     iget-boolean v0, p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
     const/4 v1, 0x0
@@ -3226,7 +3226,7 @@
     :cond_17
     return v1
 
-    .line 1252
+    .line 1253
     :cond_18
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
 
@@ -3240,7 +3240,7 @@
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
-    .line 1253
+    .line 1254
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getWidth()I
 
     move-result v0
@@ -3267,7 +3267,7 @@
 
     aget p1, p1, v2
 
-    .line 1254
+    .line 1255
     const/high16 v0, 0x43580000    # 216.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -3283,7 +3283,7 @@
     :cond_46
     nop
 
-    .line 1252
+    .line 1253
     :goto_47
     return v1
 .end method
@@ -3291,7 +3291,7 @@
 .method private fadeEdit(FLjava/lang/Runnable;)V
     .registers 6
 
-    .line 2120
+    .line 2121
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFade:Landroid/animation/ValueAnimator;
 
@@ -3301,7 +3301,7 @@
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 2121
+    .line 2122
     :cond_9
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
@@ -3321,7 +3321,7 @@
 
     move-result-object v0
 
-    .line 2122
+    .line 2123
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
     sub-float v1, p1, v1
@@ -3342,57 +3342,57 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 2123
+    .line 2124
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 2124
+    .line 2125
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda24;
 
     invoke-direct {v1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda24;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 2128
+    .line 2129
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;
 
     invoke-direct {v1, p0, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$1;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 2142
+    .line 2143
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFade:Landroid/animation/ValueAnimator;
 
-    .line 2143
+    .line 2144
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
     :try_end_44
     .catchall {:try_start_0 .. :try_end_44} :catchall_45
 
-    .line 2149
+    .line 2150
     goto :goto_55
 
-    .line 2144
+    .line 2145
     :catchall_45
     move-exception v0
 
-    .line 2145
+    .line 2146
     const-string v1, "ShoalQs"
 
     const-string v2, "editor fade"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2146
+    .line 2147
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
-    .line 2147
+    .line 2148
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyEditFade()V
 
-    .line 2148
+    .line 2149
     invoke-static {p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 2150
+    .line 2151
     :goto_55
     return-void
 .end method
@@ -3400,7 +3400,7 @@
 .method private findShadeRepository()Lcom/android/systemui/shade/data/repository/ShadeRepositoryImpl;
     .registers 5
 
-    .line 1493
+    .line 1494
     const-string v0, "ShoalQs"
 
     const/4 v1, 0x0
@@ -3408,7 +3408,7 @@
     :try_start_3
     sget-object v2, Lcom/android/systemui/Dependency;->sDependency:Lcom/android/systemui/Dependency;
 
-    .line 1494
+    .line 1495
     if-eqz v2, :cond_e
 
     const-class v3, Lcom/android/systemui/shade/data/repository/ShadeRepository;
@@ -3422,7 +3422,7 @@
     :cond_e
     move-object v2, v1
 
-    .line 1495
+    .line 1496
     :goto_f
     instance-of v3, v2, Lcom/android/systemui/shade/data/repository/ShadeRepositoryImpl;
 
@@ -3432,7 +3432,7 @@
 
     return-object v2
 
-    .line 1496
+    .line 1497
     :cond_16
     const-string v2, "motion: no ShadeRepositoryImpl, the panel follows the QS expansion only"
 
@@ -3440,19 +3440,19 @@
     :try_end_1b
     .catchall {:try_start_3 .. :try_end_1b} :catchall_1c
 
-    .line 1499
+    .line 1500
     goto :goto_22
 
-    .line 1497
+    .line 1498
     :catchall_1c
     move-exception v2
 
-    .line 1498
+    .line 1499
     const-string v3, "motion: ShadeRepository"
 
     invoke-static {v0, v3, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1500
+    .line 1501
     :goto_22
     return-object v1
 .end method
@@ -3460,66 +3460,66 @@
 .method private fingerUp()V
     .registers 3
 
-    .line 1207
+    .line 1208
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerDown:Z
 
-    .line 1208
+    .line 1209
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitWaits:Z
 
     if-nez v1, :cond_8
 
     return-void
 
-    .line 1209
+    .line 1210
     :cond_8
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitWaits:Z
 
-    .line 1210
+    .line 1211
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda57;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda57;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->post(Ljava/lang/Runnable;)Z
 
-    .line 1211
+    .line 1212
     return-void
 .end method
 
 .method private finishEditFade()V
     .registers 3
 
-    .line 2161
+    .line 2162
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFade:Landroid/animation/ValueAnimator;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_c
 
-    .line 2162
+    .line 2163
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFade:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 2163
+    .line 2164
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFade:Landroid/animation/ValueAnimator;
 
-    .line 2165
+    .line 2166
     :cond_c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-eqz v0, :cond_17
 
-    .line 2166
+    .line 2167
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->removeView(Landroid/view/View;)V
 
-    .line 2167
+    .line 2168
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2169
+    .line 2170
     :cond_17
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -3535,28 +3535,28 @@
     :goto_1f
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
-    .line 2170
+    .line 2171
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-nez v0, :cond_30
 
-    .line 2171
+    .line 2172
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setVisibility(I)V
 
-    .line 2172
+    .line 2173
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setVisibility(I)V
 
-    .line 2174
+    .line 2175
     :cond_30
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyEditFade()V
 
-    .line 2175
+    .line 2176
     return-void
 .end method
 
@@ -3586,7 +3586,7 @@
 .method private follow()V
     .registers 8
 
-    .line 1630
+    .line 1631
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirror:F
 
     const/4 v1, 0x0
@@ -3597,13 +3597,13 @@
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyMirror()V
 
-    .line 1631
+    .line 1632
     :cond_a
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->contentAlphaNow()F
 
     move-result v0
 
-    .line 1632
+    .line 1633
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     cmpl-float v2, v2, v1
@@ -3621,13 +3621,13 @@
     :cond_18
     move v2, v4
 
-    .line 1635
+    .line 1636
     :goto_19
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
     if-eqz v5, :cond_38
 
-    .line 1636
+    .line 1637
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->getAlpha()F
@@ -3642,7 +3642,7 @@
 
     invoke-virtual {v5, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->setAlpha(F)V
 
-    .line 1637
+    .line 1638
     :cond_2c
     if-nez v2, :cond_38
 
@@ -3654,20 +3654,20 @@
 
     invoke-virtual {v5, v6}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1644
+    .line 1645
     :cond_38
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     if-eqz v5, :cond_60
 
-    .line 1645
+    .line 1646
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v5}, Landroid/widget/ScrollView;->getTranslationY()F
 
     move-result v5
 
-    .line 1646
+    .line 1647
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     invoke-virtual {v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->getAlpha()F
@@ -3682,7 +3682,7 @@
 
     invoke-virtual {v6, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->setAlpha(F)V
 
-    .line 1647
+    .line 1648
     :cond_51
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
@@ -3698,13 +3698,13 @@
 
     invoke-virtual {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->setTranslationY(F)V
 
-    .line 1649
+    .line 1650
     :cond_60
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesHost:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
     if-eqz v0, :cond_91
 
-    .line 1650
+    .line 1651
     if-nez v2, :cond_75
 
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesHost:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
@@ -3721,7 +3721,7 @@
 
     invoke-virtual {v0, v4, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;->showNotes(ZZ)V
 
-    .line 1651
+    .line 1652
     :cond_75
     if-eqz v2, :cond_8c
 
@@ -3745,14 +3745,14 @@
 
     invoke-virtual {v0, v3, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;->showNotes(ZZ)V
 
-    .line 1652
+    .line 1653
     :cond_8c
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedOpen:Z
 
-    .line 1653
+    .line 1654
     invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesShowing(Z)V
 
-    .line 1659
+    .line 1660
     :cond_91
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -3775,7 +3775,7 @@
     :cond_a3
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyEditFade()V
 
-    .line 1660
+    .line 1661
     :cond_a6
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -3789,7 +3789,7 @@
 
     if-eqz v0, :cond_bc
 
-    .line 1661
+    .line 1662
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda5;
@@ -3798,7 +3798,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1666
+    .line 1667
     :cond_bc
     return-void
 .end method
@@ -3806,20 +3806,20 @@
 .method private followExpansion()V
     .registers 3
 
-    .line 1620
+    .line 1621
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->following:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 1621
+    .line 1622
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->following:Z
 
-    .line 1623
+    .line 1624
     const/4 v0, 0x0
 
     :try_start_9
@@ -3827,22 +3827,22 @@
     :try_end_c
     .catchall {:try_start_9 .. :try_end_c} :catchall_10
 
-    .line 1625
+    .line 1626
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->following:Z
 
-    .line 1626
+    .line 1627
     nop
 
-    .line 1627
+    .line 1628
     return-void
 
-    .line 1625
+    .line 1626
     :catchall_10
     move-exception v1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->following:Z
 
-    .line 1626
+    .line 1627
     throw v1
 .end method
 
@@ -3877,7 +3877,7 @@
 .method private headerAlphaNow()F
     .registers 3
 
-    .line 1722
+    .line 1723
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     const/4 v1, 0x0
@@ -3931,7 +3931,7 @@
 .method private innerWidth()I
     .registers 3
 
-    .line 1258
+    .line 1259
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getWidth()I
@@ -3980,12 +3980,12 @@
         }
     .end annotation
 
-    .line 1355
+    .line 1356
     invoke-interface {p2}, Ljava/util/List;->size()I
 
     move-result v0
 
-    .line 1356
+    .line 1357
     const/4 v1, 0x0
 
     move v2, v1
@@ -4013,7 +4013,7 @@
 
     goto :goto_6
 
-    .line 1357
+    .line 1358
     :cond_1c
     :goto_1c
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
@@ -4040,7 +4040,7 @@
 
     goto :goto_1c
 
-    .line 1358
+    .line 1359
     :cond_32
     :goto_32
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
@@ -4051,7 +4051,7 @@
 
     if-ge v2, v0, :cond_59
 
-    .line 1359
+    .line 1360
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
@@ -4060,7 +4060,7 @@
 
     invoke-direct {v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;-><init>(Landroid/content/Context;)V
 
-    .line 1360
+    .line 1361
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     if-eqz v4, :cond_4c
@@ -4069,7 +4069,7 @@
 
     invoke-virtual {v2, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;->setFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
 
-    .line 1361
+    .line 1362
     :cond_4c
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
@@ -4083,17 +4083,17 @@
 
     invoke-virtual {v4, v2, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1363
+    .line 1364
     goto :goto_32
 
-    .line 1364
+    .line 1365
     :cond_59
     move v2, v1
 
     :goto_5a
     if-ge v2, v0, :cond_b1
 
-    .line 1365
+    .line 1366
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v4, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getChildAt(I)Landroid/view/View;
@@ -4102,14 +4102,14 @@
 
     check-cast v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;
 
-    .line 1366
+    .line 1367
     invoke-interface {p2, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions$Page;
 
-    .line 1367
+    .line 1368
     iget-object v6, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions$Page;->wide:[I
 
     array-length v6, v6
@@ -4118,7 +4118,7 @@
 
     invoke-virtual {v4, v6, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;->setStructure(I[I)V
 
-    .line 1368
+    .line 1369
     iget-object v6, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions$Page;->wide:[I
 
     array-length v7, v6
@@ -4142,7 +4142,7 @@
 
     goto :goto_76
 
-    .line 1369
+    .line 1370
     :cond_86
     iget-object v6, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions$Page;->junctionTiles:[I
 
@@ -4167,7 +4167,7 @@
 
     goto :goto_8a
 
-    .line 1370
+    .line 1371
     :cond_9a
     iget-object v5, v5, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalJunctions$Page;->circles:[I
 
@@ -4192,13 +4192,13 @@
 
     goto :goto_9e
 
-    .line 1364
+    .line 1365
     :cond_ae
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_5a
 
-    .line 1373
+    .line 1374
     :cond_b1
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
 
@@ -4210,7 +4210,7 @@
 
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAvailable:Z
 
-    .line 1375
+    .line 1376
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAvailable:Z
 
     if-eqz p1, :cond_d4
@@ -4249,7 +4249,7 @@
     :goto_d5
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editInGrid:Z
 
-    .line 1376
+    .line 1377
     iget-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editInGrid:Z
 
     if-eqz p1, :cond_e8
@@ -4266,19 +4266,19 @@
 
     invoke-virtual {p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;->addView(Landroid/view/View;)V
 
-    .line 1378
+    .line 1379
     :cond_e8
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->dots:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPageDots;->setCount(I)V
 
-    .line 1379
+    .line 1380
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncPageControls()V
 
-    .line 1381
+    .line 1382
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncNotesIndicator()V
 
-    .line 1383
+    .line 1384
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
@@ -4289,16 +4289,16 @@
 
     invoke-virtual {p1, p2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->setPage(IZ)V
 
-    .line 1384
+    .line 1385
     if-gt v0, v3, :cond_103
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearPagerAreas()V
 
-    .line 1385
+    .line 1386
     :cond_103
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncFit()V
 
-    .line 1386
+    .line 1387
     return v0
 .end method
 
@@ -4492,7 +4492,7 @@
 .method private notesShowing(Z)V
     .registers 3
 
-    .line 1790
+    .line 1791
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     if-eqz v0, :cond_1c
@@ -4525,7 +4525,7 @@
     :goto_19
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->setShowing(Z)V
 
-    .line 1791
+    .line 1792
     :cond_1c
     return-void
 .end method
@@ -4533,24 +4533,24 @@
 .method private onNotesFraction(F)V
     .registers 3
 
-    .line 1780
+    .line 1781
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda54;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda54;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;F)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1787
+    .line 1788
     return-void
 .end method
 
 .method private static pagerAreaKey(I)Ljava/lang/String;
     .registers 3
 
-    .line 1974
+    .line 1975
     packed-switch p0, :pswitch_data_24
 
-    .line 1979
+    .line 1980
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4571,25 +4571,25 @@
 
     return-object p0
 
-    .line 1978
+    .line 1979
     :pswitch_17
     const-string p0, "ShoalPager3"
 
     return-object p0
 
-    .line 1977
+    .line 1978
     :pswitch_1a
     const-string p0, "ShoalPager2"
 
     return-object p0
 
-    .line 1976
+    .line 1977
     :pswitch_1d
     const-string p0, "ShoalPager1"
 
     return-object p0
 
-    .line 1975
+    .line 1976
     :pswitch_20
     const-string p0, "ShoalPager0"
 
@@ -4609,7 +4609,7 @@
 .method private pillRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;)I
     .registers 6
 
-    .line 1274
+    .line 1275
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     const/4 v1, 0x0
@@ -4618,13 +4618,13 @@
 
     return v1
 
-    .line 1275
+    .line 1276
     :cond_6
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->innerWidth()I
 
     move-result v0
 
-    .line 1276
+    .line 1277
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     invoke-virtual {v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->pillFits(I)Z
@@ -4633,7 +4633,7 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pillFits:Z
 
-    .line 1277
+    .line 1278
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pillFits:Z
 
     if-eqz v2, :cond_3c
@@ -4662,7 +4662,7 @@
 
     goto :goto_3c
 
-    .line 1278
+    .line 1279
     :cond_2d
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
@@ -4682,7 +4682,7 @@
 
     return p1
 
-    .line 1277
+    .line 1278
     :cond_3c
     :goto_3c
     return v1
@@ -4691,10 +4691,10 @@
 .method private placeSlider()V
     .registers 7
 
-    .line 1873
+    .line 1874
     nop
 
-    .line 1875
+    .line 1876
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -4712,7 +4712,7 @@
     :try_end_d
     .catchall {:try_start_3 .. :try_end_d} :catchall_1a
 
-    .line 1876
+    .line 1877
     :try_start_d
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
 
@@ -4726,10 +4726,10 @@
     :try_end_17
     .catchall {:try_start_d .. :try_end_17} :catchall_18
 
-    .line 1878
+    .line 1879
     goto :goto_1d
 
-    .line 1877
+    .line 1878
     :catchall_18
     move-exception v3
 
@@ -4743,7 +4743,7 @@
     :goto_1c
     move v3, v1
 
-    .line 1879
+    .line 1880
     :goto_1d
     if-eqz v2, :cond_29
 
@@ -4762,7 +4762,7 @@
     :cond_29
     move v2, v1
 
-    .line 1880
+    .line 1881
     :goto_2a
     if-eqz v2, :cond_2e
 
@@ -4773,7 +4773,7 @@
     :cond_2e
     const/16 v2, 0x8
 
-    .line 1881
+    .line 1882
     :goto_30
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
@@ -4787,7 +4787,7 @@
 
     invoke-virtual {v4, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setVisibility(I)V
 
-    .line 1882
+    .line 1883
     :cond_3d
     if-ne v3, v0, :cond_41
 
@@ -4801,7 +4801,7 @@
     :goto_42
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderAtBottom:Z
 
-    .line 1883
+    .line 1884
     if-ne v3, v0, :cond_4e
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
@@ -4817,7 +4817,7 @@
     :cond_4e
     move v2, v1
 
-    .line 1884
+    .line 1885
     :goto_4f
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
@@ -4827,26 +4827,26 @@
 
     move-result v4
 
-    .line 1885
+    .line 1886
     if-ltz v4, :cond_77
 
     if-eq v4, v2, :cond_77
 
-    .line 1886
+    .line 1887
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
 
-    .line 1887
+    .line 1888
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 1888
+    .line 1889
     iget-object v4, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
@@ -4862,24 +4862,24 @@
     :cond_74
     invoke-virtual {v4, v5, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1890
+    .line 1891
     :cond_77
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applySliderMargins()V
 
-    .line 1891
+    .line 1892
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncFit()V
 
-    .line 1892
+    .line 1893
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 1893
+    .line 1894
     return-void
 .end method
 
 .method private putSlidableArea(Ljava/lang/String;IIII)V
     .registers 9
 
-    .line 1965
+    .line 1966
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->slidableAreas:Ljava/util/Map;
@@ -4888,15 +4888,15 @@
 
     move-result-object v0
 
-    .line 1966
+    .line 1967
     instance-of v1, v0, Landroidx/compose/ui/geometry/Rect;
 
     if-eqz v1, :cond_2b
 
-    .line 1967
+    .line 1968
     check-cast v0, Landroidx/compose/ui/geometry/Rect;
 
-    .line 1968
+    .line 1969
     iget v1, v0, Landroidx/compose/ui/geometry/Rect;->left:F
 
     int-to-float v2, p2
@@ -4931,7 +4931,7 @@
 
     return-void
 
-    .line 1970
+    .line 1971
     :cond_2b
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -4951,7 +4951,7 @@
 
     invoke-interface {v0, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1971
+    .line 1972
     return-void
 .end method
 
@@ -4973,7 +4973,7 @@
 .method private readExpansion()F
     .registers 4
 
-    .line 1457
+    .line 1458
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->expansionFraction:Lkotlinx/coroutines/flow/ReadonlyStateFlow;
@@ -4986,10 +4986,10 @@
 
     move-result v0
 
-    .line 1458
+    .line 1459
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->shadeRepo:Lcom/android/systemui/shade/data/repository/ShadeRepositoryImpl;
 
-    .line 1459
+    .line 1460
     if-eqz v1, :cond_28
 
     sget-boolean v2, Lcom/android/systemui/qs/animator/QsAnimatorState;->expandedByNotiOverScroll:Z
@@ -5000,14 +5000,14 @@
 
     if-nez v2, :cond_28
 
-    .line 1460
+    .line 1461
     iget-object v1, v1, Lcom/android/systemui/shade/data/repository/ShadeRepositoryImpl;->qsExpansion:Lkotlinx/coroutines/flow/ReadonlyStateFlow;
 
     invoke-virtual {v1}, Lkotlinx/coroutines/flow/ReadonlyStateFlow;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 1461
+    .line 1462
     instance-of v2, v1, Ljava/lang/Number;
 
     if-eqz v2, :cond_28
@@ -5018,7 +5018,7 @@
 
     move-result v0
 
-    .line 1463
+    .line 1464
     :cond_28
     return v0
 .end method
@@ -5026,7 +5026,7 @@
 .method private readNotesPref()V
     .registers 5
 
-    .line 1746
+    .line 1747
     const/4 v0, 0x0
 
     const/4 v1, 0x1
@@ -5056,17 +5056,17 @@
     :try_end_13
     .catchall {:try_start_2 .. :try_end_13} :catchall_14
 
-    .line 1749
+    .line 1750
     goto :goto_17
 
-    .line 1747
+    .line 1748
     :catchall_14
     move-exception v2
 
-    .line 1748
+    .line 1749
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPref:Z
 
-    .line 1750
+    .line 1751
     :goto_17
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesHost:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
@@ -5074,7 +5074,7 @@
 
     return-void
 
-    .line 1751
+    .line 1752
     :cond_1c
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPref:Z
 
@@ -5096,11 +5096,11 @@
 
     invoke-virtual {v2, v0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;->showNotes(ZZ)V
 
-    .line 1752
+    .line 1753
     :cond_30
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncPageControls()V
 
-    .line 1753
+    .line 1754
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     if-eqz v2, :cond_45
@@ -5120,21 +5120,21 @@
     :cond_42
     invoke-virtual {v2, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->setListening(Z)V
 
-    .line 1754
+    .line 1755
     :cond_45
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncNotesIndicator()V
 
-    .line 1755
+    .line 1756
     return-void
 .end method
 
 .method private readShade(F)F
     .registers 8
 
-    .line 1482
+    .line 1483
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->shadeRepo:Lcom/android/systemui/shade/data/repository/ShadeRepositoryImpl;
 
-    .line 1483
+    .line 1484
     const/4 v1, 0x1
 
     const/4 v2, 0x0
@@ -5162,7 +5162,7 @@
     :cond_16
     move v0, v2
 
-    .line 1484
+    .line 1485
     :goto_17
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -5172,7 +5172,7 @@
 
     move-result-object v3
 
-    .line 1485
+    .line 1486
     instance-of v4, v3, Ljava/lang/Number;
 
     const/high16 v5, 0x3f800000    # 1.0f
@@ -5194,7 +5194,7 @@
     :cond_30
     move v3, v5
 
-    .line 1486
+    .line 1487
     :goto_31
     if-eqz v0, :cond_3a
 
@@ -5206,7 +5206,7 @@
 
     goto :goto_47
 
-    .line 1487
+    .line 1488
     :cond_3a
     if-nez v0, :cond_47
 
@@ -5223,7 +5223,7 @@
     :cond_45
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->shadeLatched:Z
 
-    .line 1488
+    .line 1489
     :cond_47
     :goto_47
     if-nez v0, :cond_4d
@@ -6304,7 +6304,7 @@
 .method private setListening(Z)V
     .registers 7
 
-    .line 1390
+    .line 1391
     const-string v0, "ShoalQs"
 
     iget-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->listening:Z
@@ -6313,16 +6313,16 @@
 
     return-void
 
-    .line 1391
+    .line 1392
     :cond_7
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->listening:Z
 
-    .line 1392
+    .line 1393
     if-nez p1, :cond_e
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerUp()V
 
-    .line 1395
+    .line 1396
     :cond_e
     const/4 v1, 0x1
 
@@ -6353,26 +6353,26 @@
 
     goto :goto_28
 
-    .line 1396
+    .line 1397
     :cond_25
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditTooltip;->dismiss(Z)V
     :try_end_28
     .catchall {:try_start_10 .. :try_end_28} :catchall_29
 
-    .line 1399
+    .line 1400
     :goto_28
     goto :goto_2f
 
-    .line 1397
+    .line 1398
     :catchall_29
     move-exception v3
 
-    .line 1398
+    .line 1399
     const-string v4, "edit tooltip"
 
     invoke-static {v0, v4, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1402
+    .line 1403
     :goto_2f
     :try_start_2f
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
@@ -6381,19 +6381,19 @@
     :try_end_34
     .catchall {:try_start_2f .. :try_end_34} :catchall_35
 
-    .line 1405
+    .line 1406
     goto :goto_3b
 
-    .line 1403
+    .line 1404
     :catchall_35
     move-exception v3
 
-    .line 1404
+    .line 1405
     const-string v4, "brightness setListening"
 
     invoke-static {v0, v4, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1407
+    .line 1408
     :goto_3b
     :try_start_3b
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
@@ -6402,31 +6402,31 @@
     :try_end_40
     .catchall {:try_start_3b .. :try_end_40} :catchall_41
 
-    .line 1410
+    .line 1411
     goto :goto_47
 
-    .line 1408
+    .line 1409
     :catchall_41
     move-exception v3
 
-    .line 1409
+    .line 1410
     const-string v4, "media dock setListening"
 
     invoke-static {v0, v4, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1413
+    .line 1414
     :goto_47
     :try_start_47
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
     if-eqz v3, :cond_64
 
-    .line 1414
+    .line 1415
     if-eqz p1, :cond_50
 
     invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->watchNotesPref(Z)V
 
-    .line 1415
+    .line 1416
     :cond_50
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPage:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;
 
@@ -6446,27 +6446,27 @@
     :goto_5c
     invoke-virtual {v3, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage;->setListening(Z)V
 
-    .line 1416
+    .line 1417
     if-nez p1, :cond_64
 
     invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->watchNotesPref(Z)V
     :try_end_64
     .catchall {:try_start_47 .. :try_end_64} :catchall_65
 
-    .line 1420
+    .line 1421
     :cond_64
     goto :goto_6b
 
-    .line 1418
+    .line 1419
     :catchall_65
     move-exception v1
 
-    .line 1419
+    .line 1420
     const-string v3, "notes setListening"
 
     invoke-static {v0, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1422
+    .line 1423
     :goto_6b
     nop
 
@@ -6479,7 +6479,7 @@
 
     if-ge v2, v1, :cond_99
 
-    .line 1424
+    .line 1425
     if-eqz p1, :cond_82
 
     :try_start_76
@@ -6510,26 +6510,26 @@
     :try_end_8f
     .catchall {:try_start_76 .. :try_end_8f} :catchall_90
 
-    .line 1427
+    .line 1428
     :cond_8f
     goto :goto_96
 
-    .line 1425
+    .line 1426
     :catchall_90
     move-exception v1
 
-    .line 1426
+    .line 1427
     const-string v3, "setListening"
 
     invoke-static {v0, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1422
+    .line 1423
     :goto_96
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_6c
 
-    .line 1429
+    .line 1430
     :cond_99
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -6551,25 +6551,25 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1430
+    .line 1431
     return-void
 .end method
 
 .method private settleFit()V
     .registers 3
 
-    .line 1136
+    .line 1137
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitAnim:Landroid/animation/ValueAnimator;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1137
+    .line 1138
     :cond_5
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->cancelFit()V
 
-    .line 1138
+    .line 1139
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitStep:I
 
     iget v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
@@ -6606,14 +6606,14 @@
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
 
-    .line 1139
+    .line 1140
     return-void
 .end method
 
 .method private sliderBelow()Z
     .registers 4
 
-    .line 1155
+    .line 1156
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
@@ -6622,7 +6622,7 @@
 
     move-result v0
 
-    .line 1156
+    .line 1157
     if-ltz v0, :cond_18
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
@@ -6654,7 +6654,7 @@
 .method private sliderEdge()I
     .registers 2
 
-    .line 1151
+    .line 1152
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     if-nez v0, :cond_e
@@ -6687,7 +6687,7 @@
 .method private stackedHeader()I
     .registers 4
 
-    .line 1263
+    .line 1264
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     const/4 v1, 0x0
@@ -6711,7 +6711,7 @@
 .method private standBeside(IZZ)V
     .registers 15
 
-    .line 1300
+    .line 1301
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -6728,7 +6728,7 @@
     :goto_7
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderAtBottom:Z
 
-    .line 1301
+    .line 1302
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getParent()Landroid/view/ViewParent;
@@ -6746,13 +6746,13 @@
     :cond_15
     move v3, v1
 
-    .line 1302
+    .line 1303
     :goto_16
     const/high16 v4, 0x41800000    # 16.0f
 
     if-eq p1, v3, :cond_60
 
-    .line 1303
+    .line 1304
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getParent()Landroid/view/ViewParent;
@@ -6765,10 +6765,10 @@
 
     invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 1304
+    .line 1305
     if-eqz p1, :cond_48
 
-    .line 1305
+    .line 1306
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     iget-object v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
@@ -6779,7 +6779,7 @@
 
     move-result v7
 
-    .line 1306
+    .line 1307
     invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
 
     move-result v8
@@ -6797,7 +6797,7 @@
     :cond_3f
     move v9, v1
 
-    .line 1305
+    .line 1306
     :goto_40
     invoke-static {v8, v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->sliderParams(IZ)Landroid/view/ViewGroup$LayoutParams;
 
@@ -6807,7 +6807,7 @@
 
     goto :goto_60
 
-    .line 1308
+    .line 1309
     :cond_48
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sheet:Landroid/widget/LinearLayout;
 
@@ -6837,7 +6837,7 @@
 
     invoke-virtual {v5, v6, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1312
+    .line 1313
     :cond_60
     :goto_60
     iget-object v5, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
@@ -6848,12 +6848,12 @@
 
     check-cast v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 1313
+    .line 1314
     invoke-direct {p0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
 
     move-result v4
 
-    .line 1314
+    .line 1315
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getLayoutDirection()I
 
     move-result v6
@@ -6865,7 +6865,7 @@
     :cond_73
     move v0, v1
 
-    .line 1315
+    .line 1316
     :goto_74
     if-eqz p1, :cond_7a
 
@@ -6885,7 +6885,7 @@
 
     move v4, v1
 
-    .line 1316
+    .line 1317
     :cond_80
     iget v0, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
@@ -6895,19 +6895,19 @@
 
     if-eq v0, v4, :cond_91
 
-    .line 1317
+    .line 1318
     :cond_88
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1318
+    .line 1319
     iput v4, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1319
+    .line 1320
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v0, v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1321
+    .line 1322
     :cond_91
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
@@ -6917,18 +6917,18 @@
 
     invoke-virtual {v0, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setPillBeside(Z)V
 
-    .line 1322
+    .line 1323
     :cond_9a
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {p3, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->setForm(ZZ)V
 
-    .line 1323
+    .line 1324
     iget-object p3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {p3, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setDockInRow(Z)V
 
-    .line 1324
+    .line 1325
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     if-eqz p1, :cond_ae
@@ -6942,23 +6942,23 @@
     :cond_ae
     invoke-virtual {p2, v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setSide(IZ)V
 
-    .line 1325
+    .line 1326
     iget-object p2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     const/4 p3, 0x0
 
     invoke-virtual {p2, p3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->setTranslationY(F)V
 
-    .line 1326
+    .line 1327
     if-eq p1, v3, :cond_bf
 
-    .line 1327
+    .line 1328
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applySliderMargins()V
 
-    .line 1328
+    .line 1329
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 1330
+    .line 1331
     :cond_bf
     return-void
 .end method
@@ -7078,18 +7078,18 @@
 .method private syncCollapsible()V
     .registers 5
 
-    .line 1906
+    .line 1907
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->started:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1907
+    .line 1908
     :cond_5
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->followExpansion()V
 
-    .line 1908
+    .line 1909
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getVisibility()I
 
     move-result v0
@@ -7100,35 +7100,35 @@
 
     if-eqz v0, :cond_42
 
-    .line 1910
+    .line 1911
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
     if-eqz v0, :cond_1e
 
-    .line 1911
+    .line 1912
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->collapsibleAreas:Ljava/util/Map;
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1912
+    .line 1913
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
-    .line 1914
+    .line 1915
     :cond_1e
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearTileAreas()V
 
-    .line 1915
+    .line 1916
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearSliderArea()V
 
-    .line 1916
+    .line 1917
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearPagerAreas()V
 
-    .line 1918
+    .line 1919
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 1920
+    .line 1921
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->_isCollapsible:Lkotlinx/coroutines/flow/StateFlowImpl;
@@ -7151,11 +7151,11 @@
 
     invoke-virtual {v0, v1}, Lkotlinx/coroutines/flow/StateFlowImpl;->setValue(Ljava/lang/Object;)V
 
-    .line 1921
+    .line 1922
     :cond_41
     return-void
 
-    .line 1923
+    .line 1924
     :cond_42
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -7198,39 +7198,39 @@
     :goto_62
     move v0, v3
 
-    .line 1924
+    .line 1925
     :goto_63
     if-eqz v0, :cond_7c
 
-    .line 1926
+    .line 1927
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
     if-eqz v0, :cond_72
 
-    .line 1927
+    .line 1928
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->collapsibleAreas:Ljava/util/Map;
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1928
+    .line 1929
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
-    .line 1930
+    .line 1931
     :cond_72
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearTileAreas()V
 
-    .line 1931
+    .line 1932
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearSliderArea()V
 
-    .line 1932
+    .line 1933
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearPagerAreas()V
 
-    .line 1933
+    .line 1934
     return-void
 
-    .line 1937
+    .line 1938
     :cond_7c
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
@@ -7252,45 +7252,45 @@
     :cond_8a
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
-    .line 1938
+    .line 1939
     :goto_8c
     if-eqz v0, :cond_92
 
-    .line 1939
+    .line 1940
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncEditorAreas(Landroid/view/View;)V
 
-    .line 1940
+    .line 1941
     return-void
 
-    .line 1942
+    .line 1943
     :cond_92
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 1948
+    .line 1949
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v0, v3}, Landroid/widget/ScrollView;->canScrollVertically(I)Z
 
     move-result v0
 
-    .line 1949
+    .line 1950
     xor-int/2addr v0, v3
 
     iget-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
     if-eqz v3, :cond_a9
 
-    .line 1950
+    .line 1951
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v3, v3, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->collapsibleAreas:Ljava/util/Map;
 
     invoke-interface {v3, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1951
+    .line 1952
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
-    .line 1953
+    .line 1954
     :cond_a9
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -7306,7 +7306,7 @@
 
     if-eq v1, v0, :cond_da
 
-    .line 1954
+    .line 1955
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v1, v1, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->_isCollapsible:Lkotlinx/coroutines/flow/StateFlowImpl;
@@ -7317,7 +7317,7 @@
 
     invoke-virtual {v1, v2}, Lkotlinx/coroutines/flow/StateFlowImpl;->setValue(Ljava/lang/Object;)V
 
-    .line 1955
+    .line 1956
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7340,24 +7340,24 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1957
+    .line 1958
     :cond_da
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearTileAreas()V
 
-    .line 1958
+    .line 1959
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncSliderArea()V
 
-    .line 1959
+    .line 1960
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncPagerAreas()V
 
-    .line 1960
+    .line 1961
     return-void
 .end method
 
 .method private syncEditButton()V
     .registers 3
 
-    .line 1849
+    .line 1850
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAvailable:Z
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
@@ -7372,7 +7372,7 @@
 
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->rebuildTiles()V
 
-    .line 1850
+    .line 1851
     :cond_f
     return-void
 .end method
@@ -7380,12 +7380,12 @@
 .method private syncEditorAreas(Landroid/view/View;)V
     .registers 8
 
-    .line 2192
+    .line 2193
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
     if-eqz v0, :cond_10
 
-    .line 2193
+    .line 2194
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->collapsibleAreas:Ljava/util/Map;
@@ -7394,22 +7394,22 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2194
+    .line 2195
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->areaSet:Z
 
-    .line 2196
+    .line 2197
     :cond_10
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearTileAreas()V
 
-    .line 2197
+    .line 2198
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearSliderArea()V
 
-    .line 2198
+    .line 2199
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearPagerAreas()V
 
-    .line 2199
+    .line 2200
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v0, v0, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->_isCollapsible:Lkotlinx/coroutines/flow/StateFlowImpl;
@@ -7432,7 +7432,7 @@
 
     invoke-virtual {v0, v1}, Lkotlinx/coroutines/flow/StateFlowImpl;->setValue(Ljava/lang/Object;)V
 
-    .line 2200
+    .line 2201
     :cond_30
     invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
 
@@ -7462,7 +7462,7 @@
 
     if-nez p1, :cond_66
 
-    .line 2201
+    .line 2202
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorRect:Landroid/graphics/Rect;
 
     iget v2, p1, Landroid/graphics/Rect;->left:I
@@ -7485,21 +7485,21 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->putSlidableArea(Ljava/lang/String;IIII)V
 
-    .line 2202
+    .line 2203
     const/4 p1, 0x1
 
     iput-boolean p1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editorAreaSet:Z
 
     goto :goto_6a
 
-    .line 2200
+    .line 2201
     :cond_66
     move-object v0, p0
 
-    .line 2204
+    .line 2205
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 2206
+    .line 2207
     :goto_6a
     return-void
 .end method
@@ -7507,14 +7507,14 @@
 .method private syncNotesIndicator()V
     .registers 5
 
-    .line 1774
+    .line 1775
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesIndicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1775
+    .line 1776
     :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesIndicator:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;
 
@@ -7538,7 +7538,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost$Indicator;->set(IIZ)V
 
-    .line 1776
+    .line 1777
     return-void
 .end method
 
@@ -7661,10 +7661,10 @@
 .method private syncPagerAreas()V
     .registers 11
 
-    .line 2011
+    .line 2012
     nop
 
-    .line 2013
+    .line 2014
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesOn()Z
 
     move-result v0
@@ -7678,7 +7678,7 @@
     :cond_a
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
-    .line 2014
+    .line 2015
     :goto_c
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
@@ -7719,7 +7719,7 @@
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerRect:Landroid/graphics/Rect;
 
-    .line 2015
+    .line 2016
     invoke-virtual {v0, v1}, Landroid/view/View;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
 
     move-result v0
@@ -7734,14 +7734,14 @@
 
     if-nez v0, :cond_70
 
-    .line 2016
+    .line 2017
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerRect:Landroid/graphics/Rect;
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v0
 
-    .line 2017
+    .line 2018
     sub-int/2addr v0, v2
 
     div-int/lit8 v0, v0, 0x2
@@ -7750,7 +7750,7 @@
 
     move-result v0
 
-    .line 2018
+    .line 2019
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerRect:Landroid/graphics/Rect;
 
     iget v1, v1, Landroid/graphics/Rect;->top:I
@@ -7764,7 +7764,7 @@
 
     if-ge v7, v1, :cond_6e
 
-    .line 2019
+    .line 2020
     add-int v1, v7, v0
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerRect:Landroid/graphics/Rect;
@@ -7775,7 +7775,7 @@
 
     move-result v9
 
-    .line 2020
+    .line 2021
     invoke-static {v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerAreaKey(I)Ljava/lang/String;
 
     move-result-object v5
@@ -7792,10 +7792,10 @@
 
     invoke-direct/range {v4 .. v9}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->putSlidableArea(Ljava/lang/String;IIII)V
 
-    .line 2021
+    .line 2022
     add-int/lit8 v3, v3, 0x1
 
-    .line 2018
+    .line 2019
     goto :goto_4a
 
     :cond_6e
@@ -7803,17 +7803,17 @@
 
     goto :goto_73
 
-    .line 2015
+    .line 2016
     :cond_70
     move-object v4, p0
 
     goto :goto_73
 
-    .line 2014
+    .line 2015
     :cond_72
     move-object v4, p0
 
-    .line 2024
+    .line 2025
     :goto_73
     move v0, v3
 
@@ -7836,11 +7836,11 @@
 
     goto :goto_74
 
-    .line 2025
+    .line 2026
     :cond_86
     iput v3, v4, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pagerAreaCount:I
 
-    .line 2026
+    .line 2027
     return-void
 .end method
 
@@ -8030,7 +8030,7 @@
 .method private syncSliderArea()V
     .registers 8
 
-    .line 1989
+    .line 1990
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getVisibility()I
@@ -8059,7 +8059,7 @@
 
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderRect:Landroid/graphics/Rect;
 
-    .line 1990
+    .line 1991
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
 
     move-result v0
@@ -8074,7 +8074,7 @@
 
     if-nez v0, :cond_44
 
-    .line 1991
+    .line 1992
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderRect:Landroid/graphics/Rect;
 
     iget v3, v0, Landroid/graphics/Rect;->left:I
@@ -8097,28 +8097,28 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->putSlidableArea(Ljava/lang/String;IIII)V
 
-    .line 1992
+    .line 1993
     const/4 v0, 0x1
 
     iput-boolean v0, v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderAreaSet:Z
 
     goto :goto_4a
 
-    .line 1990
+    .line 1991
     :cond_44
     move-object v1, p0
 
     goto :goto_47
 
-    .line 1989
+    .line 1990
     :cond_46
     move-object v1, p0
 
-    .line 1994
+    .line 1995
     :goto_47
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearSliderArea()V
 
-    .line 1996
+    .line 1997
     :goto_4a
     return-void
 .end method
@@ -8126,7 +8126,7 @@
 .method private syncTileAreas()V
     .registers 18
 
-    .line 2040
+    .line 2041
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
@@ -8143,7 +8143,7 @@
 
     check-cast v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;
 
-    .line 2041
+    .line 2042
     const/4 v2, 0x0
 
     if-eqz v1, :cond_18
@@ -8157,13 +8157,13 @@
     :cond_18
     move v3, v2
 
-    .line 2042
+    .line 2043
     :goto_19
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->loc:[I
 
     invoke-virtual {v0, v4}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getLocationInWindow([I)V
 
-    .line 2043
+    .line 2044
     iget-object v4, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->loc:[I
 
     const/4 v5, 0x1
@@ -8178,7 +8178,7 @@
 
     sub-float/2addr v4, v6
 
-    .line 2044
+    .line 2045
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getHeight()I
 
     move-result v6
@@ -8187,10 +8187,10 @@
 
     add-float/2addr v6, v4
 
-    .line 2045
+    .line 2046
     nop
 
-    .line 2046
+    .line 2047
     move v7, v2
 
     move v8, v7
@@ -8200,12 +8200,12 @@
 
     if-ge v7, v3, :cond_9c
 
-    .line 2047
+    .line 2048
     invoke-virtual {v1, v7}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalGrid;->getChildAt(I)Landroid/view/View;
 
     move-result-object v10
 
-    .line 2048
+    .line 2049
     invoke-virtual {v10}, Landroid/view/View;->getWidth()I
 
     move-result v11
@@ -8214,7 +8214,7 @@
 
     move-result v12
 
-    .line 2049
+    .line 2050
     if-lez v11, :cond_95
 
     if-gtz v12, :cond_49
@@ -8223,13 +8223,13 @@
 
     goto :goto_97
 
-    .line 2050
+    .line 2051
     :cond_49
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tileLoc:[I
 
     invoke-virtual {v10, v13}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 2051
+    .line 2052
     iget-object v10, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tileLoc:[I
 
     aget v10, v10, v5
@@ -8242,12 +8242,12 @@
 
     sub-float/2addr v10, v13
 
-    .line 2052
+    .line 2053
     int-to-float v12, v12
 
     add-float/2addr v12, v10
 
-    .line 2053
+    .line 2054
     cmpg-float v13, v12, v4
 
     if-lez v13, :cond_92
@@ -8260,7 +8260,7 @@
 
     goto :goto_97
 
-    .line 2054
+    .line 2055
     :cond_65
     iget-object v13, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
@@ -8304,22 +8304,22 @@
 
     invoke-interface {v13, v9, v14}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2055
+    .line 2056
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_97
 
-    .line 2053
+    .line 2054
     :cond_92
     move/from16 v16, v2
 
     goto :goto_97
 
-    .line 2049
+    .line 2050
     :cond_95
     move/from16 v16, v2
 
-    .line 2046
+    .line 2047
     :goto_97
     add-int/lit8 v7, v7, 0x1
 
@@ -8327,7 +8327,7 @@
 
     goto :goto_32
 
-    .line 2057
+    .line 2058
     :cond_9c
     move v1, v8
 
@@ -8362,18 +8362,18 @@
 
     goto :goto_9d
 
-    .line 2058
+    .line 2059
     :cond_bc
     iput v8, v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tileAreaCount:I
 
-    .line 2059
+    .line 2060
     return-void
 .end method
 
 .method private tilesTop()I
     .registers 4
 
-    .line 1161
+    .line 1162
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getVisibility()I
@@ -8399,7 +8399,7 @@
     :cond_13
     move v0, v2
 
-    .line 1162
+    .line 1163
     :goto_14
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
@@ -8457,7 +8457,7 @@
 .method private watchNotesPref(Z)V
     .registers 9
 
-    .line 1759
+    .line 1760
     if-eqz p1, :cond_29
 
     :try_start_2
@@ -8465,7 +8465,7 @@
 
     if-nez v0, :cond_29
 
-    .line 1760
+    .line 1761
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
@@ -8490,17 +8490,17 @@
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
-    .line 1762
+    .line 1763
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
 
-    .line 1763
+    .line 1764
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->readNotesPref()V
 
     goto :goto_42
 
-    .line 1764
+    .line 1765
     :cond_29
     if-nez p1, :cond_42
 
@@ -8508,12 +8508,12 @@
 
     if-eqz p1, :cond_42
 
-    .line 1765
+    .line 1766
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->close()V
 
-    .line 1766
+    .line 1767
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesPrefWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
@@ -8522,13 +8522,13 @@
 
     goto :goto_42
 
-    .line 1768
+    .line 1769
     :catchall_38
     move-exception v0
 
     move-object p1, v0
 
-    .line 1769
+    .line 1770
     const-string v0, "ShoalQs"
 
     const-string v1, "notes: page switch"
@@ -8537,12 +8537,12 @@
 
     goto :goto_43
 
-    .line 1770
+    .line 1771
     :cond_42
     :goto_42
     nop
 
-    .line 1771
+    .line 1772
     :goto_43
     return-void
 .end method
@@ -8550,7 +8550,7 @@
 .method private watchSliderPlace(Z)V
     .registers 9
 
-    .line 1828
+    .line 1829
     if-eqz p1, :cond_31
 
     :try_start_2
@@ -8558,7 +8558,7 @@
 
     if-nez v0, :cond_31
 
-    .line 1830
+    .line 1831
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
@@ -8591,17 +8591,17 @@
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
-    .line 1836
+    .line 1837
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->bind()Z
 
-    .line 1837
+    .line 1838
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->placeSlider()V
 
     goto :goto_4a
 
-    .line 1838
+    .line 1839
     :cond_31
     if-nez p1, :cond_4a
 
@@ -8609,12 +8609,12 @@
 
     if-eqz p1, :cond_4a
 
-    .line 1839
+    .line 1840
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
 
     invoke-virtual {p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;->close()V
 
-    .line 1840
+    .line 1841
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderPlaceWatch:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalUser$Watch;
@@ -8623,13 +8623,13 @@
 
     goto :goto_4a
 
-    .line 1842
+    .line 1843
     :catchall_40
     move-exception v0
 
     move-object p1, v0
 
-    .line 1843
+    .line 1844
     const-string v0, "ShoalQs"
 
     const-string v1, "slider place observer"
@@ -8638,12 +8638,12 @@
 
     goto :goto_4b
 
-    .line 1844
+    .line 1845
     :cond_4a
     :goto_4a
     nop
 
-    .line 1845
+    .line 1846
     :goto_4b
     return-void
 .end method
@@ -8740,7 +8740,7 @@
 .method beside()Z
     .registers 2
 
-    .line 1295
+    .line 1296
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     if-eqz v0, :cond_c
@@ -8765,32 +8765,32 @@
 .method clearEditTransition()V
     .registers 3
 
-    .line 2154
+    .line 2155
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2155
+    .line 2156
     :cond_5
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->finishEditFade()V
 
-    .line 2156
+    .line 2157
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setAlpha(F)V
 
-    .line 2157
+    .line 2158
     return-void
 .end method
 
 .method contentAlphaNow()F
     .registers 2
 
-    .line 1717
+    .line 1718
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getAlpha()F
@@ -8803,7 +8803,7 @@
 .method contentWidthPx(I)I
     .registers 3
 
-    .line 1727
+    .line 1728
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -8822,23 +8822,23 @@
 .method public dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 1194
+    .line 1195
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 1195
+    .line 1196
     const/4 v1, 0x1
 
     if-nez v0, :cond_9
 
     iput-boolean v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerDown:Z
 
-    .line 1196
+    .line 1197
     :cond_9
     nop
 
-    .line 1198
+    .line 1199
     const/4 v2, 0x3
 
     :try_start_b
@@ -8848,10 +8848,10 @@
     :try_end_f
     .catchall {:try_start_b .. :try_end_f} :catchall_1c
 
-    .line 1199
+    .line 1200
     nop
 
-    .line 1201
+    .line 1202
     if-eq v0, v1, :cond_18
 
     if-eq v0, v2, :cond_18
@@ -8860,15 +8860,15 @@
 
     if-nez p1, :cond_1b
 
-    .line 1202
+    .line 1203
     :cond_18
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerUp()V
 
-    .line 1199
+    .line 1200
     :cond_1b
     return p1
 
-    .line 1201
+    .line 1202
     :catchall_1c
     move-exception p1
 
@@ -8878,11 +8878,11 @@
 
     if-nez v0, :cond_26
 
-    .line 1202
+    .line 1203
     :cond_23
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerUp()V
 
-    .line 1203
+    .line 1204
     :cond_26
     throw p1
 .end method
@@ -8890,7 +8890,7 @@
 .method dockSidePx()I
     .registers 2
 
-    .line 2240
+    .line 2241
     const/high16 v0, 0x41800000    # 16.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -8903,7 +8903,7 @@
 .method expansion()F
     .registers 3
 
-    .line 1527
+    .line 1528
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     const/4 v1, 0x0
@@ -9021,12 +9021,12 @@
 .method gridTravel()F
     .registers 4
 
-    .line 1606
+    .line 1607
     invoke-static {}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsed;->rowTop()F
 
     move-result v0
 
-    .line 1607
+    .line 1608
     invoke-static {v0}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v1
@@ -9051,7 +9051,7 @@
 
     goto :goto_3b
 
-    .line 1608
+    .line 1609
     :cond_1b
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
@@ -9059,7 +9059,7 @@
 
     invoke-virtual {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getLocationOnScreen([I)V
 
-    .line 1609
+    .line 1610
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->loc:[I
 
     const/4 v2, 0x1
@@ -9082,7 +9082,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 1610
+    .line 1611
     const/4 v2, 0x0
 
     sub-float/2addr v1, v0
@@ -9093,7 +9093,7 @@
 
     return v0
 
-    .line 1607
+    .line 1608
     :cond_3b
     :goto_3b
     const/high16 v0, 0x7fc00000    # Float.NaN
@@ -9113,36 +9113,36 @@
 .method hideEditor()V
     .registers 4
 
-    .line 2096
+    .line 2097
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2097
+    .line 2098
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2098
+    .line 2099
     :cond_5
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2099
+    .line 2100
     iput-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2100
+    .line 2101
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/widget/ScrollView;->setVisibility(I)V
 
-    .line 2101
+    .line 2102
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v1, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setVisibility(I)V
 
-    .line 2103
+    .line 2104
     new-instance v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda67;
 
     invoke-direct {v1, p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda67;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
@@ -9151,67 +9151,67 @@
 
     invoke-direct {p0, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fadeEdit(FLjava/lang/Runnable;)V
 
-    .line 2108
+    .line 2109
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 2109
+    .line 2110
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2110
+    .line 2111
     return-void
 .end method
 
 .method hidePlayer()V
     .registers 3
 
-    .line 2230
+    .line 2231
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
-    .line 2231
+    .line 2232
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2232
+    .line 2233
     :cond_5
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
-    .line 2233
+    .line 2234
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->removeView(Landroid/view/View;)V
 
-    .line 2234
+    .line 2235
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 2235
+    .line 2236
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2236
+    .line 2237
     return-void
 .end method
 
 .method hidePopup()V
     .registers 4
 
-    .line 2287
+    .line 2288
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->popup:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;
 
-    .line 2288
+    .line 2289
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2289
+    .line 2290
     :cond_5
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->popup:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;
 
-    .line 2290
+    .line 2291
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->removeView(Landroid/view/View;)V
 
-    .line 2291
+    .line 2292
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->animate()Landroid/view/ViewPropertyAnimator;
@@ -9220,14 +9220,14 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2292
+    .line 2293
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setAlpha(F)V
 
-    .line 2294
+    .line 2295
     :try_start_1b
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
@@ -9235,35 +9235,35 @@
     :try_end_20
     .catchall {:try_start_1b .. :try_end_20} :catchall_21
 
-    .line 2297
+    .line 2298
     goto :goto_29
 
-    .line 2295
+    .line 2296
     :catchall_21
     move-exception v0
 
-    .line 2296
+    .line 2297
     const-string v1, "ShoalQs"
 
     const-string v2, "flashlight: blur removal"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2298
+    .line 2299
     :goto_29
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->clearEditorArea()V
 
-    .line 2299
+    .line 2300
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2300
+    .line 2301
     return-void
 .end method
 
 .method keepsHorizontalDrags(Landroid/view/View;FF)Z
     .registers 8
 
-    .line 1801
+    .line 1802
     const/4 v0, 0x0
 
     :try_start_1
@@ -9277,7 +9277,7 @@
 
     return v0
 
-    .line 1802
+    .line 1803
     :cond_a
     const/4 v1, 0x2
 
@@ -9285,15 +9285,15 @@
 
     new-array v1, v1, [I
 
-    .line 1803
+    .line 1804
     invoke-virtual {p1, v2}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 1804
+    .line 1805
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getLocationInWindow([I)V
 
-    .line 1805
+    .line 1806
     aget p1, v2, v0
 
     int-to-float p1, p1
@@ -9308,7 +9308,7 @@
 
     add-float/2addr v2, p3
 
-    .line 1806
+    .line 1807
     aget p3, v1, v0
 
     int-to-float p3, p3
@@ -9364,18 +9364,18 @@
     :cond_4b
     return v0
 
-    .line 1807
+    .line 1808
     :catchall_4c
     move-exception p1
 
-    .line 1808
+    .line 1809
     return v0
 .end method
 
 .method synthetic lambda$applyExpansion$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1578
+    .line 1579
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda63;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda63;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -9388,7 +9388,7 @@
 .method synthetic lambda$applyExpansion$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 3
 
-    .line 1579
+    .line 1580
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->started:Z
 
     if-eqz v0, :cond_12
@@ -9407,7 +9407,7 @@
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditor;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 1580
+    .line 1581
     :cond_12
     return-void
 .end method
@@ -9415,7 +9415,7 @@
 .method synthetic lambda$applyExpansion$2$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1585
+    .line 1586
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda32;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda32;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -9428,7 +9428,7 @@
 .method synthetic lambda$applyExpansion$3$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 3
 
-    .line 1586
+    .line 1587
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     const/4 v1, 0x0
@@ -9439,7 +9439,7 @@
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 1587
+    .line 1588
     :cond_a
     return-void
 .end method
@@ -9460,7 +9460,7 @@
 .method synthetic lambda$fadeEdit$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 2124
+    .line 2125
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda7;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda7;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/animation/ValueAnimator;)V
@@ -9473,7 +9473,7 @@
 .method synthetic lambda$fadeEdit$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 2125
+    .line 2126
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -9486,17 +9486,17 @@
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editT:F
 
-    .line 2126
+    .line 2127
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyEditFade()V
 
-    .line 2127
+    .line 2128
     return-void
 .end method
 
 .method synthetic lambda$fingerUp$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1210
+    .line 1211
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -9509,7 +9509,7 @@
 .method synthetic lambda$follow$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1637
+    .line 1638
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda25;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda25;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -9522,7 +9522,7 @@
 .method synthetic lambda$follow$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 3
 
-    .line 1638
+    .line 1639
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     const/4 v1, 0x0
@@ -9533,7 +9533,7 @@
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 1639
+    .line 1640
     :cond_a
     return-void
 .end method
@@ -9541,7 +9541,7 @@
 .method synthetic lambda$follow$2$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1661
+    .line 1662
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda15;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda15;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -9554,7 +9554,7 @@
 .method synthetic lambda$follow$3$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1662
+    .line 1663
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->started:Z
 
     if-eqz v0, :cond_13
@@ -9573,7 +9573,7 @@
 
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditor;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 1663
+    .line 1664
     :cond_13
     return-void
 .end method
@@ -9581,42 +9581,42 @@
 .method synthetic lambda$hideEditor$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
     .registers 3
 
-    .line 2104
+    .line 2105
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-eq v0, p1, :cond_5
 
     return-void
 
-    .line 2105
+    .line 2106
     :cond_5
     invoke-virtual {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->removeView(Landroid/view/View;)V
 
-    .line 2106
+    .line 2107
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editFadingOut:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2107
+    .line 2108
     return-void
 .end method
 
 .method synthetic lambda$nameChanged$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1288
+    .line 1289
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->nameWaits:Z
 
-    .line 1289
+    .line 1290
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1290
+    .line 1291
     return-void
 .end method
 
@@ -10025,7 +10025,7 @@
 .method synthetic lambda$onNotesFraction$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(F)V
     .registers 3
 
-    .line 1781
+    .line 1782
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->header:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;
 
     if-eqz v0, :cond_9
@@ -10034,14 +10034,14 @@
 
     invoke-virtual {v0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader;->setNotesFraction(F)V
 
-    .line 1782
+    .line 1783
     :cond_9
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncPageControls()V
 
-    .line 1783
+    .line 1784
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncNotesIndicator()V
 
-    .line 1784
+    .line 1785
     iget p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
     const/4 v0, 0x0
@@ -10060,10 +10060,10 @@
     :goto_19
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesShowing(Z)V
 
-    .line 1785
+    .line 1786
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 1786
+    .line 1787
     return-void
 .end method
 
@@ -10249,7 +10249,7 @@
 .method synthetic lambda$setBrightnessMirror$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 1690
+    .line 1691
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda9;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda9;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/animation/ValueAnimator;)V
@@ -10262,7 +10262,7 @@
 .method synthetic lambda$setBrightnessMirror$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 1691
+    .line 1692
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -10275,17 +10275,17 @@
 
     iput p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirror:F
 
-    .line 1692
+    .line 1693
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyMirror()V
 
-    .line 1693
+    .line 1694
     return-void
 .end method
 
 .method synthetic lambda$showEditor$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 2084
+    .line 2085
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -10298,14 +10298,14 @@
 .method synthetic lambda$showEditor$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
     .registers 3
 
-    .line 2088
+    .line 2089
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-eq v0, p1, :cond_5
 
     return-void
 
-    .line 2089
+    .line 2090
     :cond_5
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
@@ -10313,19 +10313,19 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/ScrollView;->setVisibility(I)V
 
-    .line 2090
+    .line 2091
     iget-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->setVisibility(I)V
 
-    .line 2091
+    .line 2092
     return-void
 .end method
 
 .method synthetic lambda$showPlayer$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 2225
+    .line 2226
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -10338,7 +10338,7 @@
 .method synthetic lambda$showPopup$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 2282
+    .line 2283
     new-instance p1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;
 
     invoke-direct {p1, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -10456,7 +10456,7 @@
 .method synthetic lambda$syncFit$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;Landroid/animation/ValueAnimator;)V
     .registers 5
 
-    .line 1116
+    .line 1117
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0, p3, p1, p2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda0;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Landroid/animation/ValueAnimator;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
@@ -10469,7 +10469,7 @@
 .method synthetic lambda$syncFit$1$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView(Landroid/animation/ValueAnimator;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
     .registers 5
 
-    .line 1117
+    .line 1118
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitAnim:Landroid/animation/ValueAnimator;
 
     if-ne v0, p1, :cond_15
@@ -10490,7 +10490,7 @@
 
     invoke-direct {p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
 
-    .line 1118
+    .line 1119
     :cond_15
     return-void
 .end method
@@ -10498,7 +10498,7 @@
 .method synthetic lambda$watchNotesPref$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1760
+    .line 1761
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda13;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda13;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
@@ -10511,62 +10511,62 @@
 .method synthetic lambda$watchSliderPlace$0$com-android-systemui-samsung-quicksetting-shoal-ShoalPanelView()V
     .registers 2
 
-    .line 1831
+    .line 1832
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda11;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda11;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1832
+    .line 1833
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda12;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda12;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1833
+    .line 1834
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda53;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda53;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->guarded(Ljava/lang/Runnable;)V
 
-    .line 1834
+    .line 1835
     return-void
 .end method
 
 .method nameChanged()V
     .registers 2
 
-    .line 1285
+    .line 1286
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->nameWaits:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 1286
+    .line 1287
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->nameWaits:Z
 
-    .line 1287
+    .line 1288
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda29;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda29;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->post(Ljava/lang/Runnable;)Z
 
-    .line 1291
+    .line 1292
     return-void
 .end method
 
 .method notesOn()Z
     .registers 2
 
-    .line 1741
+    .line 1742
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesHost:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;
 
     if-eqz v0, :cond_a
@@ -10831,7 +10831,7 @@
 .method onScreen()Z
     .registers 3
 
-    .line 1125
+    .line 1126
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->listening:Z
 
     if-eqz v0, :cond_15
@@ -10880,7 +10880,7 @@
 .method overlayBottom()I
     .registers 3
 
-    .line 2308
+    .line 2309
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getBottom()I
@@ -10901,7 +10901,7 @@
 .method overlayTop()I
     .registers 2
 
-    .line 2304
+    .line 2305
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getTop()I
@@ -10914,7 +10914,7 @@
 .method playerBottomPx()I
     .registers 5
 
-    .line 2246
+    .line 2247
     :try_start_0
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
@@ -10932,22 +10932,22 @@
 
     if-lez v0, :cond_35
 
-    .line 2247
+    .line 2248
     const/4 v0, 0x2
 
     new-array v1, v0, [I
 
     new-array v0, v0, [I
 
-    .line 2248
+    .line 2249
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->getLocationInWindow([I)V
 
-    .line 2249
+    .line 2250
     invoke-virtual {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getLocationInWindow([I)V
 
-    .line 2250
+    .line 2251
     const/4 v2, 0x1
 
     aget v0, v0, v2
@@ -10980,15 +10980,15 @@
 
     return v0
 
-    .line 2253
+    .line 2254
     :cond_35
     goto :goto_37
 
-    .line 2252
+    .line 2253
     :catchall_36
     move-exception v0
 
-    .line 2254
+    .line 2255
     :goto_37
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->footerActions:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
 
@@ -11436,18 +11436,18 @@
 .method setBrightnessMirror(Z)V
     .registers 8
 
-    .line 1683
+    .line 1684
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorOn:Z
 
     if-ne p1, v0, :cond_5
 
     return-void
 
-    .line 1684
+    .line 1685
     :cond_5
     iput-boolean p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorOn:Z
 
-    .line 1686
+    .line 1687
     const/high16 v0, 0x3f800000    # 1.0f
 
     const/4 v1, 0x0
@@ -11461,7 +11461,7 @@
 
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 1687
+    .line 1688
     :cond_13
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirror:F
 
@@ -11493,14 +11493,14 @@
 
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorAnim:Landroid/animation/ValueAnimator;
 
-    .line 1688
+    .line 1689
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorAnim:Landroid/animation/ValueAnimator;
 
     const-wide/16 v3, 0xfa
 
     invoke-virtual {v2, v3, v4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 1689
+    .line 1690
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorAnim:Landroid/animation/ValueAnimator;
 
     new-instance v3, Landroid/view/animation/DecelerateInterpolator;
@@ -11511,7 +11511,7 @@
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 1690
+    .line 1691
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorAnim:Landroid/animation/ValueAnimator;
 
     new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda17;
@@ -11520,28 +11520,28 @@
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1694
+    .line 1695
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirrorAnim:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->start()V
     :try_end_4b
     .catchall {:try_start_a .. :try_end_4b} :catchall_4c
 
-    .line 1699
+    .line 1700
     goto :goto_5d
 
-    .line 1695
+    .line 1696
     :catchall_4c
     move-exception v2
 
-    .line 1696
+    .line 1697
     const-string v3, "ShoalQs"
 
     const-string v4, "brightness mirror"
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1697
+    .line 1698
     if-eqz p1, :cond_57
 
     goto :goto_58
@@ -11552,10 +11552,10 @@
     :goto_58
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mirror:F
 
-    .line 1698
+    .line 1699
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyMirror()V
 
-    .line 1700
+    .line 1701
     :goto_5d
     return-void
 .end method
@@ -11563,7 +11563,7 @@
 .method shadeFraction()F
     .registers 3
 
-    .line 1532
+    .line 1533
     iget v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedShade:F
 
     const/4 v1, 0x0
@@ -11586,27 +11586,27 @@
 .method showEditor(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
     .registers 4
 
-    .line 2078
+    .line 2079
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 2079
+    .line 2080
     :cond_5
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 2080
+    .line 2081
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 2081
+    .line 2082
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->finishEditFade()V
 
-    .line 2082
+    .line 2083
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->editor:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;
 
-    .line 2083
+    .line 2084
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -11615,14 +11615,14 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2084
+    .line 2085
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda65;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda65;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 2087
+    .line 2088
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda66;
 
     invoke-direct {v0, p0, p1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda66;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalEditView;)V
@@ -11631,17 +11631,17 @@
 
     invoke-direct {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fadeEdit(FLjava/lang/Runnable;)V
 
-    .line 2092
+    .line 2093
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2093
+    .line 2094
     return-void
 .end method
 
 .method showNotesPage(Z)V
     .registers 4
 
-    .line 1814
+    .line 1815
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->notesOn()Z
 
     move-result v0
@@ -11654,7 +11654,7 @@
 
     invoke-virtual {v0, p1, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost;->showNotes(ZZ)V
 
-    .line 1815
+    .line 1816
     :cond_c
     return-void
 .end method
@@ -11662,21 +11662,21 @@
 .method showPlayer(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;)V
     .registers 4
 
-    .line 2220
+    .line 2221
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 2221
+    .line 2222
     :cond_5
     invoke-static {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->close(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
-    .line 2222
+    .line 2223
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->player:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;
 
-    .line 2223
+    .line 2224
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getAlpha()F
@@ -11685,7 +11685,7 @@
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->setAlpha(F)V
 
-    .line 2224
+    .line 2225
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -11694,35 +11694,35 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2225
+    .line 2226
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda14;
 
     invoke-direct {v0, p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda14;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;)V
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 2226
+    .line 2227
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2227
+    .line 2228
     return-void
 .end method
 
 .method showPopup(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;)V
     .registers 6
 
-    .line 2270
+    .line 2271
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->popup:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 2271
+    .line 2272
     :cond_5
     iput-object p1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->popup:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;
 
-    .line 2272
+    .line 2273
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getAlpha()F
@@ -11731,7 +11731,7 @@
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->setAlpha(F)V
 
-    .line 2273
+    .line 2274
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -11740,7 +11740,7 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2274
+    .line 2275
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->animate()Landroid/view/ViewPropertyAnimator;
@@ -11749,7 +11749,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 2275
+    .line 2276
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->animate()Landroid/view/ViewPropertyAnimator;
@@ -11770,11 +11770,11 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2277
+    .line 2278
     :try_start_38
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
-    .line 2278
+    .line 2279
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-direct {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -11791,7 +11791,7 @@
 
     sget-object v3, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    .line 2277
+    .line 2278
     invoke-static {v2, v1, v3}, Landroid/graphics/RenderEffect;->createBlurEffect(FFLandroid/graphics/Shader$TileMode;)Landroid/graphics/RenderEffect;
 
     move-result-object v1
@@ -11800,21 +11800,21 @@
     :try_end_4f
     .catchall {:try_start_38 .. :try_end_4f} :catchall_50
 
-    .line 2281
+    .line 2282
     goto :goto_58
 
-    .line 2279
+    .line 2280
     :catchall_50
     move-exception v0
 
-    .line 2280
+    .line 2281
     const-string v1, "ShoalQs"
 
     const-string v2, "flashlight: no blur behind the popup"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2282
+    .line 2283
     :goto_58
     new-instance v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda37;
 
@@ -11822,10 +11822,10 @@
 
     invoke-virtual {p1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 2283
+    .line 2284
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->syncCollapsible()V
 
-    .line 2284
+    .line 2285
     return-void
 .end method
 
@@ -12018,14 +12018,14 @@
 .method syncExpansion()V
     .registers 10
 
-    .line 1505
+    .line 1506
     iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->started:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 1506
+    .line 1507
     :cond_5
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->readExpansion()F
 
@@ -12035,12 +12035,12 @@
 
     move-result v0
 
-    .line 1507
+    .line 1508
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->readShade(F)F
 
     move-result v1
 
-    .line 1510
+    .line 1511
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->adapter:Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;
 
     iget-object v2, v2, Lcom/android/systemui/samsung/quicksetting/SecQSPanelComposeAdapter;->qqsExpansionFraction:Lkotlinx/coroutines/flow/ReadonlyStateFlow;
@@ -12049,7 +12049,7 @@
 
     move-result-object v2
 
-    .line 1511
+    .line 1512
     instance-of v3, v2, Ljava/lang/Number;
 
     if-eqz v3, :cond_28
@@ -12069,7 +12069,7 @@
     :cond_28
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 1512
+    .line 1513
     :goto_2a
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedShade:F
 
@@ -12083,7 +12083,7 @@
 
     if-eqz v3, :cond_71
 
-    .line 1513
+    .line 1514
     cmpl-float v3, v2, v6
 
     if-lez v3, :cond_44
@@ -12100,14 +12100,14 @@
 
     iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->motionLog:Z
 
-    .line 1514
+    .line 1515
     :cond_44
     iput v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedShade:F
 
-    .line 1515
+    .line 1516
     invoke-static {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalCollapsed;->setShade(F)V
 
-    .line 1516
+    .line 1517
     iget-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->motionLog:Z
 
     if-eqz v3, :cond_71
@@ -12146,7 +12146,7 @@
 
     invoke-static {v5, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1518
+    .line 1519
     :cond_71
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
@@ -12162,7 +12162,7 @@
 
     return-void
 
-    .line 1519
+    .line 1520
     :cond_7e
     cmpl-float v2, v0, v6
 
@@ -12180,17 +12180,17 @@
 
     iput-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->motionLog:Z
 
-    .line 1520
+    .line 1521
     :cond_8e
     iput v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedE:F
 
-    .line 1521
+    .line 1522
     iput v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->appliedS:F
 
-    .line 1522
+    .line 1523
     invoke-direct {p0, v0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyExpansion(FF)V
 
-    .line 1523
+    .line 1524
     return-void
 .end method
 
@@ -12198,6 +12198,14 @@
     .registers 9
 
     .line 1073
+    iget-boolean v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->started:Z
+
+    if-nez v0, :cond_5
+
+    return-void
+
+    .line 1074
+    :cond_5
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->getHeight()I
@@ -12220,7 +12228,7 @@
 
     sub-int/2addr v0, v1
 
-    .line 1074
+    .line 1075
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->stackedHeader()I
 
     move-result v1
@@ -12235,7 +12243,7 @@
 
     sub-int/2addr v0, v1
 
-    .line 1075
+    .line 1076
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->scroll:Landroid/widget/ScrollView;
 
     invoke-virtual {v1}, Landroid/widget/ScrollView;->getWidth()I
@@ -12258,14 +12266,14 @@
 
     sub-int/2addr v1, v2
 
-    .line 1076
+    .line 1077
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
     invoke-virtual {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;->side()I
 
     move-result v2
 
-    if-lez v2, :cond_43
+    if-lez v2, :cond_48
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->column:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalColumn;
 
@@ -12275,11 +12283,11 @@
 
     add-int/2addr v1, v2
 
-    .line 1077
-    :cond_43
-    if-lez v0, :cond_1b3
+    .line 1078
+    :cond_48
+    if-lez v0, :cond_1b8
 
-    if-lez v1, :cond_1b3
+    if-lez v1, :cond_1b8
 
     iget-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->footerActions:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalHeader$Footer;
 
@@ -12287,34 +12295,34 @@
 
     move-result v2
 
-    if-gtz v2, :cond_51
+    if-gtz v2, :cond_56
 
-    goto/16 :goto_1b3
+    goto/16 :goto_1b8
 
-    .line 1078
-    :cond_51
+    .line 1079
+    :cond_56
     iget-boolean v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fingerDown:Z
 
     const/4 v3, 0x1
 
-    if-eqz v2, :cond_59
-
-    .line 1079
-    iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitWaits:Z
+    if-eqz v2, :cond_5e
 
     .line 1080
+    iput-boolean v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitWaits:Z
+
+    .line 1081
     return-void
 
-    .line 1082
-    :cond_59
+    .line 1083
+    :cond_5e
     new-instance v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;
 
     invoke-direct {v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;-><init>()V
 
-    .line 1083
+    .line 1084
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->height:I
 
-    .line 1084
+    .line 1085
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->brightness:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalBrightnessSlider;->getVisibility()I
@@ -12325,19 +12333,19 @@
 
     const/4 v5, 0x0
 
-    if-eq v0, v4, :cond_6d
+    if-eq v0, v4, :cond_72
 
     move v0, v3
 
-    goto :goto_6e
+    goto :goto_73
 
-    :cond_6d
+    :cond_72
     move v0, v5
 
-    :goto_6e
+    :goto_73
     iput-boolean v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderShown:Z
 
-    .line 1085
+    .line 1086
     const/high16 v0, 0x41e00000    # 28.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -12346,28 +12354,28 @@
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderLabel:I
 
-    .line 1086
+    .line 1087
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderEdge()I
 
     move-result v0
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderEdge:I
 
-    .line 1087
+    .line 1088
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->sliderBelow()Z
 
     move-result v0
 
     iput-boolean v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->sliderBelow:Z
 
-    .line 1088
+    .line 1089
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->tilesTop()I
 
     move-result v0
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->tilesTop:I
 
-    .line 1089
+    .line 1090
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->takesRoom()Z
@@ -12376,7 +12384,7 @@
 
     iput-boolean v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
-    .line 1090
+    .line 1091
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -12385,7 +12393,7 @@
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockGap:I
 
-    .line 1091
+    .line 1092
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->mediaDock:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock;->textHeight()I
@@ -12394,7 +12402,7 @@
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockText:I
 
-    .line 1092
+    .line 1093
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->getChildCount()I
@@ -12405,15 +12413,15 @@
 
     iput-object v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->pages:[[I
 
-    .line 1093
+    .line 1094
     move v0, v5
 
-    :goto_ad
+    :goto_b2
     iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->pages:[[I
 
     array-length v4, v4
 
-    if-ge v0, v4, :cond_c5
+    if-ge v0, v4, :cond_ca
 
     iget-object v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->pages:[[I
 
@@ -12433,10 +12441,10 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_ad
+    goto :goto_b2
 
-    .line 1094
-    :cond_c5
+    .line 1095
+    :cond_ca
     const/high16 v0, 0x42400000    # 48.0f
 
     invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->px(F)I
@@ -12445,7 +12453,7 @@
 
     iput v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->circle:I
 
-    .line 1095
+    .line 1096
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -12466,29 +12474,29 @@
 
     iput-boolean v0, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->textFitsSmallTile:Z
 
-    .line 1096
+    .line 1097
     invoke-direct {p0, v2, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->chooseBeside(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;I)[I
 
     move-result-object v0
 
-    .line 1097
-    if-nez v0, :cond_ee
+    .line 1098
+    if-nez v0, :cond_f3
 
     invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->dockInRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_ee
+    if-eqz v1, :cond_f3
 
     move v1, v3
 
-    goto :goto_ef
+    goto :goto_f4
 
-    :cond_ee
+    :cond_f3
     move v1, v5
 
-    .line 1098
-    :goto_ef
+    .line 1099
+    :goto_f4
     iget-boolean v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
     xor-int/lit8 v6, v1, 0x1
@@ -12497,81 +12505,81 @@
 
     iput-boolean v4, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
 
-    .line 1099
-    if-nez v0, :cond_fd
+    .line 1100
+    if-nez v0, :cond_102
 
     invoke-direct {p0, v2}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pillRow(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;)I
 
     move-result v4
 
-    goto :goto_fe
+    goto :goto_103
 
-    :cond_fd
+    :cond_102
     move v4, v5
 
-    .line 1100
-    :goto_fe
+    .line 1101
+    :goto_103
     iget v6, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->height:I
 
     add-int/2addr v6, v4
 
     iput v6, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->height:I
 
-    .line 1101
-    if-eqz v0, :cond_108
+    .line 1102
+    if-eqz v0, :cond_10d
 
     aget v6, v0, v5
 
-    goto :goto_10e
+    goto :goto_113
 
-    :cond_108
+    :cond_10d
     iget v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
 
     invoke-static {v2, v6}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->choose(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;F)I
 
     move-result v6
 
-    :goto_10e
-    if-eqz v0, :cond_113
+    :goto_113
+    if-eqz v0, :cond_118
 
     aget v0, v0, v3
 
-    goto :goto_114
+    goto :goto_119
 
-    :cond_113
+    :cond_118
     move v0, v5
 
-    .line 1102
-    :goto_114
-    if-lez v4, :cond_117
+    .line 1103
+    :goto_119
+    if-lez v4, :cond_11c
 
-    goto :goto_118
+    goto :goto_11d
 
-    :cond_117
+    :cond_11c
     move v3, v5
 
-    :goto_118
+    :goto_11d
     invoke-direct {p0, v0, v1, v3}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->standBeside(IZZ)V
 
-    .line 1103
+    .line 1104
     iget v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitStep:I
 
-    if-ne v6, v3, :cond_12a
+    if-ne v6, v3, :cond_12f
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
-    if-eqz v3, :cond_12a
+    if-eqz v3, :cond_12f
 
     iget-object v3, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     iget v3, v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;->perRow:I
 
-    if-ne v3, v0, :cond_12a
+    if-ne v3, v0, :cond_12f
 
     return-void
 
-    .line 1104
-    :cond_12a
+    .line 1105
+    :cond_12f
     iget v3, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->height:I
 
     iget-boolean v2, v2, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit$Room;->dockShown:Z
@@ -12638,10 +12646,10 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1106
+    .line 1107
     iput v6, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitStep:I
 
-    .line 1107
+    .line 1108
     iget-object v1, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fit:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;
 
     iget v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->density:F
@@ -12654,38 +12662,38 @@
 
     move-result-object v0
 
-    .line 1108
+    .line 1109
     invoke-direct {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->cancelFit()V
 
-    .line 1109
-    if-eqz v1, :cond_1af
+    .line 1110
+    if-eqz v1, :cond_1b4
 
     invoke-virtual {p0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->onScreen()Z
 
     move-result v2
 
-    if-nez v2, :cond_188
+    if-nez v2, :cond_18d
 
-    goto :goto_1af
+    goto :goto_1b4
 
-    .line 1113
-    :cond_188
+    .line 1114
+    :cond_18d
     const/4 v2, 0x2
 
     new-array v2, v2, [F
 
-    fill-array-data v2, :array_1b4
+    fill-array-data v2, :array_1ba
 
     invoke-static {v2}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
     move-result-object v2
 
-    .line 1114
+    .line 1115
     const-wide/16 v3, 0x12c
 
     invoke-virtual {v2, v3, v4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 1115
+    .line 1116
     new-instance v3, Landroid/view/animation/DecelerateInterpolator;
 
     const/high16 v4, 0x3fc00000    # 1.5f
@@ -12694,36 +12702,38 @@
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 1116
+    .line 1117
     new-instance v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;
 
     invoke-direct {v3, p0, v1, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView$$ExternalSyntheticLambda8;-><init>(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1119
+    .line 1120
     iput-object v2, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->fitAnim:Landroid/animation/ValueAnimator;
 
-    .line 1120
+    .line 1121
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 1121
+    .line 1122
     return-void
-
-    .line 1110
-    :cond_1af
-    :goto_1af
-    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
 
     .line 1111
+    :cond_1b4
+    :goto_1b4
+    invoke-direct {p0, v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->applyFit(Lcom/android/systemui/samsung/quicksetting/shoal/ShoalFit;)V
+
+    .line 1112
     return-void
 
-    .line 1077
-    :cond_1b3
-    :goto_1b3
+    .line 1078
+    :cond_1b8
+    :goto_1b8
     return-void
 
-    :array_1b4
+    nop
+
+    :array_1ba
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -12783,7 +12793,7 @@
 .method tilePage()I
     .registers 2
 
-    .line 1795
+    .line 1796
     iget-object v0, p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPanelView;->pager:Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;
 
     invoke-virtual {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalPager;->currentPage()I

@@ -37,7 +37,8 @@ final class SlimLogic {
     static final String KEY_SIDEBAR_NO_LABELS = "recent_app_sidebar_disable_labels";
     static final String KEY_SIDEBAR_BG_COLOR = "recent_app_sidebar_bg_color";
     static final String KEY_SIDEBAR_TEXT_COLOR = "recent_app_sidebar_text_color";
-    /** The system's screen pinning switch (Settings.System, Settings > Security > Pin windows): the pin button. */
+    /** The system's screen pinning switch (Settings.System; More security settings >
+     *  Allow apps to be pinned to screen): the pin button. */
     static final String KEY_LOCK_TO_APP = "lock_to_app_enabled";
     /** Every key above: a change closes an open panel (RecentController.SettingsObserver.update -> hideRecents). */
     static final String[] PANEL_KEYS = {KEY_GRAVITY, KEY_SCALE, KEY_EXPANDED_MODE, KEY_MAX_APPS, KEY_CORNER_RADIUS,

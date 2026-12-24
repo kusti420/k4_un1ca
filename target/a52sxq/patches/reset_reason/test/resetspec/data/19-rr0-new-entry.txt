@@ -1,0 +1,11 @@
+# real: same lab phone two days later in recovery: write 738, read 737, but rr=0; entry not saved
+kernel=5.4
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=737
+rwc_now=738
+rr=0
+prev_boot_t=1700000000
+boot_t=missing
+android_shutdown_t=missing
+console_end=missing

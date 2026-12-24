@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Mod muzică doar cu butoane, cu Android oprit. Dezactivat: Abyss nu lasă nicio urmă în sistem până când nu îl activați</string>
+    <string name="sec_ext_abyss_title">Centru de control Abyss</string>
+    <string name="sec_ext_abyss_summary">Intrare în Abyss, Bluetooth, internet, module</string>
+    <string name="k4_diagnostics_title">Diagnosticare avansată</string>
+    <string name="k4_diagnostics_summary">Înregistrați evenimentele dispozitivului și partajați un fișier ZIP de diagnosticare</string>
+    <string name="sec_ext_aod_brightness_title">Luminozitate AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Maximă (veche)</string>
+    <string name="k4_reset_title">Ce recovery este instalat?</string>
+    <string name="k4_reset_unknown">Nu sunt sigur</string>
+    <string name="k4_reset_stop">Resetare oprită. Verificați recovery-ul și citiți instrucțiunile de mai sus.</string>
+    <string name="k4_reset_help">Setările pot reseta acest telefon doar cu recovery-ul Samsung sau K4. Dacă nu sunteți sigur, anulați. Salvați fișierele în afara telefonului și verificați parola contului Google. Pentru a șterge definitiv aplicațiile, setările și fișierele interne, deschideți manual recovery-ul.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → tastați yes și confirmați. Swipe to Factory Reset păstrează fișierele interne.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → tastați yes și confirmați. Reporniți în OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Ecran mai luminos pentru HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Crește luminozitatea ecranului cât timp se afișează videoclipuri și fotografii HDR. Dezactivați pentru a păstra luminozitatea normală.</string>
+    <string name="sec_ext_adaptive_delay_title">Întârziere cursivitate adaptabilă</string>
+    <string name="sec_ext_adaptive_delay_summary">Trece la 60 Hz la %1$s după ultima atingere; în lumină slabă rămâne la 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Folosit doar când Cursivitate mișcare este setată la Adaptabilă</string>
+    <string name="sec_ext_home_depth_clock_title">Ceas cu adâncime pe ecranul Acasă</string>
+    <string name="sec_ext_home_depth_clock_summary">Ceas mare în spatele persoanei sau obiectului dintr-un fundal creat cu editorul din Galerie. Apare doar pe ecranul Acasă, chiar dacă fundalul este setat pentru ambele ecrane</string>
+    <string name="sec_ext_home_depth_clock_position_title">Poziție ceas</string>
+    <string name="sec_ext_home_depth_clock_color_title">Culoare ceas</string>
+    <string name="sec_ext_home_depth_clock_style_title">Stil ceas</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Modificați în Fundal și stil &gt; Galerie: alegeți imaginea, apoi Setare ca fundal &gt; Ecran Acasă</string>
+    <string name="sec_ext_zram_zstd_title">Comprimare RAM mai puternică (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Încap mai multe aplicații în memorie, dar se folosește mai mult CPU. Se aplică după repornire.</string>
+    <string name="sec_ext_pure_black_title">Mod întunecat negru pur</string>
+    <string name="sec_ext_pure_black_summary">Folosește negru real în loc de gri închis în aplicațiile care urmează tema întunecată Android. Cardurile și panourile proprii One UI nu se schimbă.</string>
+    <string name="sec_ext_shoal_qs_title">Panou rapid IchthysOS (experimental)</string>
+    <string name="sec_ext_shoal_qs_summary">Butoane rapide în aspectul IchthysOS. Grila și butoanele din Good Lock QuickStar și aspectul panoului rapid One UI nu se aplică în acest mod. Bara de stare repornește la schimbare</string>
+    <string name="sec_ext_shoal_accent_title">Culoare de accent</string>
+    <string name="sec_ext_shoal_accent_summary">Butoanele active, punctele, secundele ceasului și glisoarele în culoarea temei, ca în IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Ceas în panoul restrâns</string>
+    <string name="sec_ext_shoal_clock_summary">Ceasul IchthysOS cu secunde și în panoul restrâns. Bara de stare repornește când modificați această opțiune</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Vibrații la butoane</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Vibrează la activarea sau dezactivarea unui buton și la apăsare lungă</string>
+    <string name="sec_ext_shoal_slider_title">Glisor de luminozitate</string>
+    <string name="sec_ext_shoal_slider_summary">Afișează glisorul de luminozitate în panoul rapid</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Glisor luminozitate sub butoane</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Plasează glisorul de luminozitate sub butoane</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Vibrații la glisorul de luminozitate</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Vibrează în timp ce trageți glisorul de luminozitate</string>
+    <string name="sec_ext_shoal_auto_pills_title">Butoane de luminozitate automată</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Afișează lângă glisor butoanele de luminozitate minimă și luminozitate automată</string>
+    <string name="sec_ext_shoal_floor_title">Luminozitate automată minimă</string>
+    <string name="sec_ext_shoal_floor_summary">Luminozitatea automată nu coboară niciodată sub minimul setat pe glisor</string>
+    <string name="sec_ext_shoal_weather_title">Meteo în antet</string>
+    <string name="sec_ext_shoal_weather_summary">Starea vremii, temperatura și maxima și minima zilei din One UI Weather</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Păstrare loc pentru player</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Păstrează spațiul playerului media fixat când nu se redă nimic</string>
+    <string name="sec_ext_shoal_dock_custom_title">Al patrulea buton media</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Adaugă prima acțiune personalizată a aplicației în playerul media fixat</string>
+    <string name="sec_ext_shoal_show_edit_title">Buton de editare</string>
+    <string name="sec_ext_shoal_show_edit_summary">Afișează butonul care deschide editorul de butoane</string>
+    <string name="sec_ext_shoal_notes_title">Pagina de note</string>
+    <string name="sec_ext_shoal_notes_summary">O pagină de note în stânga butoanelor</string>
+    <string name="sec_ext_slim_recents_title">Recente Slim (experimental)</string>
+    <string name="sec_ext_slim_recents_summary">Butonul Recente deschide un panou lateral cu aplicații recente, ca în IchthysOS, în loc de ecranul Recente din One UI. Gesturile de glisare deschid în continuare ecranul One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Utilizare Recente Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Panou</string>
+    <string name="sec_ext_slim_recents_gravity_title">Poziție panou</string>
+    <string name="sec_ext_slim_recents_scale_title">Dimensiune panou</string>
+    <string name="sec_ext_slim_recents_expanded_title">Miniaturi pe carduri</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Număr maxim de aplicații</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Raza colțurilor cardurilor</string>
+    <string name="sec_ext_slim_recents_animation_title">Animație la deschidere și închidere</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Aplicații ascunse</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Pachet de pictograme</string>
+    <string name="sec_ext_slim_recents_membar_category">Bară de memorie</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Afișare bară RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Afișează o bară de utilizare a memoriei în partea de sus a panoului</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Apăsare lungă pentru închidere totală</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Apăsați lung bara de memorie pentru a închide toate aplicațiile recente, cu excepția celor preferate</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Culoare bară RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Culoare text RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Bară laterală de aplicații</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Afișare bară laterală de aplicații</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">O coloană de aplicații alese pe cealaltă margine a ecranului cât timp panoul e deschis. Glisați o aplicație în lateral ca să pornească la închiderea recentelor</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Aplicații din bara laterală</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Dimensiune bară laterală</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Ascundere nume aplicații</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Deschidere odată cu panoul</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Culoare fundal bară laterală</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Culoare text bară laterală</string>
+    <string name="sec_ext_slim_recents_tips_title">Sfaturi</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Aplicația anterioară</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Apăsați din nou Recente pentru a trece la aplicația anterioară.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Opțiuni card</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Atingeți lung un card pentru informații despre aplicație, ecran divizat și oprire forțată sau atingeți lung pictograma pentru a o face preferată.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Închidere totală</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Apropiați degetele pe listă pentru a închide toate aplicațiile.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Fixare aplicație</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Cu opțiunea „Permiteți fixarea aplicațiilor pe ecran” activată în „Mai multe setări de securitate”, pioneza de pe cardul aplicației curente o fixează.</string>
+    <string name="sec_ext_oneui6_volume_title">Glisor de volum One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Glisorul de volum One UI din IchthysOS: capsulă îngustă cu treapta curentă</string>
+    <string name="keywords_sec_ext_screen_resolution">Rezoluție ecran, Rezoluție, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Afișare în ecranul Aplicații</string>
+    <string name="sec_ext_drawer_icon_summary">Adaugă o pictogramă Setări K4_UN1CA în ecranul Aplicații</string>
+    <string name="sec_ext_charging_in_use_title">Viteză maximă de încărcare în utilizare</string>
+    <string name="sec_ext_charging_in_use_summary">Nu încetinește încărcarea când telefonul se încălzește în timpul utilizării. Încarcă mai repede, dar telefonul se încălzește mai mult. Protecția la temperatură a bateriei rămâne activă.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Rezoluția anterioară va fi restabilită în %1$d s.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Păstrați această rezoluție?</string>
+    <string name="sec_ext_screen_resolution_custom">Personalizată</string>
+    <string name="sec_ext_screen_resolution_keep">Păstrare</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ nativă</string>
+    <string name="sec_ext_screen_resolution_revert">Revenire</string>
+    <string name="sec_ext_screen_resolution_title">Rezoluție ecran</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Zoom ecran nu este disponibil la 540p. Comutați rezoluția ecranului la HD+ sau Nativă pentru a-l modifica.</string>
+    <string name="sec_ext_category_home_clock">Ceas pe ecranul Acasă</string>
+    <string name="sec_ext_category_experimental">Experimental</string>
+    <string name="sec_ext_category_kernel">Nucleu</string>
+    <string name="sec_ext_category_graphics">Grafică</string>
+    <string name="sec_ext_category_performance">Baterie și memorie</string>
+    <string name="sec_ext_gpu_driver_active_title">Driver GPU în uz</string>
+    <string name="sec_ext_gpu_driver_title">Driver GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (activ)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Această pornire fără root folosește driverul producătorului. Selecția este salvată pentru pornirile cu root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">%1$s selectat. Reporniți pentru a-l folosi.</string>
+    <string name="sec_ext_gpu_driver_restart_title">O repornire este necesară</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s va fi folosit după repornire. Până atunci, %2$s rămâne activ.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Reporniți acum</string>
+    <string name="sec_ext_gpu_driver_failed_title">Schimbarea driverului GPU anulată</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Telefonul nu a terminat de pornit cu %1$s, așa că a revenit la %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (activ, montat de %2$s)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s montează %1$s, deci acesta este folosit indiferent de selecția de aici. Pentru alt driver, dezactivați modulul %3$s în %2$s și reporniți.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">managerul dvs. de root</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (în /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Driverul modulului %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Driver adăugat</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (adăugat: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (modul %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Driver GPU indisponibil</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s lipsește sau este deteriorat, așa că se folosește %2$s.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Driver GPU neinstalat</string>
+    <string name="sec_ext_gpu_driver_add_title">Adăugare driver…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Instalați un driver Adreno dintr-un fișier zip (un modul de driver sau doar bibliotecile)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Se verifică driverul…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">%1$s adăugat</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Îl folosiți ca driver GPU? Se instalează la următoarea repornire. Dacă telefonul nu termină de pornit cu el, repornirea următoare revine la %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Utilizare</string>
+    <string name="sec_ext_gpu_driver_add_later">Ulterior</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Driverul nu a fost adăugat</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Niciun driver Adreno în acest fișier (lipsește libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Acest driver are doar biblioteci pe 32 de biți (lib/). Telefonul are nevoie de cele pe 64 de biți (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Driverul este incomplet. Lipsesc: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s nu este o bibliotecă ARM pe 64 de biți.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Acest fișier nu este o bibliotecă de driver Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s nu are versiune Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Driverul este prea mare (peste %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Acesta nu este un fișier zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s este deja în listă.</string>
+    <string name="sec_ext_gpu_driver_err_space">Spațiu de stocare insuficient.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Fișierul nu a putut fi citit sau copiat.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Eliminare driver…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Eliminare driver</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s provine din modulul %3$s din %2$s. Pentru a-l elimina, dezinstalați sau dezactivați modulul în %2$s și reporniți. Îl ascundeți din această listă în schimb?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s este montat de %2$s din modulul %3$s și este în uz indiferent de selecția de aici. Pentru a-l elimina, dezinstalați sau dezactivați modulul în %2$s și reporniți.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Ascundere</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Ștergeți %1$s? Fișierele se șterg la următoarea repornire.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Ștergeți %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Ștergere</string>
+    <string name="sec_ext_gpu_driver_cancel">Anulare</string>
+    <string name="sec_ext_kbhealth_title">Starea keybox</string>
+    <string name="sec_ext_kbhealth_checking">Se verifică…</string>
+    <string name="sec_ext_kbhealth_valid">Valabil până la %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Expiră la %1$s. Nu s-a putut verifica dacă este revocat (offline?)</string>
+    <string name="sec_ext_kbhealth_expired">A expirat la %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">REVOCAT (cheie compromisă)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">REVOCAT (vulnerabilitate software)</string>
+    <string name="sec_ext_kbhealth_revoked_other">REVOCAT de Google</string>
+    <string name="sec_ext_kbhealth_suspended">Suspendat de Google</string>
+    <string name="sec_ext_kbhealth_software">Keybox software: nu trece verificarea de integritate a dispozitivului</string>
+    <string name="sec_ext_kbhealth_unreadable">S-a găsit un keybox, dar nu poate fi citit</string>
+    <string name="sec_ext_kbhealth_none">Niciun keybox găsit</string>
+    <string name="sec_ext_kbhealth_none_rom">Niciun modul keybox găsit. Se folosește keybox-ul ROM de mai sus.</string>
+    <string name="sec_ext_kbhealth_unavailable">Stare indisponibilă. Atingeți pentru a verifica din nou.</string>
+    <string name="sec_ext_kbhealth_source">De la %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Atenție</string>
+    <string name="sec_ext_kbhealth_warn_vending">Play Store nu este în lista de ținte a modulului keybox</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Două straturi Play Integrity active: dezactivați comutatorul Play Integrity Fix sau modulul PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Două straturi Play Integrity active: dezactivați acest comutator sau modulul PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Dezactivat: modulul %1$s gestionează Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Reîmprospătare profil Play</string>
+    <string name="sec_ext_play_profile_summary">Șterge datele Play Store ca să înregistreze din nou acest dispozitiv</string>
+    <string name="sec_ext_play_profile_dialog_title">Reîmprospătați profilul Play?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Datele Play Store (setări, istoric de căutare) vor fi șterse. Aplicațiile și contul Google rămân. Reporniți apoi telefonul și deschideți Play Store.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Ștergere</string>
+    <string name="sec_ext_play_profile_dialog_negative">Anulare</string>
+    <string name="sec_ext_play_profile_done">Datele Play Store au fost șterse. Reporniți, apoi deschideți Play Store.</string>
+    <string name="sec_ext_play_profile_failed">Datele Play Store nu au putut fi șterse</string>
+    <string name="sec_ext_kernel_active_title">Nucleu în uz</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Nu este un nucleu integrat\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">un nucleu neintegrat</string>
+    <string name="sec_ext_kernel_title">Schimbare nucleu…</string>
+    <string name="sec_ext_kernel_summary">Integrate: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Nucleu</string>
+    <string name="sec_ext_kernel_list_running">%1$s - rulează</string>
+    <string name="sec_ext_kernel_switch_title">Treceți la %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Reinstalați %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Nucleu experimental: este posibil să nu pornească sau ca unele funcții să nu meargă.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, nucleul mai vechi, compilat cu acest ROM. Root inclus (ReSukiSU cu ascundere root SUSFS). Unele actualizări de sistem Google Play mai noi nu funcționează cu el.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 cu root (ReSukiSU) ca modul, fără ascundere root SUSFS. Reporniri aleatorii raportate pe unele telefoane; o remediere nu este încă confirmată.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, nucleul instalat implicit de acest ROM. Root (ReSukiSU) și ascundere root SUSFS integrate. Reporniri aleatorii raportate pe unele telefoane; remediere neconfirmată.</string>
+    <string name="sec_ext_kernel_msg_how">Telefonul repornește în TWRP, instalează nucleul și repornește singur (cam un minut). Nu îl atingeți între timp.</string>
+    <string name="sec_ext_kernel_msg_default">Aceasta rescrie nucleul acestei versiuni de ROM (boot, vendor_boot și dtbo), exact cum îl instalează ROM-ul.</string>
+    <string name="sec_ext_kernel_msg_rollback">Dacă telefonul nu pornește: deschideți TWRP (opriți, apoi țineți apăsat Volum sus + Pornire cu un cablu USB conectat), atingeți Install și instalați %1$s. Rămâne acolo cât timp este selectat alt nucleu.</string>
+    <string name="sec_ext_kernel_msg_ota">O actualizare de ROM păstrează %2$s: instalează noua versiune, apoi pachetul %2$s integrat în ea. Dacă nu reușește, telefonul pornește cu %1$s și această pagină vă anunță.</string>
+    <string name="sec_ext_kernel_install">Repornire și instalare</string>
+    <string name="sec_ext_kernel_cancel">Anulare</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Se pregătește nucleul…</string>
+    <string name="sec_ext_kernel_err_title">Nucleul nu a fost schimbat</string>
+    <string name="sec_ext_kernel_err_damaged">Pachetul integrat %1$s este deteriorat (sumă de control greșită). Nu s-a modificat nimic.</string>
+    <string name="sec_ext_kernel_err_space">Spațiu de stocare insuficient pentru pachetele de nucleu. Nu s-a modificat nimic.</string>
+    <string name="sec_ext_kernel_err_space_at">Spațiu insuficient în %1$s (%2$d MB liberi, %3$d MB necesari). Nu s-a modificat nimic.</string>
+    <string name="sec_ext_kernel_msg_lock">Telefonul are blocare de ecran: recovery-ul poate cere codul PIN, modelul sau parola înainte de instalarea nucleului. Introduceți-le acolo pentru a continua.</string>
+    <string name="sec_ext_kernel_err_io">Fișierele de instalare nu au putut fi pregătite. Nu s-a modificat nimic.</string>
+    <string name="sec_ext_kernel_err_queued">O altă sarcină de recovery așteaptă deja. Reporniți în recovery ca să ruleze, apoi încercați din nou. Dacă nu ați pornit-o dvs., salvați mai întâi datele, deoarece le-ar putea șterge.</string>
+    <string name="sec_ext_kernel_err_reboot">Telefonul nu a putut reporni în TWRP. Nu s-a modificat nimic.</string>
+    <string name="sec_ext_kernel_warn_tethering">Acest ROM nu a putut verifica dacă %1$s poate rula Tethering versiunea %2$s. Dacă nu poate, este posibil ca telefonul să nu pornească cu %1$s. Atunci reporniți în TWRP, instalați din nou acest ROM și păstrați nucleul actual.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s nu poate rula Tethering versiunea %2$s, instalată de o actualizare de sistem Google Play: telefonul nu ar porni. Nucleul actual (%3$s) este păstrat.</string>
+    <string name="sec_ext_kernel_switch_anyway">Schimbare oricum</string>
+    <string name="sec_ext_kernel_err_tethering">Acest ROM nu poate confirma că %1$s acceptă Tethering versiunea %2$s. Păstrați nucleul actual (%3$s). Instalarea manuală %1$s în TWRP sare peste verificare și poate cauza o buclă de pornire. Așteptați o versiune de ROM compatibilă.</string>
+    <string name="sec_ext_kernel_done_title">Nucleu instalat</string>
+    <string name="sec_ext_kernel_done_summary">%1$s rulează (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Schimbarea nucleului nu s-a finalizat</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s nu a fost instalat sau nu a pornit. Rulează: %2$s (Linux %3$s). Jurnal TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Înapoi la %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s a fost înlocuit cu %1$s, nucleul acestui ROM: o instalare din TWRP face asta (o actualizare de ROM păstrează nucleul ales). Folosiți Schimbare nucleu… pentru a reinstala %2$s.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Actualizarea la K4_UN1CA %3$s nu a reinstalat %2$s (motiv: %4$s); rulează %1$s, nucleul acestui ROM. Reinstalați %2$s din Schimbare nucleu…. Jurnal: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s nu este integrat în K4_UN1CA %3$s, așa că actualizarea a lăsat %1$s, nucleul acestei versiuni de ROM.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Automată</item>
+        <item>Automată, mai luminoasă</item>
+        <item>Cea mai mică</item>
+        <item>Redusă</item>
+        <item>Medie</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 secundă</item>
+        <item>1,5 secunde</item>
+        <item>2 secunde</item>
+        <item>2,5 secunde</item>
+        <item>3 secunde</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Automată (în spatele subiectului)</item>
+        <item>Sus</item>
+        <item>Mijloc</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Automată</item>
+        <item>Alb</item>
+        <item>Culoarea temei</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (original, 2021)</item>
+        <item>V@0530.55.1 (original, 2025)</item>
+        <item>V@0849.0 (sept. 2025, implicit)</item>
+        <item>V@0863.1 (dec. 2025)</item>
+    </string-array>
+</resources>

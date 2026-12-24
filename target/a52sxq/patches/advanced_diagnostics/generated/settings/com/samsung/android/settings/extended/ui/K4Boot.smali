@@ -26,6 +26,16 @@
 
 
 # direct methods
+.method public static synthetic $r8$lambda$J4pBJ97RDK-8jfO7LHjeDSwduco(Ljava/lang/String;)Ljava/lang/String;
+    .registers 1
+
+    invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static constructor <clinit>()V
     .registers 2
 
@@ -215,19 +225,19 @@
 .method private static consoleBlock(Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/String;
     .registers 14
 
-    .line 362
+    .line 361
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 364
+    .line 363
     const-string v1, "\n"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 365
+    .line 364
     const/4 v2, 0x0
 
     aget-object v3, p1, v2
@@ -249,11 +259,11 @@
     :cond_1b
     move-object v3, v4
 
-    .line 366
+    .line 365
     :goto_1c
     array-length v5, p1
 
-    .line 367
+    .line 366
     :goto_1d
     const/4 v6, 0x1
 
@@ -273,7 +283,7 @@
 
     aget-object v7, p1, v7
 
-    .line 368
+    .line 367
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
     move-result v7
@@ -298,7 +308,7 @@
 
     goto :goto_1d
 
-    .line 369
+    .line 368
     :cond_43
     move p2, v5
 
@@ -307,7 +317,7 @@
 
     if-ge p2, v2, :cond_68
 
-    .line 370
+    .line 369
     const-string v2, "previous_console_"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -338,12 +348,12 @@
 
     invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 369
+    .line 368
     add-int/lit8 p2, p2, 0x1
 
     goto :goto_44
 
-    .line 372
+    .line 371
     :cond_68
     invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -365,7 +375,7 @@
     :cond_76
     move-object p1, v4
 
-    .line 373
+    .line 372
     :goto_77
     const-string p2, "[A-Za-z0-9_]{1,80}"
 
@@ -380,7 +390,7 @@
     :cond_80
     move-object p0, v4
 
-    .line 375
+    .line 374
     :goto_81
     invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -413,7 +423,7 @@
 
     move-result-object p2
 
-    .line 376
+    .line 375
     :goto_9e
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -472,7 +482,7 @@
 
     move-result-object p0
 
-    .line 373
+    .line 372
     return-object p0
 .end method
 
@@ -1132,31 +1142,35 @@
     .registers 3
 
     .line 87
-    const-string v0, "sys.k4.reset_reason"
+    const-string v0, "sys.k4.reset_verdict"
 
     invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
+    .line 88
     const-string v1, "sys.boot.reason"
 
     invoke-static {v1}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 88
     const-string v2, "ro.boot.bootreason"
 
     invoke-static {v2}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    filled-new-array {v0, v1, v2}, [Ljava/lang/String;
+    filled-new-array {v1, v2}, [Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->reason([Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 87
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->reason([Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->why(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1991,7 +2005,7 @@
 .method private static safe(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 381
+    .line 380
     if-eqz p0, :cond_b
 
     const-string v0, "[a-z0-9_:,=]{1,600}"
@@ -2486,7 +2500,7 @@
 .end method
 
 .method static summary(Landroid/content/Context;)Ljava/lang/String;
-    .registers 21
+    .registers 19
 
     .line 314
     invoke-static/range {p0 .. p0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->enabled(Landroid/content/Context;)Z
@@ -2742,58 +2756,42 @@
 
     .line 339
     :cond_bf
-    const-string v0, "unknown"
-
-    if-eqz v2, :cond_c8
+    if-eqz v2, :cond_c6
 
     invoke-static {}, Lcom/samsung/android/settings/extended/ui/K4Boot;->reason()Ljava/lang/String;
 
-    move-result-object v14
+    move-result-object v0
 
-    goto :goto_c9
+    goto :goto_c8
 
-    :cond_c8
-    move-object v14, v0
+    :cond_c6
+    const-string v0, "unknown"
 
     .line 340
-    :goto_c9
-    if-eqz v2, :cond_d5
+    :goto_c8
+    const-string v14, "events"
 
-    const-string v0, "sys.k4.reset_raw"
+    invoke-interface {v1, v14, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v14
 
-    move-result-object v0
+    invoke-static {v14, v4}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->history(Ljava/lang/String;Z)Ljava/lang/String;
 
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->raw(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
+    move-result-object v14
 
     .line 341
-    :cond_d5
-    const-string v15, "events"
+    const-string v15, "versions"
 
     invoke-interface {v1, v15, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v15
 
-    invoke-static {v15, v4}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->history(Ljava/lang/String;Z)Ljava/lang/String;
+    invoke-static {v15, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->history(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object v15
 
-    .line 342
-    const-string v4, "versions"
-
-    invoke-interface {v1, v4, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4, v3}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->history(Ljava/lang/String;Z)Ljava/lang/String;
-
-    move-result-object v4
-
-    .line 345
-    if-eqz v2, :cond_f5
+    .line 344
+    if-eqz v2, :cond_e8
 
     const-string v7, "prev_reset_raw"
 
@@ -2805,104 +2803,92 @@
 
     move-result-object v7
 
-    .line 346
-    :cond_f5
-    if-eqz v2, :cond_fa
+    .line 345
+    :cond_e8
+    if-eqz v2, :cond_ed
 
-    const-string v17, "current"
+    const-string v16, "current"
 
-    goto :goto_fc
+    goto :goto_ef
 
-    :cond_fa
-    const-string v17, "last_recorded"
+    :cond_ed
+    const-string v16, "last_recorded"
 
-    :goto_fc
-    move-object/from16 v3, v17
+    :goto_ef
+    move-object/from16 v3, v16
 
-    move/from16 v17, v2
-
-    const/4 v2, 0x0
-
-    invoke-static {v1, v2, v3}, Lcom/samsung/android/settings/extended/ui/K4Boot;->factsBlock(Landroid/content/SharedPreferences;ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 347
-    const-string v3, "previous_recorded"
-
-    move/from16 v16, v9
-
-    const/4 v9, 0x1
-
-    invoke-static {v1, v9, v3}, Lcom/samsung/android/settings/extended/ui/K4Boot;->factsBlock(Landroid/content/SharedPreferences;ILjava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, v4, v3}, Lcom/samsung/android/settings/extended/ui/K4Boot;->factsBlock(Landroid/content/SharedPreferences;ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
+    .line 346
+    const-string v4, "previous_recorded"
+
+    move/from16 v16, v2
+
+    const/4 v2, 0x1
+
+    invoke-static {v1, v2, v4}, Lcom/samsung/android/settings/extended/ui/K4Boot;->factsBlock(Landroid/content/SharedPreferences;ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v4, Lcom/samsung/android/settings/extended/ui/K4Boot$$ExternalSyntheticLambda0;
+
+    invoke-direct {v4}, Lcom/samsung/android/settings/extended/ui/K4Boot$$ExternalSyntheticLambda0;-><init>()V
+
     .line 348
-    const-string v9, "sys.k4.reset_cause"
+    move/from16 v17, v9
 
-    invoke-static {v9}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
+    const-string v9, "os.version"
 
-    move-result-object v9
-
-    invoke-static {v9}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->cause(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v9, v12}, Ljava/lang/System;->getProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 349
-    const-string v18, "persist.sys.bootreset_history"
+    .line 347
+    invoke-static {v4, v9}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->resetFacts(Ljava/util/function/Function;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static/range {v18 .. v18}, Lcom/samsung/android/settings/extended/ui/K4Boot;->property(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v18
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
     move-object/from16 p0, v10
 
-    invoke-static/range {v18 .. v18}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->resetHistory(Ljava/lang/String;)Ljava/lang/String;
+    const-string v10, "boot_capture="
 
-    move-result-object v10
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-object/from16 v18, v1
+    move-result-object v9
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v5
 
-    move-object/from16 v19, v12
+    const-string v9, "\nboot_reason="
 
-    const-string v12, "boot_capture="
+    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v5
 
-    move-result-object v1
-
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v5, "\nboot_reason="
-
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v5, "\nreset_raw="
-
-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, "\nboot_history="
+    const-string v5, "\nboot_history="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v5, "\nboot_releases="
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2910,19 +2896,9 @@
 
     move-result-object v0
 
-    const-string v1, "\nboot_releases="
+    const-string v5, "\nboot_notice="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "\nboot_notice="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2930,9 +2906,9 @@
 
     move-result-object v0
 
-    const-string v1, "\npstore="
+    const-string v5, "\npstore="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2940,9 +2916,9 @@
 
     move-result-object v0
 
-    const-string v1, "\nlast_log="
+    const-string v5, "\nlast_log="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2950,9 +2926,9 @@
 
     move-result-object v0
 
-    const-string v1, "\nprevious_boot_wlan="
+    const-string v5, "\nprevious_boot_wlan="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2960,9 +2936,9 @@
 
     move-result-object v0
 
-    const-string v1, "\nprevious_boot_reset_raw="
+    const-string v5, "\nprevious_boot_reset_raw="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2970,13 +2946,9 @@
 
     move-result-object v0
 
-    const-string v1, "\n"
+    const-string v5, "\n"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2984,27 +2956,11 @@
 
     move-result-object v0
 
-    const-string v2, "reset_cause="
-
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v2, "\nreset_history="
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -3012,83 +2968,70 @@
 
     move-result-object v0
 
-    .line 351
+    .line 350
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
-    move-result v1
+    move-result v2
 
-    rsub-int v1, v1, 0x7d00
+    rsub-int v2, v2, 0x7d00
 
-    const/16 v2, 0x2ee0
+    const/16 v3, 0x2ee0
 
-    invoke-static {v2, v1}, Ljava/lang/Math;->min(II)I
+    invoke-static {v3, v2}, Ljava/lang/Math;->min(II)I
 
-    move-result v1
+    move-result v2
+
+    .line 351
+    if-eqz v16, :cond_19b
+
+    const-string v3, "console"
+
+    invoke-interface {v1, v3, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    goto :goto_19c
+
+    :cond_19b
+    move-object v3, v12
 
     .line 352
-    if-eqz v17, :cond_1d4
+    :goto_19c
+    if-eqz v16, :cond_1a4
 
-    const-string v2, "console"
+    const-string v4, "console_tag"
 
-    move-object/from16 v3, v18
-
-    move-object/from16 v4, v19
-
-    invoke-interface {v3, v2, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    goto :goto_1d9
-
-    :cond_1d4
-    move-object/from16 v3, v18
-
-    move-object/from16 v4, v19
-
-    move-object v2, v4
-
-    .line 353
-    :goto_1d9
-    if-eqz v17, :cond_1e2
-
-    const-string v5, "console_tag"
-
-    invoke-interface {v3, v5, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {v1, v4, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    goto :goto_1e3
+    .line 353
+    :cond_1a4
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
-    :cond_1e2
-    move-object v12, v4
+    move-result v1
+
+    if-eqz v1, :cond_1b6
+
+    if-eqz p0, :cond_1b6
 
     .line 354
-    :goto_1e3
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_1f5
-
-    if-eqz p0, :cond_1f5
-
-    .line 355
     move-object/from16 v10, p0
 
-    iget-object v2, v10, Lcom/samsung/android/settings/extended/ui/K4Boot$Console;->text:Ljava/lang/String;
+    iget-object v1, v10, Lcom/samsung/android/settings/extended/ui/K4Boot$Console;->text:Ljava/lang/String;
 
-    invoke-static {v2, v1}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->console(Ljava/lang/String;I)Ljava/lang/String;
+    invoke-static {v1, v2}, Lcom/samsung/android/settings/extended/ui/K4BootEvidence;->console(Ljava/lang/String;I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    .line 356
+    .line 355
     iget-object v12, v10, Lcom/samsung/android/settings/extended/ui/K4Boot$Console;->tag:Ljava/lang/String;
 
-    .line 358
-    :cond_1f5
-    move/from16 v3, v16
+    .line 357
+    :cond_1b6
+    move/from16 v4, v17
 
-    invoke-static {v12, v2, v1, v3}, Lcom/samsung/android/settings/extended/ui/K4Boot;->consoleBlock(Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/String;
+    invoke-static {v12, v3, v2, v4}, Lcom/samsung/android/settings/extended/ui/K4Boot;->consoleBlock(Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/String;
 
     move-result-object v1
 

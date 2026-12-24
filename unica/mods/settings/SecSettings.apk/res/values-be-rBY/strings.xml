@@ -38,7 +38,7 @@
     <string name="sec_ext_menu_reboot_title">Опцыі перазагрузкі</string>
     <string name="sec_ext_native_blur_title">Уключыць эфект жывога блюру</string>
     <string name="sec_ext_pif_custom_title">Імпартаваць прыстасаваныя ўласцівасці PIF з файла</string>
-    <string name="sec_ext_pif_summary">Падмяніць ваша прылада для праходжання атэстацыі Google Play.</string>
+    <string name="sec_ext_pif_summary">Падмяніць вашу прыладу для праходжання атэстацыі Google Play.</string>
     <string name="sec_ext_pif_title">Play Integrity Fix</string>
     <string name="sec_ext_pif_toast_checking">Праверка абнаўленняў…</string>
     <string name="sec_ext_pif_toast_custom">Прыстасаваныя ўласцівасці загружаны.</string>
@@ -48,7 +48,7 @@
     <string name="sec_ext_pif_toast_updated">Абнаўленне паспяхова завершана.</string>
     <string name="sec_ext_pif_update_title">Абнавіць Play Integrity Fix</string>
     <string name="sec_ext_rom_version_title">Версія прашыўкі</string>
-    <string name="sec_ext_secure_ss_title">Дазволіць рабіць здымак экрана, калі забаронена бяспекай</string>
+    <string name="sec_ext_secure_ss_title">Дазволіць здымкі экрана ў абароненых праграмах</string>
     <string name="sec_ext_settings_title">Налады K4_UN1CA</string>
     <string name="sec_ext_ss_detection_title">Адключыць выяўленне захопу экрана</string>
     <string name="sec_ext_spoof_settings_title">Налады падмены</string>

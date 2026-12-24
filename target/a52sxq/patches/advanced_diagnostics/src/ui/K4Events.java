@@ -31,6 +31,8 @@ final class K4Events implements K4Network.Sink, Runnable {
     private static K4Persist persist;
     private static volatile ScheduledExecutorService io;
     private static boolean flushQueued; // guarded by RECORDS
+    /** Told when recording starts and ends (K4Freeze's notification). */
+    static java.util.function.Consumer<Boolean> indicator;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final K4Rules rules = K4Catalog.LAB ? new K4Rules() : null;
@@ -79,7 +81,32 @@ final class K4Events implements K4Network.Sink, Runnable {
             next.restore(resume ? fresh : null, SystemClock.elapsedRealtime());
             next.main.post(next::open);
         }
+        indicate(true);
         return result;
+    }
+
+    private static void indicate(boolean on) {
+        if (indicator != null) indicator.accept(on);
+    }
+
+    static boolean recording() { return current != null; }
+
+    /** The freeze snapshot's lines, listed words only, on disk before {@code stored} hears of it. */
+    static void freeze(String lines, java.util.function.Consumer<Boolean> stored) {
+        synchronized (RECORDS) {
+            if (current != null) for (String line : lines.split("\n")) {
+                int equals = line.indexOf('=');
+                if (equals < 0 || !line.substring(0,equals).matches(K4Words.FREEZE_KEYS)
+                        || !line.substring(equals+1).matches(K4Words.FREEZE_VALUE)) continue;
+                keep(SystemClock.elapsedRealtime()+"\t"+line.substring(0,equals)+"\t"
+                        +line.substring(equals+1)+"\tunknown\n");
+            }
+        }
+        flushNow();
+        if (stored == null) return;
+        // Behind the flush on the disk thread; without a disk nothing was kept.
+        if (persist == null || io == null) stored.accept(false);
+        else background(() -> stored.accept(current != null && persist.ready() && !persist.dirty()));
     }
 
     static synchronized Bundle command(String method) {
@@ -98,6 +125,7 @@ final class K4Events implements K4Network.Sink, Runnable {
             if (previous != null) previous.main.post(previous::close);
             if ("clear".equals(method)) background(() -> persist.clear());
             else flushNow();
+            indicate(false);
             Bundle result = K4Trace.command(method);
             if (consent == null || !K4Baseline.erase(consent.edit()).putBoolean("enabled",false).commit())
                 throw new IllegalStateException("Recorder preference unavailable");
@@ -248,6 +276,7 @@ final class K4Events implements K4Network.Sink, Runnable {
             }
         }
         if (screen) K4Trace.screen(interactive);
+        if (screen) K4RadioCall.wake(context,"on".equals(value),SystemClock.elapsedRealtime());
         if (screen && !interactive) flushNow();
     }
 

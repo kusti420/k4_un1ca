@@ -269,7 +269,7 @@ class ShoalMediaDock {
 """ % (dock_field, line(dock, r"(static )?(final )?String SETTING_RESERVE = .*;"),
        line(dock, r"(static )?(final )?String SETTING_CUSTOM = .*;")) + \
     span(dock, "    private void readSettings()", "    // --- sessions") + \
-    span(dock, "    void setListening(boolean on)", "    @Override\n    protected void onDetachedFromWindow()") + """
+    span(dock, "    void setListening(boolean on)", "    // No onDetachedFromWindow:") + """
 }
 
 class DisplayManager {

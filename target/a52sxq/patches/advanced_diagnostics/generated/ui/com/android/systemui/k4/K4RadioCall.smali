@@ -75,7 +75,7 @@
 
     monitor-enter v0
 
-    .line 59
+    .line 70
     :try_start_3
     sget-object v1, Lcom/android/systemui/k4/K4RadioCall;->worker:Ljava/util/concurrent/ExecutorService;
 
@@ -91,7 +91,7 @@
 
     sput-object v1, Lcom/android/systemui/k4/K4RadioCall;->worker:Ljava/util/concurrent/ExecutorService;
 
-    .line 64
+    .line 75
     :cond_12
     sget-object v1, Lcom/android/systemui/k4/K4RadioCall;->worker:Ljava/util/concurrent/ExecutorService;
     :try_end_14
@@ -101,7 +101,7 @@
 
     return-object v1
 
-    .line 58
+    .line 69
     :catchall_16
     move-exception v1
 
@@ -220,18 +220,130 @@
 .method static synthetic lambda$executor$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 3
 
-    .line 60
+    .line 71
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "k4radio"
 
     invoke-direct {v0, p0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 61
+    .line 72
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 62
+    .line 73
     return-object v0
+.end method
+
+.method static synthetic lambda$wake$0(JLandroid/content/Context;Z)V
+    .registers 6
+
+    .line 60
+    new-instance v0, Landroid/os/Bundle;
+
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+
+    .line 61
+    const-string v1, "at"
+
+    invoke-virtual {v0, v1, p0, p1}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
+
+    .line 62
+    :try_start_a
+    invoke-virtual {p2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object p0
+
+    const-string p1, "com.android.settings.k4radio"
+
+    invoke-virtual {p0, p1}, Landroid/content/ContentResolver;->acquireUnstableContentProviderClient(Ljava/lang/String;)Landroid/content/ContentProviderClient;
+
+    move-result-object p0
+    :try_end_14
+    .catch Landroid/os/RemoteException; {:try_start_a .. :try_end_14} :catch_34
+    .catch Ljava/lang/RuntimeException; {:try_start_a .. :try_end_14} :catch_34
+
+    .line 63
+    if-eqz p0, :cond_2e
+
+    if-eqz p3, :cond_1b
+
+    :try_start_18
+    const-string p1, "wake_on"
+
+    goto :goto_1d
+
+    :cond_1b
+    const-string p1, "wake_off"
+
+    :goto_1d
+    const/4 p2, 0x0
+
+    invoke-virtual {p0, p1, p2, v0}, Landroid/content/ContentProviderClient;->call(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
+    :try_end_21
+    .catchall {:try_start_18 .. :try_end_21} :catchall_22
+
+    goto :goto_2e
+
+    .line 62
+    :catchall_22
+    move-exception p1
+
+    if-eqz p0, :cond_2d
+
+    :try_start_25
+    invoke-virtual {p0}, Landroid/content/ContentProviderClient;->close()V
+    :try_end_28
+    .catchall {:try_start_25 .. :try_end_28} :catchall_29
+
+    goto :goto_2d
+
+    :catchall_29
+    move-exception p0
+
+    :try_start_2a
+    invoke-virtual {p1, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :cond_2d
+    :goto_2d
+    throw p1
+
+    .line 64
+    :cond_2e
+    :goto_2e
+    if-eqz p0, :cond_35
+
+    invoke-virtual {p0}, Landroid/content/ContentProviderClient;->close()V
+    :try_end_33
+    .catch Landroid/os/RemoteException; {:try_start_2a .. :try_end_33} :catch_34
+    .catch Ljava/lang/RuntimeException; {:try_start_2a .. :try_end_33} :catch_34
+
+    goto :goto_35
+
+    :catch_34
+    move-exception p0
+
+    .line 65
+    :cond_35
+    :goto_35
+    return-void
+.end method
+
+.method static wake(Landroid/content/Context;ZJ)V
+    .registers 6
+
+    .line 59
+    invoke-static {}, Lcom/android/systemui/k4/K4RadioCall;->executor()Ljava/util/concurrent/ExecutorService;
+
+    move-result-object v0
+
+    new-instance v1, Lcom/android/systemui/k4/K4RadioCall$$ExternalSyntheticLambda2;
+
+    invoke-direct {v1, p2, p3, p0, p1}, Lcom/android/systemui/k4/K4RadioCall$$ExternalSyntheticLambda2;-><init>(JLandroid/content/Context;Z)V
+
+    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+    .line 66
+    return-void
 .end method

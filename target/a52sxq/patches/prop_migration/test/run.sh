@@ -406,23 +406,23 @@ for need in open "$mode"; do
     case " $got " in *" $need "*) ok ;; *) bad "vbmeta_props may not $need /dev/kmsg, it has: $got" ;; esac
 done
 
-# 8. migration, then the reset script, over three boots: every reason stays in the history
+# 8. migration, then the reset script, over three boots: every boot stays in the history
 CASE=reset_history
 RR="$H/../reset_reason/k4_reset_reason"
 : > "$T/props"; : > "$T/calls"
-boot() { # boot <reason>: prop_migration runs first, as init orders them
+boot() { # boot <digit>: prop_migration runs first, as init orders them
     PM_T="$T" PM_RESETPROP="$T/rp" PM_KMSG="$T/kmsg" PM_ABYSS_DIR="$T/abyss" sh "$H/prop_migration.sh"
-    mkdir -p "$T/rr/proc"; echo "$1" > "$T/rr/proc/reset_reason"
-    name=$(RR_ROOT="$T/rr" sh "$RR" --boot | sed -n 's/^\(persist\.[a-z0-9_.]*reset_history\)=.*/\1/p')
-    old=$(sed -n "s/^$name=//p" "$T/props")
-    val=$(RR_ROOT="$T/rr" RR_HISTORY="$old" sh "$RR" --boot | sed -n "s/^$name=//p")
-    grep -v "^$name=" "$T/props" > "$T/props.n"; echo "$name=$val" >> "$T/props.n"; mv "$T/props.n" "$T/props"
+    mkdir -p "$T/rr/proc/sys/kernel/random"
+    echo "0000000$1-0000-4000-8000-000000000000" > "$T/rr/proc/sys/kernel/random/boot_id"
+    cp "$T/props" "$T/rr/props"
+    out=$(RR_ROOT="$T/rr" RR_NOW=1000 sh "$RR" --boot | grep '^persist\.')
+    { echo "$out" | sed 's/=.*/=/' | grep -v -f - "$T/props"; echo "$out"; } > "$T/props.n"; mv "$T/props.n" "$T/props"
 }
-boot KPON; boot DPON; boot RPON
-eq "three boots, three reasons" "$(sed -n 's/^.*reset_history=//p' "$T/props" | tr ',' '\n' | sed 's/^[0-9]*://' | tr '\n' ' ')" "RPON DPON KPON "
-# a value left by the previous build is carried over
-echo "persist.sys.k""4.reset_history=1766000000:KPON" > "$T/props"; boot RPON
-eq "old history carried over" "$(sed -n 's/^.*reset_history=//p' "$T/props" | tr ',' '\n' | sed 's/^[0-9]*://' | tr '\n' ' ')" "RPON KPON "
+boot 1; boot 2; boot 3
+eq "three boots, three lines" "$(sed -n 's/^persist\.sys\.bootreset_boot_[0-9]=boot=\([0-9a-f]*\).*/\1/p' "$T/props" | sort | tr '\n' ' ')" "00000001 00000002 00000003 "
+# the history of the builds before is neither read nor changed
+echo "persist.sys.k""4.reset_history=1766000000:KPON" > "$T/props"; boot 4
+eq "old history carried over" "$(sed -n 's/^.*reset_history=//p' "$T/props")" "1766000000:KPON"
 
 # 9. no patch may use a name this script deletes
 CASE=sweep

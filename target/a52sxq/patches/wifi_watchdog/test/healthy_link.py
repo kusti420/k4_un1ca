@@ -44,7 +44,11 @@ case "$op" in
         add tx 3
         if works || [ "$SCENARIO" = captive ]; then add rx 5; fi
         netdev
-        if [ "$t" -ge "$STOP" ]; then : > "$W/finished"; kill -TERM "$PPID"; fi ;;
+        if [ "$t" -ge "$STOP" ]; then
+            # Only the script this test started: an orphan's parent is the user's systemd, and SIGTERM there ends the session.
+            [ "$PPID" = "$WATCHDOG_PID" ] || exit 1
+            : > "$W/finished"; kill -TERM "$WATCHDOG_PID"
+        fi ;;
     ip)
         if [ "$2 $3" = "route get" ]; then
             # Where a plain ping would go: a VPN takes it away from wlan0.
@@ -138,7 +142,7 @@ def restarts(watchdog, case, bind="allowed"):
         for real, fake in (("/proc/uptime", "uptime"), ("/proc/net/dev", "netdev"), ("/sys/class/net", "net")):
             assert real in source, real
             source = source.replace(real, str(root / fake))
-        (root / "watchdog").write_text(source)
+        (root / "watchdog").write_text("export WATCHDOG_PID=$$\n" + source)
         env = dict(os.environ, W=temp, SCENARIO=case, BIND=bind, STOP=str(stop), PATH=temp + os.pathsep + os.environ["PATH"])
         proc = subprocess.run(["sh", str(root / "watchdog")], env=env, timeout=240, capture_output=True, text=True)
         assert proc.returncode == -signal.SIGTERM and (root / "finished").exists(), (case, proc.returncode, proc.stderr)

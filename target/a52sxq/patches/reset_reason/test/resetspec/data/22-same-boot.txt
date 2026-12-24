@@ -1,0 +1,23 @@
+# constructed: 01 judged twice in one boot
+kernel=6.12
+boot_id=aaaaaaaa-0000-4000-8000-000000000001
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=18
+rwc_now=19
+rr=2
+prev_boot_t=1700000000
+boot_t=1700030293
+android_shutdown_t=missing
+console_end=missing
+
+[entry]
+@ Ramdump Auto Summary
+@ General Info (RWC=19)
+@ Upload Cause =  Watchdog Reset (AOP ARC TIMEOUT)
+ Warm Reset Reason : PS_HOLD
+ GCC_RESET_STATUS [1st pass(SDI:0x146aa764)] ::0x00000003 = SECURE_WATCHDOG | PMIC_RESIN |
+@ AOP error logs:
+30266.228533: ARC_STATUS_AT_TIMEOUT 0x1112114e 0x221201b8 0x6606003e 0x1113104e
+30266.228586: DDRAUX_SEQUENCER_STATUS 0x27a 0x2e2 0x78127811 0x17800
+30266.253653: RAMDUMP_FATAL_ERROR 0x0 0x0 0x0 0x0
+OEM_RESET_REASON: check rpm or kernel (magic_val:0xfbfeffff)

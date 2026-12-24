@@ -1,0 +1,4 @@
+id=a52sxq_ksu_manager_fit
+name=Galaxy A52s 5G: a KernelSU manager update cannot take root away
+author=kusti420
+description=The ReSukiSU/BakaSU manager offers every newer release and installs it over the old one, but it only works when its KernelSU UAPI number equals the kernel's (Natives.isFullFeatured). BakaSU 1.0.0 (UAPI 7) on our UAPI 5 kernels hides the root and module pages. ksu_fit publishes the running kernel's UAPI; SecManagerRepair (first_boot_defaults) compares it with the installed manager, puts the ROM's own manager back once per version and ROM build when that one fits, and says so in a notification. If the user installs the same version again it stays, and the notification offers the way back. Root grants (kernel allowlist) are never touched. The manager's own update hint is off unless the user chose otherwise.

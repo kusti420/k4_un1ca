@@ -168,7 +168,12 @@ public class View {
  public void setTextSize(int unit,float n){} public void setTextColor(int c){} public void setTextColor(android.content.res.ColorStateList c){}
  public void setGravity(int g){} public void setAllCaps(boolean v){}
 }''',
-'android.widget.Button':'public class Button extends TextView {public Button(Object c){super(c);}}',
+'android.widget.Button':'''public class Button extends TextView {public Button(Object c){super(c);}
+ // Widget.DeviceDefault.Button (framework-res): two lines, then an ellipsis.
+ public int maxLines=2; public android.text.TextUtils.TruncateAt ellipsize=android.text.TextUtils.TruncateAt.END;
+ public void setMaxLines(int n){maxLines=n;} public void setEllipsize(android.text.TextUtils.TruncateAt at){ellipsize=at;}
+}''',
+'android.text.TextUtils':'public class TextUtils {public enum TruncateAt {END}}',
 'android.widget.ProgressBar':'''public class ProgressBar extends android.view.View {
  public boolean moving; public ProgressBar(Object c,Object a,int style){} public void setIndeterminate(boolean v){moving=v;}
  public void setIndeterminateTintList(android.content.res.ColorStateList c){}
@@ -223,6 +228,11 @@ public class K4Boot {
     active=value;
  }
  static void clear(Object c){active=false;clears++;}
+}''',
+PACKAGE+'.K4Wake':'''
+public class K4Wake {
+    static int clears;
+    static void clear(Object c){clears++;}
 }''',
 PACKAGE+'.K4Report':'''
 import android.os.Bundle;
@@ -371,6 +381,10 @@ public class Exercise {
     android.os.Process.uid=1000;
     page=new K4DiagnosticsActivity();
     page.onCreate(null);page.onResume();
+    for(String key:new String[]{"share","clear"}){
+        Button b=(Button)field(key);
+        expect(b.maxLines==Integer.MAX_VALUE&&b.ellipsize==null,key+" button shows its whole label");
+    }
     Switch sw=(Switch)field("capture");
     Button share=(Button)field("share");
     Handler.step();
@@ -403,7 +417,7 @@ public class Exercise {
     Button clear=(Button)field("clear");
     expect(clear.enabled,"clear available offline");
     clear.click.run(clear);Handler.step();
-    expect(K4Boot.clears==1&&K4Report.deletes==1&&K4Report.active&&sw.isChecked()
+    expect(K4Boot.clears==1&&K4Wake.clears==1&&K4Report.deletes==1&&K4Report.active&&sw.isChecked()
         &&clear.text.contains("Retry"),"offline clear must clear local data and flag retry");
     K4Report.fail=false;
     page.onPause();page.onResume();Handler.step();

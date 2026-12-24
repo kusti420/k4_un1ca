@@ -44,6 +44,7 @@ public class CheckJobService extends JobService {
         request = transfer;
         active = params;
         new Thread(() -> {
+            DownloadService.catchUp(this);
             try {
                 Ota.Meta m = Ota.query(transfer);
                 getMainExecutor().execute(() -> complete(params, transfer, m));

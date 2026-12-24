@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_ext_abyss_enabled_title">Abyss</string>
+    <string name="sec_ext_abyss_enabled_summary">Chế độ nghe nhạc chỉ dùng phím, Android được tắt. Khi tắt mục này, Abyss không để lại dấu vết nào trên hệ thống cho đến khi bạn bật</string>
+    <string name="sec_ext_abyss_title">Trung tâm điều khiển Abyss</string>
+    <string name="sec_ext_abyss_summary">Vào Abyss, Bluetooth, internet, mô-đun</string>
+    <string name="k4_diagnostics_title">Chẩn đoán nâng cao</string>
+    <string name="k4_diagnostics_summary">Ghi lại sự kiện của thiết bị và chia sẻ tệp ZIP chẩn đoán</string>
+    <string name="sec_ext_aod_brightness_title">Độ sáng AOD</string>
+    <string name="settings_aod_brightness_legacy_highest">Cao nhất (kiểu cũ)</string>
+    <string name="k4_reset_title">Đã cài recovery nào?</string>
+    <string name="k4_reset_unknown">Tôi không chắc</string>
+    <string name="k4_reset_stop">Đã dừng đặt lại. Kiểm tra recovery của bạn và đọc hướng dẫn ở trên.</string>
+    <string name="k4_reset_help">Cài đặt chỉ có thể đặt lại điện thoại này khi dùng recovery của Samsung hoặc K4. Nếu không chắc, hãy hủy. Sao lưu tệp ra ngoài điện thoại và kiểm tra mật khẩu tài khoản Google của bạn. Để xóa vĩnh viễn ứng dụng, cài đặt và tệp trong bộ nhớ trong, hãy tự mở recovery.</string>
+    <string name="k4_reset_twrp">TWRP: Wipe → Format Data → nhập yes và xác nhận. Swipe to Factory Reset vẫn giữ lại tệp trong bộ nhớ trong.</string>
+    <string name="k4_reset_fox">OrangeFox: Menu → Manage Partitions → Data → Format Data → nhập yes và xác nhận. Khởi động lại vào OrangeFox.</string>
+    <string name="sec_ext_hdr_brightness_title">Tăng sáng màn hình cho HDR</string>
+    <string name="sec_ext_hdr_brightness_summary">Tăng độ sáng màn hình khi hiển thị video và ảnh HDR. Tắt để giữ độ sáng bình thường.</string>
+    <string name="sec_ext_adaptive_delay_title">Độ trễ độ mượt tương thích</string>
+    <string name="sec_ext_adaptive_delay_summary">%1$s sau lần chạm cuối, chuyển sang 60 Hz; ánh sáng yếu giữ 120 Hz</string>
+    <string name="sec_ext_adaptive_delay_summary_off">Chỉ dùng khi Độ mượt của chuyển động được đặt là Tương thích</string>
+    <string name="sec_ext_home_depth_clock_title">Đồng hồ hiệu ứng chiều sâu trên Màn hình chờ</string>
+    <string name="sec_ext_home_depth_clock_summary">Đồng hồ lớn nằm sau người hoặc vật trong hình nền tạo bằng trình sửa hình nền của Bộ s.tập. Chỉ hiện trên Màn hình chờ, kể cả khi đặt cho cả hai màn hình</string>
+    <string name="sec_ext_home_depth_clock_position_title">Vị trí đồng hồ</string>
+    <string name="sec_ext_home_depth_clock_color_title">Màu đồng hồ</string>
+    <string name="sec_ext_home_depth_clock_style_title">Kiểu đồng hồ</string>
+    <string name="sec_ext_home_depth_clock_style_summary">Thay đổi trong Hình nền và phong cách &gt; Bộ s.tập: chọn ảnh, sau đó Đặt làm hình nền &gt; Màn hình chờ</string>
+    <string name="sec_ext_zram_zstd_title">Nén RAM mạnh hơn (zstd)</string>
+    <string name="sec_ext_zram_zstd_summary">Giữ được nhiều ứng dụng hơn trong bộ nhớ nhưng tốn CPU hơn. Có hiệu lực sau khi khởi động lại.</string>
+    <string name="sec_ext_pure_black_title">Chế độ tối đen tuyền</string>
+    <string name="sec_ext_pure_black_summary">Dùng màu đen thật thay cho xám đậm trong ứng dụng theo chủ đề tối của Android. Thẻ và bảng của One UI không thay đổi.</string>
+    <string name="sec_ext_shoal_qs_title">Bảng điều khiển nhanh IchthysOS (thử nghiệm)</string>
+    <string name="sec_ext_shoal_qs_summary">Ô cài đặt nhanh kiểu IchthysOS. Khi bật, lưới và hình nút của Good Lock QuickStar cùng bố cục bảng nhanh One UI không áp dụng. Thanh trạng thái khởi động lại khi bạn thay đổi</string>
+    <string name="sec_ext_shoal_accent_title">Màu nhấn</string>
+    <string name="sec_ext_shoal_accent_summary">Ô đang bật, dấu chấm, số giây đồng hồ và thanh trượt theo màu chủ đề, như IchthysOS</string>
+    <string name="sec_ext_shoal_clock_title">Đồng hồ trên bảng thông báo thu gọn</string>
+    <string name="sec_ext_shoal_clock_summary">Hiện đồng hồ IchthysOS có giây cả trên bảng thông báo thu gọn. Thanh trạng thái khởi động lại khi bạn thay đổi</string>
+    <string name="sec_ext_shoal_tile_haptic_title">Rung khi chạm ô</string>
+    <string name="sec_ext_shoal_tile_haptic_summary">Rung khi ô bật hoặc tắt và khi nhấn giữ</string>
+    <string name="sec_ext_shoal_slider_title">Thanh trượt độ sáng</string>
+    <string name="sec_ext_shoal_slider_summary">Hiện thanh trượt độ sáng trong bảng điều khiển nhanh</string>
+    <string name="sec_ext_shoal_slider_bottom_title">Thanh trượt độ sáng dưới các ô</string>
+    <string name="sec_ext_shoal_slider_bottom_summary">Đặt thanh trượt độ sáng bên dưới các ô</string>
+    <string name="sec_ext_shoal_slider_haptic_title">Rung thanh trượt độ sáng</string>
+    <string name="sec_ext_shoal_slider_haptic_summary">Rung khi kéo thanh trượt độ sáng</string>
+    <string name="sec_ext_shoal_auto_pills_title">Nút độ sáng tự động</string>
+    <string name="sec_ext_shoal_auto_pills_summary">Hiện nút độ sáng tối thiểu và nút độ sáng tự động bên cạnh thanh trượt</string>
+    <string name="sec_ext_shoal_floor_title">Độ sáng tự động tối thiểu</string>
+    <string name="sec_ext_shoal_floor_summary">Độ sáng tự động không bao giờ xuống dưới mức tối thiểu đặt trên thanh trượt</string>
+    <string name="sec_ext_shoal_weather_title">Thời tiết ở đầu bảng</string>
+    <string name="sec_ext_shoal_weather_summary">Tình trạng, nhiệt độ, mức cao nhất và thấp nhất trong ngày từ Thời tiết One UI</string>
+    <string name="sec_ext_shoal_dock_reserve_title">Giữ chỗ trình phát đa phương tiện</string>
+    <string name="sec_ext_shoal_dock_reserve_summary">Giữ chỗ của trình phát đa phương tiện đã ghim khi không phát gì</string>
+    <string name="sec_ext_shoal_dock_custom_title">Nút đa phương tiện thứ tư</string>
+    <string name="sec_ext_shoal_dock_custom_summary">Thêm thao tác tùy chỉnh đầu tiên của ứng dụng vào trình phát đa phương tiện đã ghim</string>
+    <string name="sec_ext_shoal_show_edit_title">Nút sửa</string>
+    <string name="sec_ext_shoal_show_edit_summary">Hiện nút mở trình sửa ô</string>
+    <string name="sec_ext_shoal_notes_title">Trang ghi chú</string>
+    <string name="sec_ext_shoal_notes_summary">Một trang ghi chú ở bên trái các ô</string>
+    <string name="sec_ext_slim_recents_title">Gần đây Slim (thử nghiệm)</string>
+    <string name="sec_ext_slim_recents_summary">Nút Gần đây mở bảng bên chứa ứng dụng gần đây, như trên IchthysOS, thay cho màn hình Gần đây của One UI. Thao tác vuốt vẫn mở màn hình Gần đây của One UI</string>
+    <string name="sec_ext_slim_recents_main_title">Dùng Gần đây Slim</string>
+    <string name="sec_ext_slim_recents_panel_category">Bảng</string>
+    <string name="sec_ext_slim_recents_gravity_title">Vị trí bảng</string>
+    <string name="sec_ext_slim_recents_scale_title">Kích thước bảng</string>
+    <string name="sec_ext_slim_recents_expanded_title">Hình thu nhỏ trên thẻ</string>
+    <string name="sec_ext_slim_recents_max_apps_title">Số ứng dụng tối đa</string>
+    <string name="sec_ext_slim_recents_corner_radius_title">Bán kính góc thẻ</string>
+    <string name="sec_ext_slim_recents_animation_title">Hiệu ứng mở và đóng</string>
+    <string name="sec_ext_slim_recents_blacklist_title">Ứng dụng ẩn</string>
+    <string name="sec_ext_slim_recents_icon_pack_title">Gói biểu tượng</string>
+    <string name="sec_ext_slim_recents_membar_category">Thanh bộ nhớ</string>
+    <string name="sec_ext_slim_recents_mem_display_title">Hiện thanh RAM</string>
+    <string name="sec_ext_slim_recents_mem_display_summary">Hiện thanh mức sử dụng bộ nhớ ở đầu bảng</string>
+    <string name="sec_ext_slim_recents_mem_clear_title">Nhấn giữ để xóa tất cả</string>
+    <string name="sec_ext_slim_recents_mem_clear_summary">Nhấn giữ thanh bộ nhớ để đóng mọi ứng dụng gần đây, trừ mục yêu thích</string>
+    <string name="sec_ext_slim_recents_mem_bar_color_title">Màu thanh RAM</string>
+    <string name="sec_ext_slim_recents_mem_text_color_title">Màu chữ RAM</string>
+    <string name="sec_ext_slim_recents_sidebar_category">Thanh bên ứng dụng</string>
+    <string name="sec_ext_slim_recents_sidebar_title">Hiện thanh bên ứng dụng</string>
+    <string name="sec_ext_slim_recents_sidebar_summary">Một cột ứng dụng đã chọn ở cạnh màn hình còn lại khi bảng đang mở. Vuốt nhanh ứng dụng sang ngang để mở nó khi màn hình Gần đây đóng</string>
+    <string name="sec_ext_slim_recents_sidebar_content_title">Ứng dụng trên thanh bên</string>
+    <string name="sec_ext_slim_recents_sidebar_scale_title">Kích thước thanh bên</string>
+    <string name="sec_ext_slim_recents_sidebar_labels_title">Ẩn tên ứng dụng</string>
+    <string name="sec_ext_slim_recents_sidebar_simultaneous_title">Mở cùng với bảng</string>
+    <string name="sec_ext_slim_recents_sidebar_bg_title">Màu nền thanh bên</string>
+    <string name="sec_ext_slim_recents_sidebar_text_title">Màu chữ thanh bên</string>
+    <string name="sec_ext_slim_recents_tips_title">Mẹo</string>
+    <string name="sec_ext_slim_recents_tips_previous_title">Ứng dụng trước</string>
+    <string name="sec_ext_slim_recents_tips_previous_summary">Nhấn Gần đây lần nữa để chuyển sang ứng dụng trước.</string>
+    <string name="sec_ext_slim_recents_tips_cards_title">Tùy chọn thẻ</string>
+    <string name="sec_ext_slim_recents_tips_cards_summary">Chạm và giữ thẻ để xem thông tin ứng dụng, chia màn hình và buộc dừng, hoặc chạm và giữ biểu tượng để thêm vào yêu thích.</string>
+    <string name="sec_ext_slim_recents_tips_close_title">Đóng tất cả ứng dụng</string>
+    <string name="sec_ext_slim_recents_tips_close_summary">Chụm danh sách lại để đóng tất cả ứng dụng.</string>
+    <string name="sec_ext_slim_recents_tips_pin_title">Ghim ứng dụng</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">Khi bật “Cho phép ghim ứng dụng lên màn hình” trong “Cài đặt bảo mật khác”, ghim trên thẻ của ứng dụng hiện tại sẽ ghim ứng dụng đó.</string>
+    <string name="sec_ext_oneui6_volume_title">Thanh trượt âm lượng One UI (IchthysOS)</string>
+    <string name="sec_ext_oneui6_volume_summary">Thanh trượt âm lượng One UI của IchthysOS: dạng viên thuốc mảnh, hiện mức hiện tại</string>
+    <string name="keywords_sec_ext_screen_resolution">Độ phân giải màn hình, Độ phân giải, FHD, HD, 1080p, 720p, 540p</string>
+    <string name="sec_ext_drawer_icon_title">Hiện trên Màn hình ứng dụng</string>
+    <string name="sec_ext_drawer_icon_summary">Thêm biểu tượng Cài đặt K4_UN1CA vào Màn hình ứng dụng</string>
+    <string name="sec_ext_charging_in_use_title">Sạc hết tốc độ khi đang dùng</string>
+    <string name="sec_ext_charging_in_use_summary">Không giảm tốc độ sạc khi điện thoại nóng lên lúc đang dùng. Sạc nhanh hơn nhưng máy nóng hơn. Vẫn bật bảo vệ nhiệt độ pin.</string>
+    <string name="sec_ext_screen_resolution_confirm_msg">Độ phân giải trước sẽ được khôi phục sau %1$d giây.</string>
+    <string name="sec_ext_screen_resolution_confirm_title">Giữ độ phân giải này?</string>
+    <string name="sec_ext_screen_resolution_custom">Tùy chỉnh</string>
+    <string name="sec_ext_screen_resolution_keep">Giữ</string>
+    <string name="sec_ext_screen_resolution_native">FHD+ gốc</string>
+    <string name="sec_ext_screen_resolution_revert">Hoàn tác</string>
+    <string name="sec_ext_screen_resolution_title">Độ phân giải màn hình</string>
+    <string name="sec_ext_screen_resolution_zoom_unavailable">Không thể thu/phóng màn hình ở 540p. Chuyển độ phân giải sang HD+ hoặc Gốc để thay đổi.</string>
+    <string name="sec_ext_category_home_clock">Đồng hồ Màn hình chờ</string>
+    <string name="sec_ext_category_experimental">Thử nghiệm</string>
+    <string name="sec_ext_category_kernel">Kernel</string>
+    <string name="sec_ext_category_graphics">Đồ họa</string>
+    <string name="sec_ext_category_performance">Pin và bộ nhớ</string>
+    <string name="sec_ext_gpu_driver_active_title">Trình điều khiển GPU đang dùng</string>
+    <string name="sec_ext_gpu_driver_title">Trình điều khiển GPU</string>
+    <string name="sec_ext_gpu_driver_selected_active">%1$s (đang dùng)</string>
+    <string name="sec_ext_gpu_driver_rootfree">Lần khởi động không root này dùng trình điều khiển của nhà sản xuất. Lựa chọn của bạn được lưu cho các lần khởi động có root.</string>
+    <string name="sec_ext_gpu_driver_selected_pending">Đã chọn %1$s. Khởi động lại để dùng.</string>
+    <string name="sec_ext_gpu_driver_restart_title">Cần khởi động lại</string>
+    <string name="sec_ext_gpu_driver_restart_summary">%1$s sẽ được dùng sau khi khởi động lại. Trước đó %2$s vẫn hoạt động.</string>
+    <string name="sec_ext_gpu_driver_restart_button">Khởi động lại ngay</string>
+    <string name="sec_ext_gpu_driver_failed_title">Đã hoàn tác thay đổi trình điều khiển GPU</string>
+    <string name="sec_ext_gpu_driver_failed_summary">Điện thoại không khởi động xong với %1$s nên đã quay lại %2$s.</string>
+    <string name="sec_ext_gpu_driver_failed_button">OK</string>
+    <string name="sec_ext_gpu_driver_external_summary">%1$s (đang dùng, do %2$s gắn)</string>
+    <string name="sec_ext_gpu_driver_locked">%2$s gắn %1$s nên trình điều khiển này được dùng dù bạn chọn gì ở đây. Để dùng trình điều khiển khác, tắt mô-đun %3$s trong %2$s rồi khởi động lại.</string>
+    <string name="sec_ext_gpu_driver_root_unknown">trình quản lý root của bạn</string>
+    <string name="sec_ext_gpu_driver_label_vendor">%1$s (trong /vendor)</string>
+    <string name="sec_ext_gpu_driver_label_module">Trình điều khiển của mô-đun %1$s</string>
+    <string name="sec_ext_gpu_driver_label_added">Trình điều khiển đã thêm</string>
+    <string name="sec_ext_gpu_driver_added_name">%1$s (đã thêm: %2$s)</string>
+    <string name="sec_ext_gpu_driver_module_name">%1$s (mô-đun %2$s)</string>
+    <string name="sec_ext_gpu_driver_missing_title">Không có trình điều khiển GPU</string>
+    <string name="sec_ext_gpu_driver_missing_summary">%1$s bị thiếu hoặc hỏng nên %2$s được dùng.</string>
+    <string name="sec_ext_gpu_driver_rejected_title">Chưa cài trình điều khiển GPU</string>
+    <string name="sec_ext_gpu_driver_add_title">Thêm trình điều khiển…</string>
+    <string name="sec_ext_gpu_driver_add_summary">Cài trình điều khiển Adreno từ tệp zip (mô-đun trình điều khiển hoặc chỉ các thư viện)</string>
+    <string name="sec_ext_gpu_driver_add_checking">Đang kiểm tra trình điều khiển…</string>
+    <string name="sec_ext_gpu_driver_add_done_title">Đã thêm %1$s</string>
+    <string name="sec_ext_gpu_driver_add_done_msg">Dùng làm trình điều khiển GPU? Nó được cài ở lần khởi động lại tiếp theo. Nếu điện thoại không khởi động xong với nó, lần khởi động lại sau đó sẽ quay lại %1$s.</string>
+    <string name="sec_ext_gpu_driver_add_use">Dùng</string>
+    <string name="sec_ext_gpu_driver_add_later">Để sau</string>
+    <string name="sec_ext_gpu_driver_add_failed_title">Chưa thêm trình điều khiển</string>
+    <string name="sec_ext_gpu_driver_err_no_driver">Tệp này không có trình điều khiển Adreno (không có libGLESv2_adreno.so).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_32bit">Trình điều khiển này chỉ có thư viện 32 bit (lib/). Điện thoại cần thư viện 64 bit (lib64/).%1$s</string>
+    <string name="sec_ext_gpu_driver_err_missing">Trình điều khiển không đầy đủ. Thiếu: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_not_arm64">%1$s không phải là thư viện ARM 64 bit.</string>
+    <string name="sec_ext_gpu_driver_err_unexpected">Tệp này không phải thư viện trình điều khiển Adreno: %1$s</string>
+    <string name="sec_ext_gpu_driver_err_no_version">%1$s không có phiên bản Adreno (V@…).</string>
+    <string name="sec_ext_gpu_driver_err_too_large">Trình điều khiển quá lớn (hơn %1$s MB).</string>
+    <string name="sec_ext_gpu_driver_err_not_zip">Đây không phải tệp zip.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_duplicate">%1$s đã có trong danh sách.</string>
+    <string name="sec_ext_gpu_driver_err_space">Không đủ bộ nhớ trống.%1$s</string>
+    <string name="sec_ext_gpu_driver_err_io">Không thể đọc hoặc sao chép tệp.%1$s</string>
+    <string name="sec_ext_gpu_driver_remove_pref_title">Gỡ trình điều khiển…</string>
+    <string name="sec_ext_gpu_driver_remove_title">Gỡ trình điều khiển</string>
+    <string name="sec_ext_gpu_driver_remove_module_msg">%1$s đến từ mô-đun %3$s của %2$s. Để gỡ, hãy gỡ cài đặt hoặc tắt mô-đun đó trong %2$s rồi khởi động lại. Thay vào đó ẩn khỏi danh sách này?</string>
+    <string name="sec_ext_gpu_driver_remove_external_msg">%1$s được %2$s gắn từ mô-đun %3$s và đang được dùng dù bạn chọn gì ở đây. Để gỡ, hãy gỡ cài đặt hoặc tắt mô-đun đó trong %2$s rồi khởi động lại.</string>
+    <string name="sec_ext_gpu_driver_remove_hide">Ẩn</string>
+    <string name="sec_ext_gpu_driver_remove_added_msg">Xóa %1$s? Các tệp của nó sẽ bị xóa ở lần khởi động lại tiếp theo.</string>
+    <string name="sec_ext_gpu_driver_remove_staged_msg">Xóa %1$s?</string>
+    <string name="sec_ext_gpu_driver_remove_delete">Xóa</string>
+    <string name="sec_ext_gpu_driver_cancel">Hủy</string>
+    <string name="sec_ext_kbhealth_title">Tình trạng keybox</string>
+    <string name="sec_ext_kbhealth_checking">Đang kiểm tra…</string>
+    <string name="sec_ext_kbhealth_valid">Hợp lệ đến %1$s</string>
+    <string name="sec_ext_kbhealth_unchecked">Hết hạn %1$s. Không thể kiểm tra xem đã bị thu hồi chưa (ngoại tuyến?)</string>
+    <string name="sec_ext_kbhealth_expired">Đã hết hạn %1$s</string>
+    <string name="sec_ext_kbhealth_revoked">ĐÃ THU HỒI (khóa bị lộ)</string>
+    <string name="sec_ext_kbhealth_revoked_flaw">ĐÃ THU HỒI (lỗi phần mềm)</string>
+    <string name="sec_ext_kbhealth_revoked_other">Google ĐÃ THU HỒI</string>
+    <string name="sec_ext_kbhealth_suspended">Bị Google tạm ngưng</string>
+    <string name="sec_ext_kbhealth_software">Keybox phần mềm: không đạt tính toàn vẹn thiết bị</string>
+    <string name="sec_ext_kbhealth_unreadable">Tìm thấy keybox nhưng không đọc được</string>
+    <string name="sec_ext_kbhealth_none">Không tìm thấy keybox</string>
+    <string name="sec_ext_kbhealth_none_rom">Không tìm thấy mô-đun keybox. Đang dùng keybox của ROM ở trên.</string>
+    <string name="sec_ext_kbhealth_unavailable">Không lấy được trạng thái. Chạm để kiểm tra lại.</string>
+    <string name="sec_ext_kbhealth_source">Từ %1$s</string>
+    <string name="sec_ext_kbhealth_warning_title">Chú ý</string>
+    <string name="sec_ext_kbhealth_warn_vending">Cửa hàng Play không có trong danh sách mục tiêu của mô-đun keybox</string>
+    <string name="sec_ext_kbhealth_warn_double_pif">Đang có hai lớp Play Integrity: hãy tắt công tắc Play Integrity Fix hoặc mô-đun PIF</string>
+    <string name="sec_ext_kbhealth_pif_double">Đang có hai lớp Play Integrity: hãy tắt công tắc này hoặc mô-đun PIF</string>
+    <string name="sec_ext_kbhealth_pif_locked">Tắt: mô-đun %1$s xử lý Play Integrity</string>
+    <string name="sec_ext_play_profile_title">Làm mới hồ sơ thiết bị trên Play</string>
+    <string name="sec_ext_play_profile_summary">Xóa dữ liệu Cửa hàng Play để thiết bị này được đăng ký lại</string>
+    <string name="sec_ext_play_profile_dialog_title">Làm mới hồ sơ thiết bị trên Play?</string>
+    <string name="sec_ext_play_profile_dialog_msg">Dữ liệu Cửa hàng Play (cài đặt, lịch sử tìm kiếm) sẽ bị xóa. Ứng dụng và tài khoản Google của bạn vẫn còn. Sau đó hãy khởi động lại điện thoại rồi mở Cửa hàng Play.</string>
+    <string name="sec_ext_play_profile_dialog_positive">Xóa</string>
+    <string name="sec_ext_play_profile_dialog_negative">Hủy</string>
+    <string name="sec_ext_play_profile_done">Đã xóa dữ liệu Cửa hàng Play. Khởi động lại rồi mở Cửa hàng Play.</string>
+    <string name="sec_ext_play_profile_failed">Không thể xóa dữ liệu Cửa hàng Play</string>
+    <string name="sec_ext_kernel_active_title">Kernel đang dùng</string>
+    <string name="sec_ext_kernel_running">%1$s\nLinux %2$s</string>
+    <string name="sec_ext_kernel_running_unknown">Không phải kernel tích hợp\nLinux %1$s</string>
+    <string name="sec_ext_kernel_not_built_in">một kernel không được tích hợp sẵn</string>
+    <string name="sec_ext_kernel_title">Đổi kernel…</string>
+    <string name="sec_ext_kernel_summary">Tích hợp sẵn: %1$s</string>
+    <string name="sec_ext_kernel_list_title">Kernel</string>
+    <string name="sec_ext_kernel_list_running">%1$s - đang chạy</string>
+    <string name="sec_ext_kernel_switch_title">Chuyển sang %1$s?</string>
+    <string name="sec_ext_kernel_reinstall_title">Cài lại %1$s?</string>
+    <string name="sec_ext_kernel_msg_experimental">Kernel thử nghiệm: có thể không khởi động được hoặc một số tính năng không hoạt động.</string>
+    <string name="sec_ext_kernel_notes_5_4">Linux 5.4, kernel cũ hơn, được biên dịch cùng ROM này. Có sẵn root (ReSukiSU kèm ẩn root SUSFS). Một số bản cập nhật hệ thống Google Play mới hơn không hoạt động với kernel này.</string>
+    <string name="sec_ext_kernel_notes_6_12">Linux 6.12 với root (ReSukiSU) dạng mô-đun, không có ẩn root SUSFS. Một số điện thoại được báo là tự khởi động lại ngẫu nhiên; chưa xác nhận đã sửa được.</string>
+    <string name="sec_ext_kernel_notes_6_12_susfs">Linux 6.12, kernel mà ROM này cài mặc định. Tích hợp sẵn root (ReSukiSU) và ẩn root SUSFS. Một số điện thoại được báo là tự khởi động lại ngẫu nhiên; chưa xác nhận đã sửa được.</string>
+    <string name="sec_ext_kernel_msg_how">Điện thoại khởi động lại vào TWRP, cài kernel rồi tự khởi động lại (khoảng một phút). Không chạm vào máy trong lúc đó.</string>
+    <string name="sec_ext_kernel_msg_default">Thao tác này ghi lại kernel của bản ROM này (boot, vendor_boot và dtbo), đúng như khi ROM cài đặt.</string>
+    <string name="sec_ext_kernel_msg_rollback">Nếu điện thoại không khởi động: mở TWRP (tắt nguồn, rồi giữ Tăng âm lượng + Nguồn khi đang cắm cáp USB), chạm Install và flash %1$s. Tệp vẫn ở đó trong khi chọn kernel khác.</string>
+    <string name="sec_ext_kernel_msg_ota">Bản cập nhật ROM giữ %2$s: nó cài bản dựng mới, sau đó cài gói %2$s tích hợp trong bản dựng mới. Nếu thất bại, điện thoại khởi động bằng %1$s và trang này sẽ thông báo.</string>
+    <string name="sec_ext_kernel_install">Khởi động lại và cài đặt</string>
+    <string name="sec_ext_kernel_cancel">Hủy</string>
+    <string name="sec_ext_kernel_ok">OK</string>
+    <string name="sec_ext_kernel_preparing">Đang chuẩn bị kernel…</string>
+    <string name="sec_ext_kernel_err_title">Chưa đổi kernel</string>
+    <string name="sec_ext_kernel_err_damaged">Gói tích hợp của %1$s bị hỏng (sai tổng kiểm). Chưa có gì thay đổi.</string>
+    <string name="sec_ext_kernel_err_space">Không đủ bộ nhớ trống cho các gói kernel. Chưa có gì thay đổi.</string>
+    <string name="sec_ext_kernel_err_space_at">Không đủ dung lượng trống trong %1$s (còn %2$d MB, cần %3$d MB). Chưa có gì thay đổi.</string>
+    <string name="sec_ext_kernel_msg_lock">Điện thoại của bạn có khóa màn hình: recovery có thể yêu cầu mã PIN, hình vẽ hoặc mật khẩu trước khi cài kernel. Hãy nhập tại đó để tiếp tục.</string>
+    <string name="sec_ext_kernel_err_io">Không thể chuẩn bị các tệp cài đặt. Chưa có gì thay đổi.</string>
+    <string name="sec_ext_kernel_err_queued">Một tác vụ recovery khác đang chờ. Khởi động lại vào recovery để tác vụ chạy, rồi thử lại. Nếu không phải bạn khởi chạy tác vụ đó, hãy sao lưu dữ liệu trước vì nó có thể xóa dữ liệu.</string>
+    <string name="sec_ext_kernel_err_reboot">Điện thoại không thể khởi động lại vào TWRP. Chưa có gì thay đổi.</string>
+    <string name="sec_ext_kernel_warn_tethering">ROM này không thể kiểm tra %1$s có chạy được Tethering phiên bản %2$s hay không. Nếu không, điện thoại có thể không khởi động với %1$s. Khi đó hãy khởi động lại vào TWRP, flash lại ROM này và giữ kernel hiện tại.</string>
+    <string name="sec_ext_kernel_err_tethering_fails">%1$s không chạy được Tethering phiên bản %2$s (được cài bởi bản cập nhật hệ thống Google Play): điện thoại sẽ không khởi động. Giữ nguyên kernel hiện tại (%3$s).</string>
+    <string name="sec_ext_kernel_switch_anyway">Vẫn chuyển</string>
+    <string name="sec_ext_kernel_err_tethering">ROM này không thể xác nhận %1$s hỗ trợ Tethering phiên bản %2$s. Hãy giữ kernel hiện tại (%3$s). Flash %1$s thủ công trong TWRP sẽ bỏ qua bước kiểm tra này và có thể gây vòng lặp khởi động. Hãy đợi bản ROM tương thích.</string>
+    <string name="sec_ext_kernel_done_title">Đã cài kernel</string>
+    <string name="sec_ext_kernel_done_summary">%1$s đang chạy (Linux %2$s).</string>
+    <string name="sec_ext_kernel_failed_title">Chưa hoàn tất chuyển kernel</string>
+    <string name="sec_ext_kernel_failed_summary">%1$s chưa được cài hoặc không khởi động. Đang chạy: %2$s (Linux %3$s). Nhật ký TWRP: /cache/recovery/log</string>
+    <string name="sec_ext_kernel_reverted_title">Đã trở lại %1$s</string>
+    <string name="sec_ext_kernel_reverted_summary">%2$s đã bị thay bằng %1$s, kernel của bản ROM này: flash trong TWRP gây ra điều đó (cập nhật ROM thì giữ kernel đã chọn). Dùng Đổi kernel… để cài lại %2$s.</string>
+    <string name="sec_ext_kernel_not_kept_summary">Cập nhật K4_UN1CA %3$s không cài lại được %2$s (%4$s), máy chạy %1$s, kernel của ROM. Cài lại %2$s ở Đổi kernel…. Log: /cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_unavailable">%2$s không được tích hợp trong K4_UN1CA %3$s nên bản cập nhật để lại %1$s, kernel của bản ROM này.</string>
+    <string-array name="sec_ext_aod_brightness_entries">
+        <item>Tự động</item>
+        <item>Tự động, sáng hơn</item>
+        <item>Thấp nhất</item>
+        <item>Thấp</item>
+        <item>Trung bình</item>
+    </string-array>
+    <string-array name="sec_ext_adaptive_delay_entries">
+        <item>1 giây</item>
+        <item>1,5 giây</item>
+        <item>2 giây</item>
+        <item>2,5 giây</item>
+        <item>3 giây</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_position_entries">
+        <item>Tự động (phía sau chủ thể)</item>
+        <item>Trên cùng</item>
+        <item>Giữa</item>
+    </string-array>
+    <string-array name="sec_ext_home_depth_clock_color_entries">
+        <item>Tự động</item>
+        <item>Trắng</item>
+        <item>Màu chủ đề</item>
+    </string-array>
+    <string-array name="sec_ext_gpu_driver_entries">
+        <item>V@0530.0 (gốc, 2021)</item>
+        <item>V@0530.55.1 (gốc, 2025)</item>
+        <item>V@0849.0 (tháng 9/2025, mặc định)</item>
+        <item>V@0863.1 (tháng 12/2025)</item>
+    </string-array>
+</resources>

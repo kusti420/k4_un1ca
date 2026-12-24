@@ -20,7 +20,8 @@ sys.path.insert(0, os.environ.get('K4_HUB', str(Path.home()/'agents/hub')))
 import k4_diagnostics as reader  # noqa: E402
 
 # No timeline writers: views and traces, the rule engine, the on-disk ring.
-NOT_WRITERS = {'History', 'Geometry', 'K4Catalog', 'K4Rules', 'K4Trace', 'K4Diagnostics', 'K4Persist'}
+# K4Freeze is the notification: its literals are language codes, and test_freeze checks every freeze word.
+NOT_WRITERS = {'History', 'Geometry', 'K4Catalog', 'K4Rules', 'K4Trace', 'K4Diagnostics', 'K4Persist', 'K4Freeze'}
 # Literals that are no timeline word: Android names, provider calls, bundle keys, pieces of a key.
 OTHER = set('''
     android package clear enabled events events_lost events_previous events_previous_start rules
@@ -33,6 +34,7 @@ OTHER = set('''
     since reason reason_ mo_ mo_more_ modem_restart radio_held radio_power_off sim_card_error sim_card_state
     sim_slot_count sim_count_unreadable ril_unsol_modem_restart
     sig data_network available level_ _rat_ mo_more_ mo_sig
+    at wake_off wake_on
     _ago_ card_swap cause count_ cp_ k4radio log_card log_held log_radio log_sim_error modem_
 '''.split())
 # Kept in memory by K4Moments, never a timeline line of their own (test_network checks).
@@ -154,8 +156,7 @@ def export_filter(lines):
         trial = Path(temp)/'Trial.java'
         imports = 'import com.android.systemui.k4.K4Words;\n' if (SRC/'shared').is_dir() else ''
         boot = ('static boolean boot(String l){return plain(l,true);}' if 'plain(String line' in methods else
-                'static boolean boot(String line){return line.startsWith("reset_cause=")'
-                '?line.matches("reset_cause=[a-zA-Z0-9_,:.=()-]+"):line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+");}')
+                'static boolean boot(String line){return line.matches("[a-z0-9_]+=[a-zA-Z0-9._,:@=-]+");}')
         trial.write_text('import java.util.regex.Pattern;\nimport java.nio.file.*;\n'+imports+
                          'public class Trial{\nstatic class K4RuleIds{static boolean valid(String s){return true;}}\n'+constant+patterns+methods+boot+
                          'public static void main(String[] a)throws Exception{'
@@ -168,17 +169,6 @@ def export_filter(lines):
         limits.run(['javac', '--release', '11', *extra, '-d', temp, trial], check=True)
         return limits.run(['java', '-cp', temp, 'Trial', data], check=True,
                           capture_output=True, text=True).stdout.splitlines()
-
-
-def cooked_cause(raw):
-    """K4BootEvidence's reset_cause for what k4_reset_reason leaves in the property."""
-    with tempfile.TemporaryDirectory() as temp:
-        trial = Path(temp)/'Cause.java'
-        trial.write_text('package com.samsung.android.settings.extended.ui;\npublic class Cause{'
-                         'public static void main(String[] a){System.out.println(K4BootEvidence.cause(a[0]));}}')
-        limits.run(['javac', '--release', '11', '-d', temp, trial, SETTINGS/'K4BootEvidence.java'], check=True)
-        return limits.run(['java', '-cp', temp, 'com.samsung.android.settings.extended.ui.Cause', raw],
-                          check=True, capture_output=True, text=True).stdout.strip()
 
 
 def reader_refuses(key, value):
@@ -255,7 +245,7 @@ def main():
                     and not lists['COUNT_KEYS'].fullmatch(key):
                 bad.append(f'recorder drops the key {key}')
     # Fields of boot.txt and state.txt, and the reset cause as the phone rewrites it.
-    for stem, source in (('K4State', 'state'), ('K4Wifi', 'state'), ('K4BootEvidence', 'boot'), ('K4Boot', 'boot')):
+    for stem, source in (('K4State', 'state'), ('K4Wifi', 'state'), ('K4Wake', 'state'), ('K4BootEvidence', 'boot'), ('K4Boot', 'boot')):
         if not (SETTINGS/(stem+'.java')).is_file():
             continue
         text = strip((SETTINGS/(stem+'.java')).read_text())
@@ -263,14 +253,10 @@ def main():
         for key in sorted({a or b for a, b in fields}):
             if key.endswith('_') or key in ('capture', 'releases'):
                 continue
+            if stem == 'K4Wake' and key.startswith('_'):
+                key = 'wake_1' + key    # one row per interval
             if key not in reader.KNOWN_KEYS[source]:
                 bad.append(f'PC reader does not know {source}.txt {key} ({stem})')
-    value = cooked_cause('rwc=20 new=1 Watchdog Reset (AOP ARC TIMEOUT)|SECURE_WATCHDOG|none')
-    line = 'Breset_cause='+value
-    gaps = set()
-    shown = reader.restart_evidence({'reset_cause': value}, gaps)
-    if line not in export_filter([line]) or gaps or not any('AOP_ARC' in row for row in shown):
-        bad.append(f'a reset cause with parentheses is lost: reset_cause={value}')
     if bad:
         sys.exit('\n'.join(bad))
     print(f'words: {len(pairs)} keys, {len(lines)} key=value lines, {len(words)} literals; all pass')

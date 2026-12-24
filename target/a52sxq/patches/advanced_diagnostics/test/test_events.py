@@ -7,6 +7,8 @@ from pathlib import Path
 STUBS = {
     'com.android.systemui.k4.K4RadioCall': '''class K4RadioCall {
         static int reads;
+        static java.util.List<String> wakes=new java.util.ArrayList<>();
+        static void wake(android.content.Context c,boolean on,long at){wakes.add(on?"on":"off");}
         static K4Moments create(android.content.Context c,java.util.function.BiConsumer<String,String> record){
             return new K4Moments(since->{reads++; return "status=ok\\nlast=1\\n";}, new K4Moments.Host(){
                 public boolean airplane(){return false;} public long now(){return 0;}
@@ -142,8 +144,14 @@ class Check {
         running(false);
         c.prefs.fail=false;
         K4Events.command("start");
+        java.util.ArrayList<Boolean> told=new java.util.ArrayList<>();
+        K4Events.indicator=told::add;
         K4Events.command("stop");
         K4Events.command("start");
+        K4Events.command("clear");
+        K4Events.command("start");
+        assert told.equals(java.util.List.of(false,true,false,true)) : told;   // the notification goes with the recorder
+        K4Events.indicator=null;
         K4Events.command("start");
         running(true);
         assert c.prefs.opt;
@@ -168,7 +176,11 @@ class Check {
         K4Events.geometry(false);
         assert events().equals(asleep);
         old.event("screen","on");
+        // Each real screen change asks Settings for one counter snapshot; a repeat does not.
+        assert K4RadioCall.wakes.toString().endsWith("off, on]") : K4RadioCall.wakes;
+        int asked=K4RadioCall.wakes.size();
         String woke=events();old.event("screen","on");assert events().equals(woke);
+        assert K4RadioCall.wakes.size()==asked;
         if(K4Catalog.LAB){
             SystemClock.now=20;
             Handler.alarm.run(); Handler.alarm=null;

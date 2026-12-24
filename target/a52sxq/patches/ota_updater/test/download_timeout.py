@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
         code = code.replace("package com.android.systemupdater;", """package com.android.systemupdater;
 import com.android.systemupdater.DownloadTimeoutTest.*;""")
         code = code.replace("android.os.Process.myUid()", "Ownership.myUid()")
+        code = code.replace("android.system.OsConstants.", "Ownership.")
         code = code.replace("android.system.Os.", "Ownership.").replace("android.system.ErrnoException", "Ownership.ErrnoException")
         code = code.replace("android.os.Process.", "AndroidProcess.")
         code = code.replace("android.os.SystemClock.", "SystemClock.")
@@ -101,6 +102,15 @@ import com.android.systemupdater.DownloadTimeoutTest.*;""")
             failed.append(name)
     assert not failed, f"system user rule or foreign file handling failed: {failed}"
     print("PASS user 0 and user 10 at every entry point; unreadable foreign zip and part replaced")
+
+    failed = []
+    for case in ("job-missed-screen", "job-missed-daily", "job-missed-download"):
+        try:
+            replay(case, root / case, BOOT="2")
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            failed.append(case)
+    assert not failed, f"a missed boot broadcast was not made up for: {failed}"
+    print("PASS missed BOOT_COMPLETED: screen, daily check and download finish the old job, one notice")
 
     for case in ("tight-queued", "roomy-queued", "rehash-queued", "script-queued",
                  "job-legacy-changed", "job-legacy-denied-changed", "job-legacy-reused", "job-legacy-roundtrip",

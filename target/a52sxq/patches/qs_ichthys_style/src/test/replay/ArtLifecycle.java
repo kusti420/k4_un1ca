@@ -196,7 +196,7 @@ public final class ArtLifecycle {
         playback=PlaybackState.STATE_PLAYING;active=List.of(track(size,0xff225588));refresh(d);finish((Animator)get(d,"appear"));
         closedPanel=true;active=List.of();refresh(d);closedPanel=false;
         check(get(d,"appear")==null&&cover(d)==null&&getVisibility(d)==View.GONE,"immediate hide releases artwork");
-        d.setListening(false);d.onDetachedFromWindow();check(!((boolean)get(d,"listening")),"detach idempotent");
+        d.setListening(false);d.setListening(false);check(!((boolean)get(d,"listening")),"ending twice is harmless");
         Reference.reachabilityFence(d);
     }
     static void switchReplay() throws Exception {

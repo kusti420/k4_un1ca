@@ -1,0 +1,11 @@
+# constructed: 06 on the shipped 5.4 kernel, which reads the same partition
+kernel=5.4
+boot_id=aaaaaaaa-0000-4000-8000-000000000002
+prev_boot_id=aaaaaaaa-0000-4000-8000-000000000001
+rwc_before=739
+rwc_now=739
+rr=7
+prev_boot_t=1700000000
+boot_t=1700000389
+android_shutdown_t=1700000137
+console_end=missing

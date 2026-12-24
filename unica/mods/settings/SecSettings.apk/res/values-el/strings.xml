@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="sec_ext_allow_downgrade_title">Επιτρέπεται η υποβάθμιση εφαρμογών</string>
-    <string name="sec_ext_allow_sdkbypass_title">Απενεργοποίηση αποκλεισμού χαμηλού Target SDK</string>
+    <string name="sec_ext_allow_sdkbypass_title">Να επιτρέπονται εφαρμογές για παλιές εκδόσεις Android</string>
     <string name="sec_ext_asks_title">Απενεργοποίηση ASKS</string>
     <string name="sec_ext_boot_sound_title">Αναπαραγωγή ήχου εκκίνησης</string>
     <string name="sec_ext_device_name_title">Όνομα συσκευής</string>
@@ -48,14 +48,14 @@
     <string name="sec_ext_pif_toast_updated">Η ενημέρωση ολοκληρώθηκε με επιτυχία.</string>
     <string name="sec_ext_pif_update_title">Ενημέρωση Play Integrity Fix</string>
     <string name="sec_ext_rom_version_title">Έκδοση ROM</string>
-    <string name="sec_ext_secure_ss_title">Επιτρέπεται το ασφαλές στιγμιότυπο οθόνης</string>
+    <string name="sec_ext_secure_ss_title">Στιγμιότυπα οθόνης σε προστατευμένες εφαρμογές</string>
     <string name="sec_ext_settings_title">Ρυθμίσεις K4_UN1CA</string>
     <string name="sec_ext_ss_detection_title">Απενεργοποίηση ανίχνευσης στιγμιότυπου οθόνης</string>
     <string name="sec_ext_spoof_settings_title">Ρυθμίσεις πλαστογράφησης</string>
     <string name="sec_ext_system_settings_title">Ρυθμίσεις συστήματος</string>
     <string name="sec_ext_ui_settings_title">Ρυθμίσεις διεπαφής</string>
     <string name="sec_ext_updates_title">Ενημερώσεις K4_UN1CA</string>
-    <string name="sec_ext_vulkan_summary">Αυτή η επιλογή είναι ασταθής και μπορεί να προκαλέσει προβλήματα!</string>
-    <string name="sec_ext_vulkan_title">Ενεργοποίηση Vulkan renderer</string>
+    <string name="sec_ext_vulkan_summary">Πειραματικό. Ορισμένες εφαρμογές μπορεί να εμφανίζουν σφάλματα γραφικών ή να κλείνουν απρόσμενα.</string>
+    <string name="sec_ext_vulkan_title">Απόδοση με Vulkan</string>
     <string name="sec_ext_kernel_err_battery">Φορτίστε την μπαταρία τουλάχιστον στο %d%% ή συνδέστε τον φορτιστή και δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</string>
 </resources>

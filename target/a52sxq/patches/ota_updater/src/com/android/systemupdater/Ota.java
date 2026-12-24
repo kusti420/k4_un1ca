@@ -391,6 +391,22 @@ final class Ota {
         Files.createLink(job.toPath(), staged.toPath());
     }
 
+    // Names added to or removed from the job folder must be on disk before /data records it: a power cut would
+    // otherwise lose a queued job (a false "not installed") or bring back a job that was taken back.
+    private static void syncJobFolder() throws IOException {
+        File folder = ORS.getAbsoluteFile().getParentFile();
+        try {
+            java.io.FileDescriptor fd = android.system.Os.open(folder.getPath(), android.system.OsConstants.O_RDONLY, 0);
+            try {
+                android.system.Os.fsync(fd);
+            } finally {
+                android.system.Os.close(fd);
+            }
+        } catch (android.system.ErrnoException e) {
+            throw new IOException("Could not save the recovery job.", e);
+        }
+    }
+
     private static boolean owns(File job, File staged, String text) throws IOException {
         return Files.isRegularFile(staged.toPath(), LinkOption.NOFOLLOW_LINKS) && has(job, text)
                 && Files.isSameFile(job.toPath(), staged.toPath());
@@ -482,6 +498,7 @@ final class Ota {
             try {
                 if (!exists(ORS)) link(ORS, staged);
                 if (!exists(command)) link(command, stagedCommand());
+                syncJobFolder();
             } catch (IOException e) {
                 clearScript(p);
                 throw queueFailure(e);
@@ -508,13 +525,14 @@ final class Ota {
             try {
                 link(ORS, staged);
                 link(command, stagedCommand());
+                syncJobFolder();
             } catch (IOException e) {
                 clearScript(p);
                 throw queueFailure(e);
             }
         }
         try {
-            // Both names exist from here on. Without this record the next boot reports no failure.
+            // Both names are on disk from here on. Without this record the next boot reports no failure.
             if (!p.edit().putString("install_state", "queued").commit())
                 throw new IOException("Could not save update state.");
             // Includes retries of an already published job. The finally block
@@ -533,6 +551,8 @@ final class Ota {
         // Reverse of publication: "command" never exists without the script having been published.
         if (ownsCommand()) Files.delete(commandFile().toPath());
         if (ownsScript()) Files.delete(ORS.toPath());
+        // The removals must be on disk before the record of this job goes. If not, "withdrawn" stays.
+        syncJobFolder();
         discardPreparation(p);
     }
 
@@ -614,11 +634,32 @@ final class Ota {
      * True when this call recorded one, which happens once per attempt. An attempt is recorded as failed only when a
      * recovery finished our published job, or itself reports that it ran our package, and the same build is still
      * running; anything else that is not a success is silent. A job never published leaves the earlier result.
+     * Finishes once per boot: "cleanup_boot" is written after a run that decided everything (nothing to do, a job
+     * of this boot, or the receipt finished). After a disk error or a dead process the next call does it again. A
+     * boot count that cannot be read does not limit it.
      */
     static synchronized boolean cleanup(Context c) {
         // Preferences are per user, but the recovery queue and downloads are shared.
         if (!systemUser()) return false;
         SharedPreferences p = prefs(c);
+        int boot = bootCount(c);
+        if (boot >= 0 && p.getInt("cleanup_boot", -1) == boot) return false;
+        Boolean recorded = finishLastBoot(c, p);
+        if (recorded == null) return false;
+        if (boot >= 0) p.edit().putInt("cleanup_boot", boot).apply();
+        return recorded;
+    }
+
+    /**
+     * For the screen, the daily check and a download, in case BOOT_COMPLETED never arrived. Without a boot count
+     * a job of this boot cannot be told from an old one, so only the broadcast cleans up then.
+     */
+    static boolean cleanupMissed(Context c) {
+        return bootCount(c) >= 0 && cleanup(c);
+    }
+
+    /** As cleanup(); null when the disk refused a step, so the work is not finished. */
+    private static Boolean finishLastBoot(Context c, SharedPreferences p) {
         String installing = p.getString("installing", null);
         if (installing != null && p.contains("install_boot")) {
             int boot = bootCount(c);
@@ -645,9 +686,11 @@ final class Ota {
             if (ownsScript()) Files.delete(ORS.toPath());
             Files.deleteIfExists(stagedScript().toPath());
             Files.deleteIfExists(stagedCommand().toPath());
+            // Before the receipt goes: a power cut must not bring back a job that no receipt names.
+            syncJobFolder();
         } catch (IOException e) {
             android.util.Log.w("SystemUpdater", "Could not clean up recovery job", e);
-            return false;
+            return null;
         }
         Meta m = cached(c);
         // A later check can advertise a different build, including a rollback.
@@ -668,6 +711,12 @@ final class Ota {
                 p.edit().remove("result").apply();
             return false;
         }
+        boolean hadBoot = p.contains("install_boot");
+        int queuedBoot = p.getInt("install_boot", -1);
+        String build = p.getString("install_build", null);
+        String sha = p.getString("install_sha", null);
+        long log = p.getLong("install_log", 0);
+        String state = p.getString("install_state", null);
         var edit = p.edit();
         String outcome = null;
         if (compare(currentVersion(), installing) >= 0) {
@@ -687,6 +736,14 @@ final class Ota {
         boolean saved = edit.remove("installing").remove("install_boot").remove("install_build")
                 .remove("install_sha").remove("install_log")
                 .remove("install_state").commit();
-        return saved && outcome != null;
+        if (saved) return outcome != null;
+        // A failed commit still changed the process map. Put the receipt back.
+        if (installing != null) {
+            var again = p.edit().putString("installing", installing).putString("install_build", build)
+                    .putString("install_sha", sha).putLong("install_log", log).putString("install_state", state);
+            if (hadBoot) again.putInt("install_boot", queuedBoot);
+            again.apply();
+        }
+        return null;
     }
 }

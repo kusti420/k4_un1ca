@@ -75,7 +75,7 @@
     <string name="sec_ext_slim_recents_tips_close_title">すべて閉じる</string>
     <string name="sec_ext_slim_recents_tips_close_summary">リスト上で2本の指をつまむとすべてのアプリを閉じます。</string>
     <string name="sec_ext_slim_recents_tips_pin_title">アプリを固定</string>
-    <string name="sec_ext_slim_recents_tips_pin_summary">セキュリティ設定で「ウィンドウを固定」がオンの場合、現在のアプリのカードにあるピンアイコンで固定できます。</string>
+    <string name="sec_ext_slim_recents_tips_pin_summary">「その他のセキュリティ設定」で「画面へのアプリの固定を許可」がオンの場合、現在のアプリのカードにあるピンアイコンで固定できます。</string>
     <string name="sec_ext_gpu_driver_add_checking">ドライバーを確認中…</string>
     <string name="sec_ext_kernel_list_title">カーネル</string>
     <string-array name="sec_ext_aod_brightness_entries">
@@ -180,7 +180,7 @@
     <string name="sec_ext_kernel_failed_summary">%1$sをインストールまたは起動できませんでした。使用中：%2$s（Linux %3$s）。TWRPログ：/cache/recovery/log</string>
     <string name="sec_ext_kernel_reverted_title">%1$sに戻りました</string>
     <string name="sec_ext_kernel_reverted_summary">TWRPで書き込んだため、%2$sはこのROMビルドのカーネル%1$sに置き換わりました（ROM更新時は選択したカーネルが維持されます）。%2$sを再インストールするには「カーネルを変更…」を選択してください。</string>
-    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$sへの更新時に%2$sを再インストールできなかったため（理由：%4$s）、このROMビルドのカーネル%1$sを使用しています。%2$sを再インストールするには「カーネルを変更…」を選択してください。TWRPログ：/cache/recovery/k4-keep-kernel.log</string>
+    <string name="sec_ext_kernel_not_kept_summary">K4_UN1CA %3$sへの更新で%2$sを再導入できず（理由：%4$s）、%1$sで動作中です。「カーネルを変更…」で%2$sに戻せます。ログ：/cache/recovery/k4-keep-kernel.log</string>
     <string name="sec_ext_kernel_not_kept_unavailable">%2$sはK4_UN1CA %3$sに含まれていないため、更新後はこのROMビルドのカーネル%1$sが使用されます。</string>
     <string-array name="sec_ext_gpu_driver_entries">
         <item>V@0530.0 (純正, 2021)</item>

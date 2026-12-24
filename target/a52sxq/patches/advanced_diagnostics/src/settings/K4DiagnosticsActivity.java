@@ -183,7 +183,7 @@ public final class K4DiagnosticsActivity extends Activity {
             try {
                 if ("start".equals(action) && available && left>0) K4Boot.enable(this,true);
                 if ("stop".equals(action)) K4Boot.enable(this,false);
-                if ("clear".equals(action)) K4Boot.clear(this);
+                if ("clear".equals(action)) { K4Boot.clear(this); K4Wake.clear(this); }
                 history=K4Boot.enabled(this);
                 saved=true;
             } catch (RuntimeException | LinkageError unavailable) { /* allow stop and retry */ }
@@ -420,14 +420,14 @@ public final class K4DiagnosticsActivity extends Activity {
 
     private String contentsText() {
         return wording(
-            "Reports can include restart and crash history, status bar layout, network changes, sleep, battery and temperature, ROM and kernel versions, display and language settings and Good Lock modules. No screenshots, messages or network names.",
-            "قد تتضمن التقارير سجل عمليات إعادة التشغيل والأعطال، وتخطيط شريط الحالة، وتغييرات الشبكة، وفترات السكون، وبيانات البطارية ودرجة الحرارة، وإصدارات ROM والنواة، وإعدادات الشاشة واللغة، ووحدات Good Lock. لا تتضمن لقطات شاشة أو رسائل أو أسماء شبكات.",
-            "Berichte können den Verlauf von Neustarts und Abstürzen, die Anordnung der Statusleiste, Netzwerkänderungen, Ruhezeiten, Akkudaten und Temperatur, ROM- und Kernelversionen, Anzeige- und Spracheinstellungen sowie Good Lock-Module enthalten. Keine Screenshots, Nachrichten oder Netzwerknamen.",
-            "Los informes pueden incluir el historial de reinicios y fallos, la disposición de la barra de estado, cambios de red, periodos de suspensión, batería y temperatura, versiones de la ROM y del kernel, ajustes de pantalla e idioma y módulos de Good Lock. No incluyen capturas de pantalla, mensajes ni nombres de redes.",
-            "レポートには、再起動とクラッシュの履歴、ステータスバーの配置、ネットワークの変化、スリープ、バッテリーと温度、ROMとカーネルのバージョン、画面と言語の設定、Good Lockのモジュールが含まれる場合があります。スクリーンショット、メッセージ、ネットワーク名は含まれません。",
-            "Отчёты могут содержать историю перезагрузок и сбоев, сведения о расположении элементов строки состояния, изменениях сети, спящем режиме, батарее и температуре, версиях ROM и ядра, настройках экрана и языка, а также модулях Good Lock. Снимки экрана, сообщения и названия сетей не включаются.",
-            "Raporlar yeniden başlatma ve çökme geçmişini, durum çubuğu düzenini, ağ değişikliklerini, uyku durumunu, pil ve sıcaklık bilgilerini, ROM ve çekirdek sürümlerini, ekran ve dil ayarlarını ve Good Lock modüllerini içerebilir. Ekran görüntüleri, mesajlar ve ağ adları dahil edilmez.",
-            "Les rapports peuvent contenir l’historique des redémarrages et des plantages, la disposition de la barre d’état, les changements de réseau, la veille, la batterie et la température, les versions de la ROM et du noyau, les réglages d’affichage et de langue et les modules Good Lock. Aucune capture d’écran, aucun message ni nom de réseau.");
+            "Reports can include restart and crash history, status bar layout, network changes, sleep, battery and temperature, ROM and kernel versions, display and language settings, Good Lock modules and the state of the newest photos and videos without their names. No screenshots, messages or network names.",
+            "قد تتضمن التقارير سجل عمليات إعادة التشغيل والأعطال، وتخطيط شريط الحالة، وتغييرات الشبكة، وفترات السكون، وبيانات البطارية ودرجة الحرارة، وإصدارات ROM والنواة، وإعدادات الشاشة واللغة، ووحدات Good Lock، وحالة أحدث الصور ومقاطع الفيديو دون أسمائها. لا تتضمن لقطات شاشة أو رسائل أو أسماء شبكات.",
+            "Berichte können den Verlauf von Neustarts und Abstürzen, die Anordnung der Statusleiste, Netzwerkänderungen, Ruhezeiten, Akkudaten und Temperatur, ROM- und Kernelversionen, Anzeige- und Spracheinstellungen Good Lock-Module sowie den Zustand der neuesten Fotos und Videos ohne deren Namen enthalten. Keine Screenshots, Nachrichten oder Netzwerknamen.",
+            "Los informes pueden incluir el historial de reinicios y fallos, la disposición de la barra de estado, cambios de red, periodos de suspensión, batería y temperatura, versiones de la ROM y del kernel, ajustes de pantalla e idioma módulos de Good Lock y el estado de las fotos y vídeos más recientes sin sus nombres. No incluyen capturas de pantalla, mensajes ni nombres de redes.",
+            "レポートには、再起動とクラッシュの履歴、ステータスバーの配置、ネットワークの変化、スリープ、バッテリーと温度、ROMとカーネルのバージョン、画面と言語の設定、Good Lockのモジュール、最新の写真と動画の状態（名前は除く）が含まれる場合があります。スクリーンショット、メッセージ、ネットワーク名は含まれません。",
+            "Отчёты могут содержать историю перезагрузок и сбоев, сведения о расположении элементов строки состояния, изменениях сети, спящем режиме, батарее и температуре, версиях ROM и ядра, настройках экрана и языка, модулях Good Lock, а также о состоянии последних фото и видео без их названий. Снимки экрана, сообщения и названия сетей не включаются.",
+            "Raporlar yeniden başlatma ve çökme geçmişini, durum çubuğu düzenini, ağ değişikliklerini, uyku durumunu, pil ve sıcaklık bilgilerini, ROM ve çekirdek sürümlerini, ekran ve dil ayarlarını Good Lock modüllerini ve en yeni fotoğraf ve videoların adları olmadan durumunu içerebilir. Ekran görüntüleri, mesajlar ve ağ adları dahil edilmez.",
+            "Les rapports peuvent contenir l’historique des redémarrages et des plantages, la disposition de la barre d’état, les changements de réseau, la veille, la batterie et la température, les versions de la ROM et du noyau, les réglages d’affichage et de langue les modules Good Lock et l’état des photos et vidéos les plus récentes, sans leurs noms. Aucune capture d’écran, aucun message ni nom de réseau.");
     }
 
     private String shareText() {

@@ -19,11 +19,12 @@ ls "$TMP/smali/com/samsung/android/server/util/"
 # customize.sh installs exactly this set (and aborts when one is missing); extend both lists together.
 EXPECTED='SecFirstBootDefaults.smali
 SecHmaMigration.smali
+SecManagerFitRule.smali
 SecManagerPathRule.smali
 SecManagerRepair$Status.smali
 SecManagerRepair.smali
 SecUserSettings.smali'
 [ "$(cd "$TMP/smali/com/samsung/android/server/util/" && LC_ALL=C ls)" = "$EXPECTED" ] || { echo "unexpected class set" >&2; exit 1; }
-[ "$(cd "$TMP/smali" && find . -type f | wc -l)" = 6 ] || { echo "classes outside com/samsung/android/server/util" >&2; exit 1; }
+[ "$(cd "$TMP/smali" && find . -type f | wc -l)" = 7 ] || { echo "classes outside com/samsung/android/server/util" >&2; exit 1; }
 rm -f "$HERE"/../Sec*.smali
 cp "$TMP/smali/com/samsung/android/server/util/"*.smali "$HERE/../"

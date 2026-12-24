@@ -22,6 +22,9 @@ if ! grep -q "^sys\.wifi_dp_watchdog " "$PLAT_PC"; then
     echo "sys.wifi_dp_watchdog            u:object_r:metamod_status_prop:s0" >> "$PLAT_PC"
     echo "persist.sys.wifi_dp_watchdog    u:object_r:metamod_prop:s0 exact string" >> "$PLAT_PC"
 fi
+# What the watchdog still has to switch on again. It writes this itself, so it has the status type.
+grep -q "^persist\.sys\.wifi_dp_watchdog\.restore " "$PLAT_PC" || \
+    echo "persist.sys.wifi_dp_watchdog.restore u:object_r:metamod_status_prop:s0 exact string" >> "$PLAT_PC"
 PLAT_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 grep -q -x -F "(allow shell metamod_status_prop (property_service (set)))" "$PLAT_CIL" || {
     [ -z "$(tail -c 1 "$PLAT_CIL")" ] || echo >> "$PLAT_CIL"

@@ -4,9 +4,9 @@
 
 
 # static fields
-.field static final ONEUI_BLUR_FOREGROUND:I = -0x5a000000
+.field static final ONEUI_BLUR_FOREGROUND:I = -0x45000000
 
-.field static final ONEUI_BLUR_FOREGROUND_LIGHT:I = -0x52404041
+.field static final ONEUI_BLUR_FOREGROUND_LIGHT:I = -0x44404041
 
 .field private static final ONEUI_BLUR_RADIUS_DP:F = 36.0f
 
@@ -311,12 +311,12 @@
 
     if-eqz v3, :cond_48
 
-    const/high16 v3, -0x5a000000
+    const/high16 v3, -0x45000000    # -0.001953125f
 
     goto :goto_55
 
     :cond_48
-    const v3, -0x52404041
+    const v3, -0x44404041
 
     goto :goto_55
 

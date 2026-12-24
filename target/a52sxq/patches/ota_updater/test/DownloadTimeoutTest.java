@@ -640,6 +640,27 @@ public class DownloadTimeoutTest {
         require((offered ? "install" : "LATEST").equals(page.screen), "queued download showed " + page.screen);
     }
 
+    /** BOOT_COMPLETED never came: the first way into the updater finishes the old job, and says so once. */
+    static void missedBoot(String entry) throws Exception {
+        resume.countDown();
+        for (String[] value : new String[][] {{"installing", "9.3.198"}, {"install_boot", "1"},
+                {"install_build", Build.DISPLAY}, {"install_state", "queued"}})
+            Context.prefs.values.put(value[0], value[1]);
+        if (entry.equals("screen")) new MainActivity().check();
+        else if (entry.equals("daily")) new CheckJobService().onStartJob(new JobParameters());
+        else new DownloadService().onStartCommand(new Intent(), 0, 1);
+        until(() -> { drain(); return NotificationManager.results > 0; });
+        require(!Context.prefs.contains("installing") && Context.prefs.values.get("result").startsWith("fail:"),
+                "the old job still blocks downloads");
+        new BootReceiver().onReceive(new Context(), new Intent().setAction(Intent.ACTION_BOOT_COMPLETED));
+        for (Thread t : Thread.getAllStackTraces().keySet()) if (t.getName().equals("ota-boot")) t.join(4000);
+        new MainActivity().check();
+        Thread.sleep(300);
+        drain();
+        require(NotificationManager.results == 1, "result announced " + NotificationManager.results + " times");
+        System.exit(0); // the download worker is still alive
+    }
+
     /** Each way into the updater, as the system user or (SECOND_USER) as another account. */
     static void user() throws Exception {
         resume.countDown(); // job- fixtures gate the digest
@@ -739,6 +760,7 @@ public class DownloadTimeoutTest {
         if (name.startsWith("screen-")) { screen(name); return; }
         if (name.equals("job-variant")) { variant(); return; }
         if (name.equals("job-user")) { user(); return; }
+        if (name.startsWith("job-missed-")) { missedBoot(name.substring("job-missed-".length())); return; }
         if (name.equals("job-unreadable-zip")) { unreadable(Ota.ZIP, new byte[payload.length], "verified_sha"); return; }
         if (name.equals("job-unreadable-part")) { unreadable(Ota.PART, new byte[prefix], "part_sha"); return; }
         if (name.startsWith("reopen-")) { reopen(name); return; }
@@ -1360,7 +1382,7 @@ public class DownloadTimeoutTest {
         static final int IMPORTANCE_NONE = 0, IMPORTANCE_LOW = 2, IMPORTANCE_DEFAULT = 3;
         static boolean failed;
         static Notification failure;
-        static int denied, cancels, posts, progressPosts;
+        static int denied, cancels, posts, progressPosts, results;
         static boolean enabled = true;
         static NotificationChannel channel;
         static int attempts, writes;
@@ -1382,6 +1404,7 @@ public class DownloadTimeoutTest {
             if (test.startsWith("job-") || test.equals("redelivered")) channel = c;
         }
         void notify(int id, Notification n) {
+            if (id == 5) { results++; return; }
             if (id == 4) { failed = true; failure = n; return; }
             if (id == 1) progressPosts++;
             if (test.equals("deny-both") || (id == 1 && test.equals("deny-progress"))
@@ -1509,7 +1532,7 @@ public class DownloadTimeoutTest {
         abstract void onReceive(Context c, Intent i);
         static class PendingResult { void finish() {} }
         PendingResult goAsync() {
-            if (!test.equals("job-user")) throw new AssertionError("locale entered boot work");
+            if (!test.equals("job-user") && !test.startsWith("job-missed-")) throw new AssertionError("locale entered boot work");
             return new PendingResult();
         }
     }
@@ -1546,7 +1569,10 @@ public class DownloadTimeoutTest {
     static class Settings {
         static class Global {
             static String BOOT_COUNT;
-            static int getInt(Object resolver,String key,int fallback) {return fallback;}
+            static int getInt(Object resolver,String key,int fallback) {
+                String boot = System.getenv("BOOT");
+                return boot == null ? fallback : Integer.parseInt(boot);
+            }
         }
     }
     static class SharedPreferences {
@@ -1556,16 +1582,16 @@ public class DownloadTimeoutTest {
             if (k.equals("meta") && "wrong-type".equals(values.get(k))) throw new ClassCastException("cached type");
             return values.getOrDefault(k,d);
         }
-        int getInt(String k,int d) {return d;}
+        int getInt(String k,int d) {return Integer.parseInt(values.getOrDefault(k,Integer.toString(d)));}
         SharedPreferences edit() {return this;}
         void checkPublication(String key) {
             if ((test.equals("normal") || test.equals("after-rename")) && key.startsWith("verified_"))
                 require(Thread.holdsLock(Ota.class), "verification change outside install lock");
         }
-        SharedPreferences putString(String k,String v) {checkPublication(k);values.put(k,v);return this;}
+        SharedPreferences putString(String k,String v) {checkPublication(k);if (v == null) values.remove(k); else values.put(k,v);return this;}
         SharedPreferences putLong(String k,long v) {values.put(k,Long.toString(v));return this;}
         long getLong(String k,long d) {return Long.parseLong(values.getOrDefault(k,Long.toString(d)).toString());}
-        SharedPreferences putInt(String k,int v) {return this;}
+        SharedPreferences putInt(String k,int v) {values.put(k,Integer.toString(v));return this;}
         SharedPreferences remove(String k) {checkPublication(k);values.remove(k);return this;}
         boolean commit() {return true;}
         void apply() {}

@@ -42,9 +42,9 @@ final class VolumeDialogSlidersViewBinder {
     /** Samsung's blur radius "256" on a captured bitmap; ~36 dp of cross-window blur reads the same. */
     private static final float ONEUI_BLUR_RADIUS_DP = 36f;
     /** Dark theme: the glyphs are white, so the pill needs a dark ground of its own over a light app or wallpaper. */
-    static final int ONEUI_BLUR_FOREGROUND = 0xA6000000;
+    static final int ONEUI_BLUR_FOREGROUND = 0xBB000000;
     /** Light theme: the glyphs are dark, so the pill needs a light ground of its own over a dark app or wallpaper. */
-    static final int ONEUI_BLUR_FOREGROUND_LIGHT = 0xADBFBFBF;
+    static final int ONEUI_BLUR_FOREGROUND_LIGHT = 0xBBBFBFBF;
     private static final int ONEUI_TRACK_NO_BLUR_LIGHT = 0xCCBFBFBF;
     private static final int ONEUI_TRACK_NO_BLUR_DARK = 0xCC3D3D3D;
     /** One UI's BlurEffect.setRealTimeBlur radius (the fallback only). */

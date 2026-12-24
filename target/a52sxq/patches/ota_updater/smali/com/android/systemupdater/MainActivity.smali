@@ -3236,7 +3236,9 @@
     .registers 5
 
     .line 0
-    :try_start_0
+    invoke-static {p0}, Lcom/android/systemupdater/DownloadService;->catchUp(Landroid/content/Context;)V
+
+    :try_start_3
     new-instance v0, Lcom/android/systemupdater/Ota$Transfer;
 
     invoke-direct {v0}, Lcom/android/systemupdater/Ota$Transfer;-><init>()V
@@ -3244,15 +3246,15 @@
     invoke-static {v0}, Lcom/android/systemupdater/Ota;->query(Lcom/android/systemupdater/Ota$Transfer;)Lcom/android/systemupdater/Ota$Meta;
 
     move-result-object v0
-    :try_end_9
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_9} :catch_a
+    :try_end_c
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_c} :catch_d
 
-    goto :goto_b
+    goto :goto_e
 
-    :catch_a
+    :catch_d
     const/4 v0, 0x0
 
-    :goto_b
+    :goto_e
     new-instance v1, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;
 
     invoke-direct {v1, p0, p1, p2, v0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;-><init>(Lcom/android/systemupdater/MainActivity;Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;Lcom/android/systemupdater/Ota$Meta;)V
