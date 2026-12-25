@@ -49,7 +49,7 @@ JAVA
         javac --release 17 -g:none -cp "$JAR" -d "$TMP/cls" "$TMP/gen/$pkg/R.java" "$TMP/NetworkCapabilities.java" \
             "$HERE/src/$pkg"/{NetLog,NetLogService,NetLogActivity,NetLogProvider,MarkTile}.java
         "$BT/d8" --release --thread-count 1 --min-api 34 --lib "$JAR" --classpath "$TMP/cls" --output "$TMP/dex" \
-            "$TMP/cls/$pkg"/{NetLog,NetLogService,NetLogActivity,MarkTile}.class "$TMP/cls/$pkg"/R*.class
+            "$TMP/cls/$pkg"/{NetLog,NetLog\$Unmaskable,NetLogService,NetLogActivity,MarkTile}.class "$TMP/cls/$pkg"/R*.class
     else
         names=(BatteryActivity BatterySession BatteryProvider BatteryPeriod R\$string)
         # Enter uses hidden APIs. Link its existing state accessor without packaging a stub.

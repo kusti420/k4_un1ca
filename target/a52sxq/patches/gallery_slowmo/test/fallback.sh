@@ -14,7 +14,7 @@ trap 'rm -rf "$work"' EXIT
         static boolean featureBoolean(String s){ return true; }
         static int neuralEngineState(Object o){ return 1; }
     }
-    static class Log { static void i(String k,String s){} static void w(String k,String s){} }
+    static class Log { static String last=""; static void i(String k,String s){ last=s; } static void w(String k,String s){} }
     static class OsConstants { static final int SEEK_SET=0; }
     static class Os {
         static int clears;
@@ -160,6 +160,10 @@ trap 'rm -rf "$work"' EXIT
         check(s.mExport.cancelled,"cancel"); s.onFinished(s.mExport,false,"cancelled");
         check(Os.clears==before+1&&c.mEventHandler.done==0,"partial-output");
         check(s.mCapture==null&&c.mEventHandler.pending==null&&c.mWrapper.starts==0,"cancelled"); release(c);
+        // Gallery's section object lost a member: the stock export runs and the log says why.
+        c=new Capture(); source(c,new FileDescriptor()); output(c,new FileDescriptor()); parameter(c,1012,89); startEnd(c,0,2000);
+        Log.last=""; dynamicViewing(c,List.of(new Object()));
+        check(!startCapture(c)&&Log.last.startsWith("save: stock path (the slow section cannot be read: java.lang.NoSuchMethodException"),"unreadable-section-silent"); release(c);
         if(!errors.isEmpty()) throw new AssertionError(errors);
     }
 }

@@ -45,3 +45,17 @@ java -cp "$TMP" com.samsung.android.server.util.HmaStoreTest
 java -cp "$TMP" com.samsung.android.server.util.HmaCacheTest
 # visibility answers and their cost, run from the smali in the patches
 PYTHONDONTWRITEBYTECODE=1 python3 "$HERE/test/hma_filter.py" "$HERE/.."
+PYTHONDONTWRITEBYTECODE=1 python3 "$HERE/test/home.py" "$HERE/.."
+# Who tells SecHmaHome: before a user starts, and after its services (so the role service's first grants) have started.
+python3 - "$HERE/../smali/system/framework/services.jar/0001-Introduce-HideAppListUtils.patch" <<'PYTEST'
+import re, sys
+text = open(sys.argv[1]).read()
+CALL = "SecHmaHome;->follow(Landroid/content/Context;I)V"
+for name, before in (("am/UserController$Injector.smali", "SystemServiceManager;->onUser("), ("pm/UserManagerService.smali", "TimingsTraceLog;->traceEnd()V")):
+    parts = [p for p in re.split(r"(?m)^diff --git ", text) if p.split("\n", 1)[0].endswith(name)]
+    assert len(parts) == 1, name
+    calls = [l[1:].strip() for l in parts[0].split("\n") if l[:1] in "+ " and "invoke" in l]
+    at = [i for i, l in enumerate(calls) if CALL in l]
+    assert len(at) == 1 and before in calls[at[0] - 1], "%s: %s" % (name, calls)
+assert not re.search(r"(?m)^\+.*DefaultAppProvider;->", text), "the filter asks the role service"
+PYTEST

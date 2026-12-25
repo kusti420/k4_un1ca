@@ -4000,7 +4000,7 @@
     .line 433
     :goto_49
     :try_start_49
-    invoke-virtual {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileView;->performHapticFeedback(I)Z
+    invoke-static {p0, v1}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->tick(Landroid/view/View;I)V
     :try_end_4c
     .catchall {:try_start_49 .. :try_end_4c} :catchall_4d
 

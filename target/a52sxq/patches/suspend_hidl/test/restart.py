@@ -4,9 +4,8 @@ from collections import Counter
 from pathlib import Path
 import sys
 
-clients = """ril-daemon vendor.audio-hal sec-camera-provider-4-0 gnss_service
-nfc_hal_service vendor.qti.hardware.display.composer display-color-hal-1-0
-perf-hal-2-2 drk_hal emservice cass vendor.ipacm vendor.cnss_diag""".split()
+clients = """ril-daemon vendor.audio-hal sec-camera-provider-4-0 drk_hal emservice
+vendor.sensors-hal-2-0-multihal""".split()
 rc = Path(sys.argv[1]) if len(sys.argv) > 1 else (
     Path(__file__).resolve().parents[1] / "android.system.suspend-hidl-shim.rc")
 commands = []

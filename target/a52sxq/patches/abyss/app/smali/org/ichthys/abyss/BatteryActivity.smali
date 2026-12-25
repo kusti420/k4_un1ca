@@ -147,7 +147,7 @@
 
     invoke-direct {v0, p0, v2, v1}, Landroid/widget/Button;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    const v1, 0x7f04009d
+    const v1, 0x7f04009c
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(I)V
 
@@ -163,7 +163,7 @@
 
     invoke-virtual {v1, v0, v3, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;II)V
 
-    const v0, 0x7f040130
+    const v0, 0x7f040123
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -449,7 +449,7 @@
 
     invoke-direct {p0}, Lorg/ichthys/abyss/BatteryActivity;->header()V
 
-    const p1, 0x7f04012d
+    const p1, 0x7f040120
 
     invoke-direct {p0, p1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -553,7 +553,7 @@
 
     invoke-direct {p2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const v0, 0x7f04011e
+    const v0, 0x7f040111
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -1104,7 +1104,7 @@
 
     if-eqz v2, :cond_1c
 
-    const v2, 0x7f04012d
+    const v2, 0x7f040120
 
     invoke-direct {v0, v2}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1119,7 +1119,7 @@
 
     if-eqz v2, :cond_2d
 
-    const v1, 0x7f040120
+    const v1, 0x7f040113
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1214,7 +1214,7 @@
 
     iget-boolean v2, v7, Lorg/ichthys/abyss/BatteryPeriod;->unavailable:Z
 
-    const v8, 0x7f040131
+    const v8, 0x7f040124
 
     const-wide/high16 v9, 0x4024000000000000L    # 10.0
 
@@ -1287,7 +1287,7 @@
 
     if-eqz v1, :cond_d4
 
-    const v1, 0x7f040122
+    const v1, 0x7f040115
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1296,14 +1296,14 @@
 
     if-eqz v1, :cond_de
 
-    const v1, 0x7f040141
+    const v1, 0x7f040134
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
     :cond_de
     iget-boolean v1, v7, Lorg/ichthys/abyss/BatteryPeriod;->unavailable:Z
 
-    const v2, 0x7f04011d
+    const v2, 0x7f040110
 
     if-eqz v1, :cond_fe
 
@@ -1338,7 +1338,7 @@
 
     if-eqz v1, :cond_109
 
-    const v1, 0x7f040145
+    const v1, 0x7f040138
 
     :goto_105
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
@@ -1350,7 +1350,7 @@
 
     if-eqz v1, :cond_111
 
-    const v1, 0x7f040144
+    const v1, 0x7f040137
 
     goto :goto_105
 
@@ -1359,12 +1359,12 @@
 
     if-eqz v1, :cond_119
 
-    const v1, 0x7f040121
+    const v1, 0x7f040114
 
     goto :goto_105
 
     :cond_119
-    const v1, 0x7f040124
+    const v1, 0x7f040117
 
     goto :goto_105
 
@@ -1373,7 +1373,7 @@
 
     if-eqz v1, :cond_127
 
-    const v1, 0x7f040143
+    const v1, 0x7f040136
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1382,7 +1382,7 @@
 
     if-eqz v1, :cond_131
 
-    const v1, 0x7f040142
+    const v1, 0x7f040135
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1424,7 +1424,7 @@
 
     if-nez v1, :cond_15b
 
-    const v1, 0x7f040126
+    const v1, 0x7f040119
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1432,7 +1432,7 @@
     return-void
 
     :cond_15c
-    const v1, 0x7f04012c
+    const v1, 0x7f04011f
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -1494,25 +1494,25 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const v2, 0x7f040125
+    const v2, 0x7f040118
 
     invoke-virtual {v0, v2}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v2
 
-    const v4, 0x7f04012b
+    const v4, 0x7f04011e
 
     invoke-virtual {v0, v4}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v11
 
-    const v4, 0x7f04011c
+    const v4, 0x7f04010f
 
     invoke-virtual {v0, v4}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v12
 
-    const v4, 0x7f040128
+    const v4, 0x7f04011b
 
     invoke-virtual {v0, v4}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -1534,13 +1534,13 @@
 
     move-result-object v16
 
-    const v5, 0x7f04011f
+    const v5, 0x7f040112
 
     invoke-virtual {v0, v5}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v19
 
-    const v5, 0x7f04012e
+    const v5, 0x7f040121
 
     invoke-virtual {v0, v5}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -1636,7 +1636,7 @@
 
     if-lez v1, :cond_237
 
-    const v1, 0x7f04012a
+    const v1, 0x7f04011d
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1651,7 +1651,7 @@
 
     if-lez v1, :cond_246
 
-    const v1, 0x7f040127
+    const v1, 0x7f04011a
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1669,7 +1669,7 @@
     invoke-direct {v0, v8}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
     :cond_253
-    const v1, 0x7f04012f
+    const v1, 0x7f040122
 
     invoke-direct {v0, v1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 
@@ -1699,7 +1699,7 @@
 
     if-ne p1, v0, :cond_c
 
-    const v0, 0x7f040140
+    const v0, 0x7f040133
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -1799,7 +1799,7 @@
 
     if-eqz p1, :cond_7a
 
-    const p1, 0x7f040129
+    const p1, 0x7f04011c
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/BatteryActivity;->getString(I)Ljava/lang/String;
 
@@ -2065,7 +2065,7 @@
 
     invoke-direct {p0}, Lorg/ichthys/abyss/BatteryActivity;->header()V
 
-    const p1, 0x7f040123
+    const p1, 0x7f040116
 
     invoke-direct {p0, p1}, Lorg/ichthys/abyss/BatteryActivity;->note(I)V
 

@@ -65,6 +65,17 @@ final class K4RadioCall {
         });
     }
 
+    static void run(Runnable task) { executor().execute(task); }
+
+    /** Hands the step ring to Settings, which owns the result. Nothing comes back. */
+    static void path(Context context, java.util.function.Supplier<Bundle> journal) {
+        executor().execute(() -> {
+            try (ContentProviderClient client = context.getContentResolver().acquireUnstableContentProviderClient(AUTHORITY)) {
+                if (client != null) client.call("path",null,journal.get());
+            } catch (RemoteException | RuntimeException unavailable) { /* the ring keeps the steps for the next time */ }
+        });
+    }
+
     // Own thread: a slow log read must not hold back the timeline's disk writes.
     private static synchronized ExecutorService executor() {
         if (worker == null) worker = Executors.newSingleThreadExecutor(task -> {

@@ -126,7 +126,7 @@ stored_copy() {
         return
     fi
     # Require a fresh, successful disk listing and a complete matching row.
-    listing="$("$RP" -P 2> /dev/null)" || return 1
+    listing="$("$RP" -P 2> /dev/null)" || return 1  # not proven: the caller keeps the old name and logs it
     case "
 $listing
 " in

@@ -1,10 +1,11 @@
-meta-overlayfs 1.3.1-r4 (versionCode 13104): the K4_UN1CA ROM's build of meta-overlayfs v1.3.1
+meta-overlayfs 1.3.1-r5 (versionCode 13105): the K4_UN1CA ROM's build of meta-overlayfs v1.3.1
 
 This is a modified version of meta-overlayfs v1.3.1 by the KernelSU Developers,
 https://github.com/KernelSU-Modules-Repo/meta-overlayfs (tag v1.3.1, commit 7143eb79cc14d68f070081beed60ecf8344da3a8),
 licensed under the GNU General Public License v3.0. The modified scripts are under the same licence; you can
 redistribute and/or modify them under its terms. There is NO WARRANTY.
 
+Modified 2026-12-25 for the ROM. Version 13105: when no module is mounted at a start, the manager shows the reason as this module's description until the next start (metamount.sh); every refused install prints its reason (metainstall.sh).
 Modified 2026-12-12 for the ROM. Version 13104 stages each module update in metainstall.sh, aborts on copy failure and restores interrupted replacements in metamount.sh before mounting.
 metainstall.sh requires installer success and a single matching staged module.prop ID before changing image content.
 On BakaSU boot-mode installs, failure restores the previous module.prop and disable, remove and update markers from a temporary snapshot.
@@ -45,7 +46,7 @@ Modified 2026-10-24 and 2026-11-14 by kusti420 (K4_UN1CA, Galaxy A52s 5G). Chang
                     starts. ksud does neither when a metamodule mounts the modules, so apps that KernelSU does not
                     grant root saw every module mount. Now they get the stock partitions, also the apps started
                     during boot.
-  module.prop     - version 1.3.1-r4, versionCode 13104 (13103: the ROM's GPU driver selector is /system/bin/gpudrv,
+  module.prop     - version 1.3.1-r5, versionCode 13105 (13103: the ROM's GPU driver selector is /system/bin/gpudrv,
                     the change marks say "ROM"; no change in behaviour), description.
   CHANGES.txt     - this file.
 Unchanged: customize.sh, metauninstall.sh, uninstall.sh and the binaries meta-overlayfs-aarch64 /

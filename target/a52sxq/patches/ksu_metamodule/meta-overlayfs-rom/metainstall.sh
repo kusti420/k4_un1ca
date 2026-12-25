@@ -19,6 +19,7 @@
 #   3. A directory of the module that also exists on the partition gets the partition directory's label (an
 #      overlayfs merged directory shows the label of the topmost layer: the module's lib64/hw, labeled vendor_file,
 #      hid the stock vendor_hal_file directory). Files keep the labels the module gave them, as before.
+#   4. Every refused install prints its reason (rom_refuse), so the manager's install screen shows it.
 
 # Constants
 IMG_FILE="/data/adb/metamodule/modules.img"
@@ -37,6 +38,13 @@ ensure_image_mounted() {
     else
         ui_print "- Image already mounted"
     fi
+}
+
+# ROM: end an install that has not touched the installed module, with the reason on the install screen (change 4)
+rom_refuse() {
+    ui_print "! $1"
+    ui_print "! Module not installed."
+    exit 1
 }
 
 # ROM: a module that carries an Adreno GPU driver set, on a ROM whose GPU driver selector handles those (change 2)
@@ -237,7 +245,7 @@ if [ "${BOOTMODE:-}" = true ] && [ -n "${KSU_MODULE:-}" ] && [ -n "${NVBASE:-}" 
     case "$KSU_MODULE" in [!A-Za-z]*|*[!A-Za-z0-9._-]*) ui_print "! Invalid module id"; exit 1 ;; esac
     trap 'rom_discard_attempt' EXIT
     ROM_METADATA="$NVBASE/modules/$KSU_MODULE"
-    [ ! -L "$ROM_METADATA" ] || exit 1
+    [ ! -L "$ROM_METADATA" ] || rom_refuse "$ROM_METADATA is a link, not a folder. Remove it first."
     ROM_EXISTED=no
     ROM_COMPLETE=yes
     if [ -d "$ROM_METADATA" ]; then
@@ -250,7 +258,7 @@ if [ "${BOOTMODE:-}" = true ] && [ -n "${KSU_MODULE:-}" ] && [ -n "${NVBASE:-}" 
             esac
         done
     fi
-    ROM_SAVED=$(mktemp -d "$NVBASE/.module-state-XXXXXXXX") || exit 1
+    ROM_SAVED=$(mktemp -d "$NVBASE/.module-state-XXXXXXXX") || rom_refuse "Cannot save the installed version. Is the storage full?"
     for ROM_KEY in disable remove module.prop update; do
         ROM_FILE="$ROM_METADATA/$ROM_KEY"
         if [ -e "$ROM_FILE" ] || [ -L "$ROM_FILE" ]; then
@@ -267,7 +275,7 @@ if [ "${BOOTMODE:-}" = true ] && [ -n "${KSU_MODULE:-}" ] && [ -n "${NVBASE:-}" 
     # touching the image, with the rollback handler in the parent shell.
     if ! touch "$ROM_SAVED/pending"; then
         rm -rf "$ROM_SAVED"
-        exit 1
+        rom_refuse "Cannot save the installed version. Is the storage full?"
     fi
     trap 'rom_discard_attempt; rom_restore_metadata' EXIT
     ROM_RC=0
@@ -277,8 +285,8 @@ if [ "${BOOTMODE:-}" = true ] && [ -n "${KSU_MODULE:-}" ] && [ -n "${NVBASE:-}" 
         ROM_CUSTOM="$NVBASE/modules_update/$KSU_MODULE/customize.sh"
         ROM_CUSTOM_SUM=""
         if [ -f "$ROM_CUSTOM" ]; then
-            ROM_CUSTOM_SUM=$(sha256sum "$ROM_CUSTOM") || exit 1
-            [ -n "$ROM_CUSTOM_SUM" ] || exit 1
+            ROM_CUSTOM_SUM=$(sha256sum "$ROM_CUSTOM") && [ -n "$ROM_CUSTOM_SUM" ] ||
+                rom_refuse "Cannot read the module's install script. Copy the ZIP to the phone again."
         fi
         # Both extractions can overwrite the script. Check the first before
         # deciding SKIPUNZIP and the second before sourcing the script.
@@ -340,11 +348,14 @@ if [ "${BOOTMODE:-}" = true ] && [ -n "${KSU_MODULE:-}" ] && [ -n "${NVBASE:-}" 
                 abort "! Cannot clear $ROM_KEY for $MODID"
             fi
         done
-        rm -f "$ROM_SAVED/pending" || exit 1
+        rm -f "$ROM_SAVED/pending" || rom_refuse "Cannot finish the install. Is the storage full or read-only?"
     ) || ROM_RC=$?
     if [ -e "$ROM_SAVED/pending" ]; then
         rm -f "$ROM_SAVED/pending"
-        [ "$ROM_RC" != 0 ] || ROM_RC=1
+        if [ "$ROM_RC" = 0 ]; then
+            ui_print "! The module's install script ended early. Module not installed."
+            ROM_RC=1
+        fi
     fi
     if [ "$ROM_RC" != 0 ]; then
         exit "$ROM_RC"

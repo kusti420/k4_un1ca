@@ -57,4 +57,7 @@ Este proceso puede tardar varios minutos."</string>
     <string name="ota_fail_queued">Ya hay otra tarea de recovery en espera. Reinicie en modo recovery para que se ejecute y vuelva a intentarlo. Si no la inició usted, haga antes una copia de seguridad, porque podría borrar sus datos.</string>
     <string name="ota_fail_other">Se ha producido un error. Inténtelo de nuevo más tarde.</string>
     <string name="ota_pause_time_limit">El sistema puso en pausa la descarga porque alcanzó su límite de tiempo. Ya puede reanudarla.</string>
+    <string name="ota_fail_storage">El almacenamiento está lleno. Libere %1$d MB e inténtelo de nuevo.</string>
+    <string name="ota_recheck_body">La actualización ya está en el teléfono. Se comprobará de nuevo y solo se volverá a descargar si el archivo está dañado.</string>
+    <string name="ota_recheck_button">Comprobar archivo</string>
 </resources>

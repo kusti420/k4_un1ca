@@ -1,0 +1,58 @@
+--- a/abyss/shim/abyss_bt.cc
++++ b/abyss/shim/abyss_bt.cc
+@@ -680,12 +680,13 @@
+     return;
+   }
+   LOGI("avrcp: target service Cleanup()");
+-  g_avrcp->Cleanup();
+   {
++    // Before Cleanup(): once this lock is ours no SendMediaUpdate() is running and none can start.
+     std::lock_guard<std::mutex> l(g_avrcp_mutex);
+     g_volume_cbs.clear();
+     g_media_callbacks = nullptr;
+   }
++  g_avrcp->Cleanup();
+   g_avrcp_initialized = false;
+ }
+ 
+@@ -696,26 +697,22 @@
+   std::string t(title.data(), title.size());
+   std::string ar(artist.data(), artist.size());
+   std::string al(album.data(), album.size());
+-  MediaCallbacks* cbs;
+-  bool state_changed, track_changed;
+-  {
+-    std::lock_guard<std::mutex> l(g_avrcp_mutex);
+-    state_changed = g_play_state != ps;
+-    track_changed = g_title != t || g_artist != ar || g_album != al;
+-    g_play_state = ps;
+-    g_title = std::move(t);
+-    g_artist = std::move(ar);
+-    g_album = std::move(al);
+-    g_pos_ms = pos_ms;
+-    g_dur_ms = dur_ms;
+-    cbs = g_media_callbacks;
+-  }
++  // Held over SendMediaUpdate(): the service lives as long as g_media_callbacks is set and we hold this. The call
++  // only posts to the stack's main thread; GetPlayStatus()/GetSongInfo() come later, on the JNI thread.
++  std::lock_guard<std::mutex> l(g_avrcp_mutex);
++  bool state_changed = g_play_state != ps;
++  bool track_changed = g_title != t || g_artist != ar || g_album != al;
++  g_play_state = ps;
++  g_title = std::move(t);
++  g_artist = std::move(ar);
++  g_album = std::move(al);
++  g_pos_ms = pos_ms;
++  g_dur_ms = dur_ms;
+   if (state_changed || track_changed) {
+     LOGI("avrcp: play state %u%s", state, track_changed ? " (new track)" : "");
+-  }
+-  // Outside the lock: the service may call GetPlayStatus()/GetSongInfo() from inside.
+-  if (cbs != nullptr && (state_changed || track_changed)) {
+-    cbs->SendMediaUpdate(track_changed, state_changed, false /* queue */);
++    if (g_media_callbacks != nullptr) {
++      g_media_callbacks->SendMediaUpdate(track_changed, state_changed, false /* queue */);
++    }
+   }
+ }
+ 

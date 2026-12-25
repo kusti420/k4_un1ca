@@ -289,7 +289,8 @@ public final class K4Report {
 
     private static void write(Context c, Path pending, StringBuilder notice) throws IOException {
         String trace = null, incident = null, events = null, rules = null, previous = null, previousStart = null;
-        int eventsLost = -1, rulesLost = -1;
+        int eventsLost = -1, rulesLost = -1, unsaved = 0;
+        boolean noRules = false;
         String helpers = "";
         String status;
         try {
@@ -305,6 +306,9 @@ public final class K4Report {
                 rules = response.getString("rules");
                 eventsLost = response.getInt("events_lost",-1);
                 rulesLost = response.getInt("rules_lost",-1);
+                unsaved = response.getInt("events_unsaved",0);
+                // The rule check runs in lab builds only; there the recorder always sends its list with the events.
+                noRules = events != null && rules == null;
             }
             status = validate(trace);
         } catch (RemoteException | RuntimeException | LinkageError error) {
@@ -319,6 +323,13 @@ public final class K4Report {
         } catch (RemoteException | RuntimeException | LinkageError error) {
             previous = "";   // reported as events_previous=empty; the main snapshot is unaffected
         }
+        String[] paths;
+        try { paths = K4Paths.export(c); }
+        catch (RuntimeException | LinkageError failure) {   // both files say it
+            paths = new String[]{"What happened is not known: the action paths could not be read.\n","K4PATHS v1\nstatus=unavailable\nEND\n"};
+        }
+        // The timeline in memory is whole, but only what reached the disk is there after a restart.
+        if (unsaved != 0) paths[0] += "\nTimeline: disk work failed, "+(unsaved < 0 ? "none of it" : "not all of it")+" is kept for the time after a restart.\n";
         StringBuilder text = new StringBuilder("K4REPORT v1\n");
         text.append("systemui=").append(status).append('\n');
         String saved = incident == null ? "none" : validate(incident);
@@ -346,8 +357,8 @@ public final class K4Report {
             .append("radio=").append(radio == null ? UNKNOWN : "received").append('\n')
             .append("events=").append(eventStatus).append('\n')
             .append("events_lost=").append(eventsLost<0 ? UNKNOWN : Integer.toString(eventsLost)).append('\n')
-            .append("rules_lost=").append(rulesLost<0 ? UNKNOWN : Integer.toString(rulesLost)).append('\n')
-            .append("rules=").append(ruleStatus).append('\n');
+            .append("rules_lost=").append(noRules ? "lab_only" : rulesLost<0 ? UNKNOWN : Integer.toString(rulesLost)).append('\n')
+            .append("rules=").append(noRules ? "lab_only" : ruleStatus).append('\n');
         // Only when SystemUI kept a previous boot, so the v1 summary layout is unchanged otherwise.
         if (previous != null) text.append("events_previous=").append(previousStatus).append('\n')
             .append("events_previous_boot_utc_minute=").append(start < 0 ? UNKNOWN : Long.toString(start - start % 60)).append('\n')
@@ -380,6 +391,8 @@ public final class K4Report {
             .append("Up to eight exits per host, reason@age at export. History can predate capture. boot.txt includes crash lines from the previous boot (fixed kernel crash and reset patterns only).\n")
             .append("The private cache keeps up to four reports and prunes files older than one day on export.\n");
         try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(pending, StandardOpenOption.WRITE))) {
+            // First, because it answers the first question: what failed, at which step.
+            writeEntry(zip, "what_happened.txt", paths[0]);
             writeEntry(zip, "summary.txt", text.toString());
             if ("snapshot_received".equals(status) || "incomplete_no_events".equals(status)) {
                 writeEntry(zip, "systemui.txt", trace);
@@ -389,6 +402,7 @@ public final class K4Report {
             if (state != null) writeEntry(zip,"state.txt",state);
             if (radio != null) writeEntry(zip,"radio.txt",radio);
             writeEntry(zip,"anr.txt",anr);
+            writeEntry(zip,"paths.txt",paths[1]);
             if ("received".equals(eventStatus)) writeEntry(zip,"events.txt",keptEvents.toString());
             if ("received".equals(ruleStatus)) writeEntry(zip,"rules.txt",keptRules.toString());
             if ("received".equals(previousStatus)) writeEntry(zip,"events_previous.txt",keptPrevious.toString());

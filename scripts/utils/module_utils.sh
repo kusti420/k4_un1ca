@@ -15,6 +15,24 @@ ABORT()
     return 1
 }
 
+# ALLOW_SYSTEM_PRELOAD <package>
+# One UI skips an app on a system partition that is not named in allowed-system-preload-apps.xml
+# (InstallPackageHelper.processParseResult). The APK then lies in the ROM and is never installed.
+ALLOW_SYSTEM_PRELOAD()
+{
+    local LIST="$WORK_DIR/system/system/etc/sysconfig/allowed-system-preload-apps.xml"
+    local ENTRY="    <allowed-system-preload package=\"$1\"/>"
+
+    [[ "$1" =~ ^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$ ]] || ABORT "ALLOW_SYSTEM_PRELOAD: not a package name: $1"
+    [ -f "$LIST" ] || ABORT "ALLOW_SYSTEM_PRELOAD: no allowed-system-preload-apps.xml"
+    if ! grep -qF "<allowed-system-preload package=\"$1\"" "$LIST"; then
+        [ "$(grep -c "^</config>" "$LIST")" = "1" ] || ABORT "ALLOW_SYSTEM_PRELOAD: unexpected list layout"
+        sed -i "s|^</config>|$ENTRY\n</config>|" "$LIST" || ABORT "ALLOW_SYSTEM_PRELOAD: list not written"
+    fi
+    [ "$(grep -cF "<allowed-system-preload package=\"$1\"" "$LIST")" = "1" ] || ABORT "ALLOW_SYSTEM_PRELOAD: $1 is not on the list once"
+    return 0
+}
+
 # APPLY_PATCH <partition> <apk/jar> <patch>
 # Applies a unified diff patch to the provided APK/JAR decoded directory.
 APPLY_PATCH()

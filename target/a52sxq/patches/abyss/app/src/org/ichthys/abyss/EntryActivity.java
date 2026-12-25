@@ -74,10 +74,9 @@ public final class EntryActivity extends Activity {
     private TextView mOutput;
     private TextView mBattery;
     private boolean mEntering;
-    /** The welcome-back card (refreshWelcome) and the "music only next time" line. */
+    /** The welcome-back card (refreshWelcome). */
     private View mWelcomeCard;
     private LinearLayout mWelcomeCol;
-    private TextView mMusicOnly;
     /** Abyss is turned off in Settings: this screen says so and leads to the switch. */
     private boolean mOff;
     /** A second user, guest or profile: Abyss and its settings are one state for the whole phone, the owner's. */
@@ -230,10 +229,6 @@ public final class EntryActivity extends Activity {
         String state = SystemProperties.get(PROP_STATE, "");
         boolean running = !state.isEmpty() && !STATE_OFF.equals(state);
         WelcomeBack.Card c = readCard(WelcomeBack.LEDGER, WelcomeBack.LIVE, running);
-        boolean musicOnly = WelcomeBack.musicOnlyNext(readSmall(WelcomeBack.SAFE), running);
-        if (mMusicOnly != null) {
-            mMusicOnly.setVisibility(musicOnly ? View.VISIBLE : View.GONE);
-        }
         long seen = welcomePrefs().getLong("seen_start_ms", 0);
         mWelcomeCol.removeAllViews();
         // The clock can move backwards. OK acknowledges one session, not a time range.
@@ -286,27 +281,7 @@ public final class EntryActivity extends Activity {
             }
             welcomeLine(b, R.color.abyss_text, false, 10);
         }
-        if (c.estHours != null && c.estLo != null && c.estHi != null) {
-            String mode = WelcomeBack.modeLabel(this, c.estMode);
-            String h = WelcomeBack.hours(this, c.estHours);
-            String lo = WelcomeBack.hours(this, c.estLo);
-            String hi = WelcomeBack.hours(this, c.estHi);
-            welcomeLine(mode != null ? getString(R.string.wb_estimate_mode, h, lo, hi, mode)
-                    : getString(R.string.wb_estimate, h, lo, hi), R.color.abyss_text, false, 6);
-            Boolean in = WelcomeBack.inside(c);
-            if (in == null) {
-                welcomeLine(getString(c.noPace == WelcomeBack.NoPace.MIXED ? R.string.wb_pace_mixed
-                        : R.string.wb_pace_none), R.color.abyss_dim, false, 2);
-            } else {
-                welcomeLine(getString(in ? R.string.wb_pace_in : R.string.wb_pace_out,
-                        WelcomeBack.hours(this, c.paceHours)), in ? R.color.abyss_accent : R.color.abyss_warn,
-                        false, 2);
-            }
-        }
         welcomeLine(getString(R.string.wb_calls), R.color.abyss_dim, false, 10);
-        if (musicOnly) {
-            welcomeLine(getString(R.string.wb_music_only), R.color.abyss_warn, false, 10);
-        }
         TextView ok = mPage.text(getString(R.string.wb_ok), 15, R.color.abyss_accent, mPage.bodyFace(true));
         ok.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         ok.setMinHeight(mPage.dp(44));
@@ -348,11 +323,6 @@ public final class EntryActivity extends Activity {
         mEnter.setOnClickListener(v -> enter());
         col.addView(mEnter, mPage.lp(16));
 
-        // safe.rs: the next session starts as music only (WelcomeBack.musicOnlyNext).
-        mMusicOnly = mPage.text(getString(R.string.enter_music_only), 14, R.color.abyss_warn,
-                mPage.bodyFace(false));
-        mMusicOnly.setVisibility(View.GONE);
-        col.addView(mMusicOnly, mPage.lp(10));
         TextView note = mPage.summary(getString(R.string.enter_note));
         note.setGravity(Gravity.CENTER_HORIZONTAL);
         col.addView(note, mPage.lp(10));

@@ -36,7 +36,7 @@
 
     iget v1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda11;->f$1:I
 
-    invoke-static {v0, v1}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$5(Landroid/telephony/TelephonyManager;I)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$6(Landroid/telephony/TelephonyManager;I)Ljava/lang/String;
 
     move-result-object v0
 

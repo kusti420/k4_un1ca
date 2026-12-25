@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda7;->f$0:Landroid/content/Context;
 
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$1(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$2(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 

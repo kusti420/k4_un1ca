@@ -10,7 +10,10 @@ LOG=/data/adb/.susfs_defaults.log
 KSUD=/data/adb/ksu/bin/ksud
 log() { echo "$(date +%H:%M:%S) $*" >> "$LOG" 2>/dev/null; }
 
-[ "$1" = twrp ] || : > "$LOG" 2>/dev/null
+# "true", not ":": in mksh a failed redirection on a special builtin such as ":" ends the script (or function). A log
+# that cannot be written (storage full) goes nowhere: "2>>$LOG" below would otherwise keep ksud from being run at all.
+[ "$1" = twrp ] || { true > "$LOG"; } 2>/dev/null
+{ true >> "$LOG"; } 2>/dev/null || LOG=/dev/null
 
 # KernelSU must be active (this script only ships on the ReSukiSU kernel build). Degrade quietly otherwise.
 if [ ! -x "$KSUD" ]; then
@@ -84,7 +87,7 @@ if [ ! -f "$SEED2" ]; then
     # and any other value would be the spoof the note above rules out. A phone that comes from 9.3.124 shows its real
     # name from the next restart on, when ksud applies the cleaned config.
     rm -f /data/adb/.susfs_cmdline 2>/dev/null                        # leftover fake cmdline file
-    [ "$ok" = 1 ] && { : > "$SEED2" 2>/dev/null; log "v2: cleared stale uname/cmdline/sus_path susfs config"; } \
+    [ "$ok" = 1 ] && { true > "$SEED2" 2>/dev/null; log "v2: cleared stale uname/cmdline/sus_path susfs config"; } \
                    || log "v2 cleanup incomplete, will retry next boot"
 fi
 
@@ -105,7 +108,7 @@ if [ ! -f "$SEED4" ]; then
     "$KSUD" susfs config hide_sus_mnts_for_non_su_procs add 2>>"$LOG" || ok=0
     "$KSUD" susfs config avc_log_spoofing add 2>>"$LOG" || ok=0
     if [ "$ok" = 1 ]; then
-        : > "$SEED4" 2>/dev/null
+        true > "$SEED4" 2>/dev/null
         log "seeded persisted susfs config"
     else
         log "persisted susfs config incomplete, will retry next boot"
@@ -127,7 +130,7 @@ if [ ! -f "$SEED5" ]; then
         "$KSUD" feature set selinux_hide 1 2>>"$LOG" || log "selinux_hide runtime enable deferred to next reboot"
     fi
     if "$KSUD" feature save 2>>"$LOG" && hide_on; then
-        : > "$SEED5" 2>/dev/null
+        true > "$SEED5" 2>/dev/null
         log "seeded selinux_hide in feature_config"
     else
         log "selinux_hide not recorded or not saved, will retry next boot"

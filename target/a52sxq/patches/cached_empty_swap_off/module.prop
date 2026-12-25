@@ -1,0 +1,4 @@
+id=a52sxq_cached_empty_swap_off
+name=Galaxy A52s 5G: no RAM Plus pass over empty cached apps
+author=kusti420
+description=The S26 framework swaps every cached process without a running part (adj 900-999) to zram on its own, on top of the apps the user leaves. Stock A52s has no such step. On a busy phone 9 of 10 of those processes were ended later, half of them within 15 minutes, mostly by the count limit "empty #25", so the compression was thrown away. Samsung's own switch ro.sys.kernelmemory.nandswap.pageout_cached_empty turns only this step off; the kernel still swaps such pages when memory is really needed, and every other RAM Plus step stays.

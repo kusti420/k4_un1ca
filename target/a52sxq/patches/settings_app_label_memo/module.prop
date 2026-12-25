@@ -1,0 +1,4 @@
+id=a52sxq_settings_app_label_memo
+name=Settings: app names are not read again after every boot
+author=kusti420
+description=UNTESTED-ON-DEVICE. After every boot Settings empties its app list cache and reads the name of every installed app out of its APK (AppListCacheIndexingManager, 453 apps, 1.6 to 16.6 s in ten boots on 2026-12-24, on one thread, while the phone is still settling). Names are now kept in files/k4_app_labels and read again only for an app whose files, version, label or overlays changed, or for all apps after a ROM build or language change. The table is still emptied and refilled in full, with the same content. With a Knox app rename policy (sys.knox.app_name_change) every name is read as before.

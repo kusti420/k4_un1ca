@@ -281,7 +281,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageButton;->setBackgroundResource(I)V
 
-    const v5, 0x7f04009d
+    const v5, 0x7f04009c
 
     invoke-virtual {p1, v5}, Landroid/app/Activity;->getString(I)Ljava/lang/String;
 
@@ -1470,7 +1470,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/Page;->mError:Landroid/widget/TextView;
 
-    const p2, 0x7f0400cf
+    const p2, 0x7f0400ce
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(I)V
 

@@ -109,6 +109,11 @@ final class ShoalBrightnessMath {
         return clamp01((float) Math.pow(scale, EXPONENT));
     }
 
+    /** A DC motor's tap lasts 45 to 70 ms (the touch intensity is its length): counted as one low tick while dragging. */
+    static final long DC_TAP_MS = 45L;
+    /** The shortest time between two taps of a DC motor, also at the ends, so that they never run into one buzz. */
+    static final long DC_GAP_MS = 120L;
+
     /**
      * canVibrateOnDragTexture (continuous slider): after a bookend at once, otherwise only when both the time since the
      * last tick (LOW_TICKS low-tick durations) and the progress since it (1.5 %) have passed.

@@ -1,0 +1,4 @@
+id=a52sxq_ril_request_support
+name=Galaxy A52s 5G unsupported Samsung radio requests
+author=kusti420
+description=Answer Samsung radio requests that only an AIDL radio HAL has with REQUEST_NOT_SUPPORTED when the phone has the HIDL one. The S26 framework queued them and dropped them, and RilMonitor restarted rild after ten minutes.

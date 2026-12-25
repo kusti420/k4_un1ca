@@ -56,4 +56,11 @@ for release in 5.4.302-bone-machine-qgki 5.4.302-another-build 5.4.233 6.12.123-
     if grep "set_uname" "$TMP/calls"; then echo "kernel $release: its name was overwritten"; exit 1; fi
     [ -e "$TMP/state/.susfs_defaults_v2" ] || { echo "kernel $release: cleanup not recorded"; exit 1; }
 done
+# Storage full: neither the log nor a marker can be created (dangling links fail the same way). The phone's mksh ends a
+# script on a failed redirection of ":", like bash in POSIX mode and unlike plain bash; everything still has to be set.
+rm -f "$TMP/state/.susfs_defaults"* "$TMP/hide"
+for f in .log _v2 _v4 _v5; do ln -s "$TMP/none/$f" "$TMP/state/.susfs_defaults$f"; done
+step="log and markers cannot be created"; : > "$TMP/calls"
+bash --posix "$TMP/script" 2> /dev/null || { echo "$step: exit $?"; exit 1; }
+has "${live[@]}" "${saved[@]}" "${feature[@]}"
 echo "susfs_defaults: the kernel's name is left alone, defaults seeded once, retried while the save fails, the saved choice is kept"

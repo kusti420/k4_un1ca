@@ -11,7 +11,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 15
+    .line 14
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -20,12 +20,12 @@
 .method static allowed(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 42
+    .line 40
     const-string v0, "unknown"
 
-    if-eqz p0, :cond_9e
+    if-eqz p0, :cond_91
 
-    if-eqz p1, :cond_9e
+    if-eqz p1, :cond_91
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
@@ -33,7 +33,7 @@
 
     const/16 v2, 0x80
 
-    if-gt v1, v2, :cond_9e
+    if-gt v1, v2, :cond_91
 
     const-string v1, "[ -~]+"
 
@@ -43,9 +43,9 @@
 
     if-nez v1, :cond_18
 
-    goto/16 :goto_9e
+    goto/16 :goto_91
 
-    .line 43
+    .line 41
     :cond_18
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -57,15 +57,15 @@
 
     move-result-object p1
 
-    .line 45
+    .line 43
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
     move-result v1
 
-    sparse-switch v1, :sswitch_data_a0
+    sparse-switch v1, :sswitch_data_92
 
     :cond_29
-    goto :goto_7a
+    goto :goto_70
 
     :sswitch_2a
     const-string v1, "camera_rear"
@@ -78,22 +78,9 @@
 
     const/4 p0, 0x2
 
-    goto :goto_7b
+    goto :goto_71
 
     :sswitch_34
-    const-string v1, "param_byte0"
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_29
-
-    const/4 p0, 0x7
-
-    goto :goto_7b
-
-    :sswitch_3e
     const-string v1, "touch"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -104,9 +91,9 @@
 
     const/4 p0, 0x1
 
-    goto :goto_7b
+    goto :goto_71
 
-    :sswitch_48
+    :sswitch_3e
     const-string v1, "panel"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -117,9 +104,9 @@
 
     const/4 p0, 0x0
 
-    goto :goto_7b
+    goto :goto_71
 
-    :sswitch_52
+    :sswitch_48
     const-string v1, "camera_rear2"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -130,9 +117,9 @@
 
     const/4 p0, 0x4
 
-    goto :goto_7b
+    goto :goto_71
 
-    :sswitch_5c
+    :sswitch_52
     const-string v1, "camera_front"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -143,9 +130,9 @@
 
     const/4 p0, 0x3
 
-    goto :goto_7b
+    goto :goto_71
 
-    :sswitch_66
+    :sswitch_5c
     const-string v1, "storage_vendor"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -156,9 +143,9 @@
 
     const/4 p0, 0x6
 
-    goto :goto_7b
+    goto :goto_71
 
-    :sswitch_70
+    :sswitch_66
     const-string v1, "battery_vendor"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -169,219 +156,102 @@
 
     const/4 p0, 0x5
 
-    goto :goto_7b
+    goto :goto_71
 
-    :goto_7a
+    :goto_70
     const/4 p0, -0x1
 
-    :goto_7b
-    packed-switch p0, :pswitch_data_c2
-
-    .line 54
-    return-object v0
-
-    .line 53
-    :pswitch_7f
-    const-string p0, "[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]"
-
-    goto :goto_96
-
-    .line 52
-    :pswitch_82
-    const-string p0, "SAMSUNG|SKHYNIX|SK HYNIX|HYNIX|MICRON|TOSHIBA|KIOXIA|WDC|SANDISK"
-
-    goto :goto_96
+    :goto_71
+    packed-switch p0, :pswitch_data_b0
 
     .line 51
-    :pswitch_85
-    const-string p0, "SDI|SAMSUNG|SAMSUNG SDI|ATL|BYD|LG|LGC|SCUD|SUNWODA|COSMX"
-
-    goto :goto_96
+    return-object v0
 
     .line 50
-    :pswitch_88
-    const-string p0, "SLSI_S5K3L6"
+    :pswitch_75
+    const-string p0, "SAMSUNG|SKHYNIX|SK HYNIX|HYNIX|MICRON|TOSHIBA|KIOXIA|WDC|SANDISK"
 
-    goto :goto_96
+    goto :goto_89
 
     .line 49
-    :pswitch_8b
-    const-string p0, "SONY_IMX616|SLSI_S5KGD2"
+    :pswitch_78
+    const-string p0, "SDI|SAMSUNG|SAMSUNG SDI|ATL|BYD|LG|LGC|SCUD|SUNWODA|COSMX"
 
-    goto :goto_96
+    goto :goto_89
 
     .line 48
-    :pswitch_8e
-    const-string p0, "SONY_IMX682|SLSI_S5KGW1P"
+    :pswitch_7b
+    const-string p0, "SLSI_S5K3L6"
 
-    goto :goto_96
+    goto :goto_89
 
     .line 47
-    :pswitch_91
-    const-string p0, "STM_TS|FTS5CU56A"
+    :pswitch_7e
+    const-string p0, "SONY_IMX616|SLSI_S5KGD2"
 
-    goto :goto_96
+    goto :goto_89
 
     .line 46
-    :pswitch_94
+    :pswitch_81
+    const-string p0, "SONY_IMX682|SLSI_S5KGW1P"
+
+    goto :goto_89
+
+    .line 45
+    :pswitch_84
+    const-string p0, "STM_TS|FTS5CU56A"
+
+    goto :goto_89
+
+    .line 44
+    :pswitch_87
     const-string p0, "SDC_(?!000000|FFFFFF)[0-9A-F]{6}"
 
-    .line 56
-    :goto_96
+    .line 53
+    :goto_89
     invoke-virtual {p1, p0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_9d
+    if-eqz p0, :cond_90
 
     move-object v0, p1
 
-    :cond_9d
+    :cond_90
     return-object v0
 
-    .line 42
-    :cond_9e
-    :goto_9e
+    .line 40
+    :cond_91
+    :goto_91
     return-object v0
 
-    nop
-
-    :sswitch_data_a0
+    :sswitch_data_92
     .sparse-switch
-        -0x43e38446 -> :sswitch_70
-        -0x2e5f5074 -> :sswitch_66
-        -0x23eeab71 -> :sswitch_5c
-        -0x234bae8c -> :sswitch_52
-        0x6580a04 -> :sswitch_48
-        0x696df3f -> :sswitch_3e
-        0x446eddf6 -> :sswitch_34
+        -0x43e38446 -> :sswitch_66
+        -0x2e5f5074 -> :sswitch_5c
+        -0x23eeab71 -> :sswitch_52
+        -0x234bae8c -> :sswitch_48
+        0x6580a04 -> :sswitch_3e
+        0x696df3f -> :sswitch_34
         0x7abb7e7e -> :sswitch_2a
     .end sparse-switch
 
-    :pswitch_data_c2
+    :pswitch_data_b0
     .packed-switch 0x0
-        :pswitch_94
-        :pswitch_91
-        :pswitch_8e
-        :pswitch_8b
-        :pswitch_88
-        :pswitch_85
-        :pswitch_82
-        :pswitch_7f
+        :pswitch_87
+        :pswitch_84
+        :pswitch_81
+        :pswitch_7e
+        :pswitch_7b
+        :pswitch_78
+        :pswitch_75
     .end packed-switch
-.end method
-
-.method private static bootFlag()Ljava/lang/String;
-    .registers 4
-
-    .line 79
-    const-string v0, "unknown"
-
-    new-instance v1, Ljava/io/File;
-
-    const-string v2, "/dev/block/by-name/param"
-
-    invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-
-    .line 81
-    :try_start_9
-    invoke-virtual {v1}, Ljava/io/File;->canRead()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3d
-
-    invoke-virtual {v1}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "/dev/block/sd[a-z][0-9]+"
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_1c
-
-    goto :goto_3d
-
-    .line 83
-    :cond_1c
-    new-instance v2, Ljava/io/FileInputStream;
-
-    invoke-direct {v2, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-    :try_end_21
-    .catch Ljava/io/IOException; {:try_start_9 .. :try_end_21} :catch_3e
-    .catch Ljava/lang/SecurityException; {:try_start_9 .. :try_end_21} :catch_3e
-
-    .line 84
-    :try_start_21
-    const-string v1, "param_byte0"
-
-    invoke-virtual {v2}, Ljava/io/FileInputStream;->read()I
-
-    move-result v3
-
-    invoke-static {v3}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v1, v3}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->allowed(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-    :try_end_2f
-    .catchall {:try_start_21 .. :try_end_2f} :catchall_33
-
-    .line 85
-    :try_start_2f
-    invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
-    :try_end_32
-    .catch Ljava/io/IOException; {:try_start_2f .. :try_end_32} :catch_3e
-    .catch Ljava/lang/SecurityException; {:try_start_2f .. :try_end_32} :catch_3e
-
-    .line 84
-    return-object v1
-
-    .line 83
-    :catchall_33
-    move-exception v1
-
-    :try_start_34
-    invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
-    :try_end_37
-    .catchall {:try_start_34 .. :try_end_37} :catchall_38
-
-    goto :goto_3c
-
-    :catchall_38
-    move-exception v2
-
-    :try_start_39
-    invoke-virtual {v1, v2}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
-
-    :goto_3c
-    throw v1
-    :try_end_3d
-    .catch Ljava/io/IOException; {:try_start_39 .. :try_end_3d} :catch_3e
-    .catch Ljava/lang/SecurityException; {:try_start_39 .. :try_end_3d} :catch_3e
-
-    .line 82
-    :cond_3d
-    :goto_3d
-    return-object v0
-
-    .line 86
-    :catch_3e
-    move-exception v1
-
-    .line 87
-    return-object v0
 .end method
 
 .method private static camera(Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 32
+    .line 30
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -416,7 +286,7 @@
 
     move-result-object v0
 
-    .line 35
+    .line 33
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -439,7 +309,7 @@
 
     move-result-object v1
 
-    .line 36
+    .line 34
     const-string v2, "unknown"
 
     if-eqz v1, :cond_8b
@@ -454,7 +324,7 @@
 
     goto :goto_8b
 
-    .line 37
+    .line 35
     :cond_47
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -500,7 +370,7 @@
 
     move-result-object p0
 
-    .line 38
+    .line 36
     const/4 v0, 0x4
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->charAt(I)C
@@ -532,7 +402,7 @@
     :cond_8a
     return-object v2
 
-    .line 36
+    .line 34
     :cond_8b
     :goto_8b
     return-object v2
@@ -551,7 +421,7 @@
         }
     .end annotation
 
-    .line 18
+    .line 17
     const-string p0, "/sys/class/lcd/panel/lcd_type"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -566,7 +436,7 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 19
+    .line 18
     const-string p0, "/sys/class/sec/tsp/input/device/name"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -581,7 +451,7 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 20
+    .line 19
     const-string p0, "rear"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->camera(Ljava/lang/String;)Ljava/lang/String;
@@ -592,7 +462,7 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 21
+    .line 20
     const-string p0, "front"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->camera(Ljava/lang/String;)Ljava/lang/String;
@@ -603,7 +473,7 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 22
+    .line 21
     const-string p0, "/sys/class/camera/rear/rear2_camtype"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -618,7 +488,7 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 23
+    .line 22
     const-string p0, "/sys/class/power_supply/battery/manufacturer"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -631,7 +501,7 @@
 
     move-result-object p0
 
-    .line 24
+    .line 23
     const-string v1, "unknown"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -640,7 +510,7 @@
 
     if-eqz v1, :cond_61
 
-    .line 25
+    .line 24
     const-string p0, "/sys/class/power_supply/battery/batt_type"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -651,11 +521,11 @@
 
     move-result-object p0
 
-    .line 26
+    .line 25
     :cond_61
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 27
+    .line 26
     const-string p0, "/sys/block/sda/device/vendor"
 
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->read(Ljava/lang/String;)Ljava/lang/String;
@@ -670,23 +540,14 @@
 
     invoke-interface {p1, v0, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 28
-    const-string p0, "param_byte0"
-
-    invoke-static {}, Lcom/samsung/android/settings/extended/ui/K4HardwareFacts;->bootFlag()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-interface {p1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 29
+    .line 27
     return-void
 .end method
 
 .method private static read(Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    .line 60
+    .line 57
     const/4 v0, 0x0
 
     :try_start_1
@@ -697,32 +558,32 @@
     .catch Ljava/io/IOException; {:try_start_1 .. :try_end_6} :catch_41
     .catch Ljava/lang/SecurityException; {:try_start_1 .. :try_end_6} :catch_41
 
-    .line 61
+    .line 58
     const/16 p0, 0x81
 
     :try_start_8
     new-array v2, p0, [B
 
-    .line 62
+    .line 59
     const/4 v3, 0x0
 
     move v4, v3
 
-    .line 63
+    .line 60
     :goto_c
     if-ge v4, p0, :cond_32
 
-    .line 64
+    .line 61
     rsub-int v5, v4, 0x81
 
     invoke-virtual {v1, v2, v4, v5}, Ljava/io/FileInputStream;->read([BII)I
 
     move-result v5
 
-    .line 65
+    .line 62
     if-gez v5, :cond_2d
 
-    .line 66
+    .line 63
     if-lez v4, :cond_22
 
     add-int/lit8 p0, v4, -0x1
@@ -735,7 +596,7 @@
 
     add-int/lit8 v4, v4, -0x1
 
-    .line 67
+    .line 64
     :cond_22
     new-instance p0, Ljava/lang/String;
 
@@ -745,27 +606,27 @@
     :try_end_29
     .catchall {:try_start_8 .. :try_end_29} :catchall_37
 
-    .line 72
+    .line 69
     :try_start_29
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
 
-    .line 67
+    .line 64
     return-object p0
 
-    .line 69
+    .line 66
     :cond_2d
     if-nez v5, :cond_30
 
     goto :goto_32
 
-    .line 70
+    .line 67
     :cond_30
     add-int/2addr v4, v5
 
-    .line 71
+    .line 68
     goto :goto_c
 
-    .line 72
+    .line 69
     :cond_32
     :goto_32
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
@@ -773,13 +634,13 @@
     .catch Ljava/io/IOException; {:try_start_29 .. :try_end_35} :catch_41
     .catch Ljava/lang/SecurityException; {:try_start_29 .. :try_end_35} :catch_41
 
-    .line 74
+    .line 71
     nop
 
-    .line 75
+    .line 72
     return-object v0
 
-    .line 60
+    .line 57
     :catchall_37
     move-exception p0
 
@@ -802,10 +663,10 @@
     .catch Ljava/io/IOException; {:try_start_3d .. :try_end_41} :catch_41
     .catch Ljava/lang/SecurityException; {:try_start_3d .. :try_end_41} :catch_41
 
-    .line 72
+    .line 69
     :catch_41
     move-exception p0
 
-    .line 73
+    .line 70
     return-object v0
 .end method

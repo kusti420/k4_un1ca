@@ -67,6 +67,7 @@ python3 -B "$HERE/replay/header-user.py"
 python3 -B "$HERE/replay/user-settings.py"
 python3 -B "$HERE/replay/ringer.py"
 python3 -B "$HERE/replay/haptics.py" >&2
+python3 -B "$HERE/replay/dc-motor.py" >&2
 python3 -B "$HERE/replay/header-width.py"
 python3 -B "$HERE/replay/slider-width.py"
 python3 -B "$HERE/replay/slider-labels.py" >&2

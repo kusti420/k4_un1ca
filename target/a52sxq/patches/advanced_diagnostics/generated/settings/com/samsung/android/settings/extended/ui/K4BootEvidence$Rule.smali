@@ -26,22 +26,22 @@
 .method constructor <init>(ZLjava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 141
+    .line 144
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 142
+    .line 145
     iput-boolean p1, p0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->headline:Z
 
-    .line 143
+    .line 146
     invoke-static {p2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->pattern:Ljava/util/regex/Pattern;
 
-    .line 144
+    .line 147
     iput-object p3, p0, Lcom/samsung/android/settings/extended/ui/K4BootEvidence$Rule;->out:Ljava/lang/String;
 
-    .line 145
+    .line 148
     return-void
 .end method

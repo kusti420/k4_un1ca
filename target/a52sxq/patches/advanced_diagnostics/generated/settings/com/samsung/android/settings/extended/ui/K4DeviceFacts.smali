@@ -208,7 +208,7 @@
     .line 35
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_5e
+    if-eqz p0, :cond_6a
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -218,7 +218,7 @@
 
     if-le v1, v2, :cond_c
 
-    goto :goto_5e
+    goto :goto_6a
 
     .line 36
     :cond_c
@@ -318,21 +318,36 @@
     :goto_55
     return v0
 
-    .line 45
+    .line 47
     :cond_56
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
+    move-result v1
+
+    if-eq v2, v1, :cond_68
+
+    .line 48
+    invoke-virtual {p0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v1, "device[.]param_byte0=(unknown|[0-9]{1,3})\n"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
     move-result p0
 
-    if-ne v2, p0, :cond_5d
+    if-eqz p0, :cond_69
 
+    :cond_68
     const/4 v0, 0x1
 
-    :cond_5d
+    .line 47
+    :cond_69
     return v0
 
     .line 35
-    :cond_5e
-    :goto_5e
+    :cond_6a
+    :goto_6a
     return v0
 .end method

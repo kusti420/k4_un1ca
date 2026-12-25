@@ -1,0 +1,4 @@
+id=a52sxq_ca_check_own_thread
+name=The certificate check after a start does not wait for SystemUI's main thread
+author=K4
+description=After the first unlock SystemUI asks KeyChain whether the user installed a CA certificate ("Network may be monitored"). It asks on SysUiBg, its one background thread, and blocks there until the service is connected. KeyChain.bindAsUser(Context, UserHandle) gets that message on the MAIN thread, which is busy with the lock screen and the Good Lock plug-ins at that moment: in saved logs KeyChain is up after 0.5 to 1.8 s, but SysUiBg stays blocked for 1.7 to 6.1 s, and broadcasts, tiles and plug-in loading wait behind it. The same method with a Handler gets the message on android.bg instead. The question, the answer, the 30 s limit and what is done with the answer do not change. Stock A52s has the same wait.

@@ -57,4 +57,7 @@ Bu birkaç dakika sürebilir."</string>
     <string name="ota_fail_queued">Başka bir recovery işlemi zaten bekliyor. İşlemin çalışması için telefonu recovery modunda yeniden başlatın, ardından tekrar deneyin. İşlemi siz başlatmadıysanız önce verilerinizi yedekleyin, çünkü verileri silebilir.</string>
     <string name="ota_fail_other">Bir sorun oluştu. Daha sonra tekrar deneyin.</string>
     <string name="ota_pause_time_limit">Sistem, süre sınırına ulaşıldığı için indirmeyi duraklattı. Şimdi sürdürebilirsiniz.</string>
+    <string name="ota_fail_storage">Depolama alanı dolu. %1$d MB yer açıp tekrar deneyin.</string>
+    <string name="ota_recheck_body">Güncelleme zaten telefonunuzda. Yeniden denetlenecek ve yalnızca dosya hasarlıysa tekrar indirilecek.</string>
+    <string name="ota_recheck_button">Dosyayı denetle</string>
 </resources>

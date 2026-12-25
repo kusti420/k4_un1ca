@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">Нажмите, чтобы отметить сбой, отправить журнал или остановить запись</string>
     <string name="zzz_net_tile_marked">Сбой отмечен в журнале диагностики сети</string>
     <string name="zzzzzz_net_mark_failed">Не удалось сохранить метку</string>
+    <string name="zzzzzzzz_net_unmasked">Ничего не отправлено. Телефон не смог прочитать некоторые имена и номера, которые нужно скрыть в журнале (%1$s). Перезагрузите телефон и повторите попытку.</string>
 </resources>

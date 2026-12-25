@@ -1,0 +1,4 @@
+id=a52sxq_sdhms_thermal_log_batch
+name=Galaxy A52s 5G: the thermal history is saved in one database commit
+author=kusti420
+description=Samsung's device health service keeps temperatures, CPU limits, process and network use in memory and saves them to its thermal_log database every 10 minutes. It saved every row in a transaction of its own (about 120 per save, day and night while the phone is awake), and each one writes at least one 4 KB page to flash. All rows of a save now share one transaction. The same rows are written at the same time; if the shared transaction fails, it is rolled back and Samsung's row by row way runs.

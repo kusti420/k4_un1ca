@@ -71,7 +71,7 @@ FAKES = {
             return style==null?d:style;
         }
     }""",
-    "android.util.Log": "public class Log { public static int i(String tag,String msg){return 0;} }",
+    "android.util.Log": "public class Log { public static int said; public static int i(String tag,String msg){return 0;} public static int w(String tag,String msg,Throwable t){assert tag.equals(\"K4CAUSE\") && msg.contains(\"got=NoSuchFieldError \"):msg; return ++said;} }",
     "android.provider.Settings": """import android.content.ContentResolver;
     public class Settings {
         public static class Global {
@@ -144,8 +144,17 @@ FAKES = {
             c.drain();
             check(c,.65f);
         }
+        // The controller lost a member the minimum needs: the value passes, and the log says so once, not per light sample.
+        static void broken() {
+            AutomaticBrightnessController c=new AutomaticBrightnessController();
+            BrightnessRangeController r=new BrightnessRangeController(){float getCurrentBrightnessMax(){throw new NoSuchFieldError();}};
+            assert android.util.Log.said==0;
+            for(int i=0;i<100;i++) assert K4AutoBrightnessFloor.apply(c,r,.1f)==.1f;
+            if(android.util.Log.said!=1)throw new AssertionError("a lost minimum was reported "+android.util.Log.said+" times");
+        }
         public static void main(String[] args) throws Exception {
             panel();
+            broken();
             AutomaticBrightnessController c=new AutomaticBrightnessController();
             check(c,.65f);
             switchTo(c,10);

@@ -61,4 +61,7 @@ This may take several minutes."</string>
     <string name="ota_fail_queued">Another recovery task is already waiting. Restart to recovery to let it run, then try again. If you didn\'t start it, back up your data first, because it could erase it.</string>
     <string name="ota_fail_other">Something went wrong. Try again later.</string>
     <string name="ota_pause_time_limit">The system paused the download because it reached its time limit. You can resume it now.</string>
+    <string name="ota_fail_storage">Storage is full. Free up %1$d MB and try again.</string>
+    <string name="ota_recheck_body">The update is already on your phone. It will be checked again, and downloaded again only if the file is damaged.</string>
+    <string name="ota_recheck_button">Check file</string>
 </resources>

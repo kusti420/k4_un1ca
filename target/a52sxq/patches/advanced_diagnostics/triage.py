@@ -14,9 +14,11 @@ import zlib
 from pathlib import Path
 
 LABELS = {'broken', 'white', 'd6a3t'}
-FILES = {'summary.txt', 'boot.txt', 'state.txt', 'events.txt', 'rules.txt',
+FILES = {'summary.txt', 'what_happened.txt', 'paths.txt', 'boot.txt', 'state.txt', 'events.txt', 'rules.txt',
          'systemui.txt', 'incident.txt', 'events_previous.txt', 'radio.txt', 'anr.txt'}
 LIMIT = 20_000_000
+# Fields of older builds, still in their reports. param_byte0 was always unknown: Settings may not read that partition.
+RETIRED = {'param_byte0': re.compile('[0-9]{1,3}', re.ASCII)}
 
 
 def schema():
@@ -34,7 +36,7 @@ def schema():
 
 
 def section(lines, prefix, rules):
-    result = {}
+    result, current, rules = {}, rules, {**rules, **RETIRED}
     for line in lines:
         if not line.lstrip().startswith(prefix):
             continue
@@ -44,7 +46,7 @@ def section(lines, prefix, rules):
         if value != 'unknown' and not rules[key].fullmatch(value):
             raise ValueError
         result[key] = value
-    return {key: result.get(key, 'unknown') for key in rules} if result else {}
+    return {key: result.get(key, 'unknown') for key in current} if result else {}
 
 
 def parse_summary(lines):

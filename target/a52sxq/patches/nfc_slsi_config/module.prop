@@ -1,0 +1,4 @@
+id=a52sxq_nfc_slsi_config
+name=Galaxy A52s 5G: NFC settings for its own chip
+author=kusti420
+description=The ROM shipped the S26 Ultra's libnfc-nci.conf, written for an NXP chip. The A52s has an S.LSI S3NRN4V: field search every 1050 ms instead of 500, NCI reset type 2 instead of 0, AID matching 3 instead of 1. Uses the A52s file, plus the keys One UI 9's NFC library reads and One UI 6's did not need; without OFFHOST_AID_ROUTE_PWR_STATE SIM cards would only answer with the screen on and unlocked. nfc_conf.py holds the reason for every key.

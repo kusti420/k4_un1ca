@@ -50,7 +50,7 @@ has() { grep -q "name=\"$1\"" "$2"; }
 seed() {
     local d="$1/shared_prefs" f="$1/shared_prefs/settings.xml" w="$TMPD/settings.xml" n own ctx
     n="$f.ksu_fit"
-    own=$(stat -c %u:%g "$1") || return 1
+    own=$(stat -c %u:%g "$1") || return 1  # folder gone meanwhile: tried again at the next boot
     ctx=$(stat -c %C "$1" 2>/dev/null)
     [ ! -L "$d" ] && [ ! -L "$f" ] || { log "$f: is a link"; return 1; }
     [ ! -e "$f.bak" ] || { log "$1: settings are being written, next time"; return 0; }

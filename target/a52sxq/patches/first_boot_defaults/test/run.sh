@@ -9,4 +9,5 @@ java -cp "$TMP" com.samsung.android.server.util.SecManagerPathRuleTest
 java -cp "$TMP" com.samsung.android.server.util.SecManagerFitRuleTest "$HERE/../../../../../prebuilts/kernel/bone-machine/ReSukiSU_v4.2.0-rc3_35222-arm64-v8a-release.apk"
 python3 "$HERE/defaults.py"
 python3 -B "$HERE/users.py"
+python3 -B "$HERE/switch.py"
 python3 -B "$HERE/manager.py"

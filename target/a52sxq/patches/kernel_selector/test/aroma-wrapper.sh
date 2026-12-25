@@ -325,7 +325,7 @@ rm -f "$r/tmp/openrecoveryscript"
 # misc <argument line>...: the message recovery writes back while it works on a job
 misc() {
 	{ printf 'boot-recovery'; head -c 51 /dev/zero; { printf 'recovery\n'; [ $# = 0 ] || printf '%s\n' "$@"; } |
-		dd bs=768 count=1 conv=sync 2>/dev/null; head -c 1216 /dev/zero; } > "$r/dev/block/by-name/misc"
+		dd bs=768 count=1 iflag=fullblock conv=sync 2>/dev/null; head -c 1216 /dev/zero; } > "$r/dev/block/by-name/misc"
 }
 mkdir -p "$r/sideload"
 OTA=--update_package=/data/ota_package/update.zip

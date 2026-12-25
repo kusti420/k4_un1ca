@@ -1,0 +1,4 @@
+id=a52sxq_job_quota_no_second_pass
+name=Check an app's waiting jobs once, not twice, when its state changes
+author=K4
+description=An ordinary job was treated as out of expedited quota, so each state change of an app within its quota queued a second check of the same jobs.

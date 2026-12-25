@@ -127,16 +127,16 @@ ok_id() { case $1 in ''|*[!A-Za-z0-9._-]*) return 1;; esac; return 0; }
 # cget <id> <key>: the value of key in block [id] of the manifest (empty if unset)
 cget() {
 	local values
-	values=$(sed -n "/^\[$(re_id "$1")\]\$/,/^\[/{s/^$2=//p;}" "$CONF" 2>/dev/null) || return 1
+	values=$(sed -n "/^\[$(re_id "$1")\]\$/,/^\[/{s/^$2=//p;}" "$CONF" 2>/dev/null) || return 1  # manifest not readable: every caller passes it on
 	printf '%s\n' "$values" | head -n 1
 }
 cids() { sed -n 's/^\[\([A-Za-z0-9._-]*\)\]$/\1/p' "$CONF" 2>/dev/null; }
 default_id() {
 	# 1 means no default was declared, 2 means the list could not be read.
 	local ids flag i
-	ids=$(cids) || return 2
+	ids=$(cids) || return 2  # 2 = manifest not readable: every caller passes it on
 	for i in $ids; do
-		flag=$(cget "$i" default) || return 2
+		flag=$(cget "$i" default) || return 2  # 2 = manifest not readable: every caller passes it on
 		[ "$flag" = 1 ] && { printf '%s' "$i"; return 0; }
 	done
 	return 1
@@ -159,18 +159,18 @@ sget() { record_value "$1" "$STATE" 's/^[ 	]*//; s/[ 	]*$//'; }
 # Return 1 only for a known unavailable package. Read errors return 2.
 shipped() {
 	local enabled package digest
-	enabled=$(cget "$1" enabled) || return 2
-	[ "$enabled" = 1 ] || return 1
-	package=$(cget "$1" package) || return 2
+	enabled=$(cget "$1" enabled) || return 2  # 2 = manifest not readable: every caller passes it on
+	[ "$enabled" = 1 ] || return 1  # answer: not shipped
+	package=$(cget "$1" package) || return 2  # 2 = manifest not readable: every caller passes it on
 	case "$package" in ''|*/*) return 1;; *.zip) ;; *) return 1;; esac
-	digest=$(cget "$1" sha256) || return 2
+	digest=$(cget "$1" sha256) || return 2  # 2 = manifest not readable: every caller passes it on
 	[ -n "$digest" ]
 }
 selection_status() {
 	if shipped "$1"; then
 		DST=selected
 	else
-		[ "$?" = 1 ] || return 1
+		[ "$?" = 1 ] || return 1  # decide passes it on, its caller names it
 		DST=missing
 	fi
 }
@@ -179,16 +179,16 @@ selection_status() {
 publish_state() {
 	local tmp owner mode label
 	tmp=$1
-	owner=$(stat -c '%u:%g' "$STATE") || return 1
-	mode=$(stat -c '%a' "$STATE") || return 1
-	cat "$T/state.new" > "$tmp" && cmp -s "$T/state.new" "$tmp" || return 1
-	chown "$owner" "$tmp" && chmod "$mode" "$tmp" || return 1
-	[ "$(stat -c '%u:%g:%a' "$tmp")" = "$owner:$mode" ] || return 1
+	owner=$(stat -c '%u:%g' "$STATE") || return 1  # the caller logs it and keeps the old file
+	mode=$(stat -c '%a' "$STATE") || return 1  # the caller logs it and keeps the old file
+	cat "$T/state.new" > "$tmp" && cmp -s "$T/state.new" "$tmp" || return 1  # the caller logs it and keeps the old file
+	chown "$owner" "$tmp" && chmod "$mode" "$tmp" || return 1  # the caller logs it and keeps the old file
+	[ "$(stat -c '%u:%g:%a' "$tmp")" = "$owner:$mode" ] || return 1  # the caller logs it and keeps the old file
 	if [ "$TESTMODE" != 1 ]; then
-		label=$(stat -c '%C' "$STATE") || return 1
+		label=$(stat -c '%C' "$STATE") || return 1  # the caller logs it and keeps the old file
 		case "$label" in u:object_r:*:*) ;; *) return 1;; esac
 		if [ "$(stat -c '%C' "$tmp")" != "$label" ]; then
-			chcon "$label" "$tmp" && [ "$(stat -c '%C' "$tmp")" = "$label" ] || return 1
+			chcon "$label" "$tmp" && [ "$(stat -c '%C' "$tmp")" = "$label" ] || return 1  # the caller logs it and keeps the old file
 		fi
 	fi
 	sync && [ ! -L "$STATE" ] && [ -f "$STATE" ] && cmp -s "$T/state.old" "$STATE" &&
@@ -222,7 +222,7 @@ write_record() {
 	local dest
 	dest=$1
 	shift
-	[ ! -L "$dest" ] && { [ ! -e "$dest" ] || [ -f "$dest" ]; } || return 1
+	[ ! -L "$dest" ] && { [ ! -e "$dest" ] || [ -f "$dest" ]; } || return 1  # a link or folder in the way: every caller passes it on
 	printf '%s\n' "$@" > "$dest" && printf '%s\n' "$@" | cmp -s - "$dest"
 }
 prop_put() {
@@ -230,9 +230,9 @@ prop_put() {
 }
 # is_locked: /data/ota_package is there but cannot be read
 is_locked() {
-	[ -d "$OTA" ] || return 1
+	[ -d "$OTA" ] || return 1  # answer: not locked
 	if [ -e "$STATE" ]; then
-		head -c 1 "$STATE" > /dev/null 2>&1 && return 1
+		head -c 1 "$STATE" > /dev/null 2>&1 && return 1  # answer: not locked
 		return 0
 	fi
 	# no state file by its name: either nothing was ever selected, or the names are encrypted too
@@ -241,8 +241,8 @@ is_locked() {
 		[ -e "$f" ] || [ -L "$f" ] || continue
 		n=$((n + 1))
 		[ ! -L "$f" ] || continue
-		if [ -d "$f" ]; then ls "$f" > /dev/null 2>&1 && return 1
-		elif [ -f "$f" ]; then head -c 1 "$f" > /dev/null 2>&1 && return 1; fi
+		if [ -d "$f" ]; then ls "$f" > /dev/null 2>&1 && return 1  # answer: not locked
+		elif [ -f "$f" ]; then head -c 1 "$f" > /dev/null 2>&1 && return 1; fi  # answer: not locked
 	done
 	[ "$n" -gt 0 ]
 }
@@ -252,11 +252,14 @@ is_locked() {
 # recorded or not readable
 explicit_id() {
 	[ -f "$STATE" ] && [ -r "$STATE" ] || return 0
-	w=$(sget pending) || return 1
-	[ -n "$w" ] || w=$(sget selected) || return 1
+	w=$(sget pending) || return 1  # state file not readable: decide and menu_choose pass it on
+	[ -n "$w" ] || w=$(sget selected) || return 1  # state file not readable: decide and menu_choose pass it on
 	ok_id "$w" || return 0
 	printf '%s' "$w"
 }
+# err <what>: remembered by the function that failed, named by the caller that gives up
+why=""
+err() { why=$1; }
 iget() { record_value "$1" "$IDENT" ""; }
 # decide: sets DID (kernel id to keep, empty = the default stays), DSRC (settings | installed | empty) and DST
 # (none | selected | missing | locked | unknown). Needs LOCKED.
@@ -266,32 +269,32 @@ decide() {
 	DST=none
 	# (0) the installer menu's answer for this flash (preflight, menu_choose): it wins over everything below
 	if [ -f "$CHOSEN" ]; then
-		e=$(sed -n 1p "$CHOSEN" 2>/dev/null) || return 1
-		ok_id "$e" || return 1
+		e=$(sed -n 1p "$CHOSEN" 2>/dev/null) || { err "menu answer not readable"; return 1; }
+		ok_id "$e" || { err "menu answer is no kernel id"; return 1; }
 		DSRC=menu
-		d=$(default_id) || { [ "$?" = 1 ] || return 1; d=""; }
+		d=$(default_id) || { [ "$?" = 1 ] || { err "default kernel not readable in the manifest"; return 1; }; d=""; }
 		if [ "$e" != "$d" ] && [ "$e" != 5.4-rootfree ]; then
 			DID=$e
-			selection_status "$e" || return 1
+			selection_status "$e" || { err "menu kernel not in a readable manifest"; return 1; }
 		fi
 		return 0
 	fi
 	if [ "$LOCKED" != 1 ]; then
-		e=$(explicit_id) || return 1
+		e=$(explicit_id) || { err "selection file not readable"; return 1; }
 		if [ -n "$e" ]; then
 			DSRC=settings
-			d=$(default_id) || { [ "$?" = 1 ] || return 1; d=""; }
+			d=$(default_id) || { [ "$?" = 1 ] || { err "default kernel not readable in the manifest"; return 1; }; d=""; }
 			if [ "$e" != "$d" ]; then
 				DID=$e
-				selection_status "$e" || return 1
+				selection_status "$e" || { err "selected kernel not in a readable manifest"; return 1; }
 			fi
 			return 0
 		fi
 	fi
 	# Settings' choice is not readable (locked /data) or none was ever recorded: the installed kernel decides
 	if [ -f "$IDENT" ]; then
-		k=$(iget kernel) || return 1
-		kind=$(iget kind) || return 1
+		k=$(iget kernel) || { err "installed kernel record not readable"; return 1; }
+		kind=$(iget kind) || { err "installed kernel record not readable"; return 1; }
 		# owner 2026-12-19: with no explicit choice the phone ends on the preferred kernel (6.12 + SUSFS), never
 		# 5.4; an installed K4 kernel this build ships (not 5.4) stays
 		DSRC=installed
@@ -304,9 +307,9 @@ decide() {
 			DID=$(preferred_id) || DID=""
 		fi
 		# the default kernel is what the ROM zip just wrote: nothing to install over it
-		d=$(default_id) || { [ "$?" = 1 ] || return 1; d=""; }
+		d=$(default_id) || { [ "$?" = 1 ] || { err "default kernel not readable in the manifest"; return 1; }; d=""; }
 		[ "$DID" != "$d" ] || DID=""
-		[ -z "$DID" ] || selection_status "$DID" || return 1
+		[ -z "$DID" ] || selection_status "$DID" || { err "installed kernel not in a readable manifest"; return 1; }
 		[ -n "$DID" ] || case "$kind" in exact|family|none) ;; *) DST=unknown; DSRC="";; esac
 		return 0
 	fi
@@ -326,22 +329,22 @@ preferred_id() {
 # Read four little-endian bytes. od -tu4 zero-pads a short final word.
 u32() {
 	local bytes
-	bytes=$(od -An -v -tu1 -j "$2" -N 4 "$1" 2>/dev/null) || return 1
+	bytes=$(od -An -v -tu1 -j "$2" -N 4 "$1" 2>/dev/null) || return 1  # short read: the caller says which image
 	set -- $bytes
-	[ "$#" = 4 ] || return 1
+	[ "$#" = 4 ] || return 1  # short read: the caller says which image
 	printf '%u' "$(( $1 + ($2 << 8) + ($3 << 16) + ($4 << 24) ))"
 }
 # A failed header probe must not enable the raw partition fallback.
 image_magic() (
-	set -o pipefail || exit 1
+	set -o pipefail || exit 1  # the caller says which image
 	head -c 8 "$1" 2>/dev/null | tr -d '\0'
 )
 image_capacity() {
 	local capacity
 	if [ -b "$1" ]; then
-		capacity=$(blockdev --getsize64 "$1") || return 1
+		capacity=$(blockdev --getsize64 "$1") || return 1  # the caller says which image
 	else
-		capacity=$(stat -L -c %s "$1") || return 1
+		capacity=$(stat -L -c %s "$1") || return 1  # the caller says which image
 	fi
 	case $capacity in ''|*[!0-9]*) return 1;; esac
 	printf '%s\n' "$capacity"
@@ -353,22 +356,22 @@ image_capacity() {
 bounded() {
 	local ram_size dtb_size table_size config_size capacity
 	d=$1
-	[ -r "$d" ] || return 1
-	magic=$(image_magic "$d") || return 1
+	[ -r "$d" ] || return 1  # not a complete image: identify_kernel and verify_variant name it
+	magic=$(image_magic "$d") || return 1  # not a complete image: identify_kernel and verify_variant name it
 	case $magic in
 	'ANDROID!') # boot image: header page + kernel (v0-v2 page size at 36, v3/v4 4096); the kernel is what carries the banner
-		ver=$(u32 "$d" 40) || return 1
+		ver=$(u32 "$d" 40) || return 1  # not a complete image: identify_kernel and verify_variant name it
 		case $ver in
-			0|1|2) page=$(u32 "$d" 36) || return 1;;
+			0|1|2) page=$(u32 "$d" 36) || return 1;;  # not a complete image: identify_kernel and verify_variant name it
 			3|4) page=4096;;
 			*) return 1;;
 		esac
-		ksz=$(u32 "$d" 8) || return 1
+		ksz=$(u32 "$d" 8) || return 1  # not a complete image: identify_kernel and verify_variant name it
 		# head succeeds at early EOF. Check the declared extent before
 		# accepting a banner, subtracting first for recovery shell arithmetic.
-		capacity=$(image_capacity "$d") || return 1
+		capacity=$(image_capacity "$d") || return 1  # not a complete image: identify_kernel and verify_variant name it
 		[ "$page" -gt 0 ] && [ "$page" -lt "$capacity" ] &&
-			[ "$ksz" -gt 0 ] && [ "$ksz" -le "$((capacity - page))" ] || return 1
+			[ "$ksz" -gt 0 ] && [ "$ksz" -le "$((capacity - page))" ] || return 1  # not a complete image: identify_kernel and verify_variant name it
 		if [ "${2:-}" = kernel ]; then
 			head -c $((page + ksz)) "$d" | tail -c +$((page + 1))
 		else
@@ -376,34 +379,34 @@ bounded() {
 		fi
 		return;;
 	VNDRBOOT) # vendor_boot v3/v4: header, vendor ramdisk, dtb (v4: ramdisk table, bootconfig); the command line is in the header
-		ver=$(u32 "$d" 8) || return 1
-		page=$(u32 "$d" 12) || return 1
+		ver=$(u32 "$d" 8) || return 1  # not a complete image: identify_kernel and verify_variant name it
+		page=$(u32 "$d" 12) || return 1  # not a complete image: identify_kernel and verify_variant name it
 		if [ "$page" -gt 0 ] && [ "$ver" -ge 3 ]; then
-			hsz=$(u32 "$d" 2096) || return 1
-			ram_size=$(u32 "$d" 24) || return 1
-			dtb_size=$(u32 "$d" 2100) || return 1
+			hsz=$(u32 "$d" 2096) || return 1  # not a complete image: identify_kernel and verify_variant name it
+			ram_size=$(u32 "$d" 24) || return 1  # not a complete image: identify_kernel and verify_variant name it
+			dtb_size=$(u32 "$d" 2100) || return 1  # not a complete image: identify_kernel and verify_variant name it
 			tot=$(( (hsz + page - 1) / page * page + (ram_size + page - 1) / page * page + (dtb_size + page - 1) / page * page ))
 			if [ "$ver" -ge 4 ]; then
-				table_size=$(u32 "$d" 2112) || return 1
-				config_size=$(u32 "$d" 2124) || return 1
+				table_size=$(u32 "$d" 2112) || return 1  # not a complete image: identify_kernel and verify_variant name it
+				config_size=$(u32 "$d" 2124) || return 1  # not a complete image: identify_kernel and verify_variant name it
 				tot=$(( tot + (table_size + page - 1) / page * page + (config_size + page - 1) / page * page ))
 			fi
 			# head accepts early EOF. A partial DTB can lose the marker
 			# distinguishing two kernels with the same release.
-			capacity=$(image_capacity "$d") || return 1
-			[ "$hsz" -gt 0 ] && [ "$tot" -gt 0 ] && [ "$tot" -le "$capacity" ] || return 1
+			capacity=$(image_capacity "$d") || return 1  # not a complete image: identify_kernel and verify_variant name it
+			[ "$hsz" -gt 0 ] && [ "$tot" -gt 0 ] && [ "$tot" -le "$capacity" ] || return 1  # not a complete image: identify_kernel and verify_variant name it
 			head -c "$tot" "$d"
 			return
 		fi;;
 	esac
 	# Never extend a raw image scan into padding after a failed size or
 	# footer read. Check the full footer even when its magic is absent.
-	n=$(set -o pipefail && wc -c < "$d" 2>/dev/null | tr -d ' ') || return 1
+	n=$(set -o pipefail && wc -c < "$d" 2>/dev/null | tr -d ' ') || return 1  # not a complete image: identify_kernel and verify_variant name it
 	case $n in ''|*[!0-9]*) return 1;; esac
 	len=$n
 	if [ "$n" -ge 64 ]; then
-		hex=$(set -o pipefail && tail -c 64 "$d" 2>/dev/null | od -An -v -tx1 | tr -d ' \n') || return 1
-		[ "${#hex}" = 128 ] || return 1
+		hex=$(set -o pipefail && tail -c 64 "$d" 2>/dev/null | od -An -v -tx1 | tr -d ' \n') || return 1  # not a complete image: identify_kernel and verify_variant name it
+		[ "${#hex}" = 128 ] || return 1  # not a complete image: identify_kernel and verify_variant name it
 		case $hex in
 		41564266*) # AVBf original_image_size is big endian at bytes 12..19.
 			v=$(printf '%s' "$hex" | cut -c 25-40) || return 1
@@ -424,18 +427,18 @@ boot_release() {
 	# Drain the whole stream so an early banner cannot hide a late read
 	# failure or trigger SIGPIPE on a healthy image.
 	banner=$(
-		set -o pipefail || exit 1
+		set -o pipefail || exit 1  # identify_kernel says it ($why)
 		bounded "$1" kernel | {
 			grep -a -o 'Linux version [0-9][^ ]*' || [ "$?" = 1 ]
 		} | sed -n '1p'
-	) || return 1
+	) || return 1  # identify_kernel says it ($why)
 	printf '%s\n' "${banner#Linux version }"
 }
 # Only the fixed vendor_boot command line describes the newly installed 6.12 variant.
 read_vendor_cmdline() {
-	dd if="$1" of="$T/variant" bs=1 skip=28 count=2048 2>/dev/null || return 1
-	[ "$(wc -c < "$T/variant")" -eq 2048 ] || return 1
-	tr '\000' '\n' < "$T/variant" > "$T/variant.lines" || return 1
+	dd if="$1" of="$T/variant" bs=1 skip=28 count=2048 2>/dev/null || return 1  # refuse or fail verify says it
+	[ "$(wc -c < "$T/variant")" -eq 2048 ] || return 1  # refuse or fail verify says it
+	tr '\000' '\n' < "$T/variant" > "$T/variant.lines" || return 1  # refuse or fail verify says it
 	head -n 1 "$T/variant.lines"
 }
 verify_variant() {
@@ -443,13 +446,13 @@ verify_variant() {
 	case "$1" in 6.12|6.12-susfs) ;; *) return 0;; esac
 	dev=$R/dev/block/by-name/vendor_boot
 	[ -e "$dev" ] || dev=$R/dev/block/bootdevice/by-name/vendor_boot
-	magic=$(image_magic "$dev") || return 1
-	[ "$magic" = VNDRBOOT ] || return 1
+	magic=$(image_magic "$dev") || return 1  # refuse or fail verify says it
+	[ "$magic" = VNDRBOOT ] || return 1  # refuse or fail verify says it
 	case $(u32 "$dev" 8) in 3|4) ;; *) return 1;; esac
-	cmd=$(read_vendor_cmdline "$dev") || return 1
-	required=$(cget "$1" marker) || return 1
-	forbidden=$(cget "$1" marker_absent) || return 1
-	[ -n "$required" ] || return 1
+	cmd=$(read_vendor_cmdline "$dev") || return 1  # refuse or fail verify says it
+	required=$(cget "$1" marker) || return 1  # refuse or fail verify says it
+	forbidden=$(cget "$1" marker_absent) || return 1  # refuse or fail verify says it
+	[ -n "$required" ] || return 1  # refuse or fail verify says it
 	case " $cmd " in *" androidboot.${required#ro.boot.} "*) ;; *) return 1;; esac
 	case " $cmd " in *" androidboot.a52sxq.rootfree=1 "*) return 1;; esac
 	[ -n "$forbidden" ] || return 0
@@ -463,10 +466,10 @@ read_vendor_identity() {
 	VENDOR_CMD=""
 	VENDOR_HEADER=0
 	[ -r "$1" ] || return 0
-	magic=$(image_magic "$1") || return 1
+	magic=$(image_magic "$1") || return 1  # identify_kernel says it ($why)
 	[ "$magic" = VNDRBOOT ] || return 0
 	case $(u32 "$1" 8) in 3|4) ;; *) return 1;; esac
-	VENDOR_CMD=$(read_vendor_cmdline "$1") || return 1
+	VENDOR_CMD=$(read_vendor_cmdline "$1") || return 1  # identify_kernel says it ($why)
 	VENDOR_HEADER=1
 }
 # Old packages can carry markers in the DTB. For vendor_boot v3/v4,
@@ -478,15 +481,15 @@ vendor_markers() {
 		tr ' ' '\n' | grep -x -E 'androidboot\.[A-Za-z0-9_.]+=[A-Za-z0-9_.:-]*'
 	page=$(u32 "$1" 12) || return 1
 	hsz=$(u32 "$1" 2096) || return 1
-	ram=$(u32 "$1" 24) || return 1
-	[ "$page" -gt 0 ] && [ "$hsz" -ge 2112 ] || return 1
+	ram=$(u32 "$1" 24) || return 1  # identify_kernel says it ($why)
+	[ "$page" -gt 0 ] && [ "$hsz" -ge 2112 ] || return 1  # identify_kernel says it ($why)
 	start=$(( ((hsz + page - 1) / page + (ram + page - 1) / page) * page ))
 	bounded "$1" | tail -c +$((start + 1))
 }
 # identify_kernel <boot device> <vendor_boot device>: writes $IDENT (what is installed, from the partitions themselves)
 identify_kernel() {
 	why="Cannot clear the previous kernel identification in /tmp."
-	rm -f "$IDENT" || return 1
+	rm -f "$IDENT" || return 1  # the caller refuses with $why
 	bdev=$R$1
 	vdev=$R$2
 	kind=unreadable
@@ -494,32 +497,32 @@ identify_kernel() {
 	rel=""
 	if [ -r "$bdev" ]; then
 		why="Cannot read the kernel release from boot."
-		rel=$(boot_release "$bdev") || return 1
+		rel=$(boot_release "$bdev") || return 1  # the caller refuses with $why
 		log "identify: boot partition $bdev: release '${rel:-not readable}'"
 	else
 		log "identify: boot partition $bdev is not readable"
 	fi
 	ROOTFREE=0
 	why="Cannot verify vendor_boot command line."
-	read_vendor_identity "$vdev" || return 1
+	read_vendor_identity "$vdev" || return 1  # the caller refuses with $why
 	why="Cannot match the installed kernel against the package manifest."
 	case " $VENDOR_CMD " in *" androidboot.a52sxq.rootfree=1 "*) ROOTFREE=1;; esac
 	if [ "$ROOTFREE" = 1 ]; then
 		case "$rel" in 5.4.*) kind=family; ik=5.4-rootfree;; *) kind=none;; esac
 	elif [ -n "$rel" ]; then
-		def=$(default_id) || { [ "$?" = 1 ] || return 1; def=""; }
+		def=$(default_id) || { [ "$?" = 1 ] || return 1; def=""; }  # the caller refuses with $why
 		kind=none
-		bsz=$(cget "$def" boot_size) || return 1
-		bsh=$(cget "$def" boot_sha256) || return 1
+		bsz=$(cget "$def" boot_size) || return 1  # the caller refuses with $why
+		bsh=$(cget "$def" boot_sha256) || return 1  # the caller refuses with $why
 		case $bsz in ''|*[!0-9]*) bsz="";; esac
 		# A failed reader can still feed a valid-looking digest to the matcher.
 		boot_digest=""
 		if [ -n "$bsz" ] && [ -n "$bsh" ]; then
 			why="Cannot verify the boot image digest."
-			boot_digest=$(set -o pipefail && head -c "$bsz" "$bdev" | sha256sum) || return 1
+			boot_digest=$(set -o pipefail && head -c "$bsz" "$bdev" | sha256sum) || return 1  # the caller refuses with $why
 			boot_digest=${boot_digest%% *}
 			case "$boot_digest" in *[!0-9a-f]*) return 1;; esac
-			[ "${#boot_digest}" = 64 ] || return 1
+			[ "${#boot_digest}" = 64 ] || return 1  # the caller refuses with $why
 		fi
 		if [ -n "$boot_digest" ] && [ "$boot_digest" = "$bsh" ]; then
 			kind=exact
@@ -529,7 +532,7 @@ identify_kernel() {
 			# Only grep's no-match status is benign. A failed image read
 			# can otherwise make SUSFS look like the plain 6.12 variant.
 			(
-				set -o pipefail || exit 1
+				set -o pipefail || exit 1  # the caller refuses with $why
 				{
 					bounded "$bdev" &&
 					printf '\n' &&
@@ -538,22 +541,22 @@ identify_kernel() {
 					grep -a -o -E 'androidboot\.[A-Za-z0-9_.]+=[A-Za-z0-9_.:-]*' ||
 						[ "$?" = 1 ]
 				} > "$T/ident.marks"
-			) || return 1
+			) || return 1  # the caller refuses with $why
 			why="Cannot match the installed kernel markers against the package manifest."
 			best=99
-			ids=$(cids) || return 1
+			ids=$(cids) || return 1  # the caller refuses with $why
 			for i in $ids; do
 				# the default is known by its exact image above, except a prebuilt one (6.12-susfs: a former
 				# build's images, or its zip applied by hand, are that kernel too)
 				[ "$i" = "$def" ] && [ "$(cget "$i" source)" != prebuilt ] && continue
 				[ "$i" = 5.4-rootfree ] && continue
-				pat=$(cget "$i" uname) || return 1
+				pat=$(cget "$i" uname) || return 1  # the caller refuses with $why
 				[ -n "$pat" ] || continue
 				printf '%s\n' "$rel" | grep -q -x -E -- "$pat" || {
 					[ "$?" = 1 ] && continue
 					return 1
 				}
-				ma=$(cget "$i" marker_absent) || return 1
+				ma=$(cget "$i" marker_absent) || return 1  # the caller refuses with $why
 				if [ -n "$ma" ]; then
 					if grep -x -F -- "androidboot.${ma#ro.boot.}" "$T/ident.marks" >/dev/null; then
 						log "identify: $i ruled out ($ma is set)"
@@ -562,11 +565,11 @@ identify_kernel() {
 						[ "$?" = 1 ] || return 1
 					fi
 				fi
-				mk=$(cget "$i" marker) || return 1
+				mk=$(cget "$i" marker) || return 1  # the caller refuses with $why
 				if [ -z "$mk" ]; then score=2
 				elif grep -x -F -- "androidboot.${mk#ro.boot.}" "$T/ident.marks" >/dev/null; then score=1
 				else
-					[ "$?" = 1 ] || return 1
+					[ "$?" = 1 ] || return 1  # the caller refuses with $why
 					# no marker either way (a SUSFS build whose vendor_boot carries none): the preferred
 					# variant, 6.12 + SUSFS, not the plain one (owner 2026-12-19)
 					# (its marker set to another value, e.g. susfs=0, says it is not this one)
@@ -582,20 +585,20 @@ identify_kernel() {
 		fi
 	fi
 	why="Cannot record the installed kernel in /tmp."
-	write_record "$IDENT" "kernel=$ik" "kind=$kind" "release=$rel" || return 1
+	write_record "$IDENT" "kernel=$ik" "kind=$kind" "release=$rel" || return 1  # the caller refuses with $why
 	log "identify: kernel='$ik' kind=$kind release='$rel'"
 }
 
 # ------------------------------------------------------------------------------ helpers
 sha() {
 	local result
-	result=$(sha256sum "$1" 2>/dev/null) || return 1
+	result=$(sha256sum "$1" 2>/dev/null) || return 1  # 2 = cannot tell: the caller names the file
 	printf '%s' "${result%% *}"
 }
 matches_sha() {
 	local digest
-	[ -n "$2" ] || return 2
-	digest=$(sha "$1") || return 2
+	[ -n "$2" ] || return 2  # 2 = cannot tell: the caller names the file
+	digest=$(sha "$1") || return 2  # 2 = cannot tell: the caller names the file
 	[ "$digest" = "$2" ]
 }
 avail_kb() {
@@ -611,7 +614,7 @@ avail_kb() {
 			case "$field" in ''|*[!0-9]*) return 1;; esac
 		done
 		case "$free" in 0?*) return 1;; esac
-		[ "${#free}" -lt 10 ] || { [ "${#free}" -eq 10 ] && [ "$free" \< 2147483648 ]; } || return 1
+		[ "${#free}" -lt 10 ] || { [ "${#free}" -eq 10 ] && [ "$free" \< 2147483648 ]; } || return 1  # the caller stops with fail space
 		printf '%s' "$free"
 	}
 }
@@ -639,15 +642,20 @@ finish() {
 		chmod 0644 "$CACHE/recovery/k4-keep-kernel.log" 2>/dev/null || log "saved log: chmod failed ($?)"
 	fi
 }
+# cause <step> <expected> <got>: one line for the recovery log that names what stopped the kernel step (format: cause_line/README.md)
+cause() {
+	log "K4CAUSE action=kernel_switch step=keep_kernel/$1 expected=$2 got=$(printf '%s' "$3" | tr -c 'A-Za-z0-9._:/@+,()#>$-' '_' | tr -s '_' | cut -c 1-120) waiting_on=none since=unknown last_good=unknown src=kernel_selector"
+}
 # fail <code> <message>: record it, leave the rest to the updater-script (it writes the default kernel again)
 fail() {
 	ui_print "ERROR: $2"
+	cause "$1" kernel_kept "$2"
 	state_put "keep=$ID" "keepResult=failed" "keepWhy=$1" "keepRom=$ROM"
 	prop_put "keep=$ID" "state=selected" "result=failed"
 	# Preflight failures must not discard an existing verified retry ZIP.
 	if [ "${STAGING_STARTED:-0}" = 1 ]; then rm -f "$ZIP" "$ZIP.part"; fi
 	finish
-	exit 1
+	exit 1  # cause and ui_print above say it
 }
 # system_open: the new system image, read-only, in a mount of our own (sets MP to the directory that holds etc/)
 system_open() {
@@ -658,9 +666,9 @@ system_open() {
 		for n in "system$(getprop ro.boot.slot_suffix 2>/dev/null)" system; do
 			[ -e "/dev/block/mapper/$n" ] && { dev=/dev/block/mapper/$n; break; }
 		done
-		[ -n "$dev" ] || return 1
+		[ -n "$dev" ] || return 1  # the caller stops with fail system
 		MP=$T/system
-		mkdir -p "$MP" || return 1
+		mkdir -p "$MP" || return 1  # the caller stops with fail system
 		mount -t erofs -o ro "$dev" "$MP" >> "$LOG" 2>&1 ||
 			mount -t ext4 -o ro,noload "$dev" "$MP" >> "$LOG" 2>&1 ||
 			mount -o ro "$dev" "$MP" >> "$LOG" 2>&1 || return 1
@@ -669,13 +677,13 @@ system_open() {
 	for d in "$MP/system" "$MP"; do
 		[ -f "$d/etc/kernels/kernels.conf" ] && { MP_ETC=$d/etc/kernels; return 0; }
 	done
-	return 1
+	return 1  # the caller stops with fail system
 }
 # stage <source> <destination> <sha256>: a verified copy in /data/ota_package (skipped when it is there already)
 stage() {
 	# mv into a directory can succeed without publishing the requested file.
 	# A link to the mounted system image also stops working after system_close.
-	[ ! -L "$2" ] && { [ ! -e "$2" ] || [ -f "$2" ]; } || return 1
+	[ ! -L "$2" ] && { [ ! -e "$2" ] || [ -f "$2" ]; } || return 1  # the caller stops with fail
 	if [ -f "$2" ]; then
 		if matches_sha "$2" "$3"; then
 			log "stage: $2 is already this build's"
@@ -720,11 +728,11 @@ share_backups() {
 boot_flag() {
     local value
     if [ "$TESTMODE" = 1 ]; then
-        [ -n "$R" ] && [ -f "$PARAM" ] || return 1
+        [ -n "$R" ] && [ -f "$PARAM" ] || return 1  # the callers name the boot flag
     else
-        [ -b "$PARAM" ] || return 1
+        [ -b "$PARAM" ] || return 1  # the callers name the boot flag
     fi
-    value=$(od -An -N1 -tu1 "$PARAM") || return 1
+    value=$(od -An -N1 -tu1 "$PARAM") || return 1  # the callers name the boot flag
     value=$(printf '%s' "$value" | tr -d '[:space:]') || return 1
     case "$value" in
         0|1|2) printf '%s' "$value" ;;
@@ -798,9 +806,9 @@ read_key() {
 # write_choice <id>: selected=<id> in kernel-switch.state, as KernelModel records a finished switch
 write_choice() {
 	if [ -f "$STATE" ]; then
-		cat "$STATE" > "$T/state.old" || return 1
+		cat "$STATE" > "$T/state.old" || return 1  # the caller logs it and warns on the screen
 		grep -v -E '^(pending|boot|from|result|resultId|selected|keep|keepResult|keepWhy|keepRom)=' "$T/state.old" > "$T/state.new"
-		[ "$?" -le 1 ] || return 1
+		[ "$?" -le 1 ] || return 1  # the caller logs it and warns on the screen
 		printf 'selected=%s\n' "$1" >> "$T/state.new" || return 1
 		tmp=$(mktemp "$STATE.XXXXXX") || return 1
 		publish_state "$tmp" || { rm -f "$tmp"; return 1; }
@@ -825,62 +833,62 @@ apex_field() (
 	set -f
 	mode=$2
 	wanted=$3
-	bytes=$(od -An -v -tu1 -N 262145 "$1") || exit 1
+	bytes=$(od -An -v -tu1 -N 262145 "$1") || exit 1  # not the expected record: check_tethering says it cannot verify
 	n=0
 	for x in $bytes; do n=$((n + 1)); eval "a_$n=\$x"; done
-	[ "$n" -le 262144 ] || exit 1
+	[ "$n" -le 262144 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 	p=1
-	byte() { [ "$p" -le "$n" ] || exit 1; eval "B=\$a_$p"; p=$((p + 1)); }
+	byte() { [ "$p" -le "$n" ] || exit 1; eval "B=\$a_$p"; p=$((p + 1)); }  # not the expected record: check_tethering says it cannot verify
 	var() {
 		V=0; m=1; k=0
 		while :; do
 			byte
-			[ "$k" -lt 4 ] || [ "$B" -le 7 ] || exit 1
+			[ "$k" -lt 4 ] || [ "$B" -le 7 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 			V=$((V + (B % 128) * m))
 			[ "$B" -ge 128 ] || return 0
 			k=$((k + 1)); m=$((m * 128))
 		done
 	}
-	field_end() { var; [ "$V" -le "$n" ] && [ $((p + V)) -le $((n + 1)) ] || exit 1; E=$((p + V)); }
+	field_end() { var; [ "$V" -le "$n" ] && [ $((p + V)) -le $((n + 1)) ] || exit 1; E=$((p + V)); }  # not the expected record: check_tethering says it cannot verify
 	str() {
 		field_end
 		esc=""
 		while [ "$p" -lt "$E" ]; do
 			byte
-			[ "$B" -ge 33 ] && [ "$B" -le 126 ] || exit 1
+			[ "$B" -ge 33 ] && [ "$B" -le 126 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 			esc="$esc\\$((B / 64))$((B / 8 % 8))$((B % 8))"
 		done
-		[ -n "$esc" ] || exit 1
+		[ -n "$esc" ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		S=$(printf "$esc")
 	}
 	# fixed64 as a sector count: whole sectors only, below 2^31 sectors
 	sectors() {
-		byte; [ "$B" = 0 ] || exit 1
-		byte; [ $((B % 2)) = 0 ] || exit 1; X=$((B / 2))
+		byte; [ "$B" = 0 ] || exit 1  # not the expected record: check_tethering says it cannot verify
+		byte; [ $((B % 2)) = 0 ] || exit 1; X=$((B / 2))  # not the expected record: check_tethering says it cannot verify
 		byte; X=$((X + B * 128))
 		byte; X=$((X + B * 32768))
 		byte; X=$((X + B * 8388608))
-		for _ in 1 2 3; do byte; [ "$B" = 0 ] || exit 1; done
+		for _ in 1 2 3; do byte; [ "$B" = 0 ] || exit 1; done  # not the expected record: check_tethering says it cannot verify
 	}
 	extent() {
 		field_end; end=$E
 		start=0
 		# proto3 can omit a zero offset
-		[ "$p" -le "$n" ] || exit 1
+		[ "$p" -le "$n" ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		eval "B=\$a_$p"
 		if [ "$B" = 9 ]; then p=$((p + 1)); sectors; start=$X; fi
-		byte; [ "$B" = 17 ] || exit 1
+		byte; [ "$B" = 17 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		sectors; len=$X
 		total=$((total + len)); count=$((count + 1))
-		[ "$p" = "$end" ] && [ "$len" -gt 0 ] && [ "$total" -le 262144 ] && [ "$count" -le 1024 ] || exit 1
+		[ "$p" = "$end" ] && [ "$len" -gt 0 ] && [ "$total" -le 262144 ] && [ "$count" -le 1024 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		printf '%s %s\n' "$start" "$len"
 	}
 	total=0; count=0; matches=0
 	if [ "$mode" = version ]; then
-		var; [ "$V" = 10 ] || exit 1
-		str; [ "$S" = "$wanted" ] || exit 1
-		var; [ "$V" = 16 ] || exit 1
-		var; [ "$V" -gt 0 ] || exit 1
+		var; [ "$V" = 10 ] || exit 1  # not the expected record: check_tethering says it cannot verify
+		str; [ "$S" = "$wanted" ] || exit 1  # not the expected record: check_tethering says it cannot verify
+		var; [ "$V" = 16 ] || exit 1  # not the expected record: check_tethering says it cannot verify
+		var; [ "$V" -gt 0 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		printf '%s\n' "$V"
 		exit 0
 	fi
@@ -896,14 +904,14 @@ apex_field() (
 			2) field_end; p=$E;;
 			*) exit 1;;
 			esac
-			[ "$p" -le $((n + 1)) ] || exit 1
+			[ "$p" -le $((n + 1)) ] || exit 1  # not the expected record: check_tethering says it cannot verify
 			continue
 		fi
 		field_end; last=$E
-		var; [ "$V" = 10 ] || exit 1
+		var; [ "$V" = 10 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 		str; image=$S
 		if [ "$mode" = active ]; then
-			var; [ "$V" = 18 ] || exit 1
+			var; [ "$V" = 18 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 			str
 			if [ "$S" = "$wanted" ]; then matches=$((matches + 1)); printf '%s\n' "$image"; fi
 		elif [ "$image" = "$wanted" ]; then
@@ -912,13 +920,13 @@ apex_field() (
 				var
 				if [ "$V" = 18 ]; then extent
 				elif [ "$V" = 25 ]; then p=$((p + 8))
-				else exit 1; fi
+				else exit 1; fi  # not the expected record: check_tethering says it cannot verify
 			done
 		elif [ "$p" -le "$last" ]; then p=$last
 		fi
-		[ "$p" = "$last" ] && [ "$matches" -le 1 ] || exit 1
+		[ "$p" = "$last" ] && [ "$matches" -le 1 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 	done
-	[ "$mode" != extents ] || [ "$count" -gt 0 ] || exit 1
+	[ "$mode" != extents ] || [ "$count" -gt 0 ] || exit 1  # not the expected record: check_tethering says it cannot verify
 	exit 0
 )
 
@@ -940,14 +948,14 @@ module_check() {
 }
 
 tethering_version() (
-	set -o pipefail || exit 1
+	set -o pipefail || exit 1  # check_tethering says it cannot verify Tethering
 	umask 077
 	dir=$R/metadata/apex/images
 	module=com.android.tethering
-	if [ "$TESTMODE" != 1 ] && ! grep -q ' /metadata ' /proc/mounts; then exit 1; fi
+	if [ "$TESTMODE" != 1 ] && ! grep -q ' /metadata ' /proc/mounts; then exit 1; fi  # check_tethering says it cannot verify Tethering
 	for d in "$R/metadata" "$R/metadata/apex" "$dir"; do
-		[ ! -L "$d" ] || exit 1
-		[ ! -e "$d" ] || { [ -d "$d" ] && [ -x "$d" ]; } || exit 1
+		[ ! -L "$d" ] || exit 1  # check_tethering says it cannot verify Tethering
+		[ ! -e "$d" ] || { [ -d "$d" ] && [ -x "$d" ]; } || exit 1  # check_tethering says it cannot verify Tethering
 	done
 	if [ ! -e "$dir/active" ] && [ ! -L "$dir/active" ]; then echo factory; exit 0; fi
 	[ -f "$dir/active" ] && [ ! -L "$dir/active" ] || exit 1
@@ -958,11 +966,11 @@ tethering_version() (
 	trap 'rm -f "$T/train.zip" "$T/train.cut" "$T/apex.pb"' EXIT
 	total=0
 	while read -r start count; do
-		dd if="$R/dev/block/by-name/userdata" bs=512 skip="$start" count="$count" 2>/dev/null || exit 1
+		dd if="$R/dev/block/by-name/userdata" bs=512 skip="$start" count="$count" 2>/dev/null || exit 1  # check_tethering says it cannot verify Tethering
 		total=$((total + count))
 	done < "$T/extents" > "$T/train.zip"
-	size=$(stat -c %s "$T/train.zip") || exit 1
-	[ "$size" = "$((total * 512))" ] || exit 1
+	size=$(stat -c %s "$T/train.zip") || exit 1  # check_tethering says it cannot verify Tethering
+	[ "$size" = "$((total * 512))" ] || exit 1  # check_tethering says it cannot verify Tethering
 	# The extents end on a sector, the APEX need not: cut what follows its end-of-central-directory record.
 	# libziparchive's unzip (toybox recoveries) rejects a zip with trailing bytes; TWRP's busybox unzip did not.
 	tl=65557
@@ -971,14 +979,14 @@ tethering_version() (
 	off=$((size - tl + ${off%%:*}))
 	clen=$(od -An -v -tu1 -j $((off + 20)) -N 2 "$T/train.zip") || exit 1
 	set -- $clen
-	[ $# = 2 ] || exit 1
+	[ $# = 2 ] || exit 1  # check_tethering says it cannot verify Tethering
 	end=$((off + 22 + $1 + $2 * 256))
-	[ "$end" -le "$size" ] || exit 1
+	[ "$end" -le "$size" ] || exit 1  # check_tethering says it cannot verify Tethering
 	if [ "$end" -lt "$size" ]; then
-		head -c "$end" "$T/train.zip" > "$T/train.cut" && mv -f "$T/train.cut" "$T/train.zip" || exit 1
+		head -c "$end" "$T/train.zip" > "$T/train.cut" && mv -f "$T/train.cut" "$T/train.zip" || exit 1  # check_tethering says it cannot verify Tethering
 	fi
-	unzip -p "$T/train.zip" apex_manifest.pb | head -c 262145 > "$T/apex.pb" || exit 1
-	v=$(apex_field "$T/apex.pb" version "$module") || exit 1
+	unzip -p "$T/train.zip" apex_manifest.pb | head -c 262145 > "$T/apex.pb" || exit 1  # check_tethering says it cannot verify Tethering
+	v=$(apex_field "$T/apex.pb" version "$module") || exit 1  # check_tethering says it cannot verify Tethering
 	# a version this update does not list: let the module's own objects decide
 	grep -Fq "# Tethering $v (" "$CONF" || module_check "$T/train.zip"
 	echo "$v"
@@ -991,12 +999,12 @@ check_tethering() {
 	TETHER_BLOCK=""
 	TETHER_FAILS=0
 	rm -f "$T/module.rc"
-	grep -q '^# Tethering ' "$CONF" || { [ "$?" = 1 ] && return 0; return 1; }
+	grep -q '^# Tethering ' "$CONF" || { [ "$?" = 1 ] && return 0; return 1; }  # the caller refuses by name
 	case "$rel" in
 	5.4.*)
 		if [ -f "$T/ident.marks" ]; then
 			grep -xE 'androidboot[.]a52sxq[.](k612vb|susfs)=1' "$T/ident.marks" >/dev/null ||
-				{ [ "$?" = 1 ] && return 0; return 1; }
+				{ [ "$?" = 1 ] && return 0; return 1; }  # the caller refuses by name
 		else
 			case " $VENDOR_CMD " in *" androidboot.a52sxq.k612vb=1 "*|*" androidboot.a52sxq.susfs=1 "*) ;; *) return 0;; esac
 		fi;;
@@ -1024,14 +1032,14 @@ tether_warn() {
 
 menu_choose() {
 	local opts pre i n sel k e ik ikind dataok fresh hook
-	rm -f "$CHOSEN" || return 1
+	rm -f "$CHOSEN" || { err "old menu answer not removable"; return 1; }
 	dataok=0
 	fresh=0
 	if ! is_locked && [ -d "$OTA" ]; then dataok=1
 	elif ! is_locked && [ ! -d "$R/data/system" ]; then fresh=1; fi
-	ik=$(iget kernel) || return 1
-	ikind=$(iget kind) || return 1
-	rom=$(default_id) || return 1
+	ik=$(iget kernel) || { err "installed kernel record not readable"; return 1; }
+	ikind=$(iget kind) || { err "installed kernel record not readable"; return 1; }
+	rom=$(default_id) || { err "no default kernel in the manifest"; return 1; }
 	pref=""
 	for i in $(cids); do [ "$(cget "$i" preferred)" = 1 ] && { pref=$i; break; }; done
 	opts=""
@@ -1081,7 +1089,7 @@ menu_choose() {
 	[ -z "$nf" ] || safe=$(echo $nf)
 	# preselection (never 5.4 while Tethering is not verified)
 	pre=""
-	if [ "$dataok" = 1 ]; then e=$(explicit_id) || return 1; pre=$e; fi
+	if [ "$dataok" = 1 ]; then e=$(explicit_id) || { err "selection file not readable"; return 1; }; pre=$e; fi
 	case " $exs " in *" $pre "*) ;; *) pre="";; esac
 	if [ -z "$pre" ] && [ -n "$ik" ]; then case " $safe " in *" $ik "*) pre=$ik;; esac; fi
 	if [ -z "$pre" ]; then
@@ -1089,7 +1097,7 @@ menu_choose() {
 		case " $safe " in *" $pre "*) ;; *) pre=${safe%% *};; esac
 	fi
 	if [ "$PLANMODE" = 1 ]; then
-		write_record "$PLAN" "options=$opts" "preselect=$pre" || return 1
+		write_record "$PLAN" "options=$opts" "preselect=$pre" || { err "menu plan not writable"; return 1; }
 		log "menu-plan: options=[$opts] preselected=$pre data=$dataok fresh=$fresh"
 		return 0
 	fi
@@ -1140,7 +1148,7 @@ menu_choose() {
 		note "kernel: $(menu_label "$sel")"
 	fi
 	tether_warn "$sel"
-	write_record "$CHOSEN" "$sel" || return 1
+	write_record "$CHOSEN" "$sel" || { err "menu answer not writable"; return 1; }
 	log "menu: options=[$opts] preselected=$pre chosen=$sel data=$dataok fresh=$fresh"
 	if [ "$dataok" = 1 ]; then
 		write_choice "$sel" || { log "menu: could not record selected=$sel"; ui_print "WARNING: choice not saved for Settings"; note "could not record the choice for Settings"; }
@@ -1156,6 +1164,7 @@ KNOTE2=""
 KFIX=""
 refuse() {
 	local line
+	cause "${MODE:-check}" selected_kernel_possible "${KNOTE:-$1}"
 	if [ "$MODE" = preflight ] && [ "$PLANMODE" != 1 ] && [ "$FALLBACK" != 1 ] && [ "$HARD" != 1 ]; then
 		# Owner 2026-12-19: the kernel check never stops a ROM install. Say why, then take the safest kernel.
 		[ -n "$OUTFD" ] || find_outfd
@@ -1194,10 +1203,10 @@ fallback() {
 	# a refusal before the installed kernel was read: read it now (best effort)
 	if [ "${IDTRIED:-0}" != 1 ] && [ ! -s "$IDENT" ] && [ -n "$BOOTDEV" ]; then mkdir -p "$T" 2>/dev/null; identify_kernel "$BOOTDEV" "$VBOOTDEV" > /dev/null 2>&1; fi
 	rel=$(iget release 2>/dev/null) || rel=""
-	rm -f "$CHOSEN" "$HOOK" "$R/tmp/k4-kernel-mode.prop" || exit 2
+	rm -f "$CHOSEN" "$HOOK" "$R/tmp/k4-kernel-mode.prop" || { cause fallback old_menu_files_removed "file in /tmp not removable"; exit 2; }  # cause says it
 	case $rel in 5.4|5.4.*) is54=1;; *) is54=0;; esac
 	if [ "$is54" = 0 ] && [ -n "$BOOTDEV" ] && [ "$(image_magic "$R$BOOTDEV")" = "ANDROID!" ] && updater_keeps_own; then
-		write_record "$R/tmp/k4-kernel-mode.prop" "mode=own" || exit 2
+		write_record "$R/tmp/k4-kernel-mode.prop" "mode=own" || { cause fallback kernel_mode_recorded "/tmp not writable"; exit 2; }  # cause says it
 		ui_print "Kernel: keeping the installed one"
 		note "Kernel check: continuing. Keeping the kernel installed now (Linux ${rel:-unknown}): boot, vendor_boot and dtbo are not written."
 		log "fallback: mode=own release=${rel:-unknown}"
@@ -1213,14 +1222,14 @@ fallback() {
 		[ -n "$pref" ] || for i in $(cids 2>/dev/null); do [ "$(cget "$i" preferred 2>/dev/null)" = 1 ] && { pref=$i; break; }; done
 		[ -n "$pref" ] && shipped "$pref" 2>/dev/null || pref=""
 	fi
-	write_record "$R/tmp/k4-kernel-mode.prop" "mode=legacy" || exit 2
+	write_record "$R/tmp/k4-kernel-mode.prop" "mode=legacy" || { cause fallback kernel_mode_recorded "/tmp not writable"; exit 2; }  # cause says it
 	save_installed || log "save_installed: could not clear $SAVED (no way back to the installed kernel)"
 	def=$(default_id 2>/dev/null) || def=""
 	if [ -n "$pref" ] && [ "$pref" = "$def" ]; then
 		ui_print "Kernel: $(short_label "$pref")"
 		note "Kernel check: continuing with this ROM's own kernel $(menu_label "$pref")."
 	elif [ -n "$pref" ]; then
-		write_record "$CHOSEN" "$pref" || exit 2
+		write_record "$CHOSEN" "$pref" || { cause fallback kernel_choice_recorded "/tmp not writable"; exit 2; }
 		ui_print "Kernel: $(short_label "$pref")"
 		note "Kernel check: continuing. The kernel installed now cannot be kept as it is: this update installs $(menu_label "$pref") after the ROM, not 5.4."
 	else
@@ -1261,8 +1270,8 @@ kernel_note() {
 # 0 = own, 1 = not own, 2 = cannot tell (manifest unreadable).
 own_kernel() {
 	local kind kid rc
-	kind=$(iget kind) || return 2
-	kid=$(iget kernel) || return 2
+	kind=$(iget kind) || return 2  # 2 = manifest not readable: the caller refuses by name
+	kid=$(iget kernel) || return 2  # 2 = manifest not readable: the caller refuses by name
 	case $kind in
 	none|unreadable)
 		# Any 5.4 release counts as the ROM's own 5.4 (builds before 12-06 carry no k54 marker, a spoofed 6.12 may
@@ -1270,21 +1279,21 @@ own_kernel() {
 		case $(iget release) in 5.4|5.4.*) return 1;; esac
 		# no release readable: only an Android boot image counts as the user's (zeroes or a torn write do not)
 		if [ "$kind" = unreadable ]; then [ "$(image_magic "$R$3")" = "ANDROID!" ] || return 1; fi
-		[ -z "$1" ] && return 0; return 1;;
+		[ -z "$1" ] && return 0; return 1;;  # answer: not a kernel of their own
 	family)
-		[ "$kid" != 5.4-rootfree ] || return 1
+		[ "$kid" != 5.4-rootfree ] || return 1  # answer: not a kernel of their own
 		shipped "$kid"; rc=$?
-		[ "$rc" = 0 ] && return 1
-		[ "$rc" = 1 ] || return 2
+		[ "$rc" = 0 ] && return 1  # answer: not a kernel of their own
+		[ "$rc" = 1 ] || return 2  # 2 = manifest not readable: the caller refuses by name
 		for w in "$1" "$2"; do
 			[ -n "$w" ] || continue
 			shipped "$w"; rc=$?
-			[ "$rc" = 0 ] && return 1
-			[ "$rc" = 1 ] || return 2
+			[ "$rc" = 0 ] && return 1  # answer: not a kernel of their own
+			[ "$rc" = 1 ] || return 2  # 2 = manifest not readable: the caller refuses by name
 		done
 		return 0;;
 	esac
-	return 1
+	return 1  # answer: not a kernel of their own
 }
 # own_line: the one line for that case
 own_line() {
@@ -1309,7 +1318,7 @@ updater_keeps_own() {
 		return
 	fi
 	zip=$(tr '\0' '\n' < "/proc/$PPID/cmdline" 2>/dev/null | sed -n 4p)
-	[ -n "$zip" ] && [ -f "$zip" ] || return 1
+	[ -n "$zip" ] && [ -f "$zip" ] || return 1  # answer: an older installer
 	unzip -p "$zip" META-INF/com/google/android/updater-script 2>/dev/null | grep -qF -- "$OWN_GATE"
 }
 mode_own() { [ -f "$R/tmp/k4-kernel-mode.prop" ] && [ "$(sed -n 's/^mode=//p' "$R/tmp/k4-kernel-mode.prop" 2>/dev/null)" = own ]; }
@@ -1320,12 +1329,12 @@ mode_own() { [ -f "$R/tmp/k4-kernel-mode.prop" ] && [ "$(sed -n 's/^mode=//p' "$
 SAVED=$R/tmp/k4-installed
 save_installed() {
 	local rel name dev
-	rm -rf "$SAVED" || return 1
+	rm -rf "$SAVED" || return 1  # the caller logs that there is no way back
 	rel=$(iget release 2>/dev/null) || rel=""
 	# only a kernel whose release was read and is not 5.4 (zeroes or a torn image are no way back)
 	case $rel in ''|5.4|5.4.*) return 0;; esac
 	[ -n "$BOOTDEV" ] || return 0
-	mkdir -p "$SAVED" || return 1
+	mkdir -p "$SAVED" || return 1  # the caller logs that there is no way back
 	for name in boot vendor_boot dtbo; do
 		case $name in
 		boot) dev=$BOOTDEV;;
@@ -1347,18 +1356,18 @@ save_installed() {
 # restore_installed: write the saved images back and read them back. 0 = the installed kernel is back.
 restore_installed() {
 	local name dev size want got
-	[ -f "$SAVED/release" ] || { echo "keep-kernel: no saved copy of the installed kernel"; return 1; }
+	[ -f "$SAVED/release" ] || { err "no saved copy"; echo "keep-kernel: no saved copy of the installed kernel"; return 1; }
 	for name in dtbo vendor_boot boot; do
-		dev=$(cat "$SAVED/$name.dev" 2>/dev/null) && [ -n "$dev" ] || return 1
-		dd if="$SAVED/$name.img" of="$R$dev" bs=1048576 conv=notrunc 2>/dev/null || return 1
+		dev=$(cat "$SAVED/$name.dev" 2>/dev/null) && [ -n "$dev" ] || { err "$name: no device recorded"; return 1; }
+		dd if="$SAVED/$name.img" of="$R$dev" bs=1048576 conv=notrunc 2>/dev/null || { err "$name: write failed"; return 1; }
 	done
 	sync
 	for name in dtbo vendor_boot boot; do
-		dev=$(cat "$SAVED/$name.dev") || return 1
-		size=$(stat -c %s "$SAVED/$name.img") || return 1
-		want=$(sed -n '1s/ .*//p' "$SAVED/$name.sha") || return 1
-		got=$(set -o pipefail; head -c "$size" "$R$dev" | sha256sum) || return 1
-		[ "${got%% *}" = "$want" ] || { echo "keep-kernel: $name readback differs after restoring"; return 1; }
+		dev=$(cat "$SAVED/$name.dev") || { err "$name: no device recorded"; return 1; }
+		size=$(stat -c %s "$SAVED/$name.img") || { err "$name: saved copy not readable"; return 1; }
+		want=$(sed -n '1s/ .*//p' "$SAVED/$name.sha") || { err "$name: no checksum of the saved copy"; return 1; }
+		got=$(set -o pipefail; head -c "$size" "$R$dev" | sha256sum) || { err "$name: readback failed"; return 1; }
+		[ "${got%% *}" = "$want" ] || { err "$name: readback differs"; echo "keep-kernel: $name readback differs after restoring"; return 1; }
 	done
 	return 0
 }
@@ -1389,28 +1398,29 @@ restore-installed)
 		exit 0
 	fi
 	ui_print "WARNING: previous kernel not restored."
+	cause restore previous_kernel_back "${why:-unknown}"
 	note "The kernel installed before this update could not be put back (no saved copy or a write/readback error)."
 	exit 1;;
 normal-boot)
-    flag=$(boot_flag) || exit 1
+    flag=$(boot_flag) || { cause boot_flag flag_readable "param partition not readable"; exit 1; }
     # A previous attempt may have changed the cached byte before sync failed.
     if [ "$flag" = 2 ]; then
-        printf '\001' | dd of="$PARAM" bs=1 count=1 conv=notrunc || exit 1
+        printf '\001' | dd of="$PARAM" bs=1 count=1 conv=notrunc || { cause boot_flag flag_written "param partition not writable"; exit 1; }
         flag=1
     fi
     # Plain restarts can leave 0. Verify the exact byte we kept or wrote.
-    sync && [ "$(boot_flag)" = "$flag" ] || exit 1
+    sync && [ "$(boot_flag)" = "$flag" ] || { cause boot_flag flag_kept_after_sync "other value read back"; exit 1; }  # cause says it
     exit 0;;
 probe)
 	ROM=$3
 	if mode_own; then
 		mkdir -p "$T" || log "keep-kernel probe: cannot create $T"
 		log "keep-kernel probe: the installed kernel stays (mode=own)"
-		prop_put "keep=" "state=own" "result=" "from=installed" || exit 2
+		prop_put "keep=" "state=own" "result=" "from=installed" || { cause probe result_recorded "/tmp not writable"; exit 2; }
 		exit 0
 	fi
 	is_locked && LOCKED=1
-	decide || { prop_put "keep=" "state=unknown" "result=failed"; exit 2; }
+	decide || { cause decide kernel_choice_known "${why:-unknown}"; prop_put "keep=" "state=unknown" "result=failed"; exit 2; }  # cause says it
 	KEEP=""
 	ID=$DID
 	[ "$DST" != selected ] || KEEP=$DID
@@ -1426,11 +1436,11 @@ probe)
 		finish
 	fi
 	if [ "$DSRC" = installed ]; then
-		prop_put "keep=$KEEP" "state=$DST" "result=" "from=installed" || exit 2
+		prop_put "keep=$KEEP" "state=$DST" "result=" "from=installed" || { cause probe result_recorded "/tmp not writable"; exit 2; }  # cause says it
 	elif [ "$DSRC" = menu ]; then
-		prop_put "keep=$KEEP" "state=$DST" "result=" "from=menu" || exit 2
+		prop_put "keep=$KEEP" "state=$DST" "result=" "from=menu" || { cause probe result_recorded "/tmp not writable"; exit 2; }  # cause says it
 	else
-		prop_put "keep=$KEEP" "state=$DST" "result=" || exit 2
+		prop_put "keep=$KEEP" "state=$DST" "result=" || { cause probe result_recorded "/tmp not writable"; exit 2; }  # cause says it
 	fi
 	exit 0;;
 identify|preflight)
@@ -1474,7 +1484,7 @@ identify|preflight)
 			own_kernel "${pending:-$hookid}" "$selected" "$3"
 			case $? in
 			0)
-				if [ "$PLANMODE" = 1 ]; then write_record "$PLAN" "options=" "preselect=" || exit 2; clear_work; exit 0; fi
+				if [ "$PLANMODE" = 1 ]; then write_record "$PLAN" "options=" "preselect=" || exit 2; clear_work; exit 0; fi  # no plan file: the front end shows no menu
 				rm -f "$HOOK" || refuse "Cannot clear the installer front end's kernel choice in /tmp."
 				write_record "$R/tmp/k4-kernel-mode.prop" "mode=own" || refuse "Cannot record the kernel mode in /tmp."
 				log "preflight: kind=$(iget kind) kernel=$(iget kernel) release=$(iget release): kept as installed (mode=own)"
@@ -1491,19 +1501,21 @@ identify|preflight)
 		# selected=5.4-rootfree next to pending=6.12-susfs; reading selected= alone wanted 5.4 there, 9.3.229)
 		want=${pending:-$selected}
 		if [ "$EARLY" = 0 ] && [ "$MENU" = 1 ] && [ "$ROOTFREE" != 1 ] && [ ! -f "$intent" ] && [ "$want" != 5.4-rootfree ]; then
+			why=""
 			menu_choose || {
 				[ -z "$TETHER_BLOCK" ] || refuse "$TETHER_BLOCK Cannot record a safe kernel choice."
 				log "menu: failed, no menu answer (the keep step decides as without the menu)"
+				cause menu kernel_choice_recorded "${why:-unknown}"
 				rm -f "$CHOSEN"
 			}
-			if [ "$PLANMODE" = 1 ]; then clear_work; [ -f "$PLAN" ] && exit 0; exit 2; fi
+			if [ "$PLANMODE" = 1 ]; then clear_work; [ -f "$PLAN" ] && exit 0; exit 2; fi  # no plan: the front end shows no menu, the cause line above says why
 			if [ -f "$STATE" ] && ! is_locked; then
 				pending=$(sget pending) || refuse "Cannot read the pending kernel from /data/ota_package."
 				selected=$(sget selected) || refuse "Cannot read the selected kernel from /data/ota_package."
 			fi
 		fi
 		# menu-plan: the menu would not run here (root-free path): the front end stays out
-		if [ "$PLANMODE" = 1 ]; then write_record "$PLAN" "options=" "preselect=" || exit 2; clear_work; exit 0; fi
+		if [ "$PLANMODE" = 1 ]; then write_record "$PLAN" "options=" "preselect=" || exit 2; clear_work; exit 0; fi  # no plan file: the front end shows no menu
 		want=${pending:-$selected}
 		if [ "$ROOTFREE" = 1 ] || [ "$want" = 5.4-rootfree ] || [ -f "$intent" ]; then
 			choice=rootfree
@@ -1527,7 +1539,7 @@ identify|preflight)
 install)
 	ID=$3
 	ROM=$4
-	ok_id "$ID" || exit 2
+	ok_id "$ID" || exit 2  # only a wrong call of our own updater-script
 	if mode_own; then echo "keep-kernel: this flash keeps the user's own kernel (mode=own): $ID is not installed"; exit 2; fi;;
 *)
 	echo "usage: keep-kernel.sh identify|probe|install <kernels.conf> ..."
@@ -1536,16 +1548,16 @@ esac
 
 # only ever for the selected kernel: called for anything else, nothing is touched
 is_locked && LOCKED=1
-decide || { prop_put "keep=" "state=unknown" "result=failed"; exit 2; }
+decide || { cause decide kernel_choice_known "${why:-unknown}"; prop_put "keep=" "state=unknown" "result=failed"; exit 2; }  # cause says it
 [ "$DST" = selected ] && [ "$DID" = "$ID" ] || { echo "keep-kernel: $ID is not selected or not shipped"; exit 2; }
 DEF=$(default_id) || { echo "keep-kernel: no default kernel in the manifest"; exit 2; }
-clear_work || exit 2
-mkdir -p "$T" || exit 1
+clear_work || { cause workspace old_workspace_removed "still mounted or not removable"; exit 2; }
+mkdir -p "$T" || { cause workspace workspace_created "/tmp not writable"; exit 1; }
 find_outfd
 log "keep-kernel install: id=$ID rom=$ROM source=$DSRC locked=$LOCKED outfd=${OUTFD:-none} testmode=$TESTMODE"
 # in progress until the end says kept or failed: Settings reads a leftover "running" as an interrupted install
 log "marking the install as in progress"
-prop_put "keep=$ID" "state=selected" "result=" || { finish; exit 1; }
+prop_put "keep=$ID" "state=selected" "result=" || { cause install progress_recorded "/tmp not writable"; finish; exit 1; }
 state_put "keep=$ID" "keepResult=running" "keepRom=$ROM"
 
 PKG=$(cget "$ID" package)

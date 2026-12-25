@@ -13,7 +13,7 @@
 # 2026-11-01 build (shim_release_stale_wakelocks.patch, applied in the IchthysOS tree) main() first wake_unlocks every
 # "<name>.<digits>" entry of /sys/power/wake_lock left by a previous instance. The old clients do NOT reconnect by
 # themselves (VNDK v30 libpower caches the service in a function static, no death recipient), so the rc restarts them
-# with the shim (onrestart lines, 2026-11-02 race review).
+# with the shim (clients.py checks that list against the vendor files).
 # It runs in the stock system_suspend domain (sysfs_wake_lock rw, block_suspend, add system_suspend_hwservice; the
 # vendor policy already lets the HAL domains find system_suspend_hwservice_30_0 and binder-call system_suspend_server).
 SRC="$SRC_DIR/target/a52sxq/patches/suspend_hidl"
@@ -41,6 +41,12 @@ if ! grep -q "suspend@1.0" "$SUSPEND_SVC"; then
     SET_METADATA "system" "system/etc/init/android.system.suspend-hidl-shim.rc" 0 0 644 "u:object_r:system_file:s0"
     EVAL "cp -a \"$SRC/android.system.suspend-hidl-shim.xml\" \"$WORK_DIR/system/system/etc/vintf/manifest/android.system.suspend-hidl-shim.xml\""
     SET_METADATA "system" "system/etc/vintf/manifest/android.system.suspend-hidl-shim.xml" 0 0 644 "u:object_r:system_file:s0"
+
+    # Every vendor service that takes wake locks through the shim is restarted with it, and no other.
+    CLIENTS="$(python3 -B "$SRC/clients.py" "$WORK_DIR" "$SRC/android.system.suspend-hidl-shim.rc")" || \
+        ABORT "suspend_hidl: the services restarted with the shim are not its clients"
+    LOG "- ${CLIENTS^}"
+    unset CLIENTS
 
     # init needs a domain for the new executable: reuse system_suspend via its exec type
     PLAT_FC="$WORK_DIR/system/system/etc/selinux/plat_file_contexts"

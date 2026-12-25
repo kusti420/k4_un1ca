@@ -71,10 +71,10 @@ public class Fixture {
         }
         level("before LockStar",0,55,55);
         Brightness.manual=28;
-        level("LockStar manual",5,-1,28);
+        level("LockStar manual",5,-1,12);
         Brightness.manual=-1;
         level("LockStar released",0,-1,12);
-        level("direct sun after release",0,100,100);
+        level("direct sun after release",0,100,55);
         if(!failures.isEmpty()) throw new AssertionError(failures);
         System.out.println("AOD session, sunlight, fixed and LockStar fallback checks passed");
     }
@@ -100,7 +100,7 @@ public class Fixture {
             check(Arrays.equals(AlertDialog.Builder.rows,labels) && AlertDialog.Builder.checked==i);
             c.onClick(null,-1); c.onClick(null,5);
             check(SemSystemProperties.writes==0 && Objects.equals(saved,SemSystemProperties.saved));
-            int level=switch(mode){case 1->0;case 2->12;case 3->32;case 4->55;case 5->32;default->17;};
+            int level=switch(mode){case 1->0;case 2->12;case 3->32;case 4->55;case 5->32;default->12;};
             check(Brightness.apply(17)==level);
         }
         for(int i=0;i<choices.length;i++){c.onClick(null,i);check(Integer.toString(choices[i]).equals(SemSystemProperties.saved));}

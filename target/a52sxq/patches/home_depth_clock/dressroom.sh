@@ -16,6 +16,9 @@ DRESSROOM_SHA="f493af985544c1f08b6146a0d3d71c40b9e2c7e5161e102f9b8619f712a90600"
 [ -f "$WORK_DIR/system/$DRESSROOM" ] || ABORT "home_depth_clock: no $DRESSROOM in this base"
 EVAL "cp -f \"$DRESSROOM_APK\" \"$WORK_DIR/system/$DRESSROOM\""
 DECODE_APK "system" "$DRESSROOM" || ABORT "Failed to decode $DRESSROOM"
+# Stored dex, as in the source firmware's DressRoom: otherwise the odex in /system and the one in /data each hold a 27 MB copy
+python3 "$DRESSROOM_SRC/dex_stored.py" "$APKTOOL_DIR/system/${DRESSROOM//system\//}/apktool.yml" \
+    || ABORT "home_depth_clock: cannot store the dex files of $DRESSROOM"
 LOG "- Clock in the Home screen wallpaper editor (DressRoom)"
 python3 - "$APKTOOL_DIR/system/${DRESSROOM//system\//}" "$DRESSROOM_SRC/smali" "$DRESSROOM_SRC/res" \
     "$DRESSROOM_VERSION_CODE" << 'PYEOF' || ABORT "Failed to add the home clock to DressRoom"

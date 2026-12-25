@@ -24,15 +24,15 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    .line 234
+    .line 238
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 235
+    .line 239
     iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Boot$Console;->tag:Ljava/lang/String;
 
-    .line 236
+    .line 240
     iput-object p2, p0, Lcom/samsung/android/settings/extended/ui/K4Boot$Console;->text:Ljava/lang/String;
 
-    .line 237
+    .line 241
     return-void
 .end method

@@ -29,8 +29,6 @@
 
 .field private final mInFlightPoll:Ljava/lang/Runnable;
 
-.field private mMusicOnly:Landroid/widget/TextView;
-
 .field private mOff:Z
 
 .field private mOtherUser:Z
@@ -160,7 +158,7 @@
 .end method
 
 .method private buildEnter(Lorg/ichthys/abyss/Page$Group;)V
-    .registers 12
+    .registers 11
 
     new-instance v0, Landroid/widget/LinearLayout;
 
@@ -170,7 +168,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    const v2, 0x7f0400da
+    const v2, 0x7f0400d9
 
     const/4 v3, 0x0
 
@@ -180,7 +178,7 @@
 
     iput-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mPlays:Landroid/widget/TextView;
 
-    const v2, 0x7f0400d7
+    const v2, 0x7f0400d6
 
     const/16 v4, 0x8
 
@@ -190,7 +188,7 @@
 
     iput-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mOutput:Landroid/widget/TextView;
 
-    const v2, 0x7f0400d4
+    const v2, 0x7f0400d3
 
     invoke-direct {p0, v0, v2, v4}, Lorg/ichthys/abyss/EntryActivity;->stateLine(Landroid/widget/LinearLayout;II)Landroid/widget/TextView;
 
@@ -200,17 +198,17 @@
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
+    const v5, 0x7f01000a
+
     invoke-virtual {v2, v3}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
 
-    move-result-object v5
+    move-result-object v6
 
-    const-string v6, ""
+    const-string v7, ""
 
-    const/high16 v7, 0x41700000    # 15.0f
+    const/high16 v8, 0x41700000    # 15.0f
 
-    const v8, 0x7f01000a
-
-    invoke-virtual {v2, v6, v7, v8, v5}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+    invoke-virtual {v2, v7, v8, v5, v6}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -220,27 +218,27 @@
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mStatus:Landroid/widget/TextView;
 
-    iget-object v5, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v4, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const/16 v6, 0xc
+    const/16 v5, 0xc
 
-    invoke-virtual {v5, v6}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v4, v5}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     new-instance v2, Landroid/widget/Button;
 
-    const/4 v5, 0x0
+    const/4 v4, 0x0
 
-    invoke-direct {v2, p0, v5, v3, v3}, Landroid/widget/Button;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
+    invoke-direct {v2, p0, v4, v3, v3}, Landroid/widget/Button;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
 
     iput-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
-    const v5, 0x7f04004e
+    const v4, 0x7f04004e
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setText(I)V
+    invoke-virtual {v2, v4}, Landroid/widget/Button;->setText(I)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
@@ -248,155 +246,123 @@
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
-    const/high16 v5, 0x41900000    # 18.0f
+    const/high16 v3, 0x41900000    # 18.0f
 
-    const/4 v6, 0x2
+    const/4 v4, 0x2
 
-    invoke-virtual {v2, v6, v5}, Landroid/widget/Button;->setTextSize(IF)V
+    invoke-virtual {v2, v4, v3}, Landroid/widget/Button;->setTextSize(IF)V
+
+    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
+
+    iget-object v3, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v3, v1}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+
+    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
+
+    const/16 v3, 0x11
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setGravity(I)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
     iget-object v5, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v5, v1}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
+    const/high16 v6, 0x42600000    # 56.0f
+
+    invoke-virtual {v5, v6}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v5
+
+    invoke-virtual {v2, v5}, Landroid/widget/Button;->setMinHeight(I)V
+
+    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
+
+    iget-object v5, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v5}, Lorg/ichthys/abyss/Page;->primaryDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v5
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-virtual {v2, v5}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
-    const/16 v5, 0x11
+    new-instance v5, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda3;
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setGravity(I)V
+    invoke-direct {v5, p0}, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda3;-><init>(Lorg/ichthys/abyss/EntryActivity;)V
 
-    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
-
-    iget-object v7, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    const/high16 v9, 0x42600000    # 56.0f
-
-    invoke-virtual {v7, v9}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v7
-
-    invoke-virtual {v2, v7}, Landroid/widget/Button;->setMinHeight(I)V
+    invoke-virtual {v2, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
 
-    iget-object v7, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v5, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v7}, Lorg/ichthys/abyss/Page;->primaryDrawable()Landroid/graphics/drawable/Drawable;
+    const/16 v6, 0x10
 
-    move-result-object v7
+    invoke-virtual {v5, v6}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v2, v7}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    move-result-object v5
 
-    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
-
-    new-instance v7, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda3;
-
-    invoke-direct {v7, p0}, Lorg/ichthys/abyss/EntryActivity$$ExternalSyntheticLambda3;-><init>(Lorg/ichthys/abyss/EntryActivity;)V
-
-    invoke-virtual {v2, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mEnter:Landroid/widget/Button;
-
-    iget-object v7, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    const/16 v9, 0x10
-
-    invoke-virtual {v7, v9}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v7
-
-    invoke-virtual {v0, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v7, 0x7f040050
+    const v5, 0x7f040050
 
-    invoke-virtual {p0, v7}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
+    invoke-virtual {p0, v5}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v5
 
-    iget-object v9, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    invoke-virtual {v9, v3}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    const/high16 v9, 0x41600000    # 14.0f
-
-    invoke-virtual {v2, v7, v9, v8, v3}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    iput-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mMusicOnly:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setVisibility(I)V
-
-    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mMusicOnly:Landroid/widget/TextView;
-
-    iget-object v3, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    const/16 v4, 0xa
-
-    invoke-virtual {v3, v4}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    const v3, 0x7f040051
-
-    invoke-virtual {p0, v3}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
+    invoke-virtual {v2, v5}, Lorg/ichthys/abyss/Page;->summary(Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
     move-result-object v2
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    iget-object v3, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v5, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v3, v4}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
+    const/16 v6, 0xa
 
-    move-result-object v3
+    invoke-virtual {v5, v6}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result-object v5
+
+    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     iget-object v2, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v3, 0x7f04004f
+    const v5, 0x7f04004f
 
-    invoke-virtual {p0, v3}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
+    invoke-virtual {p0, v5}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v5
 
-    iget-object v4, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v6, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v4, v1}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
+    invoke-virtual {v6, v1}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
 
-    move-result-object v4
+    move-result-object v6
 
-    const/high16 v7, 0x7f010000
+    const/high16 v7, 0x41600000    # 14.0f
 
-    invoke-virtual {v2, v3, v9, v7, v4}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+    const/high16 v8, 0x7f010000
+
+    invoke-virtual {v2, v5, v7, v8, v6}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
     iget-object v3, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const/high16 v4, 0x42300000    # 44.0f
+    const/high16 v5, 0x42300000    # 44.0f
 
-    invoke-virtual {v3, v4}, Lorg/ichthys/abyss/Page;->dp(F)I
+    invoke-virtual {v3, v5}, Lorg/ichthys/abyss/Page;->dp(F)I
 
     move-result v3
 
@@ -412,11 +378,11 @@
 
     invoke-virtual {p0}, Lorg/ichthys/abyss/EntryActivity;->getTheme()Landroid/content/res/Resources$Theme;
 
-    move-result-object v4
+    move-result-object v5
 
-    const v5, 0x101030e
+    const v6, 0x101030e
 
-    invoke-virtual {v4, v5, v3, v1}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+    invoke-virtual {v5, v6, v3, v1}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
     iget v1, v3, Landroid/util/TypedValue;->resourceId:I
 
@@ -430,7 +396,7 @@
 
     iget-object v1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v1, v6}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v1, v4}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
@@ -537,7 +503,7 @@
 
     const/4 v0, 0x0
 
-    const v1, 0x7f040053
+    const v1, 0x7f040052
 
     invoke-direct {p0, v0, v1}, Lorg/ichthys/abyss/EntryActivity;->setButton(ZI)V
 
@@ -636,7 +602,7 @@
 
     if-ne p1, v0, :cond_1b
 
-    const p1, 0x7f040052
+    const p1, 0x7f040051
 
     :goto_13
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
@@ -652,7 +618,7 @@
 
     if-ne p1, v0, :cond_22
 
-    const p1, 0x7f040054
+    const p1, 0x7f040053
 
     goto :goto_13
 
@@ -867,7 +833,7 @@
 
     if-nez v1, :cond_2c
 
-    const v0, 0x7f0400b3
+    const v0, 0x7f0400b2
 
     :goto_21
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
@@ -894,7 +860,7 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setVisibility(I)V
 
-    const v0, 0x7f040053
+    const v0, 0x7f040052
 
     invoke-direct {p0, v3, v0}, Lorg/ichthys/abyss/EntryActivity;->setButton(ZI)V
 
@@ -915,7 +881,7 @@
 
     if-eqz v1, :cond_53
 
-    const v0, 0x7f0400b2
+    const v0, 0x7f0400b1
 
     goto :goto_21
 
@@ -981,7 +947,7 @@
     goto :goto_1c
 
     :cond_15
-    const v2, 0x7f0400d8
+    const v2, 0x7f0400d7
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
@@ -1020,7 +986,7 @@
 .end method
 
 .method private refreshWelcome()V
-    .registers 19
+    .registers 17
 
     move-object/from16 v0, p0
 
@@ -1066,379 +1032,355 @@
 
     move-result-object v3
 
-    const-string v6, "/data/misc/abyss/out/safe.json"
-
-    invoke-static {v6}, Lorg/ichthys/abyss/EntryActivity;->readSmall(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v0}, Lorg/ichthys/abyss/EntryActivity;->welcomePrefs()Landroid/content/SharedPreferences;
 
     move-result-object v6
 
-    invoke-static {v6, v1}, Lorg/ichthys/abyss/WelcomeBack;->musicOnlyNext(Ljava/lang/String;Z)Z
+    const-string v7, "seen_start_ms"
 
-    move-result v6
+    const-wide/16 v8, 0x0
 
-    iget-object v7, v0, Lorg/ichthys/abyss/EntryActivity;->mMusicOnly:Landroid/widget/TextView;
+    invoke-interface {v6, v7, v8, v9}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
 
-    const/16 v8, 0x8
+    move-result-wide v6
 
-    if-eqz v7, :cond_3d
+    iget-object v10, v0, Lorg/ichthys/abyss/EntryActivity;->mWelcomeCol:Landroid/widget/LinearLayout;
 
-    if-eqz v6, :cond_39
+    invoke-virtual {v10}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    move v9, v5
+    if-eqz v3, :cond_27b
 
-    goto :goto_3a
+    if-nez v1, :cond_27b
 
-    :cond_39
-    move v9, v8
+    iget-wide v10, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
 
-    :goto_3a
-    invoke-virtual {v7, v9}, Landroid/widget/TextView;->setVisibility(I)V
+    cmp-long v1, v10, v8
 
-    :cond_3d
-    invoke-direct {v0}, Lorg/ichthys/abyss/EntryActivity;->welcomePrefs()Landroid/content/SharedPreferences;
+    if-lez v1, :cond_27b
 
-    move-result-object v7
+    iget-wide v10, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
 
-    const-string v9, "seen_start_ms"
+    cmp-long v1, v10, v6
 
-    const-wide/16 v10, 0x0
+    if-nez v1, :cond_48
 
-    invoke-interface {v7, v9, v10, v11}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+    goto/16 :goto_27b
 
-    move-result-wide v12
-
-    iget-object v7, v0, Lorg/ichthys/abyss/EntryActivity;->mWelcomeCol:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v7}, Landroid/widget/LinearLayout;->removeAllViews()V
-
-    if-eqz v3, :cond_338
-
-    if-nez v1, :cond_338
-
-    iget-wide v14, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
-
-    cmp-long v1, v14, v10
-
-    if-lez v1, :cond_338
-
-    iget-wide v14, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
-
-    cmp-long v1, v14, v12
-
-    if-nez v1, :cond_60
-
-    goto/16 :goto_338
-
-    :cond_60
+    :cond_48
     iget-object v1, v0, Lorg/ichthys/abyss/EntryActivity;->mWelcomeCard:Landroid/view/View;
 
     invoke-virtual {v1, v5}, Landroid/view/View;->setVisibility(I)V
 
     iget-object v1, v0, Lorg/ichthys/abyss/EntryActivity;->mWelcomeCol:Landroid/widget/LinearLayout;
 
-    iget-object v7, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v6, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const/high16 v8, 0x41800000    # 16.0f
+    const/high16 v7, 0x41800000    # 16.0f
 
-    invoke-virtual {v7, v8}, Lorg/ichthys/abyss/Page;->dp(F)I
+    invoke-virtual {v6, v7}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v6
+
+    iget-object v10, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    const/high16 v11, 0x41600000    # 14.0f
+
+    invoke-virtual {v10, v11}, Lorg/ichthys/abyss/Page;->dp(F)I
+
+    move-result v10
+
+    iget-object v12, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v12, v7}, Lorg/ichthys/abyss/Page;->dp(F)I
 
     move-result v7
 
-    iget-object v9, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    iget-object v12, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const/high16 v12, 0x41600000    # 14.0f
+    invoke-virtual {v12, v11}, Lorg/ichthys/abyss/Page;->dp(F)I
 
-    invoke-virtual {v9, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
+    move-result v11
 
-    move-result v9
+    invoke-virtual {v1, v6, v10, v7, v11}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    iget-object v13, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    invoke-virtual {v13, v8}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v8
-
-    iget-object v13, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
-
-    invoke-virtual {v13, v12}, Lorg/ichthys/abyss/Page;->dp(F)I
-
-    move-result v12
-
-    invoke-virtual {v1, v7, v9, v8, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    const v1, 0x7f0400fd
+    const v1, 0x7f0400f5
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    const v7, 0x7f010008
+    const v6, 0x7f010008
 
-    invoke-direct {v0, v1, v7, v4, v5}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    iget-wide v8, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
-
-    cmp-long v1, v8, v10
-
-    const/4 v8, 0x4
-
-    const v9, 0x7f010004
-
-    if-lez v1, :cond_c3
-
-    iget-wide v12, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->endMs:J
-
-    cmp-long v1, v12, v10
-
-    if-lez v1, :cond_c3
+    invoke-direct {v0, v1, v6, v4, v5}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
 
     iget-wide v10, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
 
-    invoke-direct {v0, v10, v11}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
+    cmp-long v1, v10, v8
+
+    const/4 v7, 0x4
+
+    const v10, 0x7f010004
+
+    if-lez v1, :cond_ab
+
+    iget-wide v11, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->endMs:J
+
+    cmp-long v1, v11, v8
+
+    if-lez v1, :cond_ab
+
+    iget-wide v8, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
+
+    invoke-direct {v0, v8, v9}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
 
     move-result-object v1
 
-    iget-wide v10, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->endMs:J
+    iget-wide v8, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->endMs:J
 
-    invoke-direct {v0, v10, v11}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
+    invoke-direct {v0, v8, v9}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
 
-    move-result-object v10
+    move-result-object v8
 
     iget-wide v11, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->durationMs:J
 
     invoke-static {v0, v11, v12}, Lorg/ichthys/abyss/WelcomeBack;->duration(Landroid/content/Context;J)Ljava/lang/String;
 
-    move-result-object v11
+    move-result-object v9
 
-    filled-new-array {v1, v10, v11}, [Ljava/lang/Object;
-
-    move-result-object v1
-
-    const v10, 0x7f0400fe
-
-    invoke-virtual {v0, v10, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+    filled-new-array {v1, v8, v9}, [Ljava/lang/Object;
 
     move-result-object v1
 
-    invoke-direct {v0, v1, v9, v5, v8}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+    const v8, 0x7f0400f6
 
-    :cond_c3
+    invoke-virtual {v0, v8, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1, v10, v5, v7}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+
+    :cond_ab
     iget-boolean v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->crashed:Z
 
-    const v10, 0x7f01000a
+    const v8, 0x7f01000a
 
-    const/16 v11, 0xa
+    const/16 v9, 0xa
 
-    if-eqz v1, :cond_d6
+    if-eqz v1, :cond_be
 
-    const v1, 0x7f0400eb
+    const v1, 0x7f0400ea
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {v0, v1, v10, v5, v11}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+    invoke-direct {v0, v1, v8, v5, v9}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
 
-    :cond_d6
+    :cond_be
     new-instance v1, Ljava/io/File;
 
-    const-string v12, "/data/misc/abyss/last_leave"
+    const-string v11, "/data/misc/abyss/last_leave"
 
-    invoke-direct {v1, v12}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, v11}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v12}, Lorg/ichthys/abyss/EntryActivity;->readSmall(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v11}, Lorg/ichthys/abyss/EntryActivity;->readSmall(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-result-object v11
 
-    invoke-static {v12}, Lorg/ichthys/abyss/WelcomeBack;->leaveWhy(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v11}, Lorg/ichthys/abyss/WelcomeBack;->leaveWhy(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v12
+    move-result-object v11
 
-    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v11}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v13
+    move-result v12
 
-    const/4 v15, 0x6
+    const/4 v13, 0x6
 
-    if-nez v13, :cond_1c6
+    if-nez v12, :cond_1af
 
     invoke-virtual {v1}, Ljava/io/File;->lastModified()J
 
-    move-result-wide v16
+    move-result-wide v14
 
     iget-wide v7, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->startMs:J
 
-    cmp-long v7, v16, v7
+    cmp-long v7, v14, v7
 
-    if-ltz v7, :cond_1c6
+    if-ltz v7, :cond_1af
 
-    invoke-virtual {v12}, Ljava/lang/String;->hashCode()I
+    invoke-virtual {v11}, Ljava/lang/String;->hashCode()I
 
-    invoke-virtual {v12}, Ljava/lang/String;->hashCode()I
+    invoke-virtual {v11}, Ljava/lang/String;->hashCode()I
 
     move-result v7
 
-    const/4 v8, -0x1
+    const/4 v8, 0x2
 
-    sparse-switch v7, :sswitch_data_33e
+    const/4 v14, -0x1
 
-    goto :goto_14e
+    sparse-switch v7, :sswitch_data_284
 
-    :sswitch_102
+    :goto_ea
+    move v7, v14
+
+    goto :goto_138
+
+    :sswitch_ec
     const-string v7, "guard-hangup"
 
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_f5
+
+    goto :goto_ea
+
+    :cond_f5
+    move v7, v13
+
+    goto :goto_138
+
+    :sswitch_f7
+    const-string v7, "audio-hal"
+
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_100
+
+    goto :goto_ea
+
+    :cond_100
+    const/4 v7, 0x5
+
+    goto :goto_138
+
+    :sswitch_102
+    const-string v7, "panic"
+
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
     if-nez v7, :cond_10b
 
-    goto :goto_14e
+    goto :goto_ea
 
     :cond_10b
-    move v8, v15
+    const/4 v7, 0x4
 
-    goto :goto_14e
+    goto :goto_138
 
     :sswitch_10d
-    const-string v7, "audio-hal"
+    const-string v7, "error"
 
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
     if-nez v7, :cond_116
 
-    goto :goto_14e
+    goto :goto_ea
 
     :cond_116
-    const/4 v8, 0x5
+    const/4 v7, 0x3
 
-    goto :goto_14e
+    goto :goto_138
 
     :sswitch_118
-    const-string v7, "panic"
+    const-string v7, "user"
 
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
     if-nez v7, :cond_121
 
-    goto :goto_14e
+    goto :goto_ea
 
     :cond_121
-    const/4 v8, 0x4
+    move v7, v8
 
-    goto :goto_14e
+    goto :goto_138
 
     :sswitch_123
-    const-string v7, "error"
+    const-string v7, "abyssd-stopped"
 
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
     if-nez v7, :cond_12c
 
-    goto :goto_14e
+    goto :goto_ea
 
     :cond_12c
-    const/4 v8, 0x3
+    move v7, v4
 
-    goto :goto_14e
+    goto :goto_138
 
     :sswitch_12e
-    const-string v7, "user"
+    const-string v7, "guard-hold"
 
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v11, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
     if-nez v7, :cond_137
 
-    goto :goto_14e
+    goto :goto_ea
 
     :cond_137
-    const/4 v8, 0x2
+    move v7, v5
 
-    goto :goto_14e
+    :goto_138
+    packed-switch v7, :pswitch_data_2a2
 
-    :sswitch_139
-    const-string v7, "abyssd-stopped"
-
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-nez v7, :cond_142
-
-    goto :goto_14e
-
-    :cond_142
-    move v8, v4
-
-    goto :goto_14e
-
-    :sswitch_144
-    const-string v7, "guard-hold"
-
-    invoke-virtual {v12, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-nez v7, :cond_14d
-
-    goto :goto_14e
-
-    :cond_14d
-    move v8, v5
-
-    :goto_14e
-    packed-switch v8, :pswitch_data_35c
-
-    const v7, 0x7f0400f2
-
-    goto :goto_16c
-
-    :pswitch_155
-    const v7, 0x7f0400f0
-
-    goto :goto_16c
-
-    :pswitch_159
-    const v7, 0x7f0400ed
-
-    goto :goto_16c
-
-    :pswitch_15d
-    const v7, 0x7f0400ef
-
-    goto :goto_16c
-
-    :pswitch_161
-    const v7, 0x7f0400f3
-
-    goto :goto_16c
-
-    :pswitch_165
-    const v7, 0x7f0400ee
-
-    goto :goto_16c
-
-    :pswitch_169
     const v7, 0x7f0400f1
 
-    :goto_16c
-    invoke-static {v12}, Lorg/ichthys/abyss/WelcomeBack;->unexpected(Ljava/lang/String;)Z
+    goto :goto_156
 
-    move-result v8
+    :pswitch_13f
+    const v7, 0x7f0400ef
+
+    goto :goto_156
+
+    :pswitch_143
+    const v7, 0x7f0400ec
+
+    goto :goto_156
+
+    :pswitch_147
+    const v7, 0x7f0400ee
+
+    goto :goto_156
+
+    :pswitch_14b
+    const v7, 0x7f0400f2
+
+    goto :goto_156
+
+    :pswitch_14f
+    const v7, 0x7f0400ed
+
+    goto :goto_156
+
+    :pswitch_153
+    const v7, 0x7f0400f0
+
+    :goto_156
+    invoke-static {v11}, Lorg/ichthys/abyss/WelcomeBack;->unexpected(Ljava/lang/String;)Z
+
+    move-result v11
 
     invoke-virtual {v1}, Ljava/io/File;->lastModified()J
 
-    move-result-wide v13
+    move-result-wide v14
 
-    invoke-direct {v0, v13, v14}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
+    invoke-direct {v0, v14, v15}, Lorg/ichthys/abyss/EntryActivity;->time(J)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1450,25 +1392,25 @@
 
     move-result-object v1
 
-    const v7, 0x7f0400ec
+    const v7, 0x7f0400eb
 
     invoke-virtual {v0, v7, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    if-eqz v8, :cond_18b
+    if-eqz v11, :cond_177
 
-    move v13, v10
+    const v7, 0x7f01000a
 
-    goto :goto_18e
+    goto :goto_178
 
-    :cond_18b
-    const v13, 0x7f010008
+    :cond_177
+    move v7, v6
 
-    :goto_18e
-    invoke-direct {v0, v1, v13, v5, v11}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+    :goto_178
+    invoke-direct {v0, v1, v7, v5, v9}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
 
-    if-eqz v8, :cond_19d
+    if-eqz v11, :cond_187
 
     const-string v1, "/data/misc/abyss/out/session.log"
 
@@ -1476,32 +1418,32 @@
 
     move-result-object v1
 
-    invoke-static {v1, v15}, Lorg/ichthys/abyss/WelcomeBack;->tail(Ljava/lang/String;I)Ljava/lang/String;
+    invoke-static {v1, v13}, Lorg/ichthys/abyss/WelcomeBack;->tail(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v2
 
-    :cond_19d
+    :cond_187
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_1c6
+    if-nez v1, :cond_1af
 
-    const v1, 0x7f0400f6
+    const v1, 0x7f0400f3
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {v0, v1, v9, v5, v15}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+    invoke-direct {v0, v1, v10, v5, v13}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
 
     iget-object v1, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
     const/high16 v7, 0x41300000    # 11.0f
 
-    sget-object v8, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
+    sget-object v11, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
-    invoke-virtual {v1, v2, v7, v9, v8}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+    invoke-virtual {v1, v2, v7, v10, v11}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -1511,26 +1453,24 @@
 
     iget-object v7, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const/4 v12, 0x2
-
-    invoke-virtual {v7, v12}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v7, v8}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v7
 
     invoke-virtual {v2, v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_1c6
+    :cond_1af
     iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->levelStart:Ljava/lang/Integer;
 
-    if-eqz v1, :cond_233
+    if-eqz v1, :cond_219
 
     iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->levelEnd:Ljava/lang/Integer;
 
-    if-eqz v1, :cond_233
+    if-eqz v1, :cond_219
 
     iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->measuredMah:Ljava/lang/Double;
 
-    if-eqz v1, :cond_1f0
+    if-eqz v1, :cond_1d9
 
     iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->levelStart:Ljava/lang/Integer;
 
@@ -1554,15 +1494,15 @@
 
     move-result-object v1
 
-    const v2, 0x7f0400e7
+    const v2, 0x7f0400e6
 
     invoke-virtual {v0, v2, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    goto :goto_1ff
+    goto :goto_1e8
 
-    :cond_1f0
+    :cond_1d9
     iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->levelStart:Ljava/lang/Integer;
 
     iget-object v2, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->levelEnd:Ljava/lang/Integer;
@@ -1571,20 +1511,20 @@
 
     move-result-object v1
 
-    const v2, 0x7f0400e8
+    const v2, 0x7f0400e7
 
     invoke-virtual {v0, v2, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    :goto_1ff
+    :goto_1e8
     iget-wide v7, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->chargingMs:J
 
-    const-wide/32 v13, 0xea60
+    const-wide/32 v11, 0xea60
 
-    cmp-long v2, v7, v13
+    cmp-long v2, v7, v11
 
-    if-ltz v2, :cond_22d
+    if-ltz v2, :cond_216
 
     iget-wide v7, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->chargingMs:J
 
@@ -1596,7 +1536,7 @@
 
     move-result-object v2
 
-    const v7, 0x7f0400ea
+    const v7, 0x7f0400e9
 
     invoke-virtual {v0, v7, v2}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1618,211 +1558,37 @@
 
     move-result-object v1
 
-    :cond_22d
-    const v13, 0x7f010008
-
-    invoke-direct {v0, v1, v13, v5, v11}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    :cond_233
-    iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estHours:Ljava/lang/Double;
-
-    const/high16 v2, 0x7f010000
-
-    if-eqz v1, :cond_2cc
-
-    iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estLo:Ljava/lang/Double;
-
-    if-eqz v1, :cond_2cc
-
-    iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estHi:Ljava/lang/Double;
-
-    if-eqz v1, :cond_2cc
-
-    iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estMode:Ljava/lang/String;
-
-    invoke-static {v0, v1}, Lorg/ichthys/abyss/WelcomeBack;->modeLabel(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    iget-object v7, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estHours:Ljava/lang/Double;
-
-    invoke-virtual {v7}, Ljava/lang/Double;->doubleValue()D
-
-    move-result-wide v7
-
-    invoke-static {v0, v7, v8}, Lorg/ichthys/abyss/WelcomeBack;->hours(Landroid/content/Context;D)Ljava/lang/String;
-
-    move-result-object v7
-
-    iget-object v8, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estLo:Ljava/lang/Double;
-
-    invoke-virtual {v8}, Ljava/lang/Double;->doubleValue()D
-
-    move-result-wide v12
-
-    invoke-static {v0, v12, v13}, Lorg/ichthys/abyss/WelcomeBack;->hours(Landroid/content/Context;D)Ljava/lang/String;
-
-    move-result-object v8
-
-    iget-object v12, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->estHi:Ljava/lang/Double;
-
-    invoke-virtual {v12}, Ljava/lang/Double;->doubleValue()D
-
-    move-result-wide v12
-
-    invoke-static {v0, v12, v13}, Lorg/ichthys/abyss/WelcomeBack;->hours(Landroid/content/Context;D)Ljava/lang/String;
-
-    move-result-object v12
-
-    if-eqz v1, :cond_273
-
-    const v13, 0x7f0400f5
-
-    filled-new-array {v7, v8, v12, v1}, [Ljava/lang/Object;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v13, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_27e
-
-    :cond_273
-    const v1, 0x7f0400f4
-
-    filled-new-array {v7, v8, v12}, [Ljava/lang/Object;
-
-    move-result-object v7
-
-    invoke-virtual {v0, v1, v7}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v1
-
-    :goto_27e
-    const v13, 0x7f010008
-
-    invoke-direct {v0, v1, v13, v5, v15}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    invoke-static {v3}, Lorg/ichthys/abyss/WelcomeBack;->inside(Lorg/ichthys/abyss/WelcomeBack$Card;)Ljava/lang/Boolean;
-
-    move-result-object v1
-
-    if-nez v1, :cond_2a0
-
-    iget-object v1, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->noPace:Lorg/ichthys/abyss/WelcomeBack$NoPace;
-
-    sget-object v7, Lorg/ichthys/abyss/WelcomeBack$NoPace;->MIXED:Lorg/ichthys/abyss/WelcomeBack$NoPace;
-
-    if-ne v1, v7, :cond_294
-
-    const v1, 0x7f0400fa
-
-    goto :goto_297
-
-    :cond_294
-    const v1, 0x7f0400fb
-
-    :goto_297
-    invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    const/4 v12, 0x2
-
-    invoke-direct {v0, v1, v9, v5, v12}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    goto :goto_2cc
-
-    :cond_2a0
-    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_2aa
-
-    const v7, 0x7f0400f9
-
-    goto :goto_2ad
-
-    :cond_2aa
-    const v7, 0x7f0400fc
-
-    :goto_2ad
-    iget-object v8, v3, Lorg/ichthys/abyss/WelcomeBack$Card;->paceHours:Ljava/lang/Double;
-
-    invoke-virtual {v8}, Ljava/lang/Double;->doubleValue()D
-
-    move-result-wide v13
-
-    invoke-static {v0, v13, v14}, Lorg/ichthys/abyss/WelcomeBack;->hours(Landroid/content/Context;D)Ljava/lang/String;
-
-    move-result-object v8
-
-    filled-new-array {v8}, [Ljava/lang/Object;
-
-    move-result-object v8
-
-    invoke-virtual {v0, v7, v8}, Lorg/ichthys/abyss/EntryActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2c7
-
-    move v1, v2
-
-    goto :goto_2c8
-
-    :cond_2c7
-    move v1, v10
-
-    :goto_2c8
-    const/4 v12, 0x2
-
-    invoke-direct {v0, v7, v1, v5, v12}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    :cond_2cc
-    :goto_2cc
-    const v1, 0x7f0400e9
+    :cond_216
+    invoke-direct {v0, v1, v6, v5, v9}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+
+    :cond_219
+    const v1, 0x7f0400e8
 
     invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {v0, v1, v9, v5, v11}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
+    invoke-direct {v0, v1, v10, v5, v9}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
 
-    if-eqz v6, :cond_2e2
-
-    const v1, 0x7f0400f7
-
-    invoke-virtual {v0, v1}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1, v10, v5, v11}, Lorg/ichthys/abyss/EntryActivity;->welcomeLine(Ljava/lang/CharSequence;IZI)V
-
-    :cond_2e2
     iget-object v1, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v5, 0x7f0400f8
+    const v2, 0x7f0400f4
 
-    invoke-virtual {v0, v5}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
+    invoke-virtual {v0, v2}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    iget-object v5, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+
+    invoke-virtual {v5, v4}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
 
     move-result-object v5
 
-    iget-object v6, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
+    const/high16 v6, 0x41700000    # 15.0f
 
-    invoke-virtual {v6, v4}, Lorg/ichthys/abyss/Page;->bodyFace(Z)Landroid/graphics/Typeface;
+    const/high16 v7, 0x7f010000
 
-    move-result-object v6
-
-    const/high16 v7, 0x41700000    # 15.0f
-
-    invoke-virtual {v1, v5, v7, v2, v6}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
+    invoke-virtual {v1, v2, v6, v7, v5}, Lorg/ichthys/abyss/Page;->text(Ljava/lang/CharSequence;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -1872,7 +1638,7 @@
 
     iget-object v0, v0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    invoke-virtual {v0, v15}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v0, v13}, Lorg/ichthys/abyss/Page;->lp(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v0
 
@@ -1880,34 +1646,38 @@
 
     return-void
 
-    :cond_338
-    :goto_338
+    :cond_27b
+    :goto_27b
     iget-object v0, v0, Lorg/ichthys/abyss/EntryActivity;->mWelcomeCard:Landroid/view/View;
 
-    invoke-virtual {v0, v8}, Landroid/view/View;->setVisibility(I)V
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
-    :sswitch_data_33e
+    nop
+
+    :sswitch_data_284
     .sparse-switch
-        -0x5b04a919 -> :sswitch_144
-        -0x1d1d0474 -> :sswitch_139
-        0x36ebcb -> :sswitch_12e
-        0x5c4d208 -> :sswitch_123
-        0x6580a77 -> :sswitch_118
-        0xb25c81c -> :sswitch_10d
-        0x52bcf2b5 -> :sswitch_102
+        -0x5b04a919 -> :sswitch_12e
+        -0x1d1d0474 -> :sswitch_123
+        0x36ebcb -> :sswitch_118
+        0x5c4d208 -> :sswitch_10d
+        0x6580a77 -> :sswitch_102
+        0xb25c81c -> :sswitch_f7
+        0x52bcf2b5 -> :sswitch_ec
     .end sparse-switch
 
-    :pswitch_data_35c
+    :pswitch_data_2a2
     .packed-switch 0x0
-        :pswitch_169
-        :pswitch_165
-        :pswitch_161
-        :pswitch_15d
-        :pswitch_15d
-        :pswitch_159
-        :pswitch_155
+        :pswitch_153
+        :pswitch_14f
+        :pswitch_14b
+        :pswitch_147
+        :pswitch_147
+        :pswitch_143
+        :pswitch_13f
     .end packed-switch
 .end method
 
@@ -2148,7 +1918,7 @@
 
     new-instance p1, Lorg/ichthys/abyss/Page;
 
-    const v0, 0x7f0400e4
+    const v0, 0x7f0400e3
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
@@ -2168,7 +1938,7 @@
 
     iput-boolean v0, p0, Lorg/ichthys/abyss/EntryActivity;->mOtherUser:Z
 
-    const v0, 0x7f0400b3
+    const v0, 0x7f0400b2
 
     if-nez p1, :cond_33
 
@@ -2212,7 +1982,7 @@
     :cond_4d
     iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v0, 0x7f0400b2
+    const v0, 0x7f0400b1
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
@@ -2226,7 +1996,7 @@
 
     move-result-object p1
 
-    const v0, 0x7f0400b4
+    const v0, 0x7f0400b3
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 
@@ -2245,7 +2015,7 @@
     :cond_70
     iget-object p1, p0, Lorg/ichthys/abyss/EntryActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v0, 0x7f040055
+    const v0, 0x7f040054
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EntryActivity;->getString(I)Ljava/lang/String;
 

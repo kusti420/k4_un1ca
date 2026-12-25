@@ -46,8 +46,7 @@ final class K4DeviceSchema {
         "camera_front",
         "camera_rear2",
         "battery_vendor",
-        "storage_vendor",
-        "param_byte0"
+        "storage_vendor"
     };
     static final Pattern[] RULES = {
         Pattern.compile("[0-9]{1,2}"),
@@ -90,7 +89,6 @@ final class K4DeviceSchema {
         Pattern.compile("SONY_IMX616|SLSI_S5KGD2"),
         Pattern.compile("SLSI_S5K3L6"),
         Pattern.compile("SDI|SAMSUNG|SAMSUNG SDI|ATL|BYD|LG|LGC|SCUD|SUNWODA|COSMX"),
-        Pattern.compile("SAMSUNG|SKHYNIX|SK HYNIX|HYNIX|MICRON|TOSHIBA|KIOXIA|WDC|SANDISK"),
-        Pattern.compile("[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]")
+        Pattern.compile("SAMSUNG|SKHYNIX|SK HYNIX|HYNIX|MICRON|TOSHIBA|KIOXIA|WDC|SANDISK")
     };
 }

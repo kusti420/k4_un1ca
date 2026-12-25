@@ -1,0 +1,4 @@
+id=a52sxq_cause_line
+name=One line that names the cause
+author=kusti420
+description=Crash, ANR, watchdog, native crash, low memory kill of a visible app and RilMonitor's radio restart each write one line "K4CAUSE action= step= expected= got= waiting_on= since= last_good= src=" (README.md). ANR and watchdog follow the lock chain of the thread dump Android has just written to its end. The line also goes into the DropBox entry, which survives the restart. No new thread, lock, binder call or permission; nothing is read unless a failure was already being recorded.

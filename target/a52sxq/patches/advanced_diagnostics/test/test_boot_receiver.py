@@ -167,7 +167,7 @@ final class K4DeviceFacts {
   return next;
  }
  static boolean valid(String text){
-  return text.matches("device[.]board=r[0-9]{2}\\ndevice[.]kernel=6[.]12[+]\\n");
+  return text.matches("device[.]board=r[0-9]{2}\\ndevice[.]kernel=6[.]12[+]\\n(device[.]param_byte0=unknown\\n)?");
  }
 }""",
     PKG+".ReceiverTest": """
@@ -199,6 +199,9 @@ public class ReceiverTest {
   s=K4Boot.summary(h);
   assert K4DeviceFacts.calls==2 && s.contains("boot_device_capture=last_recorded\\n");
   assert s.contains("boot_device_board=r04\\n") && s.contains("previous_boot_device_board=r01\\n");
+  h.prefs.edit().putString("device_0",original+"device.param_byte0=unknown\\n").apply(); // an older build's boot
+  s=K4Boot.summary(h);
+  assert s.contains("\\nboot_device_board=r01\\n") && !s.contains("param_byte0") : s;
   h.prefs.edit().putString("device_0",injected).putString("device_1",injected).apply();
   s=K4Boot.summary(h);
   assert !s.contains("R5CR") && !s.contains("123456789012345") && !s.contains("+15555550199");

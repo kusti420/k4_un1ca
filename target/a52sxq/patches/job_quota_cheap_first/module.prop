@@ -1,0 +1,4 @@
+id=a52sxq_job_quota_cheap_first
+name=Job quota checks no longer read every package of the app's uid for each job
+author=K4
+description=The job scheduler asked the compatibility service about every job, which loads the data of all packages of that uid (75 for the system uid), although its own list had already decided the answer.

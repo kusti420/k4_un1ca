@@ -131,14 +131,14 @@
     return-void
 .end method
 
-.method private static declared-synchronized dcMotor(Landroid/content/Context;)Z
+.method static declared-synchronized dcMotor(Landroid/content/Context;)Z
     .registers 7
 
     const-class v0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;
 
     monitor-enter v0
 
-    .line 289
+    .line 298
     :try_start_3
     sget v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sDcMotor:I
 
@@ -148,12 +148,12 @@
 
     if-gez v1, :cond_3c
 
-    .line 290
+    .line 299
     sput v3, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sDcMotor:I
     :try_end_b
     .catchall {:try_start_3 .. :try_end_b} :catchall_44
 
-    .line 292
+    .line 301
     :try_start_b
     const-string v1, "vibrator"
 
@@ -161,12 +161,12 @@
 
     move-result-object p0
 
-    .line 293
+    .line 302
     instance-of v1, p0, Landroid/os/Vibrator;
 
     if-eqz v1, :cond_33
 
-    .line 294
+    .line 303
     const-class v1, Landroid/os/Vibrator;
 
     const-string v4, "semGetSupportedVibrationType"
@@ -183,7 +183,7 @@
 
     move-result-object p0
 
-    .line 295
+    .line 304
     instance-of v1, p0, Ljava/lang/Integer;
 
     if-eqz v1, :cond_33
@@ -200,15 +200,15 @@
     :try_end_33
     .catchall {:try_start_b .. :try_end_33} :catchall_34
 
-    .line 299
+    .line 308
     :cond_33
     goto :goto_3c
 
-    .line 297
+    .line 306
     :catchall_34
     move-exception p0
 
-    .line 298
+    .line 307
     :try_start_35
     const-string v1, "ShoalQs"
 
@@ -216,7 +216,7 @@
 
     invoke-static {v1, v4, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 301
+    .line 310
     :cond_3c
     :goto_3c
     sget p0, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sDcMotor:I
@@ -235,7 +235,7 @@
 
     return v2
 
-    .line 288
+    .line 297
     :catchall_44
     move-exception p0
 
@@ -1299,36 +1299,36 @@
 .method static stateText(Landroid/content/Context;Lcom/android/systemui/plugins/qs/QSTile;Lcom/android/systemui/plugins/qs/QSTile$State;)Ljava/lang/CharSequence;
     .registers 8
 
-    .line 311
+    .line 320
     const/4 v0, 0x0
 
     if-nez p2, :cond_4
 
     return-object v0
 
-    .line 313
+    .line 322
     :cond_4
     :try_start_4
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
 
-    .line 314
+    .line 323
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 315
+    .line 324
     nop
 
-    .line 316
+    .line 325
     invoke-interface {p1}, Lcom/android/systemui/plugins/qs/QSTile;->getTileSpec()Ljava/lang/String;
 
     move-result-object p1
     :try_end_11
     .catchall {:try_start_4 .. :try_end_11} :catchall_4e
 
-    .line 317
+    .line 326
     const-string v2, "array"
 
     if-eqz p1, :cond_3d
@@ -1350,7 +1350,7 @@
 
     if-gez v3, :cond_3d
 
-    .line 318
+    .line 327
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1375,7 +1375,7 @@
 
     goto :goto_3e
 
-    .line 320
+    .line 329
     :cond_3d
     const/4 p1, 0x0
 
@@ -1388,13 +1388,13 @@
 
     move-result p1
 
-    .line 321
+    .line 330
     :cond_46
     if-nez p1, :cond_49
 
     return-object v0
 
-    .line 322
+    .line 331
     :cond_49
     invoke-virtual {p2, p1, v1}, Lcom/android/systemui/plugins/qs/QSTile$State;->getStateText(ILandroid/content/res/Resources;)Ljava/lang/CharSequence;
 
@@ -1404,12 +1404,35 @@
 
     return-object p0
 
-    .line 323
+    .line 332
     :catchall_4e
     move-exception p0
 
-    .line 324
+    .line 333
     return-object v0
+.end method
+
+.method static tick(Landroid/view/View;I)V
+    .registers 3
+
+    .line 282
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->dcMotor(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    const/4 p1, 0x0
+
+    :cond_b
+    invoke-virtual {p0, p1}, Landroid/view/View;->performHapticFeedback(I)Z
+
+    .line 283
+    return-void
 .end method
 
 .method private static declared-synchronized vibrationIndex()Ljava/lang/reflect/Method;
@@ -1419,20 +1442,20 @@
 
     monitor-enter v0
 
-    .line 277
+    .line 286
     :try_start_3
     sget-boolean v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sVibrationIndexLooked:Z
 
     if-nez v1, :cond_23
 
-    .line 278
+    .line 287
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sVibrationIndexLooked:Z
     :try_end_a
     .catchall {:try_start_3 .. :try_end_a} :catchall_27
 
-    .line 280
+    .line 289
     :try_start_a
     const-class v1, Landroid/view/HapticFeedbackConstants;
 
@@ -1452,14 +1475,14 @@
     :try_end_1a
     .catchall {:try_start_a .. :try_end_1a} :catchall_1b
 
-    .line 283
+    .line 292
     goto :goto_23
 
-    .line 281
+    .line 290
     :catchall_1b
     move-exception v1
 
-    .line 282
+    .line 291
     :try_start_1c
     const-string v2, "ShoalQs"
 
@@ -1467,7 +1490,7 @@
 
     invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 285
+    .line 294
     :cond_23
     :goto_23
     sget-object v1, Lcom/android/systemui/samsung/quicksetting/shoal/ShoalTileActions;->sVibrationIndex:Ljava/lang/reflect/Method;
@@ -1478,7 +1501,7 @@
 
     return-object v1
 
-    .line 276
+    .line 285
     :catchall_27
     move-exception v1
 

@@ -5,15 +5,8 @@
     <string name="wb_battery">Akku von %1$d %% auf %2$d %% · %3$s mAh verbraucht (gemessen)</string>
     <string name="wb_battery_nomah">Akku von %1$d %% auf %2$d %%</string>
     <string name="wb_charging">Davon %s am Ladegerät</string>
-    <string name="wb_estimate">Schätzung beim Start: ≈ %1$s (%2$s–%3$s)</string>
-    <string name="wb_estimate_mode">Schätzung beim Start: ≈ %1$s (%2$s–%3$s), %4$s</string>
-    <string name="wb_pace_in">Bei gemessenem Verbrauch: ≈ %s, im Schätzbereich ✓</string>
-    <string name="wb_pace_out">Bei gemessenem Verbrauch: ≈ %s, außerhalb des Schätzbereichs</string>
-    <string name="wb_pace_none">Sitzung zu kurz für einen Vergleich mit der Schätzung.</string>
-    <string name="wb_pace_mixed">Kein Vergleich möglich. Die Schätzung gilt für Musik über einen einzigen Ausgang bei ausgeschaltetem Display. Das traf auf den größten Teil der Sitzung nicht zu.</string>
     <string name="wb_calls">Anrufe und SMS haben dieses Telefon in Abyss nicht erreicht. Android kann sie daher nicht anzeigen. Dein Anbieter benachrichtigt dich eventuell per SMS über verpasste Anrufe.</string>
     <string name="wb_crash">Abyss wurde unerwartet beendet oder das Telefon neu gestartet. Die Wiedergabeposition bleibt erhalten. Sie wird alle 15 Sekunden gespeichert.</string>
-    <string name="wb_music_only">Beim nächsten Start spielt Abyss nur Musik ab. Apps bleiben deaktiviert, weil Abyss zweimal hintereinander unerwartet beendet wurde.</string>
     <string name="wb_end">Ende um %1$s: %2$s.</string>
     <string name="wb_end_user">Du hast „Back to Android“ gewählt</string>
     <string name="wb_end_guard_hold">Du hast die Ein/Aus-Taste 10 Sekunden lang gedrückt</string>
@@ -24,5 +17,4 @@
     <string name="wb_end_unknown">Android wurde von außerhalb von Abyss wieder gestartet</string>
     <string name="wb_log_title">Letzte Zeilen des Abyss-Protokolls:</string>
     <string name="wb_ok">OK</string>
-    <string name="enter_music_only">Nächstes Mal nur Musik. Abyss wurde zweimal hintereinander unerwartet beendet. Apps bleiben für eine Sitzung deaktiviert.</string>
 </resources>

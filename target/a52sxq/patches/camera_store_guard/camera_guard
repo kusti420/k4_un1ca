@@ -3,7 +3,7 @@
 # other parts of the ROM rely on (see module.prop). One "package /system path" pair per line.
 # Keep pm's status even for split APKs. Only its first line names the base.
 active_path() {
-    paths="$(pm path "$PKG" 2> /dev/null)" || return 1
+    paths="$(pm path "$PKG" 2> /dev/null)" || return 1  # no path: guard logs what it means
     printf '%s\n' "${paths%%'
 '*}"
 }

@@ -1,0 +1,339 @@
+diff --git a/smali/com/android/internal/telephony/SemRIL.smali b/smali/com/android/internal/telephony/SemRIL.smali
+--- a/smali/com/android/internal/telephony/SemRIL.smali
++++ b/smali/com/android/internal/telephony/SemRIL.smali
+@@ -2009,20 +2009,74 @@
+     if-eqz p0, :cond_0
+ 
+     return v1
+ 
+     :cond_0
+     const/4 p0, 0x0
+ 
+     return p0
+ .end method
+ 
++.method private blacklist rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++    .locals 2
++
++    invoke-virtual {p2}, Lcom/android/internal/telephony/SehRadioServiceProxy;->isAidl()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_0
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-static {p1}, Lcom/android/internal/telephony/SemRIL;->requestToString(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v1, " not supported by the HIDL radio HAL"
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {p0, v0}, Lcom/android/internal/telephony/SemRIL;->riljLog(Ljava/lang/String;)V
++
++    if-eqz p3, :cond_1
++
++    const/4 v0, 0x6
++
++    invoke-static {v0}, Lcom/android/internal/telephony/CommandException;->fromRilErrno(I)Lcom/android/internal/telephony/CommandException;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-static {p3, v1, v0}, Landroid/os/AsyncResult;->forMessage(Landroid/os/Message;Ljava/lang/Object;Ljava/lang/Throwable;)Landroid/os/AsyncResult;
++
++    invoke-virtual {p3}, Landroid/os/Message;->sendToTarget()V
++
++    :cond_1
++    const/4 v0, 0x1
++
++    return v0
++.end method
++
+ .method private blacklist obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+     .locals 0
+ 
+     invoke-static {p1, p2, p3}, Lcom/android/internal/telephony/RILRequest;->obtain(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p1
+ 
+     invoke-direct {p0, p1}, Lcom/android/internal/telephony/SemRIL;->addRequest(Lcom/android/internal/telephony/RILRequest;)V
+ 
+     return-object p1
+@@ -3232,20 +3286,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2776
+ 
++    invoke-direct {p0, v1, v0, p4}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2776
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p4, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p4
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -3776,20 +3838,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2778
+ 
++    invoke-direct {p0, v1, v0, p3}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2778
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p3, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p3
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -3858,20 +3928,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2774
+ 
++    invoke-direct {p0, v1, v0, p2}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2774
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p2, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p2
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -4188,20 +4266,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2775
+ 
++    invoke-direct {p0, v1, v0, p2}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2775
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p2, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p2
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -4270,20 +4356,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2773
+ 
++    invoke-direct {p0, v1, v0, p1}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2773
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p1, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p1
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -6826,20 +6920,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioDataProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioDataProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x277b
+ 
++    invoke-direct {p0, v1, v0, p1}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x277b
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p1, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p1
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -8803,20 +8905,28 @@
+     check-cast v1, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v1}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v0
+ 
+     if-nez v0, :cond_0
+ 
+     const/16 v0, 0x2777
+ 
++    invoke-direct {p0, v0, v1, p5}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    const/16 v0, 0x2777
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v0, p5, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p5
+ 
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -8913,20 +9023,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioNetworkProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioNetworkProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x2779
+ 
++    invoke-direct {p0, v1, v0, p4}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x2779
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p4, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p4
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 
+@@ -9639,20 +9757,28 @@
+     check-cast v0, Lcom/android/internal/telephony/SehRadioDataProxy;
+ 
+     invoke-virtual {v0}, Lcom/android/internal/telephony/SehRadioDataProxy;->isEmpty()Z
+ 
+     move-result v1
+ 
+     if-nez v1, :cond_0
+ 
+     const/16 v1, 0x277a
+ 
++    invoke-direct {p0, v1, v0, p3}, Lcom/android/internal/telephony/SemRIL;->rejectWithoutAidl(ILcom/android/internal/telephony/SehRadioServiceProxy;Landroid/os/Message;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    const/16 v1, 0x277a
++
+     iget-object v2, p0, Lcom/android/internal/telephony/SemRIL;->mRILDefaultWorkSource:Landroid/os/WorkSource;
+ 
+     invoke-direct {p0, v1, p3, v2}, Lcom/android/internal/telephony/SemRIL;->obtainRequest(ILandroid/os/Message;Landroid/os/WorkSource;)Lcom/android/internal/telephony/RILRequest;
+ 
+     move-result-object p3
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ 

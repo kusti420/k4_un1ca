@@ -1,6 +1,7 @@
 """The real SecUserSettings with the reader an app uses (HideDeveloperStatusUtils: its own user's rows): what the owner
 chose holds for users made before and after it, at boot and while the phone runs."""
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -11,6 +12,29 @@ hook = (repo / 'unica/mods/settings/smali/system/framework/framework.jar/0004-In
 # the two rows the framework hook reads are the two that are copied
 assert hook.count('const-string v0, "sec_ext_hide_dev_list"') == 1 and 'Settings$Secure;->getString(' in hook
 assert hook.count('const-string v1, "sec_ext_hide_dev"') == 1 and 'Settings$System;->getInt(' in hook
+# Every switch a page writes for all users needs the copy too, or a user made later gets its default. Not sec_ext_hma: only
+# system_server reads it, through the contexts of its own services (the owner's row).
+copied = set(re.findall(r'\{"(?:secure|system)", "([a-z_]+)"\}',
+             (here.parent / 'src' / package.replace('.', '/') / 'SecUserSettings.java').read_text()))
+shipped = set(re.findall(r'const-string v\d+, "(sec_ext_[a-z_]+)"', (here.parent / 'SecUserSettings.smali').read_text()))
+written = set()
+for root in ('unica/mods', 'target/a52sxq/patches'):
+    for path in (repo / root).rglob('*.smali'):
+        code = path.read_text(errors='replace')
+        if 'Lcom/samsung/android/settings/extended/ProfileSwitch;->write(' in code:
+            keys = set(re.findall(r'const-string(?:/jumbo)? [vp]\d+, "(sec_ext_[a-z_]+)"\n(?:(?!const-string|\.end method).*\n)*?'
+                                  r'.*ProfileSwitch;->write\(', code))
+            assert keys, f'{path}: the key it writes for every user was not found'
+            written |= keys
+assert {'sec_ext_hide_dev', 'sec_ext_hma'} <= written, written
+assert copied == shipped, f'SecUserSettings.smali is stale: {copied ^ shipped}'
+assert written - {'sec_ext_hma'} <= copied, f'later users miss {written - copied - {"sec_ext_hma"}}'
+hma = (repo / 'unica/mods/hma/smali/system/framework/services.jar/0001-Introduce-HideAppListUtils.patch').read_text()
+assert hma.count('HideAppListUtils;->shouldHideAppList(Landroid/content/Context;') == 2
+for owner in ('pm/ComputerEngine;->mContext:', 'wm/ActivityTaskManagerService;->mContext:'):
+    assert re.search(re.escape(owner) + r'Landroid/content/Context;\n(?:(?!invoke).*\n)*\+    invoke-static \{[vp]\d+, [vp]\d+\}, '
+                     r'Lcom/samsung/android/core/compat/HideAppListUtils;->shouldHideAppList\(', hma), owner
+
 stubs = {
     'android.content.BroadcastReceiver': 'public void onReceive(Context c, Intent i) {}',
     'android.content.ContentResolver': '',
@@ -40,7 +64,7 @@ stubs = {
 test = """package PKG;
 import android.content.*; import com.android.internal.os.BackgroundThread; import java.util.*;
 public class UsersTest {
-    static final String LIST = "securesec_ext_hide_dev_list", ON = "systemsec_ext_hide_dev";
+    static final String LIST = "securesec_ext_hide_dev_list", ON = "systemsec_ext_hide_dev", CORNERS = "systemsec_ext_lock_shortcut_corners";
     static Map<String, String> db; static Context c; static int checks;
     static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what + " " + db); checks++; }
     /** A new boot is a new system_server. */
@@ -74,6 +98,10 @@ public class UsersTest {
         add(13); seen(13, "newer.app", "0");
         SecFirstBootDefaults.fail = 10; boot(0, 10, 14); seen(14, "newer.app", "0"); SecFirstBootDefaults.fail = -1;
         add(-1); add(0); seen(0, "newer.app", "0");
+        check(db.get("14" + CORNERS) == null, "wrote corners for a choice never made");
+        db.put("0" + CORNERS, "0"); // Samsung's place, chosen by the owner for the whole phone
+        add(15); check("0".equals(db.get("15" + CORNERS)), "a later user gets the shortcuts near the corners again");
+        boot(0, 10, 15); check("0".equals(db.get("10" + CORNERS)), "corners of an earlier user");
         newProcess(); c = new Context(); c.refuse = true; SecUserSettings.start(c); // boot goes on
         check(c.receivers == 0 && BackgroundThread.h.queue.isEmpty(), "refused registration");
         c.refuse = false; SecUserSettings.start(c); // finishBooting again

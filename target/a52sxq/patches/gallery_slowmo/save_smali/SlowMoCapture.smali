@@ -217,7 +217,7 @@
     :goto_e
     iput v3, v1, Lcom/samsung/android/media/slowmo/SlowMoCapture;->mDvCount:I
 
-    if-ne v3, v0, :cond_59
+    if-ne v3, v0, :cond_72
 
     invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -288,7 +288,29 @@
     return-void
 
     :catchall_52
-    :try_start_52
+    move-exception p1
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "save: stock path (the slow section cannot be read: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p1, ")"
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v1, "SlowMoRouter"
+
+    invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    :try_start_6b
     invoke-static {p0, v0}, Lcom/samsung/android/media/slowmo/SlowMoCapture;->of(Ljava/lang/Object;Z)Lcom/samsung/android/media/slowmo/SlowMoCapture;
 
     move-result-object p0
@@ -296,11 +318,11 @@
     const/4 p1, -0x1
 
     iput p1, p0, Lcom/samsung/android/media/slowmo/SlowMoCapture;->mDvCount:I
-    :try_end_59
-    .catchall {:try_start_52 .. :try_end_59} :catchall_59
+    :try_end_72
+    .catchall {:try_start_6b .. :try_end_72} :catchall_72
 
-    :catchall_59
-    :cond_59
+    :catchall_72
+    :cond_72
     return-void
 .end method
 

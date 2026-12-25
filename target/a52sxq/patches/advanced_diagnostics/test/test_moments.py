@@ -15,6 +15,7 @@ STUBS = {
 # K4Wake has its own test (test_wake); here only who reaches it.
 # test_freeze has the collector; here only the provider's other methods are called.
 'com.samsung.android.settings.extended.ui.K4Freeze': 'public class K4Freeze{public static String snapshot(){return "";}}',
+'com.samsung.android.settings.extended.ui.K4Paths': 'class K4Paths { static void update(android.content.Context c,android.os.Bundle steps){} }',
 'com.samsung.android.settings.extended.ui.K4Wake': '''
 public class K4Wake{public static String calls="";
  static void screen(android.content.Context c,boolean on,long at){calls+=on?"on ":"off ";}}''',

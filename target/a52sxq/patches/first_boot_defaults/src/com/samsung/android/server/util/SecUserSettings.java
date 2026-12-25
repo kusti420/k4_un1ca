@@ -16,11 +16,12 @@ import java.util.Objects;
  * owner can edit it and the page writes it to every user. An app can only read its own user's settings, so each user
  * keeps a copy, and a user made after the last edit (a new Secure Folder, second user or guest) had none: an app the
  * owner had put on the list saw USB debugging and the developer options there. A new user now starts with the owner's
- * copy, and every boot brings the users of an earlier build in line. Nothing is written for a choice never made.
+ * copy, the same goes for "Lock screen shortcuts near the corners" (LockShortcutCornersController), and every boot brings the users of an earlier build in line. Nothing is written for a choice never made.
  */
 final class SecUserSettings extends BroadcastReceiver implements Runnable {
     private static final String TAG = "SecUserSettings";
-    private static final String[][] SHARED = {{"secure", "sec_ext_hide_dev_list"}, {"system", "sec_ext_hide_dev"}};
+    private static final String[][] SHARED = {{"secure", "sec_ext_hide_dev_list"}, {"system", "sec_ext_hide_dev"},
+            {"system", "sec_ext_lock_shortcut_corners"}};
 
     private static boolean sStarted;
 

@@ -68,9 +68,16 @@ public final class K4AutoBrightnessFloor extends ContentObserver implements Runn
             if (!(floor > 0f) || !STYLE_ON.equals(SystemProperties.get(PROP_STYLE, ""))) return value;
             return clamp(floor, value, range.mHbmController.mBrightnessMin, range.getCurrentBrightnessMax());
         } catch (Throwable t) {
+            if (!sSaid) { // called with every light sample
+                sSaid = true;
+                Log.w("K4CAUSE", "K4CAUSE action=auto_brightness step=minimum/apply expected=minimum_applied got=" + t.getClass().getSimpleName()
+                        + " waiting_on=none since=unknown last_good=unknown src=qs_ichthys_style", t);
+            }
             return value;
         }
     }
+
+    private static boolean sSaid; // this boot's one line about a minimum that is not applied
 
     private static K4AutoBrightnessFloor state(AutomaticBrightnessController abc) {
         if (sWatched == null) sWatched = new WeakHashMap<>();

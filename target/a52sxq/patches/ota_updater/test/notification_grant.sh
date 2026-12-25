@@ -79,7 +79,7 @@ def compare(doc, expected):
     if diff:
         raise ValueError("missing, extra or incompatible: " + str(sorted(diff)))
 
-for file, count in (("strings.xml", 57), ("alerts.xml", 21)):
+for file, count in (("strings.xml", 60), ("alerts.xml", 21)):
     base = ET.parse(res / "values" / file)
     expected = catalog(base)
     assert len(expected) == count, file

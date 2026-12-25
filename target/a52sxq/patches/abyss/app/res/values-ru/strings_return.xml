@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="zz_return_idle">Нет воспроизведения</string>
-    <string name="zz_return_radio">Радио через %1$s</string>
-    <string name="zz_return_jack">3,5 мм</string>
-    <string name="zz_return_usb">USB-ЦАП</string>
     <string name="zz_return_short">меньше минуты</string>
     <string name="zz_return_minutes">%1$d мин</string>
-    <string name="zz_return_hours">%1$d ч</string>
     <string name="zz_return_elapsed">%1$d ч %2$d мин</string>
 </resources>

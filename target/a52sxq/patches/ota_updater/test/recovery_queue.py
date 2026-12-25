@@ -15,12 +15,6 @@ ota = (here.parent / "src/com/android/systemupdater/Ota.java").read_text()
 power = (here.parent / "src/com/android/systemupdater/InstallPower.java").read_text()
 power = power[power.index("public final class"):].replace("public final class", "static final class")
 methods = ota[ota.index("    private static String script()"):ota.rindex("}")]
-# DownloadService's own answer to "may the download change?"
-service = (here.parent / "src/com/android/systemupdater/DownloadService.java").read_text()
-pending = service[service.index("    private boolean recoveryPending()"):]
-pending = pending[:pending.index("\n    }\n") + 7]
-pending = pending.replace("private boolean", "static boolean").replace("Ota.prefs(this)", "prefs(new Context())")
-pending = pending.replace("Ota.", "")
 kernel = here.parents[4] / "unica/mods/settings/src/com/samsung/android/settings/extended/kernel/KernelModel.java"
 
 fixture = r'''
@@ -33,8 +27,10 @@ import java.io.FileDescriptor;
 
 class QueueTest {
     static final File ORS = new File("cache/openrecoveryscript");
+    static final File DIR = new File("data");
     static final File ZIP = new File("data/update.zip");
     static final File PART = new File("data/update.part");
+    static final File REPLAY = new File("data/update.replay");
     static final Path STORE = Path.of("preferences");
     static String mode;
     static class Meta { String version="9.3.195", sha256="old"; }
@@ -122,7 +118,8 @@ class QueueTest {
         static void fsync(FileDescriptor fd) throws ErrnoException {
             if (mode.contains("sync-failure") && (!mode.endsWith("-once") || failures++ == 0)) throw new ErrnoException();
             if (mode.equals("die-sync")) Runtime.getRuntime().halt(71);
-            settle();
+            // Another folder's flush saves none of these names.
+            if (open.get(fd).toAbsolutePath().normalize().equals(ORS.getAbsoluteFile().getParentFile().toPath().normalize())) settle();
         }
         static void close(FileDescriptor fd) { Os.open.remove(fd); }
         static void powerCut() {
@@ -185,7 +182,7 @@ class QueueTest {
     static Meta cached(Context c){return mode.equals("secondary") || mode.equals("missing") ? null : new Meta();}
     static String currentVersion(){return System.getProperty("running","9.3.193");}
     static int compare(String a,String b){return a.compareTo(b);}
-    static boolean readyFor(Context c,Meta m){return ZIP.isFile();}
+    static boolean readyFor(Context c,Meta m){return m != null && ZIP.isFile();}
     enum Reason { QUEUED, OTHER }
     static class Failure extends IOException { Failure(String detail, Reason reason) { super(detail); } }
     public static void main(String[] args) throws Exception {
@@ -202,7 +199,7 @@ class QueueTest {
             catch (NoSuchMethodException absent) {}
             System.out.println("announce=" + ran); return;
         }
-        if(mode.equals("pending")) { System.out.println("pending=" + recoveryPending()); return; }
+        if(mode.equals("pending")) { System.out.println("pending=" + recoveryPending(prefs(new Context()))); return; }
         if(mode.equals("cleanup") || mode.startsWith("cleanup-") || mode.equals("secondary") || mode.equals("missing")
                 || mode.equals("die-cleanup")) System.out.println("announce=" + cleanup(new Context()));
         else if(mode.equals("kernel")) {
@@ -232,7 +229,7 @@ with tempfile.TemporaryDirectory() as d:
     methods = methods.replace("android.system.Os.", "Ownership.").replace("android.system.ErrnoException", "Ownership.ErrnoException")
     assert methods.count("Files.createLink(") == 1
     methods = methods.replace("Files.createLink(", "publish(").replace("Files.delete(", "unpublish(")
-    source.write_text(fixture.replace("/*POWER*/", power) + methods.replace("android.os.Process.", "AndroidProcess.") + pending + "}\n"
+    source.write_text(fixture.replace("/*POWER*/", power) + methods.replace("android.os.Process.", "AndroidProcess.") + "}\n"
                       + (here / "Ownership.java").read_text())
     log = root / "Log.java"
     log.write_text("package android.util; public class Log { public static void w(String a,String b,Throwable c){} }")

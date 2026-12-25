@@ -89,6 +89,22 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     "smali/com/android/server/StorageManagerService.smali" "return" \
     'isRootedDevice()Z' 'false'
 
+# Auto Blocker runs, but it must never lock download mode: the stock bootloader would then refuse every repair with Odin.
+LOG "- Keeping download mode open while Auto Blocker is on"
+DECODE_APK "system" "system/framework/services.jar"
+python3 -B "$MODPATH/vault_guard.py" "$APKTOOL_DIR/system/framework/services.jar" || \
+    ABORT "knoxpatch: the download mode block of Auto Blocker is not guarded"
+if [ -f "$WORK_DIR/system/system/app/Rampart/Rampart.apk" ]; then
+    python3 -B "$MODPATH/auto_blocker_text.py" "$WORK_DIR/system/system/app/Rampart/Rampart.apk" \
+        "$APKTOOL_DIR/product/overlay/AutoBlockerText/AutoBlockerText.apk" \
+        "$(GET_PROP "system" "ro.build.version.incremental")" "$(GET_PROP "system" "ro.build.version.sdk")" \
+        "$(GET_PROP "system" "ro.build.version.release")" "$TOOLS_DIR/bin/apktool.jar" ||
+        ABORT "knoxpatch: failed to correct Auto Blocker's page"
+    SET_METADATA "product" "overlay/AutoBlockerText" 0 0 755 "u:object_r:system_file:s0"
+    SET_METADATA "product" "overlay/AutoBlockerText/AutoBlockerText.apk" 0 0 644 "u:object_r:system_file:s0"
+    ALLOW_SYSTEM_PRELOAD "com.samsung.android.rampart.downloadmodetext"
+fi
+
 # Match the upstream KnoxPatch behavior at the KnoxGuard service constructor
 # boundary: throw right after the Binder stub is initialised so SystemServer's
 # existing catch path ("Failed to add KnoxGuardService.") skips registration.

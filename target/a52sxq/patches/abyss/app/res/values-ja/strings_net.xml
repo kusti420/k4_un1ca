@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">タップして問題の記録、ログの共有、記録の停止を行えます</string>
     <string name="zzz_net_tile_marked">ネットワーク診断ログに問題を記録しました</string>
     <string name="zzzzzz_net_mark_failed">マーカーを保存できませんでした</string>
+    <string name="zzzzzzzz_net_unmasked">何も共有されていません。ログ内で隠す必要のある名前や番号の一部を読み取れませんでした（%1$s）。端末を再起動して、もう一度お試しください。</string>
 </resources>

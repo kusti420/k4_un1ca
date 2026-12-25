@@ -151,6 +151,14 @@ public class NetLogActivity extends Activity {
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivity(Intent.createChooser(send, getString(R.string.zzz_net_chooser, NetLog.displaySize(zip.length()))));
                 });
+            } catch (NetLog.Unmaskable e) {
+                ui.post(() -> {
+                    // A dialog: a toast cuts text after two lines.
+                    if (!isFinishing() && !isDestroyed()) new AlertDialog.Builder(this)
+                            .setMessage(getString(R.string.zzzzzzzz_net_unmasked, e.getMessage()))
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                });
             } catch (Exception e) {
                 ui.post(() -> toast(getString(R.string.zzz_net_failed, e)));
             }

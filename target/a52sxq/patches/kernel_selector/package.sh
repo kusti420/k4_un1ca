@@ -144,7 +144,7 @@ KSEL_SIGN()
 KSEL_PACK()
 {
     local id="$1" dir="$2" krel="$3" zdir="$KSEL_TMP/zip-$1" p P DEV SIZE SHA sed
-    rm -rf "$zdir" && mkdir -p "$zdir/META-INF/com/google/android" || return 1
+    rm -rf "$zdir" && mkdir -p "$zdir/META-INF/com/google/android" || return 1  # build time: the tool prints its error, ABORT stops the build
     sed=(-e "s|@KERNEL_ID@|$id|g" -e "s|@DEVICE@|$KSEL_DEVICE|g" -e "s|@KREL@|$krel|g" -e "s|@ROM_VERSION@|$KSEL_ROM_VERSION|g"
         -e "s|@LABEL@|$(KSEL_GET "$KSEL_CONF" "$id" label)|g" -e "s|@SPL@|$KSEL_SPL|g"
         -e "s|@RESTORE_NAME@|kernel-$KSEL_DEF-restore.zip|g")
@@ -155,10 +155,10 @@ KSEL_PACK()
         SIZE="$(stat -c %s "$dir/$p.img")" || return 1
         SHA="$(sha256sum "$dir/$p.img" | cut -d " " -f 1)" || return 1
         sed+=(-e "s|@DEV_$P@|$DEV|g" -e "s|@SIZE_$P@|$SIZE|g" -e "s|@SHA_$P@|$SHA|g")
-        cp -a "$dir/$p.img" "$zdir/$p.img" || return 1
+        cp -a "$dir/$p.img" "$zdir/$p.img" || return 1  # build time: the tool prints its error, ABORT stops the build
     done
-    sed "${sed[@]}" "$KSEL_DIR/twrp/updater-script.in" > "$zdir/META-INF/com/google/android/updater-script" || return 1
-    sed "${sed[@]}" "$KSEL_DIR/twrp/README.txt.in" > "$zdir/README.txt" || return 1
+    sed "${sed[@]}" "$KSEL_DIR/twrp/updater-script.in" > "$zdir/META-INF/com/google/android/updater-script" || return 1  # build time: the tool prints its error, ABORT stops the build
+    sed "${sed[@]}" "$KSEL_DIR/twrp/README.txt.in" > "$zdir/README.txt" || return 1  # build time: the tool prints its error, ABORT stops the build
     ! grep -q "@[A-Z_]*@" "$zdir/META-INF/com/google/android/updater-script" "$zdir/README.txt" || \
         { echo "unfilled placeholder in updater-script/README.txt"; return 1; }
     # Share recovery board detection without extracting an extra file in TWRP.
@@ -168,8 +168,8 @@ KSEL_PACK()
     (cd "$zdir" && sha256sum boot.img vendor_boot.img dtbo.img verify.sh kernel.prop > SHA256SUMS) || return 1
     rm -f "$KSEL_TMP/unsigned.zip"
     (cd "$zdir" && find . -exec touch -h -d '2008-01-01 00:00:00 UTC' {} + && \
-        zip -q -X -D -r -6 "$KSEL_TMP/unsigned.zip" META-INF boot.img vendor_boot.img dtbo.img verify.sh kernel.prop SHA256SUMS README.txt) || return 1
-    KSEL_SIGN "$KSEL_TMP/unsigned.zip" "$KSEL_OUT/kernel-$id.zip" || return 1
+        zip -q -X -D -r -6 "$KSEL_TMP/unsigned.zip" META-INF boot.img vendor_boot.img dtbo.img verify.sh kernel.prop SHA256SUMS README.txt) || return 1  # build time: the tool prints its error, ABORT stops the build
+    KSEL_SIGN "$KSEL_TMP/unsigned.zip" "$KSEL_OUT/kernel-$id.zip" || return 1  # build time: the tool prints its error, ABORT stops the build
     unzip -t -q "$KSEL_OUT/kernel-$id.zip" > /dev/null || { echo "kernel-$id.zip is damaged"; return 1; }
     rm -rf "$zdir"
 }

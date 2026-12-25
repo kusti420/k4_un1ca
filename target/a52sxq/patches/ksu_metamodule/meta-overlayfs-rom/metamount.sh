@@ -13,6 +13,8 @@
 #   2. The copy of a module that is gone (no /data/adb/modules/<id> any more) is deleted: metauninstall.sh runs
 #      before this script mounts the image, finds it unmounted and skips its cleanup, so the copy stayed - and a
 #      later install of the same id copied over it, mounting the old version's leftover files with the new one.
+#   3. When this script ends without mounting any module, the manager app shows why as this module's description
+#      (rom_no_mount), and the kernel log has it. ksud only logs a warning then, the phone starts without modules.
 
 MODDIR="${0%/*}"
 IMG_FILE="$MODDIR/modules.img"
@@ -27,6 +29,20 @@ log() {
     echo "[meta-overlayfs] $1"
 }
 
+# ROM: the one way out without a mounted module. $1 = step for the log, $2 = reason, $3 = what the user can do.
+# --temp: ksud drops the text at the next boot, so it can never outlive the failure.
+rom_no_mount() {
+    log "ERROR: no module mounted: $2"
+    echo "meta-overlayfs: no module mounted ($1)" 2>/dev/null > /dev/kmsg
+    if [ -r /system/etc/k4cause.sh ]; then
+        . /system/etc/k4cause.sh
+        K4CAUSE_KMSG=1 k4cause module_mount "metamount/$1" modules_mounted "none_mounted" none "" "" ksu_metamodule
+    fi
+    KSU_MODULE="${KSU_MODULE:-meta-overlayfs}" "${ROM_KSUD:-/data/adb/ksud}" module config set --temp override.description \
+        "NO MODULE WAS MOUNTED at this start: $2. $3" || log "Cannot show the reason in the manager"
+    exit 1
+}
+
 log "Starting module mount process"
 
 # Ensure ext4 image is mounted
@@ -35,8 +51,7 @@ if ! mountpoint -q "$MNT_DIR" 2>/dev/null; then
 
     # Check if image file exists
     if [ ! -f "$IMG_FILE" ]; then
-        log "ERROR: Image file not found at $IMG_FILE"
-        exit 1
+        rom_no_mount image_missing "the modules image is missing" "Install this module and your other modules again."
     fi
 
     # Create mount point
@@ -45,8 +60,7 @@ if ! mountpoint -q "$MNT_DIR" 2>/dev/null; then
     # Mount the ext4 image
     chcon u:object_r:ksu_file:s0 "$IMG_FILE" 2>/dev/null
     mount -t ext4 -o loop,rw,noatime "$IMG_FILE" "$MNT_DIR" || {
-        log "ERROR: Failed to mount image"
-        exit 1
+        rom_no_mount image_mount "the modules image could not be mounted" "Restart the phone. If this stays, install this module and your other modules again."
     }
     log "Image mounted successfully at $MNT_DIR"
 else
@@ -139,8 +153,9 @@ rom_reap_views "$MODDIR"
 rom_reap_views "$MNT_DIR"
 
 ROM_VIEW=""
+ROM_WHY="" # what the last failed step below needed; rom_no_mount names it
 rom_build_view() {
-    ROM_VIEW=$(mktemp -d "$1/.content-k4-$$-XXXXXXXX") || return 1
+    ROM_VIEW=$(mktemp -d "$1/.content-k4-$$-XXXXXXXX") || { ROM_WHY="no temporary folder could be made"; return 1; }
     for ROM_ENTRY in "$MNT_DIR"/*; do
         # The unfiltered collector follows directory links. Keep the same
         # eligible paths here without moving or deleting their targets.
@@ -152,19 +167,19 @@ rom_build_view() {
         [ ! -e "$ROM_META/disable" ] && [ ! -e "$ROM_META/skip_mount" ] || continue
         [ "$ROM_ENTRY" != "$ROM_C" ] || continue
         rom_is_gpu "$ROM_ENTRY" "$ROM_META" && continue
-        ln -s "$ROM_ENTRY" "$ROM_VIEW/${ROM_ENTRY##*/}" || return 1
+        ln -s "$ROM_ENTRY" "$ROM_VIEW/${ROM_ENTRY##*/}" || { ROM_WHY="a module could not be linked"; return 1; }
     done
     return 0
 }
 
 rom_clear_view() {
-    [ -z "$ROM_VIEW" ] || rm -rf "$ROM_VIEW" || return 1
+    [ -z "$ROM_VIEW" ] || rm -rf "$ROM_VIEW" || { ROM_WHY="a temporary folder could not be removed"; return 1; }
     ROM_VIEW=""
 }
 
 rom_exclude_gpu() {
     if [ -z "$ROM_VIEW" ]; then
-        [ -d "$MODULE_DIR_ROM" ] || return 1
+        [ -d "$MODULE_DIR_ROM" ] || { ROM_WHY="the modules folder is missing"; return 1; }
         trap 'rom_clear_view' EXIT
         if ! rom_build_view "$MODDIR"; then
             rom_clear_view || return 1
@@ -175,9 +190,14 @@ rom_exclude_gpu() {
         fi
     fi
     if [ -L "$ROM_VIEW/$ROM_ID" ]; then
-        rm -f "$ROM_VIEW/$ROM_ID" || return 1
+        rm -f "$ROM_VIEW/$ROM_ID" || { ROM_WHY="a link could not be removed"; return 1; }
     fi
     log "$ROM_ID: excluded stale GPU copy from this mount pass"
+}
+
+# Mounting the old copy of a GPU driver can stop the phone from starting, so without the filter nothing is mounted.
+rom_no_filter() {
+    rom_no_mount gpu_filter "an old copy of the GPU driver module $ROM_ID could not be left out ($ROM_WHY)" "Free some storage space and restart the phone, or remove that module."
 }
 
 for ROM_C in "$MNT_DIR"/*; do
@@ -190,7 +210,7 @@ for ROM_C in "$MNT_DIR"/*; do
         if [ -f /system/bin/gpudrv ] && [ -e "$ROM_LINK_META/module.prop" ] &&
            [ ! -e "$ROM_LINK_META/disable" ] && [ ! -e "$ROM_LINK_META/skip_mount" ] &&
            rom_is_gpu "$ROM_C" "$ROM_LINK_META"; then
-            rom_exclude_gpu || exit 1
+            rom_exclude_gpu || rom_no_filter
         fi
         continue
     fi
@@ -201,7 +221,7 @@ for ROM_C in "$MNT_DIR"/*; do
     fi
     if [ -f /system/bin/gpudrv ]; then
         if rom_is_gpu "$ROM_C" "$MODULE_DIR_ROM/$ROM_ID"; then
-            rom_retire_copy || rom_exclude_gpu || exit 1
+            rom_retire_copy || rom_exclude_gpu || rom_no_filter
             log "$ROM_ID: Adreno GPU driver module, left to the ROM's GPU driver selector (image copy isolated)"
             echo "meta-overlayfs: $ROM_ID: Adreno GPU driver module, left to the ROM's GPU driver selector" > /dev/kmsg 2>/dev/null
         fi
@@ -212,8 +232,7 @@ done
 BINARY="$MODDIR/meta-overlayfs"
 
 if [ ! -f "$BINARY" ]; then
-    log "ERROR: Binary not found: $BINARY"
-    exit 1
+    rom_no_mount binary_missing "a file of this module is missing" "Install this module again."
 fi
 
 # Special .rw handling
@@ -250,8 +269,7 @@ log "Executing $BINARY"
 EXIT_CODE=$?
 
 if [ $EXIT_CODE -ne 0 ]; then
-    log "Mount failed with exit code $EXIT_CODE"
-    exit $EXIT_CODE
+    rom_no_mount binary_failed "mounting ended with error $EXIT_CODE" "Turn off the module you installed last and restart the phone."
 fi
 
 log "Mount completed successfully"

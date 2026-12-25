@@ -21,7 +21,8 @@ import k4_diagnostics as reader  # noqa: E402
 
 # No timeline writers: views and traces, the rule engine, the on-disk ring.
 # K4Freeze is the notification: its literals are language codes, and test_freeze checks every freeze word.
-NOT_WRITERS = {'History', 'Geometry', 'K4Catalog', 'K4Rules', 'K4Trace', 'K4Diagnostics', 'K4Persist', 'K4Freeze'}
+NOT_WRITERS = {'History', 'Geometry', 'K4Catalog', 'K4Rules', 'K4Trace', 'K4Diagnostics', 'K4Persist', 'K4Freeze',
+               'K4Steps', 'K4StepMap'}   # their own ring, checked by test_paths
 # Literals that are no timeline word: Android names, provider calls, bundle keys, pieces of a key.
 OTHER = set('''
     android package clear enabled events events_lost events_previous events_previous_start rules
@@ -34,7 +35,7 @@ OTHER = set('''
     since reason reason_ mo_ mo_more_ modem_restart radio_held radio_power_off sim_card_error sim_card_state
     sim_slot_count sim_count_unreadable ril_unsol_modem_restart
     sig data_network available level_ _rat_ mo_more_ mo_sig
-    at wake_off wake_on
+    at wake_off wake_on path paths events_unsaved
     _ago_ card_swap cause count_ cp_ k4radio log_card log_held log_radio log_sim_error modem_
 '''.split())
 # Kept in memory by K4Moments, never a timeline line of their own (test_network checks).

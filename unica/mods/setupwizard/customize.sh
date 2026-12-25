@@ -42,6 +42,9 @@ if [ "$_SETUPWIZARD_ACTIVITY_METHOD" ]; then
         > /dev/null
 fi
 
+LOG "- Keeping Auto Blocker off the Samsung services page"
+python3 -B "$MODPATH/hide_auto_blocker.py" "$_SETUPWIZARD_APK_DIR" || { ABORT "Auto Blocker is still offered by the setup wizard"; return 1; }
+
 LOG "- Disabling Recommended apps step"
 EVAL "sed -i \"/omcagent/d\" \"$APKTOOL_DIR/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk/res/values/arrays.xml\""
 

@@ -2,6 +2,14 @@
 .super Ljava/lang/Object;
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lorg/ichthys/abyss/NetLog$Unmaskable;
+    }
+.end annotation
+
+
 # static fields
 .field private static final EMAIL:Ljava/util/regex/Pattern;
 
@@ -1207,6 +1215,11 @@
 
 .method static known(Landroid/content/Context;)Ljava/util/regex/Pattern;
     .registers 9
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/ichthys/abyss/NetLog$Unmaskable;
+        }
+    .end annotation
 
     const-string v0, "device_name"
 
@@ -1287,203 +1300,198 @@
 
     invoke-static {v1, v2}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
     :try_end_4f
-    .catch Ljava/lang/RuntimeException; {:try_start_c .. :try_end_4f} :catch_4f
+    .catch Ljava/lang/RuntimeException; {:try_start_c .. :try_end_4f} :catch_18b
 
-    :catch_4f
     :cond_4f
-    const/4 v2, 0x0
+    :try_start_4f
+    const-class v2, Landroid/net/wifi/WifiManager;
 
-    :try_start_50
-    const-class v3, Landroid/net/wifi/WifiManager;
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
-    invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object v2
 
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v4
-
-    const-string v5, "getSoftApConfiguration"
-
-    invoke-virtual {v4, v5, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
 
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-string v4, "getSoftApConfiguration"
 
-    move-result-object v4
+    const/4 v5, 0x0
 
-    const-string v5, "getSsid"
-
-    invoke-virtual {v4, v5, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v3
 
-    check-cast v3, Ljava/lang/String;
+    invoke-virtual {v3, v2, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {v3}, Lorg/ichthys/abyss/NetLog;->unquote(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
 
-    invoke-static {v1, v3}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    const-string v4, "getSsid"
+
+    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-static {v2}, Lorg/ichthys/abyss/NetLog;->unquote(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
     :try_end_7b
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_50 .. :try_end_7b} :catch_7b
-    .catch Ljava/lang/RuntimeException; {:try_start_50 .. :try_end_7b} :catch_7b
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_4f .. :try_end_7b} :catch_182
+    .catch Ljava/lang/RuntimeException; {:try_start_4f .. :try_end_7b} :catch_182
 
-    :catch_7b
     :try_start_7b
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-static {v3, v0}, Landroid/provider/Settings$Global;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v2, v0}, Landroid/provider/Settings$Global;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-static {v1, v3}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v3
-
-    const-string v4, "bluetooth_name"
-
-    invoke-static {v3, v4}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v1, v3}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v2}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
 
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-static {v3, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+    const-string v3, "bluetooth_name"
+
+    invoke-static {v2, v3}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v2
+
+    invoke-static {v2, v0}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    :try_end_9e
+    .catch Ljava/lang/RuntimeException; {:try_start_7b .. :try_end_9e} :catch_17b
+
+    :try_start_9e
+    const-class v0, Landroid/telephony/TelephonyManager;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v0
 
-    invoke-static {v1, v0}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
-    :try_end_9e
-    .catch Ljava/lang/RuntimeException; {:try_start_7b .. :try_end_9e} :catch_9e
+    check-cast v0, Landroid/telephony/TelephonyManager;
 
-    :catch_9e
-    const/4 v0, 0x0
+    const/4 v2, 0x0
 
-    :try_start_9f
-    const-class v3, Landroid/telephony/TelephonyManager;
-
-    invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/telephony/TelephonyManager;
-
-    move v4, v0
+    move v3, v2
 
     :goto_a8
-    const/4 v5, 0x2
+    const/4 v4, 0x2
 
-    if-ge v4, v5, :cond_b5
+    if-ge v3, v4, :cond_b5
 
-    invoke-virtual {v3, v4}, Landroid/telephony/TelephonyManager;->getImei(I)Ljava/lang/String;
+    invoke-virtual {v0, v3}, Landroid/telephony/TelephonyManager;->getImei(I)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-static {v1, v5}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v4}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
 
-    add-int/lit8 v4, v4, 0x1
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_a8
 
     :cond_b5
-    const-class v4, Landroid/telephony/SubscriptionManager;
+    const-class v3, Landroid/telephony/SubscriptionManager;
 
-    invoke-virtual {p0, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    invoke-virtual {p0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v3
 
-    check-cast v4, Landroid/telephony/SubscriptionManager;
+    check-cast v3, Landroid/telephony/SubscriptionManager;
 
-    invoke-virtual {v4}, Landroid/telephony/SubscriptionManager;->getActiveSubscriptionInfoList()Ljava/util/List;
+    invoke-virtual {v3}, Landroid/telephony/SubscriptionManager;->getActiveSubscriptionInfoList()Ljava/util/List;
 
-    move-result-object v4
+    move-result-object v3
+
+    if-eqz v3, :cond_f8
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_c7
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
 
     if-eqz v4, :cond_f8
 
-    invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
 
-    :goto_c7
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    check-cast v4, Landroid/telephony/SubscriptionInfo;
 
-    move-result v5
-
-    if-eqz v5, :cond_f8
-
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/telephony/SubscriptionInfo;
-
-    invoke-virtual {v5}, Landroid/telephony/SubscriptionInfo;->getSubscriptionId()I
+    invoke-virtual {v4}, Landroid/telephony/SubscriptionInfo;->getSubscriptionId()I
 
     move-result v6
 
-    invoke-virtual {v3, v6}, Landroid/telephony/TelephonyManager;->createForSubscriptionId(I)Landroid/telephony/TelephonyManager;
+    invoke-virtual {v0, v6}, Landroid/telephony/TelephonyManager;->createForSubscriptionId(I)Landroid/telephony/TelephonyManager;
 
     move-result-object v6
 
-    invoke-virtual {v5}, Landroid/telephony/SubscriptionInfo;->getIccId()Ljava/lang/String;
+    invoke-virtual {v4}, Landroid/telephony/SubscriptionInfo;->getIccId()Ljava/lang/String;
 
     move-result-object v7
 
     invoke-static {v1, v7}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
 
-    invoke-virtual {v5}, Landroid/telephony/SubscriptionInfo;->getNumber()Ljava/lang/String;
+    invoke-virtual {v4}, Landroid/telephony/SubscriptionInfo;->getNumber()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-static {v1, v5}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v4}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
 
     invoke-virtual {v6}, Landroid/telephony/TelephonyManager;->getSubscriberId()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-static {v1, v5}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v4}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
 
     invoke-virtual {v6}, Landroid/telephony/TelephonyManager;->getLine1Number()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-static {v1, v5}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v4}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
     :try_end_f7
-    .catch Ljava/lang/RuntimeException; {:try_start_9f .. :try_end_f7} :catch_f8
+    .catch Ljava/lang/RuntimeException; {:try_start_9e .. :try_end_f7} :catch_172
 
     goto :goto_c7
 
-    :catch_f8
     :cond_f8
     :try_start_f8
     invoke-static {}, Landroid/os/Build;->getSerial()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v0
 
-    invoke-static {v1, v3}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v0}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
     :try_end_ff
-    .catch Ljava/lang/RuntimeException; {:try_start_f8 .. :try_end_ff} :catch_ff
+    .catch Ljava/lang/RuntimeException; {:try_start_f8 .. :try_end_ff} :catch_169
 
-    :catch_ff
     :try_start_ff
     invoke-static {p0}, Landroid/accounts/AccountManager;->get(Landroid/content/Context;)Landroid/accounts/AccountManager;
 
@@ -1493,24 +1501,23 @@
 
     move-result-object p0
 
-    array-length v3, p0
+    array-length v0, p0
 
     :goto_108
-    if-ge v0, v3, :cond_114
+    if-ge v2, v0, :cond_114
 
-    aget-object v4, p0, v0
+    aget-object v3, p0, v2
 
-    iget-object v4, v4, Landroid/accounts/Account;->name:Ljava/lang/String;
+    iget-object v3, v3, Landroid/accounts/Account;->name:Ljava/lang/String;
 
-    invoke-static {v1, v4}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
+    invoke-static {v1, v3}, Lorg/ichthys/abyss/NetLog;->add(Ljava/util/Set;Ljava/lang/String;)V
     :try_end_111
-    .catch Ljava/lang/RuntimeException; {:try_start_ff .. :try_end_111} :catch_114
+    .catch Ljava/lang/RuntimeException; {:try_start_ff .. :try_end_111} :catch_160
 
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_108
 
-    :catch_114
     :cond_114
     invoke-virtual {v1}, Ljava/util/TreeSet;->isEmpty()Z
 
@@ -1518,7 +1525,7 @@
 
     if-eqz p0, :cond_11b
 
-    return-object v2
+    return-object v5
 
     :cond_11b
     new-instance p0, Ljava/lang/StringBuilder;
@@ -1590,6 +1597,70 @@
     move-result-object p0
 
     return-object p0
+
+    :catch_160
+    move-exception p0
+
+    new-instance v0, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    const-string v1, "accounts"
+
+    invoke-direct {v0, v1, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v0
+
+    :catch_169
+    move-exception p0
+
+    new-instance v0, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    const-string v1, "serial"
+
+    invoke-direct {v0, v1, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v0
+
+    :catch_172
+    move-exception p0
+
+    new-instance v0, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    const-string v1, "sim_values"
+
+    invoke-direct {v0, v1, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v0
+
+    :catch_17b
+    move-exception p0
+
+    new-instance v1, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    invoke-direct {v1, v0, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v1
+
+    :catch_182
+    move-exception p0
+
+    new-instance v0, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    const-string v1, "hotspot_name"
+
+    invoke-direct {v0, v1, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v0
+
+    :catch_18b
+    move-exception p0
+
+    new-instance v0, Lorg/ichthys/abyss/NetLog$Unmaskable;
+
+    const-string v1, "wifi_names"
+
+    invoke-direct {v0, v1, p0}, Lorg/ichthys/abyss/NetLog$Unmaskable;-><init>(Ljava/lang/String;Ljava/lang/Exception;)V
+
+    throw v0
 .end method
 
 .method static synthetic lambda$export$0(Ljava/io/File;Ljava/lang/String;)Z

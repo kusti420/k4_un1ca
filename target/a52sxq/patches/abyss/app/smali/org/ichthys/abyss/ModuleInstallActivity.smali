@@ -458,7 +458,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f04006e
+    const v1, 0x7f04006d
 
     invoke-virtual {p0, v1, v0}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -507,7 +507,7 @@
 
     iput-object v0, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mInstall:Lorg/ichthys/abyss/ModuleInstallActivity$Install;
 
-    const p1, 0x7f04006b
+    const p1, 0x7f04006a
 
     invoke-static {p0, p1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
 
@@ -1027,7 +1027,7 @@
 
     invoke-static {v1, p1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    const p1, 0x7f040092
+    const p1, 0x7f040091
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1046,7 +1046,7 @@
 
     move-result-object p1
 
-    const v0, 0x7f040070
+    const v0, 0x7f04006f
 
     invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1385,7 +1385,7 @@
     return-object p0
 
     :pswitch_c2
-    const v0, 0x7f040134
+    const v0, 0x7f040127
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1396,7 +1396,7 @@
     return-object p0
 
     :pswitch_cc
-    const v0, 0x7f04013e
+    const v0, 0x7f040131
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1407,7 +1407,7 @@
     return-object p0
 
     :pswitch_d6
-    const v0, 0x7f04013a
+    const v0, 0x7f04012d
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1418,7 +1418,7 @@
     return-object p0
 
     :pswitch_e0
-    const v0, 0x7f040136
+    const v0, 0x7f040129
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1429,28 +1429,6 @@
     return-object p0
 
     :pswitch_ea
-    const v0, 0x7f04013f
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_f4
-    const v0, 0x7f040139
-
-    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_fe
     const v0, 0x7f040132
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
@@ -1461,8 +1439,30 @@
 
     return-object p0
 
+    :pswitch_f4
+    const v0, 0x7f04012c
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_fe
+    const v0, 0x7f040125
+
+    iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
+
+    invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
     :pswitch_108
-    const v0, 0x7f04013d
+    const v0, 0x7f040130
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1473,7 +1473,7 @@
     return-object p0
 
     :pswitch_112
-    const v0, 0x7f040135
+    const v0, 0x7f040128
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1484,7 +1484,7 @@
     return-object p0
 
     :pswitch_11c
-    const v0, 0x7f040133
+    const v0, 0x7f040126
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1495,7 +1495,7 @@
     return-object p0
 
     :pswitch_126
-    const v0, 0x7f040138
+    const v0, 0x7f04012b
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1506,7 +1506,7 @@
     return-object p0
 
     :pswitch_130
-    const v0, 0x7f040137
+    const v0, 0x7f04012a
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1517,7 +1517,7 @@
     return-object p0
 
     :pswitch_13a
-    const v0, 0x7f04013b
+    const v0, 0x7f04012e
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1528,7 +1528,7 @@
     return-object p0
 
     :pswitch_144
-    const v0, 0x7f04013c
+    const v0, 0x7f04012f
 
     iget-object p1, p1, Lorg/ichthys/abyss/ModulePackage$Refused;->args:[Ljava/lang/Object;
 
@@ -1584,7 +1584,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v1, 0x7f04005c
+    const v1, 0x7f04005b
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1607,7 +1607,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v0, 0x7f04005e
+    const v0, 0x7f04005d
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1675,7 +1675,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040090
+    const v2, 0x7f04008f
 
     invoke-virtual {p0, v2, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1713,7 +1713,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040093
+    const v2, 0x7f040092
 
     invoke-virtual {p0, v2, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1728,7 +1728,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f04007d
+    const v2, 0x7f04007c
 
     invoke-virtual {p0, v2, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1743,7 +1743,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040060
+    const v2, 0x7f04005f
 
     invoke-virtual {p0, v2, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1767,7 +1767,7 @@
     :goto_88
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v1, 0x7f04008b
+    const v1, 0x7f04008a
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1811,7 +1811,7 @@
 
     move-result-object v3
 
-    const v4, 0x7f040061
+    const v4, 0x7f040060
 
     invoke-virtual {p0, v4, v3}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1875,7 +1875,7 @@
 
     move-result-object p1
 
-    const v3, 0x7f040071
+    const v3, 0x7f040070
 
     invoke-virtual {p0, v3, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1888,12 +1888,12 @@
     :cond_104
     if-eqz p3, :cond_10a
 
-    const p1, 0x7f040073
+    const p1, 0x7f040072
 
     goto :goto_10d
 
     :cond_10a
-    const p1, 0x7f040072
+    const p1, 0x7f040071
 
     :goto_10d
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
@@ -1905,7 +1905,7 @@
     :goto_114
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v0, 0x7f040087
+    const v0, 0x7f040086
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1923,7 +1923,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v0, 0x7f04008a
+    const v0, 0x7f040089
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1972,7 +1972,7 @@
     :goto_159
     if-nez v0, :cond_166
 
-    const p1, 0x7f040092
+    const p1, 0x7f040091
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -1995,7 +1995,7 @@
 
     invoke-virtual {v3, p2}, Lorg/ichthys/abyss/ModuleUi$SettingsForm;->setOnChange(Ljava/lang/Runnable;)V
 
-    const p2, 0x7f04008f
+    const p2, 0x7f04008e
 
     invoke-virtual {p0, p2}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -2007,7 +2007,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const p2, 0x7f04006a
+    const p2, 0x7f040069
 
     invoke-virtual {p0, p2}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 
@@ -2029,12 +2029,12 @@
 
     if-nez p3, :cond_1a0
 
-    const p2, 0x7f040066
+    const p2, 0x7f040065
 
     goto :goto_1a3
 
     :cond_1a0
-    const p2, 0x7f040069
+    const p2, 0x7f040068
 
     :goto_1a3
     invoke-virtual {p0, p2}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
@@ -2233,7 +2233,7 @@
     :cond_25
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleInstallActivity;->mCol:Landroid/widget/LinearLayout;
 
-    const v0, 0x7f04005d
+    const v0, 0x7f04005c
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleInstallActivity;->getString(I)Ljava/lang/String;
 

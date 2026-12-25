@@ -73,6 +73,16 @@ STUBS = {
     }''',
     'android.os.Looper':'public class Looper {public static Looper getMainLooper(){return null;}}',
     'android.os.SystemClock':'public class SystemClock {public static long now; public static long elapsedRealtime(){return now;}}',
+    'com.android.systemui.k4.K4Steps': '''import android.content.Context; import android.os.Bundle;
+class K4Steps {
+    static int made, count, clears;
+    K4Steps(Context c){made++;}
+    void start(){count++;}
+    void stop(){count--;}
+    static void clear(Context c){clears++;}
+    static java.util.function.Supplier<Bundle> journal(Context c){return Bundle::new;}
+}
+''',
     'com.android.systemui.k4.Mock':r'''
 import android.os.*;
 import android.content.Context;
@@ -120,7 +130,7 @@ class Check {
     static String events(){return K4Events.command("snapshot").get("events");}
     static void running(boolean on){
         Handler.drain();
-        assert K4Network.count==(on?1:0) && K4Watch.count==K4Network.count;
+        assert K4Network.count==(on?1:0) && K4Watch.count==K4Network.count && K4Steps.count==K4Network.count;
         assert K4Events.awake()==on;
     }
     public static void main(String[] args) {
@@ -135,7 +145,7 @@ class Check {
         K4Events.init(c);
         boolean initial=c.prefs.getBoolean("",K4Catalog.LAB);
         running(initial);
-        if(!initial)assert events()==null && K4Rules.created==0;
+        if(!initial)assert events()==null && K4Rules.created==0 && K4Steps.made==0 : "off costs nothing";
         K4Events.command("stop");
         running(false);
         c.prefs.fail=true;
@@ -241,7 +251,7 @@ class Check {
         assert !events().contains("wifi");
         K4Events.command("clear");
         running(false);
-        assert events()==null && !c.prefs.opt && c.prefs.data.isEmpty();
+        assert events()==null && !c.prefs.opt && c.prefs.data.isEmpty() && K4Steps.clears>0;
         K4Baseline last=new K4Baseline(c,c.prefs);
         last.observe("wifi","on"); last.observe("sim","present");
         last.observe("data","personal"); last.observe("other","on");

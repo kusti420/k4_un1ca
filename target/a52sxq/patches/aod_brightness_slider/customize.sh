@@ -69,6 +69,12 @@ open(dst, "w").write(h.replace('"%s"' % LITERAL, '"%s"' % prop))
 print("  - helper in %s" % os.path.basename(dirs[-1]))
 PYEOF
 
+# One panel mode from the end of the fade on, and the hub's light index for Automatic: reasons in steady_light.py.
+python3 "$MODPATH/steady_light.py" sysui "$APKTOOL_DIR/system_ext/$SYSTEMUI" || ABORT "Failed to keep the AOD light steady"
+DECODE_APK "system" "system/framework/framework.jar" || ABORT "Failed to decode framework.jar"
+python3 "$MODPATH/steady_light.py" framework "$APKTOOL_DIR/system/framework/framework.jar" "$MODPATH/K4AodIndex.smali" \
+    || ABORT "Failed to pass on the AOD light index"
+
 DECODE_APK "system" "$SECSETTINGS" || ABORT "Failed to decode $SECSETTINGS"
 python3 - "$APKTOOL_DIR/system/${SECSETTINGS//system\//}" "$MODPATH/AodBrightnessPreferenceController.smali" \
     "$AOD_BRIGHTNESS_PROP" << 'PYEOF' || ABORT "Failed to add the AOD brightness setting"

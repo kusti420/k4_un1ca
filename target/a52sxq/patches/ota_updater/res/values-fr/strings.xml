@@ -57,4 +57,7 @@
     <string name="ota_fail_queued">Une autre tâche de recovery est déjà en attente. Redémarrez en mode recovery pour qu\'elle s\'exécute, puis réessayez. Si vous ne l\'avez pas lancée, sauvegardez d\'abord vos données, car elle pourrait les effacer.</string>
     <string name="ota_fail_other">"Une erreur s'est produite. Réessayez ultérieurement."</string>
     <string name="ota_pause_time_limit">Le système a mis le téléchargement en pause car la limite de temps a été atteinte. Vous pouvez le reprendre maintenant.</string>
+    <string name="ota_fail_storage">Le stockage est plein. Libérez %1$d Mo et réessayez.</string>
+    <string name="ota_recheck_body">La mise à jour est déjà sur votre téléphone. Elle sera vérifiée de nouveau et ne sera téléchargée à nouveau que si le fichier est endommagé.</string>
+    <string name="ota_recheck_button">Vérifier le fichier</string>
 </resources>

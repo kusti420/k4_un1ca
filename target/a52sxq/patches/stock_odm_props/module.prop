@@ -1,0 +1,4 @@
+id=a52sxq_stock_odm_props
+name=Galaxy A52s 5G: the property its own odm partition sets
+author=kusti420
+description=The odm partition comes whole from the S26 Ultra, so everything the A52s' own /odm/etc/build.prop sets is lost. Besides names, dates and the ABI list that is one line: ro.vendor.qti.va_odm.support=1, which the A52s vendor's libqti_vndfwk_detect reads. Puts it back. In this firmware only the GNSS service (for helper processes izat.conf has switched off) and an audio HAL log line look at it, so nothing visible is expected to change. The build stops when stock sets another odm property the ROM lacks (post_mods.d/stock_props.py checks odm and vendor once more at the end).

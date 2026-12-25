@@ -82,7 +82,7 @@ public class PersistTest {
         ring.append(off);
         boolean wrote=ring.flush(1,true);
         System.out.println("blocked rollover size="+Files.size(cur)+" failures="+ring.failures);
-        assert !wrote && ring.syncs==0 && ring.failures==1 && Files.readString(cur).equals(full);
+        assert !wrote && ring.syncs==0 && ring.failures==1 && ring.lost()==1 && Files.readString(cur).equals(full);
         Files.delete(older.resolve("block")); Files.delete(older);
         ring.append(off); assert ring.flush(2,true);
         assert Files.readString(cur).equals(off) && Files.readString(older).equals(full);

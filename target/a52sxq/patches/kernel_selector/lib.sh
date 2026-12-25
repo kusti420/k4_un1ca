@@ -24,7 +24,7 @@ KSEL_ROM_ID()
     for id in $(KSEL_IDS "$1"); do
         [ "$(KSEL_GET "$1" "$id" source)" = "rom" ] && ids+="${ids:+ }$id"
     done
-    [ -n "$ids" ] && [ "${ids// /}" = "$ids" ] || return 1
+    [ -n "$ids" ] && [ "${ids// /}" = "$ids" ] || return 1  # build time: the caller says it and the build stops
     echo "$ids"
 }
 
@@ -37,7 +37,7 @@ KSEL_DEFAULT_ID()
         [ "$(KSEL_GET "$1" "$id" default)" = 1 ] && ids+="${ids:+ }$id"
     done
     [ -n "$ids" ] || { KSEL_ROM_ID "$1"; return; }
-    [ "${ids// /}" = "$ids" ] || return 1
+    [ "${ids// /}" = "$ids" ] || return 1  # build time: the caller says it and the build stops
     echo "$ids"
 }
 
@@ -51,7 +51,7 @@ KSEL_DEFAULT_ID()
 KSEL_AK_IMAGES()
 {
     local zip="$1" dir="$2" w="$3" etc="$4" ak run p P psz out krel csz fs
-    rm -rf "$w" && mkdir -p "$w/old" "$w/new" || return 1
+    rm -rf "$w" && mkdir -p "$w/old" "$w/new" || return 1  # build time: the tool prints its error, the caller stops the build
     unzip -q -o "$zip" bin/a52boot a52s-k612.conf 'kernel/*' -d "$w/z" || { echo "cannot unpack $zip" >&2; return 1; }
     ak="$w/z/bin/a52boot"; chmod 0755 "$ak" || return 1
     run=()
@@ -79,9 +79,9 @@ KSEL_AK_IMAGES()
     done
     "${run[@]}" "$ak" mkboot "$w/old/boot.img" "$w/z/kernel/Image" "$w/new/boot.img" > "$w/boot.out" || return 1
     "${run[@]}" "$ak" mkvendor "$w/old/vendor_boot.img" "$w/z/kernel/vendor_boot.dtb" "$w/z/kernel/vendor-cmdline.txt" \
-        "$w/z/kernel/vendor-ramdisk-a52.cpio.lz4" "$w/new/vendor_boot.img" > "$w/vendor_boot.out" || return 1
-    "${run[@]}" "$ak" mkdtbo "$w/old/dtbo.img" "$w/z/kernel/dtbo.raw" "$w/new/dtbo.img" > "$w/dtbo.out" || return 1
-    "${run[@]}" "$ak" budget "$w/new/boot.img" "$w/new/vendor_boot.img" > "$w/budget.out" || return 1
+        "$w/z/kernel/vendor-ramdisk-a52.cpio.lz4" "$w/new/vendor_boot.img" > "$w/vendor_boot.out" || return 1  # build time: the tool prints its error, the caller stops the build
+    "${run[@]}" "$ak" mkdtbo "$w/old/dtbo.img" "$w/z/kernel/dtbo.raw" "$w/new/dtbo.img" > "$w/dtbo.out" || return 1  # build time: the tool prints its error, the caller stops the build
+    "${run[@]}" "$ak" budget "$w/new/boot.img" "$w/new/vendor_boot.img" > "$w/budget.out" || return 1  # build time: the tool prints its error, the caller stops the build
     [ "$(sed -n 's/^kernel_version=//p' "$w/boot.out")" = "$krel" ] || { echo "the new boot.img is not Linux $krel" >&2; return 1; }
     [ "$(sed -n 's/^rom_fstab=//p' "$w/vendor_boot.out")" != 0 ] || \
         { echo "the ROM's vendor ramdisk has no first-stage fstab (first_stage_ramdisk/fstab.*)" >&2; return 1; }

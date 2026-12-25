@@ -1,0 +1,32 @@
+# bad
+12-25 10:06:33.404  9769  9769 I IntelligentPresenter: handleTextScanButtonClicked
+12-25 10:06:33.479  9769  9769 I SingleCaptureController: requestSingleCapture : SINGLE
+12-25 10:06:33.552  9769  9867 I TakePictureSequenceController: startTakePictureSequence [sequenceId : 4] - [4 ]
+12-25 10:06:33.698  2173  4372 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: ExecuteCaptureRequest: 7903: Enqueue Offline Request, frameNumber = 91
+12-25 10:06:33.699  2173 10313 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: OfflineRequestThread: 9525: Submitting Offline Request from Thread: frame_no = 91
+12-25 10:06:33.705  2173 10313 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: SubmitOfflineBpsIpeNodeRequest: 9189: Sending Basic snapshot framenum: 91, requestIdx: 0
+12-25 10:06:33.706  9769 11465 I CamDeviceImpl-0: PicCaptureCallback onCaptureProgressed - session 9d9291a, request d6d880f, sequenceId 4, frameNumber 91, shutter true
+12-25 10:06:33.819  9769 11465 I CamDeviceImpl-0: PicCaptureCallback onCaptureStarted - session 9d9291a, request d6d880f, timestamp 37587175686956, frameNumber 91
+12-25 10:06:38.787  9769 11465 E CamDeviceImpl-0: PicCaptureCallback onCaptureFailed - session 9d9291a, request d6d880f, sequenceId 4, frameNumber 91, reason 0
+12-25 10:06:38.787  9769 11465 I CamDeviceImpl-0: PicCaptureCallback onCaptureSequenceCompleted - session 9d9291a, sequenceId 4, frameNumber 91
+12-25 10:06:38.789  9769  9866 I TakePictureSequenceController: handleTakePictureStopped
+12-25 10:06:38.789  9769  9866 W TakePictureSequenceController: handleTakePictureStopped - take picture sequence is removed. [sequenceId : 4] - [4 ]
+12-25 10:06:42.147  9769  9865 I CamDeviceImpl-0: CameraDeviceStateCallbacks onDisconnected - cameraDevice(6797dc7)
+12-25 10:06:59.020  9769  9769 I CamDeviceImpl-0: close E - cameraDevice(6797dc7)
+# good
+12-25 10:15:00.597 27686 27686 I IntelligentPresenter: handleTextScanButtonClicked
+12-25 10:15:00.625 27686 27686 I SingleCaptureController: requestSingleCapture : SINGLE
+12-25 10:15:00.636 27686 27766 I TakePictureSequenceController: startTakePictureSequence [sequenceId : 10] - [10 ]
+12-25 10:15:00.708 12308 13227 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: ExecuteCaptureRequest: 7903: Enqueue Offline Request, frameNumber = 168
+12-25 10:15:00.708 12308 29782 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: OfflineRequestThread: 9525: Submitting Offline Request from Thread: frame_no = 168
+12-25 10:15:00.712 12308 29782 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: SubmitOfflineBpsIpeNodeRequest: 9189: Sending Basic snapshot framenum: 168, requestIdx: 0
+12-25 10:15:00.713 27686 31725 I CamDeviceImpl-0: PicCaptureCallback onCaptureProgressed - session 83a9cd3, request d091446, sequenceId 10, frameNumber 249, shutter true
+12-25 10:15:00.865 27686 31725 I CamDeviceImpl-0: PicCaptureCallback onCaptureStarted - session 83a9cd3, request d091446, timestamp 38094208863690, frameNumber 249
+12-25 10:15:00.899 27686 31725 I CamDeviceImpl-0: PicCaptureCallback onCaptureCompleted - session 83a9cd3, request d091446, timestamp 38094208863690, sequenceId 10, frameNumber 249
+12-25 10:15:00.902 27686 31725 I CamDeviceImpl-0: PicCaptureCallback onCaptureSequenceCompleted - session 83a9cd3, sequenceId 10, frameNumber 249
+12-25 10:15:00.949 12308 13140 I CHI     : [SS_LOW ]: [CHI_SINGLE  ]: chxsecusecasesc.cpp: SubmitOfflineJpegNodeRequest: 9314: Sending Yuv2Jpeg snapshot frameNumber: 168, request: 0
+12-25 10:15:01.107 12308 13143 I Unihal  : FwkCaptureManager.cpp: synchronized_uni_process_capture_result: 1079: Transmitting first 0xb4000070b3e5aed8(CAPTURE) buffer to FWK. : frameNumber=249
+12-25 10:15:01.114 27686 31880 I AutoBeautyPhotoMaker: sendCaptureAvailable - onCaptureAvailable [sequence id : 10]
+12-25 10:15:01.127 27686 27765 I SingleCaptureController: completeTakePictureSequence
+12-25 10:15:01.127 27686 27765 I TakePictureSequenceController: completeTakePictureSequence [sequenceId : 10] - []
+12-25 10:15:01.858 27686 27686 I CamDeviceImpl-0: close E - cameraDevice(2506785)

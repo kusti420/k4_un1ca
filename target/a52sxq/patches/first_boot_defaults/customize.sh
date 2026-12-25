@@ -42,7 +42,7 @@ dirs =sorted((d for d in glob.glob(root + "/smali_classes*") if re.fullmatch(r"s
               key=lambda d: int(os.path.basename(d)[len("smali_classes"):]))
 dst = os.path.join(dirs[-1] if dirs else root + "/smali", "com/samsung/android/server/util")
 # The generated classes (src/build.sh): the defaults helper, plus the KernelSU manager code path repair it starts
-names = ["SecFirstBootDefaults.smali", "SecHmaMigration.smali", "SecManagerFitRule.smali", "SecManagerPathRule.smali", "SecManagerRepair.smali", "SecManagerRepair$Status.smali",
+names = ["SecFirstBootDefaults.smali", "SecHmaMigration.smali", "SecHmaSwitch.smali", "SecManagerFitRule.smali", "SecManagerPathRule.smali", "SecManagerRepair.smali", "SecManagerRepair$Status.smali",
          "SecUserSettings.smali"]
 src = os.path.dirname(helper)
 for n in names:
@@ -53,6 +53,8 @@ assert "Lcom/samsung/android/server/util/SecUserSettings;->start(Landroid/conten
     "SecFirstBootDefaults.smali is stale: it does not start SecUserSettings (run src/build.sh)"
 assert "Lcom/samsung/android/server/util/SecHmaMigration;->moveHmaList" in open(helper).read(), \
     "SecFirstBootDefaults.smali is stale: it does not run SecHmaMigration (run src/build.sh)"
+assert "Lcom/samsung/android/server/util/SecHmaSwitch;->start(Landroid/content/Context;)V" in open(helper).read(), \
+    "SecFirstBootDefaults.smali is stale: it does not start SecHmaSwitch (run src/build.sh)"
 code = open(helper).read()
 assert "->applyTransparency(Landroid/content/Context;)Z" in code and "/data/system/setup_defaults_v1.pending" in code, \
     "SecFirstBootDefaults.smali is stale: missing v1 retry (run src/build.sh)"

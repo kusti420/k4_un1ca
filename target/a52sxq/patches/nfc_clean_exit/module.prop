@@ -1,0 +1,4 @@
+id=a52sxq_nfc_clean_exit
+name=Galaxy A52s 5G: the NFC service ends without a crash
+author=kusti420
+description=When the NFC HAL goes away, the NFC service ends itself with exit(0) and is started again (Android's own design). On the way out Samsung's/NXP's extension library (libnfc_vendor_extn.so, from the S26 firmware) crashed every time: its reference to the HAL is destroyed before the object that still releases it (static objects of one file declared in the wrong order). Every exit wrote a crash report of over 600 KB. The reference is now released only by its owner.

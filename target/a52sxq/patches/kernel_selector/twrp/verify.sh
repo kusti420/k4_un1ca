@@ -16,7 +16,7 @@ valid_bytes() {
 # Verify pipeline support before fits permits any image writes.
 case $mode in
 fits|check)
-	(set -o pipefail && ! (false | true)) || exit 1
+	(set -o pipefail && ! (false | true)) || exit 1  # the updater-script stops with its own text for this check
 	;;
 esac
 case $mode in
@@ -24,8 +24,8 @@ check-board)
     case "$1" in
         6.12|6.12-*)
             # board.sh is included by KSEL_PACK. A missing helper is a packaging error.
-            command -v ksel_early_board >/dev/null 2>&1 || exit 1
-            if ksel_early_board; then exit 1; fi
+            command -v ksel_early_board >/dev/null 2>&1 || exit 1  # the updater-script stops with its own text for this check
+            if ksel_early_board; then exit 1; fi  # the updater-script stops with its own text for this check
             ;;
     esac
     ;;
@@ -33,12 +33,12 @@ check-boot-flag|normal-boot)
     dev=/dev/block/by-name/param
     if [ "${K4_KSEL_TESTMODE:-0}" = 1 ]; then
         dev=${K4_KEEP_TEST_ROOT:?}/param
-        [ -f "$dev" ] || exit 1
+        [ -f "$dev" ] || exit 1  # the updater-script stops with its own text for this check
     else
-        [ -b "$dev" ] || exit 1
+        [ -b "$dev" ] || exit 1  # the updater-script stops with its own text for this check
     fi
     flag() {
-        value=$(od -An -N1 -tu1 "$dev") || return 1
+        value=$(od -An -N1 -tu1 "$dev") || return 1  # the updater-script stops with its own text for this check
         printf '%s' "$value" | tr -d '[:space:]'
     }
     value=$(flag) || exit 1
@@ -53,27 +53,27 @@ check-boot-flag|normal-boot)
         value=1
     fi
     # Preserve 0 on plain restarts and require 1 after a recovery reset.
-    sync && observed=$(flag) && [ "$observed" = "$value" ] || exit 1
+    sync && observed=$(flag) && [ "$observed" = "$value" ] || exit 1  # the updater-script stops with its own text for this check
     ;;
 check-intent|remember-rootfree|clear-intent)
 	root=
 	if [ "${K4_KSEL_TESTMODE:-0}" = 1 ]; then
 		root=${K4_KEEP_TEST_ROOT:?}
 	elif ! grep -q ' /cache ' /proc/mounts; then
-		mount /cache || exit 1
+		mount /cache || exit 1  # the updater-script stops with its own text for this check
 	fi
 	dir=$root/cache/recovery
-	mkdir -p "$dir" || exit 1
+	mkdir -p "$dir" || exit 1  # the updater-script stops with its own text for this check
 	marker=$dir/k4-rootfree-ota.pending
-	[ ! -L "$marker" ] && { [ ! -e "$marker" ] || [ -f "$marker" ]; } || exit 1
+	[ ! -L "$marker" ] && { [ ! -e "$marker" ] || [ -f "$marker" ]; } || exit 1  # the updater-script stops with its own text for this check
 	case $mode in
 	check-intent) exit 0 ;;
 	clear-intent)
 		[ -e "$marker" ] || exit 0
-		rm -f "$marker" && sync && [ ! -e "$marker" ] && [ ! -L "$marker" ] || exit 1
+		rm -f "$marker" && sync && [ ! -e "$marker" ] && [ ! -L "$marker" ] || exit 1  # the updater-script stops with its own text for this check
 		;;
 	remember-rootfree)
-		tmp=$(mktemp "$dir/k4-rootfree-intent.XXXXXX") || exit 1
+		tmp=$(mktemp "$dir/k4-rootfree-intent.XXXXXX") || exit 1  # the updater-script stops with its own text for this check
 		if printf '%s\n' 5.4-rootfree > "$tmp" && mv -f "$tmp" "$marker" &&
 		   [ ! -e "$tmp" ] && [ -f "$marker" ] && sync &&
 		   printf '%s\n' 5.4-rootfree | cmp -s - "$marker"; then exit 0; fi
@@ -84,16 +84,16 @@ check-intent|remember-rootfree|clear-intent)
 	;;
 fits)
 	seen=,
-	[ "$#" -gt 0 ] && [ $(( $# % 2 )) -eq 0 ] || exit 1
+	[ "$#" -gt 0 ] && [ $(( $# % 2 )) -eq 0 ] || exit 1  # the updater-script stops with its own text for this check
 	while [ $# -ge 2 ]; do
 		if [ "${K4_KSEL_TESTMODE:-0}" = 1 ] && [ -f "$1" ]; then
-			identity=$(stat -L -c '%d:%i' "$1") || exit 1
-			psz=$(stat -L -c %s "$1") || exit 1
+			identity=$(stat -L -c '%d:%i' "$1") || exit 1  # the updater-script stops with its own text for this check
+			psz=$(stat -L -c %s "$1") || exit 1  # the updater-script stops with its own text for this check
 		elif [ -b "$1" ]; then
 			# Follow by-name links. Equal-sized images can target the same
 			# partition even when the device paths differ.
-			identity=$(stat -L -c '%t:%T' "$1") || exit 1
-			psz=$(blockdev --getsize64 "$1") || exit 1
+			identity=$(stat -L -c '%t:%T' "$1") || exit 1  # the updater-script stops with its own text for this check
+			psz=$(blockdev --getsize64 "$1") || exit 1  # the updater-script stops with its own text for this check
 		else
 			echo "missing partition: $1"
 			exit 1
@@ -114,10 +114,10 @@ fits)
 	done
 	;;
 check)
-	[ "$#" -gt 0 ] && [ $(( $# % 3 )) -eq 0 ] || exit 1
+	[ "$#" -gt 0 ] && [ $(( $# % 3 )) -eq 0 ] || exit 1  # the updater-script stops with its own text for this check
 	set -o pipefail
 	while [ $# -ge 3 ]; do
-		valid_bytes "$2" && [ "${#3}" -eq 64 ] || exit 1
+		valid_bytes "$2" && [ "${#3}" -eq 64 ] || exit 1  # the updater-script stops with its own text for this check
 		got=$(head -c "$2" "$1" | sha256sum) || {
 			echo "cannot verify $1: read or checksum failed"
 			exit 1

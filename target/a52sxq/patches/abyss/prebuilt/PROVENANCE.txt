@@ -87,3 +87,9 @@ exactly, then e335a7e twice with identical output. 332 daemon tests pass under q
 Native source fix/abyss-start-queue at 9be3b10b803d881d7af1f4977bac4ed6c72fd513.
 Shows the saved library before the music storage is read, keeps the index and the tag cache while the storage is
 absent and over a reboot, skips missing tracks. Two builds gave the same file; 348 of 348 arm64 host tests pass.
+
+2026-12-25 abyss-btd: teardown fix, supersedes the file of 2026-11-22 (sha256 16741501199ca00559d6a520629cb41860e54606a35cc7b3f4045e67790878b8).
+btd/patch_btd.py rewrites shim_avrcp_cleanup and shim_avrcp_set_playstate in place, output sha256
+5bff20b2522c4442035926fefde906d2a0c43913e656d3940b3428ffd8c4eac9. No rebuild: the AOSP tree (~/git/android) is gone.
+Source of the binary, without the 11-22 PCM level log: /mnt/B1/OneUi9/scratch/wt_btkey/abyss, stack beside it.
+btd/teardown.patch is the same change as source; apply it before the next real build.

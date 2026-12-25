@@ -38,7 +38,7 @@ new file mode 100644
 index 00000000..45c67f38
 --- /dev/null
 +++ b/smali_classes7/com/samsung/android/core/compat/SamsungPropsHooks.smali
-@@ -0,0 +1,668 @@
+@@ -0,0 +1,714 @@
 +.class public final Lcom/samsung/android/core/compat/SamsungPropsHooks;
 +.super Ljava/lang/Object;
 +.source "SamsungPropsHooks.java"
@@ -221,6 +221,52 @@ index 00000000..45c67f38
 +    goto/16 :goto_3
 +
 +    :cond_4
++    # Samsung's Bixby server refuses some models (SVC_UNAVAILABLE_MODEL_NAME), so the Bixby apps see the model this
++    # system was built from. Exact names only. Not com.samsung.android.bixby.wakeup: it sends its model when it asks
++    # for wake-word files, and those must stay the A52s ones.
++    const-string p0, "com.samsung.android.bixby.agent"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-nez p0, :sec_bixby
++
++    const-string p0, "com.samsung.android.app.interpreter"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-nez p0, :sec_bixby
++
++    const-string p0, "com.samsung.android.visionintelligence"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :sec_not_bixby
++
++    :sec_bixby
++    # Only the model that was seen refused. The Korean SM-A528N and every other device keep their own name.
++    sget-object p0, Landroid/os/Build;->MODEL:Ljava/lang/String;
++
++    const-string v0, "SM-A528B"
++
++    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_9
++
++    const-string p0, "SM-S948B"
++
++    invoke-static {v4, p0}, Lcom/samsung/android/core/compat/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V
++
++    goto/16 :goto_3
++
++    :sec_not_bixby
 +    const-string p0, "com.google.android.apps.photos"
 +
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

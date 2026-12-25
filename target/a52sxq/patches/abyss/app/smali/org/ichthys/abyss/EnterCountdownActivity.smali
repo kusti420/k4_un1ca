@@ -152,7 +152,7 @@
 
     if-eqz v0, :cond_27
 
-    const v0, 0x7f040052
+    const v0, 0x7f040051
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/EnterCountdownActivity;->getString(I)Ljava/lang/String;
 
@@ -857,7 +857,7 @@
 
     if-eq p1, v0, :cond_16
 
-    const p1, 0x7f040052
+    const p1, 0x7f040051
 
     :goto_e
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/EnterCountdownActivity;->getString(I)Ljava/lang/String;
@@ -869,12 +869,12 @@
     return-void
 
     :cond_16
-    const p1, 0x7f040054
+    const p1, 0x7f040053
 
     goto :goto_e
 
     :cond_1a
-    const p1, 0x7f0400b3
+    const p1, 0x7f0400b2
 
     goto :goto_e
 
@@ -904,7 +904,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/EnterCountdownActivity;->mTitle:Landroid/widget/TextView;
 
-    const v1, 0x7f040053
+    const v1, 0x7f040052
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
 
@@ -1212,7 +1212,7 @@
 
     if-nez v0, :cond_45
 
-    const p1, 0x7f0400b3
+    const p1, 0x7f0400b2
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/EnterCountdownActivity;->getString(I)Ljava/lang/String;
 
@@ -1229,7 +1229,7 @@
 
     if-eqz v0, :cond_56
 
-    const p1, 0x7f0400b2
+    const p1, 0x7f0400b1
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/EnterCountdownActivity;->getString(I)Ljava/lang/String;
 
@@ -1273,7 +1273,7 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    const p1, 0x7f040054
+    const p1, 0x7f040053
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/EnterCountdownActivity;->getString(I)Ljava/lang/String;
 

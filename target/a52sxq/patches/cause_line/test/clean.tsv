@@ -1,0 +1,12 @@
+running	running
+	unknown
+a b=c	a_b_c
+call from +372 5555 1234 now	call_from_#_now
+Wi-Fi "Home Net 5G" lost	Wi-Fi_#_lost
+at aa:bb:cc:dd:ee:ff gone	at_#mac_gone
+to 192.168.1.17 failed	to_#ip_failed
+for jane.doe@example.com now	for_#mail_now
+android.hardware.radio@1.5::IRadio/slot1	android.hardware.radio@1.5::IRadio/slot1
+open /storage/emulated/0/DCIM/me.jpg failed	open_/storage/#_failed
+Binder:2116_5>android.display	Binder:2116_5>android.display
+exit:127	exit:127

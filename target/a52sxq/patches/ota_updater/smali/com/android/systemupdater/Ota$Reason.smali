@@ -132,6 +132,28 @@
     return-void
 .end method
 
+.method static full(J)Lcom/android/systemupdater/Ota$Reason;
+    .registers 4
+
+    new-instance v0, Lcom/android/systemupdater/Ota$Reason;
+
+    invoke-static {p0, p1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p0
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const-string p1, "ota_fail_storage"
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, p1, v1, p0}, Lcom/android/systemupdater/Ota$Reason;-><init>(Ljava/lang/String;Z[Ljava/lang/Object;)V
+
+    return-object v0
+.end method
+
 .method static space(JJJ)Lcom/android/systemupdater/Ota$Reason;
     .registers 7
 

@@ -7,7 +7,9 @@ Subject: [PATCH] Introduce HideAppListUtils
  .../ComputerEngine$$ExternalSyntheticLambda0.smali |  66 +++
  .../com/android/server/pm/ComputerEngine.smali     | 441 +++++++++++++++++++++
  .../com/android/server/wm/ActivityStarter.smali    | 241 ++++++++++-
- 3 files changed, 747 insertions(+), 1 deletion(-)
+ .../server/am/UserController$Injector.smali        |   4 +
+ .../android/server/pm/UserManagerService.smali     |   4 +
+ 5 files changed, 755 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes2/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali b/smali_classes2/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali
 new file mode 100644
@@ -266,13 +268,13 @@ index d25da8a..99014e7 100644
  .end method
  
 +.method public final isCallerHome(II)Z
-+    .locals 2
++    .locals 0
 +
-+    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mDefaultAppProvider:Lcom/android/server/pm/DefaultAppProvider;
++    # Never ask the role service (DefaultAppProvider) here. This runs under the package lock,
++    # and the role service asks PackageManager under its own locks: both could wait for ever.
++    # SecHmaHome (0002) follows the home app; this only reads memory.
 +
-+    const-string v1, "android.app.role.HOME"
-+
-+    invoke-virtual {v0, p2, v1}, Lcom/android/server/pm/DefaultAppProvider;->getRoleHolder(ILjava/lang/String;)Ljava/lang/String;
++    invoke-static {p2}, Lcom/samsung/android/server/util/SecHmaHome;->of(I)Ljava/lang/String;
 +
 +    move-result-object p2
 +
@@ -888,3 +890,33 @@ index fbf68f5..d24ba57 100644
      sget-object v0, Lcom/android/server/pm/PackageArchiver;->OPACITY_LAYER_FILTER:Landroid/graphics/PorterDuffColorFilter;
  
      iget-object v0, v3, Lcom/android/server/wm/ActivityStarter;->mService:Lcom/android/server/wm/ActivityTaskManagerService;
+diff --git a/smali/com/android/server/am/UserController$Injector.smali b/smali/com/android/server/am/UserController$Injector.smali
+index 059dc6a..3ef4bed 100644
+--- a/smali/com/android/server/am/UserController$Injector.smali
++++ b/smali/com/android/server/am/UserController$Injector.smali
+@@ -505,6 +505,10 @@
+ 
+     invoke-virtual/range {v0 .. v5}, Lcom/android/server/SystemServiceManager;->onUser(Lcom/android/server/utils/TimingsTraceAndSlog;Ljava/lang/String;Lcom/android/server/SystemService$TargetUser;Lcom/android/server/SystemService$TargetUser;Lcom/android/server/SystemService$UserCompletedEventType;)V
+ 
++    iget-object v0, v0, Lcom/android/server/SystemServiceManager;->mContext:Landroid/content/Context;
++
++    invoke-static {v0, p1}, Lcom/samsung/android/server/util/SecHmaHome;->follow(Landroid/content/Context;I)V
++
+     return-void
+ 
+     :goto_0
+diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/smali_classes2/com/android/server/pm/UserManagerService.smali
+index 7165545..dd7812f 100644
+--- a/smali_classes2/com/android/server/pm/UserManagerService.smali
++++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
+@@ -20425,6 +20425,10 @@
+     :goto_0
+     invoke-virtual {v1}, Landroid/util/TimingsTraceLog;->traceEnd()V
+ 
++    iget-object v0, p0, Lcom/android/server/pm/UserManagerService;->mContext:Landroid/content/Context;
++
++    invoke-static {v0, p1}, Lcom/samsung/android/server/util/SecHmaHome;->follow(Landroid/content/Context;I)V
++
+     return-void
+ .end method
+ 

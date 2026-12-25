@@ -13,11 +13,7 @@ public final class WelcomeBackTest {
 
     private static final String REC = "{\"version\":1,\"start_ms\":1000,\"end_ms\":7201000,\"end_reason\":\"user\","
             + "\"duration_ms\":7200000,\"charging_ms\":0,\"level_start\":64,\"level_end\":60,\"measured_mah\":180.0,"
-            + "\"modes\":{\"usb:2972:0047/file\":6000000,\"screen\":1200000},"
-            + "\"estimate\":{\"first\":{\"t_ms\":1500,\"mode\":\"usb:2972:0047/file\",\"ma\":100.0,\"ma_lo\":80.0,"
-            + "\"ma_hi\":125.0,\"hours\":27.0,\"hours_lo\":22.0,\"hours_hi\":34.0,\"basis\":\"sessions\",\"sessions\":4},"
-            + "\"last\":{\"t_ms\":7200000,\"mode\":\"idle\",\"ma\":20.0,\"ma_lo\":10.0,\"ma_hi\":40.0,\"hours\":100.0,"
-            + "\"hours_lo\":50.0,\"hours_hi\":200.0,\"basis\":\"default\",\"sessions\":0}}}";
+            + "\"modes\":{\"usb:2972:0047/file\":6000000,\"screen\":1200000}}";
 
     private static void ledger(java.nio.file.Path dir, String name, boolean missing, boolean invalid) {
         String path = dir.resolve("energy.jsonl").toString();
@@ -61,36 +57,12 @@ public final class WelcomeBackTest {
     public static void main(String[] args) throws Exception {
         ledgerFiles();
         android.content.Context en = new android.content.Context("en");
-        // 180 mAh in 2 h = 90 mA measured; estimate 27 h at 100 mA -> real pace 30 h, inside 22-34.
         WelcomeBack.Card c = WelcomeBack.newest("garbage\n" + REC + "\n", null, false);
         check(c != null && !c.crashed && c.levelStart == 64 && c.levelEnd == 60, "last ledger record");
-        check(c.paceHours != null && Math.abs(c.paceHours - 30.0) < 0.01, "real pace " + c.paceHours);
-        check(Boolean.TRUE.equals(WelcomeBack.inside(c)), "inside the range");
-        check("USB DAC".equals(WelcomeBack.modeLabel(en, c.estMode)), "mode label");
-        check("3.5 mm radio".equals(WelcomeBack.modeLabel(en, "jack/stream")), "radio label");
-        check("nothing playing".equals(WelcomeBack.modeLabel(en, "idle")), "idle label");
 
         // A torn last line falls back to the one before.
         c = WelcomeBack.newest(REC + "\n{\"version\":1,\"start", null, false);
         check(c != null && c.startMs == 1000, "torn last line");
-
-        // Older records: no estimate -> no comparison.
-        c = WelcomeBack.newest("{\"version\":1,\"start_ms\":5,\"duration_ms\":7200000,\"measured_mah\":100}", null, false);
-        check(c != null && c.paceHours == null && WelcomeBack.inside(c) == null, "no estimate, no comparison");
-
-        // Too short: 5 min.
-        c = WelcomeBack.newest(REC.replace("\"duration_ms\":7200000", "\"duration_ms\":300000"), null, false);
-        check(c.paceHours == null && c.noPace == WelcomeBack.NoPace.SHORT, "short session not compared");
-
-        // Mostly not the estimate's mode (only 50 % on the USB DAC): not compared.
-        c = WelcomeBack.newest(REC.replace("\"usb:2972:0047/file\":6000000", "\"usb:2972:0047/file\":3600000"), null, false);
-        check(c.paceHours == null && c.noPace == WelcomeBack.NoPace.MIXED, "mixed session not compared");
-        // The start estimate was for idle (nothing played yet): never compared.
-        c = WelcomeBack.newest(REC.replace("\"mode\":\"usb:2972:0047/file\"", "\"mode\":\"idle\""), null, false);
-        check(c.paceHours == null && c.noPace == WelcomeBack.NoPace.MIXED, "idle estimate not compared");
-        // No modes field (older records): not compared.
-        c = WelcomeBack.newest(REC.replace("\"modes\":", "\"x_modes\":"), null, false);
-        check(c.paceHours == null && c.noPace == WelcomeBack.NoPace.MIXED, "no modes, not compared");
 
         // A live file while Abyss is off = the session that did not end cleanly (newer than the ledger).
         String live = REC.replace("\"start_ms\":1000", "\"start_ms\":9000000").replace("\"end_reason\":\"user\"", "\"end_reason\":\"crash\"");
@@ -127,44 +99,29 @@ public final class WelcomeBackTest {
         check(!WelcomeBack.newest(corrected, b.replace("2000", "1500"), false).crashed,
                 "unmatched older snapshot is stale");
 
-        // Music only next time (safe.rs).
-        check(WelcomeBack.musicOnlyNext("{\"v\":1,\"running\":true,\"crashes\":1,\"music_only\":false}", false), "1 + this crash = music only");
-        check(!WelcomeBack.musicOnlyNext("{\"v\":1,\"running\":true,\"crashes\":0}", false), "one crash: not yet");
-        check(!WelcomeBack.musicOnlyNext("{\"v\":1,\"running\":false,\"crashes\":0}", false), "clean");
-        check(!WelcomeBack.musicOnlyNext("{\"v\":1,\"running\":true,\"crashes\":5}", true), "Abyss running: no verdict");
-        check(!WelcomeBack.musicOnlyNext("nope", false), "broken file");
-
         check("7 h 40 min".equals(WelcomeBack.duration(en, 460 * 60_000L)), "duration h");
         check("35 min".equals(WelcomeBack.duration(en, 35 * 60_000L)), "duration min");
-        check("58 h".equals(WelcomeBack.hours(en, 57.6)) && "40 min".equals(WelcomeBack.hours(en, 0.667)), "hours");
 
         check("under a minute".equals(WelcomeBack.duration(en, 59_999))
                 && "1 min".equals(WelcomeBack.duration(en, 60_000))
                 && "59 min".equals(WelcomeBack.duration(en, 3_599_999))
                 && "1 h 0 min".equals(WelcomeBack.duration(en, 3_600_000)), "elapsed boundaries");
-        check("60 min".equals(WelcomeBack.hours(en, .999))
-                && "1 h".equals(WelcomeBack.hours(en, 1))
-                && "2 h".equals(WelcomeBack.hours(en, 1.5)), "estimate rounding");
-        check(WelcomeBack.modeLabel(en, null) == null && WelcomeBack.modeLabel(en, "") == null
-                && "other".equals(WelcomeBack.modeLabel(en, "other/file")), "unknown modes");
 
         // Some Arabic configurations default to Latin digits, others use Arabic-Indic.
         java.util.Locale ar = java.util.Locale.forLanguageTag("ar");
         for (String[] row : new String[][] {
-            {"ar", "لا يتم تشغيل أي شيء", "راديو عبر Bluetooth", "أقل من دقيقة",
+            {"ar", "أقل من دقيقة",
                     String.format(ar, "%d س و%d د", 1, 1), String.format(ar, "%d د", 40)},
-            {"de", "Keine Wiedergabe", "Radio über Bluetooth", "weniger als eine Minute", "1 Std. 1 Min.", "40 Min."},
-            {"es", "Nada en reproducción", "Radio por Bluetooth", "menos de un minuto", "1 h 1 min", "40 min"},
-            {"ja", "再生していません", "ラジオ（Bluetooth）", "1分未満", "1時間1分", "40分"},
-            {"ru", "Нет воспроизведения", "Радио через Bluetooth", "меньше минуты", "1 ч 1 мин", "40 мин"},
-            {"tr", "Çalan bir şey yok", "Bluetooth üzerinden radyo", "bir dakikadan az", "1 sa 1 dk", "40 dk"}
+            {"de", "weniger als eine Minute", "1 Std. 1 Min.", "40 Min."},
+            {"es", "menos de un minuto", "1 h 1 min", "40 min"},
+            {"ja", "1分未満", "1時間1分", "40分"},
+            {"ru", "меньше минуты", "1 ч 1 мин", "40 мин"},
+            {"tr", "bir dakikadan az", "1 sa 1 dk", "40 dk"}
         }) {
             android.content.Context ctx = new android.content.Context(row[0]);
-            check(row[1].equals(WelcomeBack.modeLabel(ctx, "idle"))
-                    && row[2].equals(WelcomeBack.modeLabel(ctx, "bt/stream"))
-                    && row[3].equals(WelcomeBack.duration(ctx, 59_999))
-                    && row[4].equals(WelcomeBack.duration(ctx, 3_660_000))
-                    && row[5].equals(WelcomeBack.hours(ctx, .667)), "return labels " + row[0]);
+            check(row[1].equals(WelcomeBack.duration(ctx, 59_999))
+                    && row[2].equals(WelcomeBack.duration(ctx, 3_660_000))
+                    && row[3].equals(WelcomeBack.duration(ctx, 40 * 60_000L)), "return labels " + row[0]);
         }
 
         // Why it ended (last_leave) and the log tail.

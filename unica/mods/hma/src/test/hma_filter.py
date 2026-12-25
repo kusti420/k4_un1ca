@@ -10,6 +10,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -35,6 +36,12 @@ del code[U + "-><clinit>()V"]
 code.update(methods(patch_text(services, "com/android/server/pm/ComputerEngine.smali"), CE))
 starter = patch_text(services, "com/android/server/wm/ActivityStarter.smali")
 code.update(methods(starter, AS))
+# SecHmaHome.of, the generated smali that isCallerHome reads (0002). Absent in builds that asked the role service.
+HOME = "Lcom/samsung/android/server/util/SecHmaHome;"
+follower = mod / "smali/system/framework/services.jar/0002-Follow-the-home-app-outside-the-package-lock.patch"
+if follower.is_file():
+    code.update({k: v for k, v in methods(patch_text(follower.read_text(), "util/SecHmaHome.smali"), HOME).items()
+                 if "->of(I)" in k})
 a = starter.index("    move-object/from16 v7, v28")
 fragment = lines_of(starter[a:starter.index("    :hma_activity_missing\n", a)] + "    :hma_activity_missing\n")
 
@@ -52,6 +59,14 @@ def apps(defaults):
     raw = None if world["pending"] else world["raw"]
     raw = raw or defaults
     return frozenset() if raw == "," else frozenset(raw.split(","))
+
+
+# Two home apps are installed; each user has one of them, user 11 (a work profile) has none.
+homes = {0: "com.app.launcher", 10: "com.app.launcher2"}
+
+
+def role_holder(user):
+    return homes.get(user)
 
 
 def flags_of(name):
@@ -94,7 +109,9 @@ mocks = {
     "Lcom/android/server/pm/Settings;->getSettingLPr": lambda s, u: Obj("SettingBase"),
     "Lcom/android/server/pm/SettingBase;->getFlags": lambda s: flags_of(world["name"]),
     "Lcom/android/server/pm/DefaultAppProvider;->getRoleHolder":
-        lambda p, user, role: counted("role", "com.app.launcher"),
+        lambda p, user, role: counted("role", role_holder(user)),
+    "Ljava/lang/Integer;->valueOf": lambda i: i,
+    "Ljava/util/Map;->get": lambda m, k: m.get(k),
     CE + "->isCallerSameApp": lambda self, uid, pkg: pkg == world["name"],
     "Landroid/content/Context;->getPackageManager": lambda c: "pm",
     "Landroid/content/Context;->getContentResolver": lambda c: "resolver",
@@ -108,7 +125,8 @@ mocks = {
     "Landroid/content/Intent;->addCategory": lambda i, c: i,
     "Lcom/android/server/pm/pkg/PackageState;->getPackageName": lambda s: s.name,
 }
-vm = VM(code, mocks, {U + "->DEFAULT_VALUE:Ljava/lang/String;": DEFAULT})
+vm = VM(code, mocks, {U + "->DEFAULT_VALUE:Ljava/lang/String;": DEFAULT, U + "->sSwitch:I": -1,
+                      HOME + "->sHomes:Ljava/util/Map;": homes})
 context = Obj("Context")
 engine = Obj("ComputerEngine", mContext=context, mDefaultAppProvider="roles",
              mSettings=Obj("S", mSettings="settings"))
@@ -124,6 +142,9 @@ TARGETS = {"listed": "com.listed.tool", "gms": "com.google.gms.x", "youtube": "a
 LIST = "com.listed.tool,com.google.gms.x,app.youtube.y"
 LISTS = {"listed": LIST, "empty": ",", "unset": None}
 
+SWITCH = U + "->sSwitch:I"
+FOLLOWED = "->sSwitch:I"
+GET = "Landroid/provider/Settings$System;->getInt"
 failures, cases, costs = [], 0, []
 system_reads = []
 
@@ -207,7 +228,122 @@ for (kind, target_kind, list_kind, switch, pending, boot) in itertools.product(
     got = vm.call(U + "->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z", context, target)
     expect(bool(got) == bool(boot and switch == 1 and listed), "shouldHideAppList %s" % (case,))
 
+    # the same answer when system_server has been handed the switch, now without a Settings read
+    if FOLLOWED in utils:
+        vm.statics[SWITCH] = switch
+        count.clear()
+        got = vm.call(CE + "->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z",
+                      engine, state, 10123, 0)
+        want = (boot and name != target and not system and not home and may_hide(target, system) and switch == 1
+                and listed)
+        expect(bool(got) == want and not count["switch"], "followed switch %s" % (case,))
+        vm.statics[SWITCH] = -1
+
+# the home app is per user of the package asked about; an installed home app that is not the chosen one is an app
+FILTER = CE + "->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z"
+for name, user, target, switch in itertools.product(("com.app.launcher", "com.app.launcher2", "com.app.user"), (0, 10, 11, -1),
+                                                    ("com.listed.tool", "com.not.listed"), (0, 1)):
+    world.update(caller="user", name=name, raw=LIST, switch=switch, pending=False, boot=True)
+    got = bool(vm.call(FILTER, engine, Obj("PackageState", name=target), 10123, user))
+    cases += 1
+    expect(got == (target == "com.listed.tool" and switch == 1 and homes.get(user) != name),
+           "home of user %s, caller %s, %s, switch %d: %s" % (user, name, target, switch, got))
+
 wrong = len(failures)
+
+
+def lock_order():
+    """PackageManagerService filters under its lock; the Settings provider asks PackageManager under its own. Both are
+    held at once here, and the switch is not cached, so the read needs the provider. True = both threads finish."""
+    package, provider = threading.Lock(), threading.Lock()
+    app_in, writer_in = threading.Event(), threading.Event()
+    done = []
+
+    def provider_read(r, k, d):
+        if not provider.acquire(timeout=1):
+            raise TimeoutError("package lock held, waiting for the Settings provider")
+        provider.release()
+        return 1
+
+    def app():          # setComponentEnabledSetting(another package)
+        with package:
+            app_in.set()
+            writer_in.wait()
+            try:
+                hidden = vm.call(CE + "->shouldFilterApplicationCustom("
+                                 "Lcom/android/server/pm/pkg/PackageStateInternal;II)Z",
+                                 engine, Obj("PackageState", name="com.listed.tool"), 10123, 0)
+                done.append(("app", bool(hidden)))
+            except TimeoutError:
+                pass
+
+    def writer():       # SettingsState.isSystemPackage -> getApplicationInfo, stale snapshot
+        with provider:
+            writer_in.set()
+            app_in.wait()
+            if package.acquire(timeout=3):
+                package.release()
+                done.append(("writer", True))
+
+    world.update(caller="user", name="com.app.user", raw=LIST, switch=1, pending=False, boot=True)
+    if FOLLOWED in utils:
+        vm.call(U + "->setSwitch(I)V", 1)
+    old, mocks[GET] = mocks[GET], provider_read
+    threads = [threading.Thread(target=t) for t in (app, writer)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    mocks[GET] = old
+    if FOLLOWED in utils:
+        vm.call(U + "->setSwitch(I)V", -1)
+    return ("app", True) in done and ("writer", True) in done
+
+
+def role_order():
+    """The same with the role service: getOrCreateUserState holds its lock and asks PackageManager
+    (removeLegacyDefaultBrowserPackageName), while the filter wants the home app. True = both threads finish."""
+    package, role = threading.Lock(), threading.Lock()
+    both = threading.Barrier(2)
+    done = []
+
+    def holder(p, user, name):
+        if not role.acquire(timeout=1):
+            raise TimeoutError("package lock held, waiting for the role service")
+        role.release()
+        return role_holder(user)
+
+    def app():
+        with package:
+            both.wait()
+            try:
+                done.append(("app", bool(vm.call(FILTER, engine, Obj("PackageState", name="com.listed.tool"), 10123, 0))))
+            except TimeoutError:
+                pass
+
+    def new_user():
+        with role:
+            both.wait()
+            if package.acquire(timeout=3):
+                package.release()
+                done.append(("role", True))
+
+    world.update(caller="user", name="com.app.user", raw=LIST, switch=1, pending=False, boot=True)
+    name = "Lcom/android/server/pm/DefaultAppProvider;->getRoleHolder"
+    old, mocks[name] = mocks[name], holder
+    threads = [threading.Thread(target=t) for t in (app, new_user)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    mocks[name] = old
+    return ("app", True) in done and ("role", True) in done
+
+
+role_ordered = role_order()
+print("hma_filter: package lock against role service lock: %s" % ("both finish" if role_ordered else "DEADLOCK"))
+ordered = lock_order()
+print("hma_filter: package lock against Settings provider lock: %s" % ("both finish" if ordered else "DEADLOCK"))
 
 # an unchanged list is not parsed again: the framework class itself must not split it on each check
 mocks["Ljava/lang/String;->split"] = lambda s, sep: counted("split", s.split(sep))
@@ -224,4 +360,4 @@ print("hma_filter: %d checks that cannot hide anything, %d of them did a role lo
 print("hma_filter: %d system/root/shell checks read a property or the list" % len(system_reads))
 for f in failures[:5] + dear[:3]:
     print("  ", f)
-sys.exit(1 if wrong or dear or splits or system_reads else 0)
+sys.exit(1 if wrong or dear or splits or system_reads or not ordered or not role_ordered else 0)

@@ -21,4 +21,5 @@ if [ -f "$WORK_DIR/system/system/priv-app/Bixby/Bixby.apk" ]; then
     [ "$?" = 0 ] || ABORT "Failed to build Bixby training overlay"
     SET_METADATA product overlay/BixbyTrainingEt 0 0 755 "u:object_r:system_file:s0"
     SET_METADATA product overlay/BixbyTrainingEt/BixbyTrainingEt.apk 0 0 644 "u:object_r:system_file:s0"
+    ALLOW_SYSTEM_PRELOAD os.ichthys.overlay.bixby.wakeup
 fi

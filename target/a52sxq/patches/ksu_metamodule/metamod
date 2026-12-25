@@ -33,7 +33,7 @@
 #       boot on (ksud's mount step runs at post-fs-data; ksud refuses to install anything before boot_completed).
 #       It never touches another metamodule or any other module; a failed install is cleaned up (only what this
 #       run created) and retried on the next boot, at most 3 times.
-#       Update: the shipped zip is the ROM's build 1.3.1-r4 (versionCode 13104; Adreno GPU driver modules are
+#       Update: the shipped zip is the ROM's build 1.3.1-r5 (versionCode 13105; Adreno GPU driver modules are
 #       left to the GPU driver selector, label fixes, per-app umount set up at post-mount, see
 #       meta-overlayfs-rom/CHANGES.txt). An installed meta-overlayfs with a lower versionCode (the unmodified
 #       1.3.1 = 13100, which an earlier build installed and which bootlooped the phone with a GPU driver module, or
@@ -66,7 +66,7 @@
 #       fresh install, or its mount failed) the import waits for the next boot that has it mounted, it does not
 #       mount the image itself - that would be a mount made after the user unlock, which gets an ordinary kernel
 #       mount ID: every app forked later would have a hole in its mount IDs where the per-app umount removed it,
-#       and every app already running would see it. Result: sys.metamod_import.
+#       and every app already running would see it. Result: sys.metamod_import (numbers), .metamod_import (ids).
 #       Hide from ordinary apps (register_module_umounts, runs last): meta-overlayfs loop-mounts its ext4 modules.img
 #       on /data/adb/modules/meta-overlayfs/mnt and overlays /system /vendor ... from it. An app's /proc/<pid>/mountinfo
 #       then shows the /data/adb/.../mnt ext4 line ("Suspicious Mount") and, when a module overlays a partition, that
@@ -112,16 +112,17 @@ R="${METAMOD_ROOT:-}"
 ADB="$R/data/adb"
 ID=meta-overlayfs
 ZIP="${METAMOD_ZIP:-/system/etc/metamod/meta-overlayfs.zip}"
-# meta-overlayfs 1.3.1-r4 (versionCode 13104): the official v1.3.1 release with the ROM changes
+# meta-overlayfs 1.3.1-r5 (versionCode 13105): the official v1.3.1 release with the ROM changes
 # (meta-overlayfs-rom/, built by meta-overlayfs-rom/make_zip.sh; checked by the build as well)
-ZIP_SHA256="${METAMOD_ZIP_SHA256:-65d651a404ade50f2e8a3282e2f8515d7e1753cbd337afc5e57ce24699550725}"
-ZIP_VC=13104
+ZIP_SHA256="${METAMOD_ZIP_SHA256:-9624b21fd0273b0f06089a4a4da16e9fc71bad50128e8b2c104fe7b4ec0bcee3}"
+ZIP_VC=13105
 KSUD="${METAMOD_KSUD:-$ADB/ksud}"
 OPT="$ADB/.metamod_optout"
 SEEN="$ADB/.metamod_seen"
 TRIES="$ADB/.metamod_tries"
 LOGF="$ADB/.metamod.log"
 IMPORT_FAILED="$ADB/.metamod_import_failed"
+IMPORT_LIST="$ADB/.metamod_import"
 # the GPU driver selector (target/a52sxq/patches/adreno_driver) and the ksud post-fs-data.d script that runs its guard
 GPU_DRIVER="${METAMOD_GPU_DRIVER:-/system/bin/gpudrv}"
 GUARD_SH="$ADB/post-fs-data.d/gpudrv_guard.sh"
@@ -144,6 +145,16 @@ MOUNTINFO="${METAMOD_MOUNTINFO:-/proc/self/mountinfo}"
 log() {
     echo "metamod: $*" 2> /dev/null > "${METAMOD_KMSG:-/dev/kmsg}"
     case "$MODE" in apply | import) echo "$*" >> "$LOGF" 2> /dev/null ;; esac
+}
+
+# note <step>: remembered by the function that failed, named by the caller that gives up
+NOTE=""
+note() { NOTE=$1; }
+# cause <step> <expected> <got>: one line in the kernel log (cause_line/README.md), never a module id
+cause() {
+    [ -r "$R/system/etc/k4cause.sh" ] || return 0
+    . "$R/system/etc/k4cause.sh"
+    K4CAUSE_KMSG=1 k4cause metamodule "metamod/$1" "$2" "${3:-unknown}" none "" "" ksu_metamodule
 }
 
 gp() {
@@ -169,7 +180,7 @@ status() {
 
 # a module.prop that marks a metamodule (ksud: metamodule=1 or true, case-insensitive, trimmed)
 is_meta_prop() {
-    [ -f "$1" ] || return 1
+    [ -f "$1" ] || return 1  # answer: no module.prop
     v="$(sed -n 's/^metamodule=//p' "$1" 2> /dev/null | head -n 1 | tr -d ' \t\r' | tr 'A-Z' 'a-z')"
     [ "$v" = 1 ] || [ "$v" = true ]
 }
@@ -205,11 +216,30 @@ own_context() {
     if [ -n "$METAMOD_CONTEXT" ]; then echo "$METAMOD_CONTEXT"; else id -Z 2> /dev/null; fi
 }
 
+# sys.module_count: the installed modules (a directory with a module.prop, disabled ones too) for the diagnostic report,
+# whose app may not list the directory. "unknown" when that is not certain; not set at all without KernelSU.
+count_modules() {
+    n=0
+    [ -d "$ADB/modules" ] && [ -r "$ADB/modules" ] && [ ! -L "$ADB/modules" ] || n=unknown
+    for m in "$ADB"/modules/*; do
+        [ "$n" = unknown ] && break
+        if [ -L "$m" ] || [ -L "$m/module.prop" ]; then
+            n=unknown
+        elif [ -f "$m/module.prop" ]; then
+            n=$((n + 1))
+        elif [ -e "$m/module.prop" ]; then
+            n=unknown
+        fi
+    done
+    [ "$n" = unknown ] || [ "$n" -le 999 ] || n=unknown
+    sp sys.module_count "$n"
+}
+
 gate() {
     # persist.sys.metamodule=0 is handled by apply: it turns off the metamodule part only, not the GPU driver
     # guard script (see gpu_guard_script)
     case "$(own_context)" in
-        u:r:ksu:s0*) [ -e "$ADB/ksud" ] && { sp sys.metamod_gate ksu; return; } ;;
+        u:r:ksu:s0*) [ -e "$ADB/ksud" ] && { count_modules; sp sys.metamod_gate ksu; return; } ;;
     esac
     sp sys.metamod_gate none
 }
@@ -228,7 +258,7 @@ zip_ok() {
 update() {
     m="$ADB/modules/$ID"
     vc="$(vc_of "$m/module.prop")"
-    [ -n "$vc" ] && [ "$vc" -lt "$ZIP_VC" ] || return 1
+    [ -n "$vc" ] && [ "$vc" -lt "$ZIP_VC" ] || return 1  # answer: not older than the shipped one
     if [ -e "$m/disable" ] || [ -e "$m/remove" ] || [ -e "$ADB/modules_update/$ID" ]; then
         log "$ID $vc is disabled, marked for removal or has an update pending: not updated"
         return 1
@@ -241,6 +271,7 @@ update() {
     fi
     if ! zip_ok; then
         status active "metamodule $ID $vc installed; $ZIP missing or not the pinned build, not updated"
+        cause update "pinned zip in /system" "missing or other checksum"
         return 0
     fi
     echo $((tries + 1)) > "$TRIES"
@@ -249,7 +280,8 @@ update() {
         rm -f "$TRIES"
         status updated "$ID updated from $vc to $ZIP_VC in place: nothing pending, module installs work right away"
     else
-        status active "metamodule $ID $vc installed; in-place update to $ZIP_VC failed, retried next boot"
+        status active "metamodule $ID $vc installed; in-place update to $ZIP_VC failed, retried next boot ($NOTE)"
+        cause update "$ZIP_VC in place" "$NOTE"
     fi
     return 0
 }
@@ -262,6 +294,11 @@ arch_binary() {
     esac
 }
 
+# file contents to the storage. Android provides toybox fsync, host tests use coreutils sync with a file operand.
+flush() {
+    if command -v fsync > /dev/null; then fsync "$1"; else sync "$1"; fi
+}
+
 # update_in_place <module dir>: every file of the zip (but customize.sh, which only picks the binary and makes the
 # image, and the binaries, of which the device's one becomes meta-overlayfs) replaces the installed one: written next
 # to it, given its mode and label (a new file: mode from the zip, label of module.prop), renamed over it. Files the
@@ -269,9 +306,9 @@ arch_binary() {
 update_in_place() {
     t="$ADB/.metamod.tmp"
     rm -rf "$t"
-    mkdir -p "$t" && (cd "$t" && unzip -q -o "$ZIP") > /dev/null 2>&1 || { rm -rf "$t"; return 1; }
+    mkdir -p "$t" && (cd "$t" && unzip -q -o "$ZIP") > /dev/null 2>&1 || { rm -rf "$t"; note "unpack the shipped zip"; return 1; }
     b="$(arch_binary)"
-    [ -f "$t/$b" ] || { rm -rf "$t"; return 1; }
+    [ -f "$t/$b" ] || { rm -rf "$t"; note "no $b in the zip"; return 1; }
     pairs=""
     for f in $(cd "$t" && find . -type f | sed 's|^\./||' | LC_ALL=C sort); do
         case "$f" in
@@ -286,7 +323,7 @@ update_in_place() {
         src="$t/${p%%:*}"
         dst="$1/${p#*:}"
         cmp -s "$src" "$dst" && continue
-        cp "$src" "$dst.new" || { rm -rf "$t" "$dst.new"; return 1; }
+        cp "$src" "$dst.new" || { rm -rf "$t" "$dst.new"; note "copy ${p#*:}"; return 1; }
         if [ -f "$dst" ]; then
             chmod "$(stat -c %a "$dst")" "$dst.new"
             chcon --reference="$dst" "$dst.new" 2> /dev/null
@@ -295,10 +332,13 @@ update_in_place() {
             chcon --reference="$1/module.prop" "$dst.new" 2> /dev/null
         fi
         [ "${p#*:}" = meta-overlayfs ] && chmod 755 "$dst.new"
-        mv -f "$dst.new" "$dst" || { rm -rf "$t" "$dst.new"; return 1; }
+        # without it a power loss can keep the rename and lose the contents: a module.prop of zeros has no
+        # versionCode, so nothing would ever replace the broken files
+        flush "$dst.new" || { rm -rf "$t" "$dst.new"; note "flush ${p#*:}"; return 1; }
+        mv -f "$dst.new" "$dst" || { rm -rf "$t" "$dst.new"; note "replace ${p#*:}"; return 1; }
     done
     for p in $pairs; do
-        cmp -s "$t/${p%%:*}" "$1/${p#*:}" || { rm -rf "$t"; return 1; }
+        cmp -s "$t/${p%%:*}" "$1/${p#*:}" || { rm -rf "$t"; note "compare ${p#*:}"; return 1; }
     done
     # the change log of the ROM's builds 13101 / 13102, under the name they used (CHANGES.txt replaces it)
     rm -f "$1/K""4_CHANGES.txt"
@@ -312,14 +352,14 @@ update_in_place() {
 complete_install() {
     u="$ADB/modules_update/$ID"
     m="$ADB/modules/$ID"
-    [ -d "$u" ] || return 1
-    [ -n "$(awk -v d="$m/" 'index($2 "/", d) == 1' /proc/mounts 2> /dev/null)" ] && return 1
+    [ -d "$u" ] || return 1  # stays pending until the restart: apply_inner logs that
+    [ -n "$(awk -v d="$m/" 'index($2 "/", d) == 1' /proc/mounts 2> /dev/null)" ] && return 1  # stays pending until the restart: apply_inner logs that
     if [ -d "$m" ]; then
         for f in "$m"/* "$m"/.[!.]*; do
             [ -e "$f" ] || continue
             case "${f##*/}" in module.prop | update) ;; *) return 1 ;; esac
         done
-        rm -rf "$m" || return 1
+        rm -rf "$m" || return 1  # stays pending until the restart: apply_inner logs that
     fi
     mv "$u" "$m"
 }
@@ -391,7 +431,7 @@ gpu_driver_module() {
             [ -f "$v/$l/egl/libGLESv2_adreno.so" ] && return 0
         done
     done
-    return 1
+    return 1  # answer: not a GPU driver module
 }
 
 img_mounted() {
@@ -427,13 +467,13 @@ import_one() {
     d="$ADB/modules/$1"
     t="$2/.import.$1"
     rm -rf "$t"
-    mkdir "$t" || return 1
+    mkdir "$t" || { note "create the staging folder"; return 1; }
     chown 0:0 "$t" 2> /dev/null
     chmod 0755 "$t"
     chcon u:object_r:system_file:s0 "$t" 2> /dev/null
     for p in system vendor product system_ext odm oem; do
         [ -d "$d/$p" ] || continue
-        cp -af "$d/$p" "$t/" || { rm -rf "$t"; return 1; }
+        cp -af "$d/$p" "$t/" || { rm -rf "$t"; note "copy $p"; return 1; }
         copy_selinux_contexts "$d/$p" "$t/$p"
     done
     # KernelSU's installer (handle_partition) moves system/<partition> out when /<partition> is a native directory;
@@ -444,16 +484,25 @@ import_one() {
         [ -L "$t/$p" ] && rm -f "$t/$p"
         if [ -e "$t/$p" ] || [ -L "$t/$p" ]; then
             log "import: $1 has both $p/ and system/$p/, not imported"
+            note "module has both $p and system/$p"
             rm -rf "$t"
             return 1
         fi
-        mv "$t/system/$p" "$t/$p" && ln -s "../$p" "$t/system/$p" || { rm -rf "$t"; return 1; }
+        mv "$t/system/$p" "$t/$p" && ln -s "../$p" "$t/system/$p" || { rm -rf "$t"; note "move system/$p"; return 1; }
         chcon -h u:object_r:system_file:s0 "$t/system/$p" 2> /dev/null
     done
     for p in system vendor product system_ext odm oem; do
         rom_dir_labels "$t/$p" "$R/$p"
     done
-    mv "$t" "$2/$1"
+    mv "$t" "$2/$1" || { note "put the copy in place"; return 1; }
+}
+
+# import_result <short result> <with the module ids>: setprop refuses a value over 91 bytes and the old one would stay, so
+# the property holds numbers and the ids go to a file only root can reach
+import_result() {
+    echo "$2" 2> /dev/null > "$IMPORT_LIST"
+    chmod 600 "$IMPORT_LIST" 2> /dev/null
+    sp sys.metamod_import "$1"
 }
 
 # runs under ksud's busybox (import_modules starts it): every candidate without a copy in the image is copied
@@ -463,12 +512,12 @@ do_import() {
     mnt="$m/mnt"
     [ -f "$img" ] || { log "import: no $ID modules image"; return 0; }
     ids="$(import_candidates)"
-    [ -n "$ids" ] || { sp sys.metamod_import none; return 0; }
+    [ -n "$ids" ] || { import_result none none; return 0; }
     if ! img_mounted "$mnt"; then
         # not mounted at post-fs-data (the boot of a fresh install, or metamount.sh failed): never mounted from here,
         # a mount made now gets an ordinary mount ID (see the header) - the next boot that has it mounted imports
         log "import: the $ID image is not mounted on this boot, $(echo $ids | tr ' ' ',') imported on the next boot that mounts it"
-        sp sys.metamod_import "deferred: image not mounted"
+        import_result deferred "deferred: image not mounted"
         return 0
     fi
     rm -rf "$mnt"/.import.* "$mnt"/.k''4import.* 2> /dev/null   # (the second: staging name of builds up to 9.3.119)
@@ -491,12 +540,16 @@ do_import() {
         else
             echo "$sig" >> "$IMPORT_FAILED"
             failed_ids="$failed_ids $id"
-            log "import: copying $id into the $ID image failed (not tried again until it is reinstalled)"
+            log "import: copying $id into the $ID image failed (not tried again until it is reinstalled): $NOTE"
+            cause import "module copied into the image" "$NOTE"
         fi
     done
     v="${done_ids# }"
     [ -n "$failed_ids" ] && v="${v:+$v; }failed:$failed_ids"
-    sp sys.metamod_import "${v:-none}"
+    set -- $done_ids
+    n=$#
+    set -- $failed_ids
+    if [ -n "$v" ]; then import_result "copied:$n failed:$#" "$v"; else import_result none none; fi
 }
 
 # the import, under ksud's busybox when there is one (see BB)
@@ -633,7 +686,9 @@ apply_inner() {
     migrate_retired
     # keep the previous run's log: a system_server restart re-runs this within the same boot
     [ -s "$LOGF" ] && mv -f "$LOGF" "$LOGF.prev" 2> /dev/null
-    : > "$LOGF" 2> /dev/null
+    # "true", not ":": in mksh a failed redirection on a special builtin such as ":" ends the function; a log that
+    # cannot be created (storage full) would mean no GPU guard script, no install, no update and no import
+    { true > "$LOGF"; } 2> /dev/null
     [ -n "$MIGRATED" ] && log "state of builds up to 9.3.119 moved to the current names:$MIGRATED"
     mode="$(gp $P)"
     if [ ! -f "$KSUD" ]; then
@@ -670,7 +725,7 @@ apply_inner() {
             import_modules
         else
             rm -f "$TRIES"
-            status "other:$meta" "the user's metamodule $meta is installed, nothing done"
+            status "other:${meta:0:80}" "the user's metamodule $meta is installed, nothing done"
         fi
         return
     fi
@@ -698,6 +753,7 @@ apply_inner() {
     fi
     if ! zip_ok; then
         status failed "$ZIP missing or not the pinned build"
+        cause install "pinned zip in /system" "missing or other checksum"
         return
     fi
 
@@ -717,6 +773,7 @@ apply_inner() {
     else
         cleanup_failed
         status failed "ksud module install failed (exit $rc), cleaned up, retried next boot"
+        cause install "ksud module install" "exit:$rc"
     fi
 }
 
@@ -725,6 +782,7 @@ apply_inner() {
 # boot with persist.sys.metamodule=0, or after an opt-out while the module is still installed, is hidden too.
 apply() {
     apply_inner
+    count_modules
     register_module_umounts
 }
 

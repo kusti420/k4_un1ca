@@ -1,7 +1,6 @@
 package com.samsung.android.settings.extended.ui;
 
 import android.content.Context;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +24,6 @@ final class K4HardwareFacts {
             battery = allowed("battery_vendor", read("/sys/class/power_supply/battery/batt_type"));
         m.put("battery_vendor", battery);
         m.put("storage_vendor", allowed("storage_vendor", read("/sys/block/sda/device/vendor")));
-        m.put("param_byte0", bootFlag());
     }
 
     private static String camera(String side) {
@@ -50,7 +48,6 @@ final class K4HardwareFacts {
             case "camera_rear2": pattern = "SLSI_S5K3L6"; break;
             case "battery_vendor": pattern = "SDI|SAMSUNG|SAMSUNG SDI|ATL|BYD|LG|LGC|SCUD|SUNWODA|COSMX"; break;
             case "storage_vendor": pattern = "SAMSUNG|SKHYNIX|SK HYNIX|HYNIX|MICRON|TOSHIBA|KIOXIA|WDC|SANDISK"; break;
-            case "param_byte0": pattern = "[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]"; break;
             default: return UNKNOWN;
         }
         return value.matches(pattern) ? value : UNKNOWN;
@@ -73,18 +70,5 @@ final class K4HardwareFacts {
             return null;
         }
         return null;
-    }
-
-    private static String bootFlag() {
-        File param = new File("/dev/block/by-name/param");
-        try {
-            if (!param.canRead() || !param.getCanonicalPath().matches("/dev/block/sd[a-z][0-9]+"))
-                return UNKNOWN;
-            try (FileInputStream in = new FileInputStream(param)) {
-                return allowed("param_byte0", Integer.toString(in.read()));
-            }
-        } catch (IOException | SecurityException unavailable) {
-            return UNKNOWN;
-        }
     }
 }

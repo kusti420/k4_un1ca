@@ -58,7 +58,8 @@ ln -s "$host_sh" "$w/hostbin/sh"
 for n in awk lz4 hexdump busybox; do
 	[ ! -e "$w/hostbin/$n" ] || { echo "FAIL: recovery-bin.list names $n: not a toybox recovery list"; exit 1; }
 done
-shim host "$w/hostbin" "$host_sh" ""
+# a busy PC can need more than the 1 s key wait before the stub's key arrives (job 12066)
+shim host "$w/hostbin" "$host_sh" "K4_KEEP_TEST_MENU_WAIT=5 "
 run_all host
 # 2. the recovery's own binaries
 root=${K4_RECOVERY_ROOT:-$HOME/git/recovery-platform/out/target/product/a52sxq/recovery/root}

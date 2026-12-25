@@ -16,13 +16,13 @@ P=persist.sys.wifi_dp_watchdog
 legacy_watch=
 read_legacy_watch() {
     [ -z "$legacy_watch" ] || return 0
-    retired=$(getprop 'persist.sys.k''4.wifiwatch') || return 1
+    retired=$(getprop 'persist.sys.k''4.wifiwatch') || return 1  # setting not readable: status unknown, asked again
     legacy_watch=${retired:-1}
 }
 read_switch() {
-    enabled=$(getprop "$P") || return 1
+    enabled=$(getprop "$P") || return 1  # setting not readable: status unknown, asked again
     if [ -z "$enabled" ]; then
-        read_legacy_watch || return 1
+        read_legacy_watch || return 1  # setting not readable: status unknown, asked again
         enabled=$legacy_watch
     fi
 }
@@ -46,9 +46,11 @@ waiting=
 PROGRESS='WLAN FW is ready|WPSS went down|Received early crash indication from FW|Received firmware hang event|WPSS-Notify: event BEFORE_SHUTDOWN'
 DONE='WLAN host driver reinitiation completed'
 published=
+[ -r /system/etc/k4cause.sh ] && . /system/etc/k4cause.sh || k4cause() { :; }
 status() {
     [ "$published" = "$1" ] && [ "$stamp" = "$2" ] && return
     log -t wifi_fw_rescue "$1 event=$2"
+    [ "$1" != failed ] || k4cause wifi_recovery wlan_firmware/recovery "WLAN host driver reinitiation completed" "never completed after WPSS restart" wpss "" "" wifi_watchdog
     setprop sys.wifi_fw_recovery "$1" && { published=$1; stamp=$2; }
 }
 verdict() {
@@ -119,7 +121,7 @@ confirm_open() {
             seen=
             [ -n "$warning" ] || status unknown ;;
     esac
-    return 1
+    return 1  # not proven or not now: no warning, looked at again
 }
 # Read both choices in one SettingsProvider request. Keep only the two
 # expected rows and require the command to finish successfully.
@@ -137,26 +139,26 @@ radio_intent() {
 }
 
 requested() {
-    intent=$(radio_intent) && [ "$intent" = 0:1 ] || return 1
+    intent=$(radio_intent) && [ "$intent" = 0:1 ] || return 1  # not proven or not now: no warning, looked at again
     # ShutdownThread publishes this before asking init to power off.
     warning_context
 }
 warning_context() {
-    shutdown=$(getprop sys.shutdown.requested) && [ -z "$shutdown" ] || return 1
-    powerctl=$(getprop sys.powerctl) && [ -z "$powerctl" ] || return 1
-    read_switch && [ "$enabled" != 0 ] || return 1
-    ap_service=$(getprop init.svc.hostapd) || return 1
+    shutdown=$(getprop sys.shutdown.requested) && [ -z "$shutdown" ] || return 1  # not proven or not now: no warning, looked at again
+    powerctl=$(getprop sys.powerctl) && [ -z "$powerctl" ] || return 1  # not proven or not now: no warning, looked at again
+    read_switch && [ "$enabled" != 0 ] || return 1  # not proven or not now: no warning, looked at again
+    ap_service=$(getprop init.svc.hostapd) || return 1  # not proven or not now: no warning, looked at again
     case "$ap_service" in ""|stopped) ;; *) return 1 ;; esac
     parent=${NET%/*}
-    [ -r "$parent" ] && [ -x "$parent" ] || return 1
+    [ -r "$parent" ] && [ -x "$parent" ] || return 1  # not proven or not now: no warning, looked at again
     if [ -e "$NET" ] || [ -L "$NET" ]; then
-        read -r link < "$NET/operstate" || return 1
+        read -r link < "$NET/operstate" || return 1  # not proven or not now: no warning, looked at again
         case "$link" in down|dormant|lowerlayerdown) ;; *) return 1 ;; esac
     fi
     flags="${NET%/*}/swlan0/flags"
     if [ -e "${flags%/*}" ] || [ -L "${flags%/*}" ]; then
-        IFS= read -r bits 2>/dev/null < "$flags" || return 1
-        [ "${#bits}" -le 10 ] || return 1
+        IFS= read -r bits 2>/dev/null < "$flags" || return 1  # not proven or not now: no warning, looked at again
+        [ "${#bits}" -le 10 ] || return 1  # not proven or not now: no warning, looked at again
         case "${bits#0x}" in *[!0-9a-fA-F]*) return 1 ;; esac
         case "$bits" in 0x*[02468aAcCeE]) ;; *) return 1 ;; esac
     fi
@@ -170,7 +172,7 @@ due() {
     [ "$attempted" != "$1" ] || { [ "$attempts" = 1 ] && [ "$now" -ge "$retry" ]; }
 }
 post() {
-    due "$1" || return 1
+    due "$1" || return 1  # not proven or not now: no warning, looked at again
     if [ "$attempted" != "$1" ]; then attempted=$1; attempts=0; fi
     attempts=$((attempts + 1))
     retry=$((now + 120))

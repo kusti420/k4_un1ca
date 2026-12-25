@@ -273,6 +273,15 @@ final class ShoalTileActions {
         }
     }
 
+    /**
+     * A short tick of the panel. A DC motor (type 1) has no effect for any constant but LONG_PRESS and 50132: the server
+     * (HapticFeedbackVibrationProvider) drops the rest. LONG_PRESS is there the tap One UI uses for keys and buttons
+     * (index 100), as long as the touch vibration intensity asks for, and silent with touch feedback off.
+     */
+    static void tick(View v, int constant) {
+        v.performHapticFeedback(dcMotor(v.getContext()) ? HapticFeedbackConstants.LONG_PRESS : constant);
+    }
+
     private static synchronized Method vibrationIndex() {
         if (!sVibrationIndexLooked) {
             sVibrationIndexLooked = true;
@@ -285,7 +294,7 @@ final class ShoalTileActions {
         return sVibrationIndex;
     }
 
-    private static synchronized boolean dcMotor(Context c) {
+    static synchronized boolean dcMotor(Context c) {
         if (sDcMotor < 0) {
             sDcMotor = 0;
             try {

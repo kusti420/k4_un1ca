@@ -1,0 +1,4 @@
+id=a52sxq_vendor_modules_54
+name=Galaxy A52s 5G: 6.12 does not try the vendor partition's 5.4 modules
+author=kusti420
+description=/vendor/lib/modules holds only modules built for Samsung's 5.4.233. The vendor rc files try all of them at every start and init waits for each step (about 0.5 s before anything is mounted). Linux 6.12 refuses every one and has its own modules in vendor_boot, so these commands run only when the 6.12 marker is absent. 5.4 and unknown kernels keep the stock commands.

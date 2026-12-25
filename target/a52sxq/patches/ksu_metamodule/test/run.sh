@@ -8,10 +8,10 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SCRIPT="$HERE/../metamod"
-REALZIP="$HERE/../meta-overlayfs-13104-1.3.1-r4.zip"
+REALZIP="$HERE/../meta-overlayfs-13105-1.3.1-r5.zip"
 # the current build's versionCode and the ROM build shipped before it (9.3.89-9.3.119)
-VC=13104
-PREV_VC=13103
+VC=13105
+PREV_VC=13104
 SH="${METAMOD_TEST_SH:-bash}"
 VERBOSE=false
 [ "${1:-}" = -v ] && VERBOSE=true
@@ -133,16 +133,44 @@ run() {
 tree_sum() { (cd "$1" && find . -type f -exec sha1sum {} + | LC_ALL=C sort | sha1sum); }
 
 # ---------------------------------------------------------------------------------------------------------------
+# what the last import did, with the ids
+imported() { [ -z "$(prop sys.metamod_import)" ] || cat "$ADB/.metamod_import"; }
+
 CASE="gate: KernelSU"
 device
 run gate
 eq gate "$(prop sys.metamod_gate)" ksu
+
+# Settings may not list /data/adb/modules: the report's module count is what the gate counted. Unsure is unknown, not 0.
+CASE="module count"
+device
+module modules one; module modules two
+touch "$ADB/modules/two/disable"
+mkdir -p "$ADB/modules/placeholder" "$ADB/modules/.rw"
+module modules_update staged
+run gate
+eq count "$(prop sys.module_count)" 2
+module modules three
+run apply
+eq "count after apply installed the metamodule" "$(prop sys.module_count)" 4
+ln -s "$ADB/modules/one" "$ADB/modules/linked"
+run gate
+eq "a link in the directory" "$(prop sys.module_count)" unknown
+device
+rm -rf "$ADB/modules"
+run gate
+eq "no directory" "$(prop sys.module_count)" unknown
+device
+mkdir -p "$ADB/modules"
+run gate
+eq "no modules" "$(prop sys.module_count)" 0
 
 CASE="gate: no ksud (Magisk / stock)"
 device
 rm -f "$ADB/ksud"
 run gate
 eq gate "$(prop sys.metamod_gate)" none
+eq "count without KernelSU" "$(prop sys.module_count)" ""
 
 CASE="gate: not in KernelSU's domain"
 device
@@ -333,7 +361,7 @@ eq "next boot" "$(prop sys.metamod)" active
 eq "ROM build in place" "$(sed -n 's/^versionCode=//p' "$ADB/modules/meta-overlayfs/module.prop")" "$VC"
 eq "never a ksud install" "$(calls)" 0
 
-CASE="previous ROM build (13103, including 9.3.215) installed: updated in place, post-mount.sh replaced, old change log removed"
+CASE="previous ROM build (13104) installed: updated in place, post-mount.sh replaced, old change log removed"
 device
 meta_installed "$PREV_VC"
 m="$ADB/modules/meta-overlayfs"
@@ -374,6 +402,20 @@ next_boot
 run apply
 eq "next boot" "$(prop sys.metamod)" active
 eq "versionCode" "$(sed -n 's/^versionCode=//p' "$ADB/modules/meta-overlayfs/module.prop")" "$VC"
+
+CASE="in-place update: each file is on the storage before it replaces the old one (power loss)"
+device
+meta_installed "$PREV_VC"
+mkdir -p "$T/rec"
+printf '#!/bin/bash\necho "fsync $1" >> "%s"\n' "$T/order" > "$T/rec/fsync"
+printf '#!/bin/bash\necho "mv ${*: -2:1}" >> "%s"\nexec /usr/bin/mv "$@"\n' "$T/order" > "$T/rec/mv"
+chmod 755 "$T/rec/fsync" "$T/rec/mv"
+: > "$T/order"
+XPATH="$T/rec:$PATH" run apply
+eq "status" "$(prop sys.metamod)" updated
+renamed="$(grep -c '^mv .*[.]new$' "$T/order")"
+[ "$renamed" -gt 1 ] && ok || bad "only $renamed files replaced"
+eq "replaced without fsync" "$(awk '$1 == "fsync" { s[$2] = 1 } $1 == "mv" && $2 ~ /[.]new$/ && !s[$2]' "$T/order")" ""
 
 CASE="newer meta-overlayfs (the user's own update): left alone"
 device
@@ -505,7 +547,7 @@ echo "#!/system/bin/sh" > "$ADB/modules/plain_mod/service.sh"
 before="$(tree_sum "$ADB/modules/plain_mod")"
 run apply
 eq status "$(prop sys.metamod)" active
-eq import "$(prop sys.metamod_import)" plain_mod
+eq import "$(imported)" plain_mod
 eq "system copied" "$(cat "$MNT/plain_mod/system/etc/plain_mod.txt")" "file of plain_mod"
 eq "vendor copied" "$(cat "$MNT/plain_mod/vendor/etc/v.conf")" v
 eq "product copied" "$(cat "$MNT/plain_mod/product/app/p.apk")" p
@@ -518,11 +560,11 @@ eq "no ksud call" "$(calls)" 0
 grep -q "import: plain_mod (installed before the metamodule) copied" "$ADB/.metamod.log" && ok || bad "log"
 img="$(tree_sum "$MNT")"
 run apply
-eq "idempotent: nothing more" "$(prop sys.metamod_import)" none
+eq "idempotent: nothing more" "$(imported)" none
 eq "idempotent: image unchanged" "$(tree_sum "$MNT")" "$img"
 next_boot
 run apply
-eq "next boot: nothing more" "$(prop sys.metamod_import)" none
+eq "next boot: nothing more" "$(imported)" none
 
 CASE="import: a module already in the image is never touched"
 device
@@ -530,7 +572,7 @@ meta_with_image
 module modules plain_mod
 mkdir -p "$MNT/plain_mod/system/etc" && echo "metainstall copy" > "$MNT/plain_mod/system/etc/plain_mod.txt"
 run apply
-eq import "$(prop sys.metamod_import)" none
+eq import "$(imported)" none
 eq "copy untouched" "$(cat "$MNT/plain_mod/system/etc/plain_mod.txt")" "metainstall copy"
 
 CASE="import: modules metainstall.sh would not copy are skipped"
@@ -546,7 +588,7 @@ gpu_mod gpu64 vendor/lib64
 gpu_mod gpu32sys system/vendor/lib
 module modules keep
 run apply
-eq "only the plain one" "$(prop sys.metamod_import)" keep
+eq "only the plain one" "$(imported)" keep
 for x in m_disabled m_removed m_skipmount m_pending nosys _bad noprop gpu64 gpu32sys meta-overlayfs; do
     no_ "$x not imported" "$MNT/$x"
 done
@@ -554,7 +596,7 @@ yes_ "keep imported" "$MNT/keep/system/etc/keep.txt"
 # enabled later: imported on that boot, mounted from the next
 rm -f "$ADB/modules/m_disabled/disable"
 run apply
-eq "re-enabled module" "$(prop sys.metamod_import)" m_disabled
+eq "re-enabled module" "$(imported)" m_disabled
 
 CASE="import: system/vendor left inside system/ (Mountify / Magic Mount layout) is moved out like KernelSU's installer"
 device
@@ -568,7 +610,7 @@ echo x > "$ADB/modules/mfy_mod/system/vendor/etc/x.conf"
 echo y > "$ADB/modules/mfy_mod/system/system_ext/etc/y.conf"
 before="$(tree_sum "$ADB/modules/mfy_mod")"
 run apply
-eq import "$(prop sys.metamod_import)" mfy_mod
+eq import "$(imported)" mfy_mod
 eq "moved to vendor/" "$(cat "$MNT/mfy_mod/vendor/etc/x.conf")" x
 eq "link left in system/" "$(readlink "$MNT/mfy_mod/system/vendor")" ../vendor
 [ -d "$MNT/mfy_mod/vendor" ] && [ ! -L "$MNT/mfy_mod/vendor" ] && ok || bad "Mountify's vendor link not replaced by the directory"
@@ -583,21 +625,21 @@ module modules both_mod
 mkdir -p "$ADB/modules/both_mod/system/vendor/etc" "$ADB/modules/both_mod/vendor/etc"
 module modules ok_mod
 run apply
-eq import "$(prop sys.metamod_import)" "ok_mod; failed: both_mod"
+eq import "$(imported)" "ok_mod; failed: both_mod"
 no_ "not imported" "$MNT/both_mod"
 no_ "no temp" "$MNT/.import.both_mod"
 yes_ "the other one is" "$MNT/ok_mod/system"
 run apply
-eq "not retried" "$(prop sys.metamod_import)" "failed: both_mod"
+eq "not retried" "$(imported)" "failed: both_mod"
 grep -c "both_mod" "$ADB/.metamod_import_failed" | grep -q -x 1 && ok || bad "recorded once"
 rm -rf "$ADB/modules/both_mod/vendor"
 cp -a "$ADB/modules/both_mod" "$ADB/modules/both_mod.new" && rm -rf "$ADB/modules/both_mod" && mv "$ADB/modules/both_mod.new" "$ADB/modules/both_mod"
 run apply
-eq "reinstalled: retried" "$(prop sys.metamod_import)" both_mod
+eq "reinstalled: retried" "$(imported)" both_mod
 if [ "$(id -u)" != 0 ]; then
     module modules unreadable && chmod 000 "$ADB/modules/unreadable/system/etc/unreadable.txt"
     run apply 2> /dev/null
-    eq "unreadable file" "$(prop sys.metamod_import)" "failed: unreadable"
+    eq "unreadable file" "$(imported)" "failed: unreadable"
     no_ "no temp" "$MNT/.import.unreadable"
     no_ "not imported" "$MNT/unreadable"
     chmod 644 "$ADB/modules/unreadable/system/etc/unreadable.txt"
@@ -609,7 +651,7 @@ meta_with_image
 module modules plain_mod
 mkdir -p "$MNT/.import.plain_mod/system" && echo half > "$MNT/.import.plain_mod/system/half"
 run apply
-eq import "$(prop sys.metamod_import)" plain_mod
+eq import "$(imported)" plain_mod
 no_ "temp gone" "$MNT/.import.plain_mod"
 no_ "half file not in the copy" "$MNT/plain_mod/system/half"
 
@@ -627,6 +669,35 @@ for mark in disable remove pending noimage; do
     no_ "$mark: not imported" "$MNT/plain_mod"
 done
 
+# causes <n> <text>: the helper of cause_line wrote exactly n lines, and the text is in one of them
+helper() { mkdir -p "$T/root/system/etc"; cp "$HERE/../../cause_line/k4cause.sh" "$T/root/system/etc/"; : > "$T/causes"; export K4CAUSE_OUT="$T/causes"; }
+causes() { eq "cause lines" "$(grep -c -E '^K4CAUSE action=metamodule step=metamod/\S+ expected=\S+ got=\S+ waiting_on=none since=unknown last_good=unknown src=ksu_metamodule$' "$T/causes")" "$1"
+    [ -z "$2" ] || { grep -q -F -- "$2" "$T/causes" && ok || bad "cause: $(cat "$T/causes")"; }; }
+CASE="cause: a copy into the image that fails is named once, a good one not"
+device; helper
+meta_with_image
+module modules plain_mod
+run apply
+causes 0 ""
+module modules both_mod
+mkdir -p "$ADB/modules/both_mod/vendor/etc" "$ADB/modules/both_mod/system/vendor/etc" "$T/root/vendor"
+run apply
+causes 1 "step=metamod/import expected=module_copied_into_the_image got=module_has_both_vendor_and_system/vendor"
+grep -q both_mod "$T/causes" && bad "module id in the line" || ok
+run apply
+causes 1 ""
+unset K4CAUSE_OUT
+
+CASE="import: many modules with long ids - setprop takes at most 91 bytes"
+device
+meta_with_image
+for i in 1 2 3 4 5; do module modules "a_module_with_quite_a_long_identifier_$i"; done
+run apply
+eq "numbers in the property" "$(prop sys.metamod_import)" "copied:5 failed:0"
+eq "all ids in the list" "$(wc -w < "$ADB/.metamod_import")" 5
+eq "list only for root" "$(stat -c %a "$ADB/.metamod_import")" 600
+eq "no value over 91 bytes" "$(LC_ALL=C awk '{ v = substr($0, index($0, "=") + 1) } length(v) > 91' "$T/props")" ""
+
 CASE="import: another metamodule (Mountify) - nothing imported"
 device
 module modules mountify 1
@@ -634,7 +705,7 @@ ln -s "$ADB/modules/mountify" "$ADB/metamodule"
 module modules plain_mod
 run apply
 eq status "$(prop sys.metamod)" other:mountify
-eq import "$(prop sys.metamod_import)" ""
+eq import "$(imported)" ""
 
 # a `mount` that only records (the hook must never mount the image itself, see do_import)
 mkdir -p "$T/mntbin"
@@ -647,7 +718,7 @@ device
 module modules plain_mod
 FAKE_KSUD_IMG=1 XPATH="$T/mntbin:$PATH" run apply
 eq status "$(prop sys.metamod)" installed
-eq import "$(prop sys.metamod_import)" "deferred: image not mounted"
+eq import "$(imported)" "deferred: image not mounted"
 eq "never mounted here" "$(mounts)" 0
 no_ "no mount point made" "$ADB/modules/meta-overlayfs/mnt"
 eq "nothing registered (nothing mounted)" "$(umountadds)" 0
@@ -658,7 +729,7 @@ next_boot
 mkdir -p "$ADB/modules/meta-overlayfs/mnt"
 XPATH="$T/mntbin:$PATH" run apply
 eq "2nd boot status" "$(prop sys.metamod)" active
-eq "2nd boot import" "$(prop sys.metamod_import)" plain_mod
+eq "2nd boot import" "$(imported)" plain_mod
 yes_ "in the image" "$ADB/modules/meta-overlayfs/mnt/plain_mod/system/etc/plain_mod.txt"
 eq "still never mounted here" "$(mounts)" 0
 
@@ -669,7 +740,7 @@ module modules plain_mod
 rmdir "$MNT"
 XPATH="$T/mntbin:$PATH" run apply
 eq status "$(prop sys.metamod)" active
-eq import "$(prop sys.metamod_import)" "deferred: image not mounted"
+eq import "$(imported)" "deferred: image not mounted"
 eq "never mounted" "$(mounts)" 0
 no_ "no mount point made" "$MNT"
 no_ "not marked failed" "$ADB/.metamod_import_failed"
@@ -681,7 +752,7 @@ echo "old metamount" > "$ADB/modules/meta-overlayfs/metamount.sh"
 module modules plain_mod
 run apply
 eq status "$(prop sys.metamod)" updated
-eq import "$(prop sys.metamod_import)" plain_mod
+eq import "$(imported)" plain_mod
 
 CASE="import: runs under ksud's busybox when there is one"
 device
@@ -690,7 +761,7 @@ module modules plain_mod
 printf '#!/usr/bin/env bash\necho "$*" >> "%s/bb.calls"\n[ "$1" = sh ] && shift\nexec bash "$@"\n' "$T" > "$T/busybox"
 chmod 755 "$T/busybox"
 BBOX="$T/busybox" run apply
-eq import "$(prop sys.metamod_import)" plain_mod
+eq import "$(imported)" plain_mod
 grep -q -x "sh $SCRIPT import" "$T/bb.calls" && ok || bad "busybox not used: $(cat "$T/bb.calls" 2> /dev/null)"
 rm -f "$T/bb.calls"
 
@@ -714,7 +785,7 @@ cat > "$T/mountinfo" << 'EOF'
 EOF
 run apply
 eq status "$(prop sys.metamod)" active
-eq import "$(prop sys.metamod_import)" plain_mod
+eq import "$(imported)" plain_mod
 # the image mount and both KSU overlays, not the non-KSU overlay
 eq "image + 2 overlays added" "$(umountadds)" 3
 grep -q -x -F "$ADB/modules/meta-overlayfs/mnt" "$T/umountadd.calls" && ok || bad "image mount not added: $(cat "$T/umountadd.calls" 2> /dev/null)"
@@ -948,6 +1019,17 @@ no_ "old one dropped" "$ADB/.k""4_metamodule_optout"
 # idempotent: nothing old left, nothing logged
 run apply
 grep -q "state of builds up to" "$ADB/.metamod.log" && bad "migration logged without old state" || ok
+
+# the phone's mksh ends the function on a failed redirection of ":" (a special builtin); bash does so in POSIX mode only
+printf '#!/bin/bash\nexec bash --posix "$@"\n' > "$T/posixsh"
+chmod 755 "$T/posixsh"
+CASE="the log cannot be created (storage full): updated all the same"
+device
+meta_installed "$PREV_VC"
+ln -s "$T/none/log" "$ADB/.metamod.log"
+SH="$T/posixsh" run apply 2> /dev/null
+eq "exit" "$?" 0
+eq "status" "$(prop sys.metamod)" updated
 
 CASE="usage"
 device

@@ -89,6 +89,13 @@ class Triage(unittest.TestCase):
                     boot.replace('last_recorded', 'not_captured'), boot.replace('=4', '='+PRIVATE)):
             self.assertFalse(self.cli(2, self.report('a', data, ('boot.txt', bad))))
 
+    def test_retired_field(self):
+        old = 'device.revision=r01\ndevice.family=BZT\ndevice.bit=B\ndevice.slots=2\ndevice.param_byte0='
+        out = self.cli(0, self.report('old', old + 'unknown\n'), '--lab', 'white=' + self.report('new', old[:old.rindex('device.')]))
+        self.assertIn('Compared 4/4', out)
+        self.assertNotIn('param_byte0', out)
+        self.assertFalse(self.cli(2, self.report('bad', old + PRIVATE + '\n')))
+
     def test_reject(self):
         valid = 'device.family=BXX\n'
         for line in ('device.family=NKS', 'device.bit', 'device.serial='+PRIVATE,

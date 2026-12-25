@@ -11,7 +11,7 @@ final class K4BootEvidence {
     private static final String VERSION = "[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,6}(-degoogled)?";
     private static final Pattern RELEASE = Pattern.compile(VERSION);
     private static final Pattern BUILDS = Pattern.compile("[0-9]{10,11}:(unknown|" + VERSION + ")");
-    private static final Pattern EVENTS = Pattern.compile("[0-9]{10,11}:(unknown|user|update|battery|thermal|rescueparty|bootchecker|kernel_panic|watchdog)");
+    private static final Pattern EVENTS = Pattern.compile("[0-9]{10,11}:(unknown|user|update|battery|thermal|rescueparty|bootchecker|kernel_panic|watchdog|hardware_reset)");
 
     static String history(String rows, boolean versions) {
         Pattern allowed = versions ? BUILDS : EVENTS;
@@ -76,6 +76,8 @@ final class K4BootEvidence {
     private static final String ENTRY = "missing|n=[0-9]{1,10} c=(" + CAUSE_NAMES + ")( up=([0-9]{1,10}|-))?"
             + "( f=(0x[0-9a-fA-F]{1,8}|-))?( q=([0-9]{1,9}[.][0-9]|-))?( s=([0-9]{1,10}:[0-9]{1,10}|-))?"
             + "( cpu=([Rp]{1,8}|-))?( more=cut)?";
+    private static final String REGISTERS_RAW = "n=[0-9]{1,10} arc=(-|0x[0-9a-f]{1,8}(:0x[0-9a-f]{1,8}){3})"
+            + " ddr=(-|0x[0-9a-f]{1,8}(:0x[0-9a-f]{1,8}){3})";
     private static final String ROUND = "r[0-9]{1,3}-[0-9a-f]{8,12}|unknown";
     private static final String BOOT = "boot=[0-9a-f]{8} start=([0-9]{1,10}|unknown) round=(" + ROUND
             + ") rr=([0-9]{1,10}|na) before=([0-9]{1,10}|first) now=" + COUNT;
@@ -98,6 +100,7 @@ final class K4BootEvidence {
                 "now=" + COUNT + " before=([0-9]{1,10}|first) new=(1|0|unknown)( rose=[0-9]{1,10})?"));
         String raw = raw(get.apply("sys.k4.reset_raw"));
         line(out, "reset_raw", "unavailable".equals(raw) ? "unknown" : raw);
+        line(out, "reset_cause", fixed(get.apply("sys.k4.reset_cause"), REGISTERS_RAW));
         line(out, "reset_round", fixed(get.apply("sys.k4.reset_round"), ROUND));
         line(out, "uname_release", release != null && release.matches("[A-Za-z0-9._+-]{1,80}") ? release : "unknown");
         String id = get.apply("sys.k4.reset_boot_id");
@@ -247,6 +250,78 @@ final class K4BootEvidence {
     }
 
     /** The message the rules allow from one console line, or null. */
+    // Lines of these drivers say what the kernel did before a reset that leaves no crash text. Only words of the list
+    // below, small numbers after "code", "error" and the like, and the function a driver names first are kept; any other word is "-".
+    // So a name, account, address, network name or longer number cannot pass, whoever put it into the log.
+    private static final Pattern DRIVER = Pattern.compile("^(?:\\[[^\\]]{0,40}\\] ?){0,4}"
+            + "(PM|wlan|icnss2?|cnss2?|ipa-wan|ipa_pm|ipa|rmnet_[a-z]{2,8}|qcom_rpmh|rpmh|rpmh-regulator|gdsc|kgsl"
+            + "|adreno|gmu|arm-smmu|smp2p|smp2p_sleepstate|qcom_smp2p|remoteproc|qcom_q6v5(?:_pas)?|qmp_aoss|aoss_qmp"
+            + "|sde_[a-z_]{2,20}|dsi[a-z_-]{0,16}|dwc3|msm-dwc3|sdhci_msm|ufshcd-qcom|alarmtimer|psci|cpuidle"
+            + "|smcinvoke|gh-watchdog|qcom_wdt|watchdog|workqueue|rcu|Freezing|Restarting|OOM|CPU[0-7])\\b[ :]*(.*)$");
+    private static final Pattern MODULE_TAG = Pattern.compile("^\\[[0-9]{1,7}:[A-Z]{1,2}:([A-Z_]{2,12})\\] ?");
+    private static final Pattern FUNCTION = Pattern.compile("^((?:pmo|hdd|wlan_hdd|wma|wmi|hif|htc|cds|qdf|sme|lim|pld"
+            + "|csr|mlme|target_if|ucfg|icnss2?|cnss|ipa[23]?|rmnet|kgsl|gmu|a6xx|reg|process_accept|rpmh|smp2p|dsi|sde|dwc3|qcom|pm|dpm)"
+            + "_[a-z0-9_]{3,60})(?=[:( ])");
+    private static final Pattern WORD = Pattern.compile("-?[A-Za-z0-9_]+");
+    private static final java.util.Set<String> WORDS = new java.util.HashSet<>(java.util.Arrays.asList((
+            "pm suspend resume suspended resumed suspending resuming sleep wake wakeup wakelock entry exit enter abort"
+            + " aborted aborting early late noirq prepare freeze freezing frozen thaw thawing tasks task processes user"
+            + " space kernel remaining refusing some devices device failed fail failure error errors detected event last"
+            + " active source sources pending returns returned return after before seconds msecs ms us usecs times"
+            + " timeout timedout timed out waiting wait waits for more than not no ready to is in on off up down done"
+            + " complete completed start started stop stopped starting stopping reset recovery recovering reason code"
+            + " fw firmware target wow wowl wmi htc hif ce bus power collapse state status enabled disabled enable"
+            + " disable client woke the system modem query sent received receive data mode clock clocks clk rail vote"
+            + " votes slot tcs busy idle cluster cpu cpus cx mx gx gmu gpu smmu fault irq interrupt interrupts wdt"
+            + " watchdog bark bite pet stall stalls stalled lockup blocked thermal vdev peer credit credits command cmd"
+            + " response request ack nack drain draining queue full empty retry unable cannot could missing invalid"
+            + " register read write by of at from with and or a an was were be been had has it this controller driver"
+            + " link port usb sdhci ufshc remoteproc mss wpss adsp cdsp modem wlan ipa icnss s2idle deep disallowed"
+            + " allowed crash crashed fatal subsystem restart restarting shutdown online offline probe process syncing"
+            + " filesystems filesystem took marked nonboot screen display panel vsync tx rx dma ring infinite so abort"
+            + " vdev_stop vdev_start wow_wl pmo_wow qcom_rx_wakelock hal_bluetooth_lock alarmtimer eventpoll netlink"
+            + " powermanagerservice sensor_ind ipa_ws ipc rtc callbacks callback"
+            // "PM phase:" lines of our 6.12 kernel, the last step of a suspend that never came back
+            + " phase end suspend_enter sync_filesystems freeze_processes thaw_processes dpm_prepare dpm_suspend"
+            + " dpm_suspend_late dpm_suspend_noirq dpm_resume_noirq dpm_resume_early dpm_resume dpm_complete cpu_off"
+            + " cpu_on syscore_suspend syscore_resume machine_suspend timekeeping_freeze resume_console").split(" ")));
+
+    private static final java.util.Set<String> NUMBERED = new java.util.HashSet<>(
+            java.util.Arrays.asList("code", "error", "cpu", "slot", "tcs", "vdev", "fault", "irq"));
+
+    static String driver(String message) {
+        java.util.regex.Matcher line = DRIVER.matcher(message);
+        if (!line.find()) return null;
+        StringBuilder out = new StringBuilder(line.group(1)).append(':');
+        String rest = line.group(2);
+        java.util.regex.Matcher m = MODULE_TAG.matcher(rest);
+        if (m.find()) rest = rest.substring(m.end());
+        int words = 0;
+        m = FUNCTION.matcher(rest);
+        if (m.find()) {
+            out.append(' ').append(m.group(1));
+            rest = rest.substring(m.end());
+            words++;
+        }
+        boolean number = false, gap = false;
+        for (m = WORD.matcher(rest); m.find();) {
+            String token = m.group();
+            boolean listed = WORDS.contains(token.toLowerCase(Locale.ROOT));
+            // a number only right after a word that announces a small one, never two in a row
+            if (listed || token.matches("IPA_CLIENT_[A-Z0-9_]{3,40}")
+                    || number && token.matches("[0-9]{1,2}|-[0-9]{1,3}")) {
+                out.append(' ').append(token);
+                gap = false;
+                if (listed) words++;
+            } else if (!gap) {
+                out.append(" -");
+                gap = true;
+            }
+            number = NUMBERED.contains(token.toLowerCase(Locale.ROOT));
+        }
+        return words == 0 ? null : out.toString();
+    }
+
     private static String allowed(String message, boolean[] headline) {
         if (REGISTERS.matcher(message).matches()) {
             StringBuilder out = new StringBuilder();
@@ -287,7 +362,8 @@ final class K4BootEvidence {
         int footer = text.lastIndexOf("\nBoot info:\nLast boot reason:");
         String[] lines = (footer < 0 ? text : text.substring(0, footer)).split("\n");
         String[] kept = new String[lines.length];
-        boolean[] important = new boolean[lines.length];
+        int[] pass = new int[lines.length];   // 0 crash headline, 1 crash detail, 2 driver line
+        java.util.HashMap<String, Integer> repeats = new java.util.HashMap<>();
         java.util.HashSet<String> seen = new java.util.HashSet<>();
         int total = 0;
         for (int n = lines.length - 1; n >= 0; n--) {
@@ -298,18 +374,22 @@ final class K4BootEvidence {
             java.util.regex.Matcher prefix = PREFIX.matcher(line);
             String time = prefix.find() ? prefix.group(1) : null;
             boolean[] headline = {false};
-            String out = allowed(line.substring(prefix.end()).trim(), headline);
+            String message = line.substring(prefix.end()).trim();
+            String out = allowed(message, headline);
+            // The newest three of a driver line that repeats: one noisy driver must not use up the room.
+            boolean driver = out == null && (out = driver(message)) != null;
+            if (driver && repeats.merge(out, 1, Integer::sum) > 3) continue;
             if (out == null || (time == null && !seen.add(out))) continue;
             if (time != null) out = time + " " + out;
             out = out.replace(' ', '_').replace('/', ':').replace('+', '@').replaceAll("[^a-zA-Z0-9._,:@=-]", "-");
             kept[n] = out.length() > 220 ? out.substring(0, 220) : out;
-            important[n] = headline[0];
+            pass[n] = driver ? 2 : headline[0] ? 0 : 1;
         }
         boolean[] take = new boolean[lines.length];
         int used = 0, count = 0;
-        for (int pass = 0; pass < 2; pass++) {
+        for (int turn = 0; turn < 3; turn++) {
             for (int n = lines.length - 1; n >= 0 && count < 160; n--) {
-                if (kept[n] == null || important[n] != (pass == 0)) continue;
+                if (kept[n] == null || pass[n] != turn) continue;
                 // 22 characters of key and newline per line
                 if (used + kept[n].length() + 22 > budget) continue;
                 used += kept[n].length() + 22;

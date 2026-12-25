@@ -145,6 +145,14 @@ public class Check {
         K4Wake.screen(root,dir,6,false,0); on(); assert summary().equals(kept);
         assert K4Wake.summary(root,dir,8).contains("wake_1_span=1:");
 
+        // Intervals that are there and cannot be read are named and stay as they are.
+        File file = new File(dir,"intervals"), aside = new File(dir,"aside");
+        kept = summary();
+        assert file.renameTo(aside) && summary().equals(kept.substring(0,kept.indexOf('\n')+1)) && file.mkdir();
+        assert kept.startsWith("wake_sources=available\n") && summary().equals("wake_sources=unavailable\n") : summary();
+        off(0); on();
+        assert file.isDirectory() && file.delete() && aside.renameTo(file) && summary().equals(kept) : summary();
+
         // Nothing readable (other policy): says so, suspend counts and the rest stay.
         for (int id : new int[]{0,3,5,9,11,700}) file("sys/class/wakeup/wakeup"+id+"/label","u:object_r:sysfs:s0");
         Files.delete(root.toPath().resolve("sys/kernel/wakeup_reasons/last_resume_reason"));

@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">اضغط لتحديد مشكلة أو مشاركة السجل أو إيقاف التسجيل</string>
     <string name="zzz_net_tile_marked">تم تحديد المشكلة في سجل تشخيص الشبكة</string>
     <string name="zzzzzz_net_mark_failed">تعذّر حفظ العلامة</string>
+    <string name="zzzzzzzz_net_unmasked">لم تتم مشاركة أي شيء. تعذّر على الهاتف قراءة بعض الأسماء والأرقام التي يجب إخفاؤها في السجل (%1$s). أعد تشغيل الهاتف وحاول مرة أخرى.</string>
 </resources>

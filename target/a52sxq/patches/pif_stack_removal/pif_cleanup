@@ -47,7 +47,7 @@ staged() {
 replaced() {
     case "$1" in teesim|playintegrityfix) ;; *) return 0 ;; esac
     [ -e "$ST/$1.replaced" ] && return 0
-    staged "$1" || return 1
+    staged "$1" || return 1  # answer: no
     # If out of inodes, retire just our stale receipt in the same directory.
     mkdir "$ST/$1.replaced" 2>/dev/null ||
         mv "$ST/$1.ours" "$ST/$1.replaced" 2>/dev/null ||
@@ -61,14 +61,14 @@ active() {
 
 # module $1 is the one the old stack installed, unchanged since (same versionCode, no update staged by the user)
 ours() {
-    replaced "$1" && return 1
-    [ -f "$ST/$1.ours" ] && [ ! -L "$ST/$1.ours" ] || return 1
-    v="$(cat "$ST/$1.ours")" || return 1
+    replaced "$1" && return 1  # answer: no
+    [ -f "$ST/$1.ours" ] && [ ! -L "$ST/$1.ours" ] || return 1  # answer: no
+    v="$(cat "$ST/$1.ours")" || return 1  # answer: no
     case "$v" in ""|*[!0-9]*) return 1 ;; esac
     prop="$ADB/modules/$1/module.prop"
-    [ ! -L "$ADB/modules/$1" ] && [ -f "$prop" ] && [ ! -L "$prop" ] || return 1
+    [ ! -L "$ADB/modules/$1" ] && [ -f "$prop" ] && [ ! -L "$prop" ] || return 1  # answer: no
     # The old installer wrote its receipt after installing module.prop.
-    [ "$prop" -nt "$ST/$1.ours" ] && return 1
+    [ "$prop" -nt "$ST/$1.ours" ] && return 1  # answer: no
     [ "$(sed -n 's/^id=//p' "$prop")" = "$1" ] &&
         [ "$(sed -n 's/^versionCode=//p' "$prop")" = "$v" ]
 }
@@ -82,7 +82,7 @@ zygisk_needed() {
         case " $GOING " in *" $m "*) continue ;; esac
         active "$m" && return 0
     done
-    return 1
+    return 1  # answer: no
 }
 
 # delete $1 when it is byte-identical to one of the hashes in $2 and module $3 is no longer there for the user

@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">Sorun işaretlemek, günlüğü paylaşmak veya kaydı kapatmak için dokunun</string>
     <string name="zzz_net_tile_marked">Sorun ağ tanılama günlüğünde işaretlendi</string>
     <string name="zzzzzz_net_mark_failed">İşaret kaydedilemedi</string>
+    <string name="zzzzzzzz_net_unmasked">Hiçbir şey paylaşılmadı. Telefon, günlükte gizlenmesi gereken bazı adları ve numaraları okuyamadı (%1$s). Telefonu yeniden başlatıp tekrar deneyin.</string>
 </resources>

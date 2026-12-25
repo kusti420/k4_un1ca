@@ -169,6 +169,9 @@ public class MainActivity extends Activity {
         render();
     }
 
+    /** Why the last check on this screen failed; null after a good one. */
+    private Ota.Reason checkFailed;
+
     private void check() {
         DownloadService.State state = DownloadService.state;
         if (state.running) return;
@@ -178,19 +181,23 @@ public class MainActivity extends Activity {
         render();
         new Thread(() -> {
             DownloadService.catchUp(this);
-            Ota.Meta result;
+            Ota.Meta result = null;
+            Ota.Reason why = null;
             try {
                 result = Ota.query(new Ota.Transfer());
             } catch (Exception e) {
-                result = null;
+                why = Ota.checkFailure(e);
             }
             Ota.Meta checked = result;
+            Ota.Reason failure = why;
             runOnUiThread(() -> {
                 checking = false;
+                checkFailed = failure;
                 // A download can supersede an earlier check even while this screen is paused.
                 if (!state.running && before == state.offer) {
                     if (checked != null) {
                         checked.publish(this);
+                        DownloadService.dropOutdatedPart(this);
                         meta = confirmed = checked;
                     }
                 }
@@ -223,7 +230,8 @@ public class MainActivity extends Activity {
         showInfoMode(true);
         resetSpeed();
         progressContainer.setVisibility(View.GONE);
-        infoBody.setText(str(which == Info.CHECKING ? "ota_checking_title"
+        infoBody.setText(which == Info.ERROR && checkFailed != null ? checkFailed.text(this)
+                : str(which == Info.CHECKING ? "ota_checking_title"
                 : which == Info.ERROR ? "STR_DM_CONNECT_FAIL" : "STR_FOTA_LATEST_VERSION"));
         StringBuilder d = new StringBuilder(str("STR_CURRENT_VERSION", Ota.currentVersion()));
         long checked = Ota.prefs(this).getLong("checked", 0);
@@ -316,13 +324,15 @@ public class MainActivity extends Activity {
         showInfoMode(false);
         resetSpeed();
         long part = Ota.reusableBytes(this, meta);
-        boolean paused = part > 0 && part < meta.size;
+        boolean recheck = Ota.recheckable(this, meta);
+        boolean paused = !recheck && part > 0 && part < meta.size;
         Ota.Reason why = s.error;
         boolean failed = why != null && why.failed;
         title.setText(str(failed ? "STR_FOTA_DOWNLOAD_FAIL_TITLE"
                 : paused ? "STR_DOWNLOAD_PAUSED" : "STR_FOTA_DOWNLOAD_CONFIRM_TITLE_PHONE"));
         String warn = why != null ? why.text(this) : null;
-        if (warn == null && getSystemService(ConnectivityManager.class).isActiveNetworkMetered())
+        if (recheck) warn = (warn == null ? "" : warn + "\n\n") + str("ota_recheck_body");
+        else if (warn == null && getSystemService(ConnectivityManager.class).isActiveNetworkMetered())
             warn = str("STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING_AND_WIFI_RECOMMENDATION");
         setBody(offerBody(warn));
         subContent("available", false);
@@ -336,7 +346,7 @@ public class MainActivity extends Activity {
             progressContainer.setVisibility(View.GONE);
         }
         buttons(str("STR_BTN_LATER"), this::finish,
-                str(part > 0 ? "STR_BTN_RESUME_DOWNLOAD" : "STR_BTN_DOWNLOAD"), this::confirmDownload, true, false);
+                str(recheck ? "ota_recheck_button" : part > 0 ? "STR_BTN_RESUME_DOWNLOAD" : "STR_BTN_DOWNLOAD"), this::confirmDownload, true, false);
     }
 
     private void renderReady() {
@@ -455,7 +465,8 @@ public class MainActivity extends Activity {
     private void confirmDownload() {
         Ota.Meta accepted = meta;
         ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        if (cm.isActiveNetworkMetered()) {
+        // A recheck needs no approval. If it finds a damaged file, the service stops before it uses mobile data.
+        if (!Ota.recheckable(this, accepted) && cm.isActiveNetworkMetered()) {
             new AlertDialog.Builder(this)
                     .setTitle(str("ota_mobile_data_title"))
                     .setMessage(str("ota_mobile_data_body", Formatter.formatFileSize(this, accepted.size)))

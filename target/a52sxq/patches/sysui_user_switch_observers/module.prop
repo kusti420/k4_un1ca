@@ -1,0 +1,4 @@
+id=a52sxq_sysui_user_switch_observers
+name=Galaxy A52s 5G: SystemUI keeps one set of settings observers when users are switched
+author=kusti420
+description=Every user switch reconnects the FaceWidget plugin (AODService) and its SettingsHelper registers one observer for 115 settings again without removing the old registration, which it only does in onClassLoaderDiscarded(). Measured on 9.3.247: 605 observers in SystemUI, 2000 after 6 round trips to a second user. AODService stays Samsung-signed (Store updates), so SystemUI removes the previous registration right before it connects the plugin again. A plugin of another shape is left alone, as in stock. OneHandedController.onUserChanged() has the same fault in the shell: it unregisters three of its four observers and then registers all four.

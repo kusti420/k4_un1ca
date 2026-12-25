@@ -50,6 +50,7 @@ public class Os {
         return "kernel_release=6.12.81\nkernel_wakelocks=tsp:5000:10+qrtr_ws:900:4\n"; } }''',
     PKG+'K4Wake': r'''class K4Wake { static String summary(android.content.Context c){
         return "wake_sources=available\nwake_1_count=tsp:1000:15+other:350:8\n"; } }''',
+    PKG+'K4Paths': 'class K4Paths { static String[] export(android.content.Context c){ if ("partial".equals(c.mode)) throw new SecurityException("PRIVATE"); return new String[]{"nothing recorded\\n","K4PATHS v1\\nEND\\n"}; } }',
     PKG+'K4Art': 'class K4Art { static String summary(android.content.Context c){ return "art_systemui=speed\\n"; } }',
     PKG+'K4Failures': r'''class K4Failures { static String summary(android.content.Context c){
         return "fail_box=read\nfail_server_crash=24h:0,7d:0,ahead:0,newest:none\n"; } }''',
@@ -74,6 +75,7 @@ public class Bundle {
         }
         if ("events".equals(key)) return "planted".equals(android.content.Context.mode)
                 ? "1\\twifi\\tPRIVATE@foo.com\\tunknown\\n" : "1\\twifi\\ton\\tunknown\\n";
+        if ("rules".equals(key) && "public".equals(android.content.Context.mode)) return null;
         if ("rules".equals(key)) return "planted".equals(android.content.Context.mode)
                 ? "2\\tPRIVATE\\twarn\\tunknown\\n" : "2\\twifi_loss\\twarn\\tunknown\\n";
         if ("incident".equals(key)) return "pair".equals(android.content.Context.mode) ? android.content.Context.saved : "saved".equals(android.content.Context.mode) ? android.content.Context.trace : null;
@@ -223,12 +225,24 @@ public class Export {
             String text=K4DeviceFacts.summary(new Context());
             if (!K4DeviceFacts.valid(text) || K4DeviceFacts.valid(text+text) ||
                     K4DeviceFacts.valid(text.substring(0,text.length()-1))) throw new AssertionError();
+            String old=text+"device.param_byte0=unknown\\n"; // the boots an older build stored
+            if (text.contains("param_byte0") || !K4DeviceFacts.valid(old) || !K4DeviceFacts.valid(old.replace("0=unknown","0=5")) ||
+                    K4DeviceFacts.valid(old+"device.param_byte0=5\\n") || K4DeviceFacts.valid(old.trim()) ||
+                    K4DeviceFacts.valid(old.replace("0=unknown","0=354123456789012"))) throw new AssertionError(text);
             for(String line:text.split("\\n")) {
                 String injected=line.substring(0,line.indexOf('=')+1)+"354123456789012";
                 if(K4DeviceFacts.valid(text.replace(line,injected))) throw new AssertionError(line);
             }
             if (!"unknown".equals(K4InstallFacts.previous(5,3,"9.3.230")) ||
                     !"9.3.231".equals(K4InstallFacts.previous(5,4,"9.3.231"))) throw new AssertionError();
+            // the module count comes from the root side (metamod); anything but its number is unknown
+            for (String[] v : new String[][]{{"0","0"},{"7","7"},{"999","999"},{"","unknown"},{"unknown","unknown"},
+                    {"1000","unknown"},{"07","unknown"},{"7\\nPRIVATE","unknown"}}) {
+                System.setProperty("fixture.sys.module_count", v[0]);
+                String facts=K4DeviceFacts.summary(new Context());
+                if (!K4DeviceFacts.valid(facts) || !facts.contains("device.module_count="+v[1]+"\\n"))
+                    throw new AssertionError(v[0]+": "+facts);
+            }
             String wlan="2 1 1:1 /firmware/wlan/a528b/rev11/wpss.mdt /vendor/firmware/wpss.mdt ro - ext4 /dev/block/dm-1 ro\\n";
             String modem="3 1 1:2 / /vendor/firmware-modem ro - vfat /dev/block/by-name/modem ro\\n";
             java.util.Map<String,String> m=new java.util.HashMap<>();
@@ -290,11 +304,11 @@ class Report(unittest.TestCase):
         self.assertFalse(list(self.reports.glob('*.part')))
         with zipfile.ZipFile(path) as z:
             self.assertIsNone(z.testzip())
-            self.assertEqual(z.namelist(), ['summary.txt'] + (['systemui.txt'] if accepted else [])
+            self.assertEqual(z.namelist(), ['what_happened.txt', 'summary.txt'] + (['systemui.txt'] if accepted else [])
                              + ([] if mode == 'partial' else ['boot.txt','state.txt'])
                              + ([] if mode == 'partial' else ['radio.txt'])
-                             + ['anr.txt']
-                             + ([] if mode in ('partial','missing','planted') else ['events.txt','rules.txt'])
+                             + ['anr.txt', 'paths.txt']
+                             + ([] if mode in ('partial','missing','planted') else ['events.txt'] if mode == 'public' else ['events.txt','rules.txt'])
                              + (['events_previous.txt'] if mode == 'previous' else []))
             self.assertLess(path.stat().st_size, 20_000_000)
             for entry in z.namelist():
@@ -432,6 +446,13 @@ class Report(unittest.TestCase):
         self.assertIn("rules=invalid", text)
         self.assertIn("events_previous=invalid", text)
         self.assertIn("systemui=invalid", self.contents(TRACE.replace('kind=measure','ssid=PRIVATE'), accepted=False))
+
+    def test_no_rule_check(self):
+        # A public build has no rule check. That is not a failed reading.
+        with zipfile.ZipFile(self.reports/self.export(mode='public')) as z:
+            text = z.read('summary.txt').decode('ascii')
+            self.assertNotIn('rules.txt', z.namelist())
+        self.assertIn('\nrules_lost=lab_only\nrules=lab_only\n', text)
 
     def test_incident(self):
         with zipfile.ZipFile(self.reports/self.export(mode='saved')) as z:

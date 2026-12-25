@@ -4,11 +4,23 @@ class Ownership {
     static int myUid() { return 10042; }
     static final int O_RDONLY = 0;
     static java.io.FileDescriptor open(String path, int flags, int perms) throws ErrnoException {
-        return new java.io.FileDescriptor();
+        java.io.FileDescriptor fd = new java.io.FileDescriptor();
+        opened.put(fd, path);
+        return fd;
     }
-    static void fsync(java.io.FileDescriptor fd) throws ErrnoException {}
-    static void close(java.io.FileDescriptor fd) throws ErrnoException {}
-    static class ErrnoException extends Exception {}
+    static final java.util.Map<java.io.FileDescriptor, String> opened = new java.util.HashMap<>();
+    /** Told the path of each folder flushed; false refuses the flush. */
+    static java.util.function.Predicate<String> flush = path -> true;
+    static void fsync(java.io.FileDescriptor fd) throws ErrnoException {
+        if (!flush.test(opened.get(fd))) throw new ErrnoException();
+    }
+    static void close(java.io.FileDescriptor fd) throws ErrnoException { opened.remove(fd); }
+    static final int ENOSPC = 28;
+    static class ErrnoException extends Exception {
+        final int errno;
+        ErrnoException() { this(0); }
+        ErrnoException(int errno) { this.errno = errno; }
+    }
     final int st_uid;
     private Ownership(int uid) { st_uid = uid; }
     static Ownership lstat(String path) throws ErrnoException {

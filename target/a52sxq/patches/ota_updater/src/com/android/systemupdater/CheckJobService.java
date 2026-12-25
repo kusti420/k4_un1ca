@@ -49,6 +49,7 @@ public class CheckJobService extends JobService {
                 Ota.Meta m = Ota.query(transfer);
                 getMainExecutor().execute(() -> complete(params, transfer, m));
             } catch (Exception e) {
+                Ota.checkFailure(e);
                 getMainExecutor().execute(() -> complete(params, transfer, null));
             }
         }, "ota-check").start();
@@ -61,7 +62,10 @@ public class CheckJobService extends JobService {
         request = null;
         boolean retry = m == null;
         try {
-            if (m != null) m.publish(this);
+            if (m != null) {
+                m.publish(this);
+                DownloadService.dropOutdatedPart(this);
+            }
             if (m != null && m.offerable()) {
                 android.content.SharedPreferences prefs = Ota.prefs(this);
                 boolean same = m.version.equals(prefs.getString("notified", ""));
@@ -113,6 +117,7 @@ public class CheckJobService extends JobService {
                 }
             }
         } catch (Exception e) {
+            android.util.Log.w("SystemUpdater", "The found update could not be announced", e);
             retry = true;
         }
         jobFinished(params, retry);

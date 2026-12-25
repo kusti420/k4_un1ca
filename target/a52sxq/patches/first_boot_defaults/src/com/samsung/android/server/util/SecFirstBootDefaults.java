@@ -134,6 +134,8 @@ public final class SecFirstBootDefaults {
             // Every boot: the owner's phone-wide choices also reach users made later.
             SecUserSettings.start(context);
             SecHmaMigration.settleStamp();
+            // Every boot: the package filter must not ask the Settings provider under the package lock.
+            SecHmaSwitch.start(context);
             int level = SystemProperties.getInt(MARKER, 0);
             boolean pending = RETRY.isFile();
             if (level < 1 || pending) {

@@ -30,11 +30,15 @@ legacy=$cache/kernel-5.4-restore.zip
 parts="vendor_boot dtbo boot"  # boot last. A retry must always stay in the same mode.
 # sed, not awk: toybox recoveries have no awk
 get() { sed -n "/^\\[$(printf '%s' "$1" | sed 's/[.]/[.]/g')\\]\$/,/^\\[/{s/^$2=//p;}" "$conf" | head -n 1; }
+# set -e ends this script without a word. at <step> says where it is, the trap names it in the recovery log.
+STEP=start
+at() { STEP=$1; }
+trap 'rc=$?; [ "$rc" = 0 ] || printf "K4CAUSE action=kernel_switch step=rootfree_ota/%s expected=done got=exit:%s waiting_on=none since=unknown last_good=unknown src=kernel_selector\n" "$STEP" "$rc" >&2' EXIT
 # Only a completed comparison can establish that a replacement is needed.
 check() {
     local result
-    [ -n "$2" ] || return 2
-    result=$(sha256sum "$1") || return 2
+    [ -n "$2" ] || return 2  # the EXIT trap names the step
+    result=$(sha256sum "$1") || return 2  # the EXIT trap names the step
     [ "${result%% *}" = "$2" ]
 }
 # mv treats an existing directory as a container, not the requested filename.
@@ -46,7 +50,7 @@ file_target() {
 check_targets() {
     local seen="" identity
     if [ "${section:-5.4-rootfree}" = 5.4 ]; then
-        [ ! -e "$journal" ] && [ ! -L "$journal" ] || return 1
+        [ ! -e "$journal" ] && [ ! -L "$journal" ] || return 1  # the EXIT trap names the step
     else
         file_target "$journal"
         file_target "$next"
@@ -77,19 +81,19 @@ check_targets() {
 }
 save_restore() {
     dest=$1
-    file_target "$dest" || return 1
+    file_target "$dest" || return 1  # the EXIT trap names the step
     # A retry may have enough space for the existing verified copy only.
     digest=$(get 5.4 sha256)
     if [ -f "$dest" ] && check "$dest" "$digest"; then return 0; fi
     # Only this private partial is disposable. A new random name per retry
     # would strand a large incomplete ZIP after a recovery restart.
     staged=$dest.part
-    file_target "$staged" || return 1
-    rm -f "$staged" || return 1
-    (umask 077; set -C; : > "$staged") || return 1
+    file_target "$staged" || return 1  # the EXIT trap names the step
+    rm -f "$staged" || return 1  # the EXIT trap names the step
+    (umask 077; set -C; : > "$staged") || return 1  # the EXIT trap names the step
     if cp "$restore" "$staged" && check "$staged" "$digest" && mv -f "$staged" "$dest" && check "$dest" "$digest"; then return 0; fi
     rm -f "$staged"
-    return 1
+    return 1  # the EXIT trap names the step
 }
 # Match the exact record accepted by keep-kernel.sh preflight, including its newline.
 check_journal() {
@@ -112,10 +116,12 @@ stage_data_restore() {
     fi
 }
 prepare() {
+    at verify_package
     check "$candidate" "$(get "$section" sha256)"
     if [ "$section" = 5.4-rootfree ]; then check "$restore" "$(get 5.4 sha256)"; fi
     mkdir -p "$work"
     for part in $parts; do
+        at "unpack_$part"
         unzip -p "$candidate" "$part.img" > "$work/$part.img"
         check "$work/$part.img" "$(get "$section" "${part}_sha256")"
         want=$(get "$section" "${part}_size")
@@ -163,10 +169,12 @@ select_hash() {
     esac
 }
 write_images() {
+    at check_partitions
     check_targets "$@"
     if [ "$section" = 5.4 ]; then
         check "$restore" "$(get 5.4 sha256)"
     else
+        at verify_way_back
         check_journal
         source_zip=$next
         if [ ! -e "$next" ]; then source_zip=$rollback; fi
@@ -178,6 +186,7 @@ write_images() {
         stage_data_restore
     fi
     # Re-check all staged content before the first partition write, including on retries.
+    at verify_images
     vendor_hash=$(get "$section" vendor_boot_sha256)
     dtbo_hash=$(get "$section" dtbo_sha256)
     boot_hash=$(get "$section" boot_sha256)
@@ -186,6 +195,7 @@ write_images() {
     check "$work/boot.img" "$boot_hash"
     # Read all destinations before changing any of them. A failed read of
     # boot must not leave the first two partitions on a different revision.
+    at read_partitions
     changed=""
     for target in "$@"; do
         part=${target##*/}
@@ -193,7 +203,7 @@ write_images() {
         if check "$prefix$target" "$want"; then
             continue
         else
-            [ "$?" = 1 ] || return 1
+            [ "$?" = 1 ] || return 1  # the EXIT trap names the step
             changed="$changed $part"
         fi
     done
@@ -201,10 +211,12 @@ write_images() {
         part=${target##*/}
         case " $changed " in *" $part "*) ;; *) continue;; esac
         select_hash "$part"
-        dd if="$work/$part.img" of="$prefix$target" bs=1048576 conv=notrunc,fsync || return 1
-        check "$prefix$target" "$want" || return 1
+        at "write_$part"
+        dd if="$work/$part.img" of="$prefix$target" bs=1048576 conv=notrunc,fsync || return 1  # the EXIT trap names the step
+        check "$prefix$target" "$want" || return 1  # the EXIT trap names the step
     done
     if [ "$section" = 5.4 ]; then return 0; fi
+    at keep_way_back
     file_target "$source_zip"
     check "$source_zip" "$restore_hash"
     if [ "$source_zip" = "$next" ]; then mv -f "$next" "$rollback"; fi

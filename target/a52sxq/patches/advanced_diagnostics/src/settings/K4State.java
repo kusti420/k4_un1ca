@@ -33,7 +33,7 @@ public final class K4State {
     private static final String NA = "unavailable";
     private static final String RELEASE = "[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,5}(-degoogled)?";
     private static final String SETTINGS = "com.android.settings", UI = "com.android.systemui";
-    private static final String[][] GOOD_LOCK = {
+    static final String[][] GOOD_LOCK = {
         {"goodlock","android.goodlock"}, {"quickstar","android.qstuner"},
         {"lockstar","systemui.lockstar"}, {"navstar","systemui.navillera"},
         {"registar","android.app.galaxyregistry"}, {"homeup","android.app.homestar"},

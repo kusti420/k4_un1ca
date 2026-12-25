@@ -5,7 +5,6 @@
 LOG_STEP_IN "- Enabling portable Miracle floating features"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_ACCESSIBILITY_SUPPORT_AI_CORE_IMAGE_DESCRIPTION" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_CONFIG_MULTISOURCE_SEPARATOR" "{FastScanning_6, SourceSeparator_4, Version_1.3.0}"
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_MICMODE_QUICK_PANEL" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CLOCK_CONFIG_PACKAGE_NAME" "com.sec.android.app.clockpackage"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_AI_VERSION" "20271"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_WAKEUP_MULTIAGENT_VERSION" "1"
@@ -27,6 +26,16 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SAMSUNG_SEARCH_SEMANTIC_SEARCH
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_TOUCH_SENSTIVITY_MATERIAL" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_LOW_HEAT_MODE" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_VISION_CONFIG_STORYGEN" "RECAP"
+
+# Mic mode (Voice focus, All sound) in the quick panel during calls: the choice is only a parameter for the vendor's audio
+# HAL. A HAL without the call key ignores it. On SM7325 internet calls get no further either: the HAL and the kernel pass
+# the mode to the NXP voice module (0x1000b500), which neither the DSP firmware nor the calibration contains, so stock
+# does not offer mic modes. Without the key the framework goes by the target's own AUDIO_CONFIG_EFFECTS_VIDEOCALL.
+if grep -qsF "l_mic_input_control_mode_call" "$WORK_DIR/vendor/lib/hw/"*audio*.so "$WORK_DIR/vendor/lib64/hw/"*audio*.so; then
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_MICMODE_QUICK_PANEL" "TRUE"
+else
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_MICMODE_QUICK_PANEL" --delete
+fi
 
 # Video context analysis, the image clipper (lock screen depth effect / clock behind subject) and the foundational
 # segmentation backend (Gallery/Photo Editor Lasso, object selection for the Object eraser) only ship SNPE 2.x / HTP

@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="zz_return_idle">再生していません</string>
-    <string name="zz_return_radio">ラジオ（%1$s）</string>
-    <string name="zz_return_jack">3.5 mm</string>
-    <string name="zz_return_usb">USB DAC</string>
     <string name="zz_return_short">1分未満</string>
     <string name="zz_return_minutes">%1$d分</string>
-    <string name="zz_return_hours">%1$d時間</string>
     <string name="zz_return_elapsed">%1$d時間%2$d分</string>
 </resources>

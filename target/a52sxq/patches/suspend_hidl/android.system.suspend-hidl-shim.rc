@@ -6,6 +6,9 @@ service system_suspend_hidl /system/bin/hw/android.system.suspend-hidl-shim
     # The vendor clients' VNDK v30 libpower caches ISystemSuspend::getService() in a function static with no death
     # recipient, so after a shim restart their wakelock calls hit a dead proxy for good (and the shim's start-up
     # release of stale kernel wakelocks drops what they still think they hold).
+    # Only the services that take wake locks this way: clients.py derives them from the built files and
+    # stops the build when this list differs. The others would lose their users for nothing (the composer
+    # takes SurfaceFlinger and the running apps with it).
     # Recover only live clients. Unconditional restart starts stopped services, including the
     # RIL while Abyss owns the modem. --only-if-running alone also sees stopping processes
     # until init reaps them. Filter on the published state at a single recovery event so
@@ -22,32 +25,11 @@ on suspend-hidl-recover && property:init.svc.vendor.audio-hal=running
 on suspend-hidl-recover && property:init.svc.sec-camera-provider-4-0=running
     restart --only-if-running sec-camera-provider-4-0
 
-on suspend-hidl-recover && property:init.svc.gnss_service=running
-    restart --only-if-running gnss_service
-
-on suspend-hidl-recover && property:init.svc.nfc_hal_service=running
-    restart --only-if-running nfc_hal_service
-
-on suspend-hidl-recover && property:init.svc.vendor.qti.hardware.display.composer=running
-    restart --only-if-running vendor.qti.hardware.display.composer
-
-on suspend-hidl-recover && property:init.svc.display-color-hal-1-0=running
-    restart --only-if-running display-color-hal-1-0
-
-on suspend-hidl-recover && property:init.svc.perf-hal-2-2=running
-    restart --only-if-running perf-hal-2-2
-
 on suspend-hidl-recover && property:init.svc.drk_hal=running
     restart --only-if-running drk_hal
 
 on suspend-hidl-recover && property:init.svc.emservice=running
     restart --only-if-running emservice
 
-on suspend-hidl-recover && property:init.svc.cass=running
-    restart --only-if-running cass
-
-on suspend-hidl-recover && property:init.svc.vendor.ipacm=running
-    restart --only-if-running vendor.ipacm
-
-on suspend-hidl-recover && property:init.svc.vendor.cnss_diag=running
-    restart --only-if-running vendor.cnss_diag
+on suspend-hidl-recover && property:init.svc.vendor.sensors-hal-2-0-multihal=running
+    restart --only-if-running vendor.sensors-hal-2-0-multihal

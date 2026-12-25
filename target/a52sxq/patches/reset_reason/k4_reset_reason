@@ -19,6 +19,7 @@
 #   sys.k4.reset_unexpected  1 = reset proven, 0 = orderly restart proven, unknown = anything else
 #   sys.k4.reset_uptime      seconds the previous boot ran until the reset (only when the entry belongs to it)
 #   sys.k4.reset_entry_0..9  bootloader entries, newest first: n= c= up= f= q= s= cpu=, or "missing"
+#   sys.k4.reset_cause       power controller registers of the newest entry: n=<n> arc=<cx:mx:ebi:xo|-> ddr=<4 words|->
 #   persist.sys.bootreset_boot_0..5, _verdict_0..5  the last six boots, newest first
 #   persist.sys.bootreset_state  "<boot id> <counter> <start>" of the last boot that ran this
 # Testing: RR_ROOT=<dir> prefixes /proc and /dev paths, reads properties from <dir>/props (name=value), takes the
@@ -121,13 +122,17 @@ cause_name() { # text of "Upload Cause" -> a name from this list, never the text
 stamp() { # stamp <seconds.fraction> : S = seconds, MS = milliseconds, FRAC = 1 if there is a fraction
     S="${1%%.*}"; v="${1#*.}"
     case "$1" in *.*) ;; *) return 1 ;; esac
-    isnum "$S" && [ ${#S} -le 9 ] && case "$v" in ''|*[!0-9]*) false ;; esac || return 1
+    isnum "$S" && [ ${#S} -le 9 ] && case "$v" in ''|*[!0-9]*) false ;; esac || return 1  # not a time stamp: the line is skipped
     FRAC=0; case "$v" in *[1-9]*) FRAC=1 ;; esac
     v="${v}000"; v="1${v%"${v#???}"}"; MS=$((v - 1000))
 }
+words() { # words <text> : W = its four hex words joined by ":", false for anything else
+    W="$(echo "$1" | sed -nE 's/^ *(0x[0-9a-f]{1,8}) (0x[0-9a-f]{1,8}) (0x[0-9a-f]{1,8}) (0x[0-9a-f]{1,8}) *$/\1:\2:\3:\4/p')"
+    [ -n "$W" ]
+}
 parse() { # parse <entry text> : e_* variables
     e_rwc=""; e_cause=""; e_gcc=""; e_hasgcc=0; e_flags=""; e_up=""; e_ceil=""; e_upms=""
-    e_ddr=""; e_ddrms=""; e_sleeps=""; e_cpu=""
+    e_ddr=""; e_ddrms=""; e_sleeps=""; e_cpu=""; e_arc=""; e_seq=""
     aop=0
     set -f; oifs="$IFS"; IFS="$NL"
     for l in $1; do
@@ -157,6 +162,8 @@ parse() { # parse <entry text> : e_* variables
             *"DDR PowerCollapse["*"Restore["*)
                 v="${l#*"PowerCollapse["}"; a="${v%%"]"*}"; v="${l#*"Restore["}"; v="${v%%"]"*}"
                 isnum "$a" && isnum "$v" && e_sleeps="$a:$v" ;;
+            *": ARC_STATUS_AT_TIMEOUT "*) words "${l##*ARC_STATUS_AT_TIMEOUT }" && [ -z "$e_arc" ] && e_arc="$W" ;;
+            *": DDRAUX_SEQUENCER_STATUS "*) words "${l##*DDRAUX_SEQUENCER_STATUS }" && [ -z "$e_seq" ] && e_seq="$W" ;;
             CPU[0-7]": [Running]"*) e_cpu="${e_cpu}R" ;;
             CPU[0-7]": [Power Collapsed]"*) e_cpu="${e_cpu}p" ;;
         esac
@@ -170,7 +177,7 @@ add() { # add <name> <value> : append to LINE if the whole field fits in a prope
 }
 slot() { dd if="$DEV" bs=4096 skip=$((4 + ($1 - 1) % 10)) count=1 2>/dev/null | strings -n 4; }
 
-NEWEST=""
+NEWEST=""; ARC=""
 if isnum "$NOW"; then
     k=0
     while [ $k -lt 10 ] && [ $((NOW - k)) -gt 0 ]; do
@@ -197,6 +204,7 @@ if isnum "$NOW"; then
             [ "$CUT" = 1 ] && LINE="$LINE more=cut"
         fi
         sp "sys.k4.reset_entry_$k" "$LINE"
+        [ $k = 0 ] && [ "$LINE" != missing ] && [ -n "$e_arc$e_seq" ] && ARC="n=$n arc=${e_arc:--} ddr=${e_seq:--}"
         [ "$BOOT" = 1 ] || echo "entry $k: $LINE"
         k=$((k + 1))
     done
@@ -258,6 +266,7 @@ sp sys.k4.reset_counter "$COUNTER"
 sp sys.k4.reset_round "$ROUND"
 sp sys.k4.reset_raw "$RAW"
 sp sys.k4.reset_unexpected "$UNEXP"
+[ -n "$ARC" ] && sp sys.k4.reset_cause "$ARC"
 [ -n "$UPTIME" ] && sp sys.k4.reset_uptime "$UPTIME"
 sp sys.k4.reset_verdict "$V $WHY"
 

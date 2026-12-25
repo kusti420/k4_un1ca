@@ -363,7 +363,33 @@
 
     return-object p0
 
+    # Auto Blocker (Rampart) refuses to run when this contains "orange". Only
+    # its own process gets this answer: Secure Folder, SCPM, Secure Wi-Fi and
+    # SmartThings share the flag above and keep reading the real state.
     :cond_4
+    const-string v0, "ro.boot.verifiedbootstate"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :sec_ext_not_boot_state
+
+    const-string v0, "com.samsung.android.rampart"
+
+    sget-object v1, Lcom/samsung/android/core/compat/KnoxPatchHooks;->sPackageName:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const-string p0, "green"
+
+    return-object p0
+
+    :sec_ext_not_boot_state
     const-string v0, "ro.config.iccc_version"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

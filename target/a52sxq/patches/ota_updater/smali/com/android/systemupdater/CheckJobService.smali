@@ -24,40 +24,40 @@
 .method private complete(Landroid/app/job/JobParameters;Lcom/android/systemupdater/Ota$Transfer;Lcom/android/systemupdater/Ota$Meta;)V
     .registers 21
 
-    move-object/from16 v0, p0
+    move-object/from16 v1, p0
 
-    move-object/from16 v1, p1
+    move-object/from16 v2, p1
 
-    move-object/from16 v2, p3
+    move-object/from16 v0, p3
 
     const-string v3, "updates"
 
     const-string v4, "notified"
 
-    iget-object v5, v0, Lcom/android/systemupdater/CheckJobService;->active:Landroid/app/job/JobParameters;
+    iget-object v5, v1, Lcom/android/systemupdater/CheckJobService;->active:Landroid/app/job/JobParameters;
 
-    if-ne v5, v1, :cond_11f
+    if-ne v5, v2, :cond_136
 
-    iget-object v5, v0, Lcom/android/systemupdater/CheckJobService;->request:Lcom/android/systemupdater/Ota$Transfer;
+    iget-object v5, v1, Lcom/android/systemupdater/CheckJobService;->request:Lcom/android/systemupdater/Ota$Transfer;
 
     move-object/from16 v6, p2
 
     if-eq v5, v6, :cond_16
 
-    goto/16 :goto_11f
+    goto/16 :goto_136
 
     :cond_16
     const/4 v5, 0x0
 
-    iput-object v5, v0, Lcom/android/systemupdater/CheckJobService;->active:Landroid/app/job/JobParameters;
+    iput-object v5, v1, Lcom/android/systemupdater/CheckJobService;->active:Landroid/app/job/JobParameters;
 
-    iput-object v5, v0, Lcom/android/systemupdater/CheckJobService;->request:Lcom/android/systemupdater/Ota$Transfer;
+    iput-object v5, v1, Lcom/android/systemupdater/CheckJobService;->request:Lcom/android/systemupdater/Ota$Transfer;
 
     const/4 v6, 0x0
 
     const/4 v7, 0x1
 
-    if-nez v2, :cond_21
+    if-nez v0, :cond_21
 
     move v8, v7
 
@@ -67,25 +67,35 @@
     move v8, v6
 
     :goto_22
-    if-eqz v2, :cond_27
+    if-eqz v0, :cond_2e
 
     :try_start_24
-    invoke-virtual {v2, v0}, Lcom/android/systemupdater/Ota$Meta;->publish(Landroid/content/Context;)V
+    invoke-virtual {v0, v1}, Lcom/android/systemupdater/Ota$Meta;->publish(Landroid/content/Context;)V
 
-    :cond_27
-    if-eqz v2, :cond_11b
+    invoke-static {v1}, Lcom/android/systemupdater/DownloadService;->dropOutdatedPart(Landroid/content/Context;)V
 
-    invoke-virtual {v2}, Lcom/android/systemupdater/Ota$Meta;->offerable()Z
+    goto :goto_2e
+
+    :catch_2b
+    move-exception v0
+
+    goto/16 :goto_12a
+
+    :cond_2e
+    :goto_2e
+    if-eqz v0, :cond_132
+
+    invoke-virtual {v0}, Lcom/android/systemupdater/Ota$Meta;->offerable()Z
 
     move-result v9
 
-    if-eqz v9, :cond_11b
+    if-eqz v9, :cond_132
 
-    invoke-static {v0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-static {v1}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v9
 
-    iget-object v10, v2, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+    iget-object v10, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
     const-string v11, ""
 
@@ -96,66 +106,66 @@
     invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
-    :try_end_3f
-    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_3f} :catch_11c
+    :try_end_46
+    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_46} :catch_2b
 
     const-string v11, "notified_sha"
 
-    if-eqz v10, :cond_47
+    if-eqz v10, :cond_4e
 
-    :try_start_43
+    :try_start_4a
     invoke-interface {v9, v11, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    :cond_47
+    :cond_4e
     sget-object v12, Lcom/android/systemupdater/DownloadService;->inFlight:Lcom/android/systemupdater/Ota$Transfer;
 
-    invoke-static {v0, v2}, Lcom/android/systemupdater/Ota;->readyFor(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)Z
+    invoke-static {v1, v0}, Lcom/android/systemupdater/Ota;->readyFor(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)Z
 
     move-result v13
 
-    if-eqz v13, :cond_64
+    if-eqz v13, :cond_6b
 
-    if-eqz v10, :cond_11b
+    if-eqz v10, :cond_132
 
-    if-nez v5, :cond_11b
+    if-nez v5, :cond_132
 
-    if-nez v12, :cond_11b
+    if-nez v12, :cond_132
 
     invoke-interface {v9}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v3
 
-    iget-object v2, v2, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
+    iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
-    :goto_5b
-    invoke-interface {v3, v11, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v3, v11, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :goto_66
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    goto/16 :goto_11b
+    goto/16 :goto_132
 
-    :cond_64
-    if-eqz v10, :cond_81
+    :cond_6b
+    if-eqz v10, :cond_88
 
-    if-nez v5, :cond_81
+    if-nez v5, :cond_88
 
-    if-eqz v12, :cond_81
+    if-eqz v12, :cond_88
 
     iget-object v5, v12, Lcom/android/systemupdater/Ota$Transfer;->downloadSha:Ljava/lang/String;
 
-    if-nez v5, :cond_74
+    if-nez v5, :cond_7b
 
     iput-boolean v7, v12, Lcom/android/systemupdater/Ota$Transfer;->deferredCheck:Z
 
-    invoke-virtual {v0, v1, v7}, Lcom/android/systemupdater/CheckJobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
+    invoke-virtual {v1, v2, v7}, Lcom/android/systemupdater/CheckJobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
 
     return-void
 
-    :cond_74
+    :cond_7b
     invoke-interface {v9}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v13
@@ -168,36 +178,40 @@
 
     iput-object v5, v12, Lcom/android/systemupdater/Ota$Transfer;->notifiedBaseline:Ljava/lang/String;
 
-    :cond_81
-    if-eqz v10, :cond_8c
+    :cond_88
+    if-eqz v10, :cond_97
 
-    if-nez v5, :cond_8c
+    if-nez v5, :cond_97
 
     invoke-interface {v9}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v3
 
-    iget-object v2, v2, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
+    iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
-    goto :goto_5b
+    invoke-interface {v3, v11, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    :cond_8c
-    if-eqz v10, :cond_96
+    move-result-object v0
 
-    iget-object v9, v2, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
+    goto :goto_66
+
+    :cond_97
+    if-eqz v10, :cond_a1
+
+    iget-object v9, v0, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
     invoke-virtual {v9, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-nez v5, :cond_11b
+    if-nez v5, :cond_132
 
-    :cond_96
-    invoke-static {v0}, Lcom/android/systemupdater/DownloadService;->ensureChannel(Landroid/content/Context;)V
+    :cond_a1
+    invoke-static {v1}, Lcom/android/systemupdater/DownloadService;->ensureChannel(Landroid/content/Context;)V
 
     const-class v5, Landroid/app/NotificationManager;
 
-    invoke-virtual {v0, v5}, Lcom/android/systemupdater/CheckJobService;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    invoke-virtual {v1, v5}, Lcom/android/systemupdater/CheckJobService;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v5
 
@@ -207,7 +221,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_11b
+    if-eqz v9, :cond_132
 
     invoke-virtual {v5, v3}, Landroid/app/NotificationManager;->getNotificationChannel(Ljava/lang/String;)Landroid/app/NotificationChannel;
 
@@ -217,13 +231,13 @@
 
     move-result v9
 
-    if-eqz v9, :cond_11b
+    if-eqz v9, :cond_132
 
     new-instance v9, Landroid/app/Notification$Builder;
 
-    invoke-direct {v9, v0, v3}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {v9, v1, v3}, Landroid/app/Notification$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    invoke-static {v0, v6}, Lcom/android/systemupdater/DownloadService;->updateIcon(Landroid/content/Context;Z)I
+    invoke-static {v1, v6}, Lcom/android/systemupdater/DownloadService;->updateIcon(Landroid/content/Context;Z)I
 
     move-result v3
 
@@ -235,7 +249,7 @@
 
     new-array v10, v6, [Ljava/lang/Object;
 
-    invoke-static {v0, v9, v10}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1, v9, v10}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v9
 
@@ -245,9 +259,9 @@
 
     const-string v9, "ota_alert_version"
 
-    iget-object v10, v2, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+    iget-object v10, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
-    iget-wide v13, v2, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iget-wide v13, v0, Lcom/android/systemupdater/Ota$Meta;->size:J
 
     const-wide/32 v15, 0x100000
 
@@ -261,7 +275,7 @@
 
     move-result-object v10
 
-    invoke-static {v0, v9, v10}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1, v9, v10}, Lcom/android/systemupdater/DownloadService;->alert(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v9
 
@@ -277,11 +291,11 @@
 
     const-class v10, Lcom/android/systemupdater/MainActivity;
 
-    invoke-direct {v9, v0, v10}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    invoke-direct {v9, v1, v10}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     const/high16 v10, 0x4000000
 
-    invoke-static {v0, v6, v9, v10}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+    invoke-static {v1, v6, v9, v10}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object v6
 
@@ -301,12 +315,12 @@
 
     invoke-virtual {v5, v6, v3}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
 
-    if-eqz v12, :cond_109
+    if-eqz v12, :cond_114
 
     iput-boolean v7, v12, Lcom/android/systemupdater/Ota$Transfer;->availabilityPosted:Z
 
-    :cond_109
-    invoke-static {v0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    :cond_114
+    invoke-static {v1}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v3
 
@@ -314,27 +328,40 @@
 
     move-result-object v3
 
-    iget-object v5, v2, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
+    iget-object v5, v0, Lcom/android/systemupdater/Ota$Meta;->version:Ljava/lang/String;
 
     invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v3
 
-    iget-object v2, v2, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
-    :try_end_119
-    .catch Ljava/lang/Exception; {:try_start_43 .. :try_end_119} :catch_11c
+    iget-object v0, v0, Lcom/android/systemupdater/Ota$Meta;->sha256:Ljava/lang/String;
 
-    goto/16 :goto_5b
+    invoke-interface {v3, v11, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    :cond_11b
-    :goto_11b
+    move-result-object v0
+    :try_end_128
+    .catch Ljava/lang/Exception; {:try_start_4a .. :try_end_128} :catch_2b
+
+    goto/16 :goto_66
+
+    :goto_12a
+    const-string v3, "SystemUpdater"
+
+    const-string v4, "The found update could not be announced"
+
+    invoke-static {v3, v4, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    goto :goto_133
+
+    :cond_132
+    :goto_132
     move v7, v8
 
-    :catch_11c
-    invoke-virtual {v0, v1, v7}, Lcom/android/systemupdater/CheckJobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
+    :goto_133
+    invoke-virtual {v1, v2, v7}, Lcom/android/systemupdater/CheckJobService;->jobFinished(Landroid/app/job/JobParameters;Z)V
 
-    :cond_11f
-    :goto_11f
+    :cond_136
+    :goto_136
     return-void
 .end method
 
@@ -434,6 +461,10 @@
     return-void
 
     :catch_14
+    move-exception v0
+
+    invoke-static {v0}, Lcom/android/systemupdater/Ota;->checkFailure(Ljava/lang/Exception;)Lcom/android/systemupdater/Ota$Reason;
+
     invoke-virtual {p0}, Lcom/android/systemupdater/CheckJobService;->getMainExecutor()Ljava/util/concurrent/Executor;
 
     move-result-object v0

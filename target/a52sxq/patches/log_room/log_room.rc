@@ -1,0 +1,9 @@
+# Room in logd so that the log still holds the hours before a problem. Measured 2026-12-24/25 on 9.3.246/247: main went back
+# 0.8 to 2.6 h in daily use, events 3 h, radio 4 h. Only while no size was chosen in Developer options (persist.logd.size*):
+# a size per buffer would win over that choice. logd-reinit is logd's own service; it takes the new sizes and keeps the lines.
+on property:ro.persistent_properties.ready=true && property:persist.logd.size="" && property:persist.logd.size.main="" && property:persist.logd.size.system="" && property:persist.logd.size.radio="" && property:persist.logd.size.events=""
+    setprop ro.logd.size.main 16M
+    setprop ro.logd.size.system 4M
+    setprop ro.logd.size.radio 2M
+    setprop ro.logd.size.events 2M
+    start logd-reinit

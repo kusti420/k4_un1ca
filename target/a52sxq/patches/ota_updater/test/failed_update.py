@@ -39,6 +39,8 @@ public class Screens {
         static long part;
         static Prefs prefs(Screens s){return prefs;}
         static long reusableBytes(Screens s,Meta m){return part;}
+        static boolean complete;
+        static boolean recheckable(Screens s,Meta m){return complete;}
         static class Reason { boolean failed=true; String text(Screens s){return "NETWORK";} }
     }
     ConnectivityManager net=new ConnectivityManager();
@@ -89,6 +91,11 @@ public class Screens {
         s.renderAvailable(state);
         check("available with a download error", s.shown, true);
         if (!s.shown.toString().contains("NETWORK")) { failed++; System.out.println("FAIL download error lost"); }
+        // A complete file that is only checked: the reason of the last stop, and no word about mobile data.
+        Ota.complete = s.net.metered = true;
+        s.renderAvailable(state);
+        if (!s.shown.toString().contains("NETWORK") || !s.shown.toString().contains("ota_recheck_body")
+                || s.shown.toString().contains("MOBILE")) { failed++; System.out.println("FAIL recheck: " + s.shown); }
         System.out.println("failed-update screens: " + failed + " failures");
         System.exit(failed == 0 ? 0 : 1);
     }

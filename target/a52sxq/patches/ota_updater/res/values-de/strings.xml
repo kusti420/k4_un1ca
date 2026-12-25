@@ -57,4 +57,7 @@ Dies kann einige Minuten dauern."</string>
     <string name="ota_fail_queued">Es wartet bereits eine andere Recovery-Aufgabe. Starte das Telefon in die Recovery neu, damit sie ausgeführt wird, und versuche es dann erneut. Wenn sie nicht von dir stammt, sichere vorher deine Daten, denn sie könnte sie löschen.</string>
     <string name="ota_fail_other">Ein Fehler ist aufgetreten. Versuche es später erneut.</string>
     <string name="ota_pause_time_limit">Das System hat den Download angehalten, weil das Zeitlimit erreicht wurde. Du kannst ihn jetzt fortsetzen.</string>
+    <string name="ota_fail_storage">Der Speicher ist voll. Gib %1$d MB frei und versuche es erneut.</string>
+    <string name="ota_recheck_body">Das Update ist bereits auf deinem Telefon. Es wird noch einmal überprüft und nur dann erneut heruntergeladen, wenn die Datei beschädigt ist.</string>
+    <string name="ota_recheck_button">Datei prüfen</string>
 </resources>

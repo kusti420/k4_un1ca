@@ -1,0 +1,329 @@
+java	abyss/app/src/org/ichthys/abyss/BatteryActivity.java	catch (PackageManager.NameNotFoundException | SecurityException ignored) {}	1	quiet	the app is not installed or not readable: handled as absent
+java	abyss/app/src/org/ichthys/abyss/BatteryActivity.java	catch (RuntimeException unavailable) { line = new LinearLayout(this); }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/BatterySession.java	catch (IOException | SecurityException e) { invalid = true; }	1	quiet	the caller is told that the ledger is not complete
+java	abyss/app/src/org/ichthys/abyss/BatterySession.java	catch (NoSuchFileException absent) { return false; }	1	quiet	no such file yet: nothing recorded
+java	abyss/app/src/org/ichthys/abyss/BatterySession.java	catch (RuntimeException invalid) { return null; }	1	quiet	a damaged record is left out
+java	abyss/app/src/org/ichthys/abyss/BluetoothRows.java	catch (java.nio.file.NoSuchFileException e) { return null; }	1	quiet	no such file yet: nothing recorded
+java	abyss/app/src/org/ichthys/abyss/Captures.java	catch (NumberFormatException e) { return 0; }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/Captures.java	catch (java.nio.file.NoSuchFileException e) { return new byte[0]; }	1	quiet	no such file yet: nothing recorded
+java	abyss/app/src/org/ichthys/abyss/EnterCountdownActivity.java	catch (RuntimeException e) { name = null; }	1	quiet	no such text: the caller has its own word
+java	abyss/app/src/org/ichthys/abyss/EntryActivity.java	catch (java.io.IOException | RuntimeException e) { return null; }	1	quiet	no such file yet: nothing recorded
+java	abyss/app/src/org/ichthys/abyss/GoDark.java	catch (RuntimeException e) { return false; }	1	quiet	the state cannot be read now: treated as not known, asked again
+java	abyss/app/src/org/ichthys/abyss/GoDark.java	catch (RuntimeException unavailable) { boot = -1; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	abyss/app/src/org/ichthys/abyss/GoDark.java	catch (RuntimeException unavailable) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	abyss/app/src/org/ichthys/abyss/ModuleInstallActivity.java	catch (NumberFormatException e) { return 0; }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/ModuleSpec.java	catch (IllegalArgumentException e) { return false; }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/NetLog.java	catch (IOException ignored) { }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/NetLog.java	catch (IOException | SecurityException ignored) { return false; }	1	quiet	full disk or no access: the caller gets false, the logger goes on
+java	abyss/app/src/org/ichthys/abyss/NetLog.java	catch (NumberFormatException e) { return 999; }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/NetLog.java	catch (SecurityException ignored) { return null; }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/NetLogProvider.java	catch (FileNotFoundException ignored) { }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/NetLogService.java	catch (IOException | RuntimeException ignored) { }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/NetLogService.java	catch (InterruptedException e) { return; }	2	quiet	interrupted: the caller is being stopped
+java	abyss/app/src/org/ichthys/abyss/NetLogService.java	catch (java.net.SocketTimeoutException e) { return "LOSS"; }	1	quiet	the result is the measurement: it goes into the log below
+java	abyss/app/src/org/ichthys/abyss/Page.java	catch (NumberFormatException e) { n = Integer.parseInt(def); }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/Page.java	catch (NumberFormatException e) { return null; }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/Page.java	catch (RuntimeException e) { name = null; }	1	quiet	no such text: the caller has its own word
+java	abyss/app/src/org/ichthys/abyss/Sections.java	catch (RuntimeException e) { mods = new ArrayList<>(); }	1	quiet	cannot be read now: treated as not known
+java	abyss/app/src/org/ichthys/abyss/Status.java	catch (NoSuchFileException e) { return 0; }	1	quiet	not a valid value: the default counts
+java	abyss/app/src/org/ichthys/abyss/Status.java	catch (NoSuchFileException e) { return null; }	1	quiet	no such file yet: nothing recorded
+java	abyss/app/src/org/ichthys/abyss/WifiHandoff.java	catch (InterruptedException e) { Thread.currentThread().interrupt(); return true; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	abyss/app/src/org/ichthys/abyss/WifiHandoff.java	catch (ReflectiveOperationException | RuntimeException e) { return false; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	abyss/app/src/org/ichthys/abyss/WifiHandoff.java	catch (ReflectiveOperationException | RuntimeException e) { return null; }	4	quiet	this system does not have the call or refuses it: the plain way is used
+java	abyss/app/src/org/ichthys/abyss/WifiHandoff.java	catch (ReflectiveOperationException | RuntimeException e) { return true; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	abyss/app/src/org/ichthys/abyss/WifiHandoff.java	catch (RuntimeException ex) { ca = null; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	abyss/settings/src/com/samsung/android/settings/extended/AbyssEnableController.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (IOException | RuntimeException failure) { trace.readError = true; }	1	quiet	anr.txt says trace=partial_read_error
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (IOException | RuntimeException | LinkageError failure) { out.append("trace=unreadable\n"); }	1	quiet	the line it writes is the message (anr.txt)
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (RuntimeException | LinkageError failure) { out.append("reason=unavailable\n"); }	1	quiet	the line it writes is the message (anr.txt)
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (RuntimeException | LinkageError failure) { out.append("status=history_unavailable\n"); return; }	1	quiet	the line it writes is the message (anr.txt)
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (SecurityException denied) { out.append("status=no_permission\n"); return; }	1	quiet	the line it writes is the message (anr.txt)
+java	advanced_diagnostics/src/settings/K4Anr.java	catch (SecurityException denied) { out.append("trace=no_permission\n"); }	1	quiet	the line it writes is the message (anr.txt)
+java	advanced_diagnostics/src/settings/K4Art.java	catch (IOException | RuntimeException | LinkageError | InterruptedException ignored) {}	1	quiet	no whole answer: every art_ line is written as unknown
+java	advanced_diagnostics/src/settings/K4Art.java	catch (InterruptedException e) { Thread.currentThread().interrupt(); }	1	quiet	no whole answer: every art_ line is written as unknown
+java	advanced_diagnostics/src/settings/K4BoardFacts.java	catch (RuntimeException | LinkageError ignored) {}	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4Boot.java	catch (IOException | RuntimeException e) { return "unavailable"; }	2	quiet	boot.txt says unavailable
+java	advanced_diagnostics/src/settings/K4DeviceFacts.java	catch (RuntimeException | LinkageError denied) {}	4	quiet	one group of facts: the schema writes each missing field as unknown
+java	advanced_diagnostics/src/settings/K4DiagnosticsActivity.java	catch (RuntimeException failure) { Toast.makeText(this,sendFailedText(),Toast.LENGTH_LONG).show(); }	1	quiet	the message is on the screen
+java	advanced_diagnostics/src/settings/K4DiagnosticsActivity.java	catch (java.io.IOException | RuntimeException | LinkageError failure) { cachePending=true; }	1	quiet	the page says that the reports were not deleted and offers to try again
+java	advanced_diagnostics/src/settings/K4Failures.java	catch (InterruptedException e) { Thread.currentThread().interrupt(); }	1	quiet	stopped: the caller writes the lines as unavailable
+java	advanced_diagnostics/src/settings/K4Failures.java	catch (RuntimeException | LinkageError failure) { put(out,"fail_box",NA); for (String[] row : TAGS) put(out,"fail_" + row[0],NA); return out.toString(); }	1	quiet	the count is written as unavailable, never as none
+java	advanced_diagnostics/src/settings/K4Failures.java	catch (RuntimeException | LinkageError failure) { value = NA; }	2	quiet	the count is written as unavailable, never as none
+java	advanced_diagnostics/src/settings/K4Freeze.java	catch (IOException | RuntimeException failure) { return null; }	1	quiet	the dump is not whole: its freeze_ lines are written as unavailable
+java	advanced_diagnostics/src/settings/K4Freeze.java	catch (IOException | RuntimeException | InterruptedException ignored) {}	1	quiet	the dump is not whole: its freeze_ lines are written as unavailable
+java	advanced_diagnostics/src/settings/K4Freeze.java	catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); return null; }	1	quiet	the dump is not whole: its freeze_ lines are written as unavailable
+java	advanced_diagnostics/src/settings/K4HardwareFacts.java	catch (IOException | SecurityException unavailable) { return null; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4InstallFacts.java	catch (RuntimeException | LinkageError unavailable) {}	7	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4KernelFacts.java	catch (IOException | RuntimeException ignored) { for (String key : keys) m.put(key, UNKNOWN); }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4KernelFacts.java	catch (IOException | RuntimeException ignored) { return false; }	1	quiet	not the modem mount: modem_fw stays unknown
+java	advanced_diagnostics/src/settings/K4KernelFacts.java	catch (IOException | RuntimeException ignored) {}	1	quiet	empty text: its fields are written as unknown
+java	advanced_diagnostics/src/settings/K4KernelFacts.java	catch (RuntimeException | LinkageError ignored) { return UNKNOWN; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4KernelFacts.java	catch (RuntimeException | LinkageError ignored) {}	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Media.java	catch (Exception e) { return UNKNOWN; }	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4Media.java	catch (InterruptedException e) { Thread.currentThread().interrupt(); }	1	quiet	stopped: the lines are written as unavailable
+java	advanced_diagnostics/src/settings/K4Media.java	catch (RuntimeException ignored) {}	5	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4Radio.java	catch (InterruptedException stopped) { Thread.currentThread().interrupt(); return "status=unavailable\n"; }	1	quiet	the answer is status=unavailable
+java	advanced_diagnostics/src/settings/K4Radio.java	catch (ReflectiveOperationException unavailable) { return UNKNOWN; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Radio.java	catch (ReflectiveOperationException | RuntimeException unavailable) { return null; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Radio.java	catch (RuntimeException | LinkageError unavailable) { out.append(p).append("sim=unknown\n"); continue; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Radio.java	catch (RuntimeException | LinkageError unavailable) { value = UNKNOWN; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Report.java	catch (NumberFormatException ignored) { start = -1; }	1	quiet	twelve digits always fit; -1 is written as unknown
+java	advanced_diagnostics/src/settings/K4Report.java	catch (RemoteException | RuntimeException | LinkageError error) { status = "read_failed"; }	1	quiet	the line it writes is the message (summary.txt or anr.txt)
+java	advanced_diagnostics/src/settings/K4Report.java	catch (RuntimeException | LinkageError failure) { return "K4ANR v1\nstatus=unavailable\n"; }	1	quiet	the line it writes is the message (summary.txt or anr.txt)
+java	advanced_diagnostics/src/settings/K4Report.java	catch (RuntimeException | LinkageError failure) { return null; }	2	quiet	summary.txt says unknown for the missing file
+java	advanced_diagnostics/src/settings/K4State.java	catch (IOException | RuntimeException failure) {}	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (IOException | RuntimeException ignored) {}	3	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (IOException | RuntimeException unavailable) { return NA; }	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (IOException | RuntimeException | InterruptedException ignored) {}	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }	1	quiet	stopped: batterystats is written as unavailable
+java	advanced_diagnostics/src/settings/K4State.java	catch (PackageManager.NameNotFoundException e) { value="not_visible"; }	1	quiet	the word not_visible is written
+java	advanced_diagnostics/src/settings/K4State.java	catch (PackageManager.NameNotFoundException | RuntimeException ignored) {}	1	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (RuntimeException ignored) {}	5	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4State.java	catch (RuntimeException | LinkageError ignored) {}	2	quiet	the field was preset to unknown or unavailable and is written so
+java	advanced_diagnostics/src/settings/K4Wake.java	catch (IOException | RuntimeException unavailable) { return "u"; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Wake.java	catch (IOException | RuntimeException unavailable) { return NA; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Wake.java	catch (IOException | RuntimeException | LinkageError unreadable) { s.closed++; }	1	quiet	counted: the second number of wake_N_read
+java	advanced_diagnostics/src/settings/K4Wake.java	catch (RuntimeException | LinkageError failure) { return "wake_sources="+NA+"\n"; }	1	quiet	the field is written as unknown or unavailable in the report
+java	advanced_diagnostics/src/settings/K4Wifi.java	catch (ReflectiveOperationException | RuntimeException unavailable) { return reason >= 0 && reason <= 999 ? "reason_"+reason : UNKNOWN; }	1	quiet	the number of the reason is written instead of its name
+java	advanced_diagnostics/src/settings/K4Wifi.java	catch (ReflectiveOperationException | RuntimeException unavailable) { unread++; }	1	quiet	counted: wifi_saved_unread says how many
+java	advanced_diagnostics/src/settings/K4Wifi.java	catch (RuntimeException | LinkageError unavailable) { out.append("wifi_saved=unknown\n"); return; }	1	quiet	the line it writes is the message (state.txt)
+java	advanced_diagnostics/src/ui/K4Audio.java	catch (RuntimeException | LinkageError unavailable) { incomplete = true; }	4	quiet	the timeline gets audio_gap with the next call
+java	advanced_diagnostics/src/ui/K4Audio.java	catch (RuntimeException | LinkageError unavailable) { value = UNKNOWN; }	1	quiet	the timeline gets unknown and audio_gap
+java	advanced_diagnostics/src/ui/K4Baseline.java	catch (RuntimeException unavailable) { n = -1; }	1	quiet	without the number of the start nothing is compared across it, and nothing is claimed
+java	advanced_diagnostics/src/ui/K4Discharge.java	catch (RuntimeException unavailable) { return -1; }	1	quiet	no counter: the interval gets no verdict or unknown, never a good one
+java	advanced_diagnostics/src/ui/K4Events.java	catch (RuntimeException | LinkageError failure) { event("screen","unknown"); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Events.java	catch (RuntimeException | LinkageError failure) { event("watch","unknown"); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Events.java	catch (RuntimeException | LinkageError unavailable) { persist = null; }	1	quiet	what_happened.txt says that no timeline is kept
+java	advanced_diagnostics/src/ui/K4Flow.java	catch (RuntimeException unavailable) { iface = last = null; }	1	quiet	this sample is left out, the next one starts anew; default_net says it when the network cannot be asked at all
+java	advanced_diagnostics/src/ui/K4Freeze.java	catch (Exception | LinkageError failure) { answer = null; }	1	quiet	the timeline gets freeze=failed and the notification says it
+java	advanced_diagnostics/src/ui/K4Freeze.java	catch (RuntimeException | LinkageError unavailable) {}	1	quiet	only the text of the notification: the timeline has freeze=saved or failed
+java	advanced_diagnostics/src/ui/K4Moments.java	catch (RuntimeException | LinkageError unavailable) { answer = null; }	1	quiet	the timeline gets log_read=unavailable
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { change("airplane",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { change("default_net",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { change("thermal",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { change("wifi",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { change(key,UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { for (Transport t : active) { t.seen.clear(); change(t.key,UNKNOWN); } }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { missingSim(); }	2	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { phase(UNKNOWN); change("call",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { return -1; }	1	quiet	no default SIM known: the policy is given to nobody
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { return UNKNOWN; }	2	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException unavailable) { send("screen",UNKNOWN); close(); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException | LinkageError e) { dp = UNKNOWN; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException | LinkageError e) { fw = UNKNOWN; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException | LinkageError e) { raw = null; }	2	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException | LinkageError unavailable) { send("audio_gap", "dropped"); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Network.java	catch (RuntimeException | LinkageError unavailable) { send("audio_gap", UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Persist.java	catch (IOException | RuntimeException e) { failures++; return ""; }	1	quiet	counted: what_happened.txt says that the timeline or the steps are not all kept
+java	advanced_diagnostics/src/ui/K4Persist.java	catch (IOException | RuntimeException e) { failures++; return false; }	1	quiet	counted: what_happened.txt says that the timeline or the steps are not all kept
+java	advanced_diagnostics/src/ui/K4Persist.java	catch (IOException | RuntimeException e) { failures++; }	1	quiet	counted: what_happened.txt says that the timeline or the steps are not all kept
+java	advanced_diagnostics/src/ui/K4Persist.java	catch (IOException | RuntimeException e) { return "unknown"; }	1	quiet	without the id the time of the start tells two starts apart
+java	advanced_diagnostics/src/ui/K4Persist.java	catch (IOException | RuntimeException e) { return -1; }	1	quiet	the report writes the time of that start as unknown and names the steps before it as not read
+java	advanced_diagnostics/src/ui/K4RadioCall.java	catch (RemoteException died) { return null; }	1	quiet	the timeline gets log_read=unavailable
+java	advanced_diagnostics/src/ui/K4RadioCall.java	catch (RuntimeException unavailable) { return -1; }	1	quiet	no default SIM known: a loss of data is then written, not hidden
+java	advanced_diagnostics/src/ui/K4RadioCall.java	catch (RuntimeException unavailable) { return true; }	1	quiet	taken as on: a loss of data is then written, not hidden
+java	advanced_diagnostics/src/ui/K4SimBoot.java	catch (RuntimeException unavailable) { return null; }	1	quiet	no verdict about the start; the state of each SIM is in the timeline by itself
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (ReflectiveOperationException | RuntimeException unavailable) { return null; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (RuntimeException unavailable) { active = null; out.change("data_slot",UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (RuntimeException unavailable) { radio = service = reject = data = rat = vrat = UNKNOWN; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (RuntimeException unavailable) { slot = -1; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (RuntimeException unavailable) { slots[index] = null; for (String key : new String[]{"radio","svc","ps","rej","pdn","rat","vrat"}) out.change(key+index,UN	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Sims.java	catch (RuntimeException unavailable) { sub = -2; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Trace.java	catch (RuntimeException | LinkageError failure) { missed(generation,false); }	6	quiet	counted: gaps= in systemui.txt, and the report calls itself partial
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (Exception | LinkageError e) { emit("dex", UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (Exception | LinkageError e) { return -1; }	1	quiet	blind: poor sleep is then unknown, never a finding
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (Exception | LinkageError e) { sample = null; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (Exception | LinkageError e) { verdict = UNKNOWN; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (RuntimeException | LinkageError e) { blind = true; }	2	quiet	blind: poor sleep is then unknown, never a finding
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (RuntimeException | LinkageError e) { emit("touch_sensitivity", UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (RuntimeException | LinkageError e) { failed = true; if (interactive) emit("watch", UNKNOWN); }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (RuntimeException | LinkageError unavailable) { return UNKNOWN; }	1	quiet	the timeline gets the value unknown for it
+java	advanced_diagnostics/src/ui/K4Watch.java	catch (RuntimeException | LinkageError unavailable) { send("display",UNKNOWN); }	2	quiet	the timeline gets the value unknown for it
+java	apk_verify_parallel/src/android/util/apk/ParallelChunkDigests.java	catch (InterruptedException e) { interrupted = true; }	1	quiet	interrupted: the caller is being stopped
+java	bixby_wakeup_guard/src/com/samsung/android/server/soundtrigger/WakeupModelGuard.java	catch (Throwable ignored) { }	1	quiet	clean-up only: it is gone or closed either way
+java	boot_pin_in_use/src/com/samsung/android/server/util/SecPinInUse.java	catch (Exception e) { return true; }	1	quiet	cannot be read now: treated as not known
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (InterruptedException t) { Thread.currentThread().interrupt(); return false; }	1	quiet	interrupted: the caller is being stopped
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (PackageManager.NameNotFoundException e) { continue; }	1	quiet	the app is not installed or not readable: handled as absent
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (ReflectiveOperationException | RuntimeException e) { return false; }	1	quiet	the app is not installed or not readable: handled as absent
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (ReflectiveOperationException | RuntimeException e) { return out; }	1	quiet	cannot be asked: the answer given here counts
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (Throwable ignored) { }	6	quiet	this check cannot be done: the other checks still count / not to be had this way: the next way is tried
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (Throwable t) { return false; }	1	quiet	cannot be asked: the answer given here counts
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (Throwable t) { return new ArrayList<>(); }	1	quiet	cannot be asked: the answer given here counts
+java	devicecare_sleep_lists/src/com/samsung/android/sm/battery/ui/setting/RestrictListFilter.java	catch (Throwable t) { return null; }	1	quiet	not to be had this way: the next way is tried
+java	face_preview/src/com/samsung/android/biometrics/app/setting/face/FacePreviewRenderer.java	catch (Exception e) { }	1	quiet	clean-up only: it is gone or closed either way
+java	first_boot_defaults/src/com/samsung/android/server/util/SecManagerRepair.java	catch (PackageManager.NameNotFoundException e) { return; }	1	quiet	the app is not installed or not readable: handled as absent
+java	gallery_slowmo/SlowMoCapture.java	catch (Exception e) { }	1	quiet	test program, not on the phone
+java	gallery_slowmo/SlowMoCapture.java	catch (Exception x) { }	1	quiet	test program, not on the phone
+java	gallery_slowmo/SlowMoCapture.java	catch (InterruptedException x) { }	1	quiet	test program, not on the phone
+java	gallery_slowmo/SlowMoCapture.java	catch (Throwable t) { return -1.0f; }	1	quiet	no answer from the export: Samsung's own way goes on
+java	gallery_slowmo/SlowMoCapture.java	catch (Throwable t) { return false; }	3	quiet	no answer from the export: Samsung's own way goes on / clean-up only: it is gone or closed either way
+java	gallery_slowmo/SlowMoCapture.java	catch (Throwable t) { }	5	quiet	no answer from the export: Samsung's own way goes on / clean-up only: it is gone or closed either way
+java	gallery_slowmo/SlowMoCapture.java	catch (Throwable u) { }	1	quiet	the line before it has said why the stock save runs
+java	gallery_slowmo/SlowMoExport.java	catch (InterruptedException e) { }	2	quiet	interrupted: the caller is being stopped
+java	gallery_slowmo/SlowMoExport.java	catch (InterruptedException x) { }	1	quiet	test program, not on the phone
+java	gallery_slowmo/SlowMoExport.java	catch (NoSuchMethodException e) { frc = mPlayerClass.getDeclaredMethod("_setVideoFrc", int.class, float.class, boolean.class); frc.setAccessible(true); }	1	quiet	no answer from the export: Samsung's own way goes on
+java	gallery_slowmo/SlowMoExport.java	catch (Throwable t) { return def; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	gallery_slowmo/SlowMoExport.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	gallery_slowmo/SlowMoExport.java	catch (Throwable t) { }	8	quiet	clean-up only: it is gone or closed either way / no answer from the export: Samsung's own way goes on
+java	gallery_slowmo/SlowMoRouter.java	catch (Throwable t) { return 0; }	1	quiet	the clip or the engine cannot be asked: plain slow motion, "hold:" in the log says why
+java	gallery_slowmo/SlowMoRouter.java	catch (Throwable t) { service = null; }	1	quiet	the clip or the engine cannot be asked: plain slow motion, "hold:" in the log says why
+java	gallery_slowmo/SlowMoRouter.java	catch (Throwable t) { source = 0; }	1	quiet	the clip or the engine cannot be asked: plain slow motion, "hold:" in the log says why
+java	gallery_slowmo/SlowMoRouter.java	catch (Throwable t) { synchronized (sSources) { sNeural = null; sNeuralLookup = 0L; } }	1	quiet	clean-up only: it is gone or closed either way
+java	gallery_slowmo/SlowMoRouter.java	catch (Throwable t) { }	2	quiet	the clip or the engine cannot be asked: plain slow motion, "hold:" in the log says why / clean-up only: it is gone or closed either way
+java	gallery_slowmo/SlowMoRouter.java	catch (android.os.RemoteException e) { synchronized (sSources) { sNeural = null; sNeuralLookup = 0L; } return -1; }	1	quiet	the clip or the engine cannot be asked: plain slow motion, "hold:" in the log says why
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (NoSuchFieldException ignored) { }	2	quiet	not in this class: the next place is asked
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (Throwable e) { t.setTextColor(0xfffafafa); }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (Throwable ignored) { }	3	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (Throwable t) { return ((ImageView) v).getDrawable(); }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (Throwable t) { return false; }	2	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/EditXf.java	catch (Throwable t) { return null; }	3	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/FrameSize.java	catch (Throwable t) { return false; }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/FrameSize.java	catch (Throwable t) { return null; }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java	catch (NoSuchFieldException ignored) { }	2	quiet	not in this class: the next place is asked
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java	catch (Throwable ignored) { }	4	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java	catch (Throwable t) { return ""; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/HomeClock.java	catch (Throwable t) { return null; }	3	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/SavedFrame.java	catch (Throwable ignored) { }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/dressroom/src/com/samsung/android/app/dressroom/homeclock/SavedFrame.java	catch (Throwable t) { paths = null; }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/settings/src/com/samsung/android/settings/homeclock/HomeDepthClockChoiceController.java	catch (Exception e) { return false; }	1	quiet	not a valid value: the default counts
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/AodClockNode.java	catch (Throwable t) { real.set(w, h); }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/AodHost.java	catch (Throwable ignored) { }	1	quiet	already unregistered: nothing left to undo
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/AodHost.java	catch (Throwable t) { return false; }	1	quiet	the app is not installed or not readable: handled as absent
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/ClockNode.java	catch (IllegalArgumentException ignored) { }	1	quiet	not a valid value: the default counts
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/DepthClock.java	catch (Throwable t) { return !gated; }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/EngineState.java	catch (IllegalArgumentException ignored) { }	1	quiet	already unregistered: nothing left to undo
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/EngineState.java	catch (Throwable t) { return true; }	1	quiet	Samsung's object gives no such value now: the frame is drawn without it
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/HomeClockItem.java	catch (NumberFormatException malformed) { it.savedWidth = it.savedHeight = 0; }	1	quiet	not a valid value: the default counts
+java	home_depth_clock/src/com/samsung/android/wallpaper/live/homeclock/HomeDepthClock.java	catch (Throwable t) { return ""; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	launch_tuning/settings/src/com/samsung/android/settings/extended/ui/ZramAlgorithmController.java	catch (Throwable t) { return null; }	1	quiet	cannot be read now: treated as not known
+java	lockstar_bfu_clock/src/com/samsung/android/lock/snapshot/LockSnapshot.java	catch (Throwable t) { return 1; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	lockstar_bfu_clock/src/com/samsung/android/lock/snapshot/LockSnapshot.java	catch (Throwable t) { return true; }	1	quiet	cannot be read now: treated as not known
+java	ota_updater/src/com/android/systemupdater/MainActivity.java	catch (Exception ignored) { }	1	quiet	the version from the build name is shown instead
+java	ota_updater/src/com/android/systemupdater/MainActivity.java	catch (Ota.LowBatteryException e) { wait.dismiss(); showLowBattery(); }	1	quiet	the low battery screen opens and says it
+java	ota_updater/src/com/android/systemupdater/Ota.java	catch (Exception ignored) { }	1	quiet	test server setting (adb only): the normal server is used
+java	ota_updater/src/com/android/systemupdater/Ota.java	catch (IOException unreadable) { return true; }	1	quiet	a job that cannot be read may name the package: the package is kept
+java	ota_updater/src/com/android/systemupdater/Ota.java	catch (NumberFormatException e) { return 0; }	1	quiet	versions are checked before they are compared, a missing part counts as 0
+java	pure_black_theme/src/com/samsung/android/settings/display/controller/PureBlackPreferenceController.java	catch (RuntimeException e) { return null; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/services/src/com/android/server/display/K4AutoBrightnessFloor.java	catch (Throwable ignored) { }	4	quiet	already unregistered: nothing left to undo / cannot be read now: treated as not known
+java	qs_ichthys_style/settings/src/com/samsung/android/settings/extended/ui/ShoalQsOptionController.java	catch (Throwable t) { return false; }	1	quiet	not a valid value: the default counts
+java	qs_ichthys_style/settings/src/com/samsung/android/settings/extended/ui/ShoalQsOptionController.java	catch (Throwable t) { return null; }	1	quiet	not a valid value: the default counts
+java	qs_ichthys_style/settings/src/com/samsung/android/settings/extended/ui/ShoalQsStyleController.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalCollapsed.java	catch (Throwable ignored) { }	1	quiet	clean-up only: it is gone or closed either way
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalCollapsedRow.java	catch (Throwable t) { open = 1f; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalCollapsedRow.java	catch (Throwable t) { return 0f; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalColor.java	catch (NumberFormatException e) { return null; }	1	quiet	not a valid value: the default counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs.java	catch (Throwable ignored) { }	3	quiet	clean-up only: it is gone or closed either way / already unregistered: nothing left to undo / cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs.java	catch (Throwable t) { return def; }	2	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs.java	catch (Throwable t) { return false; }	1	quiet	the app is not installed or not readable: handled as absent
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalColorDialogs.java	catch (Throwable t) { return user.active() && scoped.startService(i) != null; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalDetailDialog.java	catch (Throwable ignored) { }	3	quiet	no such text: the caller has its own word / clean-up only: it is gone or closed either way
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalDialogKit.java	catch (Throwable ignored) { }	3	quiet	this detail is not to be had: the rest is shown without it / no such text: the caller has its own word / no vibration, the action itself is done
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalDialogs.java	catch (Throwable t) { return false; }	4	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditButton.java	catch (Throwable ignored) { }	1	quiet	no such text: the caller has its own word
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditParts.java	catch (Throwable ignored) { }	2	quiet	no such text: the caller has its own word / this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles.java	catch (Throwable e) { finish.run(); }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditTiles.java	catch (Throwable ignored) { }	3	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditTooltip.java	catch (Throwable ignored) { shown = null; }	1	quiet	clean-up only: it is gone or closed either way
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditTooltip.java	catch (Throwable ignored) { }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditView.java	catch (Throwable ignored) { }	5	quiet	no such text: the caller has its own word / already unregistered: nothing left to undo / clean-up only: it is gone or closed either way / this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditor.java	catch (Throwable t) { return false; }	2	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalEditor.java	catch (Throwable t) { return true; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup.java	catch (Throwable t) { return false; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalFlashlightPopup.java	catch (Throwable t) { warning.setText(w); }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalGridKeys.java	catch (Throwable ignored) { }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalGuard.java	catch (NoSuchFileException absent) { return null; }	1	quiet	no such file yet: nothing recorded
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalGuard.java	catch (Throwable ignored) { }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalGuard.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHaptics.java	catch (Throwable t) { return true; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeader.java	catch (RuntimeException unavailable) { secondLabels = ShoalHeaderTime.secondLabels(null, "mm:ss", "mm:ss", locale); }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeader.java	catch (Throwable t) { timeFormat = null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeader.java	catch (Throwable t) { use24 = true; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeaderTime.java	catch (Throwable ignored) { date = ""; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeaderTime.java	catch (Throwable ignored) { time = fallback(hour, minute); }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeaderWeather.java	catch (Throwable ignored) { i = null; }	1	quiet	the app is not installed or not readable: handled as absent
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalHeaderWeather.java	catch (Throwable t) { return false; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalIcons.java	catch (RuntimeException e) { box = null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalIcons.java	catch (RuntimeException e) { return d; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalIcons.java	catch (Throwable ignored) { }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalIcons.java	catch (Throwable t) { return null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable ignored) { return false; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable ignored) { return; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable ignored) { }	8	quiet	no such text: the caller has its own word / the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { playing = false; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { return 0; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { return Float.NaN; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { return PlaybackState.STATE_NONE; }	1	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { return false; }	2	quiet	the player went away or gives no such value: shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaDock.java	catch (Throwable t) { return null; }	3	quiet	the player went away or gives no such value: shown without it / no such text: the caller has its own word
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalMediaPlayer.java	catch (Throwable ignored) { }	7	quiet	clean-up only: it is gone or closed either way / already unregistered: nothing left to undo / the player went away or gives no such value: shown without it / no such text: the caller has its own word
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesHost.java	catch (Throwable t) { return false; }	2	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage.java	catch (Throwable e) { return def; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesPage.java	catch (Throwable ignored) { }	3	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore.java	catch (Exception e) { damaged = true; }	2	quiet	the damaged file is kept beside and named in the log (setAside)
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore.java	catch (Throwable ignored) { return false; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore.java	catch (Throwable t) { return false; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalNotesStore.java	catch (Throwable t) { return null; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalPanelView.java	catch (Throwable ignored) { }	5	quiet	cannot be asked now: the answer given here counts / the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalPanelView.java	catch (Throwable t) { notesPref = true; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalPanelView.java	catch (Throwable t) { return -1; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalPanelView.java	catch (Throwable t) { return false; }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalQs.java	catch (Throwable ignored) { }	2	quiet	this detail is not to be had: the rest is shown without it / clean-up only: it is gone or closed either way
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalSplit.java	catch (Throwable t) { resolver.registerContentObserver(uri, false, observer); }	1	quiet	cannot be asked now: the answer given here counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalSplitRules.java	catch (NumberFormatException e) { return true; }	1	quiet	not a valid value: the default counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalStrikes.java	catch (RuntimeException e) { return new ShoalStrikes(); }	1	quiet	not a valid value: the default counts
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTheme.java	catch (Throwable t) { return KOI_ACCENT; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileActions.java	catch (Throwable ignored) { }	1	quiet	no vibration, the action itself is done
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileActions.java	catch (Throwable t) { return null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileActions.java	catch (Throwable t) { try { v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); } catch (Throwable ignored) { } }	1	quiet	no vibration, the action itself is done
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileView.java	catch (Throwable ignored) { }	4	quiet	this detail is not to be had: the rest is shown without it / no vibration, the action itself is done / clean-up only: it is gone or closed either way / no such text: the caller has its own word
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileView.java	catch (Throwable t) { l = null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	qs_ichthys_style/src/com/android/systemui/samsung/quicksetting/shoal/ShoalTileView.java	catch (Throwable t) { return null; }	1	quiet	this detail is not to be had: the rest is shown without it
+java	recents_style/settings/src/com/samsung/android/settings/extended/ui/SlimRecentsSettingController.java	catch (Exception e) { names.add(s); }	1	quiet	no such text: the caller has its own word
+java	recents_style/settings/src/com/samsung/android/settings/extended/ui/SlimRecentsSettingController.java	catch (Exception e) { return pack; }	1	quiet	no such text: the caller has its own word
+java	recents_style/settings/src/com/samsung/android/settings/extended/ui/SlimRecentsSettingController.java	catch (RuntimeException e) { return SlimRecentsSettings.tryAgain(locale()); }	1	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/settings/src/com/samsung/android/settings/extended/ui/SlimRecentsSettingController.java	catch (RuntimeException e) { return def; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	recents_style/src/com/android/systemui/recents/slim/SlimCardView.java	catch (Throwable t) { mBitmap = null; }	1	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/src/com/android/systemui/recents/slim/SlimPanel.java	catch (Throwable t) { return def; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	recents_style/src/com/android/systemui/recents/slim/SlimPanel.java	catch (Throwable t) { return null; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	recents_style/src/com/android/systemui/recents/slim/SlimSystem.java	catch (NoSuchFieldException e) { c = c.getSuperclass(); }	1	quiet	not in this class: the next place is asked
+java	recents_style/src/com/android/systemui/recents/slim/SlimTasks.java	catch (Throwable t) { icon = pm.getDefaultActivityIcon(); }	1	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/src/com/android/systemui/recents/slim/SlimTasks.java	catch (Throwable t) { return -1; }	3	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/src/com/android/systemui/recents/slim/SlimTasks.java	catch (Throwable t) { return SlimLogic.UNKNOWN; }	2	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/src/com/android/systemui/recents/slim/SlimTasks.java	catch (Throwable t) { return null; }	1	quiet	the task or app is gone or gives no such value: the default is used
+java	recents_style/src/com/android/systemui/recents/slim/SlimTheme.java	catch (Throwable t) { return last; }	1	quiet	the task or app is gone or gives no such value: the default is used
+java	resolution_scaling/src/VolumePosition.java	catch (RuntimeException unavailable) { return 0; }	1	quiet	the value is not to be had: the default look is used
+java	routine_eye_comfort/src/EyeComfortPreview.java	catch (NumberFormatException ignored) { return fallback; }	1	quiet	not a valid value: the default counts
+java	routine_eye_comfort/src/EyeComfortPreview.java	catch (RuntimeException unavailable) { return false; }	1	quiet	cannot be read now: treated as not known
+java	settings_search_speed/src/com/android/settings/intelligence/search/indexing/IndexingThrottle.java	catch (RuntimeException e) { return false; }	1	quiet	cannot be read now: treated as not known
+java	soundtrigger_load_no_reboot/src/com/samsung/android/server/soundtrigger/SoundTriggerLoadRetry.java	catch (Throwable t) { live = MODE_UNKNOWN; }	1	quiet	the mode cannot be asked: treated as not known
+java	soundtrigger_load_no_reboot/src/com/samsung/android/server/soundtrigger/SoundTriggerLoadRetry.java	catch (Throwable t) { return m; }	1	quiet	the mode cannot be asked: treated as not known
+java	soundtrigger_load_no_reboot/src/com/samsung/android/server/soundtrigger/SoundTriggerLoadRetry.java	catch (Throwable t) { u = -1; }	1	quiet	the mode cannot be asked: treated as not known
+java	volume_ichthys/settings/src/com/samsung/android/settings/extended/ui/OneUi6VolumeController.java	catch (RuntimeException e) { return null; }	1	quiet	the setting cannot be read now: its default counts, read again next time
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (ReflectiveOperationException | RuntimeException e) { highEnd = false; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (ReflectiveOperationException | RuntimeException e) { int[] loc = new int[2]; v.getLocationInWindow(loc); out.set(loc[0], loc[1], loc[0] + v.getWidth(), l	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (ReflectiveOperationException | RuntimeException e) { return null; }	2	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (ReflectiveOperationException | RuntimeException ignored) { }	1	quiet	already unregistered: nothing left to undo
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (RuntimeException e) { return false; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (RuntimeException ignored) { }	1	quiet	already unregistered: nothing left to undo
+java	volume_ichthys/src/com/android/systemui/volume/oneui/Hidden.java	catch (RuntimeException | LinkageError e) { return false; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/OneUiVolume.java	catch (RuntimeException e) { return false; }	1	quiet	no such text: the caller has its own word
+java	volume_ichthys/src/com/android/systemui/volume/oneui/OneUiVolume.java	catch (RuntimeException e) { return null; }	1	quiet	the value is not to be had: the default look is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/OneUiVolume.java	catch (RuntimeException ignored) { }	1	quiet	clean-up only: it is gone or closed either way
+java	volume_ichthys/src/com/android/systemui/volume/oneui/OneUiVolumeSlider.java	catch (RuntimeException ignored) { }	2	quiet	no such text: the caller has its own word / the value is not to be had: the default look is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeDialogPluginViewModel.java	catch (RuntimeException ignored) { }	1	quiet	clean-up only: it is gone or closed either way
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeDialogViewModel.java	catch (RuntimeException e) { return ""; }	1	quiet	no such text: the caller has its own word
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeDialogVisibilityInteractor.java	catch (RuntimeException ignored) { }	1	quiet	the value is not to be had: the default look is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeUserSettings.java	catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) { return -1; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeUserSettings.java	catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) { return null; }	1	quiet	this system does not have the call or refuses it: the plain way is used
+java	volume_ichthys/src/com/android/systemui/volume/oneui/VolumeUserSettings.java	catch (RuntimeException | LinkageError ignored) { return failed; }	1	quiet	not a valid value: the default counts
+shell	ksu_metamodule/meta-overlayfs-rom/metainstall.sh	[ -f /system/bin/gpudrv ] || return 1	1	quiet	answer: not a GPU driver module
+shell	ksu_metamodule/meta-overlayfs-rom/metainstall.sh	return 1	1	quiet	answer: not a GPU driver module
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	ROM_VIEW=$(mktemp -d "$1/.content-k4-$$-XXXXXXXX") || { ROM_WHY="no temporary folder could be made"; return 1; }	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	[ -d "$MODULE_DIR_ROM" ] || { ROM_WHY="the modules folder is missing"; return 1; }	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	[ -z "$ROM_VIEW" ] || rm -rf "$ROM_VIEW" || { ROM_WHY="a temporary folder could not be removed"; return 1; }	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	ln -s "$ROM_ENTRY" "$ROM_VIEW/${ROM_ENTRY##*/}" || { ROM_WHY="a module could not be linked"; return 1; }	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	return 1	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	rm -f "$ROM_VIEW/$ROM_ID" || { ROM_WHY="a link could not be removed"; return 1; }	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	ksu_metamodule/meta-overlayfs-rom/metamount.sh	rom_clear_view || return 1	1	quiet	answer: no GPU driver, or the caller names the step (ROM_WHY, rom_no_mount)
+shell	play_system_updates/mainline_diag	return 4	1	quiet	a rank inside an awk text, no failure

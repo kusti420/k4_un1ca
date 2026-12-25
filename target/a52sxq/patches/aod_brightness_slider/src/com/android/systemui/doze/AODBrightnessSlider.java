@@ -6,6 +6,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemProperties;
 import android.util.Log;
+import com.samsung.android.hardware.context.K4AodIndex;
+import java.util.function.IntConsumer;
 
 /**
  * SystemUI helper for the a52sxq "AOD brightness" choice (src of AODBrightnessSlider.smali, regenerate with
@@ -28,8 +30,11 @@ import android.util.Log;
  * sends -1, PowerManager gets override -1 and the doze uses the last screen brightness ("reason=last_target"). Now -1
  * becomes: LockStar's manual level when its AOD auto brightness is off, else the last real value from this
  * automatic doze session, else 10 nit.
+ *
+ * The hub's index events (0-3, see K4AodIndex) go the way stock index mode goes: updateDozeBrightness(mode, index, -1)
+ * picks config_aodBrightnessValues[index] = 0 / 12 / 32 / 55 and comes back through apply() as the session's last real value.
  */
-public final class AODBrightnessSlider {
+public final class AODBrightnessSlider implements IntConsumer {
     private static final String TAG = "K4AodBrightness";
     private static final Uri LOCKSTAR =
             Uri.parse("content://com.samsung.systemui.lockstar.data.provider.LockEditorDataProvider");
@@ -37,7 +42,11 @@ public final class AODBrightnessSlider {
 
     private static int lastReal = -1;
 
-    private AODBrightnessSlider() {}
+    private final AODScreenBrightness host;
+
+    private AODBrightnessSlider(AODScreenBrightness host) {
+        this.host = host;
+    }
 
     public static int apply(int b) {
         int mode = SystemProperties.getInt("persist.sys.aod_brightness", 0);
@@ -52,7 +61,7 @@ public final class AODBrightnessSlider {
         boolean up = mode == 5;
         if (b >= 0) {
             lastReal = b;
-            return up ? brighter(b) : b;
+            return step(up ? brighter(b) : b);
         }
         int ls = lockStarManualLevel();
         int r;
@@ -64,8 +73,18 @@ public final class AODBrightnessSlider {
         } else {
             r = up ? brighter(DEFAULT_LEVEL) : DEFAULT_LEVEL;
         }
+        r = step(r);
         Log.i(TAG, "no value from AODService: level " + r + (ls >= 0 ? " (LockStar manual)" : lastReal >= 0 ? " (last)" : " (default)"));
         return r;
+    }
+
+    /**
+     * The panel has four AOD steps. In between, the same level is a different light in the panel's normal mode (level 6
+     * is 5 nit, 20 is 17, 80 is 95) than in its low-power mode (2, 10, 60). Only the first level of each
+     * step gives the same light in both, and it is the only one the display driver accepts without an error line.
+     */
+    private static int step(int b) {
+        return b < 12 ? 0 : b < 32 ? 12 : b < 55 ? 32 : 55;
     }
 
     private static int brighter(int b) {
@@ -102,5 +121,16 @@ public final class AODBrightnessSlider {
         if (res == null) return null;
         Object v = res.get("simple_result");
         return v == null ? null : String.valueOf(v);
+    }
+
+    /** AODScreenBrightness.transitionTo: the light index belongs to one doze session, from INITIALIZED to FINISH. */
+    public static void state(AODScreenBrightness host, DozeMachine.State to) {
+        if (to == DozeMachine.State.INITIALIZED) K4AodIndex.sink = new AODBrightnessSlider(host);
+        else if (to == DozeMachine.State.FINISH) K4AodIndex.sink = null;
+    }
+
+    /** Light index from the sensor hub. A manual level in LockStar wins, as in AODService. */
+    @Override public void accept(int index) {
+        if (lockStarManualLevel() < 0) host.updateDozeBrightness(host.dozeMode, index, -1);
     }
 }

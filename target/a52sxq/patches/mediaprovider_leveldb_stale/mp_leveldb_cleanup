@@ -109,24 +109,24 @@ case "$APPID" in '' | *[!0-9]*) exit 0 ;; esac
 # remove_dir <dir> <inode> <owner>: unlink the LevelDB files of <dir> from inside it, then rmdir it
 remove_dir() {
     (
-        cd "$1" 2> /dev/null || exit 3
-        [ "$(pwd -P)" = "$1" ] || exit 4
-        [ "$(stat -c '%i %u' . 2> /dev/null)" = "$2 $3" ] || exit 5
+        cd "$1" 2> /dev/null || exit 3  # do_user logs the step number
+        [ "$(pwd -P)" = "$1" ] || exit 4  # do_user logs the step number
+        [ "$(stat -c '%i %u' . 2> /dev/null)" = "$2 $3" ] || exit 5  # do_user logs the step number
         for f in * .*; do
             case "$f" in . | ..) continue ;; esac
             [ -e "$f" ] || [ -L "$f" ] || continue
-            [ -f "$f" ] && [ ! -L "$f" ] && leveldb_file "$f" || exit 6
+            [ -f "$f" ] && [ ! -L "$f" ] && leveldb_file "$f" || exit 6  # do_user logs the step number
         done
         for f in * .*; do
             case "$f" in . | ..) continue ;; esac
             [ -e "$f" ] || [ -L "$f" ] || continue
-            rm -f -- "./$f" || exit 7
+            rm -f -- "./$f" || exit 7  # do_user logs the step number
         done
         exit 0
     )
     rc=$?
     case $rc in
-        0) rmdir -- "$1" 2> /dev/null || return 8 ;;
+        0) rmdir -- "$1" 2> /dev/null || return 8 ;;  # do_user logs the step number
         6) log "left alone $1: it holds something that is not a LevelDB file" ;;
     esac
     return $rc

@@ -38,6 +38,7 @@ final class K4Events implements K4Network.Sink, Runnable {
     private final K4Rules rules = K4Catalog.LAB ? new K4Rules() : null;
     private K4Network network;
     private K4Watch watch;
+    private K4Steps steps;
     private K4Baseline baseline;
     private boolean attempted;
     private String lastScreen;
@@ -123,7 +124,7 @@ final class K4Events implements K4Network.Sink, Runnable {
                 if ("clear".equals(method)) events = findings = null;
             }
             if (previous != null) previous.main.post(previous::close);
-            if ("clear".equals(method)) background(() -> persist.clear());
+            if ("clear".equals(method)) { background(() -> persist.clear()); if (context != null) K4Steps.clear(context); }
             else flushNow();
             indicate(false);
             Bundle result = K4Trace.command(method);
@@ -131,6 +132,7 @@ final class K4Events implements K4Network.Sink, Runnable {
                 throw new IllegalStateException("Recorder preference unavailable");
             return result;
         }
+        if ("paths".equals(method)) return context == null ? new Bundle() : K4Steps.journal(context).get();
         if ("previous".equals(method)) {
             // Its own Binder call, so the previous boot (up to K4Persist.EXPORT characters) can
             // never push the main snapshot over the transaction limit. Disk read outside RECORDS.
@@ -145,6 +147,8 @@ final class K4Events implements K4Network.Sink, Runnable {
         }
         Bundle result = K4Trace.command(method);
         if ("snapshot".equals(method)) K4Network.atExport(result);
+        // The timeline in memory is whole; after a restart only what reached the disk is left.
+        if ("snapshot".equals(method) && current != null) result.putInt("events_unsaved",persist == null ? -1 : persist.lost());
         if ("snapshot".equals(method)) synchronized (RECORDS) {
             if (events != null) {
                 result.putString("events",events.text());
@@ -169,6 +173,11 @@ final class K4Events implements K4Network.Sink, Runnable {
             watch = new K4Watch(context,this);
             watch.start();
         } catch (RuntimeException | LinkageError failure) { event("watch","unknown"); }
+        if (current != this) return;
+        try {
+            steps = new K4Steps(context);
+            steps.start();
+        } catch (RuntimeException | LinkageError failure) { steps = null; /* the timeline does not need the paths */ }
     }
 
     private void close() {
@@ -178,6 +187,8 @@ final class K4Events implements K4Network.Sink, Runnable {
         catch (RuntimeException | LinkageError ignored) { /* detached sink */ }
         try { if (watch != null) watch.stop(); }
         catch (RuntimeException | LinkageError ignored) { /* detached sink */ }
+        try { if (steps != null) steps.stop(); }
+        catch (RuntimeException | LinkageError ignored) { /* detached source */ }
     }
 
     static boolean awake() { return interactive; }

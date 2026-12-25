@@ -319,12 +319,13 @@ final class K4Wake {
         Files.move(part.toPath(),file.toPath(),StandardCopyOption.REPLACE_EXISTING);
     }
 
-    private static List<String> intervals(File dir) {
+    /** Throws when there is a file and it cannot be read: it is then neither replaced nor called empty. */
+    private static List<String> intervals(File dir) throws IOException {
         List<String> rows = new ArrayList<>();
-        try {
-            for (String row : text(new File(dir,"intervals"),1<<15).split("\n"))
-                if (row.split("\t",-1).length == 12) rows.add(row);
-        } catch (IOException none) {}
+        File file = new File(dir,"intervals");
+        if (!file.exists()) return rows;
+        for (String row : text(file,1<<15).split("\n"))
+            if (row.split("\t",-1).length == 12) rows.add(row);
         return rows;
     }
 
@@ -341,9 +342,13 @@ final class K4Wake {
     /** state.txt lines, newest interval first. Nothing runs here but one look at the counters. */
     static String summary(File root, File dir, int boot) {
         Snapshot now = take(root);
-        StringBuilder out = new StringBuilder("wake_sources=").append(now.readable > 0 ? "available" : NA).append('\n');
+        List<String> rows = null;
+        try { rows = intervals(dir); }
+        catch (IOException unreadable) { /* wake_sources=unavailable, not "available" without a row */ }
+        StringBuilder out = new StringBuilder("wake_sources=").append(now.readable > 0 && rows != null ? "available" : NA).append('\n');
+        if (rows == null) return out.toString();
         int n = 0;
-        for (String row : intervals(dir)) {
+        for (String row : rows) {
             if (++n > KEEP) break;
             String[] f = row.split("\t",-1);
             int age = boot-Integer.parseInt(f[0]);

@@ -57,4 +57,7 @@
     <string name="ota_fail_queued">別のリカバリー処理が待機しています。リカバリーで再起動して実行させてから、もう一度お試しください。自分で開始した処理でない場合は、データが消去される可能性があるため、先にバックアップしてください。</string>
     <string name="ota_fail_other">問題が発生しました。しばらくしてからもう一度お試しください。</string>
     <string name="ota_pause_time_limit">制限時間に達したため、システムがダウンロードを一時停止しました。今すぐ再開できます。</string>
+    <string name="ota_fail_storage">ストレージがいっぱいです。%1$d MBの空き容量を増やしてから、もう一度お試しください。</string>
+    <string name="ota_recheck_body">更新はすでにスマートフォンに保存されています。ファイルをもう一度確認し、破損している場合のみ再度ダウンロードします。</string>
+    <string name="ota_recheck_button">ファイルを確認</string>
 </resources>

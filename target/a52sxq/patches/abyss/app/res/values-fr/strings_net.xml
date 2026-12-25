@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">Touchez pour signaler un problème, partager le journal ou arrêter</string>
     <string name="zzz_net_tile_marked">Problème signalé dans le journal réseau</string>
     <string name="zzzzzz_net_mark_failed">Impossible d\'enregistrer le repère</string>
+    <string name="zzzzzzzz_net_unmasked">Rien n\'a été partagé. Le téléphone n\'a pas pu lire certains noms et numéros à masquer dans le journal (%1$s). Redémarrez le téléphone et réessayez.</string>
 </resources>

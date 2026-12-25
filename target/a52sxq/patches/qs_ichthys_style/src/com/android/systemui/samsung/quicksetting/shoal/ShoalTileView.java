@@ -430,7 +430,7 @@ final class ShoalTileView extends View implements LaunchableView, QSTile.Callbac
             if (h != ShoalSteps.HAPTIC_NONE || s.state != (state != null ? state.state : -1)) tapAt = -1L;
             if (h != ShoalSteps.HAPTIC_NONE && ShoalHaptics.tileHaptics(getContext())) {
                 try {
-                    performHapticFeedback(h == ShoalSteps.HAPTIC_SWITCH_ON ? HapticFeedbackConstants.TOGGLE_ON
+                    ShoalTileActions.tick(this, h == ShoalSteps.HAPTIC_SWITCH_ON ? HapticFeedbackConstants.TOGGLE_ON
                             : HapticFeedbackConstants.TOGGLE_OFF);
                 } catch (Throwable ignored) {
                 }

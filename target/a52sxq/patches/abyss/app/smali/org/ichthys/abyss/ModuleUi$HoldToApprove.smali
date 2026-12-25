@@ -111,7 +111,7 @@
 
     move-result-object p2
 
-    const p3, 0x7f040065
+    const p3, 0x7f040064
 
     invoke-virtual {p1, p3}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -320,7 +320,7 @@
 
     if-eqz v0, :cond_63
 
-    const p1, 0x7f040068
+    const p1, 0x7f040067
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleUi$HoldToApprove;->setText(I)V
 
@@ -333,7 +333,7 @@
 
     if-nez p1, :cond_70
 
-    const p1, 0x7f040064
+    const p1, 0x7f040063
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleUi$HoldToApprove;->setText(I)V
 
@@ -344,7 +344,7 @@
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/ModuleUi$HoldToApprove;->setPressed(Z)V
 
-    const p1, 0x7f040067
+    const p1, 0x7f040066
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModuleUi$HoldToApprove;->setText(I)V
 

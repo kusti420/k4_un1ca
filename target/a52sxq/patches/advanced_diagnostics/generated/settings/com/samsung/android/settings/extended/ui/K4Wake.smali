@@ -153,13 +153,13 @@
 
     monitor-enter v0
 
-    .line 332
+    .line 333
     :try_start_3
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Wake;->directory(Landroid/content/Context;)Ljava/io/File;
 
     move-result-object p0
 
-    .line 333
+    .line 334
     const-string v1, "off"
 
     const-string v2, "intervals"
@@ -189,13 +189,13 @@
 
     goto :goto_10
 
-    .line 334
+    .line 335
     :cond_20
     monitor-exit v0
 
     return-void
 
-    .line 331
+    .line 332
     :catchall_22
     move-exception p0
 
@@ -1033,19 +1033,35 @@
         }
     .end annotation
 
-    .line 323
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 324
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     .line 325
-    :try_start_5
     new-instance v1, Ljava/io/File;
 
     const-string v2, "intervals"
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
+    .line 326
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-nez p0, :cond_13
+
+    return-object v0
+
+    .line 327
+    :cond_13
     const p0, 0x8000
 
     invoke-static {v1, p0}, Lcom/samsung/android/settings/extended/ui/K4Wake;->text(Ljava/io/File;I)Ljava/lang/String;
@@ -1062,12 +1078,12 @@
 
     const/4 v2, 0x0
 
-    :goto_1b
-    if-ge v2, v1, :cond_32
+    :goto_22
+    if-ge v2, v1, :cond_38
 
     aget-object v3, p0, v2
 
-    .line 326
+    .line 328
     const-string v4, "\t"
 
     const/4 v5, -0x1
@@ -1080,26 +1096,18 @@
 
     const/16 v5, 0xc
 
-    if-ne v4, v5, :cond_2e
+    if-ne v4, v5, :cond_35
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_2e
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_2e} :catch_31
-
-    .line 325
-    :cond_2e
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_1b
 
     .line 327
-    :catch_31
-    move-exception p0
+    :cond_35
+    add-int/lit8 v2, v2, 0x1
 
-    :cond_32
-    nop
+    goto :goto_22
 
-    .line 328
+    .line 329
+    :cond_38
     return-object v0
 .end method
 
@@ -2182,7 +2190,7 @@
 
     monitor-enter v0
 
-    .line 337
+    .line 338
     :try_start_3
     new-instance v1, Ljava/io/File;
 
@@ -2210,13 +2218,13 @@
 
     return-object p0
 
-    .line 336
+    .line 337
     :catchall_18
     move-exception p0
 
     goto :goto_1f
 
-    .line 338
+    .line 339
     :catch_1a
     move-exception p0
 
@@ -2229,7 +2237,7 @@
 
     return-object p0
 
-    .line 336
+    .line 337
     :goto_1f
     :try_start_1f
     monitor-exit v0
@@ -2242,12 +2250,32 @@
 .method static summary(Ljava/io/File;Ljava/io/File;I)Ljava/lang/String;
     .registers 14
 
-    .line 343
+    .line 344
     invoke-static {p0}, Lcom/samsung/android/settings/extended/ui/K4Wake;->take(Ljava/io/File;)Lcom/samsung/android/settings/extended/ui/K4Wake$Snapshot;
 
     move-result-object p0
 
-    .line 344
+    .line 345
+    nop
+
+    .line 346
+    :try_start_5
+    invoke-static {p1}, Lcom/samsung/android/settings/extended/ui/K4Wake;->intervals(Ljava/io/File;)Ljava/util/List;
+
+    move-result-object p1
+    :try_end_9
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_9} :catch_a
+
+    .line 347
+    goto :goto_c
+
+    :catch_a
+    move-exception p1
+
+    const/4 p1, 0x0
+
+    .line 348
+    :goto_c
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "wake_sources="
@@ -2256,16 +2284,18 @@
 
     iget p0, p0, Lcom/samsung/android/settings/extended/ui/K4Wake$Snapshot;->readable:I
 
-    if-lez p0, :cond_12
+    if-lez p0, :cond_1c
+
+    if-eqz p1, :cond_1c
 
     const-string p0, "available"
 
-    goto :goto_14
+    goto :goto_1e
 
-    :cond_12
+    :cond_1c
     const-string p0, "unavailable"
 
-    :goto_14
+    :goto_1e
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
@@ -2276,14 +2306,20 @@
 
     move-result-object p0
 
-    .line 345
+    .line 349
+    if-nez p1, :cond_2f
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 350
+    :cond_2f
     nop
 
-    .line 346
-    invoke-static {p1}, Lcom/samsung/android/settings/extended/ui/K4Wake;->intervals(Ljava/io/File;)Ljava/util/List;
-
-    move-result-object p1
-
+    .line 351
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -2292,12 +2328,12 @@
 
     move v2, v1
 
-    :goto_29
+    :goto_36
     invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_fd
+    if-eqz v3, :cond_10a
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2305,19 +2341,19 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 347
+    .line 352
     const/4 v4, 0x1
 
     add-int/2addr v2, v4
 
     const/4 v5, 0x5
 
-    if-le v2, v5, :cond_3c
+    if-le v2, v5, :cond_49
 
-    goto/16 :goto_fd
+    goto/16 :goto_10a
 
-    .line 348
-    :cond_3c
+    .line 353
+    :cond_49
     const-string v6, "\t"
 
     const/4 v7, -0x1
@@ -2326,7 +2362,7 @@
 
     move-result-object v3
 
-    .line 349
+    .line 354
     aget-object v6, v3, v1
 
     invoke-static {v6}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -2335,7 +2371,7 @@
 
     sub-int v6, p2, v6
 
-    .line 351
+    .line 356
     const-string v7, "wake_"
 
     invoke-virtual {p0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -2404,10 +2440,10 @@
 
     move-result-object v4
 
-    .line 352
+    .line 357
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 353
+    .line 358
     invoke-virtual {p0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -2444,7 +2480,7 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 354
+    .line 359
     invoke-virtual {p0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -2469,7 +2505,7 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 355
+    .line 360
     invoke-virtual {p0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -2492,7 +2528,7 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 356
+    .line 361
     invoke-virtual {p0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -2517,12 +2553,12 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 357
-    goto/16 :goto_29
+    .line 362
+    goto/16 :goto_36
 
-    .line 358
-    :cond_fd
-    :goto_fd
+    .line 363
+    :cond_10a
+    :goto_10a
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0

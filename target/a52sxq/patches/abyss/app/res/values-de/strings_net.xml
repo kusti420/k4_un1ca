@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">Tippen, um ein Problem zu markieren, das Protokoll zu teilen oder die Aufzeichnung zu beenden</string>
     <string name="zzz_net_tile_marked">Problem im Netzwerkprotokoll markiert</string>
     <string name="zzzzzz_net_mark_failed">Markierung konnte nicht gespeichert werden</string>
+    <string name="zzzzzzzz_net_unmasked">Es wurde nichts geteilt. Das Telefon konnte einige Namen und Nummern nicht lesen, die im Protokoll verborgen werden müssen (%1$s). Starte das Telefon neu und versuche es noch einmal.</string>
 </resources>

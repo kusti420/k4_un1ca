@@ -1,0 +1,4 @@
+id=a52sxq_camera_ring_wait
+name=Camera: no deadlock between the preview and a photo
+author=K4_UN1CA
+description=A photo that took long to process could stop the camera for 7 seconds and end in "Camera failed". The camera library waited for the photo while holding the lock the photo needed.

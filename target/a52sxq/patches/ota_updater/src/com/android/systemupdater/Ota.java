@@ -53,6 +53,8 @@ final class Ota {
     static final File DIR = new File("/data/ota_package");
     static final File ZIP = new File(DIR, "update.zip");
     static final File PART = new File(DIR, "update.zip.part");
+    /** Written by older versions while they repaired a part. It can never be resumed, only deleted. */
+    static final File REPLAY = new File(DIR, "update.zip.replay");
     static final File ORS = new File("/cache/recovery/openrecoveryscript");
     static final String PREFS = "ota";
     static final String VARIANT = runningVariant();
@@ -63,7 +65,128 @@ final class Ota {
         if (!m.sha256.equals(prefs(c).getString("part_sha", "")) || !PART.isFile()
                 || !PART.canRead() || !PART.canWrite()) return 0;
         long have = PART.length();
-        return have <= m.size ? have : 0;
+        if (have > m.size) return 0;
+        // After a crash or a power cut f2fs can keep the length of pages it never wrote, and they read as zeros.
+        // So the length counts only in the boot that wrote it; later, what had been flushed (synced()) counts.
+        // Downloads of 247 and earlier have no such record and are used as before.
+        SharedPreferences p = prefs(c);
+        if (!p.contains("part_synced")) return have;
+        int boot = bootCount(c), written = p.getInt("part_boot", -1);
+        boolean restarted = boot >= 0 && written >= 0 && boot != written; // an unreadable count proves nothing
+        return restarted ? Math.min(have, p.getLong("part_synced", 0)) : have;
+    }
+
+    // The package on disk. Its state is these files with their records "part_*" and "verified_*" (and "install_*"
+    // once it is queued). Only this class writes them, holding its lock, and only on these events:
+    //   beginPart         none, or another build's part -> downloading (paused is the same state without a transfer)
+    //   partFlushed       downloading -> downloading, more of it survives a crash
+    //   partDamaged       downloading -> downloading, only the bytes the server confirmed count from here on
+    //   dropOutdatedPart  paused, but the server has a newer build -> none
+    //   discardPart       complete, wrong checksum -> none
+    //   publish           complete, right checksum -> verified; the package before it goes here
+    //   rejectZip         update.zip without its record, wrong checksum -> known not to be this build
+    //   reclaimPrevious   verified, but not the build being downloaded -> none, when there is no room otherwise
+    //   installAndReboot  verified -> queued, and back when the restart is refused
+    //   cleanup           queued -> installed (files deleted) or failed (package kept for another try)
+    // An event that does not fit the state is refused and changes nothing.
+
+    /** The next bytes belong to this build. Keeps a partial file only if reusableBytes() accepted some of it. */
+    static synchronized void beginPart(Context c, Meta m, long reusable) throws IOException {
+        if (reusable <= 0) {
+            Files.deleteIfExists(PART.toPath());
+            syncFolder(DIR); // or a crash brings the old file back under the new record
+        }
+        var e = prefs(c).edit().putString("part_sha", m.sha256).putString("part_version", m.version);
+        if (reusable > 0) {
+            e.apply();
+            return;
+        }
+        // On disk before the new file exists: a crash must not count the old file's bytes for the new one.
+        if (!e.putLong("part_synced", 0).commit())
+            android.util.Log.w("SystemUpdater", "Could not record the new download", null);
+    }
+
+    /**
+     * This many bytes of the partial file have been flushed. On disk before more is written: a crash must find a
+     * record that does not count what came after it.
+     */
+    static synchronized void partFlushed(Context c, Meta m, long bytes) {
+        SharedPreferences p = prefs(c);
+        if (!m.sha256.equals(p.getString("part_sha", null)))
+            throw new IllegalStateException("not the build being downloaded");
+        if (!p.edit().putLong("part_synced", bytes).putInt("part_boot", bootCount(c)).commit())
+            android.util.Log.w("SystemUpdater", "Could not record the download progress", null);
+    }
+
+    /**
+     * After the first "good" bytes the partial file differs from the build on the server. The caller may cut it there
+     * when this returns: with the old count still on disk, a crash would count bytes that were never written.
+     */
+    static synchronized void partDamaged(Context c, Meta m, long good) throws IOException {
+        SharedPreferences p = prefs(c);
+        if (!m.sha256.equals(p.getString("part_sha", null)))
+            throw new IllegalStateException("not the build being downloaded");
+        if (!p.edit().putLong("part_synced", good).commit())
+            throw new IOException("Could not record the damaged download.");
+    }
+
+    /**
+     * The server holds one build. Once that is a newer one, nothing can complete a part of an older build. Only
+     * DownloadService calls this, on the thread that writes the part and with no transfer left.
+     */
+    static synchronized void dropOutdatedPart(Context c) {
+        SharedPreferences p = prefs(c);
+        Meta server = cached(c);
+        if (server != null && server.offerable() && partOlderThan(p, server)) deleteWithRecord(p, PART, "part");
+    }
+
+    /** The complete file has the wrong checksum. Nothing says which part of it is bad. */
+    static synchronized void discardPart(Context c) {
+        deleteWithRecord(prefs(c), PART, "part");
+    }
+
+    /**
+     * The checksum of the complete file is known: PART, or with "inPlace" a ZIP whose record is missing. Returns why
+     * it could not be published, or null.
+     */
+    static synchronized Reason publish(Context c, Meta m, String sha, boolean inPlace) {
+        SharedPreferences p = prefs(c);
+        // Recovery installs a fixed path. Protect both its bytes and its receipt,
+        // including when rechecking an existing ZIP after process death.
+        if (recoveryPending(p)) return Reason.QUEUED;
+        File file = inPlace ? ZIP : PART;
+        if (!m.sha256.equals(sha) || file.length() != m.size
+                || !inPlace && !m.sha256.equals(p.getString("part_sha", null))) {
+            android.util.Log.w("SystemUpdater", "Not a complete download of this build.", null);
+            return Reason.OTHER;
+        }
+        // A crash must not leave the previous digest attached to new bytes.
+        if (!inPlace && !p.edit().remove("verified_sha").remove("verified_version").remove("verified_not").commit()) {
+            android.util.Log.w("SystemUpdater", "Could not save update state.", null);
+            return Reason.OTHER;
+        }
+        if (!inPlace && !PART.renameTo(ZIP)) {
+            android.util.Log.w("SystemUpdater", "Could not finalize the download.", null);
+            return Reason.OTHER;
+        }
+        // The new name must be on disk before the records say so: a crash could otherwise bring back PART without its
+        // record, and the next try would download everything again. If this fails, the next try only rechecks the file.
+        if (!downloadFolderSaved()) return Reason.OTHER;
+        p.edit().putString("verified_sha", m.sha256).putString("verified_version", m.version).apply();
+        dropSuperseded(p, m);
+        return null;
+    }
+
+    /** update.zip has the size of this build but another checksum: there is no point in checking it again. */
+    static synchronized void rejectZip(Context c, Meta m) {
+        prefs(c).edit().putString("verified_not", m.sha256).apply();
+    }
+
+    /** Deletes the previous package, which only the download of another build may ask for. */
+    static synchronized void reclaimPrevious(Context c, Meta m) {
+        SharedPreferences p = prefs(c);
+        if (!recoveryPending(p) && !readyFor(c, m) && ZIP.delete() && downloadFolderSaved())
+            forget(p, "verified");
     }
 
     private Ota() {}
@@ -89,7 +212,8 @@ final class Ota {
             byte[] b = new byte[128];
             int n = p.getInputStream().read(b); // an unset property still prints an empty line
             if (n > 0) return new String(b, 0, n, StandardCharsets.UTF_8).trim();
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            android.util.Log.w("SystemUpdater", "The build variant cannot be read", e);
         }
         return null;
     }
@@ -178,6 +302,11 @@ final class Ota {
         /** A pause the user did not ask for: shown, but not as a failure. */
         static final Reason TIME_LIMIT = new Reason("ota_pause_time_limit", false);
 
+        /** The storage filled up during the download. */
+        static Reason full(long free) {
+            return new Reason("ota_fail_storage", true, free);
+        }
+
         static Reason space(long free, long required, long available) {
             return new Reason("ota_alert_space", true, free, required, available);
         }
@@ -217,6 +346,12 @@ final class Ota {
     static Reason installFailure(Exception e) {
         android.util.Log.w("SystemUpdater", "Could not start the install", e);
         return e instanceof Failure ? ((Failure) e).reason : Reason.OTHER;
+    }
+
+    /** Logs why a check for updates failed and returns what to show for it. */
+    static Reason checkFailure(Exception e) {
+        android.util.Log.w("SystemUpdater", "The check for updates failed", e);
+        return e instanceof Failure ? ((Failure) e).reason : e instanceof IOException ? Reason.NETWORK : Reason.OTHER;
     }
 
     /** One worker owns the connection. Pause must never wait for blocked network I/O on the main thread. */
@@ -288,6 +423,8 @@ final class Ota {
     // The periodic job publishes on the main thread only after accepting the result.
     static Meta query(Transfer transfer) throws Exception {
         if (!systemUser()) throw new IOException("Not the system user.");
+        // Without it no build matches, and "up to date" would be a guess.
+        if (VARIANT == null) throw new Failure("The build variant cannot be read.", Reason.OTHER);
         HttpURLConnection h = transfer.open(META_URL + "?t=" + System.currentTimeMillis());
         h.setConnectTimeout(15000);
         h.setReadTimeout(15000);
@@ -319,6 +456,7 @@ final class Ota {
             String s = prefs(c).getString("meta", null);
             return s == null ? null : Meta.parse(s);
         } catch (Exception e) {
+            android.util.Log.w("SystemUpdater", "The saved update information is damaged, the next check replaces it", e);
             return null;
         }
     }
@@ -328,6 +466,18 @@ final class Ota {
         SharedPreferences p = prefs(c);
         return m != null && m.offerable() && ZIP.isFile() && ZIP.canRead() && ZIP.length() == m.size
                 && m.sha256.equals(p.getString("verified_sha", ""));
+    }
+
+    /** update.zip may be this build: the process died before its record was written, or the record was lost. */
+    static boolean zipUnchecked(Context c, Meta m) {
+        SharedPreferences p = prefs(c);
+        return ZIP.isFile() && ZIP.canRead() && ZIP.length() == m.size
+                && !m.sha256.equals(p.getString("verified_sha", "")) && !m.sha256.equals(p.getString("verified_not", ""));
+    }
+
+    /** All bytes of this build seem to be here: a download only checks them, unless they turn out to be wrong. */
+    static boolean recheckable(Context c, Meta m) {
+        return zipUnchecked(c, m) || reusableBytes(c, m) == m.size;
     }
 
     static String sha256(File f, ProgressCb cb) throws Exception {
@@ -394,7 +544,21 @@ final class Ota {
     // Names added to or removed from the job folder must be on disk before /data records it: a power cut would
     // otherwise lose a queued job (a false "not installed") or bring back a job that was taken back.
     private static void syncJobFolder() throws IOException {
-        File folder = ORS.getAbsoluteFile().getParentFile();
+        syncFolder(ORS.getAbsoluteFile().getParentFile());
+    }
+
+    /** False when the names in the download folder may not survive a crash: the records must then stay as they are. */
+    private static boolean downloadFolderSaved() {
+        try {
+            syncFolder(DIR);
+            return true;
+        } catch (IOException e) {
+            android.util.Log.w("SystemUpdater", "Could not save the download folder", e);
+            return false;
+        }
+    }
+
+    private static void syncFolder(File folder) throws IOException {
         try {
             java.io.FileDescriptor fd = android.system.Os.open(folder.getPath(), android.system.OsConstants.O_RDONLY, 0);
             try {
@@ -403,7 +567,7 @@ final class Ota {
                 android.system.Os.close(fd);
             }
         } catch (android.system.ErrnoException e) {
-            throw new IOException("Could not save the recovery job.", e);
+            throw new IOException("Could not save the folder.", e);
         }
     }
 
@@ -431,7 +595,7 @@ final class Ota {
         }
     }
 
-    private static int bootCount(Context c) {
+    static int bootCount(Context c) {
         try {
             return Settings.Global.getInt(c.getContentResolver(), Settings.Global.BOOT_COUNT, -1);
         } catch (RuntimeException unavailable) {
@@ -576,13 +740,53 @@ final class Ota {
 
     // A different user can have a newer download in this shared directory.
     // Our cached version applies only to files created by this updater UID.
-    private static void deleteOwnedDownload(File file) {
+    // False only when our own file is still there: its record must then stay, or no later boot would find it.
+    private static boolean deleteOwnedDownload(File file) {
         try {
-            if (android.system.Os.lstat(file.getPath()).st_uid == android.os.Process.myUid())
-                file.delete();
+            if (android.system.Os.lstat(file.getPath()).st_uid != android.os.Process.myUid()
+                    || file.delete() || !exists(file)) return true;
+            android.util.Log.w("SystemUpdater", "Could not delete " + file, null);
+            return false;
         } catch (android.system.ErrnoException ignored) {
             // Missing or inaccessible. Never guess which account owns it.
+            return true;
         }
+    }
+
+    /** The record goes last: until the deletion is on disk, a crash can bring the file back. */
+    private static void deleteWithRecord(SharedPreferences p, File file, String kind) {
+        if (deleteOwnedDownload(file) && downloadFolderSaved()) forget(p, kind);
+    }
+
+    private static void forget(SharedPreferences p, String kind) {
+        var edit = p.edit().remove(kind + "_sha").remove(kind + "_version");
+        if (kind.equals("part")) edit.remove("part_synced").remove("part_boot");
+        else edit.remove("verified_not");
+        edit.apply();
+    }
+
+    /** With this package verified, a part of it or of an older version is never needed again. A newer one is. */
+    private static void dropSuperseded(SharedPreferences p, Meta ready) {
+        if (partOlderThan(p, ready) || ready.sha256.equals(p.getString("part_sha", null))) deleteWithRecord(p, PART, "part");
+    }
+
+    private static boolean partOlderThan(SharedPreferences p, Meta m) {
+        String version = p.getString("part_version", null);
+        return validVersion(version) && compare(version, m.version) < 0;
+    }
+
+    /** True when a job in the recovery's folder, ours or not, still names the package. */
+    private static boolean namedByJob() {
+        for (File job : new File[]{ORS, commandFile()}) {
+            if (!exists(job)) continue;
+            try {
+                if (new String(Files.readAllBytes(job.toPath()), StandardCharsets.UTF_8).contains(ZIP.getAbsolutePath()))
+                    return true;
+            } catch (IOException unreadable) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void cleanupDownload(SharedPreferences p, File file, String kind,
@@ -594,8 +798,8 @@ final class Ota {
             version = legacyVersion;
         }
         if (validVersion(version) && compare(version, currentVersion()) <= 0) {
-            deleteOwnedDownload(file);
-            p.edit().remove(kind + "_sha").remove(kind + "_version").apply();
+            if (file == ZIP && namedByJob()) return;
+            deleteWithRecord(p, file, kind);
         }
     }
 
@@ -646,7 +850,11 @@ final class Ota {
         if (boot >= 0 && p.getInt("cleanup_boot", -1) == boot) return false;
         Boolean recorded = finishLastBoot(c, p);
         if (recorded == null) return false;
-        if (boot >= 0) p.edit().putInt("cleanup_boot", boot).apply();
+        if (boot >= 0) {
+            // A download runs this first, so in this boot nobody has written a second copy yet.
+            deleteOwnedDownload(REPLAY);
+            p.edit().putInt("cleanup_boot", boot).apply();
+        }
         return recorded;
     }
 
@@ -702,6 +910,7 @@ final class Ota {
             // Require a fresh hash before declaring a complete ZIP ready again.
             p.edit().remove("verified_sha").apply();
         }
+        if (readyFor(c, m)) dropSuperseded(p, m);
         if (installing == null) {
             String result = p.getString("result", "");
             String failedOn = p.getString("result_build", null);

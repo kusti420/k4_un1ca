@@ -193,7 +193,7 @@
 
     invoke-virtual {v0, v2, v3, v4}, Lorg/ichthys/abyss/Page$Group;->link(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/LinearLayout;
 
-    const v2, 0x7f04007e
+    const v2, 0x7f04007d
 
     invoke-virtual {p0, v2}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -348,7 +348,7 @@
 
     move-result-object v1
 
-    const v2, 0x7f040080
+    const v2, 0x7f04007f
 
     invoke-virtual {p0, v2, v1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -358,7 +358,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f04007f
+    const v1, 0x7f04007e
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
 
@@ -368,7 +368,7 @@
 
     invoke-direct {v1, p0}, Lorg/ichthys/abyss/ModuleSettingsActivity$$ExternalSyntheticLambda4;-><init>(Lorg/ichthys/abyss/ModuleSettingsActivity;)V
 
-    const p0, 0x7f04007e
+    const p0, 0x7f04007d
 
     invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -487,7 +487,7 @@
 
     if-nez v0, :cond_14
 
-    const v0, 0x7f040084
+    const v0, 0x7f040083
 
     const/4 v1, 0x1
 
@@ -525,7 +525,7 @@
 
     move-result-object p1
 
-    const v0, 0x7f040081
+    const v0, 0x7f040080
 
     invoke-virtual {p0, v0, p1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -540,7 +540,7 @@
     goto :goto_28
 
     :cond_20
-    const p1, 0x7f040085
+    const p1, 0x7f040084
 
     const/4 v0, 0x1
 
@@ -676,12 +676,12 @@
 
     if-eqz v0, :cond_3f
 
-    const v0, 0x7f040077
+    const v0, 0x7f040076
 
     goto :goto_42
 
     :cond_3f
-    const v0, 0x7f04005c
+    const v0, 0x7f04005b
 
     :goto_42
     const/4 v1, 0x0
@@ -883,12 +883,12 @@
 
     if-eqz v1, :cond_77
 
-    const v1, 0x7f040075
+    const v1, 0x7f040074
 
     goto :goto_7a
 
     :cond_77
-    const v1, 0x7f040076
+    const v1, 0x7f040075
 
     :goto_7a
     filled-new-array {v0}, [Ljava/lang/Object;
@@ -903,7 +903,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mApprove:Landroid/widget/LinearLayout;
 
-    const v1, 0x7f040063
+    const v1, 0x7f040062
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -1070,7 +1070,7 @@
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    const p1, 0x7f04005c
+    const p1, 0x7f04005b
 
     const/4 p2, 0x0
 
@@ -1159,7 +1159,7 @@
 
     new-instance p1, Lorg/ichthys/abyss/Page;
 
-    const v0, 0x7f040062
+    const v0, 0x7f040061
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -1274,7 +1274,7 @@
 
     move-result-object v2
 
-    const v3, 0x7f040082
+    const v3, 0x7f040081
 
     invoke-virtual {p0, v3, v2}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1333,7 +1333,7 @@
 
     move-result-object p1
 
-    const v1, 0x7f040092
+    const v1, 0x7f040091
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -1399,7 +1399,7 @@
 
     invoke-virtual {v0, v3}, Lorg/ichthys/abyss/ModuleUi$SettingsForm;->setOnChange(Ljava/lang/Runnable;)V
 
-    const v0, 0x7f04008f
+    const v0, 0x7f04008e
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -1423,7 +1423,7 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const v0, 0x7f040083
+    const v0, 0x7f040082
 
     invoke-virtual {p0, v0}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I)Ljava/lang/String;
 
@@ -1443,7 +1443,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v3, 0x7f04008a
+    const v3, 0x7f040089
 
     invoke-virtual {v0, v3}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1481,7 +1481,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v2, 0x7f040087
+    const v2, 0x7f040086
 
     invoke-virtual {v0, v2}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1576,7 +1576,7 @@
 
     move-result-object p1
 
-    const v2, 0x7f04005f
+    const v2, 0x7f04005e
 
     invoke-virtual {p0, v2, p1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1590,7 +1590,7 @@
 
     iget-object p1, p0, Lorg/ichthys/abyss/ModuleSettingsActivity;->mPage:Lorg/ichthys/abyss/Page;
 
-    const v1, 0x7f040088
+    const v1, 0x7f040087
 
     invoke-virtual {p1, v1}, Lorg/ichthys/abyss/Page;->group(I)Lorg/ichthys/abyss/Page$Group;
 
@@ -1619,7 +1619,7 @@
 
     move-result-object p1
 
-    const v2, 0x7f04005b
+    const v2, 0x7f04005a
 
     invoke-virtual {p0, v2, p1}, Lorg/ichthys/abyss/ModuleSettingsActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 

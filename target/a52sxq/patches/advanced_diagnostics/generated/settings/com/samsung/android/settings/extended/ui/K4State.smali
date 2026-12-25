@@ -14,7 +14,7 @@
 # static fields
 .field private static final DURATION:Ljava/lang/String; = "((?:[0-9]{1,5}d )?(?:[0-9]{1,2}h )?(?:[0-9]{1,2}m )?(?:[0-9]{1,2}s )?[0-9]{1,3}ms) "
 
-.field private static final GOOD_LOCK:[[Ljava/lang/String;
+.field static final GOOD_LOCK:[[Ljava/lang/String;
 
 .field private static final NA:Ljava/lang/String; = "unavailable"
 

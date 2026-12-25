@@ -1,12 +1,13 @@
-meta-overlayfs 1.3.1-r4 (versionCode 13104), the metamodule this patch ships: the official meta-overlayfs 1.3.1
+meta-overlayfs 1.3.1-r5 (versionCode 13105), the metamodule this patch ships: the official meta-overlayfs 1.3.1
 (versionCode 13100) with ROM changes to four scripts (checked 2026-10-24, post-mount.sh 2026-11-14). 13103 (2026-11-14,
 service rename) only follows the GPU driver selector's new path /system/bin/gpudrv and calls its change marks "ROM";
 the earlier builds were 13101 ("1.3.1-k4.1", 9.3.83-9.3.88) and 13102 ("1.3.1-k4.2", 9.3.89-9.3.119), whose change log
 was named K4_CHANGES.txt (the in-place update removes it).
 Version 13104 stages full module replacements and recovers interrupted renames at boot (2026-12-12).
+Version 13105 shows in the manager why no module was mounted and prints why an install is refused (2026-12-25).
 The same private candidate retires stale overlays on non-overlay reinstalls, including cold images.
 
-The shipped zip, meta-overlayfs-13104-1.3.1-r4.zip (sha256 65d651a404ade50f2e8a3282e2f8515d7e1753cbd337afc5e57ce24699550725),
+The shipped zip, meta-overlayfs-13105-1.3.1-r5.zip (sha256 9624b21fd0273b0f06089a4a4da16e9fc71bad50128e8b2c104fe7b4ec0bcee3),
 is built by meta-overlayfs-rom/make_zip.sh from the official release zip below: the release's own entries in their
 order, with metainstall.sh, metamount.sh, post-mount.sh and module.prop replaced by the files in meta-overlayfs-rom/ and
 CHANGES.txt added (the GPL-3.0 notice of the modification, inside the zip). The binaries and the other scripts

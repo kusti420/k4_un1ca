@@ -110,10 +110,18 @@ class VM:
                     regs[a[0]] = rest.split(", ", 1)[1][1:-1]
                 elif op.startswith("const"):
                     regs[a[0]] = int(a[1].rstrip("L"), 16)
+                    if op.startswith("const-wide"):  # the pair's second register is only ever passed along
+                        regs[a[0][0] + str(int(a[0][1:]) + 1)] = None
                 elif op.startswith("goto"):
                     nxt = jump(a[0])
                 elif op in ("if-eqz", "if-nez"):
                     if falsy(regs[a[0]]) == (op == "if-eqz"):
+                        nxt = jump(a[1])
+                elif op == "if-gez":
+                    if regs[a[0]] >= 0:
+                        nxt = jump(a[1])
+                elif op == "if-ltz":
+                    if regs[a[0]] < 0:
                         nxt = jump(a[1])
                 elif op in ("if-eq", "if-ne"):
                     if (regs[a[0]] == regs[a[1]]) == (op == "if-eq"):
@@ -122,6 +130,8 @@ class VM:
                     if regs[a[1]] is None:
                         raise JavaError("Ljava/lang/NullPointerException;")
                     regs[a[0]] = getattr(regs[a[1]], a[2].split("->")[1].split(":")[0])
+                elif op.startswith("iput"):
+                    setattr(regs[a[1]], a[2].split("->")[1].split(":")[0], regs[a[0]])
                 elif op.startswith("sget"):
                     regs[a[0]] = self.statics[a[1]]
                 elif op.startswith("sput"):
@@ -130,6 +140,22 @@ class VM:
                     regs[a[0]] = regs[a[1]] & int(a[2], 16)
                 elif op == "and-int/2addr":
                     regs[a[0]] &= regs[a[1]]
+                elif op == "add-int/2addr":
+                    regs[a[0]] += regs[a[1]]
+                elif op in ("if-lt", "if-ge", "if-gt", "if-le"):
+                    x, y = regs[a[0]], regs[a[1]]
+                    if {"if-lt": x < y, "if-ge": x >= y, "if-gt": x > y, "if-le": x <= y}[op]:
+                        nxt = jump(a[2])
+                elif op == "array-length":
+                    regs[a[0]] = len(regs[a[1]])
+                elif op == "new-array":
+                    regs[a[0]] = [0] * regs[a[1]]
+                elif op == "aget-byte":
+                    regs[a[0]] = regs[a[1]][regs[a[2]]]
+                elif op == "aput-byte":
+                    regs[a[1]][regs[a[2]]] = regs[a[0]]
+                elif op == "int-to-byte":
+                    regs[a[0]] = (regs[a[1]] + 128) % 256 - 128
                 elif op == "xor-int/lit8":
                     regs[a[0]] = regs[a[1]] ^ int(a[2], 16)
                 elif op == "add-int/lit8":

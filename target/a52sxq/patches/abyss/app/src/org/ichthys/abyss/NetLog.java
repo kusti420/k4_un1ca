@@ -263,28 +263,32 @@ final class NetLog {
      * number and the account names. Logs print these in many forms the generic rules of {@link #scrub} cannot know
      * (a network name in quotes, inside a config key, URL-encoded, as "Name=..."), so they are replaced literally.
      * Values shorter than 3 characters are left alone (they would match everywhere). Null when there are none.
+     * @throws Unmaskable when one of them cannot be asked: its values would stay readable, so there must be no export.
      */
-    static Pattern known(Context c) {
+    static Pattern known(Context c) throws Unmaskable {
         java.util.TreeSet<String> v = new java.util.TreeSet<>((a, b) -> a.length() != b.length() ? b.length() - a.length() : a.compareTo(b));
         try {
             android.net.wifi.WifiManager wm = c.getSystemService(android.net.wifi.WifiManager.class);
             for (android.net.wifi.WifiConfiguration w : wm.getConfiguredNetworks()) add(v, unquote(w.SSID));
             android.net.wifi.WifiInfo wi = wm.getConnectionInfo();
             if (wi != null && !"<unknown ssid>".equals(wi.getSSID())) add(v, unquote(wi.getSSID()));
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            throw new Unmaskable("wifi_names", e);
         }
         try {
             // WifiManager.getSoftApConfiguration() is a system API: by reflection, so the app builds against the SDK
             Object wm = c.getSystemService(android.net.wifi.WifiManager.class);
             Object ap = wm.getClass().getMethod("getSoftApConfiguration").invoke(wm);
             add(v, unquote((String) ap.getClass().getMethod("getSsid").invoke(ap)));
-        } catch (ReflectiveOperationException | RuntimeException ignored) {
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            throw new Unmaskable("hotspot_name", e);
         }
         try {
             add(v, android.provider.Settings.Global.getString(c.getContentResolver(), "device_name"));
             add(v, android.provider.Settings.Secure.getString(c.getContentResolver(), "bluetooth_name"));
             add(v, android.provider.Settings.System.getString(c.getContentResolver(), "device_name"));
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            throw new Unmaskable("device_name", e);
         }
         try {
             android.telephony.TelephonyManager tm = c.getSystemService(android.telephony.TelephonyManager.class);
@@ -300,15 +304,18 @@ final class NetLog {
                     add(v, t.getLine1Number());
                 }
             }
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            throw new Unmaskable("sim_values", e);
         }
         try {
             add(v, android.os.Build.getSerial());
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            throw new Unmaskable("serial", e);
         }
         try {
             for (android.accounts.Account a : android.accounts.AccountManager.get(c).getAccounts()) add(v, a.name);
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException e) {
+            throw new Unmaskable("accounts", e);
         }
         if (v.isEmpty()) return null;
         StringBuilder b = new StringBuilder();
@@ -325,6 +332,16 @@ final class NetLog {
         if (s == null) return;
         s = s.trim();
         if (s.length() >= 3 && !"unknown".equalsIgnoreCase(s)) v.add(s);
+    }
+
+    /** Values that must be masked cannot be read. The message is the name of their source, never a value. */
+    static final class Unmaskable extends IOException {
+        Unmaskable(String source, Exception why) {
+            super(source, why);
+            Throwable t = why instanceof java.lang.reflect.InvocationTargetException && why.getCause() != null ? why.getCause() : why;
+            android.util.Log.w("K4CAUSE", "K4CAUSE action=netlog_export step=masking/" + source + " expected=values_to_mask got="
+                    + t.getClass().getSimpleName() + " waiting_on=none since=unknown last_good=unknown src=abyss");
+        }
     }
 
     private static String unquote(String s) {

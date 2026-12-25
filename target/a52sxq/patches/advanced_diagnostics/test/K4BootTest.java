@@ -75,6 +75,17 @@ public final class K4BootTest {
         equal("none",K4BootEvidence.history(pii,false));
         String rows="1700000000:user,".repeat(32);
         if(K4BootEvidence.history(rows,false).split(",").length!=12) throw new AssertionError("history not bounded");
+        // every label the collector can store is read back: a proven reset must not vanish from the history
+        java.lang.reflect.Field causes = K4BootEvidence.class.getDeclaredField("CAUSE_NAMES");
+        causes.setAccessible(true);
+        java.util.Set<String> labels = new java.util.TreeSet<>();
+        for (String cause : ((String) causes.get(null)).split("\\|"))
+            labels.add(K4BootEvidence.why("reset_proven " + cause, "unknown"));
+        for (String value : new String[]{"reboot", "reboot,bootchecker", "reboot,rescueparty", "kernel_panic", "watchdog",
+                "shutdown,thermal", "shutdown,battery", "reboot,ota", "reboot,userrequested"})
+            labels.add(K4BootEvidence.reason(value));
+        if (labels.size() != 10) throw new AssertionError("labels " + labels);
+        for (String label : labels) equal("1700000000:"+label, K4BootEvidence.history("1700000000:"+label+",", false));
         for (String root : args) {
             if ("--standby-last-log".equals(root)) {
                 String got = K4BootEvidence.read(System.in);

@@ -1327,10 +1327,20 @@ index 0000000..0a21136
 +    return-void
 +.end method
 diff --git a/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali b/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
-index a44d14f..ec9a5f6 100644
+index a44d14f..dea7e3d 100644
 --- a/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
 +++ b/smali_classes7/com/samsung/android/core/compat/HideAppListUtils.smali
-@@ -124,57 +124,13 @@
+@@ -15,6 +15,9 @@
+ .field private static final blacklist DEFAULT_VALUE:Ljava/lang/String;
+ 
+ 
++.field private static volatile blacklist sSwitch:I = -0x1
++
++
+ # direct methods
+ .method static constructor blacklist <clinit>()V
+     .locals 2
+@@ -124,57 +127,13 @@
      return-object p0
  
      :cond_0
@@ -1391,7 +1401,7 @@ index a44d14f..ec9a5f6 100644
  
      return-object p0
  .end method
-@@ -261,19 +217,13 @@
+@@ -261,19 +220,13 @@
      invoke-interface {v0, p1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
  
      :goto_0
@@ -1412,7 +1422,26 @@ index a44d14f..ec9a5f6 100644
  
      :cond_3
      :goto_1
-@@ -311,7 +261,7 @@
+@@ -298,6 +251,10 @@
+     goto :goto_0
+ 
+     :cond_0
++    sget v1, Lcom/samsung/android/core/compat/HideAppListUtils;->sSwitch:I
++
++    if-gez v1, :switch_known
++
+     const-string v1, "sec_ext_hma"
+ 
+     const/4 v2, 0x1
+@@ -306,12 +263,15 @@
+ 
+     move-result v1
+ 
++    :switch_known
++    const/4 v2, 0x1
++
+     if-eq v1, v2, :cond_1
+ 
      return v0
  
      :cond_1
@@ -1421,7 +1450,7 @@ index a44d14f..ec9a5f6 100644
  
      move-result-object p0
  
-@@ -413,3 +363,61 @@
+@@ -413,3 +373,69 @@
      :goto_0
      return-void
  .end method
@@ -1464,6 +1493,14 @@ index a44d14f..ec9a5f6 100644
 +    move-result v0
 +    xor-int/lit8 v0, v0, 0x1
 +    return v0
++.end method
++
++.method public static blacklist setSwitch(I)V
++    .locals 0
++
++    sput p0, Lcom/samsung/android/core/compat/HideAppListUtils;->sSwitch:I
++
++    return-void
 +.end method
 +
 +.method public static blacklist loadSelection()Ljava/util/Set;

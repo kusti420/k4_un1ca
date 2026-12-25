@@ -30,6 +30,13 @@ public final class K4RadioProvider extends ContentProvider {
             finally { Binder.restoreCallingIdentity(identity); }
             return null;
         }
+        if ("path".equals(method)) {
+            // SystemUI's step ring. Nothing goes back.
+            long identity = Binder.clearCallingIdentity();
+            try { if (extras != null) K4Paths.update(getContext(),extras); }
+            finally { Binder.restoreCallingIdentity(identity); }
+            return null;
+        }
         if ("freeze".equals(method)) {
             // Only on the user's tap, one at a time: four bounded dumps reduced to fixed words.
             if (!FREEZING.compareAndSet(false,true)) return null;

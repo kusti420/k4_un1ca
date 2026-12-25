@@ -53,6 +53,9 @@ esac
 exit 0
 """
 # case: is Wi-Fi on at the end, and was it switched on again within this many seconds after it could be?
+CAUSE_SH = Path(__file__).resolve().parents[2] / "cause_line/k4cause.sh"
+CAUSE = ("K4CAUSE action=wifi_recovery step=wifi_switch/on expected=Wi-Fi_on_again_after_our_restart got=still_off "
+         "waiting_on=none since=unknown last_good=unknown src=wifi_watchdog")
 CASES = {"plain": 1, "enable": 1, "services": 1, "unsaved": 1, "airplane": 1, "optout": 1, "killed": 1, "killed_early": 1,
          "user": 0,
          # The row cannot be read, so nobody can prove who switched it off: one immediate retry, then hands off.
@@ -77,7 +80,7 @@ def run(watchdog, case, stop=220):
             assert real in source, real
             source = source.replace(real, str(root / fake))
         (root / "watchdog").write_text(source)
-        env = dict(os.environ, W=temp, SCENARIO=case, STOP=str(stop), DEBT=DEBT, PATH=temp + os.pathsep + os.environ["PATH"])
+        env = dict(os.environ, W=temp, SCENARIO=case, STOP=str(stop), DEBT=DEBT, WIFI_CAUSE_SH=str(CAUSE_SH), K4CAUSE_OUT=temp + "/causes", PATH=temp + os.pathsep + os.environ["PATH"])
         ask = root / "ask"
         for _ in range(3):  # init starts a killed service again
             proc = subprocess.Popen(["sh", str(root / "watchdog")], env=env)
@@ -93,7 +96,7 @@ def run(watchdog, case, stop=220):
                 break
         debt = root / f"prop.{DEBT}"
         logged = (root / "logged").read_text()
-        return int((root / "wifi").read_text()), (root / "commands").read_text().split("\n")[:-1], debt.read_text().strip() if debt.exists() else "", logged
+        return int((root / "wifi").read_text()), (root / "commands").read_text().split("\n")[:-1], debt.read_text().strip() if debt.exists() else "", logged, (root / "causes").read_text().splitlines() if (root / "causes").exists() else []
 
 
 def main():
@@ -102,8 +105,12 @@ def main():
     args = parser.parse_args()
     wrong = []
     for case, want in CASES.items():
-        wifi, commands, debt, logged = run(args.watchdog, case)
+        wifi, commands, debt, logged, causes = run(args.watchdog, case)
         ok = wifi == want and not debt and any(c.endswith("disable") for c in commands)
+        # One line per run of the script while the switch refuses, none when Wi-Fi came back at once
+        if case in ("enable", "plain") and causes != ([CAUSE] if case == "enable" else []):
+            ok = False
+            print(case, "cause lines:", causes)
         print(f"{'ok  ' if ok else 'WRONG'} {case}: Wi-Fi {wifi}, want {want}; {', '.join(commands)}; owed '{debt}'")
         if not ok:
             wrong.append(case)

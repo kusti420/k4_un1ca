@@ -2,7 +2,7 @@
 # keep-kernel.sh's Tethering decision with a52_bpfcheck's three answers (mount, unzip and the APEX are stand-ins).
 # test_zip.sh [keep-kernel.sh]
 K=${1:-$(dirname "$0")/../../kernel_selector/twrp/keep-kernel.sh}
-tmp=$(mktemp -d) && mkdir "$tmp/t" || exit 1
+tmp=$(mktemp -d) && mkdir "$tmp/t" || exit 1  # host test
 awk '/^(module_check|check_tethering)\(\) \{/ { p = 1 } p { print } p && /^}/ { p = 0 }' "$K" > "$tmp/fn.sh"
 printf '# Tethering 373511120 (train)\n' > "$tmp/conf"
 printf 'netd\n' > "$tmp/netd"

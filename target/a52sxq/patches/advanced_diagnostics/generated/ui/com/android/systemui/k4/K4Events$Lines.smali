@@ -34,10 +34,10 @@
 .method private constructor <init>()V
     .registers 2
 
-    .line 379
+    .line 390
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 380
+    .line 391
     new-instance v0, Ljava/util/ArrayDeque;
 
     invoke-direct {v0}, Ljava/util/ArrayDeque;-><init>()V
@@ -60,12 +60,12 @@
 .method add(Ljava/lang/String;)V
     .registers 5
 
-    .line 383
+    .line 394
     iget-object v0, p0, Lcom/android/systemui/k4/K4Events$Lines;->queue:Ljava/util/ArrayDeque;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayDeque;->addLast(Ljava/lang/Object;)V
 
-    .line 384
+    .line 395
     iget v0, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -76,7 +76,7 @@
 
     iput v0, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
-    .line 385
+    .line 396
     :goto_e
     iget p1, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
@@ -84,7 +84,7 @@
 
     if-le p1, v0, :cond_46
 
-    .line 386
+    .line 397
     iget-object p1, p0, Lcom/android/systemui/k4/K4Events$Lines;->queue:Ljava/util/ArrayDeque;
 
     invoke-virtual {p1}, Ljava/util/ArrayDeque;->removeFirst()Ljava/lang/Object;
@@ -93,7 +93,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 387
+    .line 398
     iget v0, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -104,7 +104,7 @@
 
     iput v0, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
-    .line 388
+    .line 399
     const/4 v0, 0x0
 
     :goto_27
@@ -114,7 +114,7 @@
 
     if-ge v0, v1, :cond_45
 
-    .line 389
+    .line 400
     invoke-virtual {p1, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result v1
@@ -135,17 +135,17 @@
 
     iput v1, p0, Lcom/android/systemui/k4/K4Events$Lines;->lost:I
 
-    .line 388
+    .line 399
     :cond_42
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_27
 
-    .line 390
+    .line 401
     :cond_45
     goto :goto_e
 
-    .line 391
+    .line 402
     :cond_46
     return-void
 .end method
@@ -153,24 +153,24 @@
 .method prepend(Ljava/lang/String;)V
     .registers 6
 
-    .line 394
+    .line 405
     const-string v0, "(?<=\n)"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 395
+    .line 406
     const v0, 0x8000
 
     iget v1, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
     sub-int/2addr v0, v1
 
-    .line 396
+    .line 407
     array-length v1, p1
 
-    .line 397
+    .line 408
     :goto_d
     if-lez v1, :cond_23
 
@@ -196,7 +196,7 @@
 
     goto :goto_d
 
-    .line 398
+    .line 409
     :cond_23
     array-length v0, p1
 
@@ -205,14 +205,14 @@
     :goto_26
     if-lt v0, v1, :cond_3d
 
-    .line 399
+    .line 410
     iget-object v2, p0, Lcom/android/systemui/k4/K4Events$Lines;->queue:Ljava/util/ArrayDeque;
 
     aget-object v3, p1, v0
 
     invoke-virtual {v2, v3}, Ljava/util/ArrayDeque;->addFirst(Ljava/lang/Object;)V
 
-    .line 400
+    .line 411
     iget v2, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
     aget-object v3, p1, v0
@@ -225,12 +225,12 @@
 
     iput v2, p0, Lcom/android/systemui/k4/K4Events$Lines;->length:I
 
-    .line 398
+    .line 409
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_26
 
-    .line 402
+    .line 413
     :cond_3d
     if-lez v1, :cond_4b
 
@@ -246,7 +246,7 @@
 
     iput p1, p0, Lcom/android/systemui/k4/K4Events$Lines;->lost:I
 
-    .line 403
+    .line 414
     :cond_4b
     return-void
 .end method
@@ -254,7 +254,7 @@
 .method text()Ljava/lang/String;
     .registers 3
 
-    .line 404
+    .line 415
     const-string v0, ""
 
     iget-object v1, p0, Lcom/android/systemui/k4/K4Events$Lines;->queue:Ljava/util/ArrayDeque;

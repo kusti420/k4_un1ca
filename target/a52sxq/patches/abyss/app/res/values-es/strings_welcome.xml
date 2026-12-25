@@ -5,15 +5,8 @@
     <string name="wb_battery">Batería del %1$d %% al %2$d %% · Consumo medido: %3$s mAh</string>
     <string name="wb_battery_nomah">Batería del %1$d %% al %2$d %%</string>
     <string name="wb_charging">Tiempo con el cargador conectado: %s</string>
-    <string name="wb_estimate">Estimación inicial: ≈ %1$s (%2$s–%3$s)</string>
-    <string name="wb_estimate_mode">Estimación inicial: ≈ %1$s (%2$s–%3$s), %4$s</string>
-    <string name="wb_pace_in">Con el consumo real: ≈ %s, dentro del intervalo previsto ✓</string>
-    <string name="wb_pace_out">Con el consumo real: ≈ %s, fuera del intervalo previsto</string>
-    <string name="wb_pace_none">La sesión fue demasiado breve para compararla con la estimación.</string>
-    <string name="wb_pace_mixed">No se puede comparar. La estimación supone que escuchas música por una sola salida con la pantalla apagada. No fue así durante la mayor parte de la sesión.</string>
     <string name="wb_calls">Las llamadas y los SMS no llegaron a este teléfono mientras usabas Abyss, por lo que Android no puede mostrarlos. Tu operador podría avisarte de las llamadas perdidas por SMS.</string>
     <string name="wb_crash">Abyss se cerró de forma inesperada o el teléfono se reinició. Se conserva la posición de reproducción, que se guarda cada 15 segundos.</string>
-    <string name="wb_music_only">La próxima vez Abyss solo reproducirá música, sin aplicaciones, porque se cerró de forma inesperada dos veces seguidas.</string>
     <string name="wb_end">Fin de la sesión a las %1$s: %2$s.</string>
     <string name="wb_end_user">elegiste «Back to Android»</string>
     <string name="wb_end_guard_hold">mantuviste pulsada la tecla de encendido durante 10 segundos</string>
@@ -24,5 +17,4 @@
     <string name="wb_end_unknown">Android se inició de nuevo desde fuera de Abyss</string>
     <string name="wb_log_title">Últimas líneas del registro de Abyss:</string>
     <string name="wb_ok">Aceptar</string>
-    <string name="enter_music_only">La próxima vez solo habrá música. Abyss se cerró de forma inesperada dos veces seguidas y las aplicaciones se desactivarán durante una sesión.</string>
 </resources>

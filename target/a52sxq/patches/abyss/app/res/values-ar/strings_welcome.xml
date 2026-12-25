@@ -5,15 +5,8 @@
     <string name="wb_battery">شحن البطارية من %1$d %% إلى %2$d %% · الاستهلاك المقاس: %3$s ملّي أمبير ساعة</string>
     <string name="wb_battery_nomah">شحن البطارية من %1$d %% إلى %2$d %%</string>
     <string name="wb_charging">مدة توصيل الشاحن خلال الجلسة: %s</string>
-    <string name="wb_estimate">التقدير عند البدء: نحو %1$s (من %2$s إلى %3$s)</string>
-    <string name="wb_estimate_mode">التقدير عند البدء: نحو %1$s (من %2$s إلى %3$s)، %4$s</string>
-    <string name="wb_pace_in">حسب الاستهلاك الفعلي: نحو %s، ضمن النطاق المتوقع ✓</string>
-    <string name="wb_pace_out">حسب الاستهلاك الفعلي: نحو %s، خارج النطاق المتوقع</string>
-    <string name="wb_pace_none">الجلسة أقصر من أن تسمح بالمقارنة مع التقدير.</string>
-    <string name="wb_pace_mixed">تعذّرت المقارنة. يفترض التقدير تشغيل الموسيقى عبر مخرج صوت واحد والشاشة مطفأة. اختلفت ظروف الاستخدام عن ذلك معظم وقت الجلسة.</string>
     <string name="wb_calls">لم تصل المكالمات والرسائل النصية إلى هذا الهاتف أثناء استخدام Abyss، لذا لا يمكن لنظام Android عرضها. قد ترسل إليك شركة الاتصالات رسالة نصية بالمكالمات الفائتة.</string>
     <string name="wb_crash">توقف Abyss بشكل غير متوقع أو أُعيد تشغيل الهاتف. احتفظنا بموضع تشغيل الموسيقى، فهو يُحفظ كل 15 ثانية.</string>
-    <string name="wb_music_only">توقف Abyss بشكل غير متوقع مرتين متتاليتين، لذا ستعمل الموسيقى فقط في المرة المقبلة وستبقى التطبيقات معطلة.</string>
     <string name="wb_end">انتهت الجلسة في %1$s. السبب: %2$s.</string>
     <string name="wb_end_user">اخترت «Back to Android»</string>
     <string name="wb_end_guard_hold">ضغطت مطوّلًا على مفتاح التشغيل لمدة 10 ثوانٍ</string>
@@ -24,5 +17,4 @@
     <string name="wb_end_unknown">أُعيد تشغيل Android من خارج Abyss</string>
     <string name="wb_log_title">آخر سطور سجل Abyss:</string>
     <string name="wb_ok">حسنًا</string>
-    <string name="enter_music_only">الموسيقى فقط في المرة المقبلة. توقف Abyss بشكل غير متوقع مرتين متتاليتين، لذا ستُعطّل التطبيقات لجلسة واحدة.</string>
 </resources>

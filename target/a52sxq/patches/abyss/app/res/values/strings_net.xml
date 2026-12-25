@@ -22,4 +22,5 @@
     <string name="zzz_net_actions">Tap to mark a problem, share the log or turn recording off</string>
     <string name="zzz_net_tile_marked">Problem marked in the network debug log</string>
     <string name="zzzzzz_net_mark_failed">Could not save the marker</string>
+    <string name="zzzzzzzz_net_unmasked">Nothing was shared. The phone could not read some of the names and numbers that must be hidden in the log (%1$s). Restart the phone and try again.</string>
 </resources>

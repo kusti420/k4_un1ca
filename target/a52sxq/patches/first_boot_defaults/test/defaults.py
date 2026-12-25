@@ -174,6 +174,7 @@ stubs = {
     public static int starts;
     static void start(android.content.Context c) { starts++; }
     ''',
+    package + '.SecHmaSwitch': 'static void start(android.content.Context c) {}',
     package + '.SecManagerRepair': '''
     public static int starts;
     public static void start(android.content.Context c) { starts++; }

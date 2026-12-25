@@ -1,0 +1,4 @@
+id=a52sxq_notif_swipe_tick
+name=Notification swipe tick on the A52s motor
+author=kusti420
+description=UNTESTED-ON-DEVICE. SystemUI marks the point where a dragged notification comes loose with the TICK primitive. A DC motor has no primitives and the server drops the request. On such a motor (SystemUI's own check) the tap One UI uses for its navigation buttons is played instead; it follows the touch feedback switch and the touch vibration intensity. Every other motor keeps the original effect.

@@ -54,13 +54,13 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const p0, 0x7f040059
+    const p0, 0x7f040058
 
     invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(I)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    const v0, 0x7f04005a
+    const v0, 0x7f040059
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
 
@@ -257,7 +257,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    const v0, 0x7f040077
+    const v0, 0x7f040076
 
     const/4 v1, 0x0
 
@@ -301,7 +301,7 @@
 
     iget-object v0, p0, Lorg/ichthys/abyss/ModulesActivity;->mList:Landroid/widget/LinearLayout;
 
-    const v1, 0x7f040079
+    const v1, 0x7f040078
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -394,7 +394,7 @@
 
     move-result-object v4
 
-    const v5, 0x7f040082
+    const v5, 0x7f040081
 
     invoke-virtual {p0, v5, v4}, Lorg/ichthys/abyss/ModulesActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -406,7 +406,7 @@
 
     if-eqz v5, :cond_a1
 
-    const v6, 0x7f040074
+    const v6, 0x7f040073
 
     invoke-virtual {p0, v6}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -527,7 +527,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f040091
+    const v1, 0x7f040090
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -535,7 +535,7 @@
 
     invoke-static {v0, v1}, Lorg/ichthys/abyss/ModuleUi;->title(Landroid/view/ViewGroup;Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    const v1, 0x7f04006f
+    const v1, 0x7f04006e
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -543,7 +543,7 @@
 
     invoke-static {v0, v1}, Lorg/ichthys/abyss/ModuleUi;->dim(Landroid/view/ViewGroup;Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    const v1, 0x7f040089
+    const v1, 0x7f040088
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -573,7 +573,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const v1, 0x7f040086
+    const v1, 0x7f040085
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -585,7 +585,7 @@
 
     move-result-object v0
 
-    const v1, 0x7f04006c
+    const v1, 0x7f04006b
 
     invoke-virtual {p0, v1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -597,7 +597,7 @@
 
     invoke-static {v0, v1, v2, p1}, Lorg/ichthys/abyss/ModuleUi;->button(Landroid/view/ViewGroup;Ljava/lang/CharSequence;Landroid/view/View$OnClickListener;I)Landroid/widget/Button;
 
-    const p1, 0x7f04006d
+    const p1, 0x7f04006c
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 
@@ -605,7 +605,7 @@
 
     invoke-static {v0, p1}, Lorg/ichthys/abyss/ModuleUi;->dim(Landroid/view/ViewGroup;Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
-    const p1, 0x7f040059
+    const p1, 0x7f040058
 
     invoke-virtual {p0, p1}, Lorg/ichthys/abyss/ModulesActivity;->getString(I)Ljava/lang/String;
 

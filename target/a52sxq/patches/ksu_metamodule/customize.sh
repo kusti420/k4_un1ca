@@ -9,10 +9,10 @@ SKIPUNZIP=1
 #                                metamodule with `ksud module install` when there is none and the user did not opt
 #                                out; it is mounted from the next boot on.
 # Without KernelSU nothing but the gate runs (Magisk mounts modules itself).
-# meta-overlayfs 1.3.1-r4 (versionCode 13104): the official v1.3.1 release zip with the files of meta-overlayfs-rom/ changed or added
+# meta-overlayfs 1.3.1-r5 (versionCode 13105): the official v1.3.1 release zip with the files of meta-overlayfs-rom/ changed or added
 # (meta-overlayfs-rom/make_zip.sh, PROVENANCE.txt)
-META_ZIP="meta-overlayfs-13104-1.3.1-r4.zip"
-META_SHA256="65d651a404ade50f2e8a3282e2f8515d7e1753cbd337afc5e57ce24699550725"
+META_ZIP="meta-overlayfs-13105-1.3.1-r5.zip"
+META_SHA256="9624b21fd0273b0f06089a4a4da16e9fc71bad50128e8b2c104fe7b4ec0bcee3"
 # the files the ROM build leaves as they are: sha256 of each in the official v1.3.1 release zip
 META_UPSTREAM="f8d62ca9523bb73216fa7d812f3bc07f4444f39f33bcb3c2b1bf00d65ef980ad uninstall.sh
 9524097461a391997df79b699c14afbcac4be6ce73bcfe6f27e6532d4cc1f147 customize.sh
@@ -107,5 +107,5 @@ fi
 grep -q -x -F "(allow metamod metamod_status_prop (property_service (set)))" "$PLAT_CIL" || \
     ABORT "ksu_metamodule: metamod rules missing from plat_sepolicy.cil"
 
-LOG "- KernelSU metamodule by default: meta-overlayfs 1.3.1-r4 in /system/etc/metamod, installed by metamod"
+LOG "- KernelSU metamodule by default: meta-overlayfs 1.3.1-r5 in /system/etc/metamod, installed by metamod"
 unset META_ZIP META_SHA256 META_UPSTREAM META_ROM RC PLAT_CIL PLAT_PC t a n h f

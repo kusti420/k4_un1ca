@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds meta-overlayfs-13104-1.3.1-r4.zip (the ROM build of meta-overlayfs, see CHANGES.txt) from the
+# Builds meta-overlayfs-13105-1.3.1-r5.zip (the ROM build of meta-overlayfs, see CHANGES.txt) from the
 # official v1.3.1 release zip and the changed files in this directory. Reproducible: fixed order, times and modes,
 # so the result always has the sha256 pinned in ../customize.sh and ../metamod.
 # Usage: make_zip.sh <meta-overlayfs-13100-1.3.1.zip (official release asset)> <output zip>

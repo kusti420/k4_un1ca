@@ -19,7 +19,7 @@ ksel_early_board() (
     case "$rev" in
         0x*|0X*) rev=${rev#??};;
     esac
-    [ -n "$rev" ] || exit 1
+    [ -n "$rev" ] || exit 1  # no revision readable: treated as a normal board
     while [ "${rev#0}" != "$rev" ]; do rev=${rev#0}; done
     case "$rev" in ''|1) exit 0;; *) exit 1;; esac
 )

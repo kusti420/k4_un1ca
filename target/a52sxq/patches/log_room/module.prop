@@ -1,0 +1,4 @@
+id=a52sxq_log_room
+name=Log buffers that reach back hours
+author=kusti420
+description=logd keeps main 5 MiB, system 2 MiB, radio and events 512 KiB (compressed). In daily use main went back 0.8 to 2.6 hours, so the log of a problem was gone before it was read. Now main 16, system 4, radio 2, events 2 MiB, at most 16 MiB more memory, no flash writes, no CPU. A size chosen in Developer options stays in force: then nothing is changed.

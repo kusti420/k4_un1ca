@@ -98,6 +98,7 @@ print("network debug log: share grant exempted")
 PY
 
 python3 "$HERE/test/netlog_export.py"
+python3 "$HERE/test/netlog_known.py"
 python3 "$HERE/test/netlog_erase.py"
 python3 "$HERE/test/netlog_mark.py"
 python3 "$HERE/test/header_locale.py"
@@ -250,4 +251,5 @@ bash "$HERE/test/module_store.sh"
 python3 -B "$HERE/test/module_reads.py" >&2
 python3 -B "$HERE/test/capture_membership.py" >&2
 python3 -B "$HERE/test/capture_owners.py" >&2
+bash "$HERE/test/btd_teardown.sh" >&2
 echo "abyss dormant-by-default test: all passed"

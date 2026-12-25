@@ -13,6 +13,7 @@ CUR=$ADB/ksud PREV=$ADB/ksud.rom-prev OURS=$ADB/ksud.rom-sum TMP=$ADB/ksud.rom-n
 [ -f "$CUR" ] && [ ! -L "$CUR" ] || exit 0
 
 log() { echo "ksud_update: $*" >> "$LOG" 2>/dev/null; }
+[ -r /system/etc/k4cause.sh ] && . /system/etc/k4cause.sh || k4cause() { :; }
 uapi() { grep -a -o '(uapi: [0-9]*)' "$1" 2>/dev/null | head -n 1 | tr -dc 0-9; }
 family() { grep -a -q -F com.resukisu.resukisu "$1"; }
 sum() { sha256sum "$1" 2>/dev/null | cut -d ' ' -f 1; }
@@ -34,13 +35,13 @@ C=$(uapi "$CUR")
 
 if [ "$C" -lt "$K" ]; then
     [ "$(uapi "$ROM")" = "$K" ] || { log "ROM ksud does not match kernel UAPI $K, left alone"; exit 0; }
-    cp -f "$CUR" "$PREV" && [ "$(sum "$PREV")" = "$(sum "$CUR")" ] || { rm -f "$PREV"; log "backup failed"; exit 1; }
+    cp -f "$CUR" "$PREV" && [ "$(sum "$PREV")" = "$(sum "$CUR")" ] || { rm -f "$PREV"; log "backup failed"; K4CAUSE_KMSG=1 k4cause ksud_update ksud/backup complete_copy "copy differs or failed" none "" "" ksud_update; exit 1; }
     sum "$ROM" > "$OURS" || exit 1
-    put "$ROM" || { log "update UAPI $C -> $K failed, old ksud kept"; exit 1; }
+    put "$ROM" || { log "update UAPI $C -> $K failed, old ksud kept"; K4CAUSE_KMSG=1 k4cause ksud_update ksud/update uapi_$K "uapi_$C kept, writing failed" none "" "" ksud_update; exit 1; }
     log "updated UAPI $C -> $K"
 elif [ "$C" -gt "$K" ] && [ -f "$PREV" ] && [ "$(uapi "$PREV")" = "$K" ] && [ "$(sum "$CUR")" = "$(cat "$OURS" 2>/dev/null)" ]; then
     # Back on the older kernel, and the installed ksud is still the one this script put there: undo that.
-    put "$PREV" || { log "restore to UAPI $K failed"; exit 1; }
+    put "$PREV" || { log "restore to UAPI $K failed"; K4CAUSE_KMSG=1 k4cause ksud_update ksud/restore uapi_$K "uapi_$C kept, writing failed" none "" "" ksud_update; exit 1; }
     rm -f "$PREV" "$OURS"
     log "restored UAPI $K ksud"
 fi

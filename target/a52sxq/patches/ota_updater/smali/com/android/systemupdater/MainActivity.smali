@@ -21,6 +21,8 @@
 
 .field private busy:Landroid/widget/ProgressBar;
 
+.field private checkFailed:Lcom/android/systemupdater/Ota$Reason;
+
 .field private checking:Z
 
 .field private confirmed:Lcom/android/systemupdater/Ota$Meta;
@@ -352,7 +354,7 @@
 .end method
 
 .method private confirmDownload()V
-    .registers 6
+    .registers 7
 
     iget-object v0, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
@@ -364,69 +366,75 @@
 
     check-cast v1, Landroid/net/ConnectivityManager;
 
+    invoke-static {p0, v0}, Lcom/android/systemupdater/Ota;->recheckable(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)Z
+
+    move-result v2
+
+    const/4 v3, 0x0
+
+    if-nez v2, :cond_5e
+
     invoke-virtual {v1}, Landroid/net/ConnectivityManager;->isActiveNetworkMetered()Z
 
     move-result v1
 
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_58
+    if-eqz v1, :cond_5e
 
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "ota_mobile_data_title"
+    const-string v2, "ota_mobile_data_title"
 
-    new-array v4, v2, [Ljava/lang/Object;
+    new-array v4, v3, [Ljava/lang/Object;
 
-    invoke-direct {p0, v3, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v2, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    iget-wide v3, v0, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iget-wide v4, v0, Lcom/android/systemupdater/Ota$Meta;->size:J
 
-    invoke-static {p0, v3, v4}, Landroid/text/format/Formatter;->formatFileSize(Landroid/content/Context;J)Ljava/lang/String;
+    invoke-static {p0, v4, v5}, Landroid/text/format/Formatter;->formatFileSize(Landroid/content/Context;J)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    filled-new-array {v3}, [Ljava/lang/Object;
+    filled-new-array {v2}, [Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
     const-string v4, "ota_mobile_data_body"
 
-    invoke-direct {p0, v4, v3}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v4, v2}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    const-string v3, "STR_BTN_DOWNLOAD"
+    const-string v2, "STR_BTN_DOWNLOAD"
 
-    new-array v4, v2, [Ljava/lang/Object;
+    new-array v4, v3, [Ljava/lang/Object;
 
-    invoke-direct {p0, v3, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v2, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
     new-instance v4, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda4;
 
     invoke-direct {v4, p0, v0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda4;-><init>(Lcom/android/systemupdater/MainActivity;Lcom/android/systemupdater/Ota$Meta;)V
 
-    invoke-virtual {v1, v3, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v1, v2, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
     const-string v1, "STR_BTN_CANCEL"
 
-    new-array v2, v2, [Ljava/lang/Object;
+    new-array v2, v3, [Ljava/lang/Object;
 
     invoke-direct {p0, v1, v2}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
@@ -442,8 +450,8 @@
 
     return-void
 
-    :cond_58
-    invoke-direct {p0, v0, v2}, Lcom/android/systemupdater/MainActivity;->startDownload(Lcom/android/systemupdater/Ota$Meta;Z)V
+    :cond_5e
+    invoke-direct {p0, v0, v3}, Lcom/android/systemupdater/MainActivity;->startDownload(Lcom/android/systemupdater/Ota$Meta;Z)V
 
     return-void
 .end method
@@ -1028,7 +1036,7 @@
 .end method
 
 .method private renderAvailable(Lcom/android/systemupdater/DownloadService$State;)V
-    .registers 13
+    .registers 16
 
     const/4 v0, 0x0
 
@@ -1042,84 +1050,139 @@
 
     move-result-wide v1
 
-    const-wide/16 v3, 0x0
+    iget-object v3, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    cmp-long v3, v1, v3
+    invoke-static {p0, v3}, Lcom/android/systemupdater/Ota;->recheckable(Landroid/content/Context;Lcom/android/systemupdater/Ota$Meta;)Z
+
+    move-result v3
 
     const/4 v4, 0x1
 
-    if-lez v3, :cond_1e
+    const-wide/16 v5, 0x0
 
-    iget-object v5, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+    if-nez v3, :cond_26
 
-    iget-wide v5, v5, Lcom/android/systemupdater/Ota$Meta;->size:J
+    cmp-long v7, v1, v5
 
-    cmp-long v5, v1, v5
+    if-lez v7, :cond_26
 
-    if-gez v5, :cond_1e
+    iget-object v7, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    move v5, v4
+    iget-wide v7, v7, Lcom/android/systemupdater/Ota$Meta;->size:J
 
-    goto :goto_1f
+    cmp-long v7, v1, v7
 
-    :cond_1e
-    move v5, v0
+    if-gez v7, :cond_26
 
-    :goto_1f
+    move v7, v4
+
+    goto :goto_27
+
+    :cond_26
+    move v7, v0
+
+    :goto_27
     iget-object p1, p1, Lcom/android/systemupdater/DownloadService$State;->error:Lcom/android/systemupdater/Ota$Reason;
 
-    if-eqz p1, :cond_28
+    if-eqz p1, :cond_30
 
-    iget-boolean v6, p1, Lcom/android/systemupdater/Ota$Reason;->failed:Z
+    iget-boolean v8, p1, Lcom/android/systemupdater/Ota$Reason;->failed:Z
 
-    if-eqz v6, :cond_28
+    if-eqz v8, :cond_30
 
-    goto :goto_29
+    goto :goto_31
 
-    :cond_28
+    :cond_30
     move v4, v0
 
-    :goto_29
-    iget-object v6, p0, Lcom/android/systemupdater/MainActivity;->title:Landroid/widget/TextView;
+    :goto_31
+    iget-object v8, p0, Lcom/android/systemupdater/MainActivity;->title:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_30
+    if-eqz v4, :cond_38
 
     const-string v4, "STR_FOTA_DOWNLOAD_FAIL_TITLE"
 
-    goto :goto_37
+    goto :goto_3f
 
-    :cond_30
-    if-eqz v5, :cond_35
+    :cond_38
+    if-eqz v7, :cond_3d
 
     const-string v4, "STR_DOWNLOAD_PAUSED"
 
-    goto :goto_37
+    goto :goto_3f
 
-    :cond_35
+    :cond_3d
     const-string v4, "STR_FOTA_DOWNLOAD_CONFIRM_TITLE_PHONE"
 
-    :goto_37
-    new-array v7, v0, [Ljava/lang/Object;
+    :goto_3f
+    new-array v9, v0, [Ljava/lang/Object;
 
-    invoke-direct {p0, v4, v7}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v4, v9}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-virtual {v6, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v8, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    if-eqz p1, :cond_47
+    if-eqz p1, :cond_4f
 
     invoke-virtual {p1, p0}, Lcom/android/systemupdater/Ota$Reason;->text(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p1
 
-    goto :goto_48
+    goto :goto_50
 
-    :cond_47
+    :cond_4f
     const/4 p1, 0x0
 
-    :goto_48
-    if-nez p1, :cond_60
+    :goto_50
+    if-eqz v3, :cond_80
+
+    if-nez p1, :cond_57
+
+    const-string p1, ""
+
+    goto :goto_68
+
+    :cond_57
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, "\n\n"
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    :goto_68
+    const-string v4, "ota_recheck_body"
+
+    new-array v8, v0, [Ljava/lang/Object;
+
+    invoke-direct {p0, v4, v8}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v8, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_98
+
+    :cond_80
+    if-nez p1, :cond_98
 
     const-class v4, Landroid/net/ConnectivityManager;
 
@@ -1133,7 +1196,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_60
+    if-eqz v4, :cond_98
 
     const-string p1, "STR_FOTA_DOWNLOAD_CONFIRM_MOBILE_WARNING_AND_WIFI_RECOMMENDATION"
 
@@ -1143,7 +1206,8 @@
 
     move-result-object p1
 
-    :cond_60
+    :cond_98
+    :goto_98
     invoke-direct {p0, p1}, Lcom/android/systemupdater/MainActivity;->offerBody(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
     move-result-object p1
@@ -1156,7 +1220,7 @@
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->progressContainer:Landroid/view/View;
 
-    if-eqz v5, :cond_b0
+    if-eqz v7, :cond_e8
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
@@ -1166,17 +1230,17 @@
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->bar:Landroid/widget/ProgressBar;
 
-    const-wide/16 v4, 0x3e8
+    const-wide/16 v7, 0x3e8
 
-    mul-long/2addr v4, v1
+    mul-long/2addr v7, v1
 
-    iget-object v6, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+    iget-object v4, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    iget-wide v6, v6, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iget-wide v9, v4, Lcom/android/systemupdater/Ota$Meta;->size:J
 
-    div-long/2addr v4, v6
+    div-long/2addr v7, v9
 
-    long-to-int v4, v4
+    long-to-int v4, v7
 
     invoke-virtual {p1, v4}, Landroid/widget/ProgressBar;->setProgress(I)V
 
@@ -1184,9 +1248,9 @@
 
     iget-object v4, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    iget-wide v4, v4, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iget-wide v7, v4, Lcom/android/systemupdater/Ota$Meta;->size:J
 
-    invoke-direct {p0, v1, v2, v4, v5}, Lcom/android/systemupdater/MainActivity;->sizes(JJ)Ljava/lang/String;
+    invoke-direct {p0, v1, v2, v7, v8}, Lcom/android/systemupdater/MainActivity;->sizes(JJ)Ljava/lang/String;
 
     move-result-object v4
 
@@ -1194,81 +1258,90 @@
 
     iget-object p1, p0, Lcom/android/systemupdater/MainActivity;->percent:Landroid/widget/TextView;
 
-    const-wide/16 v4, 0x64
+    const-wide/16 v7, 0x64
 
-    mul-long/2addr v1, v4
+    mul-long/2addr v7, v1
 
     iget-object v4, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
 
-    iget-wide v4, v4, Lcom/android/systemupdater/Ota$Meta;->size:J
+    iget-wide v9, v4, Lcom/android/systemupdater/Ota$Meta;->size:J
 
-    div-long/2addr v1, v4
+    div-long/2addr v7, v9
 
-    long-to-int v1, v1
+    long-to-int v4, v7
 
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v1
+    move-result-object v4
 
-    filled-new-array {v1}, [Ljava/lang/Object;
+    filled-new-array {v4}, [Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v4
 
-    const-string v2, "STR_COMMON_PERCENT"
+    const-string v7, "STR_COMMON_PERCENT"
 
-    invoke-direct {p0, v2, v1}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, v7, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_b5
+    goto :goto_ed
 
-    :cond_b0
-    const/16 v1, 0x8
+    :cond_e8
+    const/16 v4, 0x8
 
-    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {p1, v4}, Landroid/view/View;->setVisibility(I)V
 
-    :goto_b5
+    :goto_ed
     const-string p1, "STR_BTN_LATER"
 
-    new-array v1, v0, [Ljava/lang/Object;
+    new-array v4, v0, [Ljava/lang/Object;
 
-    invoke-direct {p0, p1, v1}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    invoke-direct {p0, p1, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v8
 
-    new-instance v6, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda5;
+    new-instance v9, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda5;
 
-    invoke-direct {v6, p0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemupdater/MainActivity;)V
+    invoke-direct {v9, p0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda5;-><init>(Lcom/android/systemupdater/MainActivity;)V
 
-    if-lez v3, :cond_c7
+    if-eqz v3, :cond_ff
+
+    const-string p1, "ota_recheck_button"
+
+    goto :goto_108
+
+    :cond_ff
+    cmp-long p1, v1, v5
+
+    if-lez p1, :cond_106
 
     const-string p1, "STR_BTN_RESUME_DOWNLOAD"
 
-    goto :goto_c9
+    goto :goto_108
 
-    :cond_c7
+    :cond_106
     const-string p1, "STR_BTN_DOWNLOAD"
 
-    :goto_c9
+    :goto_108
     new-array v0, v0, [Ljava/lang/Object;
 
     invoke-direct {p0, p1, v0}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v10
 
-    new-instance v8, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda6;
+    new-instance v11, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda6;
 
-    invoke-direct {v8, p0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemupdater/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda6;-><init>(Lcom/android/systemupdater/MainActivity;)V
 
-    const/4 v9, 0x1
+    const/4 v12, 0x1
 
-    const/4 v10, 0x0
+    const/4 v13, 0x0
 
-    move-object v4, p0
+    move-object v7, p0
 
-    invoke-direct/range {v4 .. v10}, Lcom/android/systemupdater/MainActivity;->buttons(Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/String;Ljava/lang/Runnable;ZZ)V
+    invoke-direct/range {v7 .. v13}, Lcom/android/systemupdater/MainActivity;->buttons(Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/String;Ljava/lang/Runnable;ZZ)V
 
     return-void
 .end method
@@ -1290,35 +1363,51 @@
 
     iget-object v1, p0, Lcom/android/systemupdater/MainActivity;->infoBody:Landroid/widget/TextView;
 
-    sget-object v2, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
-
-    if-ne p1, v2, :cond_17
-
-    const-string v2, "ota_checking_title"
-
-    goto :goto_20
-
-    :cond_17
     sget-object v2, Lcom/android/systemupdater/MainActivity$Info;->ERROR:Lcom/android/systemupdater/MainActivity$Info;
+
+    const/4 v3, 0x0
 
     if-ne p1, v2, :cond_1e
 
-    const-string v2, "STR_DM_CONNECT_FAIL"
+    iget-object v2, p0, Lcom/android/systemupdater/MainActivity;->checkFailed:Lcom/android/systemupdater/Ota$Reason;
 
-    goto :goto_20
+    if-eqz v2, :cond_1e
+
+    invoke-virtual {v2, p0}, Lcom/android/systemupdater/Ota$Reason;->text(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_34
 
     :cond_1e
+    sget-object v2, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
+
+    if-ne p1, v2, :cond_25
+
+    const-string v2, "ota_checking_title"
+
+    goto :goto_2e
+
+    :cond_25
+    sget-object v2, Lcom/android/systemupdater/MainActivity$Info;->ERROR:Lcom/android/systemupdater/MainActivity$Info;
+
+    if-ne p1, v2, :cond_2c
+
+    const-string v2, "STR_DM_CONNECT_FAIL"
+
+    goto :goto_2e
+
+    :cond_2c
     const-string v2, "STR_FOTA_LATEST_VERSION"
 
-    :goto_20
-    const/4 v3, 0x0
-
+    :goto_2e
     new-array v4, v3, [Ljava/lang/Object;
 
     invoke-direct {p0, v2, v4}, Lcom/android/systemupdater/MainActivity;->str(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
+    :goto_34
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1353,7 +1442,7 @@
 
     cmp-long v2, v7, v5
 
-    if-lez v2, :cond_63
+    if-lez v2, :cond_70
 
     const/16 v2, 0xa
 
@@ -1375,7 +1464,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_63
+    :cond_70
     invoke-static {p0}, Lcom/android/systemupdater/Ota;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -1388,7 +1477,7 @@
 
     move-result-object v2
 
-    if-eqz v2, :cond_89
+    if-eqz v2, :cond_96
 
     const-string v4, "fail:"
 
@@ -1396,7 +1485,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_89
+    if-eqz v4, :cond_96
 
     const-string v4, "\n\n"
 
@@ -1414,7 +1503,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_89
+    :cond_96
     iget-object v2, p0, Lcom/android/systemupdater/MainActivity;->infoDetail:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1433,28 +1522,28 @@
 
     sget-object v1, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-eq p1, v1, :cond_a1
+    if-eq p1, v1, :cond_ae
 
     move v9, v0
 
-    goto :goto_a2
+    goto :goto_af
 
-    :cond_a1
+    :cond_ae
     move v9, v3
 
-    :goto_a2
+    :goto_af
     sget-object v1, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-ne p1, v1, :cond_a8
+    if-ne p1, v1, :cond_b5
 
     move v10, v0
 
-    goto :goto_a9
+    goto :goto_b6
 
-    :cond_a8
+    :cond_b5
     move v10, v3
 
-    :goto_a9
+    :goto_b6
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -1465,29 +1554,29 @@
 
     iget-boolean p0, v4, Lcom/android/systemupdater/MainActivity;->infoAnimated:Z
 
-    if-nez p0, :cond_b9
+    if-nez p0, :cond_c6
 
     iput-boolean v0, v4, Lcom/android/systemupdater/MainActivity;->infoAnimated:Z
 
     invoke-direct {v4}, Lcom/android/systemupdater/MainActivity;->startAnimations()V
 
-    goto :goto_c6
+    goto :goto_d3
 
-    :cond_b9
+    :cond_c6
     iget-object p0, v4, Lcom/android/systemupdater/MainActivity;->lastInfo:Lcom/android/systemupdater/MainActivity$Info;
 
     sget-object v0, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-ne p0, v0, :cond_c6
+    if-ne p0, v0, :cond_d3
 
     sget-object p0, Lcom/android/systemupdater/MainActivity$Info;->CHECKING:Lcom/android/systemupdater/MainActivity$Info;
 
-    if-eq p1, p0, :cond_c6
+    if-eq p1, p0, :cond_d3
 
     invoke-direct {v4}, Lcom/android/systemupdater/MainActivity;->startResultAnimation()V
 
-    :cond_c6
-    :goto_c6
+    :cond_d3
+    :goto_d3
     iput-object p1, v4, Lcom/android/systemupdater/MainActivity;->lastInfo:Lcom/android/systemupdater/MainActivity$Info;
 
     return-void
@@ -3233,12 +3322,14 @@
 
 # virtual methods
 .method synthetic lambda$check$0$com-android-systemupdater-MainActivity(Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;)V
-    .registers 5
+    .registers 11
 
     .line 0
     invoke-static {p0}, Lcom/android/systemupdater/DownloadService;->catchUp(Landroid/content/Context;)V
 
-    :try_start_3
+    const/4 v1, 0x0
+
+    :try_start_4
     new-instance v0, Lcom/android/systemupdater/Ota$Transfer;
 
     invoke-direct {v0}, Lcom/android/systemupdater/Ota$Transfer;-><init>()V
@@ -3246,49 +3337,71 @@
     invoke-static {v0}, Lcom/android/systemupdater/Ota;->query(Lcom/android/systemupdater/Ota$Transfer;)Lcom/android/systemupdater/Ota$Meta;
 
     move-result-object v0
-    :try_end_c
-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_c} :catch_d
+    :try_end_d
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_d} :catch_10
 
-    goto :goto_e
+    move-object v7, v0
 
-    :catch_d
-    const/4 v0, 0x0
+    move-object v4, v1
 
-    :goto_e
-    new-instance v1, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;
+    goto :goto_17
 
-    invoke-direct {v1, p0, p1, p2, v0}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;-><init>(Lcom/android/systemupdater/MainActivity;Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;Lcom/android/systemupdater/Ota$Meta;)V
+    :catch_10
+    move-exception v0
 
-    invoke-virtual {p0, v1}, Lcom/android/systemupdater/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    invoke-static {v0}, Lcom/android/systemupdater/Ota;->checkFailure(Ljava/lang/Exception;)Lcom/android/systemupdater/Ota$Reason;
+
+    move-result-object v0
+
+    move-object v4, v0
+
+    move-object v7, v1
+
+    :goto_17
+    new-instance v2, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;
+
+    move-object v3, p0
+
+    move-object v5, p1
+
+    move-object v6, p2
+
+    invoke-direct/range {v2 .. v7}, Lcom/android/systemupdater/MainActivity$$ExternalSyntheticLambda14;-><init>(Lcom/android/systemupdater/MainActivity;Lcom/android/systemupdater/Ota$Reason;Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;Lcom/android/systemupdater/Ota$Meta;)V
+
+    invoke-virtual {v3, v2}, Lcom/android/systemupdater/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
     return-void
 .end method
 
-.method synthetic lambda$check$1$com-android-systemupdater-MainActivity(Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;Lcom/android/systemupdater/Ota$Meta;)V
-    .registers 5
+.method synthetic lambda$check$1$com-android-systemupdater-MainActivity(Lcom/android/systemupdater/Ota$Reason;Lcom/android/systemupdater/DownloadService$State;Lcom/android/systemupdater/Ota$Meta;Lcom/android/systemupdater/Ota$Meta;)V
+    .registers 6
 
     .line 0
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/android/systemupdater/MainActivity;->checking:Z
 
-    iget-boolean v0, p1, Lcom/android/systemupdater/DownloadService$State;->running:Z
+    iput-object p1, p0, Lcom/android/systemupdater/MainActivity;->checkFailed:Lcom/android/systemupdater/Ota$Reason;
 
-    if-nez v0, :cond_14
+    iget-boolean p1, p2, Lcom/android/systemupdater/DownloadService$State;->running:Z
 
-    iget-object p1, p1, Lcom/android/systemupdater/DownloadService$State;->offer:Lcom/android/systemupdater/Ota$Meta;
+    if-nez p1, :cond_19
 
-    if-ne p2, p1, :cond_14
+    iget-object p1, p2, Lcom/android/systemupdater/DownloadService$State;->offer:Lcom/android/systemupdater/Ota$Meta;
 
-    if-eqz p3, :cond_14
+    if-ne p3, p1, :cond_19
 
-    invoke-virtual {p3, p0}, Lcom/android/systemupdater/Ota$Meta;->publish(Landroid/content/Context;)V
+    if-eqz p4, :cond_19
 
-    iput-object p3, p0, Lcom/android/systemupdater/MainActivity;->confirmed:Lcom/android/systemupdater/Ota$Meta;
+    invoke-virtual {p4, p0}, Lcom/android/systemupdater/Ota$Meta;->publish(Landroid/content/Context;)V
 
-    iput-object p3, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+    invoke-static {p0}, Lcom/android/systemupdater/DownloadService;->dropOutdatedPart(Landroid/content/Context;)V
 
-    :cond_14
+    iput-object p4, p0, Lcom/android/systemupdater/MainActivity;->confirmed:Lcom/android/systemupdater/Ota$Meta;
+
+    iput-object p4, p0, Lcom/android/systemupdater/MainActivity;->meta:Lcom/android/systemupdater/Ota$Meta;
+
+    :cond_19
     invoke-direct {p0}, Lcom/android/systemupdater/MainActivity;->render()V
 
     return-void

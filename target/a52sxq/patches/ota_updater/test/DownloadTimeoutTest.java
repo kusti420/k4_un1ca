@@ -87,12 +87,12 @@ public class DownloadTimeoutTest {
                 zipRequests++;
                 if (test.equals("removed-build")) return 404;
             }
-            return !meta && lastRange != null && !test.equals("short200") && !(test.equals("replaced-range") || test.startsWith("replay-")) ? 206 : 200;
+            return !meta && lastRange != null && !test.equals("short200") && !test.equals("state-repair") && !(test.equals("replaced-range") || test.startsWith("replay-")) ? 206 : 200;
         }
         public String getHeaderField(String key) {
             if (!"Content-Range".equalsIgnoreCase(key) || test.equals("missing-range")) return null;
             if (test.startsWith("range-stop-")) { blocked.countDown(); await(resume); }
-            if (test.startsWith("lost-"))
+            if (test.startsWith("lost-") || test.startsWith("state-"))
                 return "bytes " + rangeStart() + "-" + (payload.length - 1) + "/" + payload.length;
             if (test.equals("eof-retry"))
                 return "bytes " + (responses == 1 ? prefix + 17 : prefix * 2 + 48) + "-" + (payload.length - 1) + "/" + payload.length;
@@ -152,6 +152,7 @@ public class DownloadTimeoutTest {
                 return new ByteArrayInputStream(payload, offset, end - offset) {
                     public int read(byte[] b, int off, int len) {
                         int n = super.read(b, off, len);
+                        if (n < 0 && (test.equals("lost-power") || test.equals("lost-count"))) crash();
                         if (n < 0) sneak(new ProtocolException("unexpected end of stream"));
                         return n;
                     }
@@ -159,6 +160,9 @@ public class DownloadTimeoutTest {
             }
             if (test.equals("rotate-build") && ++responses == 1)
                 return new ByteArrayInputStream(payload, 0, prefix + 17);
+            if (test.equals("state-repair")) // the first response stops in the middle
+                return new ByteArrayInputStream(payload, 0, zipRequests == 1 ? LOST_AT : payload.length);
+            if (test.startsWith("state-")) return new ByteArrayInputStream(payload, rangeStart(), payload.length - rangeStart());
             int off = lastRange != null && !(test.equals("replaced-range") || test.startsWith("replay-")) ? prefix : 0;
             if (test.startsWith("extra-"))
                 return new ByteArrayInputStream(Arrays.copyOf(payload, payload.length+131073), off, payload.length+131073-off);
@@ -187,15 +191,15 @@ public class DownloadTimeoutTest {
         } else {
             first.onStartCommand(new Intent().setAction("cancel"), 0, 2);
             delayed = null;
-            if (name.equals("lost-power")) {
-                // f2fs keeps the length of a file whose last pages never reached the flash: they read as zeros.
-                int durable = (int) Context.prefs.getLong("part_synced", 0);
-                byte[] torn = Files.readAllBytes(Ota.PART.toPath());
-                Arrays.fill(torn, durable, torn.length, (byte) 0);
+            if (torn != null) {
+                // What the crash left, not what the worker still did afterwards.
                 Files.write(Ota.PART.toPath(), torn);
-                Settings.Global.restarts++;
-                if (durable > 0) resumeAt = durable;
+                Context.prefs.values.clear();
+                Context.prefs.values.putAll(crashed);
+                if (name.equals("lost-power") && durable > 0) resumeAt = durable;
             }
+            // After a stop the user sees, a restart of the phone costs nothing.
+            if (!name.equals("lost-process")) Settings.Global.restarts++;
             new DownloadService().onStartCommand(accepted(), 0, 3);
         }
         until(() -> released == 2);
@@ -204,6 +208,443 @@ public class DownloadTimeoutTest {
         require(rangeStart() == resumeAt, "resumed at " + rangeStart() + ", not " + resumeAt);
         require(Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "wrong bytes");
         if (name.equals("lost-power")) require(resumeAt >= 2 << 20, "too little of the download survived");
+    }
+
+    static byte[] torn;
+    static int durable;
+    static Map<String,String> crashed;
+    /** f2fs keeps the length of a file whose last pages never reached the flash: they read as zeros. */
+    static void crash() {
+        try {
+            crashed = new HashMap<>(Context.prefs.values);
+            durable = (int) Context.prefs.getLong("part_synced", 0);
+            torn = Files.readAllBytes(Ota.PART.toPath());
+            // Without a boot count nothing says that the phone restarted; only the process was killed.
+            if (test.equals("lost-power")) Arrays.fill(torn, durable, torn.length, (byte) 0);
+        } catch (IOException e) { throw new UncheckedIOException(e); }
+    }
+
+    static Ota.Meta meta(String version, String sha) {
+        Ota.Meta m = new Ota.Meta();
+        m.version = version;
+        m.variant = "";
+        m.sha256 = sha;
+        m.size = payload.length;
+        return m;
+    }
+    static void put(File file, byte[] bytes, String kind, String sha, String version) throws Exception {
+        Files.write(file.toPath(), bytes);
+        if (kind == null) return;
+        Context.prefs.values.put(kind + "_sha", sha);
+        Context.prefs.values.put(kind + "_version", version);
+    }
+    /** The records and files of the package, to show that a refused event changed nothing. */
+    static String snapshot() throws Exception {
+        StringBuilder s = new StringBuilder(new TreeMap<>(Context.prefs.values).toString());
+        for (File f : new File[]{Ota.ZIP, Ota.PART, Ota.REPLAY})
+            s.append(f.exists() ? Arrays.hashCode(Files.readAllBytes(f.toPath())) : 0).append(',');
+        return s.toString();
+    }
+    static void download(int runs) throws Exception {
+        new DownloadService().onStartCommand(accepted(), 0, 1);
+        until(() -> released == runs);
+        drain();
+    }
+    /** Waits for what a finished transfer or a check left to the thread that writes the partial file. */
+    static void settled() throws Exception {
+        java.lang.reflect.Field worker = DownloadService.class.getDeclaredField("downloads");
+        worker.setAccessible(true);
+        ((ExecutorService) worker.get(null)).submit(() -> {}).get(10, TimeUnit.SECONDS);
+    }
+    static void reboot() {
+        Settings.Global.restarts++;
+        Ota.cleanup(new Context());
+    }
+
+    /** Every state of the package: the process dies, the phone restarts, and the next download goes on from there. */
+    static void states(String state) throws Exception {
+        final String next = "9.3.198", old = "e".repeat(64);
+        Context c = new Context();
+        Files.delete(Ota.ZIP.toPath());
+        Context.prefs.values.put("meta", "new");
+        Ota.cleanup(c); // this boot's cleanup is done
+        byte[] part = Arrays.copyOf(payload, prefix);
+        boolean job = Set.of("queued", "failed", "installed").contains(state);
+        switch (state) {
+            case "none": break;
+            case "paused": put(Ota.PART, part, "part", expected, next); break;
+            case "complete": put(Ota.PART, payload, "part", expected, next); break;
+            case "renamed": // died between the rename and the record
+                put(Ota.ZIP, payload, "part", expected, next); break;
+            default: put(Ota.ZIP, payload, "verified", expected, next);
+        }
+        if (job) {
+            queueInstall(Path.of("k4-update-script"));
+            for (String[] v : new String[][]{{"installing", next}, {"install_boot", "2"}, {"install_build", Build.DISPLAY},
+                    {"install_state", "queued"}}) Context.prefs.values.put(v[0], v[1]);
+        }
+        String before = snapshot();
+        Ota.cleanup(c); // the process died and the updater is opened again in the same boot
+        require(before.equals(snapshot()), "a new process changed the state");
+        if (state.equals("queued")) {
+            download(1);
+            require(zipRequests == 0 && Ota.ORS.exists() && Ota.ZIP.length() == payload.length
+                    && next.equals(Context.prefs.getString("installing", "")), "the queued package was touched");
+            return;
+        }
+        if (job) Files.delete(Ota.ORS.toPath()); // the recovery took the job
+        if (state.equals("installed")) Build.DISPLAY = "a52sxq_OneUI9.3.198.20261201";
+        reboot();
+        String after = snapshot();
+        reboot();
+        require(after.replaceAll("cleanup_boot=\\d+", "").equals(snapshot().replaceAll("cleanup_boot=\\d+", "")),
+                "a second restart moved the state: " + after + " to " + snapshot());
+        require(Context.prefs.getString("result", "").equals(state.equals("failed") ? "fail:" + next
+                : state.equals("installed") ? "ok:" + next : ""), "result " + Context.prefs.values.get("result"));
+        if (state.equals("installed")) {
+            require(!Ota.ZIP.exists() && !Context.prefs.contains("verified_sha"), "installed package kept");
+            download(1);
+            require(zipRequests == 0 && "ota_fail_replaced".equals(reason()), "installed version downloaded again");
+            return;
+        }
+        require(Ota.readyFor(c, meta(next, expected)) == (state.equals("verified") || state.equals("failed")), "ready");
+        download(1);
+        boolean fetch = state.equals("none") || state.equals("paused");
+        require(zipRequests == (fetch ? 1 : 0) && Objects.equals(lastRange, state.equals("paused")
+                ? "bytes=" + prefix + "-" : null), "requests " + zipRequests + " from " + lastRange);
+        require(Ota.readyFor(c, meta(next, expected)) && reason() == null && !Ota.PART.exists()
+                && !Context.prefs.contains("part_sha"), "did not reach verified: " + snapshot());
+    }
+
+    /** Events that do not fit the state. Each is refused and leaves files and records alone. */
+    static void illegal() throws Exception {
+        Context c = new Context();
+        Ota.Meta a = meta("9.3.198", expected), b = meta("9.3.199", "e".repeat(64));
+        List<String> wrong = new ArrayList<>();
+        Object[][] events = {
+            {"publish nothing", (Callable<Object>) () -> Ota.publish(c, a, expected, false), "none"},
+            {"publish a partial file", (Callable<Object>) () -> Ota.publish(c, a, expected, false), "partial"},
+            {"publish without a checksum", (Callable<Object>) () -> Ota.publish(c, a, null, false), "complete"},
+            {"publish a wrong checksum", (Callable<Object>) () -> Ota.publish(c, a, b.sha256, false), "complete"},
+            {"publish as another build", (Callable<Object>) () -> Ota.publish(c, b, b.sha256, false), "complete"},
+            {"publish over a queued package", (Callable<Object>) () -> Ota.publish(c, a, expected, false), "queued"},
+            {"publish an incomplete package in place", (Callable<Object>) () -> Ota.publish(c, a, expected, true), "short"},
+            {"count bytes for another build", (Callable<Object>) () -> { Ota.partFlushed(c, b, 1); return null; }, "partial"},
+            {"count bytes for no download", (Callable<Object>) () -> { Ota.partFlushed(c, a, 1); return null; }, "none"},
+            {"cut the part of another build", (Callable<Object>) () -> { Ota.partDamaged(c, b, 1); return null; }, "partial"},
+            {"reclaim the offered package", (Callable<Object>) () -> { Ota.reclaimPrevious(c, a); return "kept"; }, "verified"},
+            {"reclaim a queued package", (Callable<Object>) () -> { Ota.reclaimPrevious(c, b); return "kept"; }, "queued"},
+            {"install a partial file", (Callable<Object>) () -> { Ota.installAndReboot(c, a); return null; }, "partial"},
+            {"install an unverified package", (Callable<Object>) () -> { Ota.installAndReboot(c, a); return null; }, "short"},
+        };
+        for (Object[] event : events) {
+            Context.prefs.values.clear();
+            for (File f : new File[]{Ota.ZIP, Ota.PART, Ota.ORS, new File("k4-update-script")}) Files.deleteIfExists(f.toPath());
+            String state = (String) event[2];
+            if (state.equals("partial")) put(Ota.PART, Arrays.copyOf(payload, prefix), "part", expected, a.version);
+            if (state.equals("complete") || state.equals("queued")) put(Ota.PART, payload, "part", expected, a.version);
+            if (state.equals("verified")) put(Ota.ZIP, payload, "verified", expected, a.version);
+            if (state.equals("short")) put(Ota.ZIP, new byte[9], null, null, null);
+            if (state.equals("queued")) {
+                put(Ota.ZIP, new byte[9], "verified", "f".repeat(64), "9.3.197");
+                queueInstall(Path.of("k4-update-script"));
+            }
+            String before = snapshot();
+            Object answer;
+            try { answer = ((Callable<?>) event[1]).call(); } catch (IllegalStateException refused) { answer = refused; }
+            if (answer == null) wrong.add(event[0] + " was accepted");
+            if (!before.equals(snapshot())) wrong.add(event[0] + " changed the package");
+        }
+        require(wrong.isEmpty(), wrong.toString());
+    }
+
+    // What a crash keeps: every record, but of the download folder only the names at its last flush.
+    static final Map<File, byte[]> names = new HashMap<>();
+    static boolean refuseFlush;
+    static void settle() {
+        try {
+            for (File f : new File[]{Ota.ZIP, Ota.PART})
+                if (f.exists()) names.put(f, Files.readAllBytes(f.toPath())); else names.remove(f);
+        } catch (IOException e) { throw new UncheckedIOException(e); }
+    }
+    static void powerCut() throws Exception {
+        for (File f : new File[]{Ota.ZIP, Ota.PART}) {
+            Files.deleteIfExists(f.toPath());
+            if (names.containsKey(f)) Files.write(f.toPath(), names.get(f));
+        }
+    }
+    static void folder(String name) throws Exception {
+        final String next = "9.3.198", other = "e".repeat(64);
+        Context c = new Context();
+        Ota.Meta a = meta(next, expected);
+        Build.DISPLAY = "a52sxq_OneUI9.3.196.20261201";
+        Ownership.flush = path -> {
+            if (!path.equals(Ota.DIR.getPath())) return true;
+            if (refuseFlush) return false;
+            settle();
+            return true;
+        };
+        if (name.equals("records")) { records(c, a, other); return; }
+        // publish-*: over an older package. inplace-*: the process died after the rename, before its record.
+        boolean inPlace = name.startsWith("inplace");
+        Context.prefs.values.put("meta", "new");
+        put(Ota.ZIP, "previous verified zip".getBytes(), "verified", other, "9.3.197");
+        put(Ota.PART, payload, "part", expected, next);
+        Context.prefs.values.put("part_synced", Integer.toString(payload.length));
+        Context.prefs.values.put("part_boot", "2");
+        settle();
+        if (inPlace) {
+            Context.prefs.values.remove("verified_sha");
+            Context.prefs.values.remove("verified_version");
+            Files.move(Ota.PART.toPath(), Ota.ZIP.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
+        refuseFlush = !name.endsWith("-crash");
+        Ota.Reason answer = Ota.publish(c, a, expected, inPlace);
+        if (refuseFlush) {
+            require(answer == Ota.Reason.OTHER, "published without the rename on disk");
+            require(expected.equals(Context.prefs.getString("part_sha", null)) && !Context.prefs.contains("verified_sha"),
+                    "records after a refused flush: " + snapshot());
+        } else {
+            require(answer == null && Ota.readyFor(c, a), "not published");
+        }
+        refuseFlush = false;
+        if (!name.endsWith("-retry")) {
+            powerCut();
+            reboot();
+        }
+        download(1);
+        require(zipRequests == 0, "downloaded again from " + lastRange);
+        require(Ota.readyFor(c, a) && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())) && !Ota.PART.exists()
+                && !Context.prefs.contains("part_sha"), "did not reach verified: " + snapshot());
+    }
+
+    /** A deleted file that a crash brings back must still have its record; so must one whose deletion was not flushed. */
+    static void records(Context c, Ota.Meta a, String other) throws Exception {
+        List<String> wrong = new ArrayList<>();
+        Object[][] events = {
+            {"discard", Ota.PART, "part", expected, a.version, (Callable<Object>) () -> { Ota.discardPart(c); return null; }},
+            {"reclaim", Ota.ZIP, "verified", other, "9.3.197", (Callable<Object>) () -> { Ota.reclaimPrevious(c, a); return null; }},
+            {"installed package", Ota.ZIP, "verified", other, "9.3.195", (Callable<Object>) () -> { reboot(); return null; }},
+            {"installed part", Ota.PART, "part", other, "9.3.195", (Callable<Object>) () -> { reboot(); return null; }},
+            {"outdated part", Ota.PART, "part", other, "9.3.197", (Callable<Object>) () -> { Ota.dropOutdatedPart(c); return null; }},
+            {"superseded part", Ota.PART, "part", other, "9.3.197", (Callable<Object>) () -> { reboot(); return null; }},
+        };
+        for (boolean refuse : new boolean[]{false, true}) for (Object[] event : events) {
+            String label = event[0] + (refuse ? ", flush refused" : ", crash");
+            File file = (File) event[1];
+            String record = event[2] + "_sha";
+            Context.prefs.values.clear();
+            Context.prefs.values.put("meta", "new");
+            for (File f : new File[]{Ota.ZIP, Ota.PART}) Files.deleteIfExists(f.toPath());
+            if (event[0].equals("superseded part")) put(Ota.ZIP, payload, "verified", expected, a.version);
+            put(file, payload, (String) event[2], (String) event[3], (String) event[4]);
+            settle();
+            refuseFlush = refuse;
+            ((Callable<?>) event[5]).call();
+            refuseFlush = false;
+            if (refuse && !Context.prefs.contains(record)) wrong.add(label + ": record gone");
+            powerCut();
+            if (file.exists() && !Context.prefs.contains(record)) wrong.add(label + ": file back without its record");
+            if (!refuse && file.exists()) wrong.add(label + ": deletion lost");
+            ((Callable<?>) event[5]).call();
+            powerCut();
+            if (file.exists() || Context.prefs.contains(record)) wrong.add(label + ": not finished by the next try");
+        }
+        // A part of 9.3.246 or earlier, of another build, without a flushed length: its bytes never count for this one.
+        for (boolean refuse : new boolean[]{false, true}) {
+            Context.prefs.values.clear();
+            Files.deleteIfExists(Ota.ZIP.toPath());
+            put(Ota.PART, payload, "part", other, "9.3.197");
+            settle();
+            refuseFlush = refuse;
+            boolean stopped = false;
+            try { Ota.beginPart(c, a, 0); } catch (IOException e) { stopped = true; }
+            refuseFlush = false;
+            if (stopped != refuse) wrong.add("begin: stopped " + stopped + ", flush refused " + refuse);
+            powerCut();
+            Settings.Global.restarts++;
+            if (Ota.reusableBytes(c, a) != 0) wrong.add("begin, flush refused " + refuse + ": old bytes count for the new build");
+        }
+        require(wrong.isEmpty(), wrong.toString());
+    }
+
+    /** Which package may go, and when. */
+    static void superseded() throws Exception {
+        Context c = new Context();
+        String other = "e".repeat(64);
+        byte[] old = "previous verified zip".getBytes();
+        Context.prefs.values.put("meta", "new");
+        Build.DISPLAY = "a52sxq_OneUI9.3.196.20261201";
+        // The older package stays while the newer one is incomplete, also over restarts. Then only the newer one is left.
+        put(Ota.ZIP, old, "verified", other, "9.3.197");
+        test = "lost-old-package";
+        download(1);
+        reboot();
+        require(Ota.PART.length() == LOST_AT && Arrays.equals(old, Files.readAllBytes(Ota.ZIP.toPath()))
+                && other.equals(Context.prefs.getString("verified_sha", "")), "older package gone before the newer was verified");
+        delayed = null;
+        DownloadService.state.running = false;
+        download(2);
+        require(Ota.readyFor(c, meta("9.3.198", expected)) && Ota.DIR.list().length == 1, "left: " + Arrays.toString(Ota.DIR.list()));
+
+        // {version of the part, its digest, kept}: next to the verified 9.3.198 that the server offers.
+        for (Object[] row : new Object[][]{{"9.3.197", other, false}, {"9.3.198", expected, false}, {"9.3.198", other, true},
+                {"9.3.199", other, true}, {null, other, true}, {"9.3.broken", other, true}}) {
+            put(Ota.PART, new byte[9], "part", (String) row[1], row[0] == null ? "" : (String) row[0]);
+            if (row[0] == null) Context.prefs.values.remove("part_version");
+            reboot();
+            require(Ota.PART.exists() == (boolean) row[2] && Context.prefs.contains("part_sha") == (boolean) row[2]
+                    && Ota.ZIP.exists(), "part " + Arrays.toString(row));
+        }
+        Files.delete(Ota.PART.toPath());
+
+        // Nothing newer is verified: a restart alone decides nothing, an answer of the server does (outdatedPart).
+        Context.prefs.values.remove("verified_sha");
+        put(Ota.PART, new byte[9], "part", other, "9.3.197");
+        reboot();
+        require(Ota.PART.exists(), "older part gone without a verified package");
+
+        // The copy of a repair that a dead process left behind can never be resumed.
+        put(Ota.REPLAY, new byte[9], null, null, null);
+        reboot();
+        require(!Ota.REPLAY.exists(), "abandoned copy kept");
+
+        // Installed, but a job of someone else still names the file: only when that is gone.
+        Build.DISPLAY = "a52sxq_OneUI9.3.198.20261201";
+        put(Ota.ZIP, payload, "verified", expected, "9.3.198");
+        Files.writeString(Ota.ORS.toPath(), "print hello\ninstall " + Ota.ZIP.getAbsolutePath() + "\n");
+        reboot();
+        require(Ota.ZIP.exists() && Context.prefs.contains("verified_sha"), "a package in a queued job was deleted");
+        Files.writeString(Ota.ORS.toPath(), "print hello\n");
+        // A refused deletion keeps the record, so the next boot tries again.
+        require(Ota.DIR.setWritable(false), "fixture");
+        reboot();
+        require(Ota.ZIP.exists() && "9.3.198".equals(Context.prefs.getString("verified_version", "")), "lost the record");
+        require(Ota.DIR.setWritable(true), "fixture");
+        reboot();
+        require(!Ota.ZIP.exists() && !Context.prefs.contains("verified_version"), "installed package kept");
+    }
+
+    /** The storage fills up in the middle (a file size limit from download_timeout.py stands in for it). */
+    static void full() throws Exception {
+        download(1);
+        long kept = Ota.PART.length();
+        // 300 MB are free; the rest of the package and 512 MB must fit.
+        String advice = "ota_fail_storage:[" + (212 + 1 + ((payload.length - kept - 1) >> 20)) + "]";
+        require(advice.equals(reason()) && !DownloadService.state.running && !ready && delayed == null, "full storage: " + reason());
+        require(advice.equals(NotificationManager.failure.text), "notification: " + NotificationManager.failure.text);
+        MainActivity page = new MainActivity();
+        page.meta = meta("9.3.198", expected);
+        page.drawAvailable(DownloadService.state);
+        require(advice.equals(page.body.text), "screen: " + page.body.text);
+        require(kept >= 2 << 20 && kept < payload.length, "kept " + kept);
+        roomy = true;
+        require(new ProcessBuilder("prlimit", "--pid", Long.toString(ProcessHandle.current().pid()), "--fsize=unlimited:")
+                .inheritIO().start().waitFor() == 0, "fixture");
+        reboot();
+        long counted = Context.prefs.getLong("part_synced", 0);
+        download(2);
+        require(rangeStart() == counted && counted > kept - 65536, "resumed at " + rangeStart() + " of " + kept);
+        require(ready && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "wrong bytes");
+    }
+
+    static boolean roomy; // state-full: the user has made room
+
+    /** A damaged part and a server without ranges, with only the space that the missing bytes need. */
+    static void repair() throws Exception {
+        Files.delete(Ota.ZIP.toPath());
+        put(Ota.PART, Arrays.copyOf(Arrays.copyOf(payload, (1 << 20) + 17), 2 << 20), "part", expected, "9.3.198");
+        Context.prefs.values.put("part_synced", Integer.toString(2 << 20));
+        Context.prefs.values.put("part_boot", "2");
+        download(1);
+        require("STR_DM_CONNECT_FAIL".equals(reason()), "repair refused: " + reason());
+        require(Arrays.equals(Arrays.copyOf(payload, LOST_AT), Files.readAllBytes(Ota.PART.toPath())), "damaged bytes kept");
+        require(Ota.DIR.list().length == 1 && Context.prefs.getLong("part_synced", 0) == LOST_AT, "left " + snapshot());
+        delayed = null;
+        DownloadService.state.running = false;
+        reboot();
+        download(2);
+        require(ready && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "not repaired: " + reason());
+    }
+
+    /** A part of an older build goes with the first answer that offers a newer one, but never during a transfer. */
+    static void outdatedPart() throws Exception {
+        resume.countDown(); // job- fixtures gate the digest
+        Build.DISPLAY = "a52sxq_OneUI9.3.196.20261201";
+        String other = "e".repeat(64);
+        byte[] old = "previous verified zip".getBytes();
+        put(Ota.ZIP, old, "verified", other, "9.3.197");
+        List<String> wrong = new ArrayList<>();
+        // {version of the part, the server went back to 9.3.197, kept}
+        for (Object[] row : new Object[][]{{"9.3.197", false, false}, {"9.3.198", false, true}, {"9.3.199", false, true},
+                {null, false, true}, {"9.3.broken", false, true}, {"9.3.198", true, true}}) for (boolean screen : new boolean[]{false, true}) {
+            put(Ota.PART, new byte[9], "part", "d".repeat(64), row[0] == null ? "" : (String) row[0]);
+            if (row[0] == null) Context.prefs.values.remove("part_version");
+            oldResponse = (boolean) row[1];
+            if (screen) {
+                new MainActivity().check();
+                until(() -> !ui.isEmpty());
+                ui.remove().run();
+            } else checkUpdate();
+            settled();
+            if (Ota.PART.exists() != (boolean) row[2] || Context.prefs.contains("part_sha") != (boolean) row[2])
+                wrong.add((screen ? "screen " : "daily ") + Arrays.toString(row));
+        }
+        oldResponse = false;
+        // The older build is still being downloaded: only its end decides.
+        put(Ota.PART, new byte[9], "part", "d".repeat(64), "9.3.197");
+        DownloadService service = new DownloadService();
+        java.lang.reflect.Field active = DownloadService.class.getDeclaredField("active");
+        active.setAccessible(true);
+        active.set(service, DownloadService.inFlight = new Ota.Transfer());
+        DownloadService.inFlight.downloadSha = "d".repeat(64);
+        DownloadService.state.running = true;
+        checkUpdate();
+        settled();
+        if (!Ota.PART.exists()) wrong.add("deleted during the transfer");
+        service.onStartCommand(new Intent().setAction("cancel"), 0, 1);
+        settled();
+        if (Ota.PART.exists()) wrong.add("kept after the transfer");
+        if (!Arrays.equals(old, Files.readAllBytes(Ota.ZIP.toPath())) || !other.equals(Context.prefs.getString("verified_sha", "")))
+            wrong.add("verified package touched");
+        require(wrong.isEmpty(), wrong.toString());
+    }
+
+    /** All bytes are here and only their check is missing, on mobile data. */
+    static void recheck(String state) throws Exception {
+        boolean damaged = state.equals("damaged"), part = state.equals("part");
+        byte[] bytes = payload.clone();
+        if (damaged) bytes[9] ^= 1;
+        put(part ? Ota.PART : Ota.ZIP, bytes, "part", expected, "9.3.198"); // update.zip without a record of its own
+        MainActivity page = new MainActivity();
+        page.meta = meta("9.3.198", expected);
+        screenMetered = true;
+        page.drawAvailable(DownloadService.state);
+        require(page.body.text.startsWith("ota_recheck_body") && page.shownButton.startsWith("ota_recheck_button"),
+                "offered as: " + page.body.text + " " + page.shownButton);
+        page.confirmDownload();
+        require(AlertDialog.message == null && requested != null, "asked: " + AlertDialog.message);
+        new DownloadService().onStartCommand(requested, 0, 1);
+        until(() -> released == 1);
+        drain();
+        require(zipRequests == 0, "used mobile data");
+        if (!damaged) {
+            require(ready && Ota.readyFor(page, page.meta), "not ready: " + reason());
+            return;
+        }
+        require("ota_fail_metered".equals(reason()) && !ready, "after a damaged file: " + reason());
+        DownloadService.state.error = null;
+        page.drawAvailable(DownloadService.state);
+        require(page.shownButton.startsWith("STR_BTN_DOWNLOAD") && page.body.text.startsWith("STR_FOTA_DOWNLOAD_CONFIRM_MOBILE"),
+                "second offer: " + page.body.text + " " + page.shownButton);
+        page.confirmDownload();
+        require(AlertDialog.message.startsWith("ota_mobile_data_body"), "no approval");
+        AlertDialog.accept.accept(null, 1);
+        new DownloadService().onStartCommand(requested, 0, 2);
+        until(() -> released == 2);
+        drain();
+        require(ready && zipRequests == 1 && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath()))
+                && !Context.prefs.contains("verified_not"), "not replaced: " + reason());
     }
 
     /** Gate the real SHA loop inside its first digest update, keeping the partial file regular. */
@@ -222,11 +663,13 @@ public class DownloadTimeoutTest {
         protected void engineReset() { real.reset(); }
     }
 
-    static void checkUpdate() throws Exception {
+    static void checkUpdate() throws Exception { checkUpdate(false); }
+
+    static void checkUpdate(boolean again) throws Exception {
         int count = JobService.finishes;
         require(new CheckJobService().onStartJob(new JobParameters()), "check did not start");
         until(() -> { drain(); return JobService.finishes > count; });
-        require(JobService.finishes == count + 1 && !JobService.retry, "wrong job completion");
+        require(JobService.finishes == count + 1 && JobService.retry == again, "wrong job completion");
     }
 
     static void checkDuringTransfer(DownloadService service, String name, String replacement,
@@ -652,10 +1095,55 @@ public class DownloadTimeoutTest {
         require("ERROR".equals(page.screen), "failed check retained latest");
     }
 
+    /**
+     * Which build runs is not known, so no answer of the server can be judged: nothing is offered, confirmed as the
+     * latest, installed or deleted, and the daily check runs again.
+     */
+    static void unreadableVariant() throws Exception {
+        require(Ota.VARIANT == null, "fixture");
+        Context.prefs.values.put("meta", "new"); // from a check that could read it
+        Files.write(Ota.ZIP.toPath(), payload);
+        Files.write(Ota.PART.toPath(), new byte[] {1, 2, 3});
+        Context.prefs.values.put("verified_sha", expected);
+        Context.prefs.values.put("part_sha", "0".repeat(64));
+        Context.prefs.values.put("part_version", "9.3.1");
+        Map<String, String> before = new HashMap<>(Context.prefs.values);
+
+        checkUpdate(true);
+        require(NotificationManager.posts == 0, "daily check announced an update");
+        MainActivity page = new MainActivity();
+        page.meta = Ota.cached(page);
+        require(page.meta != null && !page.meta.offerable() && !Ota.readyFor(page, page.meta), "offered without a variant");
+        page.check();
+        until(() -> !ui.isEmpty());
+        ui.remove().run();
+        require("ERROR".equals(page.screen) && page.checkFailed == Ota.Reason.OTHER, "manual check showed " + page.screen);
+        try {
+            Ota.installAndReboot(page, Ota.cached(page));
+            throw new AssertionError("installed without a variant");
+        } catch (IllegalStateException refused) {
+            require(refused.getMessage().contains("not downloaded and verified"), refused.getMessage());
+        }
+        require(!Ota.ORS.exists(), "queued without a variant");
+
+        // A download accepted earlier and only now reaching the service.
+        DownloadService.listener = page::render;
+        new DownloadService().onStartCommand(accepted(), 0, 1);
+        until(() -> released == 1);
+        drain();
+        require(zipRequests == 0 && DownloadService.state.error == Ota.Reason.OTHER, zipRequests + " ZIP requests, reason " + reason());
+        require("ERROR".equals(page.screen), "queued download showed " + page.screen);
+        require(Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())) && Ota.PART.length() == 3, "deleted a download");
+        for (String key : before.keySet())
+            require(before.get(key).equals(Context.prefs.values.get(key)), "changed the record " + key);
+        require(!Context.prefs.contains("checked"), "recorded a good check");
+    }
+
     /** Every path to an update, with the variant of the running and of the offered build from the environment. */
     static void variant() throws Exception {
         boolean offered = Boolean.parseBoolean(System.getenv("EXPECT_OFFER"));
         resume.countDown(); // job- fixtures gate the digest; nothing here needs to interleave
+        if ("unreadable".equals(System.getenv("RUNNING_VARIANT"))) { unreadableVariant(); return; }
         checkUpdate();
         require(NotificationManager.posts == (offered ? 1 : 0), "daily check announced " + NotificationManager.posts);
         MainActivity page = new MainActivity();
@@ -810,6 +1298,8 @@ public class DownloadTimeoutTest {
         Files.createDirectory(Ota.DIR.toPath());
         byte[] previous = "previous verified zip".getBytes();
         Files.write(Ota.ZIP.toPath(), previous);
+        if (name.startsWith("screen-recheck-")) { recheck(name.substring("screen-recheck-".length())); return; }
+        if (name.equals("job-outdated-part")) { outdatedPart(); return; }
         if (name.startsWith("screen-")) { screen(name); return; }
         if (name.equals("job-variant")) { variant(); return; }
         if (name.equals("job-user")) { user(); return; }
@@ -820,6 +1310,13 @@ public class DownloadTimeoutTest {
         if (name.startsWith("meter-")) { metering(name); return; }
         if (name.startsWith("offer-")) { offer(name); return; }
         if (name.startsWith("lost-")) { lost(name); return; }
+        if (name.equals("state-illegal")) { illegal(); return; }
+        if (name.equals("state-superseded")) { superseded(); return; }
+        if (name.equals("state-full")) { full(); return; }
+        if (name.equals("state-repair")) { repair(); return; }
+        if (name.startsWith("folder-")) { folder(name.substring("folder-".length())); return; }
+        if (name.startsWith("state-sweep-")) { CrashSweep.run(name.substring("state-sweep-".length())); return; }
+        if (name.startsWith("state-")) { states(name.substring("state-".length())); return; }
         if (name.equals("stop-before-delivery")) {
             CheckJobService job = new CheckJobService();
             JobParameters params = new JobParameters();
@@ -1056,7 +1553,15 @@ public class DownloadTimeoutTest {
                 require(!ready && notifications == 0 && java.util.Objects.equals(reason, reason()), "late completion");
                 require(Arrays.equals(previous, Files.readAllBytes(Ota.ZIP.toPath())), "lost ZIP");
                 require(!Files.exists(Ota.DIR.toPath().resolve("update.zip.replay")), "staging leak");
-                require(Arrays.equals(new byte[prefix], Files.readAllBytes(Ota.PART.toPath())), "late replay rename");
+                boolean conflict = !name.startsWith("replay-read-");
+                // Without a conflict the part is untouched; the damaged one was repaired in place and stays complete.
+                require(Arrays.equals(conflict ? payload : new byte[prefix], Files.readAllBytes(Ota.PART.toPath())), "part after pause");
+                if (conflict) {
+                    new DownloadService().onStartCommand(accepted(), 0, 3);
+                    until(() -> released == 2);
+                    drain();
+                    require(ready && zipRequests == 1 && Arrays.equals(payload, Files.readAllBytes(Ota.ZIP.toPath())), "repair lost");
+                }
                 return;
             }
             disconnectReleased.countDown();
@@ -1353,6 +1858,7 @@ public class DownloadTimeoutTest {
     static class ServiceInfo { static int FOREGROUND_SERVICE_TYPE_DATA_SYNC; }
     static class MainActivity extends Context {
         // download_timeout.py inserts the production UI decision and action methods here.
+        Ota.Reason checkFailed;
         // PRODUCTION_ACTIVITY
         final Widget title = new Widget(), body = new Widget(), progressContainer = new Widget(),
                 bar = new Widget(), remain = new Widget(), percent = new Widget();
@@ -1508,6 +2014,9 @@ public class DownloadTimeoutTest {
         public long getUsableSpace() {
             if (test.equals("space-fresh")) return (261L << 20) - 1;
             if (test.equals("space-resume")) return (516L << 20) - prefix;
+            if (test.equals("state-full")) return (zipRequests == 0 || roomy ? 9000L : 300L) << 20;
+            if (test.equals("state-repair")) // room for the missing bytes only
+                return (512L << 20) + payload.length - Ota.PART.length() - Ota.REPLAY.length();
             if (!test.startsWith("tight-")) return super.getUsableSpace();
             return (512L << 20) + payload.length - (Ota.ZIP.exists() ? 1 : 0);
         }
@@ -1545,7 +2054,7 @@ public class DownloadTimeoutTest {
         Resources getResources() { return resources; }
         String getString(int id, Object... args) {
             String name = resources.names.get(id - 1);
-            if ("ota_alert_space".equals(name)) return name + ":" + Arrays.toString(args);
+            if ("ota_alert_space".equals(name) || "ota_fail_storage".equals(name)) return name + ":" + Arrays.toString(args);
             if ("ota_alert_version".equals(name)) {
                 require(args.length == 2 && args[0] instanceof String && args[1] instanceof Long, "version arguments");
                 return name + ":" + args[0] + ":" + args[1];
@@ -1648,8 +2157,8 @@ public class DownloadTimeoutTest {
         long getLong(String k,long d) {return Long.parseLong(values.getOrDefault(k,Long.toString(d)).toString());}
         SharedPreferences putInt(String k,int v) {values.put(k,Integer.toString(v));return this;}
         SharedPreferences remove(String k) {checkPublication(k);values.remove(k);return this;}
-        boolean commit() {return true;}
-        void apply() {}
+        boolean commit() {return CrashSweep.save(true);}
+        void apply() {CrashSweep.save(false);}
     }
     static class JSONObject {
         final String json;

@@ -15,11 +15,11 @@ for cls, key in (("MarkTile", "mark"), ("NetLogActivity", "title")):
 
 classes = ("NetLogActivity", "NetLogService", "MarkTile")
 source = "\n".join((app / "src" / package / (cls + ".java")).read_text() for cls in classes)
-failure = "zzzzzz_net_mark_failed"
-assert "R.string." + failure in source
-used = set(re.findall(r"R\.string\.zzz_net_(\w+)", source)) | {"mark", "title", failure}
+later = {"zzzzzz_net_mark_failed", "zzzzzzzz_net_unmasked"}  # names that sort last keep the older ids
+assert all("R.string." + name in source for name in later)
+used = set(re.findall(r"R\.string\.zzz_net_(\w+)", source)) | {"mark", "title"} | later
 formats = {"about": ["%1$s"], "status": ["%1$s", "%2$s", "%3$d", "%4$d", "%5$d"],
-           "chooser": ["%1$s"], "failed": ["%1$s"]}
+           "chooser": ["%1$s"], "failed": ["%1$s"], "zzzzzzzz_net_unmasked": ["%1$s"]}
 for lang in ("", "-ar", "-de", "-es", "-fr", "-ja", "-ru", "-tr"):
     path = app / "res" / ("values" + lang) / "strings_net.xml"
     nodes = ET.parse(path).findall("string")
@@ -38,7 +38,7 @@ for lang in ("", "-ar", "-de", "-es", "-fr", "-ja", "-ru", "-tr"):
 ids = (app / "smali" / package / "R$string.smali").read_text()
 smali = "\n".join((app / "smali" / package / (cls + ".smali")).read_text() for cls in classes)
 for key in used:
-    name = key if key == failure else "zzz_net_" + key
+    name = key if key in later else "zzz_net_" + key
     matches = re.findall(r"\.field public static final " + name + r":I = (0x[0-9a-f]+)", ids)
     assert len(matches) == 1 and matches[0] in smali, (key, matches)
 print("Network log labels and opt-in checked in eight resource sets")

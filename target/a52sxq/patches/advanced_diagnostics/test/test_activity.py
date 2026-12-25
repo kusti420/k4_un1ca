@@ -229,6 +229,12 @@ public class K4Boot {
  }
  static void clear(Object c){active=false;clears++;}
 }''',
+PACKAGE+'.K4Paths':'''
+public class K4Paths {
+    static int clears;
+    static void clear(Object c){clears++;}
+    static String page(Object c,String language){return K4PathText.word("s_none",language);}
+}''',
 PACKAGE+'.K4Wake':'''
 public class K4Wake {
     static int clears;
@@ -309,7 +315,7 @@ public class Exercise {
     expect(page.content instanceof ScrollView&&page.content.children.size()==1,"scrollable consent");
     android.view.View list=page.content.children.get(0);
     java.util.List<android.view.View> leaves=new java.util.ArrayList<>();leaves(list,leaves);
-    expect(leaves.size()==10,"all controls, disclosures and the progress bar attached");
+    expect(leaves.size()==12,"all controls, disclosures and the progress bar attached");
     for(android.view.View v:leaves)if(v instanceof TextView)System.out.println(((TextView)v).text);
     K4Report.samples=true;
     page.onPause();page.onResume();Handler.step();
@@ -417,7 +423,7 @@ public class Exercise {
     Button clear=(Button)field("clear");
     expect(clear.enabled,"clear available offline");
     clear.click.run(clear);Handler.step();
-    expect(K4Boot.clears==1&&K4Wake.clears==1&&K4Report.deletes==1&&K4Report.active&&sw.isChecked()
+    expect(K4Boot.clears==1&&K4Wake.clears==1&&K4Paths.clears==1&&K4Report.deletes==1&&K4Report.active&&sw.isChecked()
         &&clear.text.contains("Retry"),"offline clear must clear local data and flag retry");
     K4Report.fail=false;
     page.onPause();page.onResume();Handler.step();
@@ -547,7 +553,7 @@ def run(root=ROOT):
             (out / (cls + '.java')).write_text(f'package {package};\n{body}')
         src = root / 'src/settings/K4DiagnosticsActivity.java'
         page = root / 'src/settings/K4Page.java'
-        limits.run(['javac', '--release', '11', '-d', out, *out.glob('*.java'), src, *([page] if page.exists() else [])],
+        limits.run(['javac', '--release', '11', '-sourcepath', root / 'src/shared', '-implicit:none', '-d', out, *out.glob('*.java'), src, *(root / 'src/settings').glob('K4Path[A-Z]*.java'), *([page] if page.exists() else [])],
                        timeout=30, check=True)
         cache = out / 'k4reports'
         cache.mkdir()

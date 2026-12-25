@@ -34,7 +34,10 @@ final class K4Persist {
     private long lastSync = Long.MIN_VALUE / 2;
     int syncs, failures, dropped;
 
-    K4Persist(File dir) { this.dir = dir; }
+    private final int segment;
+
+    K4Persist(File dir) { this(dir,SEGMENT); }
+    K4Persist(File dir, int segment) { this.dir = dir; this.segment = segment; }
 
     private File f(String name) { return new File(dir, name); }
 
@@ -106,6 +109,9 @@ final class K4Persist {
     /** True once this boot owns the files. Until then flush() keeps the lines for a later open(). */
     boolean ready() { synchronized (DISK) { return ready; } }
 
+    /** Disk work that failed since the process started or since Clear. Each one may have cost lines. */
+    int lost() { synchronized (DISK) { return failures + dropped; } }
+
     synchronized void append(String lines) { pending.append(lines); }
     synchronized boolean dirty() { return pending.length() > 0; }
 
@@ -117,7 +123,7 @@ final class K4Persist {
                 if (pending.length() == 0) return false;
                 if (!ready) {
                     // Keep the newest whole lines, no more than one segment.
-                    int extra = pending.length() - SEGMENT;
+                    int extra = pending.length() - segment;
                     if (extra > 0) {
                         pending.delete(0, pending.indexOf("\n", extra - 1) + 1);
                         dropped++;
@@ -137,13 +143,13 @@ final class K4Persist {
         try {
             // A segment never exceeds SEGMENT: drop the oldest part of an oversized batch and
             // rotate before a write that would not fit.
-            if (batch.length() > SEGMENT) {
-                int cut = batch.indexOf('\n', batch.length() - SEGMENT - 1);
+            if (batch.length() > segment) {
+                int cut = batch.indexOf('\n', batch.length() - segment - 1);
                 batch = batch.substring(cut + 1);
                 dropped++;
             }
             File cur = f("cur.0");
-            if (cur.length() + batch.length() > SEGMENT) {
+            if (cur.length() + batch.length() > segment) {
                 move(cur, f("cur.1"));
             }
             write(cur, batch, true);
@@ -154,6 +160,9 @@ final class K4Persist {
             return false;
         }
     }
+
+    /** The newest lines of this boot, as far as they are on disk. */
+    String current() { synchronized (DISK) { return ready ? tail("cur", EXPORT) : ""; } }
 
     /** The newest lines of the previous boot, without a partial first or last line. */
     String previous() { synchronized (DISK) { return f("boot.next").exists() ? "" : tail("prev", EXPORT); } }
@@ -181,6 +190,7 @@ final class K4Persist {
 
     private void clearLocked() {
         ready = false;
+        failures = dropped = 0;
         for (String s : new String[]{"boot.next", "cur.0", "cur.1", "prev.0", "prev.1", "boot", "boot.prev", "boot.tmp"}) f(s).delete();
     }
 

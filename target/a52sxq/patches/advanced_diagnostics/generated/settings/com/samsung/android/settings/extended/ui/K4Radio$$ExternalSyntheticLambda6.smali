@@ -7,17 +7,17 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/telephony/TelephonyManager;
+.field public final synthetic f$0:Landroid/content/Context;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/telephony/TelephonyManager;)V
+.method public synthetic constructor <init>(Landroid/content/Context;)V
     .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda6;->f$0:Landroid/telephony/TelephonyManager;
+    iput-object p1, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda6;->f$0:Landroid/content/Context;
 
     return-void
 .end method
@@ -28,9 +28,9 @@
     .registers 2
 
     .line 0
-    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda6;->f$0:Landroid/telephony/TelephonyManager;
+    iget-object v0, p0, Lcom/samsung/android/settings/extended/ui/K4Radio$$ExternalSyntheticLambda6;->f$0:Landroid/content/Context;
 
-    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$10(Landroid/telephony/TelephonyManager;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/samsung/android/settings/extended/ui/K4Radio;->lambda$snapshot$1(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 

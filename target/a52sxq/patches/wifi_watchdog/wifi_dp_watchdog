@@ -36,7 +36,7 @@ P=persist.sys.wifi_dp_watchdog
 legacy_watch=
 read_legacy_watch() {
     [ -z "$legacy_watch" ] || return 0
-    retired=$(getprop 'persist.sys.k''4.wifiwatch') || return 1
+    retired=$(getprop 'persist.sys.k''4.wifiwatch') || return 1  # setting not readable: status unknown, asked again
     legacy_watch=${retired:-1}
 }
 NEED=2        # consecutive dead samples
@@ -113,12 +113,13 @@ cancel_restart() {
 }
 
 # Name the row of our own switch-off. Only right after it: later the row could be the user's.
+CAUSE_SH=${WIFI_CAUSE_SH:-/system/etc/k4cause.sh}
 name_debt() {
     case "$debt" in
         new@*)
             born=${debt#new@}
             born=${born%%:*}
-            read -r checked _ < /proc/uptime || return 1
+            read -r checked _ < /proc/uptime || return 1  # cannot tell now: asked again at the next poll
             owed_for=$((${checked%%.*} - born))
             if [ "$owed_for" -lt 0 ] || [ "$owed_for" -gt 30 ]; then
                 log "Wi-Fi is off and it cannot be told by whom: leaving it off"
@@ -126,7 +127,7 @@ name_debt() {
                 return 1
             fi ;;
     esac
-    row="$(content query --uri content://settings/global/wifi_on --projection _id:value 2>&1)" || return 1
+    row="$(content query --uri content://settings/global/wifi_on --projection _id:value 2>&1)" || return 1  # cannot tell now: asked again at the next poll
     case "$row" in "Row: 0 _id="*", value="*) ;; *) return 1 ;; esac
     row_value=${row##*=}
     row=${row#*_id=}
@@ -134,7 +135,7 @@ name_debt() {
     case "$row" in ''|*[!0-9]*) return 1 ;; esac
     case "$debt" in
         new@*)
-            [ "$row_value" = 0 ] || return 1
+            [ "$row_value" = 0 ] || return 1  # cannot tell now: asked again at the next poll
             owe "$row:${debt##*:}" ;;
     esac
     return 0
@@ -146,7 +147,7 @@ settle_debt() {
     if ! owed_wifi="$(settings get global wifi_on 2>/dev/null)"; then
         # While the settings service is down nobody can use the switch either: the time to name the row starts again.
         case "$debt" in new@*) read -r checked _ < /proc/uptime && owe "new@${checked%%.*}:${debt##*:}" ;; esac
-        return 1
+        return 1  # cannot tell now or not ours: asked again at the next poll
     fi
     case "$owed_wifi" in
         1|2) owe ""; return 0 ;;
@@ -154,19 +155,25 @@ settle_debt() {
         *) return 1 ;;
     esac
     # Reading the row starts a Java process (1.2 s on the phone). An airplane mode can last hours: do not ask meanwhile.
-    owed_ap="$(settings get global airplane_mode_on 2>/dev/null)" || return 1
-    case "$debt:$owed_ap" in new@*|*:0) ;; *) [ "$owed_ap" = "${debt##*:}" ] || return 1 ;; esac
+    owed_ap="$(settings get global airplane_mode_on 2>/dev/null)" || return 1  # cannot tell now or not ours: asked again at the next poll
+    case "$debt:$owed_ap" in new@*|*:0) ;; *) [ "$owed_ap" = "${debt##*:}" ] || return 1 ;; esac  # cannot tell now or not ours: asked again at the next poll
     name_debt || { [ -z "$debt" ]; return; }
-    [ "$owed_ap" = 0 ] || [ "$owed_ap" = "${debt##*:}" ] || return 1
+    [ "$owed_ap" = 0 ] || [ "$owed_ap" = "${debt##*:}" ] || return 1  # cannot tell now or not ours: asked again at the next poll
     if [ "$row" != "${debt%%:*}" ]; then
         log "the Wi-Fi switch was used after our restart: leaving it as it is"
         owe ""
         return 0
     fi
-    shutdown_idle || return 1
+    shutdown_idle || return 1  # the phone is shutting down
     log "Wi-Fi is still off after our restart: switching it on"
-    svc wifi enable || return 1
-    [ "$(settings get global wifi_on 2>/dev/null)" = 1 ] || return 1
+    svc wifi enable && [ "$(settings get global wifi_on 2>/dev/null)" = 1 ] || {
+        # Tried again at every poll: the helper says it once per run of this script.
+        if [ -r "$CAUSE_SH" ]; then
+            . "$CAUSE_SH"
+            k4cause wifi_recovery wifi_switch/on "Wi-Fi on again after our restart" "still off" none "" "" wifi_watchdog
+        fi
+        return 1
+    }
     owe ""
 }
 
@@ -174,12 +181,12 @@ settle_debt() {
 # unknown and never authorizes recovery or spends an attempt.
 hostapd_idle() {
     link_veto=unknown
-    ap_service="$(getprop init.svc.hostapd)" || return 1
+    ap_service="$(getprop init.svc.hostapd)" || return 1  # not proven: no restart, the status says it
     case "$ap_service" in
         ""|stopped) return 0 ;;
         running|starting|stopping|restarting) link_veto=idle ;;
     esac
-    return 1
+    return 1  # not proven: no restart, the status says it
 }
 
 # The enforcing shell domain can stat the two sysfs nodes but cannot
@@ -189,12 +196,12 @@ hostapd_idle() {
 # Buffer stdout until the command exits. Any diagnostic on stderr then
 # precedes the required first row, even when the command exits zero.
 query_radio() {
-    reply="$("$@")" || return 1
+    reply="$("$@")" || return 1  # not proven: no restart, the status says it
     printf '%s\n' "$reply"
 }
 
 associated_station() {
-    association="$(query_radio cmd wifi status 2>&1)" || return 1
+    association="$(query_radio cmd wifi status 2>&1)" || return 1  # not proven: no restart, the status says it
     printf '%s\n' "$association" | awk '
         /^Wifi is / { reports++ }
         NR==1 && $0=="Wifi is enabled" { enabled=1 }
@@ -214,7 +221,7 @@ associated_station() {
 # Avoid another process per query inside the one-second decision window.
 # Toybox prints a single flags row. Reject unexpected rows and diagnostics.
 interface_flags() (
-    details="$(ifconfig "$1" 2>&1)" || return 1
+    details="$(ifconfig "$1" 2>&1)" || return 1  # not proven: no restart, the status says it
     set -f
     dev=$1
     verdict=0
@@ -237,7 +244,7 @@ interface_flags() (
         case "$line" in
             "          inet "*|"          inet6 "*|"          RX "*|"          TX "*|"          collisions:"*|"          Interrupt:"*) continue ;;
         esac
-        [ -z "$flags" ] || return 1
+        [ -z "$flags" ] || return 1  # not proven: no restart, the status says it
         case "$dev:$line" in
             'wlan0:          UP BROADCAST RUNNING MULTICAST  MTU:'*|'swlan0:          BROADCAST MULTICAST  MTU:'*) ;;
             'wlan0:          BROADCAST MULTICAST  MTU:'*|'wlan0:          UP BROADCAST MULTICAST  MTU:'*|\
@@ -249,10 +256,10 @@ interface_flags() (
         mtu=${mtu%%"  Metric:"*}
         case "$mtu" in ""|0*|*[!0-9]*) return 1 ;; esac
         case "$metric" in ""|*[!0-9]*) return 1 ;; esac
-        [ "${line#*MTU:}" = "$mtu  Metric:$metric" ] || return 1
+        [ "${line#*MTU:}" = "$mtu  Metric:$metric" ] || return 1  # not proven: no restart, the status says it
         flags=1
     done
-    [ "$flags" = 1 ] || return 1
+    [ "$flags" = 1 ] || return 1  # not proven: no restart, the status says it
     return "$verdict"
 )
 
@@ -262,7 +269,7 @@ station_evidence() {
     station_source=sysfs
     [ -r "$net/wlan0/operstate" ] && return 0
     [ -f "$net/wlan0/operstate" ] && [ -f "$net/swlan0/flags" ] &&
-        [ ! -r "$net/swlan0/flags" ] && associated_station || return 1
+        [ ! -r "$net/swlan0/flags" ] && associated_station || return 1  # not proven: no restart, the status says it
     station_source=framework
 }
 
@@ -272,15 +279,15 @@ station_up_ap_idle() {
     if [ "$station_source" = framework ]; then
         interface_flags wlan0 && interface_flags swlan0 && return 0
         [ "$?" = 2 ] && link_veto=idle
-        return 1
+        return 1  # not proven: no restart, the status says it
     fi
     # A default route can outlive a station disconnect. Dormant or
     # unknown state cannot establish that the station is still usable.
     [ -r "$net" ] && [ -x "$net" ] &&
-        IFS= read -r station_state 2>/dev/null < "$net/wlan0/operstate" || return 1
+        IFS= read -r station_state 2>/dev/null < "$net/wlan0/operstate" || return 1  # not proven: no restart, the status says it
     case "$station_state" in
         up) ;;
-        down|lowerlayerdown|dormant|notpresent|testing) link_veto=idle; return 1 ;;
+        down|lowerlayerdown|dormant|notpresent|testing) link_veto=idle; return 1 ;;  # not proven: no restart, the status says it
         *) return 1 ;;
     esac
     # Some kernels create swlan0 only for tethering. A dangling
@@ -291,21 +298,21 @@ station_up_ap_idle() {
     fi
     # IFF_UP covers hotspot startup before DHCP. An existing interface
     # must yield a complete hexadecimal flags word with that bit clear.
-    IFS= read -r ap_flags 2>/dev/null < "$net/swlan0/flags" || return 1
-    [ "${#ap_flags}" -le 10 ] || return 1
+    IFS= read -r ap_flags 2>/dev/null < "$net/swlan0/flags" || return 1  # not proven: no restart, the status says it
+    [ "${#ap_flags}" -le 10 ] || return 1  # not proven: no restart, the status says it
     case "${ap_flags#0x}" in *[!0-9a-fA-F]*) return 1 ;; esac
     case "$ap_flags" in
         0x*[02468aAcCeE]) return 0 ;;
         0x*[13579bBdDfF]) link_veto=idle ;;
     esac
-    return 1
+    return 1  # not proven: no restart, the status says it
 }
 
 # With no argument, reevaluate targets the system default, which may
 # already be cellular. Only request revalidation of the stalled uplink.
 # A missing or ambiguous ID must not prevent local ARP recovery.
 wifi_netid() {
-    networks="$(dumpsys -t 1 connectivity networks 2>/dev/null)" || return 1
+    networks="$(dumpsys -t 1 connectivity networks 2>/dev/null)" || return 1  # not proven: no restart, asked again at the next poll
     printf '%s\n' "$networks" | awk -v gateway="$gw" '
         # Android can print a timeout after a valid route and exit zero.
         /DUMP TIMEOUT( [(][0-9]+ms[)] EXPIRED)? [*][*][*][[:space:]]*$|^[[:space:]]*(Permission Denial:|DUMP TIMEOUT[[:space:]]*$)/ { incomplete=1 }
@@ -322,7 +329,7 @@ wifi_netid() {
 }
 
 wlan_defaults() {
-    dump="$(ip -4 route show table all 2>/dev/null)" || return 1
+    dump="$(ip -4 route show table all 2>/dev/null)" || return 1  # not proven: no restart, asked again at the next poll
     set -f
     fields=$IFS
     IFS='
@@ -346,12 +353,12 @@ ask_gateway() {
     ping -I wlan0 -c "$2" -W 1 "$1" > /dev/null 2>&1
     asked=$?
     [ "$asked" -ge 2 ] || return "$asked"
-    asked_route="$(ip -4 route get "$1" 2> /dev/null)" || return 2
+    asked_route="$(ip -4 route get "$1" 2> /dev/null)" || return 2  # not proven: no restart, asked again at the next poll
     case "$asked_route " in *" dev wlan0 "*) ;; *) return 2 ;; esac
     ping -c "$2" -W 1 "$1" > /dev/null 2>&1
     asked=$?
     [ "$asked" -ge 2 ] || return "$asked"
-    return 2
+    return 2  # not proven: no restart, asked again at the next poll
 }
 
 # A quiet link is not a dead one: with nothing to receive, rx stays flat and a neighbor nobody asks for stays
@@ -369,11 +376,11 @@ probe_link() {
 
 still_stalled() {
     # Confirm the target still exists and no alternate gateway looks usable.
-    routes="$(wlan_defaults)" || return 1
+    routes="$(wlan_defaults)" || return 1  # not proven: no restart, asked again at the next poll
     # Compare all gateways against one complete neighbor dump. Separate
     # reads can combine failures even when one gateway is always reachable.
-    [ -n "$routes" ] || return 1
-    neighbors="$(ip -4 neigh show dev wlan0 2>/dev/null)" || return 1
+    [ -n "$routes" ] || return 1  # not proven: no restart, asked again at the next poll
+    neighbors="$(ip -4 neigh show dev wlan0 2>/dev/null)" || return 1  # not proven: no restart, asked again at the next poll
     present=0
     for alt in $routes; do
         if [ "$alt" = "$gw" ]; then present=1; fi
@@ -382,10 +389,10 @@ still_stalled() {
             *) return 1 ;;
         esac
     done
-    [ "$present" = 1 ] || return 1
+    [ "$present" = 1 ] || return 1  # not proven: no restart, asked again at the next poll
     # Traffic or an opt-out can arrive during the route and neighbour queries.
     set -- $(counters)
-    [ "$#" -eq 2 ] && [ "$1" = "$rx" ] && counter_ge "$2" "$tx" || return 1
+    [ "$#" -eq 2 ] && [ "$1" = "$rx" ] && counter_ge "$2" "$tx" || return 1  # not proven: no restart, asked again at the next poll
     return 0
 }
 
@@ -393,7 +400,7 @@ gw_ip() {
     sample=
     # Reject interrupted dumps before selecting a gateway. Keep the previous
     # one whenever it remains listed, even if Android reordered the tables.
-    routes="$(ip -4 route show table all 2>/dev/null)" || return 1
+    routes="$(ip -4 route show table all 2>/dev/null)" || return 1  # not proven: no restart, asked again at the next poll
     # Packet polls run in the caller. Restore its splitting and globbing
     # options even on a missing route or unreadable counters.
     gw_saved_ifs=$IFS
@@ -479,7 +486,7 @@ counters() {
         set -- ${line%%:*}
         [ "$#" = 1 ] && [ "$1" = wlan0 ] || continue
         set -- ${line#*:}
-        [ "$#" -ge 10 ] || return 1
+        [ "$#" -ge 10 ] || return 1  # answer: no
         case "$2${10}" in *[!0-9]*) return 1 ;; esac
         echo "$2 ${10}" || return 1
         return 0
@@ -503,7 +510,7 @@ paused() {
         fi
         optout=$legacy_watch
     fi
-    [ "$optout" = 0 ] || return 1
+    [ "$optout" = 0 ] || return 1  # answer: no
     status off
     return 0
 }
@@ -511,18 +518,18 @@ paused() {
 probe_current() {
     # Never carry a restart probe across a missed tick or an opt-out.
     # Allow the normal 3 s restart and 15 s association wait.
-    [ "$(gw_ip)" = "$gw" ] || return 1
-    if paused; then return 1; fi
+    [ "$(gw_ip)" = "$gw" ] || return 1  # answer: no
+    if paused; then return 1; fi  # answer: no
     read -r checked _ < /proc/uptime &&
         [ $((${checked%%.*} - now)) -lt $((3 + 15 + TICK)) ]
 }
 
 alive() {
     # An unrelated RX packet and a cached neighbor cannot prove recovery.
-    probe_current || return 1
+    probe_current || return 1  # not proven to work again: the caller counts the try
     # The shell domain can read neighbors but cannot flush them.
     r0="$(counters | cut -d ' ' -f 1)"
-    probe_current || return 1
+    probe_current || return 1  # not proven to work again: the caller counts the try
     ask_gateway "$1" 2
     ping_result=$?
     [ "$ping_result" -ne 2 ] || log "gateway $1 could not be asked after the restart: recovery unconfirmed"
@@ -537,7 +544,7 @@ alive() {
         REACHABLE | STALE | DELAY | PROBE)
             [ "$r1" != "$r0" ] && counter_ge "$r1" "$r0" && probe_current && return 0 ;;
     esac
-    return 1
+    return 1  # not proven to work again: the caller counts the try
 }
 
 dead=0

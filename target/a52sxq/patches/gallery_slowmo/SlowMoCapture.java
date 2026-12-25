@@ -80,7 +80,10 @@ public final class SlowMoCapture implements SlowMoExport.Listener {
                 s.mDvStart = (Integer) k.getMethod("getStartTime").invoke(c); s.mDvEnd = (Integer) k.getMethod("getEndTime").invoke(c);
                 s.mDvRate = (Float) k.getMethod("getSpeedRate").invoke(c);
             }
-        } catch (Throwable t) { try { of(capture, true).mDvCount = -1; } catch (Throwable u) { } }
+        } catch (Throwable t) {
+            Log.i(TAG, "save: stock path (the slow section cannot be read: " + t + ")");
+            try { of(capture, true).mDvCount = -1; } catch (Throwable u) { }
+        }
     }
 
     /** true = our export has started and SemMediaCapture must not start VEKit. */

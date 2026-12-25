@@ -22,25 +22,11 @@
 
 .field endMs:J
 
-.field estHi:Ljava/lang/Double;
-
-.field estHours:Ljava/lang/Double;
-
-.field estLo:Ljava/lang/Double;
-
-.field estMa:Ljava/lang/Double;
-
-.field estMode:Ljava/lang/String;
-
 .field levelEnd:Ljava/lang/Integer;
 
 .field levelStart:Ljava/lang/Integer;
 
 .field measuredMah:Ljava/lang/Double;
-
-.field noPace:Lorg/ichthys/abyss/WelcomeBack$NoPace;
-
-.field paceHours:Ljava/lang/Double;
 
 .field startMs:J
 

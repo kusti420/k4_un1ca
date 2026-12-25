@@ -104,7 +104,7 @@
 
     if-eqz v5, :cond_2a
 
-    const v5, 0x7f040078
+    const v5, 0x7f040077
 
     invoke-virtual {v4, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -636,7 +636,7 @@
 
     invoke-direct {v4, v6}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
 
-    const v6, 0x7f04007a
+    const v6, 0x7f040079
 
     invoke-virtual {v4, v6}, Landroid/widget/Switch;->setText(I)V
 
@@ -787,7 +787,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/EditText;->setInputType(I)V
 
-    const v5, 0x7f04008e
+    const v5, 0x7f04008d
 
     invoke-virtual {v4, v5}, Landroid/widget/EditText;->setHint(I)V
 
@@ -823,7 +823,7 @@
 
     iget-object v4, v0, Lorg/ichthys/abyss/ModuleUi$SettingsForm;->mC:Landroid/content/Context;
 
-    const v5, 0x7f04008d
+    const v5, 0x7f04008c
 
     invoke-virtual {v4, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
@@ -857,7 +857,7 @@
 
     iget-object v0, v0, Lorg/ichthys/abyss/ModuleUi$SettingsForm;->mC:Landroid/content/Context;
 
-    const v2, 0x7f04008c
+    const v2, 0x7f04008b
 
     invoke-virtual {v0, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 

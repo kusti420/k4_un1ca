@@ -154,7 +154,18 @@ gpc() {
 
 log() {
     echo "gpudrv: $*" 2> /dev/null > "${GPUDRV_KMSG:-/dev/kmsg}"
-    echo "$*" >> "$LOGF" 2> /dev/null
+    echo "$*" 2> /dev/null >> "$LOGF"
+}
+
+# note <step>: remembered by the function that failed, named by the caller that gives up
+NOTE=""
+note() { NOTE=$1; }
+# cause <step> <expected> <got>: one line in the kernel log that names why (cause_line/README.md). No module id, no file
+# name the user chose. The helper is only read when something failed.
+cause() {
+    [ -r "$R/system/etc/k4cause.sh" ] || return 0
+    . "$R/system/etc/k4cause.sh"
+    K4CAUSE_KMSG=1 k4cause gpu_driver "gpudrv/$1" "$2" "${3:-unknown}" none "" "" adreno_driver
 }
 
 gp() {
@@ -215,22 +226,22 @@ major_of() {
 # and object versions, ET_DYN (3) and EM_AARCH64 (183).
 is_elf64_arm() {
     elf_file=$1
-    elf_header=$(od -v -A n -t x1 -N 64 "$1" 2> /dev/null) || return 1
-    elf_size=$(stat -c %s "$1" 2> /dev/null) || return 1
+    elf_header=$(od -v -A n -t x1 -N 64 "$1" 2> /dev/null) || return 1  # not a usable library: check_set and slot_ok name the file
+    elf_size=$(stat -c %s "$1" 2> /dev/null) || return 1  # not a usable library: check_set and slot_ok name the file
     case "$elf_size" in ''|*[!0-9]*) return 1 ;; esac
     # od emits one hex byte per field. Positions below are one-based.
     set -- $elf_header
-    [ "$#" = 64 ] || return 1
-    [ "$1$2$3$4$5$6$7" = 7f454c46020101 ] || return 1
-    [ "${17}${18}${19}${20}${21}${22}${23}${24}" = 0300b70001000000 ] || return 1
+    [ "$#" = 64 ] || return 1  # not a usable library: check_set and slot_ok name the file
+    [ "$1$2$3$4$5$6$7" = 7f454c46020101 ] || return 1  # not a usable library: check_set and slot_ok name the file
+    [ "${17}${18}${19}${20}${21}${22}${23}${24}" = 0300b70001000000 ] || return 1  # not a usable library: check_set and slot_ok name the file
     # ELF64 header size 64, program entry size 56. Reject offsets outside
     # the store cap before arithmetic on Android's 32-bit shell integers.
-    [ "${53}${54}${55}${56}" = 40003800 ] || return 1
-    [ "${37}${38}${39}${40}" = 00000000 ] || return 1
+    [ "${53}${54}${55}${56}" = 40003800 ] || return 1  # not a usable library: check_set and slot_ok name the file
+    [ "${37}${38}${39}${40}" = 00000000 ] || return 1  # not a usable library: check_set and slot_ok name the file
     phoff=$((0x${36}${35}${34}${33}))
     phnum=$((0x${58}${57}))
     [ "$phoff" -ge 64 ] && [ "$phnum" -gt 0 ] &&
-        [ "$phoff" -le "$((elf_size - phnum * 56))" ] || return 1
+        [ "$phoff" -le "$((elf_size - phnum * 56))" ] || return 1  # not a usable library: check_set and slot_ok name the file
     # Read bounded batches of Elf64_Phdr (14 little-endian words each).
     # Check file extents by subtraction to avoid wrapping offset + size.
     have_load=""
@@ -238,24 +249,24 @@ is_elf64_arm() {
     while [ "$phnum" -gt 0 ]; do
         batch=$phnum
         [ "$batch" -le 32 ] || batch=32
-        words=$(od -v -A n -t x4 -j "$phoff" -N "$((batch * 56))" "$elf_file" 2> /dev/null) || return 1
+        words=$(od -v -A n -t x4 -j "$phoff" -N "$((batch * 56))" "$elf_file" 2> /dev/null) || return 1  # not a usable library: check_set and slot_ok name the file
         set -- $words
-        [ "$#" -eq "$((batch * 14))" ] || return 1
+        [ "$#" -eq "$((batch * 14))" ] || return 1  # not a usable library: check_set and slot_ok name the file
         while [ "$#" -gt 0 ]; do
             case "$1" in
                 00000001|00000002)
-                    [ "$4" = 00000000 ] && [ "${10}" = 00000000 ] || return 1
+                    [ "$4" = 00000000 ] && [ "${10}" = 00000000 ] || return 1  # not a usable library: check_set and slot_ok name the file
                     file_offset=$((0x$3))
                     file_bytes=$((0x$9))
                     [ "$file_offset" -ge 0 ] && [ "$file_bytes" -ge 0 ] &&
-                        [ "$file_offset" -le "$((elf_size - file_bytes))" ] || return 1
+                        [ "$file_offset" -le "$((elf_size - file_bytes))" ] || return 1  # not a usable library: check_set and slot_ok name the file
                     if [ "$1" = 00000001 ]; then
                         if [ "${12}" = 00000000 ]; then
-                            [ "$file_bytes" -le "$((0x${11}))" ] || return 1
+                            [ "$file_bytes" -le "$((0x${11}))" ] || return 1  # not a usable library: check_set and slot_ok name the file
                         fi
                         [ "$file_bytes" -eq 0 ] || have_load=1
                     else
-                        [ "$file_bytes" -ge 16 ] || return 1
+                        [ "$file_bytes" -ge 16 ] || return 1  # not a usable library: check_set and slot_ok name the file
                         have_dynamic=1
                     fi ;;
             esac
@@ -269,7 +280,7 @@ is_elf64_arm() {
 
 has_word() {
     case " $1 " in *" $2 "*) return 0 ;; esac
-    return 1
+    return 1  # answer: no
 }
 
 # only a basename made of [A-Za-z0-9._+-] (no whitespace, glob or control characters)
@@ -331,7 +342,7 @@ source_stamp() (
     for file in $(files_of "$source_dir"); do
         stored_target "$file"
         supplied="$supplied $target"
-        [ -f "$stored_dir/$target" ] || exit 1
+        [ -f "$stored_dir/$target" ] || exit 1  # no stamp: the files are compared again next boot
         set -- "$@" "$source_dir/$file" "$stored_dir/$target"
     done
     # install_set fills gaps in egl/ from the current vendor partition.
@@ -339,11 +350,11 @@ source_stamp() (
         [ -f "$stock" ] || continue
         target="egl/${stock##*/}"
         has_word "$supplied" "$target" && continue
-        [ -f "$stored_dir/$target" ] || exit 1
+        [ -f "$stored_dir/$target" ] || exit 1  # no stamp: the files are compared again next boot
         set -- "$@" "$stock" "$stored_dir/$target"
     done
-    [ "$#" -gt 0 ] || exit 1
-    rows=$(stat -c '%i %z' "$@") || exit 1
+    [ "$#" -gt 0 ] || exit 1  # no stamp: the files are compared again next boot
+    rows=$(stat -c '%i %z' "$@") || exit 1  # no stamp: the files are compared again next boot
     sum=$(out "$rows" | sha1sum)
     out "${sum%% *}"
 )
@@ -351,10 +362,10 @@ source_stamp() (
 # file_is <file> <value>: the file holds exactly this line (trailing empty lines aside, as $(cat) reads it)
 file_is() {
     {
-        IFS= read -r _line || [ -n "$_line" ] || return 1
-        [ "$_line" = "$2" ] || return 1
+        IFS= read -r _line || [ -n "$_line" ] || return 1  # answer: another stamp
+        [ "$_line" = "$2" ] || return 1  # answer: another stamp
         while IFS= read -r _line || [ -n "$_line" ]; do
-            [ -z "$_line" ] || return 1
+            [ -z "$_line" ] || return 1  # answer: another stamp
         done
     } 2> /dev/null < "$1"
 }
@@ -366,11 +377,11 @@ same_source() (
     for file in $(files_of "$1"); do
         stored_target "$file"
         supplied="$supplied $target"
-        [ -f "$2/$target" ] && cmp -s "$1/$file" "$2/$target" || return 1
+        [ -f "$2/$target" ] && cmp -s "$1/$file" "$2/$target" || return 1  # answer: the copy differs, the caller copies again
         # A newly inherited EGL location can leave an obsolete lib64 bind.
         case "$file" in
             lib64/egl/*) ;;
-            lib64/*) [ "$target" = "$file" ] || [ ! -f "$2/$file" ] || return 1 ;;
+            lib64/*) [ "$target" = "$file" ] || [ ! -f "$2/$file" ] || return 1 ;;  # answer: the copy differs, the caller copies again
         esac
     done
     # Check both directions to catch vendor additions and removals.
@@ -378,9 +389,9 @@ same_source() (
         [ -f "$entry" ] || continue
         name=${entry##*/}
         has_word "$supplied" "egl/$name" && continue
-        [ -f "$VND/lib64/egl/$name" ] && [ -f "$2/egl/$name" ] || return 1
+        [ -f "$VND/lib64/egl/$name" ] && [ -f "$2/egl/$name" ] || return 1  # answer: the copy differs, the caller copies again
         if [ "$entry" = "$2/egl/$name" ]; then
-            cmp -s "$VND/lib64/egl/$name" "$entry" || return 1
+            cmp -s "$VND/lib64/egl/$name" "$entry" || return 1  # answer: the copy differs, the caller copies again
         fi
     done
     if [ -n "$3" ]; then printf '%s\n' "$3" > "$2/source_stamp" || :; fi
@@ -488,9 +499,9 @@ store_kb() {
 
 # Run from inside the slot so creation and boot check the same paths.
 slot_inventory() {
-    paths=$(find egl lib64 firmware -type f) || return 1
-    paths=$(out "$paths" | LC_ALL=C sort) || return 1
-    [ -n "$paths" ] || return 1
+    paths=$(find egl lib64 firmware -type f) || return 1  # no inventory: install_set and slot_ok name it
+    paths=$(out "$paths" | LC_ALL=C sort) || return 1  # no inventory: install_set and slot_ok name it
+    [ -n "$paths" ] || return 1  # no inventory: install_set and slot_ok name it
     # one stat for all files; it fails if any of them cannot be read
     (
         set -f
@@ -508,20 +519,20 @@ slot_inventory() {
 install_set() {
     t="$STORE/.tmp.$1"
     rm -rf "$t"
-    mkdir -p "$t/egl" "$t/lib64/hw" "$t/firmware" || return 1
+    mkdir -p "$t/egl" "$t/lib64/hw" "$t/firmware" || { note "create the copy folder"; return 1; }
     for n in $ALLOW_LIB; do
         f="$2/lib64/$n"
         [ -f "$f" ] && [ ! -L "$f" ] || continue
         if [ -f "$VND/lib64/$n" ]; then
-            cp "$f" "$t/lib64/$n" || return 1
+            cp "$f" "$t/lib64/$n" || { note "copy lib64/$n"; return 1; }
         else
-            cp "$f" "$t/egl/$n" || return 1
+            cp "$f" "$t/egl/$n" || { note "copy egl/$n"; return 1; }
         fi
     done
     for n in $ALLOW_EGL; do
         f="$2/lib64/egl/$n"
         [ -f "$f" ] && [ ! -L "$f" ] || continue
-        cp "$f" "$t/egl/$n" || return 1
+        cp "$f" "$t/egl/$n" || { note "copy egl/$n"; return 1; }
     done
     # Settings discards its source after import. Remember which files
     # came from the driver before filling gaps from the stock directory.
@@ -533,39 +544,39 @@ install_set() {
     fi
     for f in "$VND"/lib64/egl/*; do
         [ -f "$f" ] && [ ! -e "$t/egl/${f##*/}" ] || continue
-        cp "$f" "$t/egl/" || return 1
+        cp "$f" "$t/egl/" || { note "copy the stock egl/${f##*/}"; return 1; }
         log "$1: keeps the stock egl/${f##*/} (not in the set)"
     done
-    cp "$2/lib64/hw/vulkan.adreno.so" "$t/lib64/hw/" || return 1
+    cp "$2/lib64/hw/vulkan.adreno.so" "$t/lib64/hw/" || { note "copy vulkan.adreno.so"; return 1; }
     if [ -f "$2/firmware/a660_sqe.fw" ] && [ ! -L "$2/firmware/a660_sqe.fw" ]; then
-        cp "$2/firmware/a660_sqe.fw" "$t/firmware/" || return 1
+        cp "$2/firmware/a660_sqe.fw" "$t/firmware/" || { note "copy a660_sqe.fw"; return 1; }
     fi
     chown -R 0:0 "$t" 2> /dev/null
     # toybox find -exec opens the working directory, which is / (rootfs) when init starts this script and gpudrv may
     # not read it ("copy failed" on device for every added/module driver): run both from inside the slot.
-    (cd "$t" && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} +) || return 1
-    label_set "$t" || return 1
+    (cd "$t" && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} +) || { note "set the modes"; return 1; }
+    label_set "$t" || { note "set the labels"; return 1; }
     # The inventory describes the copy, so it cannot detect a short or
     # damaged copy by itself. Bypass the stamp cache before publication.
-    same_source "$2" "$t" "" || return 1
-    [ "$(sig_of "$2")" = "$5" ] || return 1
+    same_source "$2" "$t" "" || { note "compare the copy"; return 1; }
+    [ "$(sig_of "$2")" = "$5" ] || { note "driver files changed meanwhile"; return 1; }
     # Build the record before replacing the working slot. A pipeline
     # ending in echo could conceal a failed find or stat.
     manifest=$(
         cd "$t" || exit 1
         v=$(ver_of egl/libGLESv2_adreno.so)
-        [ -n "$v" ] || exit 1
+        [ -n "$v" ] || exit 1  # install_set names it (stored record)
         printf 'version=%s\nsource=%s\nname=%s\nsig=%s\n' "$v" "$3" "$(clean_name "$4")" "$5"
         if [ "$3" = added ]; then printf 'supplied_egl=%s\n' "$supplied_egl"; fi
         slot_inventory
-    ) || return 1
-    printf '%s\n' "$manifest" > "$t/info" || return 1
-    chmod 644 "$t/info" || return 1
-    printf '%s\n' "$manifest" | cmp -s - "$t/info" || return 1
+    ) || { note "build the record"; return 1; }
+    printf '%s\n' "$manifest" > "$t/info" || { note "write the record"; return 1; }
+    chmod 644 "$t/info" || { note "set the record mode"; return 1; }
+    printf '%s\n' "$manifest" | cmp -s - "$t/info" || { note "compare the record"; return 1; }
     # If this slot is already selected, publishing new files invalidates
     # its settled trial immediately. A restart can skip the later scan.
     if [ "$sel" = "$1" ]; then
-        spc ${P}trial pending && [ "$(gp ${P}trial)" = pending ] || return 1
+        spc ${P}trial pending && [ "$(gp ${P}trial)" = pending ] || { note "store trial=pending"; return 1; }
         trial=pending
     fi
     if [ -d "$STORE/$1" ] && [ ! -L "$STORE/$1" ]; then
@@ -575,11 +586,11 @@ install_set() {
             # Keep the older backup intact through both renames.
             backup="$STORE/.tmp.rejected.$1"
         fi
-        [ ! -e "$backup" ] && [ ! -L "$backup" ] || return 1
-        mv "$STORE/$1" "$backup" || return 1
+        [ ! -e "$backup" ] && [ ! -L "$backup" ] || { note "older backup in the way"; return 1; }
+        mv "$STORE/$1" "$backup" || { note "set the old copy aside"; return 1; }
         if ! mv "$t" "$STORE/$1"; then
             mv "$backup" "$STORE/$1" || log "$1: repair rollback deferred"
-            return 1
+            note "put the new copy in place"; return 1
         fi
         rm -rf "$backup" || log "$1: repair cleanup deferred"
         if has_word "$unverified_pairs" "$1"; then
@@ -587,7 +598,7 @@ install_set() {
         fi
         return 0
     fi
-    rm -rf "${STORE:?}/$1" && mv "$t" "$STORE/$1"
+    rm -rf "${STORE:?}/$1" && mv "$t" "$STORE/$1" || { note "put the new copy in place"; return 1; }
 }
 
 label_set() {
@@ -598,13 +609,13 @@ label_set() {
 # the stored set is complete: every file the info lists, with its size, and the core libraries
 slot_ok() {
     d="${2:-$STORE/$1}"
-    [ ! -L "$d" ] || return 1
-    [ -f "$d/info" ] || return 1
+    [ ! -L "$d" ] || { note "slot is a link"; return 1; }
+    [ -f "$d/info" ] || { note "no record"; return 1; }
     for f in egl/libGLESv2_adreno.so egl/libEGL_adreno.so egl/libGLESv1_CM_adreno.so lib64/hw/vulkan.adreno.so; do
-        [ -f "$d/$f" ] || return 1
+        [ -f "$d/$f" ] || { note "no $f"; return 1; }
     done
     for f in libgsl.so libllvm-glnext.so; do
-        [ -f "$d/lib64/$f" ] || [ -f "$d/egl/$f" ] || return 1
+        [ -f "$d/lib64/$f" ] || [ -f "$d/egl/$f" ] || { note "no $f"; return 1; }
     done
     # Binding the entire directory would mask new stock files and
     # resurrect removed ones. Legacy imports could only supply names
@@ -613,29 +624,29 @@ slot_ok() {
         u_*)
             supplied_egl=$(info_get "$d/info" supplied_egl)
             for f in "$VND"/lib64/egl/*; do
-                [ ! -f "$f" ] || [ -f "$d/egl/${f##*/}" ] || return 1
+                [ ! -f "$f" ] || [ -f "$d/egl/${f##*/}" ] || { note "no egl/${f##*/}"; return 1; }
             done
             [ -n "$supplied_egl" ] || supplied_egl="$ALLOW_EGL $ALLOW_LIB"
             for f in "$d"/egl/*; do
                 if has_word "$supplied_egl" "${f##*/}"; then
-                    is_elf64_arm "$f" || return 1
+                    is_elf64_arm "$f" || { note "damaged ${f##*/}"; return 1; }
                 else
-                    cmp -s "$f" "$VND/lib64/egl/${f##*/}" || return 1
+                    cmp -s "$f" "$VND/lib64/egl/${f##*/}" || { note "egl/${f##*/} differs from /vendor"; return 1; }
                 fi
             done
             # A same-size replacement passes the inventory check. Reuse
             # the import ABI check before exposing stored code to Android.
             for f in "$d"/lib64/*.so "$d"/lib64/hw/vulkan.adreno.so; do
-                [ ! -f "$f" ] || is_elf64_arm "$f" || return 1
+                [ ! -f "$f" ] || is_elf64_arm "$f" || { note "damaged ${f##*/}"; return 1; }
             done ;;
     esac
     # mount_set selects the Vulkan feature XML from the recorded version.
     stored_version=$(ver_of "$d/egl/libGLESv2_adreno.so")
-    [ -n "$stored_version" ] || return 1
-    [ "$stored_version" = "$(info_get "$d/info" version)" ] || return 1
-    actual=$(cd "$d" && slot_inventory) || return 1
-    listed=$(grep '^f ' "$d/info") || return 1
-    [ "$actual" = "$listed" ]
+    [ -n "$stored_version" ] || { note "no version in libGLESv2_adreno.so"; return 1; }
+    [ "$stored_version" = "$(info_get "$d/info" version)" ] || { note "version differs from the record"; return 1; }
+    actual=$(cd "$d" && slot_inventory) || { note "cannot list the files"; return 1; }
+    listed=$(grep '^f ' "$d/info") || { note "no files in the record"; return 1; }
+    [ "$actual" = "$listed" ] || { note "a file or size differs from the record"; return 1; }
 }
 
 bind() {
@@ -662,7 +673,7 @@ undo_mounts() {
 vulkan_ready() {
     case "$1" in ''|*[!0-9]*) return 1 ;; esac
     [ "$1" -lt "$VK13_MIN" ] && return 0
-    [ -f "$VKXML" ] && [ -f "$VK13" ] || return 1
+    [ -f "$VKXML" ] && [ -f "$VK13" ] || return 1  # the callers name the Vulkan declaration
     grep -Fq 'name="android.hardware.vulkan.version" version="4206592"' "$VK13"
 }
 
@@ -671,40 +682,40 @@ mount_set() {
     MOUNTED=""
     # Verify the build's Vulkan feature contract before the first bind.
     mj="$(major_of "$(info_get "$d/info" version)")"
-    [ -n "$mj" ] || return 1
-    vulkan_ready "$mj" || return 1
+    [ -n "$mj" ] || { note "no version in the record"; return 1; }
+    vulkan_ready "$mj" || { note "Vulkan declaration missing in /vendor"; return 1; }
     # Settings slots can outlive a vendor update. Check the original
     # bind destinations before replacing EGL or arming the trial.
-    [ -d "$VND/lib64/egl" ] && [ -f "$VND/lib64/hw/vulkan.adreno.so" ] || return 1
+    [ -d "$VND/lib64/egl" ] && [ -f "$VND/lib64/hw/vulkan.adreno.so" ] || { note "no egl folder or vulkan.adreno.so in /vendor"; return 1; }
     if [ -f "$d/firmware/a660_sqe.fw" ]; then
-        [ -f "$VND/firmware/a660_sqe.fw" ] || return 1
+        [ -f "$VND/firmware/a660_sqe.fw" ] || { note "no a660_sqe.fw in /vendor"; return 1; }
     fi
     for lib in $ALLOW_LIB; do
         if [ -f "$d/lib64/$lib" ]; then
-            [ -f "$VND/lib64/$lib" ] || return 1
+            [ -f "$VND/lib64/$lib" ] || { note "no $lib in /vendor"; return 1; }
         elif [ -f "$d/egl/$lib" ] && [ -f "$VND/lib64/$lib" ]; then
             # A newly present stock library would shadow the imported one.
-            return 1
+            note "$lib is new in /vendor"; return 1
         fi
     done
     # Init must not promote a pending selection if the scan timed out
     # before reaching the mount phase. Arm before any partial bind.
     if [ "$trial" = pending ]; then
-        sp ${S}user_trial 1 && [ "$(gp ${S}user_trial)" = 1 ] || return 1
+        sp ${S}user_trial 1 && [ "$(gp ${S}user_trial)" = 1 ] || { note "arm user_trial"; return 1; }
     fi
     # labels were set at import (gpudrv may relabel to the driver types, not from them)
-    bind "$d/egl" "$VND/lib64/egl" || return 1
+    bind "$d/egl" "$VND/lib64/egl" || { note "bind egl"; return 1; }
     for f in "$d"/lib64/*.so "$d"/lib64/hw/vulkan.adreno.so; do
         [ -f "$f" ] || continue
         tgt="$VND/${f#"$d"/}"
-        [ -f "$tgt" ] || return 1
-        bind "$f" "$tgt" || return 1
+        [ -f "$tgt" ] || { note "no ${tgt##*/} in /vendor"; return 1; }
+        bind "$f" "$tgt" || { note "bind ${tgt##*/}"; return 1; }
     done
     if [ -f "$d/firmware/a660_sqe.fw" ]; then
-        bind "$d/firmware/a660_sqe.fw" "$VND/firmware/a660_sqe.fw" || return 1
+        bind "$d/firmware/a660_sqe.fw" "$VND/firmware/a660_sqe.fw" || { note "bind a660_sqe.fw"; return 1; }
     fi
     if [ "$mj" -ge "$VK13_MIN" ]; then
-        bind "$VK13" "$VKXML" || return 1
+        bind "$VK13" "$VKXML" || { note "bind the Vulkan declaration"; return 1; }
     fi
     return 0
 }
@@ -715,8 +726,9 @@ is_builtin() {
 }
 
 valid_choice() {
-    [ -n "$1" ] || return 1
+    [ -n "$1" ] || return 1  # answer: nothing chosen
     is_builtin "$1" && return 0
+    NOTE="not in the driver list"
     case "$1" in
         m_* | u_*) has_word "$SLOTS" "$1" && slot_ok "$1" ;;
         *) return 1 ;;
@@ -778,16 +790,16 @@ own_incoming() {
 # Stage in the destination directory. Android provides toybox fsync and
 # host fixtures use coreutils sync with a file operand.
 migrate_hidden() {
-    [ ! -L "$HIDDEN" ] && [ ! -d "$HIDDEN" ] || return 1
+    [ ! -L "$HIDDEN" ] && [ ! -d "$HIDDEN" ] || return 1  # migrate_old_base logs that the list stays in the old place, tried again next boot
     [ ! -s "$HIDDEN" ] || return 0  # an earlier completed migration wins
     rm -f "$HIDDEN.migrate" &&
         cat "$OLD_BASE/hidden" > "$HIDDEN.migrate" &&
         chmod 600 "$HIDDEN.migrate" &&
-        cmp -s "$OLD_BASE/hidden" "$HIDDEN.migrate" || return 1
+        cmp -s "$OLD_BASE/hidden" "$HIDDEN.migrate" || return 1  # migrate_old_base logs that the list stays in the old place, tried again next boot
     if command -v fsync > /dev/null; then
-        fsync "$HIDDEN.migrate" || return 1
+        fsync "$HIDDEN.migrate" || return 1  # migrate_old_base logs that the list stays in the old place, tried again next boot
     else
-        sync "$HIDDEN.migrate" || return 1
+        sync "$HIDDEN.migrate" || return 1  # migrate_old_base logs that the list stays in the old place, tried again next boot
     fi
     mv -f "$HIDDEN.migrate" "$HIDDEN"
 }
@@ -827,7 +839,7 @@ migrate_old_base() {
 
 # Never replace a working hide list with a partial write.
 save_hidden() {
-    [ ! -d "$HIDDEN" ] && [ ! -d "$HIDDEN.new" ] || return 1
+    [ ! -d "$HIDDEN" ] && [ ! -d "$HIDDEN.new" ] || return 1  # the callers log it and keep the request
     printf '%s' "$1" > "$HIDDEN.new" &&
         printf '%s' "$1" | cmp -s - "$HIDDEN.new" &&
         mv -f "$HIDDEN.new" "$HIDDEN"
@@ -845,7 +857,9 @@ boot() {
     migrated_msg=""
     migrate_old_base
     [ -s "$LOGF" ] && mv -f "$LOGF" "$LOGF.prev" 2> /dev/null
-    : > "$LOGF"
+    # "true", not ":": in mksh a failed redirection on a special builtin such as ":" ends the function; a log that
+    # cannot be created (storage full) would mean no driver selection on this boot
+    { true > "$LOGF"; } 2> /dev/null
     # group system may append: settle runs as user system (gpudrv_settle service). SELinux still limits writers of
     # gpudrv_data_file to init and gpudrv (system_app may only read it), so this opens nothing to other system apps.
     chmod 660 "$LOGF" 2> /dev/null
@@ -946,6 +960,7 @@ boot() {
     # a boot with a newly selected driver never settled: same as the rc's early-boot failsafe
     if [ "$trial" = testing ]; then
         log "previous boot with $sel never settled: back to V@0$DEF"
+        cause trial "150 s without a system_server restart" "boot ended before that (${why:-no clean shutdown})"
         failed="$sel"
         sel=$DEF
         trial=failed
@@ -998,7 +1013,7 @@ boot() {
         if [ -n "$occupied" ]; then
             rm -rf "$backup" || log "$slot: repair cleanup deferred"
         else
-            mv "$backup" "$STORE/$slot" || log "$slot: cannot restore interrupted repair"
+            mv "$backup" "$STORE/$slot" || { log "$slot: cannot restore interrupted repair"; cause repair "stored driver back in place" "rename failed"; }
         fi
     done
 
@@ -1072,11 +1087,14 @@ boot() {
         prior_trial=$trial
         why="$(check_set "$d")"
         name="$(info_get "$d/info" name)"
+        NOTE=""
         if [ "$why" = ok ] && space_ok "$d" && install_set "$s" "$d" added "${name:-zip}" "$(sig_of "$d")"; then
             log "$s: added $(info_get "$STORE/$s/info" version) ($name)"
         else
-            [ "$why" = ok ] && why="not enough free storage or copy failed"
-            log "$s: not installed: $why"
+            got="${why%%:*}"
+            [ "$why" = ok ] && got="$NOTE" && why="not enough free storage or copy failed"
+            log "$s: not installed: $why${NOTE:+ ($NOTE)}"
+            cause add_driver installed "$got"
             rejected="${name:-$s}: $why"
             # Only the temporary copy belongs to this failed attempt.
             # A restored Settings slot retains its previous trial status.
@@ -1170,6 +1188,8 @@ boot() {
             continue
         fi
         why="$(check_set "$src")"
+        NOTE=""
+        [ "$newcount" -lt "$MAX_NEW" ] || note "more than $MAX_NEW new drivers in one boot"
         if [ "$why" = ok ] && [ "$newcount" -lt "$MAX_NEW" ] && space_ok "$src" && install_set "$s" "$src" module "$id" "$sig"; then
             stamp=$(source_stamp "$src" "$STORE/$s") || stamp=""
             if [ -n "$stamp" ]; then printf '%s\n' "$stamp" > "$STORE/$s/source_stamp" || :; fi
@@ -1182,11 +1202,14 @@ boot() {
             fi
         else
             deferred=""
+            got="${why%%:*}"
             if [ "$why" = ok ]; then
+                got="$NOTE"
                 deferred="$retry"
                 why="too many new drivers, no free storage, or copy failed"
             fi
-            log "$s: module $id not usable: $why"
+            log "$s: module $id not usable: $why${NOTE:+ ($NOTE)}"
+            cause import_driver imported "$got"
             rejected="module $id: $why"
             rm -rf "${STORE:?}/.tmp.$s"
             # A cancelled update must not turn a previously inactive
@@ -1301,7 +1324,8 @@ boot() {
                     has_word "$modslots" "$sel" || [ -d "$STORE/$sel" ] || [ "${sel#u_}" != "$sel" ]
                 }; then
                     missing="$sel"
-                    log "$sel: missing or damaged, back to V@0$DEF"
+                    log "$sel: missing or damaged, back to V@0$DEF ($NOTE)"
+                    cause selected_driver "complete stored driver" "$NOTE"
                     sel=$DEF
                 else
                     # its module went away: back to what was selected before it
@@ -1344,6 +1368,7 @@ boot() {
                     }; then
                         rejected="$sel: cannot arm GPU boot trial"
                         log "$rejected"
+                        cause arm_trial "trial=pending stored" "trial=$(gp ${P}trial)"
                         sel=$DEF
                         trial=ok
                         failed=""
@@ -1353,7 +1378,8 @@ boot() {
                     else
                         undo_mounts
                         missing="$sel"
-                        log "$sel: mount failed, back to V@0$DEF"
+                        log "$sel: mount failed, back to V@0$DEF ($NOTE)"
+                        cause mount "driver mounted over /vendor" "$NOTE"
                         sel=$DEF
                         trial=ok
                         failed=""
@@ -1376,6 +1402,7 @@ boot() {
                 }; then
                     rejected="$sel: cannot arm GPU boot trial"
                     log "$rejected"
+                    cause arm_trial "trial=pending stored" "trial=$(gp ${P}trial)"
                     sel=$DEF
                     trial=ok
                     failed=""
@@ -1384,6 +1411,7 @@ boot() {
                 else
                     missing="$sel"
                     log "$sel: Vulkan declaration unavailable, back to V@0$DEF"
+                    cause mount "Vulkan declaration in /vendor" missing
                     sel=$DEF
                     trial=ok
                     failed=""
@@ -1404,7 +1432,8 @@ boot() {
                 esac
             fi
         done
-    } > "$LIST.new" && chmod 644 "$LIST.new" && mv "$LIST.new" "$LIST"
+    } > "$LIST.new" && chmod 644 "$LIST.new" && mv "$LIST.new" "$LIST" ||
+        { log "driver list not written, Settings shows the old one"; cause driver_list "list for Settings written" "write failed"; }
 
     # "previous choice" is only kept while it differs from the current one (it is where a vanished module falls
     # back to); equal to the selection it carries nothing, so it is cleared
@@ -1421,7 +1450,10 @@ boot() {
     sp ${S}root "$root"
     sp ${S}vendor "$vendor"
     sp ${S}missing "$missing"
-    [ -z "$rejected" ] || rejected="$(printf '%s' "$rejected" | cut -c 1-91)"
+    # 91 bytes at most and valid UTF-8, or setprop refuses it: a long text gets "?" for every other byte before the cut
+    # Nothing was refused on a normal boot: no process is started then.
+    [ -z "$rejected" ] || [ "$(printf '%s' "$rejected" | wc -c)" -le 91 ] ||
+        rejected="$(printf '%s' "$rejected" | LC_ALL=C tr '\200-\377' '?' | cut -c 1-91)"
     sp ${S}rejected "$rejected"
     # Volatile permission, absent on a retry, an incomplete scan or a rollback.
     if [ "$trial" = pending ] && [ -z "$retry_driver" ] && [ -z "$failsafe" ] &&
@@ -1442,9 +1474,9 @@ space_ok() {
         case "$_fsz" in "" | *[!0-9]*) ;; *) _need=$((_need + _fsz / 1024)) ;; esac
     done
     _used="$(store_kb)"
-    case "$_used" in *[0-9]*) [ "$((_used + _need))" -le "$STORE_CAP_KB" ] || { log "store full (${_used} KB)"; return 1; } ;; esac
+    case "$_used" in *[0-9]*) [ "$((_used + _need))" -le "$STORE_CAP_KB" ] || { log "store full (${_used} KB)"; note "driver store full (${_used} KB)"; return 1; } ;; esac
     _avail="$(free_kb)"
-    case "$_avail" in *[0-9]*) [ "$_avail" -ge "$((_need + 65536))" ] || { log "low on storage (${_avail} KB free)"; return 1; } ;; esac
+    case "$_avail" in *[0-9]*) [ "$_avail" -ge "$((_need + 65536))" ] || { log "low on storage (${_avail} KB free)"; note "low on storage (${_avail} KB free)"; return 1; } ;; esac
     return 0
 }
 
@@ -1461,6 +1493,7 @@ GUARD_MARK="gpudrv:"
 # first line prefix check, hence its own prefix.
 GUARD_MARK_APEX="apex-guard:"
 GUARD_LOG="$ADB/.gpudrv_guard.log"
+GUARD_LIST="$ADB/.gpudrv_guard.list"
 # the marks (and the log) of builds up to 9.3.119, which used other names (split in two quoted parts, so this file
 # holds no retired name in clear text): a skip_mount carrying one is ours too and is rewritten with the current mark
 OLD_MARK="k""4-gpu-driver:"
@@ -1476,7 +1509,7 @@ module_apex() {
         apex_what="${e##*/}"
         return 0
     done
-    return 1
+    return 1  # answer: no system/apex content
 }
 glog() {
     echo "gpudrv: guard: $*" 2> /dev/null > "${GPUDRV_KMSG:-/dev/kmsg}"
@@ -1486,7 +1519,7 @@ guard() {
     [ -d "$ADB/magisk" ] && return 0
     [ -d "$ADB/modules" ] || [ -d "$ADB/modules_update" ] || return 0
     # a short log of the last runs (it runs twice per boot: init.rc and ksud's post-fs-data.d)
-    [ "$(stat -c %s "$GUARD_LOG" 2> /dev/null || echo 0)" -gt 65536 ] && : > "$GUARD_LOG"
+    [ "$(stat -c %s "$GUARD_LOG" 2> /dev/null || echo 0)" -gt 65536 ] && true > "$GUARD_LOG"
     rm -f "$OLD_GUARD_LOG" 2> /dev/null
     marked=""
     marked_apex=""
@@ -1515,7 +1548,7 @@ guard() {
             else
                 rm -f "$f.new" 2> /dev/null
                 if [ -n "$old" ]; then marked="$marked $id"; glog "$id (${m%/*}): Adreno GPU driver module, could not renew the skip_mount of an earlier build (kept)"
-                else glog "$id (${m%/*}): Adreno GPU driver module, could not set skip_mount"; fi
+                else glog "$id (${m%/*}): Adreno GPU driver module, could not set skip_mount"; cause guard "skip_mount for a GPU driver module" "write failed"; fi
             fi
         elif module_apex "$m"; then
             # Files under system/apex would be overlaid on /system/apex: apexd verifies and PackageManager parses the
@@ -1533,7 +1566,7 @@ guard() {
             else
                 rm -f "$f.new" 2> /dev/null
                 if [ -n "$old" ]; then marked_apex="$marked_apex $id"; glog "$id (${m%/*}): module with system/apex content, could not renew the skip_mount of an earlier build (kept)"
-                else glog "$id (${m%/*}): module with system/apex content, could not set skip_mount"; fi
+                else glog "$id (${m%/*}): module with system/apex content, could not set skip_mount"; cause guard_apex "skip_mount for a module with system/apex" "write failed"; fi
             fi
         else
             case "$first" in
@@ -1542,15 +1575,24 @@ guard() {
             esac
         fi
     done
-    sp ${S}guard "${marked# }"
-    sp ${S}guard_apex "${marked_apex# }"
+    # setprop refuses a value over 91 bytes and the old one would stay: the properties hold the number, the ids are in
+    # a file only root can reach (one "driver <id>" or "apex <id>" a line)
+    {
+        for id in $marked; do echo "driver $id"; done
+        for id in $marked_apex; do echo "apex $id"; done
+    } 2> /dev/null > "$GUARD_LIST"
+    chmod 600 "$GUARD_LIST" 2> /dev/null
+    set -- $marked
+    sp ${S}guard "$#"
+    set -- $marked_apex
+    sp ${S}guard_apex "$#"
 }
 
 # Recheck after the last driver reads so a newly queued trial stays pending.
 confirm_trial() {
     if [ "$(gp ${P}trial)" != testing ]; then
         sp ${S}settle "skipped: trial changed during the window"
-        return 1
+        return 1  # the trial was changed meanwhile, nothing failed
     fi
     sp ${P}trial ok && [ "$(gp ${P}trial)" = ok ] && return 0
     sp ${S}settle "failed: trial result not confirmed"

@@ -4,16 +4,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.os.SemSystemProperties;
 import android.os.UserManager;
 import android.provider.Settings;
-import java.io.IOException;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.NoSuchFileException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Map;
 
 /** Capture only observations available to Settings. No root calls or changes to user state. */
@@ -41,30 +34,10 @@ final class K4InstallFacts {
         return found;
     }
 
-    // Count installed module descriptors, including disabled ones. A failed directory
-    // read must never become a zero count. Do not follow links or read module contents.
-    static String modules(Path root) throws IOException {
-        if (!Files.readAttributes(root, BasicFileAttributes.class,
-                LinkOption.NOFOLLOW_LINKS).isDirectory()) return UNKNOWN;
-        int scanned = 0, count = 0;
-        try (DirectoryStream<Path> entries = Files.newDirectoryStream(root)) {
-            for (Path entry : entries) {
-                if (++scanned > 1024) return UNKNOWN;
-                if (entry.getFileName().toString().startsWith(".")) continue;
-                BasicFileAttributes dir = Files.readAttributes(entry, BasicFileAttributes.class,
-                        LinkOption.NOFOLLOW_LINKS);
-                if (dir.isSymbolicLink()) return UNKNOWN;
-                if (!dir.isDirectory()) continue;
-                try {
-                    if (!Files.readAttributes(entry.resolve("module.prop"), BasicFileAttributes.class,
-                            LinkOption.NOFOLLOW_LINKS).isRegularFile()) return UNKNOWN;
-                    if (++count > 999) return UNKNOWN;
-                } catch (NoSuchFileException missing) {
-                    // For example, an update placeholder without an installed module.
-                }
-            }
-        }
-        return Integer.toString(count);
+    // Settings may not list /data/adb/modules. metamod counts there as root on every boot with KernelSU
+    // (ksu_metamodule, count_modules). Without that count, or with anything else, the number is unknown, never zero.
+    static String modules(String counted) {
+        return counted != null && counted.matches("0|[1-9][0-9]{0,2}") ? counted : UNKNOWN;
     }
 
     // The timestamp-filtered history can skip an entry. Use only the release
@@ -114,8 +87,8 @@ final class K4InstallFacts {
             m.put("root_manager", manager(c.getPackageManager()));
         } catch (RuntimeException | LinkageError unavailable) {}
         try {
-            m.put("module_count", modules(Paths.get("/data/adb/modules")));
-        } catch (IOException | RuntimeException | LinkageError unavailable) {}
+            m.put("module_count", modules(SemSystemProperties.get("sys.module_count")));
+        } catch (RuntimeException | LinkageError unavailable) {}
         try {
             // Credential-encrypted storage for this user, independent of screen lock.
             boolean unlocked = c.getSystemService(UserManager.class).isUserUnlocked();

@@ -4,6 +4,10 @@
 
 
 # static fields
+.field static final DC_GAP_MS:J = 0x78L
+
+.field static final DC_TAP_MS:J = 0x2dL
+
 .field static final DELTA_PROGRESS:F = 0.015f
 
 .field static final DRAG_MAX_SCALE:F = 0.2f
@@ -211,14 +215,14 @@
 .method static dragTick(JJFFJZ)Z
     .registers 10
 
-    .line 118
+    .line 123
     const/4 v0, 0x1
 
     if-eqz p8, :cond_4
 
     return v0
 
-    .line 119
+    .line 124
     :cond_4
     sub-long/2addr p0, p2
 

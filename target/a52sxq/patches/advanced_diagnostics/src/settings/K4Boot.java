@@ -59,6 +59,9 @@ public final class K4Boot extends BroadcastReceiver {
         }
     }
 
+    /** K4Paths reads what changed between starts. */
+    static SharedPreferences history(Context c) { return prefs(c); }
+
     static synchronized void clear(Context c) {
         enable(c, false);
         if (!prefs(c).edit().clear().commit()) throw new IllegalStateException("History clear failed");
@@ -161,6 +164,7 @@ public final class K4Boot extends BroadcastReceiver {
         if ("unknown".equals(text)) return prefix + "capture=unknown\n";
         StringBuilder out = new StringBuilder(prefix).append("capture=").append(status).append('\n');
         for (String line : text.split("\n")) {
+            if (line.startsWith("device.param_byte0=")) continue; // stored by an older build
             out.append(prefix).append(line.substring("device.".length())).append('\n');
         }
         return out.toString();

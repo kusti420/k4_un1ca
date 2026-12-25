@@ -42,6 +42,9 @@ final class K4DeviceFacts {
             if (end < 0 || !allowed(i, text.substring(offset, end))) return false;
             offset = end + 1;
         }
-        return offset == text.length();
+        // Older builds ended with the first byte of the param partition. The system app may not read
+        // that partition, so it was always unknown. Keep the boots they stored.
+        return offset == text.length()
+                || text.substring(offset).matches("device[.]param_byte0=(unknown|[0-9]{1,3})\n");
     }
 }

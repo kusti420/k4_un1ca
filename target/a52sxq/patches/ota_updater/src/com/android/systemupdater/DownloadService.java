@@ -16,7 +16,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 
-import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.util.concurrent.ExecutorService;
@@ -188,7 +188,16 @@ public class DownloadService extends Service {
         state.running = false;
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf(latestStartId); // preserve a successor start still queued by the framework
+        dropOutdatedPart(this);
         notifyUi();
+    }
+
+    /**
+     * After every new answer of the server and at the end of every transfer, on the main thread. The thread that
+     * writes the partial file does the work, so a stopped transfer has let go of it and the next has not begun.
+     */
+    static void dropOutdatedPart(Context c) {
+        if (inFlight == null) downloads.execute(() -> Ota.dropOutdatedPart(c));
     }
 
     private void run(Ota.Transfer transfer, boolean allowMetered) {
@@ -217,15 +226,16 @@ public class DownloadService extends Service {
             // The process may have died after rename but before the preference write.
             // Recheck the file itself, never infer verification from size or part_sha.
             // An unreadable file is another account's: publication renames over it.
-            if (Ota.ZIP.isFile() && Ota.ZIP.canRead() && Ota.ZIP.length() == m.size) {
+            if (Ota.zipUnchecked(this, m)) {
                 String published = Ota.sha256(Ota.ZIP, (done, total) -> {
                     transfer.check();
                     progress(transfer, "verify", done, total);
                 });
                 if (m.sha256.equals(published)) {
-                    main.post(() -> { if (active == transfer) publish(m, false); });
+                    main.post(() -> { if (active == transfer) publish(m, published, true); });
                     return;
                 }
+                Ota.rejectZip(this, m);
             }
             transfer.check();
             download(m, transfer, allowMetered);
@@ -265,37 +275,15 @@ public class DownloadService extends Service {
     private void verified(Ota.Transfer transfer, Ota.Meta m, String sha) {
         if (active != transfer) return;
         if (!sha.equals(m.sha256)) {
-            Ota.PART.delete();
+            Ota.discardPart(this);
             finish(Ota.Reason.DAMAGED);
             return;
         }
-        publish(m, true);
+        publish(m, sha, false);
     }
 
-    // Called with Ota.class held, the same lock as installAndReboot and cleanup.
-    private boolean recoveryPending() {
-        return Ota.recoveryPending(Ota.prefs(this));
-    }
-
-    private void publish(Ota.Meta m, boolean replace) {
-        Ota.Reason error = null;
-        synchronized (Ota.class) {
-            // Recovery installs a fixed path. Protect both its bytes and its receipt,
-            // including when rechecking an existing ZIP after process death.
-            if (recoveryPending()) {
-                error = Ota.Reason.QUEUED;
-            } else if (replace && !Ota.prefs(this).edit().remove("verified_sha").remove("verified_version").commit()) {
-                // A crash must not leave the previous digest attached to new bytes.
-                android.util.Log.w("SystemUpdater", "Could not save update state.", null);
-                error = Ota.Reason.OTHER;
-            } else if (replace && !Ota.PART.renameTo(Ota.ZIP)) {
-                android.util.Log.w("SystemUpdater", "Could not finalize the download.", null);
-                error = Ota.Reason.OTHER;
-            } else {
-                Ota.prefs(this).edit().putString("verified_sha", m.sha256)
-                        .putString("verified_version", m.version).apply();
-            }
-        }
+    private void publish(Ota.Meta m, String sha, boolean inPlace) {
+        Ota.Reason error = Ota.publish(this, m, sha, inPlace);
         if (error != null) {
             finish(error);
             return;
@@ -326,74 +314,41 @@ public class DownloadService extends Service {
         finish(null);
     }
 
-    // A conflicting full response may repair a damaged prefix. Keep the original until EOF.
-    private void replaceConflict(InputStream in, java.io.RandomAccessFile saved, long matched,
-            byte[] incoming, int count, Ota.Meta m, Ota.Transfer transfer) throws Exception {
-        if (Ota.DIR.getUsableSpace() < m.size + (512L << 20))
-            {
-            long needed = m.size + (512L << 20), free = Ota.DIR.getUsableSpace();
-            throw new Ota.Failure("Not enough space to replace conflicting update.",
-                    Ota.Reason.space(ceilMiB(Math.max(1, needed - free)), ceilMiB(needed), free >> 20));
-        }
-        java.io.File stage = new java.io.File(Ota.DIR, "update.zip.replay");
+    private static final long SYNC_EVERY = 64L << 20;
+
+    private java.io.RandomAccessFile openPartial(Ota.Meta m, Ota.Transfer transfer, long kept) throws Exception {
+        // Stream acquisition can finish after cancellation. Leave the partial file untouched.
+        transfer.check();
+        java.io.RandomAccessFile file = new java.io.RandomAccessFile(Ota.PART, "rw");
         try {
-            java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
-            try (FileOutputStream file = new FileOutputStream(stage);
-                 java.security.DigestOutputStream stream = new java.security.DigestOutputStream(file, digest)) {
-                saved.seek(0);
-                byte[] buf = new byte[1 << 16];
-                for (long left = matched; left > 0; ) {
-                    transfer.check();
-                    int n = (int) Math.min(buf.length, left);
-                    saved.readFully(buf, 0, n);
-                    stream.write(buf, 0, n);
-                    left -= n;
-                }
-                stream.write(incoming, 0, count);
-                for (long done = matched + count, last = done; done < m.size; ) {
-                    transfer.check();
-                    int n = in.read(buf, 0, (int) Math.min(buf.length, m.size - done));
-                    if (n <= 0) throw new java.io.EOFException("Connection lost.");
-                    stream.write(buf, 0, n);
-                    done += n;
-                    if (done - last > (4 << 20)) { last = done; progress(transfer, "download", done, m.size); }
-                }
-                file.getFD().sync();
-            }
-            transfer.check();
-            // Keep the reusable prefix until the conflicting replay authenticates.
-            StringBuilder hex = new StringBuilder(64);
-            for (byte value : digest.digest()) {
-                hex.append(Character.forDigit((value >>> 4) & 15, 16));
-                hex.append(Character.forDigit(value & 15, 16));
-            }
-            if (!m.sha256.equals(hex.toString()))
-                throw new Ota.Failure("Checksum mismatch.", Ota.Reason.DAMAGED);
-            // Serialize only the rename with Transfer.pause(), never the digest or sync.
-            synchronized (transfer) {
-                transfer.check();
-                if (!stage.renameTo(Ota.PART)) throw new Ota.Failure("Could not replace partial download.", Ota.Reason.OTHER);
-            }
-        } finally {
-            stage.delete();
+            // Nothing beyond the reusable bytes may count as downloaded later.
+            if (file.length() > kept) file.setLength(kept);
+            synced(file, m, kept);
+            return file;
+        } catch (IOException e) {
+            file.close();
+            throw e;
         }
     }
 
-    private static java.io.RandomAccessFile openPartial(Ota.Transfer transfer) throws Exception {
-        // Stream acquisition can finish after cancellation. Leave the partial file untouched.
-        transfer.check();
-        return new java.io.RandomAccessFile(Ota.PART, "rw");
+    /** Flushes the partial file and records how much of it survives a crash. Ota.reusableBytes reads the record. */
+    private void synced(java.io.RandomAccessFile file, Ota.Meta m, long bytes) throws IOException {
+        file.getFD().sync();
+        Ota.partFlushed(this, m, bytes);
     }
 
     private void download(Ota.Meta m, Ota.Transfer transfer, boolean allowMetered) throws Exception {
-        // The serialized writer may have been killed during a conflicting replay.
-        java.io.File stale = new java.io.File(Ota.DIR, "update.zip.replay");
-        if (stale.exists() && !stale.delete()) throw new Ota.Failure("Could not clear interrupted update.", Ota.Reason.OTHER);
+        // Left by an older version that was killed while it repaired a part.
+        if (Ota.REPLAY.exists() && !Ota.REPLAY.delete()) throw new Ota.Failure("Could not clear interrupted update.", Ota.Reason.OTHER);
         long have = Ota.reusableBytes(this, m);
-        if (have == 0) java.nio.file.Files.deleteIfExists(Ota.PART.toPath());
-        Ota.prefs(this).edit().putString("part_sha", m.sha256)
-                .putString("part_version", m.version).apply();
-        if (have == m.size) return;
+        Ota.beginPart(this, m, have);
+        long kept = have;
+        if (have == m.size) {
+            // A process killed after the last byte left it in memory only. The checksum would accept that, and a power
+            // cut after publication would leave zeros in a verified package.
+            openPartial(m, transfer, have).close();
+            return;
+        }
         // Bind the ZIP socket to the network we checked. A default-route change
         // after this check must not silently move a large download onto mobile data.
         Network network = null;
@@ -405,21 +360,18 @@ public class DownloadService extends Service {
                 throw new Ota.Failure("Metered or unknown network.", Ota.Reason.METERED);
         }
         long free = Ota.DIR.getUsableSpace();
-        long neededBytes = (m.size - have) + (512L << 20);
+        long neededBytes = neededBytes(m, have);
         // Keep a previous download unless reclaiming it can make this one fit.
         if (free < neededBytes && Ota.ZIP.isFile() && Ota.ZIP.length() >= neededBytes - free) {
             synchronized (Ota.class) {
                 transfer.check();
-                if (!recoveryPending()
-                        && !Ota.readyFor(this, m) && Ota.ZIP.delete()) {
-                    Ota.prefs(this).edit().remove("verified_sha").remove("verified_version").apply();
-                    free = Ota.DIR.getUsableSpace();
-                }
+                Ota.reclaimPrevious(this, m);
+                free = Ota.DIR.getUsableSpace();
             }
         }
         if (free < neededBytes)
             throw new Ota.Failure("Not enough space.",
-                    Ota.Reason.space(ceilMiB(neededBytes - free), ceilMiB(neededBytes), free >> 20));
+                    Ota.Reason.space(shortfallMiB(neededBytes, free), ceilMiB(neededBytes), free >> 20));
         HttpURLConnection h = transfer.open(m.url(), network);
         h.setConnectTimeout(20000);
         h.setReadTimeout(60000);
@@ -447,8 +399,9 @@ public class DownloadService extends Service {
                     throw new Ota.Failure("Unexpected download range.", Ota.Reason.NETWORK);
             }
             transfer.check(); // Header lookup can finish after cancellation.
-            try (InputStream in = h.getInputStream(); java.io.RandomAccessFile out = openPartial(transfer)) {
+            try (InputStream in = h.getInputStream(); java.io.RandomAccessFile out = openPartial(m, transfer, kept)) {
                 byte[] b = new byte[1 << 16];
+                int unwritten = 0; // bytes in b that replace damaged ones
                 if (replay) {
                     // A 200 ignored Range. Consume matching bytes without rewriting them.
                     byte[] saved = new byte[b.length];
@@ -461,30 +414,55 @@ public class DownloadService extends Service {
                         transfer.check();
                         out.readFully(saved, 0, n);
                         if (!java.util.Arrays.equals(saved, 0, n, b, 0, n)) {
-                            replaceConflict(in, out, have, b, n, m, transfer);
-                            return;
+                            // The server has only this build, so nothing it sends can complete the saved rest.
+                            // Go on from here in the same file: that takes no more space than was checked above.
+                            Ota.partDamaged(this, m, have);
+                            out.setLength(have);
+                            out.seek(have);
+                            unwritten = n;
+                            break;
                         }
                         have += n;
                     }
                 } else {
-                    if (have == 0) out.setLength(0);
                     out.seek(have);
                 }
-                long done = have, last = 0;
-                // Bound disk usage even if the response extends past the expected build size.
-                while (done < m.size) {
+                long done = have, last = 0, flushed = have;
+                try {
+                    if (unwritten > 0) {
+                        out.write(b, 0, unwritten);
+                        done += unwritten;
+                    }
+                    // Bound disk usage even if the response extends past the expected build size.
+                    while (done < m.size) {
+                        transfer.check();
+                        int n = in.read(b, 0, (int) Math.min(b.length, m.size - done));
+                        if (n <= 0) throw new java.io.EOFException("Connection lost.");
+                        transfer.check();
+                        out.write(b, 0, n);
+                        done += n;
+                        if (done - last > (4 << 20)) { last = done; progress(transfer, "download", done, m.size); }
+                        if (done - flushed >= SYNC_EVERY) { synced(out, m, done); flushed = done; }
+                    }
                     transfer.check();
-                    int n = in.read(b, 0, (int) Math.min(b.length, m.size - done));
-                    if (n <= 0) break;
-                    transfer.check();
-                    out.write(b, 0, n);
-                    done += n;
-                    if (done - last > (4 << 20)) { last = done; progress(transfer, "download", done, m.size); }
+                    synced(out, m, done);
+                } catch (Exception stopped) {
+                    // A pause or a lost link: what arrived must also count after a restart of the phone.
+                    try {
+                        if (done > flushed) synced(out, m, done);
+                    } catch (IOException e) {
+                        stopped.addSuppressed(e);
+                    }
+                    throw stopped;
                 }
-                transfer.check();
-                out.getFD().sync();
-                if (done != m.size) throw new java.io.EOFException("Connection lost.");
             }
+        } catch (IOException e) {
+            if (!storageFull(e)) throw e;
+            // What the next try will ask for, so that much space lets it go on.
+            Ota.Failure full = new Ota.Failure("Storage full.", Ota.Reason.full(shortfallMiB(
+                    neededBytes(m, Ota.reusableBytes(this, m)), Ota.DIR.getUsableSpace())));
+            full.initCause(e);
+            throw full;
         } finally {
             transfer.close(h);
         }
@@ -504,6 +482,24 @@ public class DownloadService extends Service {
             postNotification(NOTIF, progressNotification(done, total,
                     phase.equals("verify") ? alert(this, "ota_alert_verifying") : alert(this, "ota_alert_downloading")));
         });
+    }
+
+    /** The rest of the package, and room for the phone to go on working. */
+    private static long neededBytes(Ota.Meta m, long have) {
+        return (m.size - have) + (512L << 20);
+    }
+
+    // The system may refuse a write while it still reports free space.
+    private static long shortfallMiB(long needed, long free) {
+        return ceilMiB(Math.max(1, needed - free));
+    }
+
+    /** Android's file streams keep the error number of a refused write in the cause. */
+    private static boolean storageFull(Throwable e) {
+        for (; e != null; e = e.getCause())
+            if (e instanceof android.system.ErrnoException
+                    && ((android.system.ErrnoException) e).errno == android.system.OsConstants.ENOSPC) return true;
+        return false;
     }
 
     // Both the shortfall and the requirement are positive. Round up independently.

@@ -124,6 +124,34 @@ def dev(root, package, name, switch, boot, apps):
     return bool(got), count
 
 
+BIXBY = ("com.samsung.android.bixby.agent", "com.samsung.android.app.interpreter",
+         "com.samsung.android.visionintelligence")
+# must keep the real model: the wake-word app (its model name chooses wake-word files), and names that only look alike
+NOT_BIXBY = ("com.samsung.android.bixby.wakeup", "com.samsung.android.bixby.agent2", "com.samsung.android.bixby",
+             "com.samsung.android.bixby.agent.dummy", "com.samsung.android.visionintelligence.x",
+             "com.samsung.android.app.interpreter2", "com.sec.android.app.samsungapps", "com.osp.app.signin",
+             "com.android.settings", "com.sec.android.app.camera", "com.samsung.android.oneconnect",
+             "com.samsung.android.app.routines", "com.google.android.gms", "com.random.app", "")
+
+
+def bixby(root):
+    """Only the three Bixby apps see the S26 Ultra, only on an SM-A528B, and only Build.MODEL changes."""
+    n = 0
+    for model, package, isolated in itertools.product(
+            ("SM-A528B", "SM-A528N", "Galaxy A52s 5G", "SM-S901B", "SM-S948B"), BIXBY + NOT_BIXBY, (False, True)):
+        effects = props(root, model, package, 0x1, False, isolated)[0][0]
+        n += 1
+        if package in BIXBY:
+            want = [("MODEL", "SM-S948B")] if model == "SM-A528B" else []
+            if effects != want:
+                failures.append("bixby %s on %s: %s, want %s" % (package, model, effects, want))
+        elif any(value == "SM-S948B" for _, value in effects):
+            failures.append("bixby: %s on %s sees the S26 Ultra" % (package, model))
+        elif package != "com.sec.android.app.camera" and effects:
+            failures.append("bixby: %s on %s changed: %s" % (package, model, effects))
+    return n
+
+
 def main(root, older=None):
     packages = ["", "com.user.app", "com.sec.tool", "com.samsung.tool", "com.sec.android.app.camera",
                 "com.samsung.android.aremoji", "com.samsung.android.cameraxservice", "com.samsung.android.app.galaxyraw",
@@ -156,6 +184,8 @@ def main(root, older=None):
             if old[0] != result:
                 failures.append("init %s: %s, older code %s" % (case, result, old[0]))
     print("hooks: init %d cases" % n)
+    n = bixby(root)
+    print("hooks: Bixby model %d cases" % n)
 
     n = 0
     for package, app, isolated in itertools.product(packages + ["com.samsung.android.fmm"], apps[:-1], (False, True)):

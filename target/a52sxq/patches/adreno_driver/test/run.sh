@@ -874,13 +874,53 @@ eq driver "$(prop persist.sys.gpudrv.driver)" "$(mslot split_gpu)"
 eq trial "$(prop persist.sys.gpudrv.trial)" pending
 has list "V@0849.0 (module split_gpu)" "$(L)"
 
+glist() { sed -n "s/^$1 //p" "$R/data/adb/.gpudrv_guard.list" 2> /dev/null | tr '\n' ' ' | sed 's/ $//'; }
+helper() { mkdir -p "$R/system/etc"; cp "$HERE/../../cause_line/k4cause.sh" "$R/system/etc/"; : > "$T/causes"; export K4CAUSE_OUT="$T/causes"; }
+causes() { eq "cause lines" "$(grep -c -E '^K4CAUSE action=gpu_driver step=gpudrv/\S+ expected=\S+ got=\S+ waiting_on=none since=unknown last_good=unknown src=adreno_driver$' "$T/causes")" "$1"
+    [ -z "$2" ] || has "cause" "$2" "$T/causes"; }
+CASE="cause: a driver that is added, mounted and settles says nothing"
+device; helper
+staged u_one V@0849.0 my_private_name; setp persist.sys.gpudrv.driver u_one; setp persist.sys.gpudrv.trial pending; boot
+causes 0 ""
+CASE="cause: a mount that fails is named once"
+device; helper
+staged u_one V@0849.0 my_private_name
+setp persist.sys.gpudrv.driver u_one; setp persist.sys.gpudrv.trial pending
+GPUDRV_FAKEMOUNT_FAIL=/vendor/lib64/egl boot
+causes 1 "step=gpudrv/mount expected=driver_mounted_over_/vendor got=bind_egl"
+CASE="cause: a driver with a missing library is named once, without the name the user gave it"
+device; helper
+staged u_one V@0849.0 my_private_name; rm "$R/data/gpudrv/incoming/u_one/lib64/libgsl.so"; boot
+causes 1 "step=gpudrv/add_driver expected=installed got=missing_libgsl.so"
+hasnt "cause" my_private_name "$T/causes"
+CASE="cause: a stored driver that is damaged is named once"
+device; helper
+staged u_one V@0849.0 my_private_name; boot; setp persist.sys.gpudrv.driver u_one; setp persist.sys.gpudrv.trial ok
+echo x >> "$R/data/gpudrv/store/u_one/lib64/libgsl.so"; boot
+causes 1 "step=gpudrv/selected_driver expected=complete_stored_driver got=a_file_or_size_differs_from_the_record"
+CASE="cause: a trial that never settled is named once"
+device; helper
+staged u_one V@0849.0 my_private_name; boot; setp persist.sys.gpudrv.driver u_one; setp persist.sys.gpudrv.trial testing; boot
+causes 1 "step=gpudrv/trial"
+unset K4CAUSE_OUT
+
+CASE="guard: many modules with long ids - setprop takes at most 91 bytes"
+device
+for i in 1 2 3 4 5; do ksu_module modules "a_driver_module_with_quite_a_long_identifier_$i" V@0849.0; done
+guard
+eq "guard prop" "$(prop sys.gpudrv.guard)" 5
+eq "all ids in the list" "$(glist driver | wc -w)" 5
+eq "list only for root" "$(stat -c %a "$R/data/adb/.gpudrv_guard.list")" 600
+eq "no value over 91 bytes" "$(LC_ALL=C awk '{ v = substr($0, index($0, "=") + 1) } length(v) > 91' "$T/props")" ""
+
 CASE="guard: an installed KernelSU driver module gets skip_mount; the selector still imports it"
 device; ksu_module modules adreno_g V@0849.0; plain_mod plain_g
 guard
 ours "$R/data/adb/modules/adreno_g/skip_mount" marked
 eq "marker mode" "$(stat -c %a "$R/data/adb/modules/adreno_g/skip_mount")" 644
 nofile "$R/data/adb/modules/plain_g/skip_mount" "plain module"
-eq "guard prop" "$(prop sys.gpudrv.guard)" adreno_g
+eq "guard prop" "$(prop sys.gpudrv.guard)" 1
+eq "guard list" "$(glist driver)" adreno_g
 has "log" "adreno_g ($R/data/adb/modules): Adreno GPU driver module, skip_mount set (selector check: ok)" "$(GL)"
 boot
 eq "imported and selected" "$(prop persist.sys.gpudrv.driver)" "$(mslot adreno_g)"
@@ -889,7 +929,8 @@ eq "mounted by the selector" "$(prop sys.gpudrv.user_active)" "$(mslot adreno_g)
 before="$(cat "$R/data/adb/modules/adreno_g/skip_mount")"
 guard
 eq "idempotent" "$(cat "$R/data/adb/modules/adreno_g/skip_mount")" "$before"
-eq "idempotent prop" "$(prop sys.gpudrv.guard)" adreno_g
+eq "idempotent prop" "$(prop sys.gpudrv.guard)" 1
+eq "idempotent list" "$(glist driver)" adreno_g
 
 CASE="guard: a fresh install (modules_update) - marked before ksud moves it in, the first boot after the install"
 device
@@ -915,7 +956,8 @@ guard
 for x in mfy_drv drv32 drv_extra drv_off; do ours "$R/data/adb/modules/$x/skip_mount" "$x"; done
 has "32-bit reason" "drv32 ($R/data/adb/modules): Adreno GPU driver module, skip_mount set (selector check: only 32-bit libraries)" "$(GL)"
 has "allowlist reason" "drv_extra ($R/data/adb/modules): Adreno GPU driver module, skip_mount set (selector check: unexpected file: libsec-ril.so)" "$(GL)"
-eq "guard prop" "$(prop sys.gpudrv.guard)" "drv32 drv_extra drv_off mfy_drv"
+eq "guard prop" "$(prop sys.gpudrv.guard)" 4
+eq "guard list" "$(glist driver)" "drv32 drv_extra drv_off mfy_drv"
 
 CASE="guard: a module's own skip_mount is never touched; ours goes when the driver set is gone"
 device
@@ -931,7 +973,8 @@ eq "own link" "$(readlink "$R/data/adb/modules/drv_link/skip_mount")" /nonexiste
 eq "plain module's own" "$(cat "$R/data/adb/modules/plain_own/skip_mount")" "user skip"
 nofile "$R/data/adb/modules/was_drv/skip_mount" "ours removed from a module without a driver set"
 has "own logged" "drv_own ($R/data/adb/modules): Adreno GPU driver module with its own skip_mount, left as it is" "$(GL)"
-eq "guard prop (only ours)" "$(prop sys.gpudrv.guard)" ""
+eq "guard prop (only ours)" "$(prop sys.gpudrv.guard)" 0
+eq "guard list (only ours)" "$(glist driver)" ""
 
 CASE="guard: skip_mount files of builds up to 9.3.119 (old marks) are ours: renewed, or removed with the driver set"
 device
@@ -950,8 +993,8 @@ nofile "$R/data/adb/modules/drv_old/skip_mount.new" "no temp file"
 nofile "$R/data/adb/modules/was_drv_old/skip_mount" "old driver mark removed without a driver set"
 nofile "$R/data/adb/modules/was_apex_old/skip_mount" "old apex mark removed without system/apex"
 nofile "$R/data/adb/.k""4_gpu_guard.log" "old guard log removed"
-eq "guard prop" "$(prop sys.gpudrv.guard)" "drv_old"
-eq "guard_apex prop" "$(prop sys.gpudrv.guard_apex)" "apex_old"
+eq "guard list" "$(glist driver)" "drv_old"
+eq "guard_apex list" "$(glist apex)" "apex_old"
 
 CASE="guard: a module with files under system/apex is never mounted (Play system updates / apexd), its own skip_mount is kept"
 device
@@ -971,8 +1014,9 @@ eq "own skip_mount kept" "$(cat "$R/data/adb/modules/apex_own/skip_mount")" "use
 nofile "$R/data/adb/modules/apex_empty/skip_mount" "empty system/apex dir is not content"
 nofile "$R/data/adb/modules/was_apex/skip_mount" "ours removed when the content is gone"
 ours "$R/data/adb/modules/adreno_a/skip_mount" "driver module still marked by the driver check"
-eq "apex guard prop" "$(prop sys.gpudrv.guard_apex)" "apex_mod apex_upd"
-eq "driver guard prop unchanged" "$(prop sys.gpudrv.guard)" "adreno_a"
+eq "apex guard prop" "$(prop sys.gpudrv.guard_apex)" 2
+eq "apex guard list" "$(glist apex)" "apex_mod apex_upd"
+eq "driver guard list unchanged" "$(glist driver)" "adreno_a"
 has "log" "apex_mod ($R/data/adb/modules): module with system/apex content (com.android.bt.apex), skip_mount set" "$(GL)"
 has "own logged" "apex_own ($R/data/adb/modules): module with system/apex content and its own skip_mount, left as it is" "$(GL)"
 has "removal logged" "was_apex ($R/data/adb/modules): no system/apex content any more, its skip_mount removed" "$(GL)"
@@ -2017,7 +2061,7 @@ for fault in short same-size firmware inherited; do
     cp -a "$store/u_copy" "$T/copy-$fault"
     staged u_copy V@0762.0 replacement
     original=$SCRIPT
-    sed '/^    label_set "\$t" || return 1$/a\
+    sed '/^    label_set "\$t" || {.*return 1; }$/a\
     case "$damage" in\
         short) : > "$t/lib64/libgsl.so" ;;\
         same-size) printf X | dd of="$t/lib64/hw/vulkan.adreno.so" bs=1 seek=176 conv=notrunc status=none ;;\
@@ -2323,6 +2367,17 @@ if as_init true 2> /dev/null; then
 else
     bad "no user namespace with a subuid range, the import without file permission overrides was not tested"
 fi
+
+# the phone's mksh ends the function on a failed redirection of ":" (a special builtin); bash does so in POSIX mode only
+CASE="boot.log cannot be created (storage full): the selected module driver is used all the same"
+printf '#!/bin/bash\nexec bash --posix "$@"\n' > "$T/posixsh"
+chmod 755 "$T/posixsh"
+device; setp persist.sys.gpudrv.driver 863
+ksu_module modules adreno_test V@0744.0
+ln -s "$T/none/log" "$R/data/gpudrv/boot.log"
+SH="$T/posixsh" boot
+eq driver "$(prop persist.sys.gpudrv.driver)" "$(mslot adreno_test)"
+eq user_active "$(prop sys.gpudrv.user_active)" "$(mslot adreno_test)"
 
 CASE="built-in sets and lab tools"
 python3 -B "$HERE/deps.py" > "$T/out" 2>&1 && ok || bad "$(cat "$T/out")"

@@ -196,6 +196,11 @@ if [ -f "$PPC" ] && [ -f "$PCIL" ]; then
 fi
 unset PPC PCIL PT_LINE t
 
+# every property the A52s' own vendor and odm set is still there (the odm partition itself comes from the source firmware)
+python3 "$SRC_DIR/target/a52sxq/post_mods.d/stock_props.py" \
+    "$FW_DIR/$(cut -d "/" -f 1 <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 <<< "$TARGET_FIRMWARE")" "$WORK_DIR" \
+    || ABORT "A stock vendor or odm property is lost"
+
 # Target patch controllers call unica/mods' OwnerOnly, which their own earlier member checks cannot see yet
 python3 "$SRC_DIR/target/a52sxq/post_mods.d/owner_only_check.py" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" \
     || ABORT "post_mods: a Settings controller calls OwnerOnly, which is not in SecSettings"
